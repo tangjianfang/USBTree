@@ -1,0 +1,38 @@
+---
+// 路径树：按阶段分段的「站点」竖线图；进度 / 锁定 / 推荐状态由客户端 dash.ts 填充
+import learn from '../generated/learn.json';
+import I from './I.astro';
+import { T } from './T';
+interface Props { track: any; lessons?: boolean }
+const { track, lessons = false } = Astro.props;
+const M = new Map(learn.modules.map((m: any) => [m.id, m]));
+const nodes = track.modules.map((id: string) => M.get(id));
+let lastStage = 0;
+---
+<ol class="ptree" data-track={track.id}>
+  {nodes.map((m: any, i: number) => {
+    const head = m.stage !== lastStage; lastStage = m.stage;
+    const pre = m.prereqs.map((p: string) => M.get(p)?.title).filter(Boolean).join('、');
+    return (<>
+      {head && <li class="ptree-stage" aria-hidden="true"><span class={`lvl lvl-${m.stage}`}>{`L${m.stage} `}<I k={`stage.${m.stage}`} /></span></li>}
+      <li class="pnode" data-mod={m.id} data-state="open">
+        <a href={`/learn/module/${m.id}/`} class="pn-link">
+          <span class="pn-dot" aria-hidden="true"><span>{i + 1}</span></span>
+          <span class="pn-main">
+            <span class="pn-title" lang="zh-CN">{m.title}</span>
+            <span class="pn-sub"><I k="pn.sub" v={{ l: m.lessons.length, q: m.q }} />{m.c > 0 && <I k="pn.cards" v={{ c: m.c }} />}{m.minutes > 0 && <I k="pn.min" v={{ m: m.minutes }} />}</span>
+            <span class="pn-bar" aria-hidden="true"><i></i></span>
+            {pre && <span class="pn-pre"><I k="pn.pre" />{pre}</span>}
+          </span>
+          <span class="pn-side"><span class="pn-stars" aria-hidden="true">☆☆☆</span><span class="pn-state">{T('state.notStarted')}</span></span>
+        </a>
+        {lessons && (
+          <ul class="pn-lessons">
+            {m.lessons.map((l: any) => <li data-lesson={l.url}><a href={l.url}><span class="ls-mark" aria-hidden="true">○</span>{l.title}</a>{l.level && <span class={`lvl lvl-${l.level}`}>L{l.level}</span>}</li>)}
+            <li class="pn-acts"><a class="mini-btn" href={`/learn/practice/?m=${m.id}`}><I k="pn.practice" v={{ n: m.q }} /></a>{m.c > 0 && <a class="mini-btn" href={`/learn/cards/?m=${m.id}`}><I k="pn.cardsBtn" v={{ n: m.c }} /></a>}</li>
+          </ul>
+        )}
+      </li>
+    </>);
+  })}
+</ol>

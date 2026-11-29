@@ -1,0 +1,34 @@
+---
+import LearnPage from '../../learn/LearnPage.astro';
+import I from '../../learn/I.astro';
+import { T } from '../../learn/T';
+import learn from '../../generated/learn.json';
+const L: any = learn;
+const cats = L.categories.filter((c: any) => L.modules.some((m: any) => m.category === c.id && m.c > 0));
+---
+<LearnPage title={T('page.cards')} titleKey="page.cards" description={`${L.totals.cards} 张关键数字与编码记忆卡（PID、请求码、类代码、时序、Type-C/PD、BLE），翻面自评后按遗忘曲线排期复习。`}>
+  <div id="setup" class="setup card-hi">
+    <label class="fld"><I k="set.deck" /><select id="deck"><option value="all" data-i18n="set.allDecks">{T('set.allDecks')}</option>
+      {cats.map((c: any) => <optgroup label={T(`cat.${c.id}`)} data-i18n-attr={`label:cat.${c.id}`}><option value={`cat:${c.id}`} data-i18n="set.deckAll" data-i18n-vars={JSON.stringify({ c: `@cat.${c.id}` })}>{T('set.deckAll', { c: `@cat.${c.id}` })}</option>{L.modules.filter((m: any) => m.category === c.id && m.c > 0).map((m: any) => <option value={`m:${m.id}`}>{m.title}（{m.c}）</option>)}</optgroup>)}
+    </select></label>
+    <p class="note"><I k="set.cardsNote" /></p>
+    <button class="qz-btn primary big" id="go"><I k="cta.start" /></button>
+  </div>
+  <div id="stage"></div>
+</LearnPage>
+<script>
+  import { bank } from '../../learn/engine';
+  import { t } from '../../learn/i18n';
+  import { runQuiz, pickSmart } from '../../learn/runner';
+  import { scopeMods, scopeFromURL } from '../../learn/scope';
+  const sel = document.getElementById('deck') as HTMLSelectElement;
+  const init = scopeFromURL(); if (init && [...sel.options].some((o) => o.value === init)) sel.value = init;
+  const start = async () => {
+    const b = await bank(); const mods = scopeMods(sel.value);
+    const pool = b.cards.filter((c: any) => mods.has(c.m)).map((c: any) => ({ ...c, type: 'card' }));
+    document.getElementById('setup')!.hidden = true;
+    runQuiz(document.getElementById('stage')!, pickSmart(pool, 15), { mode: 'review', title: t('page.cards'), back: '/learn/cards/', again: start });
+  };
+  document.getElementById('go')!.onclick = start;
+  if (init) start();
+</script>

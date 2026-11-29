@@ -1,0 +1,37 @@
+---
+import LearnPage from '../../learn/LearnPage.astro';
+import I from '../../learn/I.astro';
+import { T } from '../../learn/T';
+import { Icon } from '@astrojs/starlight/components';
+import learn from '../../generated/learn.json';
+const L: any = learn;
+const M = new Map(L.modules.map((m: any) => [m.id, m]));
+const stages = Object.entries(L.stages).map(([k, v]: any) => ({ n: +k, ...v }));
+---
+<LearnPage title={T('page.map')} titleKey="page.map" description={`USBTree 课程体系：${L.categories.length} 个分类 × 4 个阶段（入门 / 基础 / 进阶 / 专家）× ${L.totals.modules} 个模块，覆盖 ${L.totals.lessons} 篇文章，标出前置关系。`} search>
+  <p class="muted"><I k="map.intro" /></p>
+  <ul class="stage-legend">{stages.map((s) => <li><span class={`lvl lvl-${s.n}`}>{`L${s.n} `}<I k={`stage.${s.n}`} /></span><small><I k={`stage.${s.n}.desc`} /></small></li>)}</ul>
+  {L.categories.map((c: any) => (
+    <section class="map-cat" id={`cat-${c.id}`} data-cat={c.id}>
+      <h2><Icon name={c.icon} size="1.1rem" /><I k={`cat.${c.id}`} /><span class="tp-num">0%</span></h2>
+      <p class="muted"><I k={`cat.${c.id}.desc`} /></p>
+      <div class="map-grid">
+        {stages.map((s) => {
+          const ms = L.modules.filter((m: any) => m.category === c.id && m.stage === s.n);
+          return (<div class="map-col" data-empty={ms.length ? undefined : ''}>
+            <p class="map-st"><span class={`lvl lvl-${s.n}`}>{`L${s.n} `}<I k={`stage.${s.n}`} /></span></p>
+            {ms.map((m: any) => (
+              <a class="map-node" data-node={m.id} href={`/learn/module/${m.id}/`}>
+                <span class="nd-t">{m.title}</span>
+                <span class="nd-bar" aria-hidden="true"><i></i></span>
+                <span class="nd-meta"><span class="nd-stars">☆☆☆</span><span class="nd-pct">0%</span></span>
+                {m.prereqs.length > 0 && <span class="nd-pre">← {m.prereqs.map((p: string) => (M.get(p) as any).title).join('、')}</span>}
+              </a>
+            ))}
+          </div>);
+        })}
+      </div>
+    </section>
+  ))}
+</LearnPage>
+<script>import { boot } from '../../learn/dash'; boot();</script>

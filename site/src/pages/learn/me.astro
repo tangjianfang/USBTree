@@ -1,0 +1,44 @@
+---
+import LearnPage from '../../learn/LearnPage.astro';
+import I from '../../learn/I.astro';
+import { T } from '../../learn/T';
+---
+<LearnPage title={T('page.me')} titleKey="page.me" description="学习热力图、练习与测试历史；把本机学习记录导出为 JSON，或在另一台设备导入合并。">
+  <section class="dash-stats">
+    <div class="st"><b data-k="mastery">0%</b><I k="stat.mastery" /></div>
+    <div class="st"><b data-k="read">0</b><I k="stat.read" /></div>
+    <div class="st"><b data-k="seen">0</b><I k="stat.seen" /></div>
+    <div class="st"><b data-k="mods-done">0</b><I k="stat.modsDone" /></div>
+  </section>
+  <section class="l-block"><h2 class="l-h2"><I k="me.heat" /></h2><div id="heat" class="heat" role="img" aria-label="近 12 周" data-i18n-attr="aria-label:me.heat"></div></section>
+  <section class="l-block"><h2 class="l-h2"><I k="me.hist" /></h2><ul id="hist" class="recent"></ul></section>
+  <section class="l-block card-hi"><h2 class="l-h2"><I k="me.io" /></h2>
+    <p class="note"><I k="me.ioNote" /> <code>usbtree.learn.v1</code></p>
+    <div class="row"><button class="qz-btn primary" id="exp"><I k="me.export" /></button><label class="qz-btn"><I k="me.import" /><input type="file" id="imp" accept="application/json,.json" hidden /></label><button class="qz-btn ghost danger" id="rst"><I k="me.reset" /></button></div>
+    <p id="msg" class="muted" role="status"></p></section>
+</LearnPage>
+<script>
+  import { boot } from '../../learn/dash';
+  import { project, exportJSON, importMerge, reset, dayKey, esc } from '../../learn/engine';
+  import { t } from '../../learn/i18n';
+  boot();
+  const draw = () => {
+    const p = project(); const heat = document.getElementById('heat')!; const cells: string[] = [];
+    const now = new Date(); now.setHours(12, 0, 0, 0); const lead = (now.getDay() + 6) % 7; // 周一为第一行
+    for (let i = 83 - (6 - lead); i >= -(6 - lead); i--) { const dt = new Date(now); dt.setDate(now.getDate() - i); const k = dayKey(+dt); const v = i < 0 ? undefined : p.days.get(k); const lv = v == null ? 0 : v === 0 ? 1 : v < 10 ? 2 : v < 25 ? 3 : 4; cells.push(`<i data-l="${lv}" ${i < 0 ? 'data-future' : ''} title="${k}: ${v ?? 0}"></i>`); }
+    heat.innerHTML = cells.join('');
+    const s = p.sessions.slice(-15).reverse();
+    document.getElementById('hist')!.innerHTML = s.length ? s.map((e) => `<li><span>${e.d.kind === 'test' ? '📝' : e.d.kind === 'review' ? '🔁' : '✏️'} ${esc(e.d.title)}</span><b>${e.d.ok}/${e.d.n} · ${e.d.n ? Math.round(100 * e.d.ok / e.d.n) : 0}%</b><time>${new Date(e.at).toLocaleString(document.querySelector('.learn')?.getAttribute('lang') || 'zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</time></li>`).join('') : `<li class="muted">${t('me.histEmpty')}</li>`;
+  };
+  draw(); window.addEventListener('learn:change', draw); window.addEventListener('learn:lang', draw);
+  const msg = document.getElementById('msg')!;
+  document.getElementById('exp')!.onclick = () => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportJSON()], { type: 'application/json' }));
+    a.download = `usbtree-learn-${dayKey(Date.now())}.json`; a.click(); msg.textContent = t('me.exported');
+  };
+  document.getElementById('imp')!.onchange = async (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
+    try { const n = importMerge(await f.text()); msg.textContent = t('me.imported', { n }); } catch (err: any) { msg.textContent = t('me.importFail', { e: err.message }); }
+  };
+  document.getElementById('rst')!.onclick = () => { if (confirm(t('me.confirmReset'))) { reset(); msg.textContent = t('me.cleared'); } };
+</script>

@@ -1,0 +1,17 @@
+---
+// 范围选择：全部 / 路径 / 分类 / 模块（practice、test 共用）。路径与分类名可切换语言，模块名保持中文。
+import learn from '../generated/learn.json';
+import I from './I.astro';
+import { T, V } from './T';
+interface Props { id?: string; allKey?: string }
+const { id = 'scope', allKey = 'set.all' } = Astro.props;
+const L: any = learn;
+---
+<label class="fld"><I k="set.scope" />
+  <select id={id}>
+    <option value="all" data-i18n={allKey}>{T(allKey)}</option>
+    <optgroup label={T('set.groupPaths')} data-i18n-attr="label:set.groupPaths">{L.tracks.map((t: any) => <option value={`track:${t.id}`} data-i18n={`track.${t.id}.title`}>{T(`track.${t.id}.title`)}</option>)}</optgroup>
+    <optgroup label={T('set.groupCats')} data-i18n-attr="label:set.groupCats">{L.categories.map((c: any) => <option value={`cat:${c.id}`} data-i18n={`cat.${c.id}`}>{T(`cat.${c.id}`)}</option>)}</optgroup>
+    {L.categories.map((c: any) => <optgroup label={T('set.groupMods', { c: `@cat.${c.id}` })} data-i18n-attr="label:set.groupMods" data-i18n-vars={V({ c: `@cat.${c.id}` })}>{L.modules.filter((m: any) => m.category === c.id).map((m: any) => <option value={`m:${m.id}`}>L{m.stage} {m.title}（{m.q}）</option>)}</optgroup>)}
+  </select>
+</label>

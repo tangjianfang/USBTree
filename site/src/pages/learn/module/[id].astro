@@ -1,0 +1,35 @@
+---
+import LearnPage from '../../../learn/LearnPage.astro';
+import I from '../../../learn/I.astro';
+import learn from '../../../generated/learn.json';
+export function getStaticPaths() { return (learn as any).modules.map((m: any) => ({ params: { id: m.id }, props: { mod: m } })); }
+const { mod } = Astro.props;
+const L: any = learn;
+const M = new Map(L.modules.map((m: any) => [m.id, m]));
+const cat = L.categories.find((c: any) => c.id === mod.category);
+const next = L.modules.filter((m: any) => m.prereqs.includes(mod.id));
+const tracks = L.tracks.filter((t: any) => t.modules.includes(mod.id));
+---
+<LearnPage title={mod.title} description={`${cat.label} · L${mod.stage} ${L.stages[mod.stage].label}：${mod.goal}`}>
+  <section class="mod-head" data-node={mod.id}>
+    <p class="mh-tags"><span class={`lvl lvl-${mod.stage}`}>{`L${mod.stage} `}<I k={`stage.${mod.stage}`} /></span><a href={`/learn/map/#cat-${cat.id}`}><I k={`cat.${cat.id}`} /></a></p>
+    <p class="mh-goal"><b><I k="mod.goal" /></b>{mod.goal}</p>
+    <div class="mh-prog"><span class="nd-stars">☆☆☆</span><span class="nd-bar" aria-hidden="true"><i></i></span><b class="nd-pct">0%</b></div>
+    <p class="note"><I k="mod.formula" /></p>
+  </section>
+  <div class="row sticky-acts"><a class="qz-btn primary" href={`/learn/practice/?m=${mod.id}`}><I k="mod.practice" v={{ n: mod.q }} /></a>{mod.c > 0 && <a class="qz-btn" href={`/learn/cards/?m=${mod.id}`}><I k="pn.cardsBtn" v={{ n: mod.c }} /></a>}</div>
+  <section class="l-block"><h2 class="l-h2"><I k="mod.lessons" v={{ n: mod.lessons.length }} /></h2>
+    <ol class="lesson-list">
+      {mod.lessons.map((l: any) => (
+        <li><a href={l.url} class="ll-t">{l.title}</a>
+          <span class="ll-meta">{l.level && <span class={`lvl lvl-${l.level}`}>L{l.level}</span>}{l.minutes && <span class="muted"><I k="mod.minutes" v={{ m: l.minutes }} /></span>}</span>
+          <span class="ll-acts"><button class="mark" data-mark="read" data-url={l.url} aria-pressed="false"><I k="mod.read" /></button><button class="mark" data-mark="master" data-url={l.url} aria-pressed="false"><I k="mod.master" /></button></span></li>
+      ))}
+    </ol></section>
+  <section class="l-block two">
+    <div><h2 class="l-h2"><I k="mod.prereqs" /></h2>{mod.prereqs.length ? <ul class="node-list">{mod.prereqs.map((p: string) => <li><a data-node={p} href={`/learn/module/${p}/`}><span class="nd-t">{(M.get(p) as any).title}</span><span class="nd-stars">☆☆☆</span></a></li>)}</ul> : <p class="muted"><I k="mod.noPrereqs" /></p>}</div>
+    <div><h2 class="l-h2"><I k="mod.unlocks" /></h2>{next.length ? <ul class="node-list">{next.map((m: any) => <li><a data-node={m.id} href={`/learn/module/${m.id}/`}><span class="nd-t">{m.title}</span><span class="nd-stars">☆☆☆</span></a></li>)}</ul> : <p class="muted"><I k="mod.noUnlocks" /></p>}</div>
+  </section>
+  {tracks.length > 0 && <section class="l-block"><h2 class="l-h2"><I k="mod.tracks" /></h2><ul class="chip-list">{tracks.map((t: any) => <li><a href={`/learn/path/${t.id}/`}><I k={`track.${t.id}.title`} /></a></li>)}</ul></section>}
+</LearnPage>
+<script>import { boot } from '../../../learn/dash'; boot();</script>
