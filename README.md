@@ -2,15 +2,15 @@
 
 [![validate](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml/badge.svg)](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![内容](https://img.shields.io/badge/%E5%86%85%E5%AE%B9-155%20%E7%AF%87%C2%B727142%E8%A1%8C-blue)
-<!-- usbtree-stats: articles=155 lines=27142 entities=104 edges=102 specs=71 checks=11 -->
+![内容](https://img.shields.io/badge/%E5%86%85%E5%AE%B9-166%20%E7%AF%87%C2%B728796%E8%A1%8C-blue)
+<!-- usbtree-stats: articles=166 lines=28796 entities=104 edges=102 specs=71 checks=11 -->
 
 > **知识树 × 关系图谱 × 可执行技能 × 官方规范缓存**
 >
 > 🌐 在线阅读（可搜索、手机友好）：<https://usbtree.gumuhub.com> · 构建方式见 [site/README.md](site/README.md)
 >
 > English TL;DR — A Chinese knowledge system for USB & Bluetooth LE: a hierarchical
-> knowledge tree (155 in-depth articles from the USB core to HID/CDC/MSC/UAC/UVC,
+> knowledge tree (166 in-depth articles from the USB core to HID/CDC/MSC/UAC/UVC,
 > Type-C/PD, USB4 and BLE), a typed knowledge graph (104 entities / 102 relations),
 > executable agent skills, and an index of 71 cached official specifications.
 > Content is MIT-licensed; third-party specification binaries are not
@@ -55,7 +55,7 @@ USBTree/
 ├── 50-枝干-无线关联/
 │   ├── 00-无线概览与USB交汇.md · 99-WirelessUSB与MA-USB历史.md
 │   └── BLE-低功耗蓝牙/        (17 篇: 架构HCI/链路层/广播/ATT-GATT/GAP/SMP/HOGP/对比/LEAudio/Mesh/经典Profile/LLCP全表/测向与信道探测/RF参数全表/A2DP参数/标准UUID全表)
-├── 60-枝干-主机侧与实现/      (9 篇 + 00-索引: 主机控制器栈/操作系统/固件栈/libusb/实战TinyUSB/实战libusb/实战Gadget与usbip/Windows驱动开发/macOS与Linux主机开发)
+├── 60-枝干-主机侧与实现/      (9 篇 + 00-索引: 主机控制器栈/操作系统/固件栈/libusb/实战TinyUSB/实战libusb/实战Gadget与usbip/Windows驱动开发/macOS与Linux主机开发；子分枝 固件开发入门/ 10 篇 + 索引)
 ├── 65-枝干-框架与API/          (12 篇 + 00-索引: 浏览器API与安全模型/WebUSB/WebHID/WebSerial与WebBluetooth/网页配置器与VIA/Node.js/libusb与hidapi/OS原生API/多语言绑定/WebUSB固件桥接/对比选型/实战七例)
 ├── 70-枝干-调试测试与安全/    (5 篇 + 00-索引: 抓包/排查手册/合规认证/USB 安全与 BadUSB/合规测试实操)
 │   └── 工具与分析仪/          (19 篇: 抓包原理/商用分析仪/PD与电气仪器/开源工具/对比选型/软件抓包/设备信息/仿真虚拟化 + 10 个实战案例)
@@ -98,6 +98,7 @@ USBTree/
 - 深入 USB3 信号与 LTSSM → [USB3x 包格式与 LTSSM](40-枝干-高速演进/04-USB3x包格式与LTSSM.md)
 - 学 LE Audio / Auracast → [LEAudio 与 LC3](50-枝干-无线关联/BLE-低功耗蓝牙/09-LEAudio与LC3.md)
 - 做仪器/示波器通信 → [USBTMC](20-枝干-设备类协议/其他设备类/08-USBTMC测试测量类.md)
+- 第一次写 USB 设备固件（架构图、流程图入门） → [固件开发入门](60-枝干-主机侧与实现/固件开发入门/00-固件开发入门索引.md)
 - 从零跑通固件/主机程序 → [实战 TinyUSB](60-枝干-主机侧与实现/05-实战-TinyUSB设备固件.md) · [实战 libusb](60-枝干-主机侧与实现/06-实战-libusb主机程序.md)
 - 查一个缩写/编码 → [术语表](90-附录/01-术语表.md) · [速查表大全](90-附录/02-速查表大全.md)
 - 用 AI 读规范/审描述符/读抓包 → [AI 时代的 USB 索引](78-AI时代的USB/00-索引.md) → [提示词模板与检查清单](78-AI时代的USB/11-提示词模板与检查清单.md)

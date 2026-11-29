@@ -100,6 +100,7 @@ const DIR_LABEL = {
   '65-枝干-框架与API': '框架与 API', '70-枝干-调试测试与安全': '调试、测试与安全', '78-AI时代的USB': 'AI 时代的 USB', '80-参考资料': '参考资料', '90-附录': '附录',
   'HID-人机接口设备': 'HID 人机接口设备', 'CDC-通信设备类': 'CDC 通信设备类', 'MSC-大容量存储': 'MSC 大容量存储',
   'Video-UVC': 'UVC 视频类', 'Audio-UAC': 'UAC 音频类', '其他设备类': '其他设备类', 'BLE-低功耗蓝牙': 'BLE 低功耗蓝牙',
+  '固件开发入门': '固件开发入门',
 };
 const dirLabel = (d) => DIR_LABEL[path.posix.basename(d)] || path.posix.basename(d).replace(/^\d\d-(树干|枝干)?-?/, '');
 
@@ -341,7 +342,8 @@ for (const pg of pages.values()) {
   const ctx = { links: [], specs: [], scope: [], prevLeaf: null };
   const isTechDoc = pg.rel.startsWith('tech-doc/');
   const body = transformBody(raw, pg.rel, ctx, { isTechDoc });
-  const level = levelOf(pg.rel, title);
+  const fl = String(fm.level ?? '').replace(/^L/i, ''); // frontmatter level: 1~4 / L1~L4 覆盖自动推断
+  const level = /^[1-4]$/.test(fl) ? +fl : levelOf(pg.rel, title);
   // 前置阅读：上一叶 + 图谱 prerequisite
   const prereqs = [];
   const pushPre = (rel) => { if (rel && pages.has(rel) && rel !== pg.rel && !prereqs.some((p) => p.rel === rel)) prereqs.push({ rel }); };
@@ -567,7 +569,7 @@ const items = {
   classes: [{ label: '总览', items: [L('分枝概览', '/20-枝干-设备类协议/'), ...filesIn('20-枝干-设备类协议').map(item)] }, ...subGroups('20-枝干-设备类协议', true)],
   power: [group('接口与供电', '30-枝干-接口与供电')],
   ble: [{ label: '无线关联', items: [L('分枝概览', '/50-枝干-无线关联/'), ...filesIn('50-枝干-无线关联').map(item)] }, ...subGroups('50-枝干-无线关联', false)],
-  platform: [group('主机侧与实现', '60-枝干-主机侧与实现'), { label: '各平台 USB 栈', items: techDoc(/\/(0[7-9]|1[0-2])-/) }, { label: '虚拟 USB', items: techDoc(/\/06-/) }],
+  platform: [group('主机侧与实现', '60-枝干-主机侧与实现'), ...subGroups('60-枝干-主机侧与实现', false), { label: '各平台 USB 栈', items: techDoc(/\/(0[7-9]|1[0-2])-/) }, { label: '虚拟 USB', items: techDoc(/\/06-/) }],
   debug: [group('调试、测试与安全', '70-枝干-调试测试与安全'),
     ...(RES.tools.dir?.startsWith('70-') ? [{ label: '工具与分析仪', items: [L(`分枝概览（${filesIn(RES.tools.dir).length} 篇）`, `/${RES.tools.dir}/`)] }] : []), { label: '可执行技能（skills）', items: [...pages.keys()].filter((r) => r.startsWith('skills/')).map((r) => ({ label: meta[r].title, link: meta[r].url })) }],
   tools: [...resItems('tools'),
