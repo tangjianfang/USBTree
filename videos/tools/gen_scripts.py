@@ -83,9 +83,11 @@ def ts(t):
 
 
 def main():
-    # videos.yaml 结构简单（每条一层键值），用正则读，免装 PyYAML
+    # videos.yaml 结构简单（每条一层键值），用正则读，免装 PyYAML。只读 videos: 段，避免 groups: 被当成视频。
     meta = {}
-    for blk in re.split(r"\n  - ", (HERE / "videos.yaml").read_text(encoding="utf-8"))[1:]:
+    text = (HERE / "videos.yaml").read_text(encoding="utf-8")
+    text = text[text.index("\nvideos:"):]
+    for blk in re.split(r"\n  - ", text)[1:]:
         kv = dict(re.findall(r"^\s*(\w+):\s*(.+)$", "id: " + blk.split(":", 1)[1], re.M))
         meta[kv["id"].strip()] = {k: v.strip() for k, v in kv.items()}
     DST.mkdir(exist_ok=True)

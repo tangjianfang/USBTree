@@ -1,0 +1,59 @@
+{
+ "id": "02-packets",
+ "title": "包、事务与数据切换",
+ "order": 2,
+ "group": "core",
+ "hook": "PID、三种事务，以及 DATA0/DATA1",
+ "source": {
+  "path": "site/public/videos/02-packets.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 135.8,
+  "audio": "aac",
+  "channels": 1
+ },
+ "layout": {
+  "pic": [
+   48,
+   447,
+   900,
+   450
+  ],
+  "sub_y": 933,
+  "crop_h": 960
+ },
+ "covers": {
+  "cover-9x16.jpg": {
+   "width": 1080,
+   "height": 1920,
+   "bytes": 108082
+  },
+  "cover-3x4.jpg": {
+   "width": 1080,
+   "height": 1440,
+   "bytes": 100067
+  }
+ },
+ "copy": {
+  "douyin": "包、事务与数据切换\n\nPID 的 4 位类型 + 4 位反码，令牌 / 数据 / 握手三类包，IN、OUT、SETUP 三种事务，以及 ACK 丢失时 DATA0/DATA1 如何防止重复数据。\n\n这是学习顺序第 2 集，共 6 集。\n\n规范出处：USB 2.0 §8.3.1 表 8-1；USB 2.0 §8.4.1–§8.4.6；USB 2.0 §8.5；USB 2.0 §8.6.1–§8.6.4\n\n配套文章：\n包格式与事务\nhttps://usbtree.gumuhub.com/10-树干-USB核心/05-包格式与事务/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#02-packets\n\n#USB #USB协议 #数据包 #事务 #嵌入式 #USBTree",
+  "channels_short": "包事务与数据切换",
+  "channels": "包、事务与数据切换\n\nPID 的 4 位类型 + 4 位反码，令牌 / 数据 / 握手三类包，IN、OUT、SETUP 三种事务，以及 ACK 丢失时 DATA0/DATA1 如何防止重复数据。\n\n这是学习顺序第 2 集，共 6 集。\n\n规范出处：USB 2.0 §8.3.1 表 8-1；USB 2.0 §8.4.1–§8.4.6；USB 2.0 §8.5；USB 2.0 §8.6.1–§8.6.4\n\n配套文章：\n包格式与事务\nhttps://usbtree.gumuhub.com/10-树干-USB核心/05-包格式与事务/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#02-packets\n\n#USB #USB协议 #数据包 #事务 #嵌入式 #USBTree",
+  "xhs_title": "包、事务与数据切换",
+  "xhs": "包、事务与数据切换\n\nPID 的 4 位类型 + 4 位反码，令牌 / 数据 / 握手三类包，IN、OUT、SETUP 三种事务，以及 ACK 丢失时 DATA0/DATA1 如何防止重复数据。\n\n这是学习顺序第 2 集，共 6 集。\n\n规范出处：USB 2.0 §8.3.1 表 8-1；USB 2.0 §8.4.1–§8.4.6；USB 2.0 §8.5；USB 2.0 §8.6.1–§8.6.4\n\n配套文章：\n包格式与事务\nhttps://usbtree.gumuhub.com/10-树干-USB核心/05-包格式与事务/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#02-packets\n\n#USB #USB协议 #数据包 #事务 #嵌入式 #USBTree",
+  "bili_title": "包、事务与数据切换｜USBTree 代码视频",
+  "bili": "包、事务与数据切换\n\nPID 的 4 位类型 + 4 位反码，令牌 / 数据 / 握手三类包，IN、OUT、SETUP 三种事务，以及 ACK 丢失时 DATA0/DATA1 如何防止重复数据。\n\n这是学习顺序第 2 集，共 6 集。\n\n规范出处：USB 2.0 §8.3.1 表 8-1；USB 2.0 §8.4.1–§8.4.6；USB 2.0 §8.5；USB 2.0 §8.6.1–§8.6.4\n\n配套文章：\n包格式与事务\nhttps://usbtree.gumuhub.com/10-树干-USB核心/05-包格式与事务/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#02-packets\n\n标签：USB，USB协议，数据包，事务，嵌入式，USBTree",
+  "bili_tags": "USB，USB协议，数据包，事务，嵌入式，USBTree",
+  "yt_title": "包、事务与数据切换｜USBTree",
+  "yt": "包、事务与数据切换\n\nPID 的 4 位类型 + 4 位反码，令牌 / 数据 / 握手三类包，IN、OUT、SETUP 三种事务，以及 ACK 丢失时 DATA0/DATA1 如何防止重复数据。\n\n这是学习顺序第 2 集，共 6 集。\n\n规范出处：USB 2.0 §8.3.1 表 8-1；USB 2.0 §8.4.1–§8.4.6；USB 2.0 §8.5；USB 2.0 §8.6.1–§8.6.4\n\n配套文章：\n包格式与事务\nhttps://usbtree.gumuhub.com/10-树干-USB核心/05-包格式与事务/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#02-packets\n\n#USB #USB协议 #数据包 #事务 #嵌入式 #USBTree #Shorts"
+ },
+ "vertical": {
+  "path": "videos/publish/02-packets/vertical.mp4",
+  "width": 1080,
+  "height": 1920,
+  "duration": 135.733,
+  "audio": "aac",
+  "channels": 1,
+  "sample_rate": "48000",
+  "bytes": 3712485
+ }
+}

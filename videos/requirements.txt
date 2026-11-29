@@ -1,2 +1,3 @@
 manim>=0.18,<0.23
 edge-tts>=7.0   # 中文旁白（videos.yaml voice.engine=edge-tts）
+pillow>=10      # videos/publish.sh 的封面与竖版底图（也可用 apt install python3-pil）

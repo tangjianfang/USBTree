@@ -34,7 +34,9 @@ const pathsCfg = YAML.parse(fs.readFileSync(path.join(SITE, 'data/paths.yaml'), 
 const sheetsCfg = YAML.parse(fs.readFileSync(path.join(SITE, 'data/cheatsheets.yaml'), 'utf8'));
 // 代码视频：清单在 videos/videos.yaml，渲染产物（mp4/png/vtt/manifest.json）在 site/public/videos/（入库）
 const VIDEO_PUB = path.join(SITE, 'public/videos');
-const videosCfg = exists('videos/videos.yaml') ? YAML.parse(read('videos/videos.yaml')).videos || [] : [];
+const videosDoc = exists('videos/videos.yaml') ? YAML.parse(read('videos/videos.yaml')) : {};
+const videosCfg = videosDoc.videos || [];
+const videoGroupsCfg = videosDoc.groups || [];
 const videoManifest = fs.existsSync(path.join(VIDEO_PUB, 'manifest.json')) ? JSON.parse(fs.readFileSync(path.join(VIDEO_PUB, 'manifest.json'), 'utf8')) : {};
 const VIDEOS = videosCfg.filter((v) => {
   const ok = fs.existsSync(path.join(VIDEO_PUB, `${v.id}.mp4`));
@@ -365,13 +367,15 @@ for (const pg of pages.values()) {
 const escA = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function videoFigure(v, { heading = true } = {}) {
   // 字幕已烧录在画面里，不再挂 track 字幕轨（iOS Safari 等会再叠一层字幕）；字幕全文见 /videos/
-  const meta = [v.duration ? mmss(v.duration) : '', '中文旁白', v.bytes ? `${(v.bytes / 1048576).toFixed(1)} MB` : ''].filter(Boolean).join(' · ');
+  const metaBits = [v.order ? `第 ${v.order} 集` : '', v.duration ? mmss(v.duration) : '', '中文旁白', v.bytes ? `${(v.bytes / 1048576).toFixed(1)} MB` : ''].filter(Boolean).join(' · ');
+  const series = `<a href="/videos/#${v.id}">${v.order ? `系列第 ${v.order} 集` : '全部代码视频'}</a>`;
+  const script = v.script ? `<a href="${GH}/blob/main/videos/${v.script}">旁白稿</a>` : '';
   return `<figure class="ut-video" id="video-${v.id}">\n` +
     `<div class="ut-video-frame"><video controls preload="none" playsinline width="1280" height="720" poster="/videos/${v.id}.png" aria-label="${escA(v.title)}（代码动画讲解）">` +
     `<source src="/videos/${v.id}.mp4" type="video/mp4"></video></div>\n` +
-    `<figcaption>${heading ? `<span class="ut-video-title">🎬 代码视频：${escA(v.title)}</span>` : ''}<span class="ut-video-meta">${meta}</span>` +
+    `<figcaption>${heading ? `<span class="ut-video-title">🎬 代码视频：${escA(v.title)}</span>` : ''}<span class="ut-video-meta">${metaBits}</span>` +
     `<span class="ut-video-sum">${escA(v.summary)}</span>` +
-    `<span class="ut-video-links"><a href="/videos/#${v.id}">全部代码视频</a><a href="/videos/${v.id}.mp4" download>下载 MP4</a><a href="${GH}/blob/main/videos/scenes/${v.scene}">动画源码</a></span></figcaption>\n</figure>`;
+    `<span class="ut-video-links">${series}<a href="/videos/${v.id}.mp4" download>下载 MP4</a><a href="${GH}/blob/main/videos/scenes/${v.scene}">动画源码</a>${script}</span></figcaption>\n</figure>`;
 }
 for (const v of VIDEOS) for (const rel of v.pages || []) {
   const pg = pages.get(rel);
@@ -509,21 +513,47 @@ for (const s of sheetsCfg.sheets) {
   writeDoc(`reference/cheatsheets/${s.id}`, { title: s.title, description: s.description, slug: `reference/cheatsheets/${s.id}`, topic: 'reference', wide: true, level: 2 }, body);
   sheetList.push({ id: s.id, title: s.title, desc: s.description, url: `/reference/cheatsheets/${s.id}/` });
 }
+const videosByOrder = [...VIDEOS].sort((a, b) => (a.order || 999) - (b.order || 999) || String(a.id).localeCompare(String(b.id)));
+const videoGroupMeta = Object.fromEntries(videoGroupsCfg.map((g) => [g.id, g]));
 {
-  // 代码视频索引页
-  let body = `用 [Manim](https://www.manim.community/) 写成的代码动画：每个场景都是一份 Python 源码（[videos/](${GH}/tree/main/videos)），画面里的数值与时序都按官方规范核对，片尾列出章节号。每个视频都配有中文旁白，字幕已烧录在画面里；视频不自动播放，点开才加载。下方可展开每个视频的字幕全文。\n\n`;
-  body += `<div class="ut-video-grid">\n`;
-  for (const v of VIDEOS) {
-    const vtt = fs.readFileSync(path.join(VIDEO_PUB, `${v.id}.vtt`), 'utf8');
-    const lines = vtt.split(/\r?\n/).filter((l) => l && !/^(WEBVTT|NOTE|\d+$|\d\d:\d\d)/.test(l));
-    const pagesLinks = (v.pages || []).filter((r) => meta[r]).map((r) => `<a href="${meta[r].url}">${escA(meta[r].title)}</a>`).join('、');
-    body += `<section class="ut-video-item"><h2 id="${v.id}">${escA(v.title)}</h2>\n${videoFigure(v, { heading: false })}\n` +
-      `<p class="ut-video-rel">配套阅读：${pagesLinks}</p>\n` +
-      `<p class="ut-video-spec">规范出处：${(v.specs || []).map(escA).join('；')}</p>\n` +
-      `<details><summary>字幕全文</summary><ol>${lines.map((l) => `<li>${escA(l)}</li>`).join('')}</ol></details></section>\n`;
+  // 代码视频索引页：只列出已经渲染的成片，按学习顺序和主题分组
+  const listed = videosByOrder.slice(0, 8).map((v) => v.title).join('、');
+  const more = videosByOrder.length > 8 ? `等 ${videosByOrder.length} 集` : '';
+  let body = `用 [Manim](https://www.manim.community/) 写成的代码动画：每个场景都是一份 Python 源码（[videos/](${GH}/tree/main/videos)），画面里的数值与时序都按官方规范核对，片尾列出章节号。每个视频都配有中文旁白，字幕已烧录在画面里；视频不自动播放，点开才加载。下面先按学习顺序排，再按主题把播放器、配套文章和动画源码放在一起。\n\n`;
+  body += `## 学习顺序\n\n<ol class="ut-video-path">\n`;
+  for (const v of videosByOrder) {
+    const g = videoGroupMeta[v.group];
+    body += `<li><a href="#${v.id}"><span class="ut-vp-n">${String(v.order || 0).padStart(2, '0')}</span><span class="ut-vp-t">${escA(v.title)}</span><span class="ut-vp-d">${v.duration ? mmss(v.duration) : ''}</span><span class="ut-vp-g">${escA(g?.title || '')}</span></a></li>\n`;
   }
-  body += `</div>\n\n## 自己渲染\n\n源码与旁白稿在仓库 [videos/](${GH}/tree/main/videos)：\`pip install -r videos/requirements.txt\` 后运行 \`videos/render.sh\`，产物写到 \`site/public/videos/\`。详见 [videos/README.md](${GH}/blob/main/videos/README.md)。\n`;
-  if (VIDEOS.length) writeDoc('videos', { title: '代码视频讲解', description: `${VIDEOS.length} 个用代码生成的动画讲解：枚举、包与事务、传输调度、HID 报告描述符、Type-C/PD、NRZI 位填充。`, slug: 'videos', topic: 'guide', tableOfContents: false }, body);
+  body += `</ol>\n\n`;
+  const grouped = new Map(videoGroupsCfg.map((g) => [g.id, []]));
+  for (const v of videosByOrder) {
+    if (!grouped.has(v.group)) grouped.set(v.group || '_other', []);
+    grouped.get(v.group || '_other').push(v);
+  }
+  for (const [gid, list] of grouped) {
+    if (!list.length) continue;
+    const g = videoGroupMeta[gid] || { title: '其他', blurb: '' };
+    body += `<section class="ut-video-group"><h2>${escA(g.title)}</h2>\n`;
+    if (g.blurb) body += `<p class="ut-video-blurb">${escA(g.blurb)}</p>\n`;
+    for (const v of list) {
+      const vtt = fs.readFileSync(path.join(VIDEO_PUB, `${v.id}.vtt`), 'utf8');
+      const lines = vtt.split(/\r?\n/).filter((l) => l && !/^(WEBVTT|NOTE|\d+$|\d\d:\d\d)/.test(l));
+      const pagesLinks = (v.pages || []).filter((r) => meta[r]).map((r) => `<a href="${meta[r].url}">${escA(meta[r].title)}</a>`).join('、');
+      const scene = `${GH}/blob/main/videos/scenes/${v.scene}`;
+      const script = v.script ? `${GH}/blob/main/videos/${v.script}` : '';
+      body += `<section class="ut-video-item"><h3 id="${v.id}">${escA(v.title)}</h3>\n` +
+        `<p class="ut-video-kicker"><span>学习顺序 ${String(v.order || 0).padStart(2, '0')}</span><span>${escA(g.title)}</span>${v.duration ? `<span>${mmss(v.duration)}</span>` : ''}</p>\n` +
+        `${videoFigure(v, { heading: false })}\n` +
+        `<p class="ut-video-rel"><b>配套文章</b> ${pagesLinks || '—'}</p>\n` +
+        `<p class="ut-video-rel"><b>动画源码</b> <a href="${scene}">videos/scenes/${escA(v.scene)}</a>${script ? ` · <a href="${script}">旁白稿</a>` : ''}</p>\n` +
+        `<p class="ut-video-spec">规范出处：${(v.specs || []).map(escA).join('；')}</p>\n` +
+        `<details><summary>字幕全文</summary><ol>${lines.map((l) => `<li>${escA(l)}</li>`).join('')}</ol></details></section>\n`;
+    }
+    body += `</section>\n`;
+  }
+  body += `\n## 自己渲染\n\n源码与旁白稿在仓库 [videos/](${GH}/tree/main/videos)：\`pip install -r videos/requirements.txt\` 后运行 \`videos/render.sh\`。16:9 成品写到 \`site/public/videos/\`。同一条命令会顺手生成短视频发布包（竖版 MP4、封面和可粘贴文案），放在仓库 \`videos/publish/\`，不放进站点静态资源。详见 [videos/README.md](${GH}/blob/main/videos/README.md)。\n`;
+  if (VIDEOS.length) writeDoc('videos', { title: '代码视频讲解', description: `${VIDEOS.length} 个代码动画，按主题与学习顺序编排：${listed}${more}。`, slug: 'videos', topic: 'guide', tableOfContents: false }, body);
 }
 writeDoc('reference/cheatsheets', { title: '速查卡', description: '开发时随手查：协议字段、请求码、类代码、PD 定时器、BLE 操作码。', slug: 'reference/cheatsheets', topic: 'reference', tableOfContents: false },
   `开发时随手查的表格合集。每张卡都从正文按章节原样摘取，与正文保持同步。\n\n<div class="doc-grid">\n${sheetList.map((s) => `<a class="doc-card" href="${s.url}"><span class="doc-card-title">${esc(s.title)}</span><span class="doc-card-desc">${esc(s.desc)}</span></a>`).join('\n')}\n<a class="doc-card" href="${meta['90-附录/02-速查表大全.md'].url}"><span class="doc-card-title">开发者速查表大全（完整版）</span><span class="doc-card-desc">所有速查表在一页，适合打印或 Ctrl+F。</span></a>\n<a class="doc-card" href="${meta['90-附录/03-时序参数全表.md'].url}"><span class="doc-card-title">时序参数全表</span><span class="doc-card-desc">USB 2.0 / Type-C / PD / BLE 的时序参数与出处。</span></a>\n</div>\n`);
@@ -611,7 +641,17 @@ fs.writeFileSync(path.join(GEN, 'site-data.json'), JSON.stringify({
   stats: { pages: contentRels.length, techdoc: [...pages.keys()].filter((r) => /^tech-doc\/\d\d-/.test(r)).length, entities: ent.length, relations: relsAll.length,
     specs: SPEC_LIST.length, labs: labsCfg.labs.length, cheatsheets: sheetList.length, tools: toolsHub?.stats.total || 0 },
   stages, recent, cheatsheets: sheetList, labsCommit: labsCfg.commit,
-  videos: VIDEOS.map((v) => ({ id: v.id, title: v.title, duration: mmss(v.duration), summary: v.summary })),
+  videos: videosByOrder.map((v) => {
+    const rel = (v.pages || []).find((r) => meta[r]);
+    const g = videoGroupMeta[v.group] || {};
+    const gi = videoGroupsCfg.findIndex((x) => x.id === v.group);
+    return {
+      id: v.id, title: v.title, duration: mmss(v.duration), summary: v.summary,
+      order: v.order || 0, group: v.group || '', groupOrder: gi < 0 ? 999 : gi, groupTitle: g.title || '其他', groupBlurb: g.blurb || '',
+      articleTitle: rel ? meta[rel].title : '', articleUrl: rel ? meta[rel].url : '',
+      sceneUrl: `${GH}/blob/main/videos/scenes/${v.scene}`,
+    };
+  }),
   topics: TOPICS.map((t) => ({ ...t, count: [...pages.keys()].filter((r) => meta[r].topic === t.id).length })),
 }, null, 1));
 
