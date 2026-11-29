@@ -1,0 +1,280 @@
+# 题库 · 调试 · 测试 · 工具 与 AI（字段说明见 foundation.yaml 文件头）
+# 「分析仪实战案例」模块的题，出处优先引用概念页（案例页仍在补全，见 see 字段指向的案例原文）。
+questions:
+  # dbg-tools
+  - id: tool-001
+    m: dbg-tools
+    type: single
+    q: usbmon / USBPcap 这类软件抓包看到的是什么？
+    options: [URB 级事件（submit / complete），不是线级原始包, 总线上的每一个 token/data/handshake 包, 电气波形, PD 消息]
+    answer: 0
+    explain: NAK 与重试通常被驱动聚合；需要线级细节（NAK、Chirp、SOF 等）要用硬件分析仪。
+    src: 70-枝干-调试测试与安全/01-协议分析仪与抓包.md
+    ev: usbmon 看到的是 **URB 级事件**（submit / complete 两条记录），不是线级原始包
+  - id: tool-002
+    m: dbg-tools
+    type: single
+    q: 观测 USB 问题的纪律是？
+    options: [先软件后硬件, 先买最贵的分析仪, 先换线再说, 只看日志不抓包]
+    answer: 0
+    explain: 观察手段按成本与信息量递增分三层；绝大多数枚举/驱动问题软件抓包就能定位。
+    src: 70-枝干-调试测试与安全/01-协议分析仪与抓包.md
+    ev: '**先软件后硬件**是纪律'
+  - id: tool-003
+    m: dbg-tools
+    type: multi
+    q: 软件层抓包（usbmon / USBPcap）**看不到**哪些内容？
+    options: [电气层, 真实的 NAK/重试细节, 总线物理异常, 描述符内容]
+    answer: [0, 1, 2]
+    explain: 软件层能看到主机侧事务序列、描述符、URB 状态与数据载荷，看不到电气层与被聚合的 NAK/重试。
+    src: 70-枝干-调试测试与安全/01-协议分析仪与抓包.md
+    ev: 电气层、真实的 NAK/重试细节（部分被驱动聚合）、总线物理异常
+  - id: tool-004
+    m: dbg-tools
+    type: fill
+    q: 'Wireshark 中 `usb.src == 1.5.1` 表示来源为总线 1、设备 ___、端点 1。'
+    answer: ['5']
+    explain: 地址格式为 总线.设备.端点，主机侧表示为 host。
+    src: 70-枝干-调试测试与安全/01-协议分析仪与抓包.md
+    ev: '| `usb.src == 1.5.1` | 来源=总线1 设备5 端点1'
+  - id: tool-005
+    m: dbg-tools
+    type: tf
+    q: macOS 有原生的系统级 USB 抓包接口，无需任何系统设置。
+    answer: false
+    explain: 跨平台对照表中 macOS 抓包一栏为「无原生」；据 Wireshark Wiki，XHC20 接口抓包在 Catalina 起需要关闭 SIP，生产机上基本不可行。
+    src: 60-枝干-主机侧与实现/02-操作系统USB支持.md
+    ev: '| 抓包 | USBPcap | usbmon | 无原生（见 70/01） |'
+  # dbg-enum
+  - id: denum-001
+    m: dbg-enum
+    type: single
+    q: 设备插上完全无反应（无提示音、无新设备），首先该排查什么？
+    options: [线缆是否是只有 2 芯的纯充电线, 驱动版本, 描述符字符串, 报告描述符]
+    answer: 0
+    explain: 症状 A 的首要分支：纯充电线没有 D+/D- 对；换一根确定带数据芯的线并用万用表测通断。
+    src: 70-枝干-调试测试与安全/02-枚举失败排查手册.md
+    ev: 市售大量"充电线"只有 2 芯
+  - id: denum-002
+    m: dbg-enum
+    type: single
+    q: 手工增删描述符后忘改 bLength，会导致？
+    options: [主机解析错位，后续描述符全乱, 只影响字符串显示, 设备回落全速, 没有影响]
+    answer: 0
+    explain: bLength 与实体不符时主机解析错位，后续描述符全乱，常拒绝整个配置。
+    src: 70-枝干-调试测试与安全/02-枚举失败排查手册.md
+    ev: 手工增删描述符后首字节忘改 → 主机解析错位，后续描述符全乱
+  - id: denum-003
+    m: dbg-enum
+    type: tf
+    q: 高速设备回落全速是一种错误，设备将无法工作。
+    answer: false
+    explain: 回落全速不是错误，功能仍可用；只有带宽敏感场景（摄像头、U 盘速度）才暴露。
+    src: 70-枝干-调试测试与安全/02-枚举失败排查手册.md
+    ev: 回落全速**不是错误**，功能仍可用
+  - id: denum-004
+    m: dbg-enum
+    type: single
+    q: OTG_HS 外接 ULPI PHY 缺少 60 MHz 时钟时，常见现象是？
+    options: [静默回落全速, 设备完全不枚举, 代码 43, 蓝屏]
+    answer: 0
+    explain: HS PHY 未供电/时钟缺失会静默回落全速，需查 PHY 电源、时钟与 ULPI 寄存器读回。
+    src: 70-枝干-调试测试与安全/02-枚举失败排查手册.md
+    ev: 外接 ULPI PHY 缺 60MHz 时钟 → 静默回落
+  - id: denum-005
+    m: dbg-enum
+    type: single
+    q: BadUSB（2014，Black Hat）证明了什么？
+    options: [可对 U 盘主控重编程固件，主机只看描述符无法分辨, USB 线缆会泄露电磁信号, USB 3.0 加密可被破解, Type-C 会烧毁设备]
+    answer: 0
+    explain: 协议本身不验证设备固件，枚举只回答「你是什么」，从不回答「你真的按你说的固件在跑吗」。
+    src: 70-枝干-调试测试与安全/04-USB安全与BadUSB.md
+    ev: 证明可对 U 盘主控（如 Phison 群联 PS2251 系列）**重编程固件
+  - id: denum-006
+    m: dbg-enum
+    type: single
+    q: 防御 HID 注入（伪装键盘）的对策是？
+    options: [设备白名单、HID 数量/类型管控, 换更快的 U 盘, 关闭 USB 3.0, 禁用蓝牙]
+    answer: 0
+    explain: HID 注入伪装键盘/鼠标免鉴权注入击键（Rubber Ducky、Bash Bunny），对策是设备白名单与 HID 数量/类型管控。
+    src: 70-枝干-调试测试与安全/04-USB安全与BadUSB.md
+    ev: 设备白名单、HID 数量/类型管控
+  # dbg-cases（出处取概念页，see 指向案例原文）
+  - id: case-001
+    m: dbg-cases
+    type: single
+    q: 鼠标要达到 8000 Hz 回报率，端点需要怎样配置？
+    options: [高速 + 中断端点 bInterval=1（125 µs）, 全速 + bInterval=1, 全速 + 同步端点, 高速 + bInterval=8]
+    answer: 0
+    explain: HS 中断周期 2^(bInterval−1)×125 µs，bInterval=1 → 125 µs = 8000 次/秒；全速上限 1000 Hz。
+    src: 90-附录/02-速查表大全.md
+    ev: bInterval=1 → 125µs（8000 次/秒）
+    see: 70-枝干-调试测试与安全/工具与分析仪/12-案例-8000Hz鼠标回报率与抖动.md
+  - id: case-002
+    m: dbg-cases
+    type: single
+    q: 主机按什么判断控制传输数据阶段已结束？
+    options: [收到短于 bMaxPacketSize0 的短包（或达到 wLength）, 收到 STALL, 收到 SOF, 收到 NYET]
+    answer: 0
+    explain: bMaxPacketSize0 声明与 EP0 实际 FIFO 不一致时，主机会把截断的包当成短包提前结束，导致描述符读不全。
+    src: 10-树干-USB核心/08-枚举流程与标准请求.md
+    ev: 大端点 0 包长按 bMaxPacketSize0 分包发送长描述符
+    see: 70-枝干-调试测试与安全/工具与分析仪/10-案例-枚举失败与bMaxPacketSize0.md
+  - id: case-003
+    m: dbg-cases
+    type: single
+    q: 抓包看到 PD 协商反复出现 Hard Reset、VBUS 周期性掉到 0 V 再回 5 V，Hard Reset 的本质是什么？
+    options: [协议僵死时的兜底：VBUS 掉到 vSafe0V 再回 5 V, 正常的电压档位切换, Type-C 方向翻转, BC 1.2 检测]
+    answer: 0
+    explain: Hard Reset 会让设备可能重启充电会话；若每轮都回到同一个卡点（例如 Sink 的 Request 发得太晚），就会形成 Hard Reset 循环，要在 PD 分析仪里对照消息时间戳查是哪一步超时。
+    src: 30-枝干-接口与供电/04-USBPD协议.md
+    ev: '**Hard Reset**：协议僵死时的兜底——VBUS 掉到 vSafe0V 再回 5 V'
+    see: 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md
+  - id: case-004
+    m: dbg-cases
+    type: single
+    q: 设备在总线空闲多久后才可以发起远程唤醒（TWTRSM）？
+    options: [5 ms, 3 ms, 1 ms, 20 ms]
+    answer: 0
+    explain: 挂起满 5 ms 才可唤醒；设备驱动唤醒 K 持续 1~15 ms（TDRSMUP）。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| 远程唤醒前须持续 Idle（TWTRSM） | 5 |'
+    see: 70-枝干-调试测试与安全/工具与分析仪/18-案例-选择性挂起与LPM唤醒.md
+  - id: case-005
+    m: dbg-cases
+    type: single
+    q: 软件抓包能否看到 Resume K 的时长与 LPM 令牌？
+    options: [不能，需要 USB 2.0 硬件分析仪, 能，usbmon 全部记录, 能，但要开 debugfs, 只有 Windows 能]
+    answer: 0
+    explain: 这些事件由主机控制器硬件或 PHY 自主完成，根本不产生 URB。
+    src: 70-枝干-调试测试与安全/01-协议分析仪与抓包.md
+    ev: 电气层、真实的 NAK/重试细节（部分被驱动聚合）、总线物理异常
+    see: 70-枝干-调试测试与安全/工具与分析仪/18-案例-选择性挂起与LPM唤醒.md
+  - id: case-006
+    m: dbg-cases
+    type: single
+    q: 高速中断设备某些微帧没准备好数据而回 NAK，会造成什么现象？
+    options: [轮询间隔从 125 µs 变成 250 µs，表现为抖动, 设备掉线, 回落全速, 主机发 STALL]
+    answer: 0
+    explain: NAK 不是错误，主机下个周期再来；数据未就绪的微帧会把实际间隔拉长。
+    src: 10-树干-USB核心/05-包格式与事务.md
+    ev: 'NAK (主机稍后重试, 不占用错误计数)'
+    see: 70-枝干-调试测试与安全/工具与分析仪/12-案例-8000Hz鼠标回报率与抖动.md
+  # dbg-compliance
+  - id: comp-001
+    m: dbg-compliance
+    type: single
+    q: 线缆/连接器认证需要提交 VIF 来获得什么？
+    options: [TID, VID, PID, Logo 证书编号]
+    answer: 0
+    explain: 线缆/连接器认证覆盖电气、机械与 eMarker 数据，需提交 VIF 获得 TID。
+    src: 70-枝干-调试测试与安全/03-USB-IF合规认证.md
+    ev: 需提交 VIF 获得 TID
+  - id: comp-002
+    m: dbg-compliance
+    type: single
+    q: 不想缴年费的小团队常见的认证路径是？
+    options: [先以 Adopters（采纳者协议，免费）身份做产品认证, 必须先成为正式会员, 直接打 Logo, 只做 WHQL]
+    answer: 0
+    explain: Adopters Agreement 免费，可参加合规测试并在 Integrator's List 列名；需要影响规范时再升级会员。
+    src: 70-枝干-调试测试与安全/03-USB-IF合规认证.md
+    ev: 小型团队常见路径：先以 Adopters 身份做产品认证
+  - id: comp-003
+    m: dbg-compliance
+    type: single
+    q: USB-IF 用于对采集波形做模板/幅度/抖动自动判定的分析软件是？
+    options: [USBET, USB20CV, Wireshark, HSETT]
+    answer: 0
+    explain: USBET 区分 near-end / far-end 设置对眼图等进行自动判定。
+    src: 70-枝干-调试测试与安全/05-合规测试实操.md
+    ev: '**USBET**（USB-IF）'
+  - id: comp-004
+    m: dbg-compliance
+    type: tf
+    q: 打「兼容 Windows」徽标走 WHQL，打 USB Logo 走 USB-IF，两者常在同一次送测中规划。
+    answer: true
+    explain: 两套认证体系独立，但实务上常一起规划。
+    src: 70-枝干-调试测试与安全/03-USB-IF合规认证.md
+    ev: 需要打"兼容 Windows"徽标 → 走 WHQL；需要打 USB Logo → 走 USB-IF
+  - id: comp-005
+    m: dbg-compliance
+    type: single
+    q: 高速眼图测试时，主机让 DUT 进入哪个测试模式发重复测试包？
+    options: [Test_Packet（04H）, Test_J（01H）, Test_SE0_NAK（03H）, Test_Force_Enable（05H）]
+    answer: 0
+    explain: HSET 触发 Test_Packet → 隔离 DUT（保持总线供电）→ 示波器采集 → USBET 判眼图、抖动、边沿。
+    src: 70-枝干-调试测试与安全/05-合规测试实操.md
+    ev: '| Test_Packet | 04H | HSET 触发'
+  - id: comp-006
+    m: dbg-compliance
+    type: single
+    q: 高速眼图/边沿测量对示波器带宽的底线是？
+    options: [≥2.5 GHz，50 Ω 输入, ≥100 MHz, ≥500 MHz，1 MΩ 输入, ≥20 GHz]
+    answer: 0
+    explain: 2.5 GHz 是高速眼图测量底线；SS/SSP/USB4 需要更高带宽与专用接收机。
+    src: 70-枝干-调试测试与安全/05-合规测试实操.md
+    ev: 带宽 ≥2.5 GHz，50 Ω 输入
+  # ai-usb
+  - id: ai-001
+    m: ai-usb
+    type: single
+    q: 给规范做 RAG 时，可检索资料分层中的「最终裁判」是？
+    options: [L0 规范原文（带章节号/表号/页码）, 网上博客, 模型自身知识, 论坛问答]
+    answer: 0
+    explain: 先定裁判再谈检索：规范原文是最终裁判，检索时按层回退。
+    src: 78-AI时代的USB/01-用AI读USB规范-RAG与幻觉陷阱.md
+    ev: '| L0 | 规范原文（PDF 提取文本，带章节号/表号/页码）'
+  - id: ai-002
+    m: ai-usb
+    type: single
+    q: 为什么 bMaxPacketSize0、bInterval 这类字段容易让大模型产生幻觉？
+    options: [同名字段跨版本语义不同（字节数 vs 指数）, 它们没有文档, 它们是厂商私有字段, 它们只在 USB4 中存在]
+    answer: 0
+    explain: bMaxPacketSize0 在 USB 2.0 是字节数、在 SuperSpeed 是指数；bInterval 在全速中断是毫秒数、在高速是 2 的指数。
+    src: 78-AI时代的USB/01-用AI读USB规范-RAG与幻觉陷阱.md
+    ev: 同名字段跨版本语义不同
+  - id: ai-003
+    m: ai-usb
+    type: single
+    q: 用 AI 生成 HID 报告描述符后，正确的复核方式是？
+    options: [用与生成方无关的独立解析器（如 hidrd-convert）把字节翻译回来再对比, 让同一个模型解释它写的字节, 直接烧录试试, 只看格式是否美观]
+    answer: 0
+    explain: 让同一个模型解释它自己写的字节，等于让考生自己批卷。
+    src: 78-AI时代的USB/02-AI生成与审查描述符.md
+    ev: 让同一个模型解释它自己写的字节，等于让考生自己批卷
+  - id: ai-004
+    m: ai-usb
+    type: single
+    q: 让模型分析抓包时，推荐的做法是？
+    options: [用 tshark 导出固定字段的 CSV，先在本地过滤截断, 直接上传完整 pcapng, 截图给模型看, 把十六进制全部粘进对话]
+    answer: 0
+    explain: pcapng 是二进制、体积大且大部分是重复轮询；先导表过滤再交给模型。
+    src: 78-AI时代的USB/03-AI辅助抓包分析与MCP工具.md
+    ev: 用 `tshark` 导出固定字段的 CSV，先在本地过滤和截断
+  - id: ai-005
+    m: ai-usb
+    type: single
+    q: Agent 硬件在环测试按可逆性分级，哪一级可以自动执行？
+    options: [L0 只读（列设备、读描述符缓存、抓包、读日志）, 刷写固件, 切断电源, 修改 eFuse]
+    answer: 0
+    explain: 软件出错可以 git revert，设备刷坏了只能拆板子——只读操作可自动执行，但仍需输出截断与路径白名单。
+    src: 78-AI时代的USB/05-Agent硬件在环测试与安全护栏.md
+    ev: '| L0 只读 | 列设备、读描述符缓存、抓包、读日志 | 是 |'
+  - id: ai-006
+    m: ai-usb
+    type: single
+    q: USB 2.0 高速高带宽同步端点的最大有效载荷带宽约为？
+    options: [196.608 Mbit/s, 480 Mbit/s, 8.184 Mbit/s, 1 Gbit/s]
+    answer: 0
+    explain: 3 × 1024 B × 8000 微帧 × 8 = 196.608 Mbit/s；全速同步 1023 B/帧 = 8.184 Mbit/s。
+    src: 78-AI时代的USB/07-UVC与UAC喂给模型-带宽与延迟计算.md
+    ev: 3,072 B/微帧 = **196.608 Mbit/s**
+  - id: ai-007
+    m: ai-usb
+    type: single
+    q: YUY2（4:2:2）每像素多少 bit？
+    options: ['16', '12', '24', '8']
+    answer: 0
+    explain: 未压缩数据率 = 宽 × 高 × 每像素位数 × 帧率；YUY2 16 bit，NV12 12 bit。
+    src: 78-AI时代的USB/07-UVC与UAC喂给模型-带宽与延迟计算.md
+    ev: YUY2（4:2:2）每像素 16 bit，NV12（4:2:0）每像素 12 bit

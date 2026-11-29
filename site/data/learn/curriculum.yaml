@@ -1,0 +1,291 @@
+# USBTree 学习中心 · 课程体系（单一数据源）
+# 层次：分类 category → 阶段 stage（1 入门 / 2 基础 / 3 进阶 / 4 专家，与站内文档 L1–L4 同口径）
+#       → 模块 module（一个可练习、可评星的知识单元）→ 课 lesson（仓库内现有文章，写仓库相对路径）
+# 学习路径 track：按顺序串起若干模块；模块之间的前置关系写在 module.prereqs（全局有效，路径视图据此判定锁定/推荐）。
+# 题库 quiz/*.yaml 与记忆卡 cards.yaml 用 module id 归属；校验：tools/check_learn.py（validate.sh 第 12 项）与 site/scripts/prepare-learn.mjs。
+stages:
+  1: { label: 入门, desc: 建立全局地图，知道名词和边界 }
+  2: { label: 基础, desc: 能逐字段读懂协议数据，写出最小可用实现 }
+  3: { label: 进阶, desc: 能定位真实问题，权衡方案与平台差异 }
+  4: { label: 专家, desc: 能对照规范表号核对每个数值 }
+
+categories:
+  - { id: foundation, label: 协议基础, icon: list-format, desc: 版本代际、物理层、包与事务、四种传输、描述符、枚举、集线器与电源管理 }
+  - { id: classes, label: 设备类, icon: puzzle, desc: HID、CDC、MSC、UVC、UAC、DFU 等标准设备类 }
+  - { id: interface, label: 接口 · 供电 · 高速, icon: sun, desc: Type-C、BC 1.2、USB PD、USB 3.x LTSSM、USB4 隧道 }
+  - { id: wireless, label: 无线 BLE, icon: comment-alt, desc: 链路层、广播与连接、ATT/GATT、SMP 配对、HOGP、LLCP }
+  - { id: implement, label: 实现与开发, icon: laptop, desc: 主机控制器与各平台驱动栈、设备端固件、浏览器与原生框架 }
+  - { id: debug, label: 调试 · 测试 · 工具, icon: magnifier, desc: 抓包观测分层、枚举排障、实战案例、合规测试与安全 }
+  - { id: frontier, label: AI 与规范精读, icon: star, desc: 用 AI 读规范、审描述符、读抓包；时序参数逐表核对 }
+
+modules:
+  # ── 协议基础 ──
+  - id: core-map
+    category: foundation
+    stage: 1
+    title: USB 全局地图
+    goal: 说清版本代际、速度命名、分层模型与拓扑上限
+    lessons: [00-知识树总图.md, 10-树干-USB核心/01-概述与版本演进.md, 10-树干-USB核心/02-体系架构与分层模型.md, 30-枝干-接口与供电/01-接口形态演进.md, 40-枝干-高速演进/03-各版本对比速查.md]
+    prereqs: []
+  - id: core-phy
+    category: foundation
+    stage: 2
+    title: 物理层与信号编码
+    goal: 上拉电阻测速、NRZI 与位填充、SYNC/EOP
+    lessons: [10-树干-USB核心/03-物理层与电气特性.md, 10-树干-USB核心/04-信号编码与比特流.md]
+    prereqs: [core-map]
+  - id: core-packet
+    category: foundation
+    stage: 2
+    title: 包格式与事务
+    goal: 背熟 PID 分组，读懂令牌/数据/握手包与 DATA0/1 翻转
+    lessons: [10-树干-USB核心/05-包格式与事务.md]
+    prereqs: [core-phy]
+  - id: core-transfer
+    category: foundation
+    stage: 2
+    title: 四种传输与带宽
+    goal: 按可靠性、时延、带宽选传输类型；会算 bInterval 与周期预算
+    lessons: [10-树干-USB核心/06-四种传输类型.md, 10-树干-USB核心/13-总线带宽与调度计算.md]
+    prereqs: [core-packet]
+  - id: core-desc
+    category: foundation
+    stage: 2
+    title: 描述符
+    goal: 逐字段读懂设备/配置/接口/端点描述符与 IAD、BOS
+    lessons: [10-树干-USB核心/07-描述符详解.md, 90-附录/02-速查表大全.md]
+    prereqs: [core-map]
+  - id: core-enum
+    category: foundation
+    stage: 2
+    title: 枚举与标准请求
+    goal: 8 字节 Setup 包、11 个标准请求、枚举时序与时限
+    lessons: [10-树干-USB核心/08-枚举流程与标准请求.md, tech-doc/01-usb2-ch9-control.md]
+    prereqs: [core-desc, core-packet]
+  - id: core-hub-power
+    category: foundation
+    stage: 2
+    title: 集线器、电源管理与错误处理
+    goal: 端口状态变更、TT 分裂事务、挂起/远程唤醒/LPM、Babble 与重试
+    lessons: [10-树干-USB核心/09-集线器与连接管理.md, 10-树干-USB核心/10-电源管理与挂起唤醒.md, 10-树干-USB核心/11-错误处理与可靠性.md]
+    prereqs: [core-enum]
+  - id: core-timing
+    category: foundation
+    stage: 4
+    title: 时序参数与 TestMode
+    goal: 复位/Chirp/挂起/恢复/事务超时逐项对表；TestMode 选择器
+    lessons: [90-附录/03-时序参数全表.md, 10-树干-USB核心/12-TestMode与调试模式.md]
+    prereqs: [core-hub-power]
+  # ── 设备类 ──
+  - id: cls-overview
+    category: classes
+    stage: 1
+    title: 设备类总览
+    goal: 知道类代码在哪一级声明、各类用哪种传输
+    lessons: [20-枝干-设备类协议/00-设备类索引.md]
+    prereqs: [core-desc]
+  - id: cls-hid
+    category: classes
+    stage: 2
+    title: HID 基础
+    goal: HID 描述符、报告描述符 Item 编码、Usage 与集合、类请求
+    lessons: [20-枝干-设备类协议/HID-人机接口设备/00-HID概述与定位.md, 20-枝干-设备类协议/HID-人机接口设备/01-HID描述符.md, 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md, 20-枝干-设备类协议/HID-人机接口设备/03-Usage体系与集合.md, 20-枝干-设备类协议/HID-人机接口设备/04-传输与类特定请求.md]
+    prereqs: [cls-overview, core-enum]
+  - id: cls-hid-adv
+    category: classes
+    stage: 3
+    title: HID 实战：键鼠与多媒体
+    goal: Boot 键盘/鼠标报告、NKRO、Consumer 页、完整报告描述符
+    lessons: [20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md, 20-枝干-设备类协议/HID-人机接口设备/06-鼠标详解.md, 20-枝干-设备类协议/HID-人机接口设备/07-消费控制与多媒体.md, 20-枝干-设备类协议/HID-人机接口设备/11-实战完整报告描述符.md, tech-doc/02-hid-class-hogp.md]
+    prereqs: [cls-hid]
+  - id: cls-cdc-msc
+    category: classes
+    stage: 2
+    title: CDC 串口/网卡与 MSC 存储
+    goal: ACM 线路编码与控制线、ECM/NCM、BOT 的 CBW/CSW 与复位恢复
+    lessons: [20-枝干-设备类协议/CDC-通信设备类/00-CDC概述.md, 20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md, 20-枝干-设备类协议/CDC-通信设备类/02-网络子类ECM-NCM-RNDIS.md, 20-枝干-设备类协议/MSC-大容量存储/00-MSC概述与BOT.md, 20-枝干-设备类协议/MSC-大容量存储/01-SCSI命令与UFI.md]
+    prereqs: [cls-overview, core-transfer]
+  - id: cls-av
+    category: classes
+    stage: 3
+    title: UVC 视频与 UAC 音频
+    goal: 控制面/数据面、Probe/Commit、Alt Setting 换挡、异步反馈
+    lessons: [20-枝干-设备类协议/Video-UVC/00-UVC详解.md, 20-枝干-设备类协议/Audio-UAC/00-UAC概述.md, 20-枝干-设备类协议/Audio-UAC/01-UAC1.0详解.md, 20-枝干-设备类协议/Audio-UAC/02-UAC2与UAC3.md]
+    prereqs: [cls-overview, core-transfer]
+  - id: cls-other
+    category: classes
+    stage: 3
+    title: DFU 与厂商自定义类
+    goal: DFU 双模式与升级流程、WebUSB 与厂商类
+    lessons: [20-枝干-设备类协议/其他设备类/01-DFU固件升级.md, 20-枝干-设备类协议/其他设备类/06-WebUSB与厂商自定义类.md]
+    prereqs: [cls-overview]
+  # ── 接口 · 供电 · 高速 ──
+  - id: pwr-typec
+    category: interface
+    stage: 2
+    title: Type-C 与 CC 检测
+    goal: Rp/Rd/Ra、方向与连接检测、供电档位、Alt Mode 与 E-marker
+    lessons: [30-枝干-接口与供电/02-USBType-C详解.md, 30-枝干-接口与供电/05-AlternateMode与E-marker.md]
+    prereqs: [core-map]
+  - id: pwr-bc
+    category: interface
+    stage: 2
+    title: BC 1.2 充电检测
+    goal: SDP/CDP/DCP 判别与主/次检测
+    lessons: [30-枝干-接口与供电/03-BC1.2与专有快充.md, tech-doc/04-bc12-charger-detection.md]
+    prereqs: [core-phy]
+  - id: pwr-pd
+    category: interface
+    stage: 3
+    title: USB PD 协商
+    goal: BMC 物理层、消息与 PDO/RDO、契约时序与定时器
+    lessons: [30-枝干-接口与供电/04-USBPD协议.md, 30-枝干-接口与供电/07-USBPD深入-状态机与消息全表.md, tech-doc/03-usb-pd-messages-timers.md]
+    prereqs: [pwr-typec]
+  - id: hs-usb3
+    category: interface
+    stage: 3
+    title: USB 3.x 与 LTSSM
+    goal: 编码效率、链路状态 U0–U3、LFPS 与训练有序集、链路超时
+    lessons: [40-枝干-高速演进/01-USB3x与SuperSpeed.md, 40-枝干-高速演进/04-USB3x包格式与LTSSM.md]
+    prereqs: [core-transfer]
+  - id: hs-usb4
+    category: interface
+    stage: 4
+    title: USB4 与隧道
+    goal: 路由器拓扑、适配器与 Path、隧道化的 USB3/DP/PCIe
+    lessons: [40-枝干-高速演进/02-USB4与雷电整合.md, 40-枝干-高速演进/05-USB4深入-路由隧道与配置.md]
+    prereqs: [hs-usb3, pwr-typec]
+  # ── 无线 BLE ──
+  - id: ble-basic
+    category: wireless
+    stage: 1
+    title: BLE 基础：物理层与广播
+    goal: 40 信道与 3 个广播信道、PHY 选项、广播 PDU 与连接建立
+    lessons: [50-枝干-无线关联/BLE-低功耗蓝牙/00-BLE概述.md, 50-枝干-无线关联/BLE-低功耗蓝牙/01-蓝牙体系架构与HCI.md, 50-枝干-无线关联/BLE-低功耗蓝牙/02-链路层与物理层.md, 50-枝干-无线关联/BLE-低功耗蓝牙/03-广播与连接.md]
+    prereqs: []
+  - id: ble-gatt
+    category: wireless
+    stage: 2
+    title: ATT/GATT 与 SMP 配对
+    goal: Handle 与 MTU、通知与指示、CCCD、配对方法与 MITM
+    lessons: [50-枝干-无线关联/BLE-低功耗蓝牙/04-ATT与GATT.md, 50-枝干-无线关联/BLE-低功耗蓝牙/05-GAP与连接管理.md, 50-枝干-无线关联/BLE-低功耗蓝牙/06-SMP安全与配对.md]
+    prereqs: [ble-basic]
+  - id: ble-hogp
+    category: wireless
+    stage: 3
+    title: HOGP 与链路控制
+    goal: HID over GATT 服务结构、LLCP 控制过程、帧间隔与连接参数
+    lessons: [50-枝干-无线关联/BLE-低功耗蓝牙/07-HOGP-HIDoverGATT.md, 50-枝干-无线关联/BLE-低功耗蓝牙/12-LLCP控制过程全表.md, tech-doc/05-ble-llcp-ifs.md]
+    prereqs: [ble-gatt, cls-hid]
+  # ── 实现与开发 ──
+  - id: plat-host
+    category: implement
+    stage: 2
+    title: 主机控制器与操作系统栈
+    goal: UHCI/OHCI/EHCI/xHCI 分工、TRB 与 Doorbell、各 OS 用户态通道
+    lessons: [60-枝干-主机侧与实现/01-主机控制器栈全景.md, 60-枝干-主机侧与实现/02-操作系统USB支持.md, tech-doc/12-cross-platform-comparison.md]
+    prereqs: [core-enum]
+  - id: plat-win
+    category: implement
+    stage: 3
+    title: Windows 驱动与用户态访问
+    goal: WinUSB/UMDF/KMDF 选型、libusb 生命周期
+    lessons: [60-枝干-主机侧与实现/08-WindowsUSB驱动开发.md, 60-枝干-主机侧与实现/04-libusb与用户态访问.md]
+    prereqs: [plat-host]
+  - id: plat-linux
+    category: implement
+    stage: 3
+    title: Linux 栈与虚拟 USB
+    goal: URB/usbcore、usbmon、ConfigFS gadget、dummy_hcd、USB/IP
+    lessons: [tech-doc/07-linux-usb-stack.md, tech-doc/06-linux-virtual-usb.md, 60-枝干-主机侧与实现/07-实战-LinuxGadget与usbip.md]
+    prereqs: [plat-host]
+  - id: plat-fw
+    category: implement
+    stage: 3
+    title: 设备端固件
+    goal: MCU USB 外设能力差异、TinyUSB 工程结构与回调
+    lessons: [60-枝干-主机侧与实现/03-设备端固件栈.md, 60-枝干-主机侧与实现/05-实战-TinyUSB设备固件.md]
+    prereqs: [core-enum]
+  - id: fw-web
+    category: implement
+    stage: 2
+    title: 浏览器设备 API
+    goal: WebUSB/WebHID/Web Serial/Web Bluetooth 的安全模型与黑名单
+    lessons: [65-枝干-框架与API/01-浏览器设备API总览与安全模型.md, 65-枝干-框架与API/02-WebUSB详解.md, 65-枝干-框架与API/03-WebHID详解.md, 65-枝干-框架与API/04-WebSerial与WebBluetooth.md]
+    prereqs: [cls-overview]
+  - id: fw-native
+    category: implement
+    stage: 3
+    title: Node.js、libusb/hidapi 与选型
+    goal: 三个 Node 包的底层、libusb 同步/异步 API、许可证与选型
+    lessons: [65-枝干-框架与API/06-Nodejs生态-node-usb-node-hid-serialport.md, 65-枝干-框架与API/07-C与C++-libusb与hidapi.md, 65-枝干-框架与API/11-框架横向对比与选型指南.md]
+    prereqs: [fw-web]
+  # ── 调试 · 测试 · 工具 ──
+  - id: dbg-tools
+    category: debug
+    stage: 2
+    title: 抓包原理与工具
+    goal: 捕获点决定可见性：usbmon/USBPcap 看 URB，分析仪看总线
+    lessons: [70-枝干-调试测试与安全/工具与分析仪/00-工具与分析仪索引.md, 70-枝干-调试测试与安全/工具与分析仪/01-USB抓包原理与观测分层.md, 70-枝干-调试测试与安全/工具与分析仪/05-分析仪对比与选型指南.md, 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md]
+    prereqs: [core-packet]
+  - id: dbg-enum
+    category: debug
+    stage: 2
+    title: 枚举排障与 USB 安全
+    goal: 按症状走故障树；理解 BadUSB 的根因与防御
+    lessons: [70-枝干-调试测试与安全/02-枚举失败排查手册.md, 70-枝干-调试测试与安全/04-USB安全与BadUSB.md]
+    prereqs: [core-enum]
+  - id: dbg-cases
+    category: debug
+    stage: 3
+    title: 分析仪实战案例
+    goal: bMaxPacketSize0、8 kHz 回报率、PD Hard Reset 循环、挂起唤醒
+    lessons: [70-枝干-调试测试与安全/工具与分析仪/10-案例-枚举失败与bMaxPacketSize0.md, 70-枝干-调试测试与安全/工具与分析仪/12-案例-8000Hz鼠标回报率与抖动.md, 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md, 70-枝干-调试测试与安全/工具与分析仪/18-案例-选择性挂起与LPM唤醒.md]
+    prereqs: [dbg-tools, dbg-enum]
+  - id: dbg-compliance
+    category: debug
+    stage: 3
+    title: 合规认证与测试实操
+    goal: USB-IF 合规程序、Logo 与会员体系、眼图与 TestMode
+    lessons: [70-枝干-调试测试与安全/03-USB-IF合规认证.md, 70-枝干-调试测试与安全/05-合规测试实操.md]
+    prereqs: [core-timing]
+  # ── AI 与规范精读 ──
+  - id: ai-usb
+    category: frontier
+    stage: 3
+    title: AI 辅助 USB 工程
+    goal: 资料分层与引用纪律、独立解析器复核、抓包导表、硬件在环护栏
+    lessons: [78-AI时代的USB/01-用AI读USB规范-RAG与幻觉陷阱.md, 78-AI时代的USB/02-AI生成与审查描述符.md, 78-AI时代的USB/03-AI辅助抓包分析与MCP工具.md, 78-AI时代的USB/05-Agent硬件在环测试与安全护栏.md, 78-AI时代的USB/07-UVC与UAC喂给模型-带宽与延迟计算.md]
+    prereqs: [dbg-tools]
+
+tracks:
+  - id: general
+    title: 通用基础路线
+    icon: rocket
+    desc: 所有方向的共同地基：从全局地图到能读懂一次枚举抓包、会选传输类型、知道去哪排障。
+    modules: [core-map, core-phy, core-packet, core-desc, core-transfer, core-enum, core-hub-power, cls-overview, pwr-typec, plat-host, dbg-tools, dbg-enum]
+  - id: hid
+    title: 外设 / HID 开发
+    icon: puzzle
+    desc: 键盘、鼠标、手柄、配置器：从报告描述符到固件、网页配置器与上位机，再到回报率与描述符故障排查。
+    modules: [core-map, core-desc, core-transfer, core-enum, cls-overview, cls-hid, cls-hid-adv, plat-fw, fw-web, fw-native, dbg-enum, dbg-cases]
+  - id: typec
+    title: Type-C / PD 供电
+    icon: sun
+    desc: 从 CC 检测、BC 1.2 到 PD 契约与定时器，再到 USB3/USB4 高速与 PD 故障案例。
+    modules: [core-map, core-phy, pwr-typec, pwr-bc, pwr-pd, core-transfer, hs-usb3, hs-usb4, dbg-tools, dbg-cases]
+  - id: ble
+    title: BLE 无线外设
+    icon: comment-alt
+    desc: 链路层与广播、GATT 与配对，再把 HID 搬到 GATT 上（HOGP），最后用 Web Bluetooth 与案例收尾。
+    modules: [ble-basic, ble-gatt, core-map, core-desc, core-enum, cls-overview, cls-hid, ble-hogp, fw-web]
+  - id: driver
+    title: 驱动与平台
+    icon: laptop
+    desc: 主机控制器、Windows/Linux 驱动栈、虚拟 USB 与设备端固件，配合 CDC/MSC/UVC/UAC 等常见类。
+    modules: [core-map, core-packet, core-desc, core-transfer, core-enum, plat-host, cls-overview, cls-cdc-msc, cls-av, cls-other, plat-win, plat-linux, plat-fw, fw-web, fw-native]
+  - id: debug
+    title: 调试与测试
+    icon: magnifier
+    desc: 先懂包和时序，再按观测分层选工具，用案例练排障，最后进入合规测试与 AI 辅助分析。
+    modules: [core-phy, core-packet, core-desc, core-enum, core-hub-power, dbg-tools, dbg-enum, hs-usb3, dbg-cases, core-timing, dbg-compliance, ai-usb]
