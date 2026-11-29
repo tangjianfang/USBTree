@@ -1,0 +1,2 @@
+/dev/hidraw0 HIDIOCSFEATURE 65 bytes -> failed: 32 EPIPE Broken pipe
+/dev/hidraw0 HIDIOCSFEATURE 65 bytes -> failed: 32 EPIPE Broken pipe

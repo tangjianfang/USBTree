@@ -1,0 +1,3 @@
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=dummy_hcd/1p, 480M
+    |__ Port 001: Dev 018, If 0, Class=Communications, Driver=cdc_acm, 480M
+    |__ Port 001: Dev 018, If 1, Class=CDC Data, Driver=cdc_acm, 480M

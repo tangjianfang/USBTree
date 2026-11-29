@@ -1,0 +1,33 @@
+[rawdev 71.371463] scenario feat_bug started
+[rawdev 71.376226] event CONNECT
+[rawdev 71.476713] event RESET
+[rawdev 71.549834] event RESUME
+[rawdev 71.597506] SETUP 80 06 0100 0000 0040
+[rawdev 71.599879] event RESET
+[rawdev 71.660179] event RESUME
+[rawdev 71.732243] SETUP 80 06 0100 0000 0012
+[rawdev 71.752396] SETUP 80 06 0600 0000 000a
+[rawdev 71.754925] -> STALL (unsupported desc)
+[rawdev 71.768691] SETUP 80 06 0600 0000 000a
+[rawdev 71.768805] -> STALL (unsupported desc)
+[rawdev 71.769129] SETUP 80 06 0600 0000 000a
+[rawdev 71.769221] -> STALL (unsupported desc)
+[rawdev 71.769556] SETUP 80 06 0200 0000 0009
+[rawdev 71.769837] SETUP 80 06 0200 0000 0022
+[rawdev 71.770412] SETUP 80 06 0300 0000 00ff
+[rawdev 71.770981] SETUP 80 06 0302 0409 00ff
+[rawdev 71.771536] SETUP 80 06 0301 0409 00ff
+[rawdev 71.772102] SETUP 80 06 0303 0409 00ff
+[rawdev 71.774476] SETUP 00 09 0001 0000 0000
+[rawdev 71.775117] SETUP 80 06 0303 0409 00ff
+[rawdev 71.775678] SETUP 21 0a 0000 0000 0000
+[rawdev 71.792512] SETUP 81 06 2200 0000 0017
+[rawdev 74.446747] SETUP 21 09 0305 0000 0041
+[rawdev 74.451654] -> STALL SET_REPORT type=3 id=5 wLength=65 (fw expects 64)
+[rawdev 74.544393] SETUP 21 09 0305 0000 0041
+[rawdev 74.548892] -> STALL SET_REPORT type=3 id=5 wLength=65 (fw expects 64)
+Traceback (most recent call last):
+  File "/share/rawdev.py", line 76, in <module>
+    try: fcntl.ioctl(fd, EVENT_FETCH, ev)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

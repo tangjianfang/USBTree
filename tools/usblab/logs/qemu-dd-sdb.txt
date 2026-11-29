@@ -1,0 +1,4 @@
+16+0 records in
+16+0 records out
+16777216 bytes (17 MB, 16 MiB) copied, 0.041155 s, 408 MB/s
+/sys/devices/pci0000:00/0000:00:05.0/usb2/2-1/2-1:1.0/host3/target3:0:0/3:0:0:0/block/sdb

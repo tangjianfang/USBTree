@@ -32,15 +32,21 @@ PD 分析仪的核心价值是把**报文与 VBUS/CC 电压放在同一时间轴
 ## 2. 架构图
 
 ```mermaid
-flowchart LR
-    SRC["Source / DFP<br/>（充电器、主机）"] <-->|"Type-C 线缆"| PDA["PD / Type-C 分析仪<br/>CC 高阻监听 · VBUS/IBUS 采样<br/>VCONN · SBU · 高速对直通"]
-    PDA <-->|"Type-C 线缆"| SNK["Sink / UFP<br/>（被测外设）"]
-    PDA --> SW["分析软件<br/>PD 报文 + 电压曲线同屏"]
+flowchart TB
+    subgraph PDL["PD 协议链路"]
+        SRC["Source / DFP<br/>充电器、主机"] <-->|"Type-C 线缆"| PDA["PD / Type-C 分析仪<br/>CC 高阻监听 · VBUS/IBUS 采样"]
+        PDA <-->|"Type-C 线缆"| SNK["Sink / UFP<br/>被测外设"]
+        PDA --> SW["分析软件<br/>PD 报文 + 电压曲线同屏"]
+    end
     subgraph ELEC["电气测试（独立链路）"]
         DUT2["被测设备<br/>TEST_MODE / Compliance Mode"] --> FIX["合规测试夹具"]
         FIX --> SCOPE["实时示波器<br/>眼图 · 抖动 · 上升时间"]
         SCOPE --> CTS["合规软件<br/>自动判定 · 报告"]
     end
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef ext fill:#fef9c3,stroke:#ca8a04,color:#713f12
+    class SRC,SNK,DUT2 hw
+    class PDA,SW,FIX,SCOPE,CTS ext
 ```
 
 ## 3. PD / Type-C 分析仪
@@ -57,6 +63,20 @@ flowchart LR
 
 **适用**：充电协商失败、快充不触发、显示器/扩展坞 Alt Mode 进不去、角色互换（PR_Swap/DR_Swap）异常、e-marker 线缆识别。
 **局限**：PD 分析仪看不到 TCPC/PD 控制器内部的策略决策（为什么选了某个 PDO），要结合固件日志或 Linux TCPM 日志；EPR（>20 V）需要硬件明确支持 EPR，旧硬件 VBUS 量程只到 25 V（Ellisys EX350 页面注明 pre-EPR 硬件最高 25 V）。
+
+**PD 报文 + VBUS 同屏与合规测试**（📦 官方截图）：
+
+![Teledyne LeCroy 官方截图：Trace View 中的 PS_RDY 报文与下方 Vbus Power Tracker 曲线，标注 Delta(V) 9.984 V 与最大上升斜率](../../site/public/img/tools/vendor-lc-m3-power-tracker.webp)
+
+*来源：<https://www.teledynelecroy.com/protocolanalyzer/usb/voyager-m4x>，截取于 2026-11。该页展示的 Voyager 系列软件功能截图。*
+
+![Teledyne LeCroy USB Compliance Suite 官方截图：PD 合规测试项（TDA 2.x）逐条 Pass/Fail](../../site/public/img/tools/vendor-lc-m310c-pd-compliance.webp)
+
+*来源：<https://www.teledynelecroy.com/protocolanalyzer/usb/voyager-m4x>，截取于 2026-11。该页展示的 Voyager 系列软件功能截图。*
+
+![Total Phase 官方截图：Current/Voltage Monitor，VBUS 电压与电流曲线](../../site/public/img/tools/vendor-tp-current-voltage.webp)
+
+*来源：<https://www.totalphase.com/products/data-center/>，截取于 2026-11。*
 
 ## 4. 电气测试仪器（示波器 + 合规软件）
 

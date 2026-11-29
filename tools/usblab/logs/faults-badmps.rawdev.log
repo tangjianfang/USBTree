@@ -1,0 +1,54 @@
+[rawdev 31.960026] scenario badmps started
+[rawdev 31.964453] event CONNECT
+[rawdev 32.060304] event RESET
+[rawdev 32.124863] event RESUME
+[rawdev 32.180369] SETUP 80 06 0100 0000 0040
+[rawdev 32.181677] SETUP 80 06 0100 0000 0040
+[rawdev 32.186576] SETUP 80 06 0100 0000 0040
+[rawdev 32.189463] event RESET
+[rawdev 32.253977] event RESUME
+[rawdev 32.419422] SETUP 80 06 0100 0000 0040
+[rawdev 32.438522] SETUP 80 06 0100 0000 0040
+[rawdev 32.444323] SETUP 80 06 0100 0000 0040
+[rawdev 32.447564] event RESET
+[rawdev 32.520760] event RESUME
+[rawdev 32.688342] event SUSPEND
+[rawdev 32.689719] event RESET
+[rawdev 32.752933] event RESUME
+[rawdev 32.810115] SETUP 80 06 0100 0000 0040
+[rawdev 32.817985] SETUP 80 06 0100 0000 0040
+[rawdev 32.819591] SETUP 80 06 0100 0000 0040
+[rawdev 32.819744] event RESET
+[rawdev 32.888815] event RESUME
+[rawdev 33.057166] SETUP 80 06 0100 0000 0040
+[rawdev 33.058138] SETUP 80 06 0100 0000 0040
+[rawdev 33.059434] SETUP 80 06 0100 0000 0040
+[rawdev 33.066669] event RESET
+[rawdev 33.137648] event RESUME
+[rawdev 33.288603] event SUSPEND
+[rawdev 33.289789] event DISCONNECT
+[rawdev 33.292095] event RESET
+[rawdev 33.352220] event RESUME
+[rawdev 33.352415] event RESET
+[rawdev 33.557258] event RESUME
+[rawdev 33.628300] SETUP 80 06 0100 0000 0008
+[rawdev 33.634850] SETUP 80 06 0100 0000 0008
+[rawdev 33.638470] SETUP 80 06 0100 0000 0008
+[rawdev 33.763358] SETUP 80 06 0100 0000 0008
+[rawdev 33.768480] SETUP 80 06 0100 0000 0008
+[rawdev 33.771490] SETUP 80 06 0100 0000 0008
+[rawdev 33.876294] event SUSPEND
+[rawdev 33.876481] event RESET
+[rawdev 33.940228] event RESUME
+[rawdev 34.013415] SETUP 80 06 0100 0000 0008
+[rawdev 34.019210] SETUP 80 06 0100 0000 0008
+[rawdev 34.020959] SETUP 80 06 0100 0000 0008
+[rawdev 34.153644] SETUP 80 06 0100 0000 0008
+[rawdev 34.154350] SETUP 80 06 0100 0000 0008
+[rawdev 34.159867] SETUP 80 06 0100 0000 0008
+[rawdev 34.264247] event SUSPEND
+Traceback (most recent call last):
+  File "/share/rawdev.py", line 76, in <module>
+    try: fcntl.ioctl(fd, EVENT_FETCH, ev)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

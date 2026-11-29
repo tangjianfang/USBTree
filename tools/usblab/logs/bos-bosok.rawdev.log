@@ -1,0 +1,35 @@
+[rawdev 16.760219] scenario bosok started
+[rawdev 16.760749] event CONNECT
+[rawdev 16.864361] event RESET
+[rawdev 16.928179] event RESUME
+[rawdev 16.984291] SETUP 80 06 0100 0000 0040
+[rawdev 16.984996] event RESET
+[rawdev 17.048412] event RESUME
+[rawdev 17.120327] SETUP 80 06 0100 0000 0012
+[rawdev 17.121048] SETUP 80 06 0f00 0000 0005
+[rawdev 17.121603] SETUP 80 06 0f00 0000 000c
+[rawdev 17.121892] SETUP 80 06 0600 0000 000a
+[rawdev 17.122049] -> STALL (unsupported desc)
+[rawdev 17.122467] SETUP 80 06 0600 0000 000a
+[rawdev 17.122576] -> STALL (unsupported desc)
+[rawdev 17.122907] SETUP 80 06 0600 0000 000a
+[rawdev 17.123183] -> STALL (unsupported desc)
+[rawdev 17.123717] SETUP 80 06 0200 0000 0009
+[rawdev 17.124145] SETUP 80 06 0200 0000 0022
+[rawdev 17.124558] SETUP 80 06 0300 0000 00ff
+[rawdev 17.124981] SETUP 80 06 0302 0409 00ff
+[rawdev 17.125405] SETUP 80 06 0301 0409 00ff
+[rawdev 17.125707] SETUP 80 06 0303 0409 00ff
+[rawdev 17.126257] SETUP 00 09 0001 0000 0000
+[rawdev 17.126962] SETUP 80 06 0303 0409 00ff
+[rawdev 17.127405] SETUP 21 0a 0000 0000 0000
+[rawdev 17.127837] SETUP 81 06 2200 0000 0032
+[rawdev 19.746797] SETUP 80 06 0f00 0000 0005
+[rawdev 19.747784] SETUP 80 06 0f00 0000 000c
+[rawdev 19.748621] SETUP 80 06 0a00 0000 0004
+[rawdev 19.748897] -> STALL (unsupported desc)
+Traceback (most recent call last):
+  File "/share/rawdev.py", line 81, in <module>
+    try: fcntl.ioctl(fd, EVENT_FETCH, ev)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,14 @@
+[   32.222299] usb 1-1: new full-speed USB device number 7 using dummy_hcd
+[   32.350255] usb 1-1: device descriptor read/64, error -71
+[   32.626259] usb 1-1: device descriptor read/64, error -71
+[   32.850273] usb 1-1: new full-speed USB device number 8 using dummy_hcd
+[   32.986264] usb 1-1: device descriptor read/64, error -71
+[   33.226412] usb 1-1: device descriptor read/64, error -71
+[   33.330867] usb usb1-port1: attempt power cycle
+[   33.654273] usb 1-1: new full-speed USB device number 9 using dummy_hcd
+[   33.684474] usb 1-1: device descriptor read/8, error -71
+[   33.813966] usb 1-1: device descriptor read/8, error -71
+[   34.038346] usb 1-1: new full-speed USB device number 10 using dummy_hcd
+[   34.072252] usb 1-1: device descriptor read/8, error -71
+[   34.203089] usb 1-1: device descriptor read/8, error -71
+[   34.306545] usb usb1-port1: unable to enumerate USB device

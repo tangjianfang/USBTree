@@ -1,0 +1,21 @@
+[  106.775614] Mass Storage Function, version: 2009/09/11
+[  106.775619] LUN: removable file: (no medium)
+[  107.081755] usb 1-1: new high-speed USB device number 19 using dummy_hcd
+[  107.238428] usb 1-1: New USB device found, idVendor=1209, idProduct=0001, bcdDevice= 1.00
+[  107.238435] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[  107.238437] usb 1-1: Product: cfgfs-msc
+[  107.238438] usb 1-1: Manufacturer: USBTree Lab
+[  107.238439] usb 1-1: SerialNumber: UT0002
+[  107.256357] usb-storage 1-1:1.0: USB Mass Storage device detected
+[  107.262082] scsi host2: usb-storage 1-1:1.0
+[  108.284979] scsi 2:0:0:0: Direct-Access     Linux    File-Stor Gadget 0612 PQ: 0 ANSI: 2
+[  108.286741] sd 2:0:0:0: Power-on or device reset occurred
+[  108.289019] sd 2:0:0:0: [sda] 16384 512-byte logical blocks: (8.39 MB/8.00 MiB)
+[  108.289611] sd 2:0:0:0: [sda] Write Protect is off
+[  108.289621] sd 2:0:0:0: [sda] Mode Sense: 0f 00 00 00
+[  108.290284] sd 2:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[  108.344171]  sda:
+[  108.344193] sd 2:0:0:0: [sda] Attached SCSI removable disk
+[  113.323730] usb 1-1: USB disconnect, device number 19
+[  113.358260] sd 2:0:0:0: [sda] Synchronizing SCSI cache
+[  113.358299] sd 2:0:0:0: [sda] Synchronize Cache(10) failed: Result: hostbyte=DID_NO_CONNECT driverbyte=DRIVER_OK

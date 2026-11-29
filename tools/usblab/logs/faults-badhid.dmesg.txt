@@ -1,0 +1,9 @@
+[   58.494297] usb 1-1: new full-speed USB device number 15 using dummy_hcd
+[   58.667333] usb 1-1: New USB device found, idVendor=1209, idProduct=0001, bcdDevice= 1.00
+[   58.667340] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[   58.667341] usb 1-1: Product: rawdev-badhid
+[   58.667342] usb 1-1: Manufacturer: USBTree Lab
+[   58.667343] usb 1-1: SerialNumber: UT0001
+[   58.694347] hid-generic 0003:1209:0001.0002: unbalanced collection at end of report description
+[   58.696051] hid-generic 0003:1209:0001.0002: probe with driver hid-generic failed with error -22
+[   67.279317] usb 1-1: USB disconnect, device number 15

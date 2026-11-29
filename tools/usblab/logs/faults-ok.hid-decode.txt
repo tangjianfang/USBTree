@@ -1,0 +1,1 @@
+/share/job.sh: line 31: hid-decode: command not found

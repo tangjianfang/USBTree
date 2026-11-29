@@ -1,0 +1,10 @@
+[   19.034305] usb 1-1: new full-speed USB device number 3 using dummy_hcd
+[   19.204304] usb 1-1: device descriptor read/all, error -90
+[   19.334485] usb 1-1: new full-speed USB device number 4 using dummy_hcd
+[   19.480021] usb 1-1: device descriptor read/all, error -90
+[   19.481114] usb usb1-port1: attempt power cycle
+[   19.802288] usb 1-1: new full-speed USB device number 5 using dummy_hcd
+[   19.834131] usb 1-1: device descriptor read/all, error -90
+[   19.958552] usb 1-1: new full-speed USB device number 6 using dummy_hcd
+[   19.993584] usb 1-1: device descriptor read/all, error -90
+[   20.011552] usb usb1-port1: unable to enumerate USB device

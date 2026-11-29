@@ -1,0 +1,13 @@
+#!/bin/bash
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null
+mkdir -p /dev/pts; mount -t devpts devpts /dev/pts
+mount -t debugfs none /sys/kernel/debug; mount -t configfs none /sys/kernel/config 2>/dev/null
+mount -t tmpfs tmp /tmp; mount -t tmpfs run /run
+hostname usblab
+modprobe 9pnet_virtio; modprobe 9p
+mkdir -p /share; mount -t 9p -o trans=virtio,version=9p2000.L,msize=262144 share /share
+modprobe configfs; mount -t configfs none /sys/kernel/config 2>/dev/null
+cd /share
+if [ -x /share/job.sh ]; then /share/job.sh > /share/job.log 2>&1; fi
+sync; echo 1 > /proc/sys/kernel/sysrq; echo o > /proc/sysrq-trigger; sleep 5

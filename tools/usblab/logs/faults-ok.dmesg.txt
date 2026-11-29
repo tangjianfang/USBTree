@@ -1,0 +1,15 @@
+[    4.703303] Bluetooth: Core ver 2.22
+[    4.703333] NET: Registered PF_BLUETOOTH protocol family
+[    4.703334] Bluetooth: HCI device and connection manager initialized
+[    4.703338] Bluetooth: HCI socket layer initialized
+[    4.703340] Bluetooth: L2CAP socket layer initialized
+[    4.703343] Bluetooth: SCO socket layer initialized
+[    5.918328] usb 1-1: new full-speed USB device number 2 using dummy_hcd
+[    6.093522] usb 1-1: New USB device found, idVendor=1209, idProduct=0001, bcdDevice= 1.00
+[    6.093535] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    6.093536] usb 1-1: Product: rawdev-ok
+[    6.093538] usb 1-1: Manufacturer: USBTree Lab
+[    6.093538] usb 1-1: SerialNumber: UT0001
+[    6.120997] input: USBTree Lab rawdev-ok as /devices/platform/dummy_hcd.0/usb1/1-1/1-1:1.0/0003:1209:0001.0001/input/input4
+[    6.124638] hid-generic 0003:1209:0001.0001: input,hidraw0: USB HID v1.11 Mouse [USBTree Lab rawdev-ok] on usb-dummy_hcd.0-1/input0
+[   14.670239] usb 1-1: USB disconnect, device number 2

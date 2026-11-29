@@ -1,0 +1,18 @@
+[   45.426311] usb 1-1: new full-speed USB device number 11 using dummy_hcd
+[   45.575485] usb 1-1: unable to read config index 0 descriptor/start: -32
+[   45.578723] usb 1-1: chopping to 0 config(s)
+[   45.578725] usb 1-1: can't read configurations, error -32
+[   45.722253] usb 1-1: new full-speed USB device number 12 using dummy_hcd
+[   45.906486] usb 1-1: unable to read config index 0 descriptor/start: -32
+[   45.907955] usb 1-1: chopping to 0 config(s)
+[   45.907959] usb 1-1: can't read configurations, error -32
+[   45.911616] usb usb1-port1: attempt power cycle
+[   46.234257] usb 1-1: new full-speed USB device number 13 using dummy_hcd
+[   46.259199] usb 1-1: unable to read config index 0 descriptor/start: -32
+[   46.260494] usb 1-1: chopping to 0 config(s)
+[   46.260495] usb 1-1: can't read configurations, error -32
+[   46.383659] usb 1-1: new full-speed USB device number 14 using dummy_hcd
+[   46.422226] usb 1-1: unable to read config index 0 descriptor/start: -32
+[   46.423491] usb 1-1: chopping to 0 config(s)
+[   46.423493] usb 1-1: can't read configurations, error -32
+[   46.430413] usb usb1-port1: unable to enumerate USB device

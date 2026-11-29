@@ -1,0 +1,9 @@
+[   17.015278] usb 1-1: new full-speed USB device number 3 using dummy_hcd
+[   17.157168] usb 1-1: New USB device found, idVendor=1209, idProduct=0001, bcdDevice= 1.00
+[   17.157173] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[   17.157174] usb 1-1: Product: rawdev-bosok
+[   17.157175] usb 1-1: Manufacturer: USBTree Lab
+[   17.157176] usb 1-1: SerialNumber: UT0001
+[   17.159407] input: USBTree Lab rawdev-bosok as /devices/platform/dummy_hcd.0/usb1/1-1/1-1:1.0/0003:1209:0001.0002/input/input5
+[   17.159480] hid-generic 0003:1209:0001.0002: input,hidraw0: USB HID v1.11 Mouse [USBTree Lab rawdev-bosok] on usb-dummy_hcd.0-1/input0
+[   25.795068] usb 1-1: USB disconnect, device number 3

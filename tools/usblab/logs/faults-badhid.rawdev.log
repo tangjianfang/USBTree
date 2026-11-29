@@ -1,0 +1,29 @@
+[rawdev 58.206239] scenario badhid started
+[rawdev 58.206616] event CONNECT
+[rawdev 58.336439] event RESET
+[rawdev 58.396293] event RESUME
+[rawdev 58.453155] SETUP 80 06 0100 0000 0040
+[rawdev 58.453530] event RESET
+[rawdev 58.518746] event RESUME
+[rawdev 58.588902] SETUP 80 06 0100 0000 0012
+[rawdev 58.590678] SETUP 80 06 0600 0000 000a
+[rawdev 58.590943] -> STALL (unsupported desc)
+[rawdev 58.594265] SETUP 80 06 0600 0000 000a
+[rawdev 58.594645] -> STALL (unsupported desc)
+[rawdev 58.598735] SETUP 80 06 0600 0000 000a
+[rawdev 58.602373] -> STALL (unsupported desc)
+[rawdev 58.604246] SETUP 80 06 0200 0000 0009
+[rawdev 58.607811] SETUP 80 06 0200 0000 0022
+[rawdev 58.613567] SETUP 80 06 0300 0000 00ff
+[rawdev 58.615819] SETUP 80 06 0302 0409 00ff
+[rawdev 58.619609] SETUP 80 06 0301 0409 00ff
+[rawdev 58.624199] SETUP 80 06 0303 0409 00ff
+[rawdev 58.631191] SETUP 00 09 0001 0000 0000
+[rawdev 58.639269] SETUP 80 06 0303 0409 00ff
+[rawdev 58.643135] SETUP 21 0a 0000 0000 0000
+[rawdev 58.649794] SETUP 81 06 2200 0000 0031
+Traceback (most recent call last):
+  File "/share/rawdev.py", line 76, in <module>
+    try: fcntl.ioctl(fd, EVENT_FETCH, ev)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -212,6 +212,8 @@ function resolveTarget(target, srcRel, ctx) {
   let dec; try { dec = decodeURIComponent(rawPath); } catch { dec = rawPath; }
   const rel = path.posix.normalize(path.posix.join(path.posix.dirname(srcRel), dec)).replace(/\/$/, '');
   if (rel.startsWith('..')) return target;
+  // site/public/ 下的静态资源（实战截图、抓包文件）在站点里按根路径发布
+  if (rel.startsWith('site/public/')) return '/' + rel.slice('site/public/'.length) + frag;
   if (pages.has(rel)) { ctx?.links.push(rel); return pages.get(rel).url + frag; }
   if (dirIndex.has(rel)) return dirIndex.get(rel) + frag;
   if (exists(rel) && fs.statSync(path.join(ROOT, rel)).isDirectory()) {
