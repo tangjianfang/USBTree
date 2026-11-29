@@ -58,7 +58,7 @@ sequenceDiagram
 | 8 | dCBWDataTransferLength | 数据阶段期望长度（0 = 无数据阶段） |
 | 12 | bmCBWFlags | bit7=方向（1=数据 IN，即设备→主机）；bit6~0 保留=0 |
 | 13 | bCBWLUN | bit3~0：目标逻辑单元号（多分区读卡器 >0） |
-| 14 | bCBWCBLength | bit4~0：命令块有效长度（1~16） |
+| 14 | bCBWCBLength | bit4–0：命令块有效长度（1–16） |
 | 15 | CBWCB[16] | 命令块本身（SCSI CDB，大端字段） |
 
 ### CSW 13 字节逐字段
@@ -77,6 +77,21 @@ sequenceDiagram
 - **阶段错误 (0x02)**：主机声明的数据方向/长度与命令语义不符（驱动 bug 或线缆位损坏）→ 必须走**复位恢复**。
 
 ### 复位恢复（背下来）
+
+```mermaid
+flowchart TB
+    ERR["阶段错误或 BOT 失步<br/>bCSWStatus = 0x02"]
+    RST["Bulk-Only Reset<br/>bRequest = 0xFF"]
+    HALT["分别清 HALT<br/>批量 IN，再批量 OUT"]
+    AGAIN["从头重发 CBW"]
+    ERR --> RST --> HALT --> AGAIN
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef error fill:#fff1f2,stroke:#e11d48,color:#881337,stroke-dasharray:4 3
+    class RST,HALT,AGAIN state
+    class ERR error
+```
+
+命令失败（bCSWStatus = 0x01）不走这张图：先 REQUEST SENSE，再清 halt，然后继续。复位恢复只用于阶段错误或状态机失步。
 
 1. 主机发类请求 **Bulk-Only Mass Storage Reset**（bmRequestType=0x21, bRequest=0xFF, wIndex=接口, 无数据阶段）——设备复位自己的 BOT 状态机；
 2. 主机对批量 IN、批量 OUT **分别 CLEAR_FEATURE(ENDPOINT_HALT)** 清除挂起；

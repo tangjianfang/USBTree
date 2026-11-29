@@ -129,7 +129,35 @@ Input/Output/Feature 的 1 字节数据是**位图标志**：
 
 ## 4. Global 持久 vs Local 即弃
 
-理解报告描述符的关键心智模型：**解析器维护一个 Global 状态栈和一个 Local 标签列表**。
+理解报告描述符的关键心智模型：**解析器维护一个 Global 状态栈和一个 Local 标签列表**。主循环只做一件事：读一项，按 bType 改状态，遇到 Main 就产出字段并清空 Local。
+
+```mermaid
+flowchart TB
+    RD["读下一项<br/>前缀含 bTag、bType、bSize"]
+    Q1(["bType 是哪一类？"])
+    GL["Global<br/>写入状态并保持"]
+    LC["Local<br/>累加 Usage 列表"]
+    MN["Main<br/>产出字段或集合"]
+    CL["清空 Local 列表"]
+    Q2(["描述符读完？"])
+    LAY["得到报告的位布局"]
+    RD --> Q1
+    Q1 -->|"Global"| GL --> Q2
+    Q1 -->|"Local"| LC --> Q2
+    Q1 -->|"Main"| MN --> CL --> Q2
+    Q2 -->|"否"| RD
+    Q2 -->|"是，读满 wDescriptorLength"| LAY
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+    class RD,GL,LC,MN,CL state
+    class Q1,Q2 decision
+    class LAY note
+```
+
+长 Item（前缀 0xFE）不进这三类，HID 1.11 也没有定义任何具体长项，实际描述符里不应出现。Push / Pop 是 Global 项，压栈或恢复的是整份 Global 状态，不清 Local。
+
+
 
 ```text
 Global 状态: { Usage Page, Logical Min/Max, Phys Min/Max,

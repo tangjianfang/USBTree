@@ -43,6 +43,23 @@ mindmap
 
 完整生命周期：`init → 枚举设备 → 读描述符 → open → claim_interface → 传输 → release → close → exit`。
 
+```mermaid
+flowchart TB
+    INIT["libusb_init"]
+    LIST["get_device_list<br/>读设备描述符"]
+    OPEN["open"]
+    DET["分离内核驱动"]
+    CLM["claim_interface"]
+    XFER["control、bulk 或 interrupt"]
+    REL["release_interface"]
+    DONE["close，然后 exit"]
+    INIT --> LIST --> OPEN --> DET --> CLM --> XFER --> REL --> DONE
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    class INIT,LIST,OPEN,DET,CLM,XFER,REL,DONE os
+```
+
+异步路径在 claim 之后改成分配 transfer、填充、submit、再跑事件循环，见下一节。分离内核驱动对应下面示例里的 `libusb_set_auto_detach_kernel_driver`。
+
 ```c
 #include <libusb-1.0/libusb.h>
 #include <stdio.h>

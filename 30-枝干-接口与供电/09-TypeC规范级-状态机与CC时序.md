@@ -205,6 +205,26 @@ stateDiagram-v2
 
 - **简单 DRP（Figure 4-15）**：Unattached.SRC/SNK 间以 tDRP 周期翻转（dcSRC.DRP 占空比 30~70%）；两边各自走 AttachWait→Attached 回路；PR_Swap 完成时 Attached.SRC→Attached.SNK（收到 PS_RDY）或 Attached.SNK→Attached.SRC（Accept 后），保持数据角色与 VCONN 供给方不变。
 - **Try.SRC（Figure 4-16，强偏好 Source）**：AttachWait.SNK 本该进 Attached.SNK 时改进 Try.SRC（Rp 双脚）；tTryCCDebounce 内检出单脚 Rd→Attached.SRC，否则 tDRPTry/tTryTimeout→TryWait.SNK（Rd 双脚等 VBUS→Attached.SNK）。
+
+```mermaid
+flowchart TB
+    AW["AttachWait.SNK<br/>本可进入 Attached.SNK"]
+    TRY["Try.SRC<br/>两只 CC 改挂 Rp"]
+    Q1(["去抖时间内<br/>只有一只脚是 Rd？"])
+    SRC["Attached.SRC"]
+    WAIT["TryWait.SNK<br/>两只脚改回 Rd，等 VBUS"]
+    SNK["Attached.SNK"]
+    AW -->|"强偏好 Source"| TRY --> Q1
+    Q1 -->|"是"| SRC
+    Q1 -->|"否，等到超时"| WAIT
+    WAIT -->|"见到 VBUS"| SNK
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class AW,TRY,WAIT,SRC,SNK state
+    class Q1 decision
+```
+
+上图只展开 Figure 4-16。去抖计时器的名字是 tTryCCDebounce，超时是 tDRPTry / tTryTimeout，数值见上文定时器表，这里不另写毫秒。Try.SNK 是镜像，见下一条。
 - **Try.SNK（Figure 4-17，强偏好 Sink）**：AttachWait.SRC 改进 Try.SNK（Rd 双脚）；先等 tDRPTry 再监视；单脚 Rp tTryCCDebounce+VBUS→Attached.SNK，否则 tDRPTryWait 内无 Rp→TryWait.SRC。
 - 两个 DRP 对连结果不定（可能任一方进 AttachWait.SRC/SNK）；Try.SRC/Try.SNK 只能在初始连接使用一次，且同端口同时只启用其一（§4.5.1.4.1）。推荐配置见规范 Table 4-12。
 
