@@ -13,7 +13,8 @@ doc-path: 78-AI时代的USB/13-本地模型USB助手工作流.md
 ## 一、整体架构
 
 ```mermaid
-flowchart LR
+flowchart TB
+    %% size: large — 整体架构全貌，拆开会丢失层间对照
     subgraph KB["知识库（本仓库）"]
         A1["ai-kb/*.md<br/>Key Facts + 原文"]
         A2["tech-doc/*.md<br/>规范可追溯"]
@@ -27,6 +28,12 @@ flowchart LR
     TOOLS["usb-lab MCP<br/>(只读：列设备/抓包/导出)"] --> AGENT["IDE / 桌面 Agent"]
     LLM --> AGENT
     AGENT --> OUT["答案 + 出处 + 未覆盖项"]
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef ext fill:#fef9c3,stroke:#ca8a04,color:#713f12
+    class A1,A2,A3 os
+    class IDX,VEC,Q,S,OUT state
+    class LLM,TOOLS,AGENT ext
 ```
 
 ## 二、显存怎么算

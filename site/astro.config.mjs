@@ -8,6 +8,15 @@ import starlightLinksValidator from 'starlight-links-validator';
 import mermaid from 'astro-mermaid';
 import { readFileSync } from 'node:fs';
 
+function mermaidTransformOnly() {
+  const integ = mermaid({ theme: 'base', autoTheme: false, enableLog: false });
+  const setup = integ.hooks['astro:config:setup'];
+  let n = 0;
+  // 第 1 个 injectScript 是它自带的渲染器（写死 default/dark 主题），丢掉；第 2 个是占位样式，保留
+  integ.hooks['astro:config:setup'] = (o) => setup({ ...o, injectScript: (stage, src) => (n++ === 0 ? undefined : o.injectScript(stage, src)) });
+  return integ;
+}
+
 const gen = JSON.parse(readFileSync(new URL('./src/generated/topics.json', import.meta.url), 'utf8'));
 
 export default defineConfig({
@@ -15,8 +24,9 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
-    mermaid({ theme: 'default', autoTheme: true, enableLog: false,
-      mermaidConfig: { fontFamily: 'system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif', flowchart: { htmlLabels: true }, sequence: { mirrorActors: false } } }),
+    // astro-mermaid 只做 Markdown 转换；客户端渲染由 src/components/MermaidRender.astro 接管
+    // （theme base + src/mermaid-style.json 明/暗两套变量，规范见 docs/diagram-style.md）
+    mermaidTransformOnly(),
     starlight({
       title: 'USBTree',
       description: '中文 USB / BLE 知识树：协议核心、设备类、Type-C/PD、USB3/USB4、BLE、各平台驱动栈与虚拟 USB 研究，每条事实尽量溯源到官方规范。',
@@ -25,7 +35,7 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tangjianfang/USBTree' }],
-      customCss: ['./src/styles/custom.css'],
+      customCss: ['./src/styles/custom.css', './src/styles/tools-hub.css'],
       lastUpdated: false, // 由 prepare.mjs 按源文件 git 时间写入 frontmatter
       pagination: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },

@@ -25,16 +25,18 @@ HOGP 的 Report Map 特征里放的就是一份**原汁原味的 USB HID 报告�
 ## 二、HID 服务（UUID 0x1812）结构
 
 ```mermaid
-flowchart TD
+flowchart LR
     HS["HID Service 0x1812"] --> PM["Protocol Mode 0x2A4E"]
     HS --> RM["Report Map 0x2A4B<br/>= USB 报告描述符全文"]
     HS --> HI["HID Information 0x2A4A"]
     HS --> HCP["HID Control Point 0x2A4C"]
-    HS --> R1["Report 0x2A4D 实例1<br/>+Report Reference 0x2908: ID=1, Input"]
-    HS --> R2["Report 0x2A4D 实例2<br/>+Report Reference 0x2908: ID=2, Output"]
+    HS --> R1["Report 0x2A4D 实例1<br/>+Report Reference<br/>0x2908: ID=1, Input"]
+    HS --> R2["Report 0x2A4D 实例2<br/>+Report Reference<br/>0x2908: ID=2, Output"]
     HS --> BK["Boot Keyboard Input Report 0x2A22"]
     HS --> BM["Boot Mouse Input Report 0x2A33"]
     R1 -.-> CCCD1["CCCD 0x2902<br/>订阅 Input 通知"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class HS,PM,RM,HI,HCP,R1,R2,BK,BM,CCCD1 state
 ```
 
 ### 2.1 各特征字段详解
@@ -72,18 +74,19 @@ flowchart TD
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant K as BLE 键盘
     participant H as 主机 (OS HID 栈)
     Note over H: 连接+配对绑定（06 章）
     H->>K: 发现 HID 服务，读 Report Map
     H->>K: 读 HID Information / Protocol Mode
-    H->>K: Write Request: CCCD(0x2902)=0x0001 订阅 Input Report
+    H->>K: Write Request: CCCD<br/>(0x2902)=0x0001 订阅 Input Report
     K-->>H: Write Rsp
     loop 按键/移动
-        K-->>H: Notification: Report(0x2A4D) = 01 00 00 04 ...（按下了 a 键）
+        K-->>H: Notification: Report(0x2A4D) =<br/>01 00 00 04 ...（按下了 a 键）
         Note over H: 描述符解析 Usage → 注入输入子系统
     end
-    H->>K: Write Command: Output Report（如 LED: Caps Lock）
+    H->>K: Write Command: Output<br/>Report（如 LED: Caps Lock）
     H->>K: Write Request: HID Control Point=0x00（挂起）
 ```
 

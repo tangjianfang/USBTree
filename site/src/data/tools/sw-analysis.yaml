@@ -1,0 +1,342 @@
+# USBTree 工具库 · 软件 · 协议与描述符分析
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: usbrply
+  name: usbrply
+  vendor: John McMaster
+  category: sw
+  group: analyze
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: ISC
+  price: free
+  protocols:
+  - usb2
+  use_cases:
+  - analyze
+  - host-dev
+  official_url: https://github.com/JohnDMcMaster/usbrply
+  repo_url: https://github.com/JohnDMcMaster/usbrply
+  version: v2.1.1
+  version_date: '2021-03-07'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 把 Wireshark/USBPcap 抓包转成可重放的 Python（libusb）或 JSON 脚本，用于逆向厂商协议。
+  pros:
+  - 快速把抓包变成可执行代码
+  - 适合协议逆向
+  cons:
+  - 需手工清理生成脚本
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md
+  - 60-枝干-主机侧与实现/06-实战-libusb主机程序.md
+- id: sigrok
+  name: sigrok / PulseView
+  vendor: sigrok 项目
+  category: sw
+  group: analyze
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: GPL-3.0
+  price: free
+  protocols:
+  - usb2
+  - pd
+  use_cases:
+  - analyze
+  - electrical
+  official_url: https://sigrok.org/
+  repo_url: https://github.com/sigrokproject/libsigrokdecode
+  version: PulseView 0.4.2
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 开源逻辑分析软件套件，带 USB 低速/全速信号、包与请求，以及 USB PD 的协议解码器，可驱动大量廉价逻辑分析仪。
+  pros:
+  - 硬件选择多，成本极低
+  - 解码器可用 Python 扩展
+  cons:
+  - 只适合 LS/FS 与 PD CC 低速信号
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/04-开源与低成本分析工具.md
+  - 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md
+- id: hid-tools
+  name: hid-tools
+  vendor: freedesktop / libevdev
+  category: sw
+  group: analyze
+  type: open-source
+  platforms:
+  - linux
+  license: GPL-2.0
+  price: free
+  protocols:
+  - hid
+  use_cases:
+  - analyze
+  - descriptor
+  - emulate
+  official_url: https://gitlab.freedesktop.org/libevdev/hid-tools
+  repo_url: https://gitlab.freedesktop.org/libevdev/hid-tools
+  version: 待核实
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - official_url 无法自动访问（500）
+  - repo_url 无法自动访问（500）
+  - 版本号未能从官方页面确认
+  desc: Linux HID 子系统的工具集：hid-recorder 录制 hidraw 报告、hid-decode 解析报告描述符、uhid 回放，内核 HID 测试也用它。
+  pros:
+  - 录制/回放完整，适合回归测试
+  - 内核 HID 维护者在用
+  cons:
+  - 仅 Linux
+  related:
+  - 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+  - 70-枝干-调试测试与安全/工具与分析仪/08-测试仿真与虚拟化工具.md
+  note: gitlab.freedesktop.org 对匿名访问启用了人机验证，版本号待核实。
+- id: hidrdd
+  name: hidrdd
+  vendor: abend0c1
+  category: sw
+  group: analyze
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: 待核实
+  price: free
+  protocols:
+  - hid
+  use_cases:
+  - descriptor
+  - analyze
+  official_url: https://github.com/abend0c1/hidrdd
+  repo_url: https://github.com/abend0c1/hidrdd
+  version: v2.0
+  version_date: '2020-09-21'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 许可证待核实
+  desc: HID 报告描述符反编译器，把十六进制描述符逐 Item 解码并生成对应的 C 结构体定义。
+  pros:
+  - Usage 表覆盖全
+  - 能直接生成 C 结构体
+  cons:
+  - 基于 REXX，需要安装解释器
+  related:
+  - 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+  - 20-枝干-设备类协议/HID-人机接口设备/01-HID描述符.md
+- id: waratah
+  name: Waratah（hidtools）
+  vendor: Microsoft
+  category: sw
+  group: analyze
+  type: official
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: MIT
+  price: free
+  protocols:
+  - hid
+  use_cases:
+  - descriptor
+  - firmware
+  official_url: https://github.com/microsoft/hidtools
+  repo_url: https://github.com/microsoft/hidtools
+  version: Waratah-v1.90
+  version_date: '2026-02-02'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 微软开源的 HID 报告描述符编译器，用高层 TOML 描述生成描述符字节与 C 头文件，减少手写 Item 出错。
+  pros:
+  - 声明式写法，可读性好
+  - 自动生成 C 结构
+  cons:
+  - 需要熟悉其 TOML 语法
+  related:
+  - 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+  - 20-枝干-设备类协议/HID-人机接口设备/01-HID描述符.md
+- id: hid-descriptor-tool
+  name: HID Descriptor Tool（DT）
+  vendor: USB-IF
+  category: sw
+  group: analyze
+  type: official
+  platforms:
+  - windows
+  license: USB-IF 免费工具
+  price: free
+  protocols:
+  - hid
+  use_cases:
+  - descriptor
+  official_url: https://www.usb.org/document-library/hid-descriptor-tool
+  version: dt.exe（已停止开发）
+  version_date: '2018-09-11'
+  lifecycle: deprecated
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: USB-IF 早年发布的 HID 报告描述符编辑与校验工具（dt.exe），现已停止开发，官方推荐改用 Waratah。
+  pros:
+  - 官方工具
+  - 可做描述符语法检查
+  cons:
+  - 年代久远、界面陈旧
+  - 只支持 Windows
+  related:
+  - 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+  - 20-枝干-设备类协议/HID-人机接口设备/01-HID描述符.md
+  note: USB-IF 页面注明 dt.exe 已停止开发，推荐改用微软 Waratah。
+- id: lecroy-protocol-suite
+  name: USB Protocol Suite（分析软件）
+  vendor: Teledyne LeCroy
+  category: sw
+  group: analyze
+  type: commercial
+  platforms:
+  - windows
+  license: 随硬件授权（查看器免费）
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - usb4
+  - typec
+  - pd
+  use_cases:
+  - analyze
+  official_url: https://www.teledynelecroy.com/support/softwaredownload/psgdocuments.aspx?standardid=4
+  version: Protocol Suite ≥ v10.50（Compliance Suite 8.51）
+  version_date: '2026-10-23'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Teledyne LeCroy USB 分析仪配套软件，离线可打开 .usb trace 查看与导出，是许多 USB-IF 测试报告的通用格式。
+  pros:
+  - 离线查看免费
+  - 解码层次深、带报告与导出
+  cons:
+  - 完整功能依赖硬件
+  - 仅 Windows
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/14-案例-USB3链路训练与Recovery循环.md
+  - 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md
+- id: ellisys-analyzer-sw
+  name: Ellisys USB Analyzer 软件
+  vendor: Ellisys
+  category: sw
+  group: analyze
+  type: commercial
+  platforms:
+  - windows
+  license: 随硬件授权（查看器免费）
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - typec
+  - pd
+  use_cases:
+  - analyze
+  official_url: https://www.ellisys.com/
+  version: 待核实
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 版本号未能从官方页面确认
+  desc: Ellisys 分析仪配套软件，可离线打开 trace，提供概览、实例、时序与 PD/电源视图。
+  pros:
+  - 可离线查看
+  - 视图层次清晰
+  cons:
+  - 完整抓包需对应硬件
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md
+  note: Ellisys 下载页对自动访问返回 403，软件版本待核实；链接指向官网首页。
+- id: tp-data-center
+  name: Data Center
+  vendor: Total Phase
+  category: sw
+  group: analyze
+  type: commercial
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: 随 Beagle 硬件免费
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - pd
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.totalphase.com/products/data-center/
+  version: v8.10
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Total Phase Beagle/PD 分析仪的抓包与分析软件，三平台可用，支持实时类解码与导出。
+  pros:
+  - Windows/Linux/macOS 三平台
+  - 软件免费更新
+  cons:
+  - 必须配 Total Phase 硬件抓包
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/12-案例-8000Hz鼠标回报率与抖动.md
+- id: saleae-logic2
+  name: Saleae Logic 2
+  vendor: Saleae
+  category: sw
+  group: analyze
+  type: commercial
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: 免费软件（配 Saleae 硬件）
+  price: free
+  protocols:
+  - usb2
+  - pd
+  use_cases:
+  - analyze
+  - electrical
+  official_url: https://www.saleae.com/pages/downloads
+  version: 待核实
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 版本号未能从官方页面确认
+  desc: Saleae 逻辑分析仪软件，内置 USB LS/FS 解码，可用扩展做 PD CC 等协议分析。
+  pros:
+  - 界面现代，扩展市场丰富
+  - 三平台
+  cons:
+  - 高速 USB 无法解码
+  - 需要 Saleae 硬件
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/04-开源与低成本分析工具.md

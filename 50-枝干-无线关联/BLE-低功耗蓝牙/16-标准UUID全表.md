@@ -13,6 +13,19 @@ doc-path: 50-枝干-无线关联/BLE-低功耗蓝牙/16-标准UUID全表.md
 > 字段结构语义见缓存规范 `80-参考资料/bluetooth/GATT_Specification_Supplement.pdf`（2026-02-05 版，
 > 注意：现行 GSS 正文已不含 UUID 编号，编号以本表（Assigned Numbers）为单一事实源）。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("标准 UUID 全表"))
+    声明
+    服务
+    特征
+    描述符
+    与本库各篇的关系
+```
+
 ## 声明（Declarations，0x2801 起）
 
 | UUID | 名称 | SIG 标识 |

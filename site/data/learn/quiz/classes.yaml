@@ -1,0 +1,403 @@
+# 题库 · 设备类（字段说明见 foundation.yaml 文件头）
+questions:
+  # cls-overview
+  - id: cls-001
+    m: cls-overview
+    type: single
+    q: bInterfaceClass=0x03 是哪一类？
+    options: [HID, Mass Storage, Audio, CDC-Control]
+    answer: 0
+    explain: 0x01 Audio、0x02 CDC-Control、0x03 HID、0x08 Mass Storage、0x0E Video。
+    src: 20-枝干-设备类协议/00-设备类索引.md
+    ev: '| 0x03 | HID |'
+  - id: cls-002
+    m: cls-overview
+    type: single
+    q: UVC 摄像头的接口类代码是？
+    options: [0x0E, 0x0A, 0x06, 0x10]
+    answer: 0
+    explain: Video 类 0x0E；0x0A 是 CDC-Data，0x06 是 Image（PTP），0x10 是 Audio/Video。
+    src: 20-枝干-设备类协议/00-设备类索引.md
+    ev: '| 0x0E | Video |'
+  - id: cls-003
+    m: cls-overview
+    type: single
+    q: 蓝牙适配器（HCI over USB）使用哪个类代码？
+    options: [0xE0 Wireless Controller, 0xFF Vendor Specific, 0x02 CDC, 0xEF Miscellaneous]
+    answer: 0
+    explain: 0xE0 Wireless Controller，蓝牙无线适配器用子类 0x01/协议 0x01。
+    src: 90-附录/02-速查表大全.md
+    ev: '| 0xE0 | Wireless Controller 无线控制器 | 蓝牙无线适配器（子类 0x01/协议 0x01） |'
+  - id: cls-004
+    m: cls-overview
+    type: multi
+    q: 以下哪些类代码对应正确？
+    options: [0x08 Mass Storage, 0x09 Hub, 0x0B Smart Card, 0x07 Video]
+    answer: [0, 1, 2]
+    explain: 0x07 是 Printer，Video 是 0x0E。
+    src: 20-枝干-设备类协议/00-设备类索引.md
+    ev: '| 0x07 | Printer |'
+  - id: cls-005
+    m: cls-overview
+    type: single
+    q: DFU 与 USBTMC 共用的接口类代码是？
+    options: [0xFE Application Specific, 0xFF Vendor Specific, 0xDC Diagnostic, 0xEF Miscellaneous]
+    answer: 0
+    explain: 0xFE Application Specific：DFU（子类 0x01）、USBTMC（子类 0x03）。
+    src: 20-枝干-设备类协议/00-设备类索引.md
+    ev: '| 0xFE | Application Specific |'
+  # cls-hid
+  - id: hid-001
+    m: cls-hid
+    type: single
+    q: 报告描述符必须怎样获取？
+    options: [单独 GET_DESCRIPTOR(0x22), 随配置描述符一起读出, 用 GET_REPORT, 用 SET_IDLE]
+    answer: 0
+    explain: HID 类描述符（0x21）随配置连读，报告描述符（0x22）必须单独发 GET_DESCRIPTOR 请求。
+    src: 20-枝干-设备类协议/HID-人机接口设备/01-HID描述符.md
+    ev: '**必须单独 GET_DESCRIPTOR(0x22)**'
+  - id: hid-002
+    m: cls-hid
+    type: single
+    q: HID 短 Item 前缀字节的编码公式是？
+    options: [bTag<<4 | bType<<2 | bSize, bType<<4 | bTag<<2 | bSize, bSize<<6 | bTag, bTag | bType | bSize 直接相加]
+    answer: 0
+    explain: 前缀 = bTag<<4 | bType<<2 | bSize。例如 Usage Page：bTag=0、bType=01、1 字节 → 0x05。
+    src: 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+    ev: 前缀 = bTag<<4 | bType<<2 | bSize
+  - id: hid-003
+    m: cls-hid
+    type: single
+    q: Item 的 bType=01 表示哪一类？
+    options: [Global, Main, Local, Reserved]
+    answer: 0
+    explain: bType：00=Main，01=Global，10=Local。
+    src: 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+    ev: 'bType: 00=Main  01=Global  10=Local'
+  - id: hid-004
+    m: cls-hid
+    type: single
+    q: '`26 FF FF` 被解析为 Logical Maximum 的多少？'
+    options: ['-1', '65535', '255', '4095']
+    answer: 0
+    explain: Item 数据按有符号数解释，2 字节 0xFFFF 符号扩展为 -1——经典错误现场，想要 65535 需用 4 字节数据（前缀 0x27）。
+    src: 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+    ev: '| `26 FF FF` | Logical Maximum(**-1**)，经典符号扩展错误现场 |'
+  - id: hid-005
+    m: cls-hid
+    type: fill
+    q: 'Item `05 01` 的含义是 Usage Page(Generic ______)。（英文单词）'
+    answer: [Desktop]
+    explain: 05 = Usage Page 前缀，01 = Generic Desktop 页。
+    src: 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+    ev: '| `05 01` | Usage Page(Generic Desktop)，1 字节数据 |'
+  - id: hid-006
+    m: cls-hid
+    type: single
+    q: HID SET_REPORT 的 bRequest 是？
+    options: [0x09, 0x01, 0x0A, 0x0B]
+    answer: 0
+    explain: GET_REPORT 0x01、GET_IDLE 0x02、GET_PROTOCOL 0x03、SET_REPORT 0x09、SET_IDLE 0x0A、SET_PROTOCOL 0x0B。
+    src: 20-枝干-设备类协议/HID-人机接口设备/04-传输与类特定请求.md
+    ev: '| SET_REPORT | `0x09` | `0x21` |'
+  - id: hid-007
+    m: cls-hid
+    type: single
+    q: Feature 报告走哪条通道？
+    options: [控制管道 EP0, 中断 IN 端点, 中断 OUT 端点, 批量端点]
+    answer: 0
+    explain: Feature 报告是配置语义的数据，只能经控制传输 SET_REPORT/GET_REPORT(Feature) 读写。
+    src: 20-枝干-设备类协议/HID-人机接口设备/04-传输与类特定请求.md
+    ev: 六个类特定请求、**Feature 报告**、未实现中断 OUT 时的 Output 报告
+  - id: hid-008
+    m: cls-hid
+    type: single
+    q: bInterfaceSubClass=0x01 在 HID 接口上表示？
+    options: [支持 Boot 协议, 键盘, 鼠标, 厂商自定义]
+    answer: 0
+    explain: 子类 0x01 = 支持 Boot 协议；协议 0x01 Boot 键盘、0x02 Boot 鼠标，只在子类为 1 时有意义。
+    src: 20-枝干-设备类协议/HID-人机接口设备/00-HID概述与定位.md
+    ev: '| `bInterfaceSubClass` | `0x01` | 支持 Boot 协议(Boot Protocol) |'
+  - id: hid-009
+    m: cls-hid
+    type: single
+    q: HID 描述符 bcdHID=0x0111 表示？
+    options: [HID 1.11, HID 0.111, USB 1.1, HID 11.1]
+    answer: 0
+    explain: bcdHID 是类规范版本号 BCD，0x0111 = HID 1.11。
+    src: 20-枝干-设备类协议/HID-人机接口设备/01-HID描述符.md
+    ev: '`0x0111` = HID 1.11'
+  - id: hid-010
+    m: cls-hid
+    type: single
+    q: 完整 Usage 0x00010030 指的是？
+    options: [Generic Desktop 页的 X 轴, Keyboard 页的 A 键, Consumer 页的音量, Button 页第 48 键]
+    answer: 0
+    explain: Usage 是 32 位，高位 Page、低位 ID：0x0001 Generic Desktop + 0x0030 X。
+    src: 20-枝干-设备类协议/HID-人机接口设备/03-Usage体系与集合.md
+    ev: '例: 0x00010030 = Generic Desktop 页的 X 轴'
+  - id: hid-011
+    m: cls-hid
+    type: tf
+    q: GET_PROTOCOL 返回 0 表示 Report 协议。
+    answer: false
+    explain: 0=Boot，1=Report。
+    src: 20-枝干-设备类协议/HID-人机接口设备/04-传输与类特定请求.md
+    ev: '| GET_PROTOCOL | `0x03` | `0xA1` | 0 | 接口号 | 1 | 0=Boot，1=Report |'
+  - id: hid-012
+    m: cls-hid
+    type: single
+    q: 'Main Item `81 02` 声明的是？'
+    options: [一段设备→主机的 Input 数据字段, Output 字段, Feature 字段, Collection 开始]
+    answer: 0
+    explain: Input 前缀为 0x80+位图，`81 02` 即 Input(Data,Var,Abs)。
+    src: 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+    ev: '| Input | `0x80`+位图 → 实际如 `81 02` | 声明一段"设备→主机"数据字段 |'
+  # cls-hid-adv
+  - id: hida-001
+    m: cls-hid-adv
+    type: single
+    q: Boot 键盘的 Input 报告固定多少字节？
+    options: ['8', '6', '3', '64']
+    answer: 0
+    explain: 字节 0 修饰键、字节 1 保留、字节 2~7 共 6 个键码（6KRO）。
+    src: 20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md
+    ev: Input 报告是**固定 8 字节**
+  - id: hida-002
+    m: cls-hid-adv
+    type: single
+    q: Boot 键盘修饰键字节中，bit1 对应哪个键？
+    options: [左 Shift, 左 Ctrl, 左 Alt, 右 Shift]
+    answer: 0
+    explain: bit0 左Ctrl、bit1 左Shift、bit2 左Alt、bit3 左GUI、bit4~7 对应右侧。
+    src: 90-附录/02-速查表大全.md
+    ev: '| 键 | 左Ctrl | 左Shift | 左Alt | 左GUI | 右Ctrl | 右Shift | 右Alt | 右GUI |'
+  - id: hida-003
+    m: cls-hid-adv
+    type: fill
+    q: 键盘页中 Enter 键的 Usage ID 是 0x__。
+    answer: ['28', '0x28']
+    explain: A~Z 0x04~0x1D、Enter 0x28、Esc 0x29、Backspace 0x2A、Tab 0x2B、Space 0x2C。
+    src: 90-附录/02-速查表大全.md
+    ev: '| A~Z | 0x04~0x1D | Enter | 0x28 |'
+  - id: hida-004
+    m: cls-hid-adv
+    type: single
+    q: NKRO（全键无冲）常用的报告结构是？
+    options: [1 字节 Report ID + 32 字节（256 位）键位图, 8 字节 Boot 报告, 6 个键码数组, 每键一个报告]
+    answer: 0
+    explain: 每键一位，同时按下任意多键互不冲突；硬件前提是每个键串联隔离二极管。
+    src: 20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md
+    ev: 用 1 字节 Report ID + 32 字节（256 位）键位图
+  - id: hida-005
+    m: cls-hid-adv
+    type: single
+    q: Boot 鼠标 Input 报告的基准长度是？
+    options: [3 字节, 8 字节, 4 字节, 6 字节]
+    answer: 0
+    explain: 按键 1 字节 + X、Y 相对位移各 1 字节（−127~127）。
+    src: 20-枝干-设备类协议/HID-人机接口设备/06-鼠标详解.md
+    ev: Input 报告固定为 3 字节
+  - id: hida-006
+    m: cls-hid-adv
+    type: single
+    q: 媒体键「音量+」在 Consumer 页（0x0C）的 Usage 是？
+    options: [0xE9, 0xEA, 0xCD, 0x30]
+    answer: 0
+    explain: 0xE9 Volume Increment、0xEA Volume Decrement、0xCD Play/Pause。
+    src: 20-枝干-设备类协议/HID-人机接口设备/07-消费控制与多媒体.md
+    ev: '| `0xE9` | Volume Increment | 音量+ |'
+  - id: hida-007
+    m: cls-hid-adv
+    type: tf
+    q: 键盘 LED 的 Usage ID（LED 页 0x08）与 Boot 报告位掩码是两套不同的编号。
+    answer: true
+    explain: 文章特别提醒要区分 LED 页 Usage ID 与 Boot 报告的位掩码。
+    src: 20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md
+    ev: 注意区分**Usage ID**（LED 页 0x08 分配）与**Boot 报告位掩码**两套编号
+  - id: hida-008
+    m: cls-hid-adv
+    type: single
+    q: 6KRO 数组方案在第 7 个键同拍按下时会怎样？
+    options: [被丢弃或覆盖, 自动切换为 NKRO, 发两个报告, 触发 STALL]
+    answer: 0
+    explain: 6KRO 只有 6 个键码槽，第 7 个同拍按键被丢弃或覆盖。
+    src: 20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md
+    ev: 第 7 个同拍按键被丢弃或覆盖
+  # cls-cdc-msc
+  - id: cdc-001
+    m: cls-cdc-msc
+    type: single
+    q: CDC-ACM 的 SET_LINE_CODING 请求码与数据长度分别是？
+    options: [0x20，7 字节, 0x22，0 字节, 0x21，7 字节, 0x20，4 字节]
+    answer: 0
+    explain: SET/GET_LINE_CODING 为 0x20/0x21，7 字节结构：dwDTERate(4) + 停止位 + 校验 + 数据位。
+    src: 20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md
+    ev: 7 字节线路编码结构
+  - id: cdc-002
+    m: cls-cdc-msc
+    type: single
+    q: SET_CONTROL_LINE_STATE（0x22）的 wValue bit0 表示？
+    options: [DTR, RTS, Break, CTS]
+    answer: 0
+    explain: bit0=DTR、bit1=RTS；驱动打开/关闭串口时会翻转 DTR，固件可据此判断主机是否断开。
+    src: 20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md
+    ev: wValue 位图：bit0=DTR（数据终端就绪），bit1=RTS（请求发送）
+  - id: cdc-003
+    m: cls-cdc-msc
+    type: single
+    q: 哪个 CDC 网络子类是「官方演进版，一包多帧」？
+    options: [NCM, ECM, RNDIS, ACM]
+    answer: 0
+    explain: ECM 一帧一事务性能弱；NCM 用 NTB 一包多帧；RNDIS 是微软私有方案。
+    src: 20-枝干-设备类协议/CDC-通信设备类/02-网络子类ECM-NCM-RNDIS.md
+    ev: '| 0x02/0x0D/0x00 | 官方演进版，一包多帧 |'
+  - id: msc-001
+    m: cls-cdc-msc
+    type: single
+    q: U 盘标准接口签名（类/子类/协议）是？
+    options: [0x08 / 0x06 / 0x50, 0x08 / 0x01 / 0x00, 0x06 / 0x08 / 0x50, 0x08 / 0x02 / 0x01]
+    answer: 0
+    explain: 0x08 Mass Storage、0x06 SCSI 透明命令集、0x50 Bulk-Only Transport。
+    src: 20-枝干-设备类协议/MSC-大容量存储/00-MSC概述与BOT.md
+    ev: bInterfaceClass=0x08, bInterfaceSubClass=0x06 (SCSI 透明命令集), bInterfaceProtocol=0x50 (BOT)
+  - id: msc-002
+    m: cls-cdc-msc
+    type: order
+    q: 排出 BOT 一条命令在批量端点上的三段顺序。
+    items: [CBW（31 字节，批量 OUT）, 数据阶段（IN 或 OUT，可无）, CSW（13 字节，批量 IN）]
+    explain: BOT 把一条 SCSI 命令变成 CBW → 数据 → CSW 三段，CSW 的 dCSWTag 必须与 CBW 配对。
+    src: 20-枝干-设备类协议/MSC-大容量存储/00-MSC概述与BOT.md
+    ev: ③ CSW (Command Status Wrapper, 13B, 批量IN)
+  - id: msc-003
+    m: cls-cdc-msc
+    type: fill
+    q: CBW 的签名 dCBWSignature=0x43425355，小端读作 "____"。
+    answer: [USBC]
+    explain: CBW 签名读作 USBC，CSW 签名 0x53425355 读作 USBS。
+    src: 20-枝干-设备类协议/MSC-大容量存储/00-MSC概述与BOT.md
+    ev: 0x43425355（小端读作 "USBC"）
+  - id: msc-004
+    m: cls-cdc-msc
+    type: single
+    q: CSW 的 bCSWStatus=0x02 表示？
+    options: [阶段错误，需复位恢复, 命令成功, 命令失败，需 REQUEST SENSE, 设备忙]
+    answer: 0
+    explain: 0x00 成功；0x01 失败（查 REQUEST SENSE）；0x02 阶段错误（严重，必须走复位恢复）。
+    src: 20-枝干-设备类协议/MSC-大容量存储/00-MSC概述与BOT.md
+    ev: 0x02=阶段错误(严重，需复位恢复)
+  - id: msc-005
+    m: cls-cdc-msc
+    type: single
+    q: GET_MAX_LUN 的 bRequest 是？单 LUN 设备返回什么？
+    options: [0xFE，返回 0, 0xFF，返回 1, 0xFE，返回 1, 0x01，返回 0]
+    answer: 0
+    explain: GET_MAX_LUN：bmRequestType=0xA1、bRequest=0xFE，返回最大 LUN 号，单 LUN 设备返回 0；0xFF 是 Bulk-Only Mass Storage Reset。
+    src: 20-枝干-设备类协议/MSC-大容量存储/00-MSC概述与BOT.md
+    ev: 返回 1 字节 = 最大 LUN 号，单 LUN 设备返回 0
+  - id: msc-006
+    m: cls-cdc-msc
+    type: single
+    q: SCSI INQUIRY 的操作码是？
+    options: [0x12, 0x25, 0x28, 0x00]
+    answer: 0
+    explain: INQUIRY 0x12（标准数据 36 字节）；READ CAPACITY(10) 0x25。
+    src: 20-枝干-设备类协议/MSC-大容量存储/01-SCSI命令与UFI.md
+    ev: INQUIRY (0x12) — 标准数据 36 字节
+  # cls-av
+  - id: av-001
+    m: cls-av
+    type: single
+    q: UVC 的视频流接口（VS）子类代码是？
+    options: [0x02, 0x01, 0x03, 0x0E]
+    answer: 0
+    explain: 类 0x0E；子类 0x01=视频控制 VC，0x02=视频流 VS。
+    src: 20-枝干-设备类协议/Video-UVC/00-UVC详解.md
+    ev: 子类 0x01=视频控制 (VC)，0x02=视频流 (VS)
+  - id: av-002
+    m: cls-av
+    type: order
+    q: UVC 开始取流前的参数协商顺序是？
+    items: [PROBE 协商（GET_INFO→GET_MIN/MAX→SET_CUR→GET_CUR）, COMMIT（SET_CUR → VS_COMMIT_CONTROL）, SET_INTERFACE 切到带宽合适的 Alt Setting]
+    explain: Probe/Commit 两阶段是 UVC 的招牌；敲定后 COMMIT 生效，再切 Alt Setting 开始同步传输。
+    src: 20-枝干-设备类协议/Video-UVC/00-UVC详解.md
+    ev: 'H->>D: COMMIT (SET_CUR → VS_COMMIT_CONTROL)'
+  - id: av-003
+    m: cls-av
+    type: single
+    q: UVC 载荷头里哪个位翻转标志新帧开始？
+    options: [FID, EOF, PTS, ERR]
+    answer: 0
+    explain: FID 翻转标志新帧开始，丢帧检测就靠 FID 序列。
+    src: 20-枝干-设备类协议/Video-UVC/00-UVC详解.md
+    ev: FID 翻转标志新帧开始
+  - id: av-004
+    m: cls-av
+    type: single
+    q: 停止播放时，UAC 主机为什么把音频流接口切到 Alt0？
+    options: [释放同步带宽, 降低采样率, 切换为批量传输, 进入挂起]
+    answer: 0
+    explain: Alt0 不带同步端点，释放预留带宽；开始播放再切 Alt1。
+    src: 20-枝干-设备类协议/Audio-UAC/00-UAC概述.md
+    ev: 停止播放 → 主机切 Alt0（释放带宽）
+  - id: av-005
+    m: cls-av
+    type: single
+    q: 全速异步播放设备的同步反馈端点用什么数值格式？
+    options: [10.14 定点（3 字节）, 16.16 定点（4 字节）, 浮点, 整数 Hz]
+    answer: 0
+    explain: 全速 10.14（3 字节，USB 2.0 §5.12.4.2）；高速为 16.16。
+    src: 20-枝干-设备类协议/Audio-UAC/01-UAC1.0详解.md
+    ev: 全速设备用 **10.14 定点**（3 字节
+  - id: av-006
+    m: cls-av
+    type: single
+    q: UAC2 相对 UAC1 的根本变化之一是？
+    options: [时钟成为一等实体（Clock Source/Selector/Multiplier）, 改用批量传输, 取消 Alt Setting, 只支持全速]
+    answer: 0
+    explain: UAC2 把采样率控制从端点属性升级为时钟实体的属性，并面向高速带宽。
+    src: 20-枝干-设备类协议/Audio-UAC/02-UAC2与UAC3.md
+    ev: '**时钟成为一等实体**'
+  - id: av-007
+    m: cls-av
+    type: fill
+    q: 'UAC1 采样率字段 tSamFreq 为 3 字节小端，`80 BB 00` = ______ Hz。'
+    answer: ['48000', '48 000', '48kHz', '48k']
+    explain: 0x00BB80 = 48000。
+    src: 20-枝干-设备类协议/Audio-UAC/01-UAC1.0详解.md
+    ev: '`80 BB 00` = 48000'
+  # cls-other
+  - id: oth-001
+    m: cls-other
+    type: single
+    q: DFU 接口在 Runtime 模式与 DFU 模式下的 bInterfaceProtocol 分别是？
+    options: [0x01 / 0x02, 0x02 / 0x01, 0x00 / 0x01, 0xFE / 0x01]
+    answer: 0
+    explain: 类 0xFE、子类 0x01；协议 0x01 Runtime（应用固件）、0x02 DFU（Bootloader）。
+    src: 20-枝干-设备类协议/其他设备类/01-DFU固件升级.md
+    ev: '| bInterfaceProtocol | 0x01 / 0x02 | Runtime 模式 / DFU 模式（见上表） |'
+  - id: oth-002
+    m: cls-other
+    type: order
+    q: 排出典型 DFU 升级流程。
+    items: [Runtime 模式收到 DFU_DETACH, 设备从总线分离并复位进 bootloader, 以 DFU 模式重新枚举, 主机执行下载与清单（Manifestation）]
+    explain: Runtime → DFU_DETACH → 分离复位 → 以 DFU 模式重新枚举（PID 常变化，如 STM32 的 0xDF11）→ 下载固件。
+    src: 20-枝干-设备类协议/其他设备类/01-DFU固件升级.md
+    ev: 典型升级流程：Runtime 模式收到 `DFU_DETACH` → 设备从总线分离 → 复位进 bootloader → 以 DFU 模式重新枚举
+  - id: oth-003
+    m: cls-other
+    type: single
+    q: DFU 1.1 规范的 bcdDFUVersion 是？
+    options: [0x0110, 0x0101, 0x0011, 0x1100]
+    answer: 0
+    explain: BCD 版本号，1.1 规范为 0x0110。
+    src: 20-枝干-设备类协议/其他设备类/01-DFU固件升级.md
+    ev: BCD 版本号，1.1 规范为 0x0110
+  - id: oth-004
+    m: cls-other
+    type: tf
+    q: MS OS 描述符的作用是让 Windows 根据固件声明自动绑定 winusb.sys，厂商零驱动。
+    answer: true
+    explain: 设备在固件里声明「请给我绑定 winusb.sys」，应用通过 WinUSB API 访问。
+    src: 20-枝干-设备类协议/其他设备类/06-WebUSB与厂商自定义类.md
+    ev: 让设备**在固件里声明**"请给我绑定 winusb.sys"

@@ -1,0 +1,8 @@
+sda
+sdb
+NAME  SIZE TRAN   MODEL            HCTL
+fd0     4K                         
+sda    16M usb    QEMU HARDDISK    2:0:0:0
+sdb    16M usb    QEMU HARDDISK    3:0:0:0
+sr0  1024M ata    QEMU DVD-ROM     1:0:0:0
+vda     3G virtio                  

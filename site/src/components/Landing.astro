@@ -39,7 +39,7 @@ const tools = [
       <h1>从协议到驱动与固件，<br />一棵能溯源的 USB 知识树</h1>
       <p class="lede">USB 2.0 核心、设备类、Type-C/PD、USB3/USB4、蓝牙 BLE，再到 Windows、Linux、macOS、iOS、Android 的驱动栈和虚拟 USB 研究，以及分析仪实战案例、WebHID/Node.js 等框架与 AI 时代的 USB 工程。事实尽量标到官方规范的章节与表号；还有配套的 <a href="/labs/">usb-labs 实现</a>可以对照代码动手。</p>
       <div class="cta">
-        <a class="btn primary" href="/guide/learning-paths/">按学习路线开始 <Icon name="right-arrow" size="1rem" /></a>
+        <a class="btn primary" href="/learn/">进入学习中心：路径 · 练习 · 测试 <Icon name="right-arrow" size="1rem" /></a>
         <a class="btn" href="/guide/research/">研究路线：虚拟 USB · 驱动 · 固件</a>
         <a class="btn ghost" href="/explore/graph/">打开知识图谱</a>
       </div>
@@ -56,12 +56,12 @@ const tools = [
           <span class="stack-k">{s.k}</span><span class="stack-v">{s.v}</span>
         </a>
       ))}
-      <p class="stack-cap">点任一层进入对应分枝</p>
+      <p class="stack-cap">点任一层进入对应分枝 · <a href="/posters/">🖼 USB 整体架构图（A4–A1 海报 / 壁纸）</a></p>
     </div>
   </section>
 
   <section class="l-sec">
-    <div class="l-head"><h2>学习路线</h2><a href="/guide/learning-paths/">完整路线与每阶段书单 →</a></div>
+    <div class="l-head"><h2>学习路线</h2><a href="/learn/">学习中心：7 条路径 · 进度 · 练习 →</a></div>
     <ol class="stage-grid">
       {stages.map((s: any) => (
         <li class="stage-card">

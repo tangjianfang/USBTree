@@ -21,7 +21,7 @@ Usage（用法）是 HID 的"语义词汇表"：报告描述符里的每个字�
 例: 0x00010030 = Generic Desktop 页的 X 轴
 ```
 
-- Usage Page 是 8 位编码空间（0x00~0xFF），Usage ID 是 16 位空间；
+- Usage Page 与 Usage ID 都是 16 位编码空间（0x0000~0xFFFF），合起来是 32 位扩展 Usage（HID 1.11 §5.5 与 §6.2.2.8：高 16 位为 Usage Page、低 16 位为 Usage ID；HUT 1.7 第 3 章 Usage Pages：Usage page values are limited to 16 bits）；
 - `Usage Page(Generic Desktop)` 后跟 `Usage(X 0x30)`，等价于完整 Usage `0x00010030`；
 - 分配权威是 USB-IF 的《HID Usage Tables》，任何页/ID 都应能在其中查到出处，**禁止私造**——厂商私有功能应使用厂商自定义页（0xFF00~0xFFFF）。
 
@@ -105,6 +105,8 @@ flowchart LR
     RD["报告描述符"] --> T1["TLC1: GDX/Mouse"] --> W1["Windows: 鼠标设备"]
     RD --> T2["TLC2: Keyboard"] --> W2["Windows: 键盘设备"]
     RD --> T3["TLC3: Consumer"] --> W3["Windows: 消费控制设备"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class RD,T1,W1,T2,W2,T3,W3 state
 ```
 
 - 一个 TLC ⇒ 一个 HID 设备实例：Windows 的 HID 类驱动为每个 TLC 生成独立的设备栈（PDO/FDO），所以"键鼠一体接收器"在一个 USB 接口里可以表现为系统里的两个设备。

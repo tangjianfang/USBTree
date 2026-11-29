@@ -10,6 +10,26 @@ doc-path: 20-枝干-设备类协议/Audio-UAC/03-UAC规范级-实体与请求全
 > ⬆️ 父节点: [00-UAC概述.md](00-UAC概述.md)
 > 📖 数据提取自 **UAC 1.0**（含 Frmts10 音频数据格式、Termt10 终端类型）与 **UAC 2.0**（Audio20 final），缓存见 [../../80-参考资料/README.md](../../80-参考资料/README.md)。架构叙述见 [01-UAC1.0详解.md](01-UAC1.0详解.md) / [02-UAC2与UAC3.md](02-UAC2与UAC3.md)，本文只放编号与字段。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  %% size: large — 按本文全部二级标题展开
+  root(("UAC 规范级附录：<br/>实体<br/>请求与选择子全表"))
+    类代码速记
+    UAC1 类特定请求码全表
+    UAC1 控制选择子
+    UAC1 终端类型完整表
+    UAC1 预置格式类型表
+    UAC1 GET_STAT 中断机制
+    UAC2 CS_INTERFACE<br/>描述符子类型全表
+    UAC2 类特定请求码 与寻址
+    UAC2 实体控制选择子全表
+    UAC2 其他类型码
+    UAC2 中断数据消息
+```
+
 ## 1. 类代码速记
 > 🔍 对抗抽查（evolve #20）：UAC2 CLOCK_SOURCE 子类型=0x0A 与 Audio20 原文比对一致。
 

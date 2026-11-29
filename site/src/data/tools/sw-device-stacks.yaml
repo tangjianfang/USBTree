@@ -1,0 +1,220 @@
+# USBTree 工具库 · 软件 · 设备端协议栈与固件框架
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: tinyusb
+  name: TinyUSB
+  vendor: TinyUSB 项目
+  category: sw
+  group: firmware
+  type: open-source
+  platforms:
+  - embedded
+  license: MIT
+  price: free
+  protocols:
+  - usb2
+  - hid
+  - cdc
+  - msc
+  - uac
+  - uvc
+  - dfu
+  use_cases:
+  - firmware
+  official_url: https://docs.tinyusb.org/
+  repo_url: https://github.com/hathach/tinyusb
+  version: 0.21.0
+  version_date: '2026-06-30'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 面向 MCU 的开源 USB 设备/主机协议栈，零动态内存、线程安全，支持数十个 MCU 系列，是 Raspberry Pi Pico SDK 与 ESP-IDF 的默认栈。
+  pros:
+  - MCU 覆盖最广
+  - 类驱动齐全
+  - MIT 许可，商用友好
+  cons:
+  - 高速等时与复杂复合设备需仔细调优
+  related:
+  - 60-枝干-主机侧与实现/05-实战-TinyUSB设备固件.md
+  - 60-枝干-主机侧与实现/03-设备端固件栈.md
+  - 65-枝干-框架与API/10-设备端框架与WebUSB固件桥接.md
+  - 65-枝干-框架与API/11-框架横向对比与选型指南.md
+- id: zephyr-usb
+  name: Zephyr USB 协议栈
+  vendor: Zephyr Project
+  category: sw
+  group: firmware
+  type: open-source
+  platforms:
+  - embedded
+  license: Apache-2.0
+  price: free
+  protocols:
+  - usb2
+  - hid
+  - cdc
+  - msc
+  - uac
+  - dfu
+  use_cases:
+  - firmware
+  official_url: https://docs.zephyrproject.org/latest/connectivity/usb/index.html
+  repo_url: https://github.com/zephyrproject-rtos/zephyr
+  version: v4.5.0
+  version_date: '2026-10-28'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Zephyr RTOS 内置的 USB 设备栈（新一代 device_next）与主机支持，可通过 devicetree 与 Kconfig 配置类。
+  pros:
+  - 与 RTOS、BLE 栈一体
+  - Linux 基金会项目，长期维护
+  cons:
+  - 新旧两套栈并存，迁移成本
+  related:
+  - 60-枝干-主机侧与实现/03-设备端固件栈.md
+  - 65-枝干-框架与API/10-设备端框架与WebUSB固件桥接.md
+  - 65-枝干-框架与API/11-框架横向对比与选型指南.md
+- id: usbx
+  name: Eclipse ThreadX USBX
+  vendor: Eclipse Foundation
+  category: sw
+  group: firmware
+  type: open-source
+  platforms:
+  - embedded
+  license: MIT
+  price: free
+  protocols:
+  - usb2
+  - hid
+  - cdc
+  - msc
+  - uac
+  - uvc
+  use_cases:
+  - firmware
+  official_url: https://github.com/eclipse-threadx/usbx
+  repo_url: https://github.com/eclipse-threadx/usbx
+  version: v6.5.2.202603_rel
+  version_date: '2026-10-02'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 原 Azure RTOS USBX，商业级 USB 主机/设备/OTG 栈，现由 Eclipse 基金会以 MIT 开源，STM32Cube 等广泛集成。
+  pros:
+  - 商业级质量与认证历史
+  - 主机侧类支持丰富
+  cons:
+  - 与 ThreadX 绑定较深
+  related:
+  - 60-枝干-主机侧与实现/03-设备端固件栈.md
+  - 65-枝干-框架与API/11-框架横向对比与选型指南.md
+- id: lufa
+  name: LUFA
+  vendor: Dean Camera
+  category: sw
+  group: firmware
+  type: open-source
+  platforms:
+  - embedded
+  license: MIT（含署名条款，待核实）
+  price: free
+  protocols:
+  - usb2
+  - hid
+  - cdc
+  - msc
+  - dfu
+  use_cases:
+  - firmware
+  official_url: https://github.com/abcminiuser/lufa
+  repo_url: https://github.com/abcminiuser/lufa
+  version: LUFA-170418
+  version_date: '2017-04-18'
+  lifecycle: slow
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 许可证待核实
+  desc: AVR USB MCU 上经典的开源 USB 框架，Arduino 的 USB 固件与大量键盘固件曾以它为基础。
+  pros:
+  - 示例丰富、文档详尽
+  - 学习 USB 设备实现的好教材
+  cons:
+  - 仅 AVR 系列，更新放缓
+  related:
+  - 60-枝干-主机侧与实现/03-设备端固件栈.md
+  note: fourwalledcubicle.com 官网 2026-11-29 访问返回 500，暂以 GitHub 仓库为准；最近正式发布为 2017 年。
+- id: linux-gadget
+  name: Linux USB Gadget（configfs）
+  vendor: Linux 内核
+  category: sw
+  group: firmware
+  type: official
+  platforms:
+  - linux
+  - embedded
+  license: GPL-2.0（内核）
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - hid
+  - cdc
+  - msc
+  - uac
+  - uvc
+  use_cases:
+  - firmware
+  - emulate
+  official_url: https://docs.kernel.org/usb/gadget_configfs.html
+  version: Linux 内核内置
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 让 Linux 设备（树莓派、i.MX 等带 UDC 的板子）扮演 USB 设备的内核框架，用 configfs 组合 HID/ACM/ECM/UVC/UAC 等功能。
+  pros:
+  - 功能组合灵活
+  - 适合做复杂复合设备原型
+  cons:
+  - 需要带 UDC 的硬件
+  related:
+  - 60-枝干-主机侧与实现/07-实战-LinuxGadget与usbip.md
+  - 70-枝干-调试测试与安全/工具与分析仪/08-测试仿真与虚拟化工具.md
+- id: luna
+  name: LUNA
+  vendor: Great Scott Gadgets
+  category: sw
+  group: firmware
+  type: open-source
+  platforms:
+  - linux
+  - windows
+  - macos
+  license: BSD-3-Clause
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - firmware
+  - emulate
+  official_url: https://luna.readthedocs.io/
+  repo_url: https://github.com/greatscottgadgets/luna
+  version: 0.2.3
+  version_date: '2025-08-22'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 基于 Amaranth HDL 的 USB 门级（gateware）框架，可在 FPGA 上实现 USB 设备与分析功能，Cynthion 的核心。
+  pros:
+  - 用 Python 写 USB 硬件逻辑
+  - 研究 USB 物理/链路层的利器
+  cons:
+  - 需要 FPGA 与 HDL 基础
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/04-开源与低成本分析工具.md

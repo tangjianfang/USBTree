@@ -29,6 +29,8 @@ flowchart LR
     R -->|"广播二跳"| B["灯泡节点"]
     P["手机<br/>(不支持 Mesh 射频栈)"] -->|"GATT 连接"| X["Proxy 节点<br/>Mesh Proxy Service 0x1828"]
     X -->|"ADV Bearer 转发"| B
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,R,B,P,X state
 ```
 
 ## 二、核心角色四件套
@@ -57,6 +59,8 @@ flowchart TB
         BE["Bearer 层<br/>ADV Bearer / GATT Proxy Bearer"]
     end
     M --> AC --> UT --> LT --> NL --> BE
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    class M,AC,UT,LT,NL,BE os
 ```
 
 ### 3.1 Network 层 PDU 格式概貌
@@ -128,17 +132,18 @@ Set 消息带 **Transaction Number + 源地址** 做事务去重：泛洪导致�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant P as Provisioner
     participant D as 新设备
     D->>P: Unprovisioned Device Beacon（含 UUID、OOB 信息）
     P->>D: Provisioning Invite（邀请，可带注意力测试）
-    D->>P: Provisioning Capabilities（算法/公钥类型/OOB 方式/输出输入位数）
+    D->>P: Provisioning Capabilities（算法/<br/>公钥类型/OOB 方式/输出输入位数）
     P->>D: Provisioning Start + Public Key（P-256）
     D->>P: Public Key
     Note over P,D: 双方 ECDH 算出共享密钥（可混入 OOB 秘密）
-    P->>D: Authentication：Output OOB（设备闪灯/出声/显示数字）
+    P->>D: Authentication：Output OOB<br/>（设备闪灯/出声/显示数字）
     P->>D: Confirmation + Random（校验通过）
-    D->>P: Provisioning Data（NetKey、DeviceKey、AppKey 索引、IV Index、分配的单播地址）
+    D->>P: Provisioning Data（NetKey、DeviceKey、<br/>AppKey 索引、IV Index、分配的单播地址）
     Note over D: 全程 AES-CCM 加密（会话密钥由 ECDH 派生）
 ```
 

@@ -89,6 +89,7 @@ ISO 7816-3 定义了卡与终端间的两种传输协议，CCID 用 SetParameter
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机(PC/SC)
     participant R as CCID读卡器
     participant C as 智能卡
@@ -146,10 +147,12 @@ APDU 透传（发 SELECT 一条应用，APDU 例：`00 A4 04 00 07 A0 00 00 00 0
 ## 9. 驱动与主机侧架构
 
 ```mermaid
-flowchart LR
-    APP[应用: 浏览器/WebAuthn, 银行客户端] -->|WinSCard / pcsc API| SC[智能卡资源管理器<br/>pcscd / Windows SCardSvr]
-    SC -->|IFDHandler 接口| LIB[libccid]
-    LIB -->|libusb/系统USB| DEV[CCID 读卡器]
+flowchart TB
+    APP["应用: 浏览器/WebAuthn, 银行客户端"] -->|"WinSCard / pcsc API"| SC["智能卡资源管理器<br/>pcscd / Windows SCardSvr"]
+    SC -->|"IFDHandler 接口"| LIB["libccid"]
+    LIB -->|"libusb/系统USB"| DEV["CCID 读卡器"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class APP,SC,LIB,DEV state
 ```
 
 | 平台 | 方案 |

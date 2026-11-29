@@ -1,0 +1,58 @@
+---
+// Mermaid 渲染器：astro-mermaid 只负责把 ```mermaid 转成 <pre class="mermaid">，
+// 这里按 tech-doc skill 的图表规范（theme base + 统一 themeVariables）渲染，并随明暗模式重绘。
+// 主题参数唯一来源：src/mermaid-style.json；规范说明：docs/diagram-style.md。
+---
+<script>
+  import style from '../mermaid-style.json';
+
+  const sel = 'pre.mermaid';
+  let mm: any = null;
+  let current = '';
+  const mode = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  // 去掉块内写死的 %%{init}%% 头（tech-doc 生成的浅色头），统一用全局主题
+  const clean = (s: string) => s.replace(/^\s*%%\{init:[\s\S]*?\}%%\s*\n/, '');
+
+  // 宽图在窄屏上不缩到看不清：最小保留 MIN 倍字号，超出部分在图卡内横向滚动（页面本身不溢出）
+  const MIN = 0.6;
+  function fit(n: HTMLElement) {
+    const svg = n.querySelector('svg'); if (!svg) return;
+    const natural = svg.viewBox?.baseVal?.width || 0;
+    const box = (n.closest('.mz-wrap') as HTMLElement | null)?.clientWidth || n.clientWidth || window.innerWidth;
+    if (!natural) return;
+    if (natural * MIN > box) { svg.style.maxWidth = 'none'; svg.style.width = Math.round(natural * MIN) + 'px'; n.classList.add('mz-scroll'); }
+  }
+  async function render(force = false) {
+    const nodes = [...document.querySelectorAll<HTMLElement>(sel)];
+    if (!nodes.length) return;
+    const m = mode();
+    if (!force && m === current && nodes.every((n) => n.dataset.processed)) return;
+    if (!mm) mm = (await import('mermaid')).default;
+    if (m !== current) {
+      const { base } = style as any;
+      mm.initialize({ startOnLoad: false, ...base, themeVariables: { ...(style as any)[m], fontFamily: base.fontFamily } });
+      current = m;
+      nodes.forEach((n) => { delete n.dataset.processed; });
+    }
+    for (const n of nodes) {
+      if (n.dataset.processed) continue;
+      if (!n.dataset.diagram) n.dataset.diagram = n.textContent || '';
+      const id = 'mmd-' + Math.random().toString(36).slice(2, 10);
+      try {
+        const { svg } = await mm.render(id, clean(n.dataset.diagram));
+        n.innerHTML = svg;
+        fit(n);
+        n.dataset.processed = 'true';
+        n.setAttribute('data-processed', 'true');
+      } catch (e: any) {
+        document.getElementById('d' + id)?.remove();
+        n.textContent = '图表渲染失败：' + (e?.message || e);
+        n.dataset.processed = 'true';
+        n.classList.add('mermaid-error');
+      }
+    }
+  }
+  render();
+  new MutationObserver(() => { if (mode() !== current) render(true); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>

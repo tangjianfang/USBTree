@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # USBTree 全库一致性校验：链接 / 代码围栏 / 图谱引用 / frontmatter 覆盖 / 关系边端点 /
 # title≡H1 / 导出新鲜度 / H1 唯一 / 命名区块 / 孤页可达 / 统计数字
+# 第 13 项：工具库数据（site/src/data/tools/*.yaml，tools/check_tools.py）。
 # 用法: bash tools/validate.sh   （退出码 0 = 全部通过）
 # ai-kb/ 与 tech-doc/ 是派生产物，不参与内容页检查与篇数统计（见 check_orphans.py、gen_stats.py）。
 # site/ 是静态站点工程（Astro Starlight，正文在构建时从仓库生成，含 node_modules），不参与任何检查。
@@ -18,7 +19,7 @@ else
   PY=""
 fi
 
-echo "== 1/11 Markdown 相对链接 =="
+echo "== 1/13 Markdown 相对链接 =="
 broken=0; specinfo=0
 while IFS= read -r f; do
   dir=$(dirname "$f")
@@ -59,7 +60,7 @@ if [ -d ./tech-doc ]; then
 fi
 [ "$broken" -eq 0 ] && echo "  通过（另有 $specinfo 条规范二进制引用，按预期仅存在于本地缓存）" || rc=1
 
-echo "== 2/11 代码围栏闭合 =="
+echo "== 2/13 代码围栏闭合 =="
 unbalanced=0
 while IFS= read -r f; do
   n=$(grep -c '^```' "$f")
@@ -67,7 +68,7 @@ while IFS= read -r f; do
 done < <(find . -name '*.md' -type f -not -path './ai-kb/*' -not -path './site/*')
 [ "$unbalanced" -eq 0 ] && echo "  通过" || rc=1
 
-echo "== 3/11 图谱引用完整性（实体 docs 与边 evidence 必须真实存在） =="
+echo "== 3/13 图谱引用完整性（实体 docs 与边 evidence 必须真实存在） =="
 badref=0
 while IFS= read -r p; do
   [ -n "$p" ] || continue
@@ -75,7 +76,7 @@ while IFS= read -r p; do
 done < <(grep -E '^[[:space:]]*(docs|evidence):' graph/entities.yaml graph/relations.yaml | sed -E 's/^[^:]*:[[:space:]]*//; s/^(docs|evidence):[[:space:]]*//')
 [ "$badref" -eq 0 ] && echo "  通过" || rc=1
 
-echo "== 4/11 frontmatter 覆盖（10~90 内容目录，含 65、78） =="
+echo "== 4/13 frontmatter 覆盖（10~90 内容目录，含 65、78） =="
 total=0; missing=0
 for d in 10-* 20-* 30-* 40-* 50-* 60-* 65-* 70-* 78-* 90-*; do
   [ -d "$d" ] || continue
@@ -89,7 +90,7 @@ done
 echo "  内容文件 $total 篇，缺 frontmatter $missing 篇"
 [ "$missing" -eq 0 ] || rc=1
 
-echo "== 5/11 关系边端点存在性（relations from/to ⊆ entities id） =="
+echo "== 5/13 关系边端点存在性（relations from/to ⊆ entities id） =="
 grep -E '^[[:space:]]*- id:' graph/entities.yaml | sed -E 's/.*- id:[[:space:]]*//' | sort -u > /tmp/usbtree_ids.$$
 bad5=0
 while IFS= read -r v; do
@@ -101,7 +102,7 @@ done < <(grep -E '^[[:space:]]*(from|to):' graph/relations.yaml | sed -E 's/.*:[
 rm -f /tmp/usbtree_ids.$$
 [ "$bad5" -eq 0 ] && echo "  通过" || rc=1
 
-echo "== 6/11 frontmatter title 与正文 H1 一致 =="
+echo "== 6/13 frontmatter title 与正文 H1 一致 =="
 mismatch=0
 for d in 10-* 20-* 30-* 40-* 50-* 60-* 65-* 70-* 78-* 90-*; do
   [ -d "$d" ] || continue
@@ -124,7 +125,7 @@ for d in 10-* 20-* 30-* 40-* 50-* 60-* 65-* 70-* 78-* 90-*; do
 done
 [ "$mismatch" -eq 0 ] && echo "  通过" || rc=1
 
-echo "== 7/11 graph/export.mmd 新鲜度（与数据源重新生成结果一致） =="
+echo "== 7/13 graph/export.mmd 新鲜度（与数据源重新生成结果一致） =="
 if bash tools/gen_graph.sh /tmp/usbtree_export_check.mmd >/dev/null 2>&1; then
   if diff -q /tmp/usbtree_export_check.mmd graph/export.mmd >/dev/null 2>&1; then
     echo "  通过"; rm -f /tmp/usbtree_export_check.mmd
@@ -135,7 +136,7 @@ else
   echo "  生成失败"; rc=1
 fi
 
-echo "== 8/11 内容文件 H1 标题唯一性 =="
+echo "== 8/13 内容文件 H1 标题唯一性 =="
 list=$(mktemp)
 dups=$(mktemp)
 for d in 10-* 20-* 30-* 40-* 50-* 60-* 65-* 70-* 78-* 90-*; do
@@ -157,7 +158,7 @@ else
 fi
 rm -f "$list" "$dups"
 
-echo "== 9/11 命名区块新鲜度（graph/naming.yaml 单一事实源，只读比对） =="
+echo "== 9/13 命名区块新鲜度（graph/naming.yaml 单一事实源，只读比对） =="
 T90="90-附录/02-速查表大全.md"
 naming_out=$(mktemp)
 naming_err=$(mktemp)
@@ -174,7 +175,7 @@ else
 fi
 rm -f "$naming_out" "$naming_err"
 
-echo "== 10/11 孤页与入口可达性 =="
+echo "== 10/13 孤页与入口可达性 =="
 if [ -z "$PY" ]; then
   echo "  未找到 python3 或 python"; rc=1
 elif "$PY" tools/check_orphans.py; then
@@ -183,10 +184,28 @@ else
   rc=1
 fi
 
-echo "== 11/11 文档统计与仓库一致（篇数/图谱/清单/检查项） =="
+echo "== 11/13 文档统计与仓库一致（篇数/图谱/清单/检查项） =="
 if [ -z "$PY" ]; then
   echo "  未找到 python3 或 python"; rc=1
 elif "$PY" tools/gen_stats.py --check; then
+  echo "  通过"
+else
+  rc=1
+fi
+
+echo "== 12/13 学习中心课程体系与题库（模块/前置/课程存在；题目与记忆卡出处片段必须在源文件中） =="
+if [ -z "$PY" ]; then
+  echo "  未找到 python3 或 python"; rc=1
+elif "$PY" tools/check_learn.py; then
+  echo "  通过"
+else
+  rc=1
+fi
+
+echo "== 13/13 工具库数据（字段/枚举/URL/核对日期/去重，tools/check_tools.py） =="
+if [ -z "$PY" ]; then
+  echo "  未找到 python3 或 python"; rc=1
+elif "$PY" tools/check_tools.py; then
   echo "  通过"
 else
   rc=1

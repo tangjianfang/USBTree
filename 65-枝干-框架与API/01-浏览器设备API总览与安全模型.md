@@ -38,32 +38,41 @@ Chromium 把设备访问拆成三层进程：渲染进程里的 Blink 只持有 
 
 ```mermaid
 flowchart TB
-  subgraph R[渲染进程 · Blink]
-    JS["网页 JS<br/>navigator.usb / hid / serial / bluetooth"]
+    %% size: large — 整体架构全貌，拆开会丢失层间对照
+  subgraph R["渲染进程 · Blink"]
+    JS["网页 JS<br/>navigator.usb / hid /<br/>serial / bluetooth"]
   end
-  subgraph B[浏览器进程]
-    P["权限上下文<br/>(Chooser Context: 按 origin 持久化授权)"]
-    UI[设备选择器对话框]
+  subgraph B["浏览器进程"]
+    P["权限上下文<br/>(Chooser Context:<br/>按 origin 持久化授权)"]
+    UI["设备选择器对话框"]
     BL["黑名单 / 企业策略<br/>(WebUsbAllowDevicesForUrls 等)"]
   end
-  subgraph D[Device Service]
-    U[USB 服务]
-    H[HID 服务]
-    S[Serial 服务]
+  subgraph D["Device Service"]
+    U["USB 服务"]
+    H["HID 服务"]
+    S["Serial 服务"]
   end
-  subgraph OS[操作系统]
+  subgraph OS["操作系统"]
     WIN["Windows<br/>WinUSB · HID.dll/ReadFile · COMx"]
-    MAC["macOS<br/>IOKit (IOUSB/IOHIDManager) · /dev/cu.*"]
-    LNX["Linux/ChromeOS<br/>usbfs · hidraw · /dev/tty*<br/>(ChromeOS 经 permission_broker 开节点)"]
+    MAC["macOS<br/>IOKit (IOUSB/IOHIDManager)<br/>/dev/cu.*"]
+    LNX["Linux/ChromeOS<br/>usbfs · hidraw · /dev/tty*<br/>(ChromeOS 经<br/>permission_broker 开节点)"]
     AND["Android<br/>android.hardware.usb (WebUSB)"]
   end
-  JS -- Mojo --> P
+  JS -->|"Mojo"| P
   P --> UI
   P --> BL
-  P -- Mojo --> U & H & S
+  P -->|"Mojo"| U & H & S
   U --> WIN & MAC & LNX & AND
   H --> WIN & MAC & LNX
   S --> WIN & MAC & LNX
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+    class P,UI,BL host
+    class JS os
+    class U,H,S state
+    class WIN,MAC,LNX,AND note
 ```
 
 关键推论：

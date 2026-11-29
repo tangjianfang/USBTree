@@ -1,0 +1,135 @@
+# USBTree 工具库 · 硬件 · Type-C / PD 与供电测试
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: tp-pd-analyzer
+  name: USB Power Delivery Analyzer
+  vendor: Total Phase
+  category: hw
+  group: power
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  - linux
+  - macos
+  license: 商业硬件
+  price: mid
+  protocols:
+  - typec
+  - pd
+  use_cases:
+  - capture
+  - power
+  official_url: https://www.totalphase.com/products/usb-power-delivery-analyzer/
+  version: —（硬件，见官网在售型号）
+  lifecycle: eol
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 串在 Type-C 链路中的 PD 协议分析仪，抓 CC 线上 PD 消息并显示 VBUS 电压电流。
+  pros:
+  - PD 消息解码清晰
+  - 与 Data Center 软件统一
+  cons:
+  - 不分析 SuperSpeed 数据
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/03-PD与Type-C分析仪及电气测试仪器.md
+  - 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md
+  note: 官网产品页已标注 End-of-Life（2026-11-29 核对），新项目请看 Mercury T2C / Advisor T3 或 Ellisys 方案。
+- id: twinkie
+  name: Twinkie
+  vendor: Google ChromiumOS
+  category: hw
+  group: power
+  type: open-source
+  platforms:
+  - hardware
+  - linux
+  license: 开源硬件
+  price: low
+  protocols:
+  - typec
+  - pd
+  use_cases:
+  - capture
+  - power
+  official_url: https://www.chromium.org/chromium-os/developer-library/guides/hardware-schematics/twinkie/
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: ChromiumOS 团队开源的 Type-C PD 嗅探器，串接在 Type-C 线上抓 CC 线 PD 报文并测 VBUS。
+  pros:
+  - 开源设计，成本低
+  - 可与 sigrok 配合
+  cons:
+  - 不分析 USB 数据
+  - 采购需找第三方
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/03-PD与Type-C分析仪及电气测试仪器.md
+  - 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md
+- id: twinkie-v2
+  name: Twinkie v2（Twonkie 等社区衍生）
+  vendor: 社区
+  category: hw
+  group: power
+  type: open-source
+  platforms:
+  - hardware
+  - linux
+  license: 开源硬件（许可待核实）
+  price: low
+  protocols:
+  - typec
+  - pd
+  use_cases:
+  - capture
+  - power
+  official_url: https://github.com/dojoe/Twonkie
+  repo_url: https://github.com/dojoe/Twonkie
+  version: twonkie-20230611
+  version_date: '2023-06-11'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 许可证待核实
+  desc: 社区基于 Twinkie 设计的改进版 PD 嗅探器，便于自行打板制作。
+  pros:
+  - 易于 DIY
+  cons:
+  - 社区维护，文档有限
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/03-PD与Type-C分析仪及电气测试仪器.md
+- id: power-z-km003c
+  name: POWER-Z KM003C
+  vendor: ChargerLAB（充电头网）
+  category: hw
+  group: power
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  license: 商业硬件
+  price: low
+  protocols:
+  - typec
+  - pd
+  use_cases:
+  - power
+  - capture
+  official_url: https://www.power-z.com/products/chargerlab-power-z-km003c
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 高精度 Type-C 电压电流表，可解码 PD/私有快充协议、读 E-marker、触发诱骗，配电脑软件可录制曲线与 PD 报文。
+  pros:
+  - 价格低，功能多
+  - 快充协议识别全
+  cons:
+  - PD 抓包深度不及专业分析仪
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/03-PD与Type-C分析仪及电气测试仪器.md
+  - 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md

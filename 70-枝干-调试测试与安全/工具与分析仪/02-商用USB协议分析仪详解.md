@@ -25,14 +25,20 @@ doc-path: 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议�
 ## 2. 架构图：从被测链路到结论
 
 ```mermaid
-flowchart LR
+flowchart TB
     DUT["主机 ⇄ 被测设备"] --> ANA["分析仪硬件<br/>捕获 · 触发 · 过滤"]
     ANA -->|"USB / GbE"| SW["分析软件"]
-    SW --> V1["包 / 事务 / 传输 三级视图"]
+    SW --> V1["包 / 事务 / 传输<br/>三级视图"]
     SW --> V2["类解码<br/>HID · MSC · UAC · UVC …"]
     SW --> V3["统计<br/>吞吐 · 错误率 · 时间分布"]
     SW --> EXP["导出<br/>CSV · 文本 · 私有 trace"]
-    EXP --> SCRIPT["自写脚本<br/>回报率直方图 · 厂商协议解码"]
+    EXP --> SCRIPT["自写脚本<br/>回报率直方图 · 厂商协议"]
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef ext fill:#fef9c3,stroke:#ca8a04,color:#713f12
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    class DUT hw
+    class ANA ext
+    class SW,V1,V2,V3,EXP,SCRIPT host
 ```
 
 ## 3. Total Phase Beagle 系列
@@ -49,6 +55,20 @@ flowchart LR
 **适用**：单人/小团队的 FS/HS 外设调试主力；需要把分析仪接进自动化测试（API 成熟）；Linux/macOS 主机上也要跑分析软件。
 **局限**：最高只到 5 Gbps（无 Gen 2、无 USB4）；无 PD 抓包（Total Phase 的 USB Power Delivery Analyzer 已停产，官方推荐替代为 Infineon CY4500 EZ-PD Protocol Analyzer）；Data Center 不能直接流式落盘。
 
+**Data Center 界面**（📦 官方截图）：
+
+![Total Phase Data Center 官方截图：主窗口，左侧事务列表，右侧过滤/搜索与详情窗格](../../site/public/img/tools/vendor-tp-data-center-overview.webp)
+
+*来源：<https://www.totalphase.com/products/data-center/>，截取于 2026-11。*
+
+![Total Phase Data Center 官方截图：HS 类级解码，事务列表展开到类请求，下方十六进制与右侧字段解码](../../site/public/img/tools/vendor-tp-hs-class-decoding.webp)
+
+*来源：<https://www.totalphase.com/products/beagle-usb480/>，截取于 2026-11。类级解码把 SETUP 的 8 字节直接翻译成 HID/MSC 等类请求名，相当于 Wireshark 的 usbhid/usbms 解码器，但多了包级时间戳。*
+
+![Total Phase Data Center 官方截图：Beagle USB 480 的 Statistics 标签页，按设备/端点统计包、事务与错误数](../../site/public/img/tools/vendor-tp-beagle480-statistics-tab.webp)
+
+*来源：<https://www.totalphase.com/products/beagle-usb480/>，截取于 2026-11。*
+
 ## 4. Teledyne LeCroy
 
 | 型号 | 协议 / 速率 | 录制内存 | 关键能力 |
@@ -64,6 +84,20 @@ flowchart LR
 **适用**：需要 USB 3.2 Gen 2、USB4/TBT、PD + USB 同屏、带流量发生器做异常注入、或要做 USB-IF 链路层/PD 合规预测试的团队。
 **局限**：分析软件当前只列 Windows 64 位；高端型号体积大、需交流供电；价格厂商未公开（官网商城只列部分选件），需询价。
 
+![Total Phase Data Center 官方截图：LiveFilter 窗格，按设备、端点、包类型实时过滤](../../site/public/img/tools/vendor-tp-usb-livefilter.webp)
+
+*来源：<https://www.totalphase.com/products/data-center/>，截取于 2026-11。LiveFilter 在显示层过滤（不影响已捕获数据），对应 §8 抓包设置里"只看 EP0"的那一步。*
+
+**USB Protocol Suite 界面**（📦 官方截图）：
+
+![Teledyne LeCroy 官方截图：CATC 风格 Trace View，每个包一行，彩色字段格逐个显示字段名与值](../../site/public/img/tools/vendor-lc-m4x-decode.webp)
+
+*来源：<https://www.teledynelecroy.com/protocolanalyzer/usb/voyager-m4x>，截取于 2026-11。每一格是一个字段（Packet 号、方向、类型、长度、时间……），点击可展开；这就是正文说的"彩色字段格"。*
+
+![Teledyne LeCroy 官方截图：Mercury 的高级触发设置，用状态框串联多级触发条件](../../site/public/img/tools/vendor-lc-mercury-adv-trigger.webp)
+
+*来源：<https://www.teledynelecroy.com/protocolanalyzer/usb/mercury-t2>，截取于 2026-11。*
+
 ## 5. Ellisys
 
 | 型号 | 协议 / 速率 | 缓冲 | 关键能力 |
@@ -75,6 +109,20 @@ flowchart LR
 
 **适用**：同时调 USB 数据和供电/Type-C 的产品（扩展坞、显示器、带 PD 的外设）；想用一台仪器既抓包又做主机/设备仿真；跨平台分析软件。
 **局限**：EX350 仅 x1（无 Gen 2x2/USB4）；内存容量未公开；价格未公开，需询价。
+
+**Ellisys 界面**（📦 官方截图）：
+
+![Ellisys USB Explorer 350 官方示意图：分析仪串在被测主机与被测设备之间，USB 3.0 上传到控制电脑，同时采集 USB 3.1、2.0、PD、VBUS 与逻辑信号](../../site/public/img/tools/vendor-ellisys-ex350-setup-analyzer.webp)
+
+*来源：<https://www.ellisys.com/products/usbex350/>，截取于 2026-11。*
+
+![Ellisys 分析软件官方截图：USB 3.1 Overview 列表，按协议层级折叠，右侧 Instant Link State、底部 Instant Timing](../../site/public/img/tools/vendor-ellisys-ex350-soft-overview.webp)
+
+*来源：<https://www.ellisys.com/products/usbex350/screenshots.php>，截取于 2026-11。*
+
+![Ellisys 分析软件官方截图：Instant Timing 时间轴，显示各包在时间上的分布与间隔](../../site/public/img/tools/vendor-ellisys-ex350-soft-timing.webp)
+
+*来源：<https://www.ellisys.com/products/usbex350/screenshots.php>，截取于 2026-11。*
 
 ## 6. 适用场景速配
 
@@ -103,6 +151,8 @@ flowchart LR
 2. 硬件过滤：抑制 SOF 与 NAK（否则 HS 下 8000 个/秒的 SOF 会迅速填满缓冲）。
 3. 触发条件：SETUP 包数据 = `21 09 xx 03 ...`（bmRequestType 0x21 类请求·接口·主机到设备；bRequest 0x09 SET_REPORT；wValue 高字节 0x03 = Feature 报告，见 HID 1.11 §7.2）。
 4. 打开 Data Center 的 USB 类解码，复现问题。
+
+> 📌 **本节数据**：分析仪 trace 是 🧪 **示例**。同一类 SET_REPORT(Feature) 请求在软件抓包里的 ✅ 实测样子（含 65 字节 wLength、STALL 与修复后对比）见 [06 §6](06-软件抓包工具实操.md)，可下载抓包对照着读。
 
 > 🧪 **示例 trace**（事务级，教学构造）
 

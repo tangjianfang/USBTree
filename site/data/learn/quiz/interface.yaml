@@ -1,0 +1,315 @@
+# 题库 · 接口 · 供电 · 高速（字段说明见 foundation.yaml 文件头）
+questions:
+  # pwr-typec
+  - id: tc-001
+    m: pwr-typec
+    type: single
+    q: Type-C 设备（Sink）在每根 CC 上接的下拉电阻 Rd 是多少？
+    options: [5.1 kΩ（±10%）, 56 kΩ, 1.5 kΩ, 1 kΩ]
+    answer: 0
+    explain: Rd = 5.1 kΩ 接地；Source 据此检测连接与方向。56 kΩ 是默认电流 Rp（3.3 V），约 1 kΩ 是 E-marker 线缆的 Ra。
+    src: 30-枝干-接口与供电/02-USBType-C详解.md
+    ev: '**Rd = 5.1 kΩ（±10%）** 接地'
+  - id: tc-002
+    m: pwr-typec
+    type: single
+    q: Source 的 Rp 上拉接 3.3 V 时，10 kΩ 广播的是哪档电流？
+    options: [3.0 A, 1.5 A, 默认 USB 电流, 5 A]
+    answer: 0
+    explain: 接 3.3 V：56 kΩ 默认电流、22 kΩ 1.5 A、10 kΩ 3.0 A；5 A 不能靠 Rp 广播，需要 PD + E-marker 线缆。
+    src: 30-枝干-接口与供电/02-USBType-C详解.md
+    ev: '| 3.0 A | 10 kΩ | 4.7 kΩ | 330 µA |'
+  - id: tc-003
+    m: pwr-typec
+    type: single
+    q: Source 如何判定 Type-C 线缆的插入方向？
+    options: [看哪根 CC 检测到 Rd 分压, 看 D+ 还是 D- 被上拉, 通过 PD 消息询问, 测量 VBUS 电压]
+    answer: 0
+    explain: 插头内只有一条 CC 线经 Rd 下拉到设备，哪根 CC 出现 Rd 分压即知方向。
+    src: 30-枝干-接口与供电/02-USBType-C详解.md
+    ev: 哪根 CC 检测到 Rd 分压 → 判定正/反插
+  - id: tc-004
+    m: pwr-typec
+    type: tf
+    q: 带 E-marker 的线缆会在一端 CC 上呈现约 1 kΩ 的 Ra，告诉 Source 需要提供 VCONN。
+    answer: true
+    explain: E-marker 线缆（5 A、USB4 40 Gbps、雷电等）用 Ra ≈ 1 kΩ（约 800 Ω~1.2 kΩ）钳位。
+    src: 30-枝干-接口与供电/02-USBType-C详解.md
+    ev: Ra ≈ 1 kΩ
+  - id: tc-005
+    m: pwr-typec
+    type: single
+    q: DisplayPort Alt Mode 使用的 SVID 是？
+    options: [0xFF01, 0x8087, 0x0001, 0x2109]
+    answer: 0
+    explain: VESA 的 SVID 为 0xFF01；Thunderbolt 使用 Intel 分配的 SVID。
+    src: 30-枝干-接口与供电/05-AlternateMode与E-marker.md
+    ev: VESA 为 0xFF01
+  - id: tc-006
+    m: pwr-typec
+    type: order
+    q: 排出进入 Alt Mode 的 VDM 发现流程。
+    items: [Discover Identity, Discover SVIDs, Discover Modes, Enter Mode]
+    explain: 全部借助 PD 的 VDM（消息类型 15）：先识别身份，再问支持哪些 SVID、该 SVID 下有哪些模式，最后 Enter Mode。
+    src: 30-枝干-接口与供电/05-AlternateMode与E-marker.md
+    ev: 'DFP->>UFP: Enter Mode（选定模式）'
+  - id: tc-007
+    m: pwr-typec
+    type: single
+    q: Type-C CC 连接去抖 tCCDebounce 的范围是？
+    options: [100 ~ 200 ms, 10 ~ 20 ms, 50 ~ 100 ms, 550 ~ 650 ms]
+    answer: 0
+    explain: Type-C 2.5 表 4-34：tCCDebounce 100~200 ms；tPDDebounce 10~20 ms；tErrorRecovery 550~650 ms。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| tCCDebounce（连接去抖） | 100 | 200 | ms |'
+  - id: tc-008
+    m: pwr-typec
+    type: single
+    q: Type-C 连接器有多少针？
+    options: ['24', '9', '5', '20']
+    answer: 0
+    explain: 24 针、可正反插的对称接口，核心创新是 CC 引脚体系。
+    src: 30-枝干-接口与供电/02-USBType-C详解.md
+    ev: 是 24 针、可正反插的对称接口
+  # pwr-bc
+  - id: bc-001
+    m: pwr-bc
+    type: single
+    q: BC 1.2 中「D+ 与 D− 短接」的是哪种端口？
+    options: [DCP 专用充电口, CDP 充电下行口, SDP 标准下行口, OTG 口]
+    answer: 0
+    explain: DCP 把 D+/D− 短接（不超过 200 Ω），设备无需枚举即可判定可取大电流；CDP 不短接，用 VDM_SRC 应答。
+    src: 30-枝干-接口与供电/03-BC1.2与专有快充.md
+    ev: '**D+ 与 D− 短接**（RDCP_DAT 不超过 200 Ω，§1.4.7）'
+  - id: bc-002
+    m: pwr-bc
+    type: order
+    q: 排出 BC 1.2 便携设备的检测顺序。
+    items: [DCD 数据接触检测（可选）, Primary Detection 主检测, Secondary Detection 次检测]
+    explain: §3.3.2：DCD（可选）→ Primary → Secondary；主检测区分 SDP 与 DCP/CDP，次检测再区分 DCP 与 CDP。
+    src: tech-doc/04-bc12-charger-detection.md
+    ev: 检测顺序：DCD（可选）→ Primary Detection → Secondary Detection（§3.3.2）
+  - id: bc-003
+    m: pwr-bc
+    type: single
+    q: SDP（标准下行口）在 USB 2.0 配置后能提供多大电流？
+    options: [500 mA, 1.5 A, 100 mA, 900 mA]
+    answer: 0
+    explain: SDP 行为等同普通 USB 口，需枚举；USB 2.0 配置后 500 mA，3.0 口为 900 mA。
+    src: 30-枝干-接口与供电/03-BC1.2与专有快充.md
+    ev: 500 mA（USB 2.0 配置后；3.0 口为 900 mA）
+  - id: bc-004
+    m: pwr-bc
+    type: tf
+    q: CDP 既能充电又能传数据。
+    answer: true
+    explain: CDP（Charging Downstream Port）有数据通信，ICDP 1.5~5.0 A。
+    src: 30-枝干-接口与供电/03-BC1.2与专有快充.md
+    ev: '| CDP | Charging Downstream Port（充电下行口） | 有 | ICDP 1.5~5.0 A |'
+  - id: bc-005
+    m: pwr-bc
+    type: single
+    q: 主检测（Primary）时便携设备在 D+ 上加什么、在 D− 上开什么？
+    options: [D+ 加 VDP_SRC，D− 开 IDM_SINK, D+ 开 IDP_SRC，D− 加 VDM_SRC, D+ 短接 D−, D+ 加 5 V]
+    answer: 0
+    explain: Primary：开 VDP_SRC 与 IDM_SINK，比较 D− 与 VDAT_REF；D− 跟随说明端口短接或 CDP。
+    src: tech-doc/04-bc12-charger-detection.md
+    ev: Primary：开 VDP_SRC 与 IDM_SINK，比较 D− 与 VDAT_REF
+  # pwr-pd
+  - id: pd-001
+    m: pwr-pd
+    type: single
+    q: USB PD 物理层在 CC 线上用什么编码通信？速率约多少？
+    options: [BMC 双相标记编码，约 300 kbps, NRZI，12 Mbps, BPSK 载波，约 300 kbps, 8b/10b，5 Gbps]
+    answer: 0
+    explain: 连接建立后 CC 从电阻编码切换为 BMC 调制，约 300 kbps、半双工；PD 1.0 的 VBUS BPSK 已弃用。
+    src: 30-枝干-接口与供电/04-USBPD协议.md
+    ev: 调制通信，速率约 **300 kbps**
+  - id: pd-002
+    m: pwr-pd
+    type: order
+    q: 排出一次 PD 显式契约协商的消息顺序。
+    items: [Source_Capabilities（1~7 个 PDO）, Request（选定一个 PDO）, Accept, PS_RDY（电源切换完成）]
+    explain: 每条消息都要收到对方 GoodCRC；Sink 须在 tSenderResponse 内回 Request，PS_RDY 表示新电压就位。
+    src: tech-doc/03-usb-pd-messages-timers.md
+    ev: 'S-->>K: PS_RDY（电源切换完成）'
+  - id: pd-003
+    m: pwr-pd
+    type: single
+    q: tSenderResponse（发送方等待响应）在 PD R3.3 Table 7.10 中的范围是？
+    options: [27 ~ 50 ms, 24 ~ 30 ms, 0.9 ~ 1.1 ms, 100 ~ 200 ms]
+    answer: 0
+    explain: 27~50 ms；旧表写的 24~30 ms 已按规范更正。0.9~1.1 ms 是 tReceive。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| tSenderResponse | 27 | — | 50 | ms |'
+  - id: pd-004
+    m: pwr-pd
+    type: single
+    q: PD 消息头中 Message ID 的取值范围是？
+    options: [0 ~ 7 循环, 0 ~ 15 循环, 0 ~ 255, 只有 0 和 1]
+    answer: 0
+    explain: Message ID 占 bit 11:9，0~7 循环，配合 GoodCRC 去重/确认。
+    src: 30-枝干-接口与供电/04-USBPD协议.md
+    ev: '| 11:9 | Message ID | 消息序号（0~7 循环），配合 GoodCRC 去重/确认 |'
+  - id: pd-005
+    m: pwr-pd
+    type: single
+    q: Source_Capabilities 最多携带几个 PDO？
+    options: ['7', '4', '8', '16']
+    answer: 0
+    explain: 消息 = 16 位消息头 + 0~7 个 32 位数据对象。
+    src: 30-枝干-接口与供电/04-USBPD协议.md
+    ev: Source 广播 PDO 列表（最多 7 个）
+  - id: pd-006
+    m: pwr-pd
+    type: single
+    q: PD 3.1 EPR 的最高功率是？
+    options: [240 W, 100 W, 140 W, 180 W]
+    answer: 0
+    explain: EPR 引入 28/36/48 V，最高 240 W（48 V × 5 A）；SPR 上限 100 W（20 V × 5 A）。
+    src: 30-枝干-接口与供电/04-USBPD协议.md
+    ev: 引入 **EPR** (Extended Power Range)：28/36/48 V，最高 240 W
+  - id: pd-007
+    m: pwr-pd
+    type: tf
+    q: 线缆承载超过 3 A（5 A）需要带 eMarker。
+    answer: true
+    explain: 固定 PDO 由源端广播、受电端按 RDO 请求；>3 A 的线缆必须带 eMarker。
+    src: 90-附录/02-速查表大全.md
+    ev: 线缆承载 >3A（5A）需带 eMarker
+  - id: pd-008
+    m: pwr-pd
+    type: single
+    q: nCapsCount（Source Capabilities 重发计数）是多少？
+    options: ['50', '3', '8', '100']
+    answer: 0
+    explain: PD R3.3 Table 7.12：nCapsCount = 50。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| nCapsCount（Source Cap 重发计数） | — | 50 | — | 次 |'
+  - id: pd-009
+    m: pwr-pd
+    type: multi
+    q: 关于 PD 物理层，哪些说法正确？
+    options: [半双工，每次发送必须收到 GoodCRC, 线路编码 4b5b + BMC，帧内带 CRC-32, 只在与连接方向一致的一根 CC 线上传输, PD 2.0 起改用 VBUS 上的 BPSK]
+    answer: [0, 1, 2]
+    explain: PD 1.0 曾用 VBUS BPSK，PD 2.0 起统一为 CC+BMC。
+    src: 30-枝干-接口与供电/04-USBPD协议.md
+    ev: 线路编码为 4b5b + BMC，帧内带 CRC-32
+  - id: pd-010
+    m: pwr-pd
+    type: single
+    q: SPR 模式下 tPSTransition（等待 PS_RDY）典型值是？
+    options: [500 ms, 50 ms, 925 ms, 15 s]
+    answer: 0
+    explain: SPR 450/500/550 ms；EPR 830/925/1020 ms。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| tPSTransition（SPR 模式） | 450 | 500 | 550 | ms |'
+  # hs-usb3
+  - id: u3-001
+    m: hs-usb3
+    type: single
+    q: USB 3.2 Gen 2（10 Gbps）使用什么线路编码？
+    options: [128b/132b, 8b/10b, NRZI, PAM-3]
+    answer: 0
+    explain: Gen 1 用 8b/10b（效率 80%），Gen 2 用 128b/132b（开销约 2.3%）。
+    src: 40-枝干-高速演进/01-USB3x与SuperSpeed.md
+    ev: '| Gen 2（USB 3.1 Gen2/3.2 Gen2x1） | 10 Gbps | **128b/132b** |'
+  - id: u3-002
+    m: hs-usb3
+    type: single
+    q: USB 3.2 Gen 1（5 Gbps，8b/10b）的有效数据速率约为？
+    options: [4 Gbps（80%）, 5 Gbps（100%）, 约 9.7 Gbps, 2.5 Gbps]
+    answer: 0
+    explain: 8b/10b 每 10 bit 携带 8 bit 数据，有效约 4 Gbps；Gen 2 的 128b/132b 约 9.7 Gbps。
+    src: 40-枝干-高速演进/01-USB3x与SuperSpeed.md
+    ev: '| 5 Gbps | **8b/10b** | 4 Gbps（80%） |'
+  - id: u3-003
+    m: hs-usb3
+    type: single
+    q: 链路训练中交换速率、通道与均衡能力的有序集是？
+    options: [TS1, TS2, FTS, SKP]
+    answer: 0
+    explain: TS1 是 Polling/Recovery 的主角；TS2 做训练确认并携带 Hot Reset/Loopback/Disable 标志。
+    src: 40-枝干-高速演进/04-USB3x包格式与LTSSM.md
+    ev: '| TS1 | 链路训练：速率、通道、均衡能力交换（Polling/Recovery 主角） |'
+  - id: u3-004
+    m: hs-usb3
+    type: single
+    q: tPollingLFPSTimeout 是多少？
+    options: [360 ms, 12 ms, 2 ms, 100 ms]
+    answer: 0
+    explain: USB 3.2 表 7-12：Polling.LFPS 超时 360 ms；Recovery.Active 2 ms。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| tPollingLFPSTimeout | Polling.LFPS(+Plus) | 360 ms |'
+  - id: u3-005
+    m: hs-usb3
+    type: tf
+    q: USB 3.x 没有数据时，线上仍要反复发 IN 令牌并收 NAK。
+    answer: false
+    explain: 3.x 基于信用流控，无信用不发，静默即空闲，无数据时线上开销为零。
+    src: 40-枝干-高速演进/04-USB3x包格式与LTSSM.md
+    ev: '**零**：无信用不发，静默即空闲'
+  - id: u3-006
+    m: hs-usb3
+    type: single
+    q: USB 3.x 链路层定时器的公差是？
+    options: [0 ~ +50%, ±10%, ±500 ppm, 0 ~ +10%]
+    answer: 0
+    explain: USB 3.2 spec §7.5：链路层定时器容差统一为 0~+50%。
+    src: 90-附录/03-时序参数全表.md
+    ev: 链路层定时器容差统一为 **0~+50%**（§7.5）
+  - id: u3-007
+    m: hs-usb3
+    type: single
+    q: LFPS 信令的标称频率约为多少？
+    options: [约 60 MHz, 约 5 GHz, 约 32 kHz, 约 300 kHz]
+    answer: 0
+    explain: LFPS 是方波突发，标称约 60 MHz，相对 5/10 Gbps 线速是「低频」，不要求先锁定高速 PLL。
+    src: 40-枝干-高速演进/04-USB3x包格式与LTSSM.md
+    ev: 标称频率约 60 MHz
+  - id: u3-008
+    m: hs-usb3
+    type: single
+    q: 发送方等待 ACK 超时后如何重发数据包？
+    options: [重发同一 DP，Retry Bit 置 1, 换新序号重发, 丢弃数据, 进入 Recovery]
+    answer: 0
+    explain: 接收方比对序号后丢弃重复包并重新 ACK，序号 + Retry 位实现零丢失、零重复。
+    src: 40-枝干-高速演进/04-USB3x包格式与LTSSM.md
+    ev: 重发同一 DP，Retry Bit 置 1
+  # hs-usb4
+  - id: u4-001
+    m: hs-usb4
+    type: single
+    q: USB4 的协议基础来自？
+    options: [Thunderbolt 3 协议, USB 3.2 Gen 2×2, PCIe 4.0, DisplayPort 2.0]
+    answer: 0
+    explain: USB4（2019）直接采用 Thunderbolt 3 协议作为基础，从共享总线变成分组路由网络。
+    src: 40-枝干-高速演进/02-USB4与雷电整合.md
+    ev: 直接采用 Thunderbolt 3 协议作为基础
+  - id: u4-002
+    m: hs-usb4
+    type: single
+    q: 在 USB4 Domain 中负责枚举、配置和管理路由器的是？
+    options: [CM 连接管理器（软件实体）, Host Router 硬件自主完成, 每个 Device Router, Hub 驱动]
+    answer: 0
+    explain: 一个 Domain 只有一个 CM，通常驻留宿主 OS/固件，仅通过控制包与路由器对话。
+    src: 40-枝干-高速演进/05-USB4深入-路由隧道与配置.md
+    ev: '| CM (Connection Manager) | 枚举、配置、管理 Domain 的**软件实体** |'
+  - id: u4-003
+    m: hs-usb4
+    type: single
+    q: USB4 v2 的调制方式与速率是？
+    options: [PAM-3，80G 对称 / 120G 非对称, NRZ，40G 对称, PAM-4，100G, 8b/10b，20G]
+    answer: 0
+    explain: 2022 年 USB4 v2：PAM-3，80G 对称 / 120G 非对称。
+    src: 40-枝干-高速演进/02-USB4与雷电整合.md
+    ev: USB4 v2（PAM-3，80G 对称 / 120G 非对称）
+  - id: u4-004
+    m: hs-usb4
+    type: multi
+    q: 以下哪些是 USB4 路由器的适配器类型？
+    options: [USB3 适配器, DP 适配器, PCIe 适配器, SATA 适配器]
+    answer: [0, 1, 2]
+    explain: 适配器是路由器的端口化出口：USB3、DP、PCIe、USB2 适配器等；上层协议以隧道形式承载。
+    src: 40-枝干-高速演进/02-USB4与雷电整合.md
+    ev: USB3 适配器、DP 适配器、PCIe 适配器、USB2 适配器等

@@ -20,6 +20,8 @@ flowchart LR
     P1["阶段1<br/>配对特征交换<br/>Pairing Request/Response"] --> P2["阶段2<br/>密钥生成<br/>（方法由 IO 能力×算法决定）"]
     P2 --> P3["阶段3<br/>密钥分发<br/>LTK/IRK/CSRK…"]
     P3 --> ENC["链路层加密<br/>LL_ENC_REQ 握手"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class P1,P2,P3,ENC state
 ```
 
 ### 1.1 阶段 1：Pairing Request / Response（7 字节定长）
@@ -77,6 +79,7 @@ SC 流程（简）：
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant I as 发起方
     participant R as 响应方
     I->>R: Pairing Request (SC=1)

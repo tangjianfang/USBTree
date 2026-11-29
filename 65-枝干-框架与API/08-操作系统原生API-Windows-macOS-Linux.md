@@ -22,23 +22,30 @@ doc-path: 65-枝干-框架与API/08-操作系统原生API-Windows-macOS-Linux.md
 ## 二、架构与实现原理
 
 ```mermaid
-flowchart TB
-  subgraph WIN[Windows]
-    A1[应用] --> W1["winusb.dll<br/>WinUsb_*"] --> W2["winusb.sys<br/>(KMDF 通用驱动)"]
+flowchart LR
+    %% size: large — 整体架构全貌，拆开会丢失层间对照
+  subgraph WIN["Windows"]
+    A1["应用"] --> W1["winusb.dll<br/>WinUsb_*"] --> W2["winusb.sys<br/>(KMDF 通用驱动)"]
     A1 --> H1["hid.dll<br/>HidD_* · ReadFile/WriteFile"] --> H2["hidclass.sys + hidusb.sys"]
     A1 --> S1["SetupAPI / CfgMgr32<br/>设备接口 GUID 枚举"]
-    W2 --> U1["usbccgp.sys (复合) → usbhub3.sys → usbxhci.sys"]
+    W2 --> U1["usbccgp.sys (复合) →<br/>usbhub3.sys → usbxhci.sys"]
     H2 --> U1
   end
-  subgraph MAC[macOS]
-    B1[应用] --> M1["IOUSBHost.framework"] --> M3["IOUSBHostFamily (内核)"]
+  subgraph MAC["macOS"]
+    B1["应用"] --> M1["IOUSBHost.framework"] --> M3["IOUSBHostFamily (内核)"]
     B1 --> M2["IOHIDManager / CoreHID"] --> M4["IOHIDFamily → IOUSBHostHIDDevice"]
     M4 --> M3
   end
-  subgraph LNX[Linux]
-    C1[应用] --> L1["open /dev/bus/usb/...<br/>ioctl USBDEVFS_SUBMITURB"] --> L3["usbcore (devio.c)"]
+  subgraph LNX["Linux"]
+    C1["应用"] --> L1["open /dev/bus/usb/...<br/>ioctl USBDEVFS_SUBMITURB"] --> L3["usbcore (devio.c)"]
     C1 --> L2["open /dev/hidrawN<br/>ioctl HIDIOCGFEATURE"] --> L4["hid-core → usbhid"] --> L3
   end
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+    class A1,W1,W2,H1,H2,S1,U1 os
+    class B1,M1,M3,M2,M4 state
+    class C1,L1,L3,L2,L4 note
 ```
 
 ### Windows 要点

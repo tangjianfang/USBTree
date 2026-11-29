@@ -117,9 +117,11 @@ Windows 老设备管理器里显示的"USB 打印支持（USB Printing Support�
 
 ```mermaid
 flowchart LR
-    APP[应用] --> CUPS[CUPS 打印框架] -->|过滤链生成 PCL/PS/ZPL| BE[usb 后端 libusb]
-    BE -->|批量OUT| P[打印机 0x07/0x01]
-    P -->|批量IN 状态| BE
+    APP["应用"] --> CUPS["CUPS 打印框架"] -->|"过滤链生成 PCL/PS/ZPL"| BE["usb 后端 libusb"]
+    BE -->|"批量OUT"| P["打印机 0x07/0x01"]
+    P -->|"批量IN 状态"| BE
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class APP,CUPS,BE,P state
 ```
 
 - Linux 内核传统驱动 `usblp` 把设备暴露为 `/dev/usb/lp0`（字符设备）；现代 CUPS 默认改用 **libusb 用户态 usb 后端**（需屏蔽 usblp 抢占设备）。

@@ -53,30 +53,48 @@ USBPcap 官方明确列出它看不到：总线状态（Suspended、Reset、High
 ### 2.1 观测点在系统中的位置
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph HOST["主机"]
         APP["应用 / 类驱动"] --> CORE["USB 核心栈<br/>URB / IRP"]
         CORE --> HCD["主机控制器驱动<br/>xhci_hcd / USBXHCI"]
         HCD --> HC["xHCI 硬件<br/>调度 · SOF · NAK 重试 · LPM"]
     end
     HC -->|"D+/D- 或 SS 差分对"| TAP["硬件分析仪<br/>串在线缆中间"]
-    TAP -->|"直通"| DEV["被测设备"]
-    M1(["usbmon / USBPcap"]) -.捕获点.-> CORE
-    M2(["USB ETW"]) -.捕获点.-> HCD
-    M3(["示波器探头"]) -.捕获点.-> TAP
+    TAP -->|"直通"| DEV[("被测设备")]
+    M1(["usbmon / USBPcap"]) -.->|"捕获点"| CORE
+    M2(["USB ETW"]) -.->|"捕获点"| HCD
+    M3(["示波器探头"]) -.->|"捕获点"| TAP
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef driver fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef ext fill:#fef9c3,stroke:#ca8a04,color:#713f12
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+    class APP host
+    class CORE,HCD driver
+    class HC hw
+    class TAP,M3 ext
+    class DEV device
+    class M1,M2 note
 ```
 
 ### 2.2 USB 2.0 被动式分析仪内部
 
 ```mermaid
-flowchart LR
-    H["主机口"] <-->|"直通走线<br/>不重定时"| D["设备口"]
-    H -.->|"高阻抽头"| PHY["监听用 PHY<br/>ULPI 60 MHz<br/>不驱动总线"]
-    PHY --> FPGA["FPGA<br/>包解析 · 时间戳<br/>过滤 · 触发"]
+flowchart TB
+    H["主机口"] <-->|"直通走线，不重定时"| D["设备口"]
+    H -.->|"高阻抽头"| PHY["监听用 PHY<br/>ULPI 60 MHz · 不驱动总线"]
+    PHY --> FPGA["FPGA<br/>包解析 · 时间戳 · 过滤 · 触发"]
     FPGA <--> RAM["板载缓冲<br/>SDRAM / HyperRAM"]
     FPGA --> UP["上传口<br/>USB / 以太网"]
     FPGA --> IO["触发 I/O<br/>接示波器 / 逻辑分析仪"]
-    UP --> PC["分析软件<br/>Data Center / Protocol Suite /<br/>Ellisys / Packetry"]
+    UP --> PC["分析软件<br/>Data Center · Protocol Suite<br/>Ellisys · Packetry"]
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef ext fill:#fef9c3,stroke:#ca8a04,color:#713f12
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    class H,D hw
+    class PHY,FPGA,RAM,UP,IO ext
+    class PC host
 ```
 
 要点：
@@ -89,9 +107,9 @@ flowchart LR
 ### 2.3 USB 3.x 分析仪：不能只"听"
 
 ```mermaid
-flowchart LR
+flowchart TB
     H["主机 SS Tx/Rx"] --> RX1["接收 + 均衡<br/>CDR"]
-    RX1 --> DEC1["解扰 · 8b/10b 或 128b/132b 解码"]
+    RX1 --> DEC1["解扰 · 解码<br/>8b/10b 或 128b/132b"]
     DEC1 --> CAP["捕获引擎<br/>链路命令 · 包头 · LTSSM"]
     RX1 --> TX1["重驱动 / 整形<br/>送往设备"]
     TX1 --> D["设备 SS Rx/Tx"]
@@ -99,6 +117,10 @@ flowchart LR
     RX2 --> CAP
     RX2 --> TX2["重驱动送往主机"] --> H
     CAP --> MEM["GB 级缓冲"]
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef ext fill:#fef9c3,stroke:#ca8a04,color:#713f12
+    class H,D hw
+    class RX1,DEC1,CAP,TX1,RX2,TX2,MEM ext
 ```
 
 5/10/20 Gbps 的差分信号无法用 USB 2.0 那种简单抽头监听，分析仪要对两个方向分别接收、恢复时钟、解扰解码，再把信号送往对端。厂商说法各异：Ellisys EX350 写"非侵入式信号整形、自适应均衡、可配置去加重与摆幅"；Beagle USB 5000 v2 写自动处理数据加扰、扩频时钟（SSC）、极性反转与接收端检测（Rx.Detect）；LeCroy Advisor T3 写"智能端接检测模式"以无缝捕获带内复位与热插拔。

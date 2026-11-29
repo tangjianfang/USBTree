@@ -16,9 +16,12 @@ for (const [dir, re] of [['tech-doc', /\.(html|md)$/], ['ai-kb', /\.md$/], ['gra
 }
 copy(path.join(ROOT, 'LICENSE'), path.join(DIST, 'LICENSE.txt'));
 copy(path.join(SITE, 'src/generated/graph.json'), path.join(DIST, 'data/graph.json'));
+// 例外：posters/ 下由 posters/build.sh 生成的架构图海报 PDF（usb-architecture-*.pdf）是本仓库自有作品，照常发布
+const POSTERS = path.join(DIST, 'posters');
+const ownPoster = (d, name) => d === POSTERS && /^usb-architecture-a[1-4](-bleed3mm)?\.pdf$/.test(name);
 const purge = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
   const p = path.join(d, e.name);
-  if (e.isDirectory()) purge(p); else if (/\.(pdf|zip)$/i.test(e.name)) fs.rmSync(p);
+  if (e.isDirectory()) purge(p); else if (/\.(pdf|zip)$/i.test(e.name) && !ownPoster(d, e.name)) fs.rmSync(p);
 } };
 purge(DIST);
 const html = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? html(path.join(d, e.name)) : e.name.endsWith('.html') ? 1 : 0), 0);

@@ -9,6 +9,21 @@ doc-path: 40-枝干-高速演进/08-USB4-DROM设备ROM规范.md
 > 上级: [05-USB4深入-路由隧道与配置](05-USB4深入-路由隧道与配置.md) · 规范原文缓存: [../../80-参考资料/usb-core/USB4-Specification-v2-2025-11.zip](../80-参考资料/usb-core/USB4-Specification-v2-2025-11.zip)（内含 `USB4 DROM Specification November 2025.pdf`，Rev 1.2）
 > 本叶数值均自该 PDF（pdftotext 提取）。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("USB4 DROM：<br/>设备 ROM 规范"))
+    DROM 是什么
+    访问方式
+    结构
+    Header Section
+    Adapter Entries<br/>与 Generic Entries
+    TBT3 兼容
+    工程要点
+```
+
 ## 1. DROM 是什么
 
 DROM（Device ROM）是 USB4 产品里的一块**静态只读描述数据**：CM（Connection Manager，通常即主机侧枚举驱动）通过路由器配置空间把它读出来，用于获知设备的厂商信息、适配器偏好与厂商自定义条目。关键性质（§4）：**DROM 是静态的，不反映产品动态状态**——动态能力走 Router/Adapter 配置空间寄存器（见 [05-USB4深入](05-USB4深入-路由隧道与配置.md)）。

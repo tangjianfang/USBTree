@@ -173,6 +173,7 @@ DFU 1.1 规范（表 4.2）定义了 0x00~0x0F 共 16 个错误码（下表描�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机
     participant D as 设备(DFU模式)
     H->>D: DNLOAD(wValue=0, wLength=1024) + 块0数据
@@ -183,12 +184,12 @@ sequenceDiagram
     D-->>H: bStatus=OK, bState=dfuDNLOAD-IDLE
     Note over H,D: 块0完成，继续下一块
     H->>D: DNLOAD(wValue=1, wLength=1024) + 块1数据
-    H->>D: GETSTATUS → (dfuDNBUSY/dfuDNLOAD-SYNC → dfuDNLOAD-IDLE)
+    H->>D: GETSTATUS → (dfuDNBUSY/<br/>dfuDNLOAD-SYNC → dfuDNLOAD-IDLE)
     Note over H,D: ...循环至最后一块...
     H->>D: DNLOAD(wValue=最后块+1, wLength=0)
     Note over H,D: wLength=0 宣告下载结束 → dfuMANIFEST-SYNC
     H->>D: GETSTATUS
-    D-->>H: bState=dfuMANIFEST → dfuMANIFEST-WAIT-RESET 或 dfuIDLE
+    D-->>H: bState=dfuMANIFEST →<br/>dfuMANIFEST-WAIT-RESET 或 dfuIDLE
     H->>D: 复位设备 → 新固件枚举
 ```
 
@@ -261,3 +262,4 @@ DfuSe 还在 DNLOAD 载荷里扩展了命令语义（如擦除、按地址写、
 - [../../10-树干-USB核心/11-错误处理与可靠性.md]（STALL 与错误恢复）
 - [../HID-人机接口设备/00-HID概述与定位.md]（同为设备类枝干的兄弟分枝）
 - [06-WebUSB与厂商自定义类.md]（浏览器内执行 DFU 的通道）
+- [引导加载与固件升级：DFU 与 UF2](../../60-枝干-主机侧与实现/固件开发入门/08-引导加载与DFU-UF2升级.md)（固件侧 Bootloader 结构与 UF2 对比）

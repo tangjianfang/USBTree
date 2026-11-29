@@ -70,12 +70,13 @@ USBTMC 的所有批量通信都以一个 **12 字节消息头**开头，之后�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机 PyVISA/VISA
     participant D as 仪器 USB488 接口
-    H->>D: Bulk-OUT 头 MsgID=0x01 DEV_DEP_MSG_OUT bTag=n TransferSize=6 EOM=1
+    H->>D: Bulk-OUT 头 MsgID=0x01 DEV_DEP_MSG_OUT<br/>bTag=n TransferSize=6 EOM=1
     H->>D: 数据 "*IDN?\n" + 对齐字节
-    H->>D: Bulk-OUT 头 MsgID=0x02 REQUEST_DEV_DEP_MSG_IN bTag=n+1 TransferSize=上限
-    D-->>H: Bulk-IN 头 MsgID=0x02 DEV_DEP_MSG_IN 回显 bTag=n+1 TransferSize=实际长度 EOM=1
+    H->>D: Bulk-OUT 头 MsgID=0x02 REQUEST_DEV_DEP_MSG_IN<br/>bTag=n+1 TransferSize=上限
+    D-->>H: Bulk-IN 头 MsgID=0x02 DEV_DEP_MSG_IN<br/>回显 bTag=n+1 TransferSize=实际长度 EOM=1
     D-->>H: 数据 "TEKTRONIX,MSO54,..." + 短包结束
 ```
 

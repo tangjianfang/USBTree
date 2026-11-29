@@ -36,12 +36,14 @@ USB "Still Image Capture Device"（静态图像采集设备）类把 **PTP**（P
 PTP 把设备抽象成三层树：
 
 ```mermaid
-flowchart TD
-    D[Device 设备<br/>GetDeviceInfo 描述能力] --> S1[Storage 存储ID 0x00010001<br/>内置存储]
-    D --> S2[Storage 存储ID 0x00020001<br/>SD 卡]
-    S1 --> O1[Object 句柄 0x00000010<br/>DCIM 关联对象/文件夹]
-    O1 --> O2[Object 0x00000011<br/>IMG_0001.JPG]
-    O1 --> O3[Object 0x00000012<br/>VID_0001.MP4]
+flowchart TB
+    D["Device 设备<br/>GetDeviceInfo 描述能力"] --> S1["Storage 存储ID 0x00010001<br/>内置存储"]
+    D --> S2["Storage 存储ID 0x00020001<br/>SD 卡"]
+    S1 --> O1["Object 句柄 0x00000010<br/>DCIM 关联对象/文件夹"]
+    O1 --> O2["Object 0x00000011<br/>IMG_0001.JPG"]
+    O1 --> O3["Object 0x00000012<br/>VID_0001.MP4"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class D,S1,S2,O1,O2,O3 state
 ```
 
 | 概念 | 载体 | 说明 |
@@ -57,6 +59,7 @@ flowchart TD
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机
     participant D as 设备
     Note over H,D: ①操作请求阶段

@@ -10,6 +10,19 @@ doc-path: 78-AI时代的USB/06-USB-AI加速器与AI外设.md
 
 "插一根棒子就能跑 AI"是 USB 推理加速器最大的卖点。本篇用官方资料和开源驱动源码，看清这类设备在 USB 上到底长什么样、该怎么选、有哪些坑。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("USB AI<br/>加速器与 AI 外设"))
+    Google Coral<br/>USB Accelerator
+    Intel Neural Compute<br/>Stick 2：已停产
+    Hailo：主力形态是<br/>PCIe，不是 USB
+    AI 摄像头与其他 AI 外设
+    选型核对表
+```
+
 ## 一、Google Coral USB Accelerator
 
 **【事实】** 官方技术参数（[产品页](https://gweb-coral-full.uc.r.appspot.com/products/accelerator/)、[入门文档](https://gweb-coral-full.uc.r.appspot.com/docs/accelerator/get-started/)）：

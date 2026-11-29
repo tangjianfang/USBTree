@@ -1,0 +1,8 @@
+[   71.639431] usb 1-1: new full-speed USB device number 16 using dummy_hcd
+[   71.816251] usb 1-1: New USB device found, idVendor=1209, idProduct=0001, bcdDevice= 1.00
+[   71.816258] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[   71.816260] usb 1-1: Product: rawdev-feat_bug
+[   71.816261] usb 1-1: Manufacturer: USBTree Lab
+[   71.816262] usb 1-1: SerialNumber: UT0001
+[   71.835140] hid-generic 0003:1209:0001.0003: hiddev0,hidraw0: USB HID v1.11 Device [USBTree Lab rawdev-feat_bug] on usb-dummy_hcd.0-1/input0
+[   80.496266] usb 1-1: USB disconnect, device number 16

@@ -25,13 +25,15 @@ doc-path: 65-枝干-框架与API/05-网页配置器案例-WebHID与VIA.md
 
 ```mermaid
 sequenceDiagram
+    autonumber
+    %% size: large — 一次完整的配置器交互
   participant U as 用户
   participant P as 网页配置器
   participant B as 浏览器 (WebHID)
   participant OS as OS HID 类驱动
   participant FW as 设备固件 (厂商 TLC 0xFFxx)
   U->>P: 点击"连接"
-  P->>B: requestDevice({filters:[{vendorId, usagePage:0xFF00}]})
+  P->>B: requestDevice({filters:<br/>[{vendorId, usagePage:0xFF00}]})
   B->>U: 设备选择器
   U->>B: 选择设备
   B-->>P: HIDDevice (collections 已解析)

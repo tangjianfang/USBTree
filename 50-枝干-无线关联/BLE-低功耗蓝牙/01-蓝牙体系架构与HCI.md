@@ -18,7 +18,7 @@ doc-path: 50-枝干-无线关联/BLE-低功耗蓝牙/01-蓝牙体系架构与HCI
 ```mermaid
 flowchart TB
     subgraph Host["Host（主机，软件栈）"]
-        APP[应用/Profile]
+        APP["应用/Profile"]
         GATT["GATT（基于 ATT 的属性框架）"]
         ATT["ATT（属性协议）"]
         GAP["GAP（发现/连接管理）"]
@@ -38,6 +38,12 @@ flowchart TB
     GATT --> L2CAP
     SMP --> L2CAP
     L2CAP --> HCI_L --> LL --> PHY
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class APP,GATT,ATT,GAP,SMP,L2CAP os
+    class LL,PHY hw
+    class HCI_L state
 ```
 
 | 块 | 职责 | 对应 USB 树的类比 |
@@ -119,14 +125,20 @@ C8                          ; RSSI = -56 dBm（有符号，最后一个字节）
 ```mermaid
 flowchart LR
     subgraph A["形态1：单芯片 SoC（传感器/键鼠固件）"]
-        H1[Host 栈] --> C1[Controller<br/>同芯片]
+        H1["Host 栈"] --> C1["Controller<br/>同芯片"]
     end
-    subgraph B["形态2：双芯片 dongle（USB 蓝牙适配器）"]
-        H2[PC Host 栈<br/>BlueZ/Windows] -- HCI over USB --> C2[Controller 固件<br/>dongle]
+    subgraph B["形态2：双芯片 dongle<br/>（USB 蓝牙适配器）"]
+        H2["PC Host 栈<br/>BlueZ/Windows"] -->|"HCI over USB"| C2["Controller 固件<br/>dongle"]
     end
     subgraph C["形态3：板载组合芯片"]
-        H3[OS Host 栈] -- PCIe/USB --> C3[WiFi+BT Combo 模组]
+        H3["OS Host 栈"] -->|"PCIe/USB"| C3["WiFi+BT Combo 模组"]
     end
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+    class H1,C1 hw
+    class H2,C2 state
+    class H3,C3 note
 ```
 
 - 单芯片：Host 与 Controller 同固件，HCI 可编译为内部调用（Zephyr/ESP-IDF 常见）。

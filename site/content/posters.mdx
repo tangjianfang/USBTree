@@ -1,0 +1,31 @@
+---
+title: USB 整体架构图（海报与壁纸）
+description: 一张图看全 USB：A4 / A3 / A2 / A1 四档海报按纸张尺寸递增信息颗粒度，另有手机与桌面高清壁纸（浅色 / 深色），SVG 主格式，可下载 PDF 打印。
+topic: guide
+tableOfContents: false
+---
+import PosterGallery from '../../components/PosterGallery.astro';
+
+一张图把 USB 的主干放在一起：主机与设备的分层模型、物理拓扑、速率演进、Type-C 与供电、传输与包、描述符与枚举、设备类、各平台驱动栈。纸越大，内容越细，A4 是概览，A1 细到字段和时序。图上的每条事实都来自本库文章（卡片底部 § 标出出处），文章再溯源到 USB-IF / Bluetooth SIG 官方规范。
+
+<PosterGallery />
+
+## 每档尺寸包含什么
+
+| 尺寸 | 颗粒度 | 在上一档基础上增加 |
+|---|---|---|
+| A4 | L1 概览 | 分层模型（功能层 / 设备层 / 总线接口层）、分层星形拓扑、速率与版本、Type-C、USB PD 功率范围、四种传输、设备类、主机软件栈 |
+| A3 | L2 协议要素 | 包与事务、设备状态与枚举主路径、描述符层级、USB 3.x SuperSpeed、USB4 隧道、PD 显式契约与 BC 1.2、设备端固件栈、用户态框架、编码方式 |
+| A2 | L3 格式与软件栈 | Token / Data 包字段、PD 消息头、LTSSM、11 个标准请求、HID / MSC / UVC / UAC / CDC 类结构、Windows / Linux / macOS 三大驱动栈、电源管理、帧与 bInterval |
+| A1 | L4 工程细节 | Rp / Rd 电阻表与 CC 时序、PD 定时器与计数器、最大包长全表、PID 编码与 CRC 多项式、Setup 包字段、SuperSpeed 链路层包、BLE 协议栈与 HOGP 桥接、工具与调试分层、枚举失败速查 |
+
+## 打印建议
+
+- **家用 / 办公打印**：用不带出血的 PDF，打印时选“实际大小（100%）”。A4、A3 的四周留有 10 mm 安全边距。
+- **图文店 / 印刷厂**：用“含 3 mm 出血”的 PDF，成品尺寸不变，背景延伸到裁切线外。
+- 最小字号：A4 约 7 pt，A3 约 6 pt，A2 约 7 pt，A1 约 9 pt。字体为 Noto Sans CJK SC（SIL OFL 1.1 许可）的子集，PDF 和 SVG 都已内嵌。
+- SVG 里的文字是可选中、可搜索的真实文字。需要转曲版时，可在仓库的 `posters/` 目录用 `build.sh --extra` 生成。
+
+## 自己生成
+
+源码在仓库的 `posters/` 目录。`usb-architecture.yaml` 是唯一的数据模型，每张卡片、每个区块、每个条目都带 `lvl` 标签（1–4）。`gen.py` 按目标尺寸自动选择栏数和字号，然后排版输出 SVG。`build.sh` 再从同一份 SVG 导出 PDF（无头 Chrome）、PNG 壁纸与站点预览图。修改内容只需改 YAML，所有尺寸会自动保持一致。

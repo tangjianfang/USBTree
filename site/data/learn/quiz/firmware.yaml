@@ -1,0 +1,203 @@
+# 题库 · 固件开发入门（字段说明见 foundation.yaml 文件头）。出处均为 60-枝干-主机侧与实现/固件开发入门/ 下的文章。
+questions:
+  # fwb-arch
+  - id: fwb-001
+    m: fwb-arch
+    type: single
+    q: 全速（FS）USB 设备的 D+ 上拉电阻规范值是？
+    options: ['1.5 kΩ ±5% 到 3.3 V', '15 kΩ 到地', '22 Ω 串联', '10 kΩ 到 5 V']
+    answer: 0
+    explain: 全速设备在 D+ 上接 1.5 kΩ ±5% 到 3.3 V（USB 2.0 §7.1.5.1），主机靠它发现设备接入；15 kΩ 下拉在主机/集线器端口侧。
+    src: 60-枝干-主机侧与实现/固件开发入门/01-USB设备固件整体架构.md
+    ev: 全速设备在 D+ 上接 1.5 kΩ ±5% 到 3.3 V
+  - id: fwb-002
+    m: fwb-arch
+    type: single
+    q: 全速数据率 12 Mb/s 的允差是多少？
+    options: ['±0.25%（2500 ppm）', '±1.5%', '±500 ppm', '±5%']
+    answer: 0
+    explain: FS ±0.25%，LS ±1.5%，HS ±500 ppm（USB 2.0 §7.1.11），所以多数 FS 控制器需要一路精确的 48 MHz 时钟。
+    src: 60-枝干-主机侧与实现/固件开发入门/01-USB设备固件整体架构.md
+    ev: 全速（FS）数据率 12.000 Mb/s，允差 ±0.25%（2500 ppm）
+  - id: fwb-003
+    m: fwb-arch
+    type: order
+    q: 按从底到顶排出 USB 设备固件的软件分层。
+    items: [板级/HAL, 控制器驱动, 设备核心, 类驱动, 应用]
+    explain: ① 板级/HAL → ② 控制器驱动（DCD）→ ③ 设备核心（第 9 章标准请求）→ ④ 类驱动 → ⑤ 应用。
+    src: 60-枝干-主机侧与实现/固件开发入门/01-USB设备固件整体架构.md
+    ev: '| ③ 设备核心 | 第 9 章标准请求、配置切换、EP0 控制传输 |'
+  - id: fwb-004
+    m: fwb-arch
+    type: tf
+    q: RP2040 的 USB 控制器要求 clk_usb 运行在 48 MHz。
+    answer: true
+    explain: RP2040 Datasheet §4.1.2.1："requires clk_usb to be running at 48 MHz"。
+    src: 60-枝干-主机侧与实现/固件开发入门/01-USB设备固件整体架构.md
+    ev: 'requires clk_usb to be running at 48 MHz'
+  # fwb-enum
+  - id: fwb-005
+    m: fwb-enum
+    type: single
+    q: 规范对设备收到 SETUP 包的要求是？
+    options: [必须接收，不得回 NAK 或 STALL, 忙时可以回 NAK, 不认识的请求立即回 STALL, 由固件决定]
+    answer: 0
+    explain: USB 2.0 §8.4.6.4：功能端对 SETUP 不得回 STALL 或 NAK；不认识的请求要在数据或状态阶段回 STALL。
+    src: 60-枝干-主机侧与实现/固件开发入门/02-上电到枚举完成的固件视角.md
+    ev: 规范规定功能端对 SETUP 不得回 STALL 或 NAK（USB 2.0 §8.4.6.4）
+  - id: fwb-006
+    m: fwb-enum
+    type: single
+    q: SET_ADDRESS 请求的状态阶段必须在收到请求后多久内完成？
+    options: [50 ms, 500 ms, 5 s, 10 ms]
+    answer: 0
+    explain: §9.2.6.3：50 ms 内完成状态阶段，之后有 2 ms 设地址恢复时间。
+    src: 60-枝干-主机侧与实现/固件开发入门/02-上电到枚举完成的固件视角.md
+    ev: 收到请求后 50 ms 内完成状态阶段；之后有 2 ms 设地址恢复时间
+  - id: fwb-007
+    m: fwb-enum
+    type: fill
+    q: 总线复位结束后，规范给设备 ___ ms 的复位恢复时间（TRSTRCY）。
+    answer: ['10', '10ms', '10 ms']
+    explain: USB 2.0 §9.2.6.2：复位结束后 10 ms 恢复时间，之后必须随时能接受数据。
+    src: 60-枝干-主机侧与实现/固件开发入门/02-上电到枚举完成的固件视角.md
+    ev: 复位结束后 10 ms 恢复时间（TRSTRCY）
+  - id: fwb-008
+    m: fwb-enum
+    type: single
+    q: 对任何一个控制请求，规范给出的完成时间上限是？
+    options: [5 秒, 500 ms, 50 ms, 1 秒]
+    answer: 0
+    explain: §9.2.6.1：任何请求上限 5 秒；类请求里写 Flash 要分块并用 NAK 拖时间。
+    src: 60-枝干-主机侧与实现/固件开发入门/02-上电到枚举完成的固件视角.md
+    ev: '| 任何请求上限 | 5 秒 | USB 2.0 §9.2.6.1 |'
+  - id: fwb-009
+    m: fwb-enum
+    type: single
+    q: 控制读传输里，数据比 wLength 少且刚好是 wMaxPacketSize 的整数倍时，设备应该？
+    options: [补一个零长度包（ZLP）, 回 STALL, 什么都不做, 重发最后一包]
+    answer: 0
+    explain: §8.5.3.2：用短包结束数据阶段；恰为整数倍时补 ZLP，否则主机会继续等数据。
+    src: 60-枝干-主机侧与实现/固件开发入门/03-EP0控制传输与端点状态机.md
+    ev: 用短包结束数据阶段；若刚好是 wMaxPacketSize 整数倍，补一个 ZLP
+  - id: fwb-010
+    m: fwb-enum
+    type: single
+    q: 在 Synopsys DWC2 控制器上，TinyUSB 处理 SET_ADDRESS 的顺序是？
+    options: [先写 DCFG.DAD 地址字段，再发零长度状态包, 先发状态包，在完成回调里写地址, 硬件自动处理, 收到总线复位时再写地址]
+    answer: 0
+    explain: DWC2 在状态阶段完成后才切换到新地址，所以可以先写地址；RP2040 与 stm32_fsdev 写入即生效，必须等状态阶段完成。
+    src: 60-枝干-主机侧与实现/固件开发入门/03-EP0控制传输与端点状态机.md
+    ev: 先写 DCFG.DAD 地址字段，再发零长度状态包
+  - id: fwb-011
+    m: fwb-enum
+    type: tf
+    q: EP0 的协议停止（protocol STALL）在收到下一个 SETUP 时自动解除。
+    answer: true
+    explain: §8.5.3.4：协议停止随下一个 SETUP 自动解除，EP0 恢复正常，不需要 CLEAR_FEATURE。
+    src: 60-枝干-主机侧与实现/固件开发入门/03-EP0控制传输与端点状态机.md
+    ev: 收到下一个 SETUP 自动解除；EP0 恢复正常
+  # fwb-desc
+  - id: fwb-012
+    m: fwb-desc
+    type: single
+    q: 配置描述符 bMaxPower = 0x32 表示最大取电多少？
+    options: [100 mA, 50 mA, 32 mA, 500 mA]
+    answer: 0
+    explain: bMaxPower 以 2 mA 为单位，0x32 = 50 × 2 mA = 100 mA（USB 2.0 Table 9-10）。
+    src: 60-枝干-主机侧与实现/固件开发入门/04-描述符设计与编写.md
+    ev: bMaxPower 以 2 mA 为单位（0x32 = 100 mA）
+  - id: fwb-013
+    m: fwb-desc
+    type: multi
+    q: 全速设备的 bMaxPacketSize0 可以取哪些值？
+    options: ['8', '16', '32', '64', '128']
+    answer: [0, 1, 2, 3]
+    explain: USB 2.0 §5.5.3：全速 EP0 包长只能是 8/16/32/64；高速必须 64，低速为 8。
+    src: 60-枝干-主机侧与实现/固件开发入门/04-描述符设计与编写.md
+    ev: EP0 包长只能是 8/16/32/64；高速 EP0 必须 64
+  - id: fwb-014
+    m: fwb-desc
+    type: single
+    q: 示例 Boot 键盘配置集合 wTotalLength = 34，它由哪些描述符组成？
+    options: [配置 9 + 接口 9 + HID 9 + 端点 7, 设备 18 + 配置 9 + 端点 7, 配置 9 + 接口 9 + 端点 7 + 端点 7 + 2, 配置 9 + 接口 9 + 报告描述符 16]
+    answer: 0
+    explain: 34 = 9 + 9 + 9 + 7；报告描述符不在配置集合里，由 GET_DESCRIPTOR(REPORT) 单独读取。
+    src: 60-枝干-主机侧与实现/固件开发入门/04-描述符设计与编写.md
+    ev: 34 = 9 + 9 + 9 + 7（小端）
+  # fwb-stack
+  - id: fwb-015
+    m: fwb-stack
+    type: single
+    q: Espressif ESP-IDF 的 USB 设备栈基于哪个协议栈？
+    options: [TinyUSB, USBX, LUFA, Zephyr device_next]
+    answer: 0
+    explain: 官方文档："built around the TinyUSB stack"，类与 TinyUSB 一致。
+    src: 60-枝干-主机侧与实现/固件开发入门/05-协议栈选型对比.md
+    ev: '官方文档："built around the TinyUSB stack"'
+  - id: fwb-016
+    m: fwb-stack
+    type: single
+    q: 下列哪个设备端协议栈采用 LGPL-3.0 许可、闭源产品要注意许可义务？
+    options: [libopencm3, TinyUSB, Zephyr device_next, NXP MCUXpresso SDK USB 栈]
+    answer: 0
+    explain: TinyUSB 为 MIT，Zephyr 为 Apache-2.0，NXP 为 BSD-3-Clause，libopencm3 为 LGPL-3.0。
+    src: 60-枝干-主机侧与实现/固件开发入门/05-协议栈选型对比.md
+    ev: 已用 libopencm3 的项目；闭源产品要注意 LGPL 义务
+  # fwb-power
+  - id: fwb-017
+    m: fwb-power
+    type: single
+    q: 按 Suspend Current Limit Changes ECN，挂起电流上限是？
+    options: [2.5 mA, 500 µA, 100 mA, 2.5 µA]
+    answer: 0
+    explain: ECN 统一为 2.5 mA（ICUSB 设备除外），不再区分高/低功率与是否允许远程唤醒，按 1 秒平均计算。
+    src: 60-枝干-主机侧与实现/固件开发入门/07-低功耗-挂起与远程唤醒.md
+    ev: 2.5 mA（ICUSB 设备除外）
+  - id: fwb-018
+    m: fwb-power
+    type: single
+    q: 设备在上游总线持续空闲多久后开始进入挂起？
+    options: [3.0 ms, 10 ms, 1 ms, 20 ms]
+    answer: 0
+    explain: §7.1.7.6：空闲超过 3.0 ms 开始挂起，空闲后 10 ms 内必须只消耗挂起电流。
+    src: 60-枝干-主机侧与实现/固件开发入门/07-低功耗-挂起与远程唤醒.md
+    ev: 上游总线持续空闲超过 3.0 ms
+  # fwb-boot
+  - id: fwb-019
+    m: fwb-boot
+    type: single
+    q: UF2 文件中每个块的大小是？
+    options: [512 字节, 256 字节, 476 字节, 4096 字节]
+    answer: 0
+    explain: UF2 由独立的 512 字节块组成，每块带目标地址，数据区最多 476 字节、常用 256 字节。
+    src: 60-枝干-主机侧与实现/固件开发入门/08-引导加载与DFU-UF2升级.md
+    ev: 文件由独立的 512 字节块组成
+  - id: fwb-020
+    m: fwb-boot
+    type: single
+    q: DFU 1.1 中，设备收到 DFU_DETACH 后会自己断开再连接，由 bmAttributes 的哪一位表示？
+    options: [bitWillDetach（第 3 位）, bitCanDnload, bitManifestationTolerant, bitCanUpload]
+    answer: 0
+    explain: bitWillDetach = 1 时设备自行产生断开-连接；否则要在 wDetachTimeout 内等主机发总线复位。
+    src: 60-枝干-主机侧与实现/固件开发入门/08-引导加载与DFU-UF2升级.md
+    ev: bmAttributes 第 3 位 bitWillDetach = 1 表示设备收到 DFU_DETACH 后自己断开再连接
+  # fwb-debug
+  - id: fwb-021
+    m: fwb-debug
+    type: single
+    q: 按 TinyUSB 移植指南，主机发出 SETUP 但设备没有 ACK，最可能的原因是？
+    options: [USB 外设没有正确启动, 描述符 wTotalLength 写错, 主循环没调用 tud_task(), 端点没重新提交缓冲]
+    answer: 0
+    explain: 指南原文："If the host sends a SETUP packet and its not ACKed then your USB peripheral probably isn't started correctly"；SETUP 被 ACK 但没有数据返回时才去查中断排队或 tud_task()。
+    src: 60-枝干-主机侧与实现/固件开发入门/09-固件调试排障决策树.md
+    ev: "If the host sends a SETUP packet and its not ACKed then your USB peripheral probably isn't started correctly"
+  - id: fwb-022
+    m: fwb-debug
+    type: single
+    q: Linux 日志 "device descriptor read/64, error -71" 中 -71 的含义是？
+    options: [EPROTO 协议错误, ETIMEDOUT 超时, EPIPE 端点 STALL, ENODEV 设备已移除]
+    answer: 0
+    explain: -71 = EPROTO（CRC、位填充、无握手等），先查时钟和信号完整性；-110 是超时，-32 是 STALL。
+    src: 60-枝干-主机侧与实现/固件开发入门/09-固件调试排障决策树.md
+    ev: -71 = EPROTO，协议错误（CRC、位填充、无握手）

@@ -1,0 +1,38 @@
+---
+import LearnPage from '../../learn/LearnPage.astro';
+import I from '../../learn/I.astro';
+import { T } from '../../learn/T';
+import Scope from '../../learn/Scope.astro';
+---
+<LearnPage title={T('page.test')} titleKey="page.test" description="限时模拟测试：作答过程不给反馈，交卷后给出总分、分章节与分模块成绩以及全部错题解析。">
+  <div id="setup" class="setup card-hi">
+    <Scope allKey="set.allTest" />
+    <fieldset class="seg"><legend><I k="set.countTime" /></legend>
+      <label><input type="radio" name="n" value="20" checked /><I k="set.t20" /></label>
+      <label><input type="radio" name="n" value="30" /><I k="set.t30" /></label>
+      <label><input type="radio" name="n" value="50" /><I k="set.t50" /></label></fieldset>
+    <p class="note"><I k="set.testNote" /></p>
+    <button class="qz-btn primary big" id="go"><I k="set.startTest" /></button>
+  </div>
+  <div id="stage"></div>
+</LearnPage>
+<script>
+  import { bank, shuffle } from '../../learn/engine';
+  import { t } from '../../learn/i18n';
+  import { runQuiz } from '../../learn/runner';
+  import { scopeMods, scopeFromURL } from '../../learn/scope';
+  const sel = document.getElementById('scope') as HTMLSelectElement;
+  const init = scopeFromURL(); if (init && [...sel.options].some((o) => o.value === init)) sel.value = init;
+  const start = async () => {
+    const b = await bank(); const mods = scopeMods(sel.value);
+    const n = +(document.querySelector('input[name="n"]:checked') as HTMLInputElement).value;
+    // 分层抽样：按模块轮转抽题，保证覆盖面
+    const byM = new Map<string, any[]>();
+    for (const q of shuffle(b.questions.filter((q: any) => mods.has(q.m)))) { if (!byM.has(q.m)) byM.set(q.m, []); byM.get(q.m)!.push(q); }
+    const lists = shuffle([...byM.values()]); const out: any[] = [];
+    while (out.length < n && lists.some((l) => l.length)) for (const l of lists) { if (l.length && out.length < n) out.push(l.pop()); }
+    document.getElementById('setup')!.hidden = true;
+    runQuiz(document.getElementById('stage')!, shuffle(out), { mode: 'test', title: `${t('page.test')} · ${sel.selectedOptions[0].textContent!.replace(/（.*）/, '')}`, seconds: out.length * 60, back: '/learn/test/', again: () => location.reload() });
+  };
+  document.getElementById('go')!.onclick = start;
+</script>

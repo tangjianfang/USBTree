@@ -9,6 +9,8 @@ doc-path: 70-枝干-调试测试与安全/工具与分析仪/14-案例-USB3链�
 > 🌿 知识树位置: 树干 → 枝干[调试测试与安全] → 分枝[工具与分析仪] → 叶[案例 14]
 > ⬆️ 父节点: [00-工具与分析仪索引.md](00-工具与分析仪索引.md) · 概念: [USB3x 包格式与 LTSSM](../../40-枝干-高速演进/04-USB3x包格式与LTSSM.md) · [USB3x 规范级：包格式与定时器](../../40-枝干-高速演进/06-USB3x规范级-包格式与定时器.md)
 
+> 📌 **本页数据**：§5 的计数曲线与 LTSSM 序列是 🧪 **示例**（链路训练只在真实 SS 物理链路上发生，虚拟机里无法复现）；§5.2 附 📦 Total Phase 与 Ellisys 官方截图，说明 LTSSM 视图怎么读。
+
 ## 1. 原理
 
 SuperSpeed 链路由 LTSSM（链路训练与状态状态机）管理。与本案例相关的规范要点（USB 3.2 Rev 1.1）：
@@ -63,6 +65,16 @@ usb 3-2: new high-speed USB device number 9 using xhci_hcd
 - **SS 协议分析仪**（Beagle USB 5000 v2 有 LTSSM 图形视图；或 LeCroy Advisor T3，可按有序集触发、实时丢弃 SKP/空闲）：看 Recovery 的触发原因和子状态超时。
 - **PORTLI / GET_PORT_ERR_COUNT**：零成本先量化 Link Error Count 的增长速度。
 - **示波器 + 合规夹具**：确认信道插损/眼图（最终根因证据）。
+
+**LTSSM 视图长什么样**（📦 官方截图）：
+
+![Total Phase Data Center 官方截图：LTSSM 状态图，SS.Disabled → Rx.Detect → Polling → U0，箭头上标出每次转换的次数](../../site/public/img/tools/vendor-tp-ltssm-view.webp)
+
+*来源：<https://www.totalphase.com/products/data-center/>，截取于 2026-11。图中每条箭头旁的数字是该转换发生的次数——本案例要找的就是"U0 → Recovery"这条边的计数是否随时间持续增长。*
+
+![Ellisys USB Explorer 350 官方截图：右侧 Instant Link State 窗格逐条列出 LTSSM 转换和转换原因，底部 Instant Timing 时间轴上标出 Recovery.Active](../../site/public/img/tools/vendor-ellisys-ex350-soft-ltssm.webp)
+
+*来源：<https://www.ellisys.com/products/usbex350/screenshots.php>，截取于 2026-11。Ellisys 的 Instant Link State 窗格给出每次转换的**原因**（如 "Far-end Rx termination detected"、"TS2 handshake"），比单纯计数更直接回答"为什么进 Recovery"。*
 
 ### 5.3 抓包设置
 

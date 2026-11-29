@@ -16,6 +16,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { buildToolsHub } from './tools-hub.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '..');
@@ -88,6 +89,7 @@ const TOPICS = [
   { id: 'platform', label: '平台与驱动', icon: 'laptop', link: '/60-枝干-主机侧与实现/' },
   { id: 'debug', label: '调试与安全', icon: 'magnifier', link: '/70-枝干-调试测试与安全/' },
   resTopic('tools'),
+  { id: 'hub', label: '工具库', icon: 'setting', link: '/tools-hub/' },
   resTopic('frameworks'),
   resTopic('ai'),
   { id: 'spec', label: '规范精读', icon: 'approve-check-circle', link: '/tech-doc/' },
@@ -100,6 +102,7 @@ const DIR_LABEL = {
   '65-枝干-框架与API': '框架与 API', '70-枝干-调试测试与安全': '调试、测试与安全', '78-AI时代的USB': 'AI 时代的 USB', '80-参考资料': '参考资料', '90-附录': '附录',
   'HID-人机接口设备': 'HID 人机接口设备', 'CDC-通信设备类': 'CDC 通信设备类', 'MSC-大容量存储': 'MSC 大容量存储',
   'Video-UVC': 'UVC 视频类', 'Audio-UAC': 'UAC 音频类', '其他设备类': '其他设备类', 'BLE-低功耗蓝牙': 'BLE 低功耗蓝牙',
+  '固件开发入门': '固件开发入门',
 };
 const dirLabel = (d) => DIR_LABEL[path.posix.basename(d)] || path.posix.basename(d).replace(/^\d\d-(树干|枝干)?-?/, '');
 
@@ -211,6 +214,8 @@ function resolveTarget(target, srcRel, ctx) {
   let dec; try { dec = decodeURIComponent(rawPath); } catch { dec = rawPath; }
   const rel = path.posix.normalize(path.posix.join(path.posix.dirname(srcRel), dec)).replace(/\/$/, '');
   if (rel.startsWith('..')) return target;
+  // site/public/ 下的静态资源（实战截图、抓包文件）在站点里按根路径发布
+  if (rel.startsWith('site/public/')) return '/' + rel.slice('site/public/'.length) + frag;
   if (pages.has(rel)) { ctx?.links.push(rel); return pages.get(rel).url + frag; }
   if (dirIndex.has(rel)) return dirIndex.get(rel) + frag;
   if (exists(rel) && fs.statSync(path.join(ROOT, rel)).isDirectory()) {
@@ -341,7 +346,8 @@ for (const pg of pages.values()) {
   const ctx = { links: [], specs: [], scope: [], prevLeaf: null };
   const isTechDoc = pg.rel.startsWith('tech-doc/');
   const body = transformBody(raw, pg.rel, ctx, { isTechDoc });
-  const level = levelOf(pg.rel, title);
+  const fl = String(fm.level ?? '').replace(/^L/i, ''); // frontmatter level: 1~4 / L1~L4 覆盖自动推断
+  const level = /^[1-4]$/.test(fl) ? +fl : levelOf(pg.rel, title);
   // 前置阅读：上一叶 + 图谱 prerequisite
   const prereqs = [];
   const pushPre = (rel) => { if (rel && pages.has(rel) && rel !== pg.rel && !prereqs.some((p) => p.rel === rel)) prereqs.push({ rel }); };
@@ -358,10 +364,11 @@ for (const pg of pages.values()) {
 // ───────────────────────────── 代码视频：嵌入对应正文 ─────────────────────────────
 const escA = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function videoFigure(v, { heading = true } = {}) {
-  const meta = [v.duration ? mmss(v.duration) : '', v.bytes ? `${(v.bytes / 1048576).toFixed(1)} MB` : ''].filter(Boolean).join(' · ');
+  // 字幕已烧录在画面里，不再挂 track 字幕轨（iOS Safari 等会再叠一层字幕）；字幕全文见 /videos/
+  const meta = [v.duration ? mmss(v.duration) : '', '中文旁白', v.bytes ? `${(v.bytes / 1048576).toFixed(1)} MB` : ''].filter(Boolean).join(' · ');
   return `<figure class="ut-video" id="video-${v.id}">\n` +
     `<div class="ut-video-frame"><video controls preload="none" playsinline width="1280" height="720" poster="/videos/${v.id}.png" aria-label="${escA(v.title)}（代码动画讲解）">` +
-    `<source src="/videos/${v.id}.mp4" type="video/mp4"><track kind="captions" srclang="zh-CN" label="中文字幕" src="/videos/${v.id}.vtt"></video></div>\n` +
+    `<source src="/videos/${v.id}.mp4" type="video/mp4"></video></div>\n` +
     `<figcaption>${heading ? `<span class="ut-video-title">🎬 代码视频：${escA(v.title)}</span>` : ''}<span class="ut-video-meta">${meta}</span>` +
     `<span class="ut-video-sum">${escA(v.summary)}</span>` +
     `<span class="ut-video-links"><a href="/videos/#${v.id}">全部代码视频</a><a href="/videos/${v.id}.mp4" download>下载 MP4</a><a href="${GH}/blob/main/videos/scenes/${v.scene}">动画源码</a></span></figcaption>\n</figure>`;
@@ -504,7 +511,7 @@ for (const s of sheetsCfg.sheets) {
 }
 {
   // 代码视频索引页
-  let body = `用 [Manim](https://www.manim.community/) 写成的代码动画：每个场景都是一份 Python 源码（[videos/](${GH}/tree/main/videos)），画面里的数值与时序都按官方规范核对，片尾列出章节号。视频不自动播放，点开才加载；字幕可在播放器里打开。\n\n`;
+  let body = `用 [Manim](https://www.manim.community/) 写成的代码动画：每个场景都是一份 Python 源码（[videos/](${GH}/tree/main/videos)），画面里的数值与时序都按官方规范核对，片尾列出章节号。每个视频都配有中文旁白，字幕已烧录在画面里；视频不自动播放，点开才加载。下方可展开每个视频的字幕全文。\n\n`;
   body += `<div class="ut-video-grid">\n`;
   for (const v of VIDEOS) {
     const vtt = fs.readFileSync(path.join(VIDEO_PUB, `${v.id}.vtt`), 'utf8');
@@ -545,6 +552,9 @@ const graph = {
 };
 fs.writeFileSync(path.join(GEN, 'graph.json'), JSON.stringify(graph));
 
+// ───────────────────────────── 工具库（site/src/data/tools/*.yaml → /tools-hub/） ─────────────────────────────
+const toolsHub = buildToolsHub({ SITE, GEN, writeDoc, meta, warn });
+
 // ───────────────────────────── 侧栏 topics ─────────────────────────────
 const sideLabel = (t) => t.replace(/（[^）]*）$/, '').replace(/\s*\([^)]*\)$/, '');
 const item = (rel) => ({ label: sideLabel(meta[rel].title), link: meta[rel].url, ...(meta[rel].level === 4 ? { badge: { text: '规范级', variant: 'note' } } : {}) });
@@ -561,13 +571,13 @@ const resItems = (id) => { const r = RES[id]; return r.dir
         : [{ label: dirLabel(r.dir), items: [L('分枝概览', `/${r.dir}/`), ...fs_.map(item)] }, ...subGroups(r.dir, false)]; })()
   : [L(`${r.label}（建设中）`, `/${r.placeholder}/`)]; };
 const items = {
-  guide: [L('学习路线', '/guide/learning-paths/'), ...(VIDEOS.length ? [L(`代码视频讲解（${VIDEOS.length}）`, '/videos/')] : []), L('研究路线：虚拟 USB · 驱动 · 固件', '/guide/research/'), L('知识树总图', '/00-知识树总图/'), L('关于 USBTree', '/about/'), L('如何阅读本站', '/guide/how-to-read/'),
+  guide: [L('学习路线', '/guide/learning-paths/'), ...(VIDEOS.length ? [L(`代码视频讲解（${VIDEOS.length}）`, '/videos/')] : []), L('USB 整体架构图（海报 · 壁纸）', '/posters/'), L('研究路线：虚拟 USB · 驱动 · 固件', '/guide/research/'), L('知识树总图', '/00-知识树总图/'), L('关于 USBTree', '/about/'), L('如何阅读本站', '/guide/how-to-read/'),
     { label: '项目记录', collapsed: true, items: [L('覆盖度清单', '/COVERAGE/'), L('贡献指南', '/CONTRIBUTING/'), ...filesIn('docs').map(item)] }],
   core: [group('USB 2.0 核心（树干）', '10-树干-USB核心'), group('USB 3.x / USB4', '40-枝干-高速演进')],
   classes: [{ label: '总览', items: [L('分枝概览', '/20-枝干-设备类协议/'), ...filesIn('20-枝干-设备类协议').map(item)] }, ...subGroups('20-枝干-设备类协议', true)],
   power: [group('接口与供电', '30-枝干-接口与供电')],
   ble: [{ label: '无线关联', items: [L('分枝概览', '/50-枝干-无线关联/'), ...filesIn('50-枝干-无线关联').map(item)] }, ...subGroups('50-枝干-无线关联', false)],
-  platform: [group('主机侧与实现', '60-枝干-主机侧与实现'), { label: '各平台 USB 栈', items: techDoc(/\/(0[7-9]|1[0-2])-/) }, { label: '虚拟 USB', items: techDoc(/\/06-/) }],
+  platform: [group('主机侧与实现', '60-枝干-主机侧与实现'), ...subGroups('60-枝干-主机侧与实现', false), { label: '各平台 USB 栈', items: techDoc(/\/(0[7-9]|1[0-2])-/) }, { label: '虚拟 USB', items: techDoc(/\/06-/) }],
   debug: [group('调试、测试与安全', '70-枝干-调试测试与安全'),
     ...(RES.tools.dir?.startsWith('70-') ? [{ label: '工具与分析仪', items: [L(`分枝概览（${filesIn(RES.tools.dir).length} 篇）`, `/${RES.tools.dir}/`)] }] : []), { label: '可执行技能（skills）', items: [...pages.keys()].filter((r) => r.startsWith('skills/')).map((r) => ({ label: meta[r].title, link: meta[r].url })) }],
   tools: [...resItems('tools'),
@@ -590,6 +600,7 @@ const KNOWN_DIR = /^(10|20|30|40|50|60|80|90)-|^70-枝干-/;
 for (const d of CONTENT_DIRS.filter((d) => !RESERVED.some((r) => r.dir === d) && !KNOWN_DIR.test(d))) {
   items.reference.splice(1, 0, { label: dirLabel(d), collapsed: true, items: [L('分枝概览', `/${d}/`), ...filesIn(d).map(item)] }, ...subGroups(d, true));
 }
+if (toolsHub) items.hub = toolsHub.sidebar;
 fs.writeFileSync(path.join(GEN, 'topics.json'), JSON.stringify({ topics: TOPICS.map((t) => ({ ...t, id: t.id, items: items[t.id] })), exclude: ['/'] }, null, 1));
 
 // ───────────────────────────── 站点统计（首页） ─────────────────────────────
@@ -598,7 +609,7 @@ const recent = [...pages.keys()].filter((r) => lastMod[r] && !r.startsWith('docs
   .map((r) => ({ title: meta[r].title, url: meta[r].url, date: lastMod[r].slice(0, 10), section: path.posix.dirname(r) === '.' ? '项目' : dirLabel(path.posix.dirname(r)) }));
 fs.writeFileSync(path.join(GEN, 'site-data.json'), JSON.stringify({
   stats: { pages: contentRels.length, techdoc: [...pages.keys()].filter((r) => /^tech-doc\/\d\d-/.test(r)).length, entities: ent.length, relations: relsAll.length,
-    specs: SPEC_LIST.length, labs: labsCfg.labs.length, cheatsheets: sheetList.length },
+    specs: SPEC_LIST.length, labs: labsCfg.labs.length, cheatsheets: sheetList.length, tools: toolsHub?.stats.total || 0 },
   stages, recent, cheatsheets: sheetList, labsCommit: labsCfg.commit,
   videos: VIDEOS.map((v) => ({ id: v.id, title: v.title, duration: mmss(v.duration), summary: v.summary })),
   topics: TOPICS.map((t) => ({ ...t, count: [...pages.keys()].filter((r) => meta[r].topic === t.id).length })),

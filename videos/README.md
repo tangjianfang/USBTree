@@ -1,6 +1,6 @@
 # videos/ · USBTree 代码视频
 
-用 [Manim Community Edition](https://www.manim.community/)（Python）把核心知识点写成动画。每个视频都是一份可读、可改、可复现的源码：画面里的数值、时序和字节都按官方规范原文核对，片尾列出章节号；只有主机实现差异（例如“先读 64 字节”）会在字幕里注明“非规范要求”。
+用 [Manim Community Edition](https://www.manim.community/)（Python）把核心知识点写成动画。每个视频都是一份可读、可改、可复现的源码：画面里的数值、时序和字节都按官方规范原文核对，片尾列出章节号；只有主机实现差异（例如“先读 64 字节”）会在字幕里注明“非规范要求”。每个视频都配有中文旁白（Azure AI Speech · zh-CN-Xiaochen:DragonHDLatestNeural），字幕烧录在画面里，与旁白逐句同步。
 
 在线观看：<https://usbtree.gumuhub.com/videos/>（也嵌在对应的知识树正文里）。
 
@@ -21,8 +21,10 @@ videos/
 ├── usbstyle.py        共享样式：配色（与站点深色主题一致）、字体、字幕条、章节标签、片头片尾、时序图 / 状态条组件
 ├── scenes/            每个主题一个场景文件
 ├── scripts/           每个视频的旁白 / 字幕稿与规范核对表
-├── render.sh          渲染 + 压缩 + 封面 + 字幕 → site/public/videos/
+├── render.sh          旁白合成 + 渲染 + 混音 + 压缩 + 封面 + 字幕 → site/public/videos/
 ├── cues2vtt.py        场景运行时记录的字幕时间轴 → WebVTT；汇总 manifest.json
+├── tools/voiceover.py 字幕 → 朗读稿 → 逐句 TTS → 时长表；按最终时间轴混音、loudnorm、AAC
+├── voice/timing/      每个视频的旁白时长表（入库，场景据此放慢画面）
 ├── requirements.txt
 └── out/               中间产物（gitignore）
 ```
@@ -41,18 +43,38 @@ videos/render.sh                         # 全部（1920×1080 · 30 fps · H.26
 videos/render.sh 05-typec-pd             # 只渲染一个
 QUALITY=draft videos/render.sh 02-packets  # 480p 草稿，输出到 videos/out/，不覆盖站点文件
 WEBM=1 videos/render.sh                  # 额外生成 VP9 WebM（默认不生成，站点只用 MP4）
+NARRATION=0 videos/render.sh             # 无声版（按阅读速度的原时间轴）
 ```
 
 - 不需要 LaTeX：文字全部用 `Text` / `MarkupText`（Pango）渲染。中文字体 Noto Sans CJK SC；等宽字体 JetBrains Mono，缺失时 Pango 会自动回退。
 - 每个视频目标 2–5 MB（上限 8 MB）。超了就调高 `CRF`（如 `CRF=32 videos/render.sh …`）。
-- 字幕：`USBScene.say()` 在切换底部字幕时记录时间，渲染结束写出 `out/<id>.cues.json`，`render.sh` 再转成 WebVTT。画面里已经烧录了字幕，所以站点的 `<track>` 默认关闭，只供读屏和搜索用。
+- 字幕：`USBScene.say()` 在切换底部字幕时记录时间，渲染结束写出 `out/<id>.cues.json`，`render.sh` 再转成 WebVTT。画面里已经烧录了字幕，站点**不挂** `<track>`（否则 iOS Safari 等会再叠一层字幕）；`.vtt` 只用来生成 `/videos/` 页的「字幕全文」。
+
+## 旁白
+
+声音在 `videos.yaml` 顶部的 `voice:` 段配置，换声音或换引擎只改这里，再跑一次 `videos/render.sh`：
+
+```yaml
+voice:
+  engine: azure                               # 或 edge-tts（免费、无需密钥，可用 zh-CN-XiaoxiaoNeural 等）
+  name: zh-CN-Xiaochen:DragonHDLatestNeural   # 如 zh-CN-Yunfan:DragonHDLatestNeural、zh-CN-YunyangNeural
+  rate: "+0%"                                 # 建议 -5% ～ +5%
+  style: ""                                   # 仅普通神经语音，如 YunyangNeural 的 narration-professional
+  region: southeastasia                       # Dragon HD 语音需选有 HD 的区域（如 southeastasia、eastus）
+```
+
+- 流程：干跑场景拿字幕 → `tools/voiceover.py tts` 把每句字幕改写成朗读稿（`ms`→毫秒、`D+`→D 正、驼峰字段名拆词、位串逐位读等，规则在脚本里）并逐句合成，写 `voice/timing/<id>.json` → 正式渲染时 `USBScene.hold()` 让每条字幕停留到「开口延迟 0.25 s + 旁白时长 + 0.45 s」→ `voiceover.py mix` 按最终字幕时间轴摆放每句旁白，两遍 `loudnorm` 到 −16 LUFS（真峰值 −2 dBTP），AAC 48 kHz 128 kbps。**不压缩语速**：念得慢，画面就等。
+- 片尾「规范出处」不逐条朗读，改读“以上数值均按官方规范原文核对，具体章节见画面”。
+- 调读法：`python3 videos/tools/voiceover.py say "字幕原文"` 打印朗读稿；整句改写放在脚本的 `EXACT` 表。
+- azure 引擎：需要一个 Speech 资源（`az cognitiveservices account create --kind SpeechServices --sku F0 …`，F0 每月 50 万字符免费，6 个视频一次约 0.5 万计费字符）。密钥写到 `~/.azure-speech/env`（`AZURE_SPEECH_KEY=…`、`AZURE_SPEECH_REGION=…`，`chmod 600`，**不要入库**），或用同名环境变量。没有密钥的贡献者把 `engine` 改成 `edge-tts` 即可，但时长会变，画面时间轴随之重排。
+- 合成缓存在 `out/voice/`（gitignore）；同一句话、同一声音不会重复请求。
 - 发布：渲染后正常提交 `site/public/videos/` 的改动，站点按 [site/README.md](../site/README.md) 构建 / 部署即可。
 
 ## 新增一个视频
 
 1. 在 `scenes/` 新建 `sNN_xxx.py`，继承 `usbstyle.USBScene`，设好 `TITLE` / `SLUG`；用 `intro()`、`chapter()`、`say()`、`outro([...出处])` 组织画面。
 2. 在 `videos.yaml` 加一条：`pages` 写要嵌入的知识树正文（仓库相对路径），`specs` 写规范章节。
-3. `QUALITY=draft videos/render.sh <id>` 看草稿，用 ffmpeg 抽帧检查重叠、裁切、缺字（豆腐块）；没问题再正式渲染。
+3. `QUALITY=draft videos/render.sh <id>` 看草稿（含旁白），用 ffmpeg 抽帧检查重叠、裁切、缺字（豆腐块）；没问题再正式渲染。
 4. 在 `scripts/` 写旁白稿和“规范核对表”，每个数字都要能对到规范原文的章节 / 表号；查不到的标 **待核实**。
 
 ## 许可

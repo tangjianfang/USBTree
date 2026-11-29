@@ -29,10 +29,12 @@ doc-path: 50-枝干-无线关联/BLE-低功耗蓝牙/05-GAP与连接管理.md
 
 ```mermaid
 flowchart LR
-    A[Broadcaster] -- 广播 --> B[Observer]
-    P[Peripheral<br/>广播] -- 被发现 --> C[Central<br/>扫描/发起]
-    C -- CONNECT_IND --> P
+    A["Broadcaster"] -->|"广播"| B["Observer"]
+    P["Peripheral<br/>广播"] -->|"被发现"| C["Central<br/>扫描/发起"]
+    C -->|"CONNECT_IND"| P
     C --- P
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,B,P,C state
 ```
 
 ## 二、设备地址体系（48 bit，看起来像 MAC，语义完全不同）
@@ -49,12 +51,14 @@ flowchart LR
 RPA = `prand(3 B) + hash(3 B)`，其中 prand 最高 2 bit = `01`，hash = ah(IRK, prand)（ah 是 AES-128 构造的 24 bit 校验函数，定义于 Core Spec Vol 3 Part H）。
 
 ```mermaid
-flowchart TD
+flowchart TB
     A["配对时交换 IRK<br/>（Identity Resolving Key，128 bit）"] --> B["设备生成新 RPA:<br/>prand 随机 + hash=ah(IRK, prand)"]
     B --> C["空口只见 RPA<br/>第三方无法关联两个 RPA"]
     C --> D["已配对主机收到广播:<br/>逐条试 ah(我的IRK, prand) == hash?"]
-    D -- 匹配 --> E["认出老朋友，放行/直连"]
-    D -- 不匹配 --> F["陌生人，走正常发现流程"]
+    D -->|"匹配"| E["认出老朋友，放行/直连"]
+    D -->|"不匹配"| F["陌生人，走正常发现流程"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,B,C,D,E,F state
 ```
 
 这就是"手机重连手环时，AirTag 防跟踪、手环不被陌生人定位"的同一套机制：**身份藏在 IRK 里，不在地址里**。IRK 在配对第三阶段分发（见 [06-SMP安全与配对](06-SMP安全与配对.md)）。
@@ -117,6 +121,7 @@ GAP 用**过滤接受表（Filter Accept List，旧称白名单 White List）**�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant P as 外设
     participant C as 手机 (Central)
     Note over P: 广播: Flags+UUID+名字 (RPA#1)
@@ -129,8 +134,8 @@ sequenceDiagram
     Note over P,C: 进入省电参数: Interval=1s, Latency=4
     P->>C: LL_CONNECTION_PARAM_REQ 协商省电参数
     Note over P,C: 重连场景（bond 已存在）
-    P-->>C: 广播（新 RPA#2 或 ADV_DIRECT_IND 定向）
-    C->>P: 用 IRK 解析 RPA#2 → 认出 → 加密恢复（用 LTK）
+    P-->>C: 广播（新 RPA#35;2 或 ADV_DIRECT_IND 定向）
+    C->>P: 用 IRK 解析 RPA#35;2 → 认出 → 加密恢复（用 LTK）
     P->>C: 恢复 CCCD 订阅，继续业务
 ```
 

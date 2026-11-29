@@ -43,15 +43,19 @@ doc-path: 10-树干-USB核心/12-TestMode与调试模式.md
 - **集线器下行口**走 Hub 类请求 SetPortFeature(PORT_TEST)（§11.24.2.13），选择器同样放 wIndex 高字节，退出方式为**复位集线器**。
 
 ```mermaid
-flowchart LR
-    A[主机枚举完成<br/>任意设备状态] --> B[SET_FEATURE TEST_MODE<br/>wIndex 高字节=选择器]
-    B --> C{选择器有效?}
-    C -- 否 --> D[STALL<br/>保持正常工作]
-    C -- 是 --> E[状态阶段 ACK]
+flowchart TB
+    A["主机枚举完成<br/>任意设备状态"] --> B["SET_FEATURE TEST_MODE<br/>wIndex 高字节=选择器"]
+    B --> C(["选择器有效?"])
+    C -->|"否"| D["STALL<br/>保持正常工作"]
+    C -->|"是"| E["状态阶段 ACK"]
     E --> F["≤3 ms 内切换<br/>进入测试模式"]
-    F --> G[持续输出测试信号]
-    G --> H[断电 / 拔插<br/>（Hub 口: 复位 Hub）]
-    H --> I[重新枚举<br/>恢复正常]
+    F --> G["持续输出测试信号"]
+    G --> H["断电 / 拔插<br/>（Hub 口: 复位 Hub）"]
+    H --> I["重新枚举<br/>恢复正常"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class A,B,D,E,F,G,H,I state
+    class C decision
 ```
 
 ### 2.1 集线器下行口的入口差异

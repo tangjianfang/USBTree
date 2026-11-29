@@ -1,0 +1,327 @@
+# USBTree 工具库 · 软件 · 主机侧开发库
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: zadig
+  name: Zadig
+  vendor: Pete Batard / libwdi
+  category: sw
+  group: host
+  type: open-source
+  platforms:
+  - windows
+  license: GPL-3.0
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - host-dev
+  official_url: https://zadig.akeo.ie/
+  repo_url: https://github.com/pbatard/libwdi
+  version: '2.9'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 一键给 USB 设备安装 WinUSB/libusbK/libusb-win32 驱动的工具，是 Windows 上用 libusb 开发的常备工具。
+  pros:
+  - 图形化，几秒完成驱动替换
+  - 底层 libwdi 可嵌入自己的安装程序
+  cons:
+  - 误替换系统设备驱动会导致设备失效
+  related:
+  - 60-枝干-主机侧与实现/04-libusb与用户态访问.md
+  - 60-枝干-主机侧与实现/06-实战-libusb主机程序.md
+  - 60-枝干-主机侧与实现/08-WindowsUSB驱动开发.md
+- id: libusb
+  name: libusb
+  vendor: libusb 项目
+  category: sw
+  group: host
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  - android
+  license: LGPL-2.1
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - host-dev
+  official_url: https://libusb.info/
+  repo_url: https://github.com/libusb/libusb
+  version: v1.0.30
+  version_date: '2026-05-17'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 跨平台用户态 USB 访问 C 库，提供同步/异步传输与热插拔接口，是大量上层绑定（pyusb、node-usb、rusb）的底座。
+  pros:
+  - 跨平台事实标准
+  - 文档与社区成熟
+  cons:
+  - Windows 需先装 WinUSB 类驱动
+  - 不能访问系统已占用的 HID/MSC 设备
+  related:
+  - 60-枝干-主机侧与实现/04-libusb与用户态访问.md
+  - 60-枝干-主机侧与实现/06-实战-libusb主机程序.md
+  - 65-枝干-框架与API/07-C与C++-libusb与hidapi.md
+- id: hidapi
+  name: hidapi
+  vendor: libusb 项目
+  category: sw
+  group: host
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: BSD-3 / GPL-3 / 原始 HIDAPI 许可（三选一）
+  price: free
+  protocols:
+  - hid
+  use_cases:
+  - host-dev
+  official_url: https://github.com/libusb/hidapi
+  repo_url: https://github.com/libusb/hidapi
+  version: hidapi-0.16.0
+  version_date: '2026-11-15'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 跨平台 HID 设备访问 C 库，直接走各系统原生 HID 接口，无需替换驱动，做 HID 上位机的首选。
+  pros:
+  - 无需安装驱动
+  - API 极简
+  cons:
+  - 只覆盖 HID
+  - 各平台对 Feature 报告行为略有差异
+  related:
+  - 65-枝干-框架与API/07-C与C++-libusb与hidapi.md
+  - 65-枝干-框架与API/06-Nodejs生态-node-usb-node-hid-serialport.md
+- id: pyusb
+  name: PyUSB
+  vendor: PyUSB 项目
+  category: sw
+  group: host
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: BSD-3-Clause
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - host-dev
+  official_url: https://github.com/pyusb/pyusb
+  repo_url: https://github.com/pyusb/pyusb
+  version: v1.3.1
+  version_date: '2025-01-08'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Python 的 USB 访问库，后端可选 libusb1/libusb0/OpenUSB，适合测试脚本与快速原型。
+  pros:
+  - Python 写测试脚本极快
+  - API 贴近 USB 概念
+  cons:
+  - 性能与异步支持一般
+  related:
+  - 65-枝干-框架与API/09-多语言绑定-Python-Rust-Go-dotNET-Android.md
+  - 60-枝干-主机侧与实现/06-实战-libusb主机程序.md
+- id: node-usb
+  name: node-usb（usb）
+  vendor: node-usb 项目
+  category: sw
+  group: host
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: MIT
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - host-dev
+  official_url: https://github.com/node-usb/node-usb
+  repo_url: https://github.com/node-usb/node-usb
+  version: v2.19.2
+  version_date: '2026-11-21'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Node.js 的 libusb 绑定，同时提供与浏览器 WebUSB 一致的 API 与热插拔事件，Electron 上位机常用。
+  pros:
+  - WebUSB 兼容 API
+  - 预编译二进制，安装简单
+  cons:
+  - 原生模块需随 Electron 版本重编译
+  related:
+  - 65-枝干-框架与API/06-Nodejs生态-node-usb-node-hid-serialport.md
+- id: node-hid
+  name: node-hid
+  vendor: node-hid 项目
+  category: sw
+  group: host
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: BSD-3-Clause（仓库检测）/ MIT·X11（npm 标注）
+  price: free
+  protocols:
+  - hid
+  use_cases:
+  - host-dev
+  official_url: https://github.com/node-hid/node-hid
+  repo_url: https://github.com/node-hid/node-hid
+  version: v3.4.0
+  version_date: '2026-07-18'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 基于 hidapi 的 Node.js HID 访问库，支持同步与异步 API，外设配置工具大量使用。
+  pros:
+  - 外设配置器生态常用
+  - 支持异步接口
+  cons:
+  - 原生模块，打包需注意 ABI
+  related:
+  - 65-枝干-框架与API/06-Nodejs生态-node-usb-node-hid-serialport.md
+- id: nusb
+  name: nusb
+  vendor: Kevin Mehall
+  category: sw
+  group: host
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  - android
+  license: Apache-2.0 / MIT
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - host-dev
+  official_url: https://github.com/kevinmehall/nusb
+  repo_url: https://github.com/kevinmehall/nusb
+  version: v0.2.9
+  version_date: '2026-10-24'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 纯 Rust 实现的 USB 主机库，不依赖 libusb，直接调用各系统原生接口，原生 async 设计。
+  pros:
+  - 无 C 依赖，交叉编译省心
+  - 异步友好
+  cons:
+  - 相对年轻，API 仍在演进
+  related:
+  - 65-枝干-框架与API/09-多语言绑定-Python-Rust-Go-dotNET-Android.md
+- id: rusb
+  name: rusb
+  vendor: a1ien
+  category: sw
+  group: host
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: MIT
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - host-dev
+  official_url: https://github.com/a1ien/rusb
+  repo_url: https://github.com/a1ien/rusb
+  version: v0.9.4-rusb
+  version_date: '2024-11-07'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: libusb 的 Rust 安全封装，适合已有 libusb 经验、需要 Rust 生态的主机程序。
+  pros:
+  - 成熟稳定，基于 libusb
+  cons:
+  - 依赖 libusb C 库
+  related:
+  - 65-枝干-框架与API/09-多语言绑定-Python-Rust-Go-dotNET-Android.md
+- id: winusb
+  name: WinUSB
+  vendor: Microsoft
+  category: sw
+  group: host
+  type: official
+  platforms:
+  - windows
+  license: Windows 内置
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - host-dev
+  official_url: https://learn.microsoft.com/windows-hardware/drivers/usbcon/winusb-installation
+  version: Windows 内置
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Windows 自带的通用 USB 驱动与用户态 API；配合 MS OS 2.0 描述符可免 INF 自动绑定，是厂商自定义设备的首选通道。
+  pros:
+  - 系统自带，免签名驱动
+  - 配合 MS OS 描述符即插即用
+  cons:
+  - 仅 Windows
+  - 等时传输需要 Windows 8.1 及以上
+  related:
+  - 60-枝干-主机侧与实现/08-WindowsUSB驱动开发.md
+  - 65-枝干-框架与API/08-操作系统原生API-Windows-macOS-Linux.md
+- id: dfu-util
+  name: dfu-util
+  vendor: dfu-util 项目
+  category: sw
+  group: host
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: GPL-2.0
+  price: free
+  protocols:
+  - dfu
+  - usb2
+  use_cases:
+  - host-dev
+  - firmware
+  official_url: https://dfu-util.sourceforge.net/
+  version: '0.11'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 实现 USB DFU 1.0/1.1 与 ST DfuSe 扩展的命令行固件下载工具，嵌入式开发与产线刷机常用。
+  pros:
+  - 标准 DFU 通吃
+  - 脚本化方便
+  cons:
+  - 厂商私有扩展支持有限
+  related:
+  - 65-枝干-框架与API/10-设备端框架与WebUSB固件桥接.md
+  - 60-枝干-主机侧与实现/03-设备端固件栈.md

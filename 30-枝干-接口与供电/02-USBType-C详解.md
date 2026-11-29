@@ -115,6 +115,7 @@ stateDiagram-v2
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant S as Source（供电方）
     participant C as 线缆（可能带 E-marker）
     participant D as Sink（取电方）

@@ -95,12 +95,18 @@ def main():
         m = meta.get(vid)
         if not m:
             continue
+        tf = HERE / "voice" / "timing" / f"{vid}.json"
+        tm = json.loads(tf.read_text(encoding="utf-8")) if tf.exists() else {"lines": {}, "voice": {}}
+        vname = tm["voice"].get("name", "")
         lines = [f"# {m['title']} · 旁白与字幕稿", "",
                  f"> 视频 `{vid}` · 时长约 {ts(d['duration'])} · 场景源码 [../scenes/{m['scene']}](../scenes/{m['scene']}) · 成品 `site/public/videos/{vid}.mp4`",
-                 "> 字幕由场景运行时自动记录（`USBScene.say()`），改字幕请改场景源码后重新渲染，再运行 `python3 videos/tools/gen_scripts.py`。", "",
-                 "## 内容简介", "", m["summary"], "", "## 旁白 / 字幕", "", "| 时间 | 字幕 |", "|---|---|"]
+                 "> 字幕由场景运行时自动记录（`USBScene.say()`），改字幕请改场景源码后重新渲染，再运行 `python3 videos/tools/gen_scripts.py`。",
+                 f"> 旁白：{tm['voice'].get('engine', '')} · {vname}；朗读稿由 `tools/voiceover.py` 从字幕自动改写（下表只列与字幕不同的读法）。" if vname else "> 无旁白。", "",
+                 "## 内容简介", "", m["summary"], "", "## 旁白 / 字幕", "", "| 时间 | 字幕 | 朗读稿（读法不同时） |", "|---|---|---|"]
         for c in d["cues"]:
-            lines.append(f"| {ts(c['start'])} | {c['text'].replace('|', '／')} |")
+            sp = tm["lines"].get(c["text"], {}).get("spoken", "")
+            sp = "" if sp == c["text"] else sp
+            lines.append(f"| {ts(c['start'])} | {c['text'].replace('|', '／')} | {sp.replace('|', '／')} |")
         lines += ["", "## 规范核对表", "", "画面里出现的每个数字、编码和时序都对到了规范原文；“—”表示教学示例或主机实现习惯（画面中已注明）。", "",
                   "| 画面说法 | 出处 | 原文要点 / 说明 |", "|---|---|---|"]
         for a, b, c in CHECKS.get(vid, []):

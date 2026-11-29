@@ -1,0 +1,586 @@
+# USB 整体架构图 · 共享数据模型
+# 每个卡片 / 区块 / 条目都带 lvl（1–4）：输出某一级时只画 lvl ≤ 该级的内容。
+#   L1 = A4 概览   L2 = A3 协议要素   L3 = A2 格式与软件栈   L4 = A1 数值 / 字段 / BLE / 工具
+# 事实全部取自本库文章（src 列出出处，文章再溯源到官方规范章节）；查不到原文依据的不写。
+# domain 决定配色，色板与 docs/diagram-style.md（tech-doc skill palette）一致。
+meta:
+  title: USB 整体架构图
+  subtitle: USB 2.0 · USB 3.x · USB4 · Type-C / PD · 设备类 · 主机软件栈
+  site: usbtree.gumuhub.com/posters/
+  levels:
+    1: { name: L1 概览, desc: 分层与主干模块 }
+    2: { name: L2 协议要素, desc: 加传输 · 描述符 · 状态 · 枚举 · 供电协商 }
+    3: { name: L3 格式与软件栈, desc: 加包格式 · LTSSM · PD 消息 · 类细节 · 三大 OS 驱动栈 }
+    4: { name: L4 工程细节, desc: 加关键数值与时序 · 字段级细节 · BLE/HOGP · 工具与调试 }
+
+domains:
+  hw:     { name: 物理与接口, fill: '#cffafe', stroke: '#0891b2', text: '#164e63' }
+  state:  { name: 协议机制,   fill: '#dcfce7', stroke: '#16a34a', text: '#14532d' }
+  device: { name: 设备与类,   fill: '#f3e8ff', stroke: '#9333ea', text: '#581c87' }
+  driver: { name: 主机驱动栈, fill: '#fee2e2', stroke: '#dc2626', text: '#7f1d1d' }
+  os:     { name: 用户态与框架, fill: '#ffedd5', stroke: '#ea580c', text: '#7c2d12' }
+  host:   { name: 无线 BLE,   fill: '#dbeafe', stroke: '#2563eb', text: '#1e3a8a' }
+  ext:    { name: 工具与调试, fill: '#fef9c3', stroke: '#ca8a04', text: '#713f12' }
+  note:   { name: 说明,       fill: '#f3f4f6', stroke: '#6b7280', text: '#374151' }
+
+# ── 顶部总图：USB 2.0 §5 的分层通信模型 + 物理拓扑 ──
+hero:
+  title: 分层模型（Host ⇄ Device）
+  en: Interlayer Communication Model
+  src: [10-树干-USB核心/02-体系架构与分层模型.md, 60-枝干-主机侧与实现/01-主机控制器栈全景.md]
+  layers:
+    - name: 功能层
+      en: Function Layer
+      host: { t: 客户软件 / 类驱动, s: 应用 · HID / MSC / UVC 类驱动, d: driver }
+      link: { t: 管道（Pipe）· 逻辑通道, s: 中断 / 批量 / 同步端点 }
+      dev:  { t: 功能（Function）, s: 接口 + 端点组, d: device }
+    - name: 设备层
+      en: USB Device Layer
+      host: { t: USB 系统软件, s: USBD（枚举·配置·电源）+ HCD, d: driver }
+      link: { t: 默认控制管道（EP0）, s: 标准请求 · 描述符 }
+      dev:  { t: USB 逻辑设备, s: 端点 0 · 描述符 · 地址, d: device }
+    - name: 总线接口层
+      en: Bus Interface Layer
+      host: { t: 主机控制器 + 根集线器, s: xHCI（全部速度）/ EHCI / OHCI / UHCI, d: hw }
+      link: { t: 包 / 事务 · 唯一真实的水平传输, s: '', solid: true }
+      dev:  { t: SIE + 收发器（PHY）, s: NRZI · 位填充 · CRC · PID 解析, d: hw }
+  topology:
+    title: 物理拓扑：分层星形（Tiered Star）
+    chain: [主机 + 根集线器（Root Hub）, 集线器（Hub 0x09）, 集线器 …, 设备（Device）]
+    notes:
+      - { t: '7 位地址：1–127，0 = 默认地址', lvl: 1 }
+      - { t: '含根集线器最多 7 层，链路上 ≤ 5 个非根集线器', lvl: 1 }
+      - { t: '物理是树，逻辑上主机与每个设备点对点', lvl: 2 }
+      - { t: 'HS 集线器用 TT（事务转换器）把 FS/LS 事务拆分（Split）', lvl: 3 }
+      - { t: 'USB 3.x 用路由字符串（Route String）定向转发，不再广播', lvl: 3 }
+
+cards:
+  # ───────────── 物理与接口 ─────────────
+  - id: speeds
+    title: 速率与版本演进
+    en: Speeds & Versions
+    domain: hw
+    lvl: 1
+    src: [40-枝干-高速演进/03-各版本对比速查.md]
+    blocks:
+      - type: table
+        cols: [{ h: 版本 / 现行名 }, { h: 速率 }, { h: 编码, lvl: 2 }]
+        rows:
+          - ['USB 1.x 低速 / 全速（LS / FS）', '1.5 / 12 Mb/s', NRZI]
+          - ['USB 2.0 高速（HS）', '480 Mb/s', 'NRZI']
+          - ['USB 3.2 Gen 1（USB 5Gbps）', '5 Gb/s', '8b/10b']
+          - ['USB 3.2 Gen 2（USB 10Gbps）', '10 Gb/s', '128b/132b']
+          - ['USB 3.2 Gen 2x2（USB 20Gbps）', '20 Gb/s', '128b/132b ×2']
+          - ['USB4 v1（USB 40Gbps）', '40 Gb/s', 'Gen 3 ×2 lane']
+          - ['USB4 v2（USB 80Gbps）', '80 Gb/s', 'PAM-3']
+      - { type: text, lvl: 2, t: 'USB4 v2 可配非对称：120 Gb/s 下行 / 40 Gb/s 上行。USB 2.0 与 3.x 双总线并存，3.x 设备同时保留 2.0 线对。' }
+      - { type: text, lvl: 3, t: '命名陷阱：商品页“USB 3.1/3.2”可能指 5、10 或 20 Gb/s，只认 Gbps 数值或 Gen 2x2。' }
+      - type: kv
+        lvl: 4
+        rows:
+          - ['FS → HS', '微帧 125 µs、TT 拆分事务、Chirp 握手']
+          - ['HS → SS', '新线对与连接器、LTSSM 链路训练、链路层 CRC/重传/信用流控']
+          - ['10G → 20G', '双 lane 聚合，只有 Type-C 有足够线对']
+          - ['→ USB4', '隧道路由器栈、线缆代次认证（E-marker）']
+
+  - id: typec
+    title: Type-C 接口
+    en: USB Type-C
+    domain: hw
+    lvl: 1
+    src: [30-枝干-接口与供电/02-USBType-C详解.md, 30-枝干-接口与供电/09-TypeC规范级-状态机与CC时序.md, 30-枝干-接口与供电/05-AlternateMode与E-marker.md]
+    blocks:
+      - type: chips
+        items:
+          - { t: 24 针 · 正反插 }
+          - { t: CC 检测（Rp / Rd） }
+          - { t: VBUS ×4 / GND ×4 }
+          - { t: VCONN（给线缆 E-marker 供电）, lvl: 2 }
+          - { t: Alternate Mode（如 DisplayPort）, lvl: 2 }
+          - { t: E-marker 电子标签线缆, lvl: 2 }
+      - type: kv
+        lvl: 2
+        rows:
+          - ['角色', 'Source / Sink（供电）· DFP / UFP（数据）· DRP 双角色']
+          - ['Rp 宣告', '默认 USB 电流 / 1.5 A / 3.0 A（5 V）']
+          - ['Rd', '5.1 kΩ（±10%）下拉到地，每根 CC 各一个']
+      - type: table
+        lvl: 4
+        cols: [{ h: Rp 档位 }, { h: 接 3.3 V }, { h: 接 5 V }, { h: 电流源 }]
+        rows:
+          - ['默认（500 / 900 mA）', '56 kΩ', '36 kΩ', '80 µA']
+          - ['1.5 A', '22 kΩ', '12 kΩ', '180 µA']
+          - ['3.0 A', '10 kΩ', '4.7 kΩ', '330 µA']
+      - type: kv
+        lvl: 4
+        rows:
+          - ['tCCDebounce', '100–200 ms（判定已连接）']
+          - ['tPDDebounce', '10–20 ms（判定已断开）']
+          - ['tVBUSON', '≤ 275 ms（Attached.SRC → vSafe5V）']
+
+  - id: power
+    title: 供电：USB PD 与 BC 1.2
+    en: Power Delivery
+    domain: hw
+    lvl: 1
+    src: [30-枝干-接口与供电/04-USBPD协议.md, 30-枝干-接口与供电/07-USBPD深入-状态机与消息全表.md, tech-doc/03-usb-pd-messages-timers.md, 30-枝干-接口与供电/03-BC1.2与专有快充.md]
+    blocks:
+      - type: kv
+        rows:
+          - ['SPR', '最高 100 W']
+          - ['EPR（PD 3.1）', '最高 240 W，最高 48 V，需 5 A E-marker 线缆']
+          - ['信道', 'CC 线上的 BMC 编码报文', 2]
+      - type: flow
+        lvl: 2
+        title: 显式契约（每条消息都由对方回 GoodCRC）
+        steps: ['Source_Capabilities', 'Request', 'Accept', 'PS_RDY']
+      - type: chips
+        lvl: 2
+        items:
+          - { t: 固定 PDO }
+          - { t: PPS（APDO） }
+          - { t: AVS, lvl: 3 }
+          - { t: 'EPR：28 / 36 / 48 V', lvl: 3 }
+      - type: kv
+        lvl: 2
+        title: BC 1.2 充电口
+        rows:
+          - ['SDP', '标准口，500 mA（3.0 口 900 mA），需枚举']
+          - ['CDP', '充电下行口，有数据，1.5–5.0 A']
+          - ['DCP', '专用充电口，D+ 与 D− 短接，无数据']
+      - type: fields
+        lvl: 3
+        title: 消息头（16 bit）
+        fields:
+          - [Ext, '15', 1]
+          - [NumDO, '14:12', 3]
+          - [MsgID, '11:9', 3]
+          - [PwrRole, '8', 1]
+          - [SpecRev, '7:6', 2]
+          - [DataRole, '5', 1]
+          - [MsgType, '4:0', 5]
+      - { type: text, lvl: 3, t: 'SOP 发往端口伙伴，SOP′ / SOP″ 发往线缆 E-marker；MessageID 按 SOP 类型独立计数。' }
+      - type: kv
+        lvl: 4
+        title: 定时器与计数器（PD R3.3 Table 7.10 / 7.12）
+        rows:
+          - ['tTypeCSendSourceCap', '100 / 150 / 200 ms']
+          - ['tSenderResponse', '27–50 ms']
+          - ['tPSTransition', 'SPR 450–550 ms · EPR 830–1020 ms']
+          - ['nCapsCount / nHardResetCount', '50 / 2']
+
+  # ───────────── 协议机制 ─────────────
+  - id: transfers
+    title: 四种传输类型
+    en: Transfer Types
+    domain: state
+    lvl: 1
+    src: [10-树干-USB核心/06-四种传输类型.md]
+    blocks:
+      - type: table
+        cols: [{ h: 类型 }, { h: 保证 }, { h: 典型用途 }]
+        rows:
+          - ['控制 Control', '可靠 · 走 EP0', '枚举、配置、类请求']
+          - ['批量 Bulk', '可靠 · 无时延保证', 'U 盘、串口、网卡']
+          - ['中断 Interrupt', '周期轮询 · 可靠', '键鼠、手柄、传感器']
+          - ['同步 Isochronous', '预留带宽 · 无重传', '摄像头、音频']
+      - type: flow
+        lvl: 2
+        title: 控制传输三阶段
+        steps: ['Setup（8 B 请求）', 'Data（可选）', 'Status（方向反转）']
+      - type: kv
+        lvl: 3
+        rows:
+          - ['帧 / 微帧', 'FS 1 ms（SOF）· HS 微帧 125 µs']
+          - ['bInterval', 'FS 中断 1–255 帧；HS/SS 2^(n−1) × 125 µs，n = 1–16']
+          - ['流控', 'HS 批量 OUT：NYET → PING 探测']
+      - type: table
+        lvl: 4
+        title: 最大包长（字节）
+        cols: [{ h: 端点 }, { h: LS }, { h: FS }, { h: HS }]
+        rows:
+          - ['控制 EP0', '8', '8/16/32/64', '64（SS 512）']
+          - ['批量', '—', '64', '512']
+          - ['中断', '8', '64', '1024']
+          - ['同步', '—', '≤ 1023 / 帧', '≤ 1024 × 1–3 / 微帧']
+
+  - id: packets
+    title: 包与事务
+    en: Packets & Transactions
+    domain: state
+    lvl: 2
+    src: [10-树干-USB核心/05-包格式与事务.md, 10-树干-USB核心/04-信号编码与比特流.md]
+    blocks:
+      - type: flow
+        title: 一个事务 = 三类包
+        steps: ['Token 令牌', 'Data 数据', 'Handshake 握手']
+      - type: kv
+        rows:
+          - ['Token', 'OUT · IN · SOF · SETUP']
+          - ['Data', 'DATA0 / DATA1（HS：DATA2 · MDATA）']
+          - ['Handshake', 'ACK · NAK · STALL（HS：NYET）']
+          - ['Special', 'PRE · ERR · SPLIT · PING', 3]
+      - { type: text, lvl: 2, t: 'PID 8 位 = 低 4 位类型 + 高 4 位取反自校验；DATA0/1 交替用于去重。' }
+      - type: fields
+        lvl: 3
+        title: Token 包
+        fields: [[SYNC, '', 2], [PID, '8', 2], [ADDR, '7', 2], [ENDP, '4', 1.4], [CRC5, '5', 1.4], [EOP, '', 1]]
+      - type: fields
+        lvl: 3
+        title: Data 包
+        fields: [[SYNC, '', 2], [PID, '8', 2], [DATA, '≤ 1024 B', 5], [CRC16, '16', 2], [EOP, '', 1]]
+      - { type: text, lvl: 3, t: 'Handshake 包只有 SYNC · PID · EOP；SOF 把 ADDR+ENDP 换成 11 位帧号。线路编码 NRZI，连续 6 个 1 后插入 0（位填充）。' }
+      - type: kv
+        lvl: 4
+        rows:
+          - ['PID 编码', 'OUT 0001 · IN 1001 · SOF 0101 · SETUP 1101']
+          - ['', 'DATA0 0011 · DATA1 1011 · ACK 0010 · NAK 1010 · STALL 1110']
+          - ['CRC5', 'x^5 + x^2 + 1，只覆盖 ADDR + ENDP']
+          - ['CRC16', 'x^16 + x^15 + x^2 + 1，覆盖全部载荷']
+
+  - id: enum
+    title: 设备状态与枚举
+    en: Device States & Enumeration
+    domain: state
+    lvl: 2
+    src: [10-树干-USB核心/08-枚举流程与标准请求.md, 10-树干-USB核心/02-体系架构与分层模型.md, 10-树干-USB核心/10-电源管理与挂起唤醒.md]
+    blocks:
+      - type: flow
+        title: 设备状态（USB 2.0 Ch9）
+        steps: ['Attached 已连接', 'Powered 上电', 'Default 地址 0', 'Address 已编址', 'Configured 已配置']
+      - { type: text, t: '任一状态下总线空闲 ≥ 3 ms → Suspended 挂起；复位回到 Default。' }
+      - type: flow
+        title: 枚举主路径
+        numbered: true
+        steps: ['插入检测（D+/D− 上拉）', '端口复位（HS Chirp 升速）', 'GET_DESCRIPTOR 设备（探 EP0 包长）', 'SET_ADDRESS n', 'GET_DESCRIPTOR 设备 18 B', 'GET_DESCRIPTOR 配置（9 B → 全长）', 'SET_CONFIGURATION 1', '类驱动绑定']
+      - type: chips
+        lvl: 3
+        title: 11 个标准请求（bRequest）
+        mono: true
+        items:
+          - { t: '00 GET_STATUS' }
+          - { t: '01 CLEAR_FEATURE' }
+          - { t: '03 SET_FEATURE' }
+          - { t: '05 SET_ADDRESS' }
+          - { t: '06 GET_DESCRIPTOR' }
+          - { t: '07 SET_DESCRIPTOR' }
+          - { t: '08 GET_CONFIGURATION' }
+          - { t: '09 SET_CONFIGURATION' }
+          - { t: '0A GET_INTERFACE' }
+          - { t: '0B SET_INTERFACE' }
+          - { t: '0C SYNCH_FRAME' }
+      - type: fields
+        lvl: 4
+        title: Setup 包（8 B）
+        fields: [[bmRequestType, '1 B', 2.2], [bRequest, '1 B', 1.6], [wValue, '2 B', 1.6], [wIndex, '2 B', 1.6], [wLength, '2 B', 1.6]]
+      - type: kv
+        lvl: 4
+        rows:
+          - ['示例', '80 06 00 01 00 00 40 00 = 读设备描述符 64 B']
+          - ['复位', 'SE0 ≥ 10 ms；复位后 10 ms 内须在地址 0 响应']
+          - ['SET_ADDRESS', '状态阶段完成后才生效']
+          - ['挂起 / 恢复', '空闲 ≥ 3 ms 挂起；主机恢复信号 K 态 ≥ 20 ms']
+          - ['LPM', 'L1 Sleep，几十微秒级进出（L2 挂起为毫秒级）']
+
+  - id: ss
+    title: USB 3.x SuperSpeed
+    en: SuperSpeed Link
+    domain: state
+    lvl: 2
+    src: [40-枝干-高速演进/01-USB3x与SuperSpeed.md, 40-枝干-高速演进/04-USB3x包格式与LTSSM.md]
+    blocks:
+      - type: chips
+        items:
+          - { t: 双总线：USB 2.0 + SuperSpeed 并行 }
+          - { t: 全双工 TX / RX 差分对 }
+          - { t: 链路层 CRC · 重传 · 信用流控 }
+          - { t: 包定向路由，无令牌广播 }
+          - { t: 链路电源态 U0–U3 }
+      - type: flow
+        lvl: 3
+        title: LTSSM 主路径
+        steps: ['Rx.Detect', 'Polling（LFPS → EQ → Active → Configuration）', 'U0 工作态']
+      - type: kv
+        lvl: 3
+        rows:
+          - ['低功耗', 'U0 ⇄ U1 / U2（LGO_U1/U2，LFPS 唤醒）· U3 挂起']
+          - ['异常', 'Recovery（TS1/TS2 重训练）→ U0 或 Hot Reset']
+          - ['测试', 'Loopback（TS1 置位）· Compliance（合规入口 LFPS）']
+      - type: kv
+        lvl: 4
+        title: 链路层包
+        rows:
+          - ['LMP', '链路管理包，只在链路两端之间']
+          - ['TP', '事务包：ACK · NRDY · ERDY · STALL · PING']
+          - ['DP', '数据包：Header + 载荷 ≤ 1024 B + LCRC-32']
+          - ['ITP', '同步时间戳包，主机周期广播']
+          - ['有序集', 'TS1 / TS2 训练 · LFPS 带外信令']
+
+  - id: usb4
+    title: USB4 路由与隧道
+    en: USB4 Tunneling
+    domain: state
+    lvl: 2
+    src: [40-枝干-高速演进/02-USB4与雷电整合.md, 40-枝干-高速演进/05-USB4深入-路由隧道与配置.md]
+    blocks:
+      - { type: text, t: '以 Thunderbolt 3 协议为基础：从共享总线变成分组路由器网络，上层协议以隧道承载。' }
+      - type: chips
+        title: 隧道
+        items:
+          - { t: USB3 隧道 }
+          - { t: DisplayPort 隧道 }
+          - { t: PCIe 隧道 }
+          - { t: 主机间（Host-to-Host） }
+      - type: kv
+        lvl: 3
+        rows:
+          - ['路由器', '主机路由器 / 设备路由器，端口化为适配器（USB3 · DP · PCIe · USB2）']
+          - ['连接管理器 CM', '发现拓扑、读 DROM、建立 Path 与隧道']
+          - ['USB4 v2', 'PAM-3，80 Gb/s 对称或 120/40 非对称']
+
+  - id: pm
+    title: 电源管理
+    en: Power Management
+    domain: state
+    lvl: 3
+    src: [10-树干-USB核心/10-电源管理与挂起唤醒.md, tech-doc/07-linux-usb-stack.md, 70-枝干-调试测试与安全/工具与分析仪/18-案例-选择性挂起与LPM唤醒.md]
+    blocks:
+      - type: kv
+        rows:
+          - ['USB 2.0', '挂起（L2，停发 SOF）· LPM（L1）· 远程唤醒']
+          - ['USB 3.x', 'U1 / U2 链路低功耗 · U3 挂起']
+          - ['远程唤醒', '需主机先 SET_FEATURE(DEVICE_REMOTE_WAKEUP)']
+          - ['Linux', 'usbcore autosuspend 默认 2 s', 4]
+          - ['Windows', '复合设备的选择性挂起由 usbccgp 统一裁决', 4]
+
+  # ───────────── 设备与类 ─────────────
+  - id: desc
+    title: 描述符层级
+    en: Descriptor Hierarchy
+    domain: device
+    lvl: 2
+    src: [10-树干-USB核心/07-描述符详解.md, 10-树干-USB核心/08-枚举流程与标准请求.md]
+    blocks:
+      - type: tree
+        nodes:
+          - t: '设备描述符 0x01（18 B）'
+            s: 'VID / PID · bMaxPacketSize0 · bNumConfigurations'
+            children:
+              - t: '配置描述符 0x02（9 B）'
+                s: 'wTotalLength · bmAttributes · bMaxPower'
+                children:
+                  - { t: 'IAD 0x0B（复合功能捆绑）', lvl: 3 }
+                  - t: '接口描述符 0x04（9 B）'
+                    s: 'bInterfaceClass / SubClass / Protocol · 备用设置'
+                    children:
+                      - { t: '类描述符（如 HID 0x21 → 报告 0x22）', lvl: 3 }
+                      - t: '端点描述符 0x05（7 B）'
+                        s: 'bEndpointAddress · bmAttributes · wMaxPacketSize · bInterval'
+          - { t: '字符串描述符 0x03（LANGID → 各索引）' }
+          - { t: 'BOS 0x0F（USB 2.0 LPM / SuperSpeed 能力）', lvl: 3 }
+          - { t: '设备限定符 0x06（HS 设备的另一速度信息）', lvl: 4 }
+
+  - id: classes
+    title: 设备类（bInterfaceClass）
+    en: Device Classes
+    domain: device
+    lvl: 1
+    src: [20-枝干-设备类协议/00-设备类索引.md]
+    blocks:
+      - type: chips
+        mono: true
+        items:
+          - { t: '03 HID 人机接口' }
+          - { t: '08 MSC 大容量存储' }
+          - { t: '01 Audio（UAC）' }
+          - { t: '0E Video（UVC）' }
+          - { t: '02 / 0A CDC 通信' }
+          - { t: '07 Printer' }
+          - { t: '09 Hub' }
+          - { t: '06 Image（PTP/MTP）', lvl: 2 }
+          - { t: '0B Smart Card（CCID）', lvl: 2 }
+          - { t: 'E0 无线控制器（蓝牙 HCI）', lvl: 2 }
+          - { t: 'EF Misc（IAD 复合）', lvl: 2 }
+          - { t: 'FE 应用特定（DFU / USBTMC）', lvl: 2 }
+          - { t: 'FF 厂商自定义', lvl: 2 }
+          - { t: '0F PHDC 健康', lvl: 4 }
+          - { t: '10 Audio/Video', lvl: 4 }
+          - { t: '11 Billboard', lvl: 4 }
+          - { t: '12 Type-C Bridge', lvl: 4 }
+          - { t: '3C I3C', lvl: 4 }
+      - { type: text, lvl: 2, t: 'bDeviceClass = 0x00 表示类在各接口声明（最常见）；0xEF/02/01 = 带 IAD 的复合设备。' }
+
+  - id: classdetail
+    title: 主要设备类的结构
+    en: Class Internals
+    domain: device
+    lvl: 3
+    src: [20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md, 20-枝干-设备类协议/MSC-大容量存储/00-MSC概述与BOT.md, 20-枝干-设备类协议/Video-UVC/00-UVC详解.md, 20-枝干-设备类协议/Audio-UAC/00-UAC概述.md, 20-枝干-设备类协议/CDC-通信设备类/00-CDC概述.md]
+    blocks:
+      - type: kv
+        rows:
+          - ['HID', '报告描述符 = Item 流：Main / Global / Local；中断 IN 上报']
+          - ['MSC BOT', 'CBW 31 B（批量 OUT）→ 数据 → CSW 13 B（批量 IN），承载 SCSI']
+          - ['UVC', 'VC 视频控制接口（实体拓扑）+ VS 视频流接口（同步 / 批量）']
+          - ['UAC', 'AC 音频控制接口 + AS 音频流接口，异步播放带反馈端点']
+          - ['CDC-ACM', '控制接口（通知）+ 数据接口（批量），SET_LINE_CODING 0x20']
+      - type: kv
+        lvl: 4
+        rows:
+          - ['HID Item 前缀', 'bTag(4) · bType(2：00 Main / 01 Global / 10 Local) · bSize(2)']
+          - ['UAC 反馈格式', '按总线速度：FS 10.14 · HS 16.16']
+          - ['HID 类请求', 'GET_REPORT · SET_REPORT · SET_IDLE · SET_PROTOCOL']
+
+  - id: fw
+    title: 设备端固件栈
+    en: Device-side Stack
+    domain: device
+    lvl: 2
+    src: [60-枝干-主机侧与实现/03-设备端固件栈.md, 60-枝干-主机侧与实现/05-实战-TinyUSB设备固件.md, 60-枝干-主机侧与实现/07-实战-LinuxGadget与usbip.md]
+    blocks:
+      - type: stack
+        layers:
+          - { t: 应用 / 功能逻辑, d: device }
+          - { t: 类实现（HID · CDC · MSC …）, d: device }
+          - { t: 设备栈（TinyUSB · Linux Gadget · 厂商 SDK）, d: device }
+          - { t: 设备控制器驱动（UDC）, d: driver }
+          - { t: 设备控制器 SIE + PHY, d: hw }
+      - type: chips
+        lvl: 3
+        items:
+          - { t: Linux ConfigFS gadget }
+          - { t: Raw Gadget }
+          - { t: dummy_hcd 回环 }
+          - { t: USB/IP（TCP 3240）, lvl: 4 }
+
+  # ───────────── 主机驱动栈 ─────────────
+  - id: hoststack
+    title: 主机软件栈
+    en: Host Software Stack
+    domain: driver
+    lvl: 1
+    span: 1
+    src: [60-枝干-主机侧与实现/01-主机控制器栈全景.md, 60-枝干-主机侧与实现/02-操作系统USB支持.md]
+    blocks:
+      - type: stack
+        layers:
+          - { t: 应用, s: 游戏 · 摄像头 App · 磁盘管理, d: host }
+          - { t: 类驱动 / 客户驱动, s: HID · MSC · UVC · UAC · CDC, d: driver }
+          - { t: USB 核心（USBD）, s: 枚举 · 配置 · 集线器 · 电源管理, d: driver }
+          - { t: 主机控制器驱动（HCD）, s: 'xHCI：填 TRB、敲 Doorbell', d: driver }
+          - { t: 主机控制器 + 根集线器, s: 'xHCI 覆盖 LS/FS/HS/SS/SSP', d: hw }
+
+  - id: osstacks
+    title: 三大平台驱动栈
+    en: Windows · Linux · macOS
+    domain: driver
+    lvl: 3
+    span: 2
+    src: [60-枝干-主机侧与实现/02-操作系统USB支持.md, tech-doc/07-linux-usb-stack.md, tech-doc/09-macos-usb.md, tech-doc/12-cross-platform-comparison.md, 65-枝干-框架与API/08-操作系统原生API-Windows-macOS-Linux.md]
+    blocks:
+      - type: stacks
+        cols:
+          - title: Windows
+            layers:
+              - { t: 应用（WinUSB API · HID API）, d: host }
+              - { t: hidclass.sys + hidusb.sys / 类驱动, d: driver }
+              - { t: usbccgp.sys（复合设备拆分）, d: driver }
+              - { t: usbhub3.sys, d: driver }
+              - { t: ucx01000.sys（UCX）, d: driver }
+              - { t: usbxhci.sys, d: driver }
+          - title: Linux
+            layers:
+              - { t: 应用（libusb · hidraw）, d: host }
+              - { t: usbfs / 类驱动, s: usbhid · usb-storage · uvcvideo · cdc_acm · snd-usb-audio, d: driver }
+              - { t: usbcore（含 hub 驱动）, d: driver }
+              - { t: xhci-hcd（/ ehci-hcd …）, d: driver }
+          - title: macOS
+            layers:
+              - { t: 应用（IOUSBHost 框架 · IOHIDManager）, d: host }
+              - { t: DriverKit 扩展（USBDriverKit · HIDDriverKit）, d: os }
+              - { t: IOKit · IOUSBHostFamily, d: driver }
+              - { t: IOHIDFamily（HID 内核）, d: driver }
+      - { type: text, lvl: 4, t: 'Windows 缺 IAD 的 CDC 复合设备常绑定失败；Linux URB 经 usbcore 交给 HCD；macOS 11 起第三方 USB/HID 内核 KPI 停用，改用用户态 DriverKit（需 entitlement）。' }
+
+  # ───────────── 用户态与框架 ─────────────
+  - id: frameworks
+    title: 用户态访问与框架
+    en: User-space APIs
+    domain: os
+    lvl: 2
+    src: [65-枝干-框架与API/11-框架横向对比与选型指南.md, 60-枝干-主机侧与实现/04-libusb与用户态访问.md, 65-枝干-框架与API/01-浏览器设备API总览与安全模型.md]
+    blocks:
+      - type: chips
+        items:
+          - { t: libusb }
+          - { t: hidapi }
+          - { t: WinUSB }
+          - { t: WebUSB }
+          - { t: WebHID }
+          - { t: Web Serial }
+          - { t: node-usb / node-hid, lvl: 3 }
+          - { t: pyusb, lvl: 3 }
+          - { t: Rust / Go / .NET 绑定, lvl: 3 }
+      - { type: text, lvl: 3, t: '浏览器 API 需安全上下文 + 用户手势选择设备；Linux 上标准类驱动先绑定时，libusb 需分离内核驱动。' }
+
+  # ───────────── BLE ─────────────
+  - id: ble
+    title: BLE 与 HOGP 桥接
+    en: Bluetooth LE · HID over GATT
+    domain: host
+    lvl: 4
+    span: 1
+    src: [50-枝干-无线关联/BLE-低功耗蓝牙/01-蓝牙体系架构与HCI.md, 50-枝干-无线关联/BLE-低功耗蓝牙/07-HOGP-HIDoverGATT.md, 50-枝干-无线关联/BLE-低功耗蓝牙/02-链路层与物理层.md, 20-枝干-设备类协议/其他设备类/05-蓝牙控制器类-HCIoverUSB.md]
+    blocks:
+      - type: stack
+        title: 协议栈（自下而上倒序）
+        layers:
+          - { t: 'GAP · SMP（配对 / 加密）', d: host }
+          - { t: 'GATT / ATT', d: host }
+          - { t: 'L2CAP', d: host }
+          - { t: 'HCI（USB 无线控制器类 0xE0）', d: driver }
+          - { t: '链路层 LL · 物理层 PHY', d: hw }
+      - type: tree
+        title: HID Service 0x1812
+        nodes:
+          - { t: 'Report Map 0x2A4B', s: '= USB HID 报告描述符全文' }
+          - { t: 'Report 0x2A4D', s: '+ Report Reference 0x2908（ID · 方向）' }
+          - { t: 'HID Information 0x2A4A' }
+          - { t: 'HID Control Point 0x2A4C' }
+          - { t: 'Protocol Mode 0x2A4E' }
+          - { t: 'Boot Keyboard Input 0x2A22' }
+      - type: kv
+        rows:
+          - ['连接间隔', '7.5 ms – 4 s（1.25 ms 单位）']
+          - ['广播间隔', '20 ms – 10.24 s（N × 0.625 ms）']
+          - ['桥接', '同一份报告描述符：USB 走中断端点，BLE 走 GATT Notification']
+
+  # ───────────── 工具与调试 ─────────────
+  - id: tools
+    title: 工具与调试
+    en: Tools & Debug
+    domain: ext
+    lvl: 4
+    span: 1
+    src: [70-枝干-调试测试与安全/工具与分析仪/01-USB抓包原理与观测分层.md, 70-枝干-调试测试与安全/工具与分析仪/05-分析仪对比与选型指南.md, 70-枝干-调试测试与安全/工具与分析仪/07-设备信息与枚举查看工具.md, 70-枝干-调试测试与安全/工具与分析仪/08-测试仿真与虚拟化工具.md, 70-枝干-调试测试与安全/02-枚举失败排查手册.md]
+    blocks:
+      - type: stack
+        title: 观测分层（越往下越接近线上真相）
+        layers:
+          - { t: '设备信息：USBView · UsbTreeView · lsusb · udevadm', d: os }
+          - { t: '软件抓包（URB/IRP）：USBPcap · usbmon · USB ETW → Wireshark', d: driver }
+          - { t: '硬件协议分析仪：Total Phase Beagle · Teledyne LeCroy · Ellisys · Cynthion', d: ext }
+          - { t: 'PD / Type-C：Ellisys Type-C Tracker · Mercury T2C/T2P · Twinkie', d: hw }
+          - { t: 'BLE 空口：nRF Sniffer；主机侧 btmon / btsnoop', d: host }
+      - type: chips
+        items:
+          - { t: USB3CV 合规（Ch9） }
+          - { t: dummy_hcd + Raw Gadget }
+          - { t: syzkaller USB fuzzing }
+      - type: kv
+        title: 枚举失败速查
+        rows:
+          - ['主机无反应', '仅充电线 · 上拉未使能 · VBUS 欠压']
+          - ['只跑全速', 'HS Chirp 失败回落']
+          - ['无法识别的设备', '时钟偏差 · EP0 包长声明错误']
+          - ['代码 43', '配置 / 初始化阶段协议级失败']

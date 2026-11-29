@@ -22,21 +22,25 @@ Node.js 里操作 USB 外设有三个事实标准包：**`usb`（node-usb）**�
 
 ```mermaid
 flowchart TB
-  subgraph Node[Node.js 进程]
-    JS1["usb: webusb.requestDevice / usb.on('attach')"]
-    JS2["node-hid: HID.HIDAsync.open / sendFeatureReport"]
-    JS3["serialport: new SerialPort({path, baudRate})"]
-    NAPI["N-API 原生扩展<br/>(prebuildify / prebuild 预编译二进制)"]
+  subgraph Node["Node.js 进程"]
+    JS1["usb: webusb.requestDevice /<br/>usb.on('attach')"]
+    JS2["node-hid: HID.HIDAsync.open /<br/>sendFeatureReport"]
+    JS3["serialport: new SerialPort<br/>({path, baudRate})"]
+    NAPI["N-API 原生扩展<br/>(prebuildify /<br/>prebuild 预编译二进制)"]
   end
   JS1 --> NAPI
   JS2 --> NAPI
   JS3 --> NAPI
-  NAPI --> LU["libusb<br/>Win: WinUSB/libusbK/UsbDk · mac: IOKit · Linux: usbfs"]
-  NAPI --> HA["hidapi<br/>Win: hid.dll · mac: IOHIDManager · Linux: hidraw 或 libusb"]
+  NAPI --> LU["libusb<br/>Win: WinUSB/libusbK/UsbDk<br/>mac: IOKit · Linux: usbfs"]
+  NAPI --> HA["hidapi<br/>Win: hid.dll · mac: IOHIDManager<br/>Linux: hidraw 或 libusb"]
   NAPI --> SP["串口绑定<br/>Win: Win32 COM API · POSIX: termios"]
-  LU --> K[内核 USB 栈]
+  LU --> K["内核 USB 栈"]
   HA --> K
   SP --> K
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef driver fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    class JS1,JS2,JS3,NAPI,LU,HA,SP os
+    class K driver
 ```
 
 - **N-API** 让同一份二进制兼容多个 Node/Electron 版本（node-hid README："since node-hid is now based on NAPI"），`usb` 用 `prebuildify` 打包预编译产物，正常情况下 `npm install` 不需要本地编译。

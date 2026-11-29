@@ -75,13 +75,15 @@ doc-path: 50-枝干-无线关联/BLE-低功耗蓝牙/04-ATT与GATT.md
 ## 三、GATT 层级结构
 
 ```mermaid
-flowchart TD
-    PR[Profile 规范文档] --> S1[Primary Service 声明 0x2800]
-    S1 --> S2[Service: e.g. Battery 0x180F]
-    S2 --> CH[Characteristic 声明 0x2803]
-    CH --> CV[Characteristic Value]
-    CH --> D1[Descriptor: CCCD 0x2902 ...]
-    S1 -.-> INC[Include 声明 0x2802<br/>引用 Secondary Service]
+flowchart TB
+    PR["Profile 规范文档"] --> S1["Primary Service 声明 0x2800"]
+    S1 --> S2["Service: e.g. Battery 0x180F"]
+    S2 --> CH["Characteristic 声明 0x2803"]
+    CH --> CV["Characteristic Value"]
+    CH --> D1["Descriptor: CCCD 0x2902 ..."]
+    S1 -.-> INC["Include 声明 0x2802<br/>引用 Secondary Service"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class PR,S1,S2,CH,CV,D1,INC state
 ```
 
 | 元素 | 声明 UUID | 内容 |
@@ -134,18 +136,21 @@ CCCD（Client Characteristic Configuration Descriptor，UUID **0x2902**）：2 �
 
 ```mermaid
 sequenceDiagram
+    autonumber
+    participant C as Client
+    participant S as Server
     C->>S: 0x02 Exchange MTU Req (MTU=247)
     S->>C: 0x03 Exchange MTU Rsp (MTU=247)
     C->>S: 0x10 Read By Group Type Req (type=0x2800)
-    S->>C: 0x11 Rsp: [0x0001-0x0005]=0x1800, [0x0006-0x0009]=0x180F
+    S->>C: 0x11 Rsp: [0x0001-0x0005]=0x1800,<br/>[0x0006-0x0009]=0x180F
     C->>S: 0x08 Read By Type Req (type=0x2803) @0x0006..
-    S->>C: 0x09 Rsp: 声明(Properties=0x12, ValueH=0x0008, UUID=0x2A19)
+    S->>C: 0x09 Rsp: 声明(Properties=0x12,<br/>ValueH=0x0008, UUID=0x2A19)
     C->>S: 0x04 Find Information Req (0x0008-0x0009)
     S->>C: 0x05 Rsp: 0x0009 → 0x2902 (CCCD)
-    C->>S: 0x12 Write Req (handle=0x0009, value=0x0001) 订阅 Notify
+    C->>S: 0x12 Write Req (handle=0x0009,<br/>value=0x0001) 订阅 Notify
     S->>C: 0x13 Write Rsp
     loop 电量变化时
-        S->>C: 0x1B Notification (handle=0x0008, value=0x5A=90%)
+        S->>C: 0x1B Notification<br/>(handle=0x0008, value=0x5A=90%)
     end
 ```
 

@@ -1,0 +1,5 @@
+NAME  SIZE TRAN   MODEL
+fd0     4K        
+sda     8M usb    File-Stor Gadget
+sr0  1024M ata    QEMU DVD-ROM    
+vda     3G virtio 

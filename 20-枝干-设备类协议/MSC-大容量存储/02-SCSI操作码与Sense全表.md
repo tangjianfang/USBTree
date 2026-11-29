@@ -10,6 +10,21 @@ doc-path: 20-枝干-设备类协议/MSC-大容量存储/02-SCSI操作码与Sense
 > ⬆️ 父节点: [00-MSC概述与BOT.md](00-MSC概述与BOT.md)
 > 📖 CDB/Sense 数值提取自 **MSC-UFI-1.0**（§4 命令集、§5 Sense 表）与 **UASP-1.0 白皮书**；BOT 传输见 [00-MSC概述与BOT.md](00-MSC概述与BOT.md)，命令实战见 [01-SCSI命令与UFI.md](01-SCSI命令与UFI.md)。U 盘（直连块设备）命令语义另遵 **SBC-2/SPC-3**（未缓存于本库，仅列确信值）。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("SCSI 操作码与<br/>Sense 全表"))
+    操作码速查全表
+      MODE SENSE 5Ah 参数页
+    CDB 逐字段
+    Sense Data 18 字节逐字段
+    Sense Key 全表
+    Sense Key / ASC<br/>/ ASCQ 组合全表
+    UASP 命令 IU 概貌
+```
+
 ## 1. 操作码速查全表
 
 来源标注：〔UFI〕= MSC-UFI-1.0 §4 定义；〔SBC〕= SBC 常用（U 盘固件实际实现子集）；〔SPC〕= SPC 通用。

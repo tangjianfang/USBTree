@@ -1,0 +1,627 @@
+# 题库 · 协议基础。字段：id 唯一；m 模块；type single|multi|tf|fill|order；q 题干（支持 `代码` 与 **加粗**）；
+# options + answer（single 为下标，multi 为下标数组）；tf 的 answer 为 true/false；fill 的 answer 为可接受答案列表（忽略大小写与空格）；
+# order 的 items 按正确顺序书写（出题时打乱）；explain 解析；src 出处文章（仓库相对路径）；ev 出处原文片段（必须逐字出现在 src 中，校验脚本检查）。
+# 只收能在站内文章里找到原文依据的题；文章标注「待核实」的数值不出题。
+questions:
+  # core-map
+  - id: map-001
+    m: core-map
+    type: single
+    q: USB 2.0 Hi-Speed 的标称速率是？
+    options: [480 Mbit/s, 12 Mbit/s, 1.5 Mbit/s, 5 Gbit/s]
+    answer: 0
+    explain: USB 2.0（2000-04）引入 HS 高速，标称 480 Mbit/s；12 Mbit/s 是全速 FS，1.5 Mbit/s 是低速 LS，5 Gbit/s 是 USB 3.0 SuperSpeed。
+    src: 10-树干-USB核心/01-概述与版本演进.md
+    ev: '| USB 2.0 | 2000-04 | HS (High Speed) | 480 Mbit/s |'
+  - id: map-002
+    m: core-map
+    type: single
+    q: 7 位设备地址、地址 0 保留作默认地址，一条 USB 总线最多挂多少个设备（含集线器）？
+    options: ['127', '128', '255', '63']
+    answer: 0
+    explain: 7 位地址共 128 个值，0 保留给复位后尚未分配地址的设备，所以最多 127 个设备（集线器也算设备）。
+    src: 10-树干-USB核心/02-体系架构与分层模型.md
+    ev: 7 位设备地址，0 保留作默认地址 → 最多 **127 个设备**（含集线器）
+  - id: map-003
+    m: core-map
+    type: single
+    q: 含根集线器在内，USB 拓扑最多几层？
+    options: ['7', '5', '6', '127']
+    answer: 0
+    explain: 含根集线器最多 7 层；主机到设备的链路上最多串联 5 个非根集线器，这是传播延迟约束。
+    src: 10-树干-USB核心/02-体系架构与分层模型.md
+    ev: 含根集线器最多 **7 层**
+  - id: map-004
+    m: core-map
+    type: single
+    q: USB-IF 现行标识「USB 10Gbps」对应的规范名是？
+    options: [USB 3.2 Gen 2, USB 3.2 Gen 1, USB 3.2 Gen 2×2, USB4 Gen 3×2]
+    answer: 0
+    explain: USB 5Gbps = USB 3.2 Gen 1；USB 10Gbps = USB 3.2 Gen 2（旧称 USB 3.1 / SuperSpeed+）；USB 20Gbps = Gen 2×2；USB 40Gbps = USB4 Gen 3×2。
+    src: 90-附录/02-速查表大全.md
+    ev: '| USB 10Gbps | USB 3.2 Gen 2 |'
+  - id: map-005
+    m: core-map
+    type: tf
+    q: USB 集线器在协议层也是一种设备，类代码为 0x09。
+    answer: true
+    explain: 集线器在协议层同样被枚举，类代码 0x09，所以「设备」是广义概念。
+    src: 10-树干-USB核心/02-体系架构与分层模型.md
+    ev: USB 集线器在协议层也是一种设备（类代码 0x09）
+  - id: map-006
+    m: core-map
+    type: order
+    q: 按发布时间先后排列 USB 接口形态（含版本节点）。
+    items: [Micro-B / Micro-AB（5 针，OTG 2.0）, USB 3.0（Type-A/B 加宽为 9 针）, Type-C（24 针，正反插）]
+    explain: 2007 年 Micro-B/Micro-AB，2008 年 USB 3.0 加宽连接器，2014 年 Type-C。
+    src: 30-枝干-接口与供电/01-接口形态演进.md
+    ev: '2014 : Type-C（24 针，正反插）'
+  - id: map-007
+    m: core-map
+    type: single
+    q: USB 3.0（Gen 1，5 Gbit/s）的有效数据速率约为多少？为什么？
+    options: [4 Gbit/s，因为 8b/10b 编码, 5 Gbit/s，没有编码开销, 4.85 Gbit/s，因为 128b/132b, 2.5 Gbit/s，因为半双工]
+    answer: 0
+    explain: Gen 1 使用 8b/10b 编码，每 10 bit 携带 8 bit 数据，有效约 4 Gbit/s（80%）。
+    src: 10-树干-USB核心/01-概述与版本演进.md
+    ev: 4 Gbit/s（8b/10b）
+  # core-phy
+  - id: phy-001
+    m: core-phy
+    type: single
+    q: 主机下行口检测到 D+ 被设备的 1.5 kΩ 上拉拉高，说明插入的是？
+    options: [全速 FS 设备, 低速 LS 设备, 高速 HS 设备, 纯充电设备]
+    answer: 0
+    explain: 下行口 D+/D- 各接 15 kΩ 下拉；FS 设备在 D+ 接 1.5 kΩ 上拉，LS 设备在 D- 上拉。HS 设备先以 FS 身份连接，再经 Chirp 握手升速。
+    src: 10-树干-USB核心/03-物理层与电气特性.md
+    ev: D+ 接 1.5kΩ 上拉
+  - id: phy-002
+    m: core-phy
+    type: single
+    q: 主机/集线器下行口 D+、D- 上各接多大的下拉电阻？
+    options: [15 kΩ, 1.5 kΩ, 5.1 kΩ, 56 kΩ]
+    answer: 0
+    explain: 下行口两根数据线各 15 kΩ 下拉；设备用 1.5 kΩ 上拉宣告速度。5.1 kΩ 是 Type-C 的 Rd，56 kΩ 是 Type-C 默认电流的 Rp（接 3.3 V）。
+    src: 10-树干-USB核心/03-物理层与电气特性.md
+    ev: D+ D- 各接 15kΩ 下拉
+  - id: phy-003
+    m: core-phy
+    type: single
+    q: USB 2.0 的 NRZI 编码中，数据位 0 对应什么动作？
+    options: [电平翻转（J↔K）, 电平保持, 发送 SE0, 插入一个 1]
+    answer: 0
+    explain: NRZI：0 翻转，1 保持。长串 1 没有翻转，所以需要位填充。
+    src: 10-树干-USB核心/04-信号编码与比特流.md
+    ev: '| 0 | 电平翻转（J↔K） |'
+  - id: phy-004
+    m: core-phy
+    type: fill
+    q: 位填充规则：每连续 ___ 个 1 之后，强制插入一个 0。
+    answer: ['6', '六']
+    explain: 每连续 6 个 1 之后无论下一位是什么都插入 0，保证至少每 7 位有一次翻转，接收端才能维持时钟同步。
+    src: 10-树干-USB核心/04-信号编码与比特流.md
+    ev: 每连续 6 个 1 之后，无论下一位是什么，强制插入一个 0
+  - id: phy-005
+    m: core-phy
+    type: single
+    q: 全速 FS 包的 EOP 由什么组成？
+    options: [2 位 SE0 + 1 位 J, 1 位 SE0 + 1 位 J, 8 位 SE0, 2 位 K + 1 位 J]
+    answer: 0
+    explain: FS 的 EOP 是 2 位 SE0 加 1 位 J；低速是 1 位 SE0 + 1 位 J（以 LS 位时间计）；HS 是 8 位 EOP。
+    src: 90-附录/02-速查表大全.md
+    ev: '| EOP 定界 | 2 位 SE0 + 1 位 J | 低速为 1 位 SE0 + 1 位 J |'
+  - id: phy-006
+    m: core-phy
+    type: single
+    q: SYNC 字段长度：FS/LS 与 HS 分别是？
+    options: [8 位 / 32 位, 8 位 / 16 位, 16 位 / 32 位, 4 位 / 8 位]
+    answer: 0
+    explain: USB 2.0 §8.2：FS/LS 的 SYNC 为 8 位，HS 为 32 位。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| SYNC 长度：FS/LS / HS | 8 / 32 |'
+  - id: phy-007
+    m: core-phy
+    type: tf
+    q: USB 3.0 的 SSTX/SSRX 与 D+/D- 共用同一对线，只是速率不同。
+    answer: false
+    explain: 3.0 的 SSTX/SSRX 与 D+/D- 物理隔离：共用连接器但不用同一对线，所以 3.x 端口同时有 USB 2.0 和 SuperSpeed 两套信号。
+    src: 10-树干-USB核心/03-物理层与电气特性.md
+    ev: 3.0 的 SSTX/SSRX 与 D+/D- 物理隔离
+  # core-packet
+  - id: pkt-001
+    m: core-packet
+    type: single
+    q: SETUP 令牌的 4 位 PID 是？
+    options: ['1101', '1001', '0001', '0101']
+    answer: 0
+    explain: 令牌组：OUT 0001、IN 1001、SOF 0101、SETUP 1101。
+    src: 90-附录/02-速查表大全.md
+    ev: '| 令牌 | SETUP | 1101 | 0x2D |'
+  - id: pkt-002
+    m: core-packet
+    type: fill
+    q: IN 令牌在线上的 PID 字节（含高 4 位取反校验）是 0x__（填两位十六进制）。
+    answer: ['69', '0x69']
+    explain: IN 的 PID 为 1001，高 4 位为其取反 0110，组合为 0x69。同理 OUT 为 0xE1、SETUP 为 0x2D。
+    src: 90-附录/02-速查表大全.md
+    ev: '| 令牌 | IN | 1001 | 0x69 |'
+  - id: pkt-003
+    m: core-packet
+    type: multi
+    q: 以下哪些 PID 属于握手包？
+    options: [ACK, NAK, STALL, NYET, DATA1, PING]
+    answer: [0, 1, 2, 3]
+    explain: 握手组为 ACK、NAK、STALL 和 HS 专有的 NYET；DATA1 是数据包；PING 归为特殊组（HS 批量 OUT 流控探询）。
+    src: 10-树干-USB核心/05-包格式与事务.md
+    ev: 'Handshake（握手） | ACK=0010, NAK=1010, STALL=1110, HS 专有: NYET=0110'
+  - id: pkt-004
+    m: core-packet
+    type: single
+    q: 设备回 NAK 表示什么？
+    options: [忙/暂无数据，不是错误，稍后再来, 请求非法，需要主机干预, 数据 CRC 错误, 收到但下一包先等]
+    answer: 0
+    explain: NAK 是正常流控，不计入错误；STALL 才表示端点挂起或请求非法；NYET 是 HS 的「收到但下包先等」。
+    src: 10-树干-USB核心/05-包格式与事务.md
+    ev: '| NAK | 忙/暂无数据，**不是错误**，稍后再来 | 设备 |'
+  - id: pkt-005
+    m: core-packet
+    type: single
+    q: 令牌包中 CRC5 覆盖哪些字段？
+    options: [ADDR + ENDP, PID + ADDR + ENDP, 整个包, 只有 ENDP]
+    answer: 0
+    explain: CRC5 仅覆盖 ADDR（7 位）+ ENDP（4 位），多项式 x⁵+x²+1；PID 靠自身的取反校验保护。
+    src: 10-树干-USB核心/05-包格式与事务.md
+    ev: CRC5：仅覆盖 ADDR+ENDP
+  - id: pkt-006
+    m: core-packet
+    type: single
+    q: DATA0/DATA1 交替翻转的主要作用是？
+    options: [去重：接收方据此识别重传的旧数据, 区分 IN 和 OUT, 提高带宽, 标记最后一个包]
+    answer: 0
+    explain: 数据包重传后，接收方靠 toggle 判断「这是新数据还是旧数据重放」，从而去重。
+    src: 10-树干-USB核心/05-包格式与事务.md
+    ev: DATA0/DATA1 交替用于**去重**
+  - id: pkt-007
+    m: core-packet
+    type: tf
+    q: 握手包没有 CRC 字段。
+    answer: true
+    explain: 握手包只有 SYNC + PID + EOP，8 位 PID 自带取反校验已经足够。
+    src: 10-树干-USB核心/05-包格式与事务.md
+    ev: （无 CRC —— 8 位 PID 自校验足够）
+  - id: pkt-008
+    m: core-packet
+    type: order
+    q: 排出一个 SETUP 事务的包顺序。
+    items: [SETUP 令牌, DATA0（8 字节请求）, ACK]
+    explain: SETUP 事务固定为 SETUP → DATA0（8 字节请求）→ ACK，设备必须确认 SETUP。
+    src: 10-树干-USB核心/05-包格式与事务.md
+    ev: SETUP 事务：`SETUP → DATA0(8 字节请求) → ACK`
+  - id: pkt-009
+    m: core-packet
+    type: single
+    q: HS 批量 OUT 的 PING 事务解决什么问题？
+    options: [先探路再发大包，避免发出被 NAK 的整包浪费带宽, 测量往返时延, 唤醒挂起设备, 同步帧号]
+    answer: 0
+    explain: PING → ACK/NYET，先问设备能否接收，避免白白占用带宽发一个会被 NAK 的 512 字节 OUT。
+    src: 10-树干-USB核心/05-包格式与事务.md
+    ev: PING 事务（HS 批量 OUT 优化）
+  # core-transfer
+  - id: xfer-001
+    m: core-transfer
+    type: single
+    q: 哪种传输类型有独占带宽和时延保证，但**没有重传**？
+    options: [同步 Isochronous, 中断 Interrupt, 批量 Bulk, 控制 Control]
+    answer: 0
+    explain: 同步传输每帧/微帧独占带宽，容忍丢包、无重传，适合摄像头和音频。
+    src: 10-树干-USB核心/06-四种传输类型.md
+    ev: '| 同步 Isochronous | 有（独占带宽） | 有（每帧/微帧） | **无重传**，容忍丢包 |'
+  - id: xfer-002
+    m: core-transfer
+    type: single
+    q: U 盘、串口、网卡通常用哪种传输？
+    options: [批量 Bulk, 同步 Isochronous, 中断 Interrupt, 控制 Control]
+    answer: 0
+    explain: 批量没有带宽保证（有空就传），但有重传、零差错。
+    src: 10-树干-USB核心/06-四种传输类型.md
+    ev: '| 批量 Bulk | 无（"有空就传"） | 无 | 有重传，零差错 | U 盘、串口、网卡 |'
+  - id: xfer-003
+    m: core-transfer
+    type: single
+    q: 高速 HS 中断端点 bInterval=4，轮询周期是多少？
+    options: [1 ms, 4 ms, 500 µs, 2 ms]
+    answer: 0
+    explain: HS 周期 = 2^(bInterval−1) × 125 µs = 8 × 125 µs = 1 ms。
+    src: 90-附录/02-速查表大全.md
+    ev: 例：HS 中断 bInterval=4 → 8×125µs = 1ms
+  - id: xfer-004
+    m: core-transfer
+    type: single
+    q: 全速 FS 中断端点能达到的最高轮询频率是？
+    options: [1000 Hz, 8000 Hz, 125 Hz, 500 Hz]
+    answer: 0
+    explain: FS 中断 bInterval 以 1 ms 帧为单位，bInterval=1 即 1 ms = 1000 Hz；8000 Hz 需要高速 + bInterval=1。
+    src: 10-树干-USB核心/06-四种传输类型.md
+    ev: bInterval=1 即 1 ms = **1000 Hz**，这是全速中断的上限
+  - id: xfer-005
+    m: core-transfer
+    type: single
+    q: 批量端点的最大包长：FS 与 HS 分别是？
+    options: [64 / 512 字节, 64 / 1024 字节, 512 / 1024 字节, 8 / 64 字节]
+    answer: 0
+    explain: 批量端点 FS 64、HS 512，低速不支持批量；超速为 1024。
+    src: 10-树干-USB核心/06-四种传输类型.md
+    ev: 端点最大包长：FS 64；HS 512（LS 无批量）
+  - id: xfer-006
+    m: core-transfer
+    type: single
+    q: 高速微帧中，所有周期性传输（同步+中断）合计不得超过多少？
+    options: ['80%', '90%', '50%', '100%']
+    answer: 0
+    explain: HS 每微帧周期预算上限 80%，FS 每帧 90%（USB 2.0 §5.6.4、§5.7.4），剩余留给控制与批量。
+    src: 10-树干-USB核心/13-总线带宽与调度计算.md
+    ev: 整个微帧所有同步+中断合计不得超过 **80%**（HS）/ **90%**（FS 帧）
+  - id: xfer-007
+    m: core-transfer
+    type: tf
+    q: 中断传输的「中断」是指设备可以主动打断主机发送数据。
+    answer: false
+    explain: 名字里的中断指主机保证以不超过 bInterval 的周期轮询该端点，本质仍是主机轮询。
+    src: 10-树干-USB核心/06-四种传输类型.md
+    ev: 名字里的"中断"指**主机保证以不超过 bInterval 的周期轮询该端点**
+  - id: xfer-008
+    m: core-transfer
+    type: single
+    q: 全速同步端点每帧最大包长是？
+    options: [1023 字节, 1024 字节, 512 字节, 64 字节]
+    answer: 0
+    explain: FS 同步 ≤1023；HS/SS 同步 ≤1024。
+    src: 90-附录/02-速查表大全.md
+    ev: '| 同步 | 不支持 | ≤1023 | ≤1024 | ≤1024 |'
+  - id: xfer-009
+    m: core-transfer
+    type: multi
+    q: 以下关于中断传输的说法哪些正确？
+    options: [有带宽保证（每 interval 一个事务）, 有重传，保证送达, 低速设备 bInterval 合法值 10~255, 高速 bInterval 直接表示毫秒数]
+    answer: [0, 1, 2]
+    explain: 中断传输有带宽与时延保证、错误重试与批量相同；LS 中断合法 10~255 帧；HS 的 bInterval 是 2 的指数（×125 µs），不是毫秒数。
+    src: 10-树干-USB核心/06-四种传输类型.md
+    ev: '| LS 中断 | 帧数，单位 1 ms；合法 10~255（最快约 100 Hz） |'
+  # core-desc
+  - id: desc-001
+    m: core-desc
+    type: single
+    q: 配置描述符 bMaxPower=0xFA 表示最大功耗多少？
+    options: [500 mA, 250 mA, 0xFA mA, 1000 mA]
+    answer: 0
+    explain: bMaxPower 单位 2 mA，0xFA = 250 → 500 mA。这是常被乘错的字段，也是合规常见不合规点。
+    src: 10-树干-USB核心/07-描述符详解.md
+    ev: '**单位 2 mA**：500 mA 写 0xFA=250'
+  - id: desc-002
+    m: core-desc
+    type: single
+    q: 端点描述符 bEndpointAddress=0x81 表示？
+    options: [端点 1，方向 IN, 端点 1，方向 OUT, 端点 81, 端点 0，方向 IN]
+    answer: 0
+    explain: bit7 为方向（IN=0x80），bit3~0 为端点号，0x81 = EP1 IN。
+    src: 10-树干-USB核心/07-描述符详解.md
+    ev: '| 2 | bEndpointAddress | bit7=方向(IN=0x80)，bit3~0=端点号 |'
+  - id: desc-003
+    m: core-desc
+    type: single
+    q: 端点描述符 bmAttributes 的 bit1~0 = 11 表示哪种传输？
+    options: [中断, 批量, 同步, 控制]
+    answer: 0
+    explain: 00 控制 / 01 同步 / 10 批量 / 11 中断。
+    src: 10-树干-USB核心/07-描述符详解.md
+    ev: bit1~0：00 控制 / 01 同步 / 10 批量 / 11 中断
+  - id: desc-004
+    m: core-desc
+    type: fill
+    q: 接口关联描述符 IAD 的 bDescriptorType 是 0x__。
+    answer: ['0B', '0x0B', 'B']
+    explain: IAD 类型码 0x0B，把多个接口捆成一个功能，是 CDC、UVC、UAC2 复合设备的必需品。
+    src: 90-附录/02-速查表大全.md
+    ev: '| 0x0B | INTERFACE_ASSOCIATION (IAD) 接口关联 | 配置内 |'
+  - id: desc-005
+    m: core-desc
+    type: single
+    q: 配置描述符的 wTotalLength 表示？
+    options: [配置 + 全部接口 + 全部端点 + 类特定描述符的总长, 配置描述符自身长度（9）, 所有字符串描述符总长, 设备描述符与配置描述符之和]
+    answer: 0
+    explain: 主机先读 9 字节拿到 wTotalLength，再一次性读全整包。
+    src: 10-树干-USB核心/07-描述符详解.md
+    ev: '**配置+全部接口+全部端点+类特定描述符的总长**'
+  - id: desc-006
+    m: core-desc
+    type: single
+    q: 字符串描述符索引 0 返回什么？
+    options: [LANGID 表（通常 0x0409 美式英语）, 厂商名, 序列号, 产品名]
+    answer: 0
+    explain: 字符串用 UTF-16LE 编码；索引 0 是语言 ID 表，主机据此用对应 LANGID 再读其它字符串。
+    src: 10-树干-USB核心/07-描述符详解.md
+    ev: 索引 0 是 LANGID 表（通常 0x0409 美式英语）
+  - id: desc-007
+    m: core-desc
+    type: single
+    q: 复合设备使用 IAD 时，设备描述符的类/子类/协议应填？
+    options: [0xEF / 0x02 / 0x01, 0x00 / 0x00 / 0x00, 0xFF / 0xFF / 0xFF, 0x09 / 0x00 / 0x00]
+    answer: 0
+    explain: Miscellaneous 类 0xEF，子类 0x02，协议 0x01 是复合设备 IAD 的约定。
+    src: 90-附录/02-速查表大全.md
+    ev: 复合设备 IAD 用：类 0xEF/子类 0x02/协议 0x01
+  - id: desc-008
+    m: core-desc
+    type: tf
+    q: 配置描述符 bmAttributes 的 bit7 必须为 1。
+    answer: true
+    explain: bit7=1 是历史保留的必须位；bit6 自供电，bit5 支持远程唤醒。
+    src: 10-树干-USB核心/07-描述符详解.md
+    ev: bit7=1(必须，历史保留)；bit6=自供电；bit5=支持远程唤醒
+  - id: desc-009
+    m: core-desc
+    type: single
+    q: BOS 描述符（0x0F）在什么情况下是必备的？
+    options: [bcdUSB ≥ 0x0201 或 3.x 设备, 所有 HID 设备, 只有集线器, 只有自供电设备]
+    answer: 0
+    explain: BOS 内含设备能力描述符链（USB 2.0 Extension/LPM、SuperSpeed、Container ID、Platform Capability 等）。
+    src: 10-树干-USB核心/07-描述符详解.md
+    ev: 二进制设备对象存储：bcdUSB≥0x0201/3.x 设备必备
+  - id: desc-010
+    m: core-desc
+    type: single
+    q: 设备描述符的 bDeviceClass=0x00 表示？
+    options: [类信息在接口级声明, 厂商自定义, 无效设备, 集线器]
+    answer: 0
+    explain: 0x00 最常见，类在接口描述符中声明；0x09 集线器；0xEF Misc（复合/IAD）；0xFF 厂商自定义。
+    src: 10-树干-USB核心/07-描述符详解.md
+    ev: 设备级类代码：0x00=在接口级声明（最常见）
+  # core-enum
+  - id: enum-001
+    m: core-enum
+    type: single
+    q: 标准/类/厂商请求用多少字节的 Setup 数据承载？
+    options: [8 字节, 16 字节, 64 字节, 18 字节]
+    answer: 0
+    explain: Setup 包恒为 8 字节：bmRequestType、bRequest、wValue、wIndex、wLength；Setup 阶段恒为 DATA0。
+    src: 10-树干-USB核心/08-枚举流程与标准请求.md
+    ev: 一切标准/类/厂商请求都用 8 字节 Setup 数据承载
+  - id: enum-002
+    m: core-enum
+    type: single
+    q: 'Setup 数据 `80 06 00 01 00 00 40 00` 是什么请求？'
+    options: [GET_DESCRIPTOR(DEVICE)，读 64 字节, SET_ADDRESS(1), GET_DESCRIPTOR(CONFIGURATION)，读 64 字节, SET_CONFIGURATION(1)]
+    answer: 0
+    explain: 0x80 = IN·标准·设备；0x06 = GET_DESCRIPTOR；wValue 高字节 0x01 = DEVICE；wLength = 0x0040 = 64。
+    src: 10-树干-USB核心/08-枚举流程与标准请求.md
+    ev: 例：读设备描述符 = `80 06 00 01 00 00 40 00`
+  - id: enum-003
+    m: core-enum
+    type: single
+    q: SET_ADDRESS 的新地址在什么时候生效？
+    options: [状态阶段完成后, 收到 SETUP 包时, 数据阶段完成后, 下一次复位后]
+    answer: 0
+    explain: 设备必须在状态阶段完成后才切换地址，提前或滞后切换都会导致枚举中断。
+    src: 10-树干-USB核心/08-枚举流程与标准请求.md
+    ev: '**状态阶段完成后生效**'
+  - id: enum-004
+    m: core-enum
+    type: fill
+    q: GET_DESCRIPTOR 的 bRequest 值是 0x__。
+    answer: ['06', '0x06', '6']
+    explain: 标准请求编号：GET_STATUS 0x00、CLEAR_FEATURE 0x01、SET_FEATURE 0x03、SET_ADDRESS 0x05、GET_DESCRIPTOR 0x06、SET_CONFIGURATION 0x09……
+    src: 90-附录/02-速查表大全.md
+    ev: '| 0x06 | GET_DESCRIPTOR | IN | 设备 |'
+  - id: enum-005
+    m: core-enum
+    type: single
+    q: bmRequestType=0x21 表示？
+    options: [主机→设备·类·接口, 设备→主机·类·接口, 主机→设备·标准·设备, 设备→主机·厂商·设备]
+    answer: 0
+    explain: D7=0 OUT；D6..5=01 类；D4..0=00001 接口。HID SET_REPORT 就用 0x21，GET_REPORT 用 0xA1。
+    src: 90-附录/02-速查表大全.md
+    ev: '`0x21` 主机→设备·类·接口（HID SET_REPORT）'
+  - id: enum-006
+    m: core-enum
+    type: order
+    q: 排出典型枚举的关键步骤顺序。
+    items: [复位后在地址 0 上响应, 'GET_DESCRIPTOR(DEVICE) 读首包，得到 bMaxPacketSize0', SET_ADDRESS 分配地址, 读完整设备描述符与配置描述符, SET_CONFIGURATION 进入 Configured]
+    explain: 复位 → 地址 0 读设备描述符首包 → SET_ADDRESS → 用新地址读完整描述符 → SET_CONFIGURATION。
+    src: tech-doc/01-usb2-ch9-control.md
+    ev: 设备处于 Default 状态，用默认地址 0 访问 EP0
+  - id: enum-007
+    m: core-enum
+    type: single
+    q: 按 USB 2.0 §9.2.6，带数据阶段的标准请求，设备返回首个数据包的时限是？
+    options: [500 ms, 50 ms, 5 s, 10 ms]
+    answer: 0
+    explain: 首个数据包须在 500 ms 内返回；状态阶段 ≤50 ms；任何命令的处理上限是 5 s。
+    src: tech-doc/01-usb2-ch9-control.md
+    ev: 带数据阶段的标准请求：首个数据包须在 500 ms 内返回
+  - id: enum-008
+    m: core-enum
+    type: single
+    q: Enhanced SuperSpeed 设备的 bMaxPacketSize0 必须写多少？
+    options: [09H（2 的指数，即 512 字节）, 40H（64 字节）, 00H, FFH]
+    answer: 0
+    explain: USB 3.2 §9.6.1：SuperSpeed 设备 bMaxPacketSize0 写 09H，按 2 的指数解释为 512 字节——同名字段跨版本语义不同。
+    src: tech-doc/01-usb2-ch9-control.md
+    ev: Enhanced SuperSpeed 设备的 `bMaxPacketSize0` 必须写 `09H`
+  - id: enum-009
+    m: core-enum
+    type: tf
+    q: 主机第一次 GET_DESCRIPTOR(DEVICE) 的 wLength 可能只有 64（甚至 8），设备应截断返回。
+    answer: true
+    explain: 设备只返回 wLength 以内的字节，这是设备端必须实现的语义。
+    src: 10-树干-USB核心/07-描述符详解.md
+    ev: 主机第一次 GET_DESCRIPTOR(DEVICE) 时 wLength 可能只有 64（甚至 8）
+  - id: enum-010
+    m: core-enum
+    type: single
+    q: 复位后设备最迟要在多久内准备好在地址 0 上响应？
+    options: [10 ms, 100 ms, 2 ms, 1 s]
+    answer: 0
+    explain: 设备须在复位后 10 ms 内在地址 0 上响应（复位恢复期）。
+    src: 10-树干-USB核心/08-枚举流程与标准请求.md
+    ev: 复位后 10 ms 内准备好在地址 0 上响应
+  - id: enum-011
+    m: core-enum
+    type: single
+    q: SET_CONFIGURATION 的 wValue=0 表示？
+    options: [回到未配置状态, 选择第 1 个配置, 非法请求, 读取当前配置]
+    answer: 0
+    explain: 配置值 0 表示未配置（设备回到 Address 状态）。
+    src: 90-附录/02-速查表大全.md
+    ev: 配置值（0=未配置）
+  # core-hub-power
+  - id: hub-001
+    m: core-hub-power
+    type: single
+    q: 事务转换器 TT 的作用是？
+    options: [在 USB 2.0 HS 集线器中把高速事务转换为 FS/LS 事务（分裂事务）, 把 USB3 转成 USB2, 给下行口供电, 做 Type-C 方向检测]
+    answer: 0
+    explain: TT 是 USB 2.0 高速集线器独有的部件，用分裂事务让 FS/LS 设备不拖慢 HS 总线。
+    src: 10-树干-USB核心/09-集线器与连接管理.md
+    ev: Transaction Translator (TT)**：USB 2.0 集线器独有
+  - id: hub-002
+    m: core-hub-power
+    type: single
+    q: 总线供电设备挂起时的电流上限是？
+    options: [2.5 mA, 500 µA, 100 mA, 10 mA]
+    answer: 0
+    explain: 挂起电流上限 2.5 mA（含远程唤醒电路）；核算时要把 MCU 睡眠电流、上拉电阻电流和分压网络都算进去。
+    src: 10-树干-USB核心/10-电源管理与挂起唤醒.md
+    ev: '| 挂起电流上限 | **2.5 mA**（总线供电设备） |'
+  - id: hub-003
+    m: core-hub-power
+    type: multi
+    q: 设备能发起远程唤醒需要满足哪些条件？
+    options: [配置描述符 bmAttributes bit5 声明远程唤醒能力, 主机 SET_FEATURE(DEVICE_REMOTE_WAKEUP) 授权, 挂起满 5 ms, 设备必须是自供电]
+    answer: [0, 1, 2]
+    explain: 远程唤醒三条件：声明能力 + 主机授权 + 挂起满 5 ms；总线供电设备同样可以远程唤醒。
+    src: 10-树干-USB核心/10-电源管理与挂起唤醒.md
+    ev: 远程唤醒三条件
+  - id: hub-004
+    m: core-hub-power
+    type: single
+    q: 总线持续空闲多久后设备进入挂起？
+    options: [3 ms, 1 ms, 10 ms, 20 ms]
+    answer: 0
+    explain: 总线空闲超过 3 ms 即开始进入挂起（USB 2.0 §7.1.7.6），10 ms 内挂起完全生效。
+    src: 90-附录/02-速查表大全.md
+    ev: '| 挂起判定 | 3ms | 总线持续空闲 3ms 后进入挂起 |'
+  - id: hub-005
+    m: core-hub-power
+    type: single
+    q: LPM 让设备进入的 L1 Sleep 与 L2 挂起相比，主要优点是？
+    options: [进出是几十微秒级，远快于毫秒级的 L2, 电流更低, 不需要主机参与, 可以跳过枚举]
+    answer: 0
+    explain: LPM 用扩展令牌事务让设备进入 L1，几十微秒级进出，让低功耗从秒级事件变成微秒级动作。
+    src: 10-树干-USB核心/10-电源管理与挂起唤醒.md
+    ev: 几十微秒级进出，远快于 L2 挂起（毫秒级）
+  - id: hub-006
+    m: core-hub-power
+    type: single
+    q: 集线器检测到 Babble（EOP 之后总线仍有活动）会怎么做？
+    options: [禁用该端口, 重发上一个包, 复位整个主机控制器, 忽略]
+    answer: 0
+    explain: 集线器检测到 Babble 会禁用该端口，防止一个坏设备瘫痪整棵树。
+    src: 10-树干-USB核心/11-错误处理与可靠性.md
+    ev: 集线器检测并**禁用该端口**
+  - id: hub-007
+    m: core-hub-power
+    type: tf
+    q: 集线器端口的变更位（如 C_PORT_CONNECTION）采用「写 1 清除」模型。
+    answer: true
+    explain: 主机通过 CLEAR_FEATURE 清除 C_PORT_CONNECTION / C_PORT_RESET / C_PORT_OVER_CURRENT 等变更位。
+    src: 10-树干-USB核心/09-集线器与连接管理.md
+    ev: '**写 1 清除**'
+  - id: hub-008
+    m: core-hub-power
+    type: single
+    q: 主机侧一般重传失败几次后就上抛软件层错误？
+    options: [3 次, 1 次, 10 次, 无限重试]
+    answer: 0
+    explain: 一般 3 次重传失败即上抛（丢设备/复位端口），避免总线被坏设备空转占满。
+    src: 10-树干-USB核心/11-错误处理与可靠性.md
+    ev: 一般 3 次重传失败即上抛软件层错误
+  # core-timing
+  - id: tim-001
+    m: core-timing
+    type: single
+    q: HS 握手中，设备发出 Chirp K 的持续时间（TUCH）范围是？
+    options: [1.0 ~ 7.0 ms, 40 ~ 60 µs, 10 ~ 20 ms, 100 ~ 500 µs]
+    answer: 0
+    explain: 设备 Chirp K 1~7 ms；hub 的 K/J 每拍 40~60 µs（TDCHBIT）。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| 设备 Chirp K 时长（TUCH/TUCHEND） | 1.0 | — | 7.0 | ms |'
+  - id: tim-002
+    m: core-timing
+    type: single
+    q: hub 回应的 Chirp K/J 交替序列，每拍宽度 TDCHBIT 是？
+    options: [40 ~ 60 µs, 40 ~ 60 ms, 1 ~ 7 ms, 2.5 µs]
+    answer: 0
+    explain: 单位是 µs 不是 ms——全表专门注明过这个常见笔误。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| 每个 Chirp K/J 拍宽（TDCHBIT） | 40 | — | 60 | µs |'
+  - id: tim-003
+    m: core-timing
+    type: single
+    q: 根端口复位宽度 TDRSTR 的最小值是？
+    options: [50 ms, 10 ms, 2.5 µs, 100 ms]
+    answer: 0
+    explain: hub 下行复位 TDRST ≥10 ms，根端口复位 TDRSTR ≥50 ms（可分段）。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| 根端口复位宽度（TDRSTR） | 50 |'
+  - id: tim-004
+    m: core-timing
+    type: single
+    q: 主机下行恢复信号 TDRSMDN 至少保持多久？
+    options: [20 ms, 3 ms, 1 ms, 10 ms]
+    answer: 0
+    explain: 主机/远程唤醒的 RESUME 保持 ≥20 ms，恢复后 3 ms 内要发出首个 SOF。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| 主机下行恢复信号（TDRSMDN） | 20 |'
+  - id: tim-005
+    m: core-timing
+    type: single
+    q: TestMode 的测试选择器放在 SET_FEATURE(TEST_MODE) 的哪个字段？
+    options: [wIndex 高字节, wIndex 低字节, wValue 低字节, wLength]
+    answer: 0
+    explain: wIndex 高字节放选择器（Test_J=01H、Test_K=02H、Test_SE0_NAK=03H、Test_Packet=04H、Test_Force_Enable=05H），低字节必须为 0。
+    src: 10-树干-USB核心/12-TestMode与调试模式.md
+    ev: '| wIndex 高字节 | 测试选择器 | Test_J=01H、Test_K=02H、Test_SE0_NAK=03H、Test_Packet=04H、Test_Force_Enable=05H |'
+  - id: tim-006
+    m: core-timing
+    type: fill
+    q: Test_Packet 的测试选择器值是 __H。
+    answer: ['04', '4', '04H', '0x04']
+    explain: Test_Packet=04H，用于高速眼图测试。
+    src: 10-树干-USB核心/12-TestMode与调试模式.md
+    ev: Test_Packet=04H
+  - id: tim-007
+    m: core-timing
+    type: single
+    q: FS/LS 事务超时（响应未到）的判定窗口是多少位时间？
+    options: [16 ~ 18, 736 ~ 816, 88, 3]
+    answer: 0
+    explain: FS/LS 16~18 位时间；HS 不得早于 736、不得晚于 816 个 HS 位时间判超时。
+    src: 90-附录/03-时序参数全表.md
+    ev: '| FS/LS 事务超时（响应未到） | 16 | — | 18 | 位时间 |'
+  - id: tim-008
+    m: core-timing
+    type: tf
+    q: 设备从上行口进入测试模式后，只有断电才能退出。
+    answer: true
+    explain: 设备上行口进入测试模式后「断电才退」；集线器下行口则是「复位集线器才退」。
+    src: 10-树干-USB核心/12-TestMode与调试模式.md
+    ev: 设备上行口进入测试模式后"断电才退"
+  - id: tim-009
+    m: core-timing
+    type: single
+    q: 帧间隔 TFRAME 的规范值是？
+    options: [1.000 ms ± 500 ns, 1.000 ms ± 5 µs, 125 µs ± 62.5 ns, 1.024 ms]
+    answer: 0
+    explain: USB 2.0 §7.1.12：帧 1.000 ms ±500 ns；微帧 125.0 µs ±62.5 ns。
+    src: 90-附录/03-时序参数全表.md
+    ev: USB 2.0 spec §7.1.12（1.000 ms ±500 ns）

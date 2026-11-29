@@ -183,16 +183,17 @@ mcp dev usb_lab_server.py           # 用 MCP Inspector 交互调试
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant U as 工程师
     participant A as Agent
     participant M as usb-lab MCP
-    U->>A: 新板子插上后 Windows 报 Code 43，Linux 也枚举失败
+    U->>A: 新板子插上后 Windows 报<br/>Code 43，Linux 也枚举失败
     A->>M: list_usb_devices()
     M-->>A: 未见目标 VID:PID，bus 3 有 hub
     A->>M: capture_usb(bus=3, seconds=10)
     U->>U: 按提示重新插拔设备
     M-->>A: ~/usb-captures/usbmon3-…pcapng
-    A->>M: summarize_capture(path, "usb.urb_status != 0 || usb.transfer_type == 2")
+    A->>M: summarize_capture(path, "usb.urb_status<br/>!= 0 || usb.transfer_type == 2")
     M-->>A: CSV（第 412 帧 GET_DESCRIPTOR 8 字节后 -EPROTO）
     A-->>U: 假设①EP0 首次应答超时 ②bMaxPacketSize0 非法 ③信号质量<br/>证据帧 412/415；软件抓包看不到 chirp，建议上硬件分析仪
 ```

@@ -1,0 +1,36 @@
+---
+import LearnPage from '../../learn/LearnPage.astro';
+import I from '../../learn/I.astro';
+import { T } from '../../learn/T';
+import Scope from '../../learn/Scope.astro';
+---
+<LearnPage title={T('page.practice')} titleKey="page.practice" description="按模块、路径或分类练习，答完立即看解析与出处；答错自动进错题本，并按遗忘曲线安排复习。">
+  <div id="setup" class="setup card-hi">
+    <Scope />
+    <fieldset class="seg"><legend><I k="set.count" /></legend>
+      <label><input type="radio" name="n" value="10" checked /><I k="set.n10" /></label>
+      <label><input type="radio" name="n" value="20" /><I k="set.n20" /></label>
+      <label><input type="radio" name="n" value="999" /><I k="set.nAll" /></label></fieldset>
+    <p class="note"><I k="set.practiceNote" /></p>
+    <button class="qz-btn primary big" id="go"><I k="set.startPractice" /></button>
+  </div>
+  <div id="stage"></div>
+</LearnPage>
+<script>
+  import { bank } from '../../learn/engine';
+  import { t } from '../../learn/i18n';
+  import { runQuiz, pickSmart } from '../../learn/runner';
+  import { scopeMods, scopeFromURL } from '../../learn/scope';
+  const sel = document.getElementById('scope') as HTMLSelectElement;
+  const init = scopeFromURL(); if (init && [...sel.options].some((o) => o.value === init)) sel.value = init;
+  const start = async () => {
+    const b = await bank(); const mods = scopeMods(sel.value);
+    const n = +(document.querySelector('input[name="n"]:checked') as HTMLInputElement).value;
+    const pool = b.questions.filter((q: any) => mods.has(q.m));
+    document.getElementById('setup')!.hidden = true;
+    const label = sel.selectedOptions[0].textContent!.replace(/（.*）/, '');
+    runQuiz(document.getElementById('stage')!, pickSmart(pool, n), { mode: 'practice', title: `${t('sess.practice')} · ${label}`, back: '/learn/practice/', again: start });
+  };
+  document.getElementById('go')!.onclick = start;
+  if (init) start();
+</script>

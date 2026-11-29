@@ -14,7 +14,7 @@ doc-path: 20-枝干-设备类协议/HID-人机接口设备/10-HID跨传输I2C与
 HID 的精髓在于：**报告描述符层与传输层解耦**。Usage/Item/报告格式定义与"字节怎么跑"完全无关，因此同一份报告描述符可以跑在四种传输上：
 
 ```mermaid
-flowchart TD
+flowchart TB
     A["应用语义: Usage Tables + 报告描述符<br/>(同一份, 不变)"] --> B1["USB-HID<br/>控制管道+中断端点"]
     A --> B2["HID over I2C<br/>寄存器+命令"]
     A --> B3["HID over SPI"]
@@ -22,6 +22,8 @@ flowchart TD
     B1 --> C1["USB 主机"]
     B2 --> C2["嵌入式主机(EC/SOC 内置触控)"]
     B4 --> C3["手机/PC 蓝牙栈"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,B1,B2,B3,B4,C1,C2,C3 state
 ```
 
 描述符解析器只需要三个服务：**读报告描述符、送 Input 报告、收 Output/Feature 报告**。三个传输栈各自用本地原语实现这三个服务，上层复用。
@@ -53,6 +55,7 @@ flowchart TD
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机(触摸板驱动)
     participant D as I2C-HID 触摸板
     Note over D: ACPI _DSM 给出 HID 描述符地址
@@ -104,6 +107,8 @@ BLE 侧由 Bluetooth SIG 的《HID over GATT Specification (HOGP)》定义，把
 flowchart LR
     M["无线鼠标"] <-->|"2.4G 私有协议<br/>(低延迟/私有成帧)"| D["USB dongle"]
     D -->|"USB: 标准 HID 报告"| P["PC"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class M,D,P state
 ```
 
 - 鼠标↔dongle 之间是厂商私有射频协议（自定调度、重传、加密），**dongle 在 USB 侧伪装成标准 USB-HID 键鼠**（常做键盘+鼠标双接口复合设备）；
@@ -128,18 +133,22 @@ flowchart LR
 ## 7. 传输选型决策
 
 ```mermaid
-flowchart TD
-    Q1{"设备形态?"} -->|"外接/可插拔"| USB["USB-HID<br/>通用性最强"]
-    Q1 -->|"笔记本内置(主板走线)"| Q2{"引出哪条总线?"}
+flowchart TB
+    Q1(["设备形态?"]) -->|"外接/可插拔"| USB["USB-HID<br/>通用性最强"]
+    Q1 -->|"笔记本内置(主板走线)"| Q2(["引出哪条总线?"])
     Q2 -->|"I2C(2 线, 低成本)"| I2C["HID over I2C"]
     Q2 -->|"SPI(高吞吐低延迟)"| SPI["HID over SPI"]
-    Q1 -->|"无线"| Q3{"优先级?"}
+    Q1 -->|"无线"| Q3(["优先级?"])
     Q3 -->|"兼容性/免 dongle"| BLE["HOGP (BLE)"]
     Q3 -->|"1000Hz/竞技级延迟"| DONGLE["2.4G 私有协议 + USB dongle"]
     USB --> SAME["四条路共享同一份<br/>报告描述符"]
     I2C --> SAME
     BLE --> SAME
     DONGLE --> SAME
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class USB,I2C,SPI,BLE,DONGLE,SAME state
+    class Q1,Q2,Q3 decision
 ```
 
 补充说明：

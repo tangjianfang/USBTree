@@ -1,0 +1,51 @@
+---
+// 文章页学习条：本文属于哪些学习模块 + 「已读 / 已掌握」标记 + 去练习。数据来自 prepare-learn.mjs 生成的 learn.json。
+import learn from '../generated/learn.json';
+const L: any = learn;
+let url = Astro.url.pathname; try { url = decodeURI(url); } catch {}
+const mods = (L.lessonIndex[url] ?? []).map((id: string) => L.modules.find((m: any) => m.id === id)).filter(Boolean);
+---
+{mods.length > 0 && (
+  <div class="learn-bar" data-pagefind-ignore>
+    <span class="lb-mods"><span aria-hidden="true">📚</span>学习中心模块：{mods.map((m: any) => <a href={`/learn/module/${m.id}/`}>{m.title}</a>)}</span>
+    <button class="mark" data-mark="read" data-url={url} aria-pressed="false">✓ 已读</button>
+    <button class="mark" data-mark="master" data-url={url} aria-pressed="false">★ 已掌握</button>
+    <a class="lb-go" href={`/learn/practice/?m=${mods[0].id}`}>练这一模块 →</a>
+  </div>
+)}
+<script>
+  import { project, emit } from '../learn/engine';
+  const bar = document.querySelector<HTMLElement>('.learn-bar');
+  if (bar) {
+    const sync = () => {
+      const p = project();
+      bar.querySelectorAll<HTMLElement>('[data-mark]').forEach((b) => {
+        const u = b.dataset.url!; const on = b.dataset.mark === 'read' ? p.read.has(u) : p.master.has(u);
+        b.setAttribute('aria-pressed', String(on));
+        b.onclick = () => emit(on ? (b.dataset.mark === 'read' ? 'unread' : 'unmaster') : b.dataset.mark!, { id: u });
+      });
+    };
+    sync(); window.addEventListener('learn:change', sync);
+    // 自动记为已读：停留 ≥40 秒且滚动到正文 85% 以后（只记一次，可手动撤销）
+    const u = bar.querySelector<HTMLElement>('[data-mark="read"]')!.dataset.url!; const t0 = Date.now(); let done = project().read.has(u);
+    const onScroll = () => {
+      if (done) return;
+      const h = document.documentElement; const pct = (h.scrollTop + innerHeight) / h.scrollHeight;
+      if (pct > 0.85 && Date.now() - t0 > 40000) { done = true; emit('read', { id: u, d: { auto: true } }); removeEventListener('scroll', onScroll); }
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
+<style is:global>
+/* 文章页学习条 */
+.learn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin: .8rem 0 0; padding: .55rem .7rem; border: 1px solid var(--sl-color-gray-5); border-radius: 12px; background: color-mix(in srgb, var(--sl-color-accent) 6%, transparent); font-size: .82rem; }
+.learn-bar .lb-mods { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: .3rem .6rem; color: var(--sl-color-gray-3); }
+.learn-bar .lb-mods a { text-decoration: none; font-weight: 600; }
+.learn-bar .mark { min-height: 40px; }
+.learn-bar .lb-go { margin-left: auto; text-decoration: none; font-weight: 600; min-height: 40px; display: inline-flex; align-items: center; }
+@media (min-width: 40rem) { .learn-bar .lb-mods { flex: 1 1 auto; } }
+.learn-bar .mark { min-height: 40px; padding: 0 .8rem; border-radius: 10px; border: 1px solid var(--sl-color-gray-5); background: var(--sl-color-bg); color: var(--sl-color-gray-2); font: inherit; font-size: .82rem; cursor: pointer; }
+.learn-bar .mark[aria-pressed='true'] { background: var(--sl-color-accent); border-color: var(--sl-color-accent); color: var(--sl-color-black); font-weight: 700; }
+:root[data-theme='light'] .learn-bar .mark[aria-pressed='true'] { color: #fff; }
+.learn-bar .mark:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
+</style>

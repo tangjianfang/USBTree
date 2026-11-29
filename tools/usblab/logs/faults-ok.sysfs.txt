@@ -1,0 +1,9 @@
+speed: 12
+bMaxPacketSize0: 64
+version:  2.00
+idVendor: 1209
+idProduct: 0001
+bcdDevice: 0100
+devnum: 2
+busnum: 1
+product: rawdev-ok

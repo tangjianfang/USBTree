@@ -9,6 +9,19 @@ doc-path: 40-枝干-高速演进/09-USB4-CM指南要点.md
 > 上级: [07-USB4规范级-配置空间与隧道](07-USB4规范级-配置空间与隧道.md) · [08-USB4-DROM设备ROM规范](08-USB4-DROM设备ROM规范.md)
 > 规范原文缓存: `80-参考资料/usb-core/USB4-Specification-v2-2025-11.zip` 内 `USB4 Connection Manager Guide 2.0 November 2025.pdf`（2.0 rev1.2，2026-01，含 80G lane 初始化对齐）。本叶为该指南的实现要点提炼（非规范本体，实现以其为准）。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("USB4 CM 指南要点"))
+    CM 指南是什么
+    初始化与收发骨架
+    DROM 与 PCIe 访问
+    连接事件与隧道建立
+    v2/80G 增量
+```
+
 ## 1. CM 指南是什么
 
 USB4 规范定义"协议"，CM 指南定义**连接管理器的参考实现流程**：初始化顺序、收发路径、热插拔处理、DROM 访问、PCIe BAR 访问、隧道建立与拆除的完整伪代码级步骤（2.0 rev1.2 已对齐 USB4 v2/80G）。写 USB4 固件/驱动的人按它走。

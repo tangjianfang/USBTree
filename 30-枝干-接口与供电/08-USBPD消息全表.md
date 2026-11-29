@@ -15,13 +15,17 @@ doc-path: 30-枝干-接口与供电/08-USBPD消息全表.md
 
 ```mermaid
 flowchart LR
-    H["Header bit15=0<br/>普通消息"] --> N{"Number of<br/>Data Objects"}
-    H -->|bit15=1| E["扩展消息<br/>+2字节扩展头"]
+    H["Header bit15=0<br/>普通消息"] --> N(["Number of<br/>Data Objects"])
+    H -->|"bit15=1"| E["扩展消息<br/>+2字节扩展头"]
     N -->|"=0"| C["控制消息<br/>类型 0x00~0x18"]
     N -->|">0"| D["数据消息<br/>类型 0x00~0x0F<br/>载荷 1~7 个 32 位对象"]
-    D -->|type=3| B["BIST (BDO)"]
-    D -->|type=15| V["Vendor_Defined (VDM)"]
+    D -->|"type=3"| B["BIST (BDO)"]
+    D -->|"type=15"| V["Vendor_Defined (VDM)"]
     E --> X["扩展消息类型 0x01~0x0F<br/>数据 2~260 字节"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class H,E,C,D,B,V,X state
+    class N decision
 ```
 
 ## 二、控制消息类型全表（Header 中 NDO=0，类型编号 4:0 位）

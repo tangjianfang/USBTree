@@ -119,13 +119,15 @@ LMP SubType（表 8-3，4 bit，偏移 0:5）：
 **进入 U0 的握手次序**（§7.2.4.2.1 前置条件 4、§8.4.5~8.4.7）：
 
 ```mermaid
-flowchart LR
-  A[链路训练完成 进入 U0] --> B[Header Sequence Number 通告]
-  B --> C[Rx Header Buffer Credit 通告]
-  C --> D[Port Capability LMP 交换]
-  D --> E[Port Configuration LMP 下发]
-  E --> F[Port Configuration Response LMP 确认]
-  F --> G[端口配置完成 才可转发 TP/DP 并接收 ITP]
+flowchart TB
+  A["链路训练完成 进入 U0"] --> B["Header Sequence Number 通告"]
+  B --> C["Rx Header Buffer Credit 通告"]
+  C --> D["Port Capability LMP 交换"]
+  D --> E["Port Configuration LMP 下发"]
+  E --> F["Port Configuration Response LMP 确认"]
+  F --> G["端口配置完成 才可转发<br/>TP/DP 并接收 ITP"]
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    class A,B,C,D,E,F,G hw
 ```
 
 ## 5. ITP 结构

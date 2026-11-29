@@ -97,14 +97,18 @@ MIDI 类用"插孔（Jack）"描述数据通路，类似音频类拓扑建模：
 ```mermaid
 flowchart LR
     subgraph DEVICE["USB MIDI 设备"]
-        DIN[物理 MIDI IN 口] -->|External IN Jack| E1[Element 路由]
-        E1 -->|Embedded OUT Jack| BOUT[批量 OUT 端点]
-        BIN[批量 IN 端点] -->|Embedded IN Jack| E2[Element 合成器]
-        E2 -->|External OUT Jack| DOUT[物理 MIDI OUT 口]
-        SYN[内部音源] <--> E2
+        DIN["物理 MIDI IN 口"] -->|"External IN Jack"| E1["Element 路由"]
+        E1 -->|"Embedded OUT Jack"| BOUT["批量 OUT 端点"]
+        BIN["批量 IN 端点"] -->|"Embedded IN Jack"| E2["Element 合成器"]
+        E2 -->|"External OUT Jack"| DOUT["物理 MIDI OUT 口"]
+        SYN["内部音源"] <--> E2
     end
-    HOST[主机 MIDI 应用] -->|事件包 4B| BOUT
-    BIN -->|事件包 4B| HOST
+    HOST["主机 MIDI 应用"] -->|"事件包 4B"| BOUT
+    BIN -->|"事件包 4B"| HOST
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class HOST host
+    class DIN,E1,BOUT,BIN,E2,DOUT,SYN device
 ```
 
 ### 4.1 描述符链布局（MIDIStreaming 接口内部）

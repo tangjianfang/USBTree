@@ -1,0 +1,232 @@
+# 学习中心界面文案（中 / EN）。只覆盖看板「外壳」：标题、路径名、按钮、统计标签、提示语。
+# 题库与文章正文保持中文，不在此翻译。{n} {t} 等为占位符。
+# 路径 / 分类 / 阶段的中文取自 curriculum.yaml，这里只写英文（tracks / categories / stages 段）。
+# 新增语言：给每条加一个键（如 ja:），并在 src/learn/i18n.ts 的 LANGS 里登记。
+strings:
+  # 导航与页面标题
+  nav.dashboard: { zh: 学习看板, en: Dashboard }
+  nav.paths: { zh: 学习路径, en: Learning paths }
+  nav.map: { zh: 知识体系（分类 × 阶段）, en: "Curriculum map (category × stage)" }
+  nav.drill: { zh: 练习与巩固, en: Practice & retention }
+  nav.practice: { zh: 专项练习, en: Practice }
+  nav.test: { zh: 模拟测试, en: Mock test }
+  nav.review: { zh: 今日复习, en: Today's review }
+  nav.mistakes: { zh: 错题本, en: Mistake book }
+  nav.cards: { zh: 记忆卡, en: Flashcards }
+  nav.me: { zh: 我的记录 · 导入导出, en: My records · export/import }
+  nav.modules: { zh: 模块详情, en: Modules }
+  page.dashboard: { zh: 学习看板, en: Learning dashboard }
+  page.map: { zh: 知识体系, en: Curriculum map }
+  page.practice: { zh: 专项练习, en: Practice }
+  page.test: { zh: 模拟测试, en: Mock test }
+  page.review: { zh: 今日复习, en: Today's review }
+  page.mistakes: { zh: 错题本, en: Mistake book }
+  page.cards: { zh: 记忆卡, en: Flashcards }
+  page.me: { zh: 我的记录, en: My records }
+  lang.switch: { zh: 界面语言, en: Interface language }
+  lang.note: { zh: 题目与文章为中文, en: Questions and articles are in Chinese }
+  # 看板
+  stat.mastery: { zh: 总掌握度, en: Overall mastery }
+  stat.streak: { zh: 🔥 连续学习, en: 🔥 Day streak }
+  stat.days: { zh: 天, en: days }
+  stat.today: { zh: 今日答题, en: Answered today }
+  stat.due: { zh: 待复习, en: Due for review }
+  stat.read: { zh: 已读文章, en: Articles read }
+  stat.seen: { zh: 做过的题 / 卡, en: Questions / cards tried }
+  stat.modsDone: { zh: 已掌握模块, en: Modules mastered }
+  today.eyebrow: { zh: 今日到站, en: Today's stop }
+  today.init.title: { zh: 从「通用基础路线」第一站开始, en: Start at the first stop of the Fundamentals path }
+  today.init.sub: { zh: 先读《USB 全局地图》的课，再做一组练习。, en: "Read the \"USB big picture\" lessons, then do a practice set." }
+  today.review.title: { zh: "先复习 {n} 个到期项", en: "Review {n} due items first" }
+  today.review.sub: { zh: 间隔复习按遗忘曲线排期，先清到期再学新内容最省力。, en: Reviews are scheduled on the forgetting curve — clearing due items before new material is the most efficient. }
+  today.read.title: { zh: "读：{t}", en: "Read: {t}" }
+  today.read.sub: { zh: "「{track}」下一站 · {m}（已读 {r}/{n} 课）", en: "Next stop on \"{track}\" · {m} ({r}/{n} lessons read)" }
+  today.practice.title: { zh: "练：{m}", en: "Practice: {m}" }
+  today.practice.sub: { zh: "课已读完，做一组练习把掌握度从 {p}% 提上去（★ 40% 过关解锁后续）。", en: "Lessons done — practice to raise mastery from {p}% (★ at 40% passes and unlocks what follows)." }
+  today.done.title: { zh: "「{track}」已全部掌握 🎉", en: "\"{track}\" fully mastered 🎉" }
+  today.done.sub: { zh: 换一条路径，或用模拟测试检验整体水平。, en: Pick another path, or take a mock test to check your overall level. }
+  cta.start: { zh: 开始, en: Start }
+  cta.review: { zh: 开始复习, en: Start review }
+  cta.read: { zh: 去阅读, en: Read now }
+  cta.practice: { zh: 开始练习, en: Start practice }
+  cta.test: { zh: 模拟测试, en: Mock test }
+  btn.review: { zh: 今日复习, en: Review }
+  btn.practice: { zh: 专项练习, en: Practice }
+  sec.paths: { zh: 学习路径, en: Learning paths }
+  link.map: { zh: 知识体系总图 →, en: Curriculum map → }
+  path.more: { zh: 展开每一站的课程清单 →, en: Show the lessons at every stop → }
+  path.stops: { zh: "{d}/{n} 站", en: "{d}/{n} stops" }
+  sec.drill: { zh: 练习与巩固, en: Practice & retention }
+  tool.practice: { zh: 专项练习, en: Practice }
+  tool.practice.d: { zh: 按模块 / 路径，答完即看解析, en: By module or path, with instant explanations }
+  tool.test: { zh: 模拟测试, en: Mock test }
+  tool.test.d: { zh: 限时 20/30/50 题，分章节成绩, en: "Timed 20/30/50 questions, scored by chapter" }
+  tool.review: { zh: 今日复习, en: Today's review }
+  tool.review.d: { zh: "{n} 项到期 · 遗忘曲线排期", en: "{n} due · forgetting-curve schedule" }
+  tool.mistakes: { zh: 错题本, en: Mistake book }
+  tool.mistakes.d: { zh: "{n} 题 · 连对 3 次自动移出", en: "{n} items · leaves after 3 correct in a row" }
+  tool.cards: { zh: 记忆卡, en: Flashcards }
+  tool.cards.d: { zh: "{n} 张关键数字与编码", en: "{n} key numbers and codes" }
+  tool.me: { zh: 我的记录, en: My records }
+  tool.me.d: { zh: 热力图 · 导出 / 导入, en: Heatmap · export / import }
+  sec.cats: { zh: 分类掌握度, en: Mastery by category }
+  link.byStage: { zh: 按阶段看 →, en: By stage → }
+  sec.recent: { zh: 最近活动, en: Recent activity }
+  recent.loading: { zh: 加载中…, en: Loading… }
+  recent.empty: { zh: 还没有记录。从「今日到站」开始第一步。, en: "Nothing yet. Take the first step from \"Today's stop\"." }
+  recent.read: { zh: ✓ 读完, en: ✓ Read }
+  recent.master: { zh: ★ 掌握, en: ★ Mastered }
+  note.local: { zh: 进度保存在本浏览器（localStorage），换设备请在「我的记录」导出 / 导入。, en: "Progress is stored in this browser (localStorage). To switch devices, export / import under \"My records\"." }
+  # 路径树与状态
+  pn.sub: { zh: "{l} 课 · {q} 题", en: "{l} lessons · {q} questions" }
+  pn.cards: { zh: " · {c} 卡", en: " · {c} cards" }
+  pn.min: { zh: " · 约 {m} 分钟", en: " · ~{m} min" }
+  pn.pre: { zh: "前置：", en: "Prereqs: " }
+  pn.practice: { zh: "练本模块 {n} 题", en: "Practice {n} questions" }
+  pn.cardsBtn: { zh: "记忆卡 {n}", en: "Flashcards {n}" }
+  state.done: { zh: 已掌握, en: Mastered }
+  state.doing: { zh: 学习中, en: In progress }
+  state.open: { zh: 可开始, en: Available }
+  state.locked: { zh: 建议先修前置, en: Prereqs recommended }
+  state.lockedShort: { zh: 🔒 先修前置, en: 🔒 Prereqs first }
+  state.next: { zh: 下一站, en: Next stop }
+  state.notStarted: { zh: 未开始, en: Not started }
+  legend.done: { zh: 已掌握 ★★, en: Mastered ★★ }
+  legend.locked: { zh: 🔒 建议先修前置, en: 🔒 Prereqs recommended }
+  path.rule: { zh: 规则（同行知学「先完成上一关即可打开下一关，不必满星」）：模块掌握度 ≥40% 得 ★ 即过关并解锁后续；★★ ≥70% 记为已掌握；★★★ ≥90%。锁定只是建议，仍可直接进入。, en: "Rule (borrowed from Xingzhixue — finishing a level unlocks the next, full stars not required): ★ at ≥40% mastery passes the module and unlocks what follows; ★★ at ≥70% counts as mastered; ★★★ at ≥90%. Locks are only advice — you can still open any module." }
+  sec.otherPaths: { zh: 其他路径, en: Other paths }
+  # 知识体系
+  map.intro: { zh: 层次：分类 → 阶段（L1 入门 · L2 基础 · L3 进阶 · L4 专家，与文章难度同口径）→ 模块（可练习、可评星）→ 课（站内文章）。点模块看课程清单与前置。, en: "Hierarchy: category → stage (L1 beginner · L2 foundation · L3 intermediate · L4 expert, same scale as article levels) → module (practice + stars) → lesson (site article). Tap a module for its lessons and prerequisites." }
+  # 模块页
+  mod.goal: { zh: 学完能：, en: "Goal: " }
+  mod.formula: { zh: 掌握度 = 40% × 已读课比例 + 60% × 本模块题目与记忆卡得分（最近一次答对记 0.6，连对 2 次及以上记 1）。, en: "Mastery = 40% × lessons read + 60% × score on this module's questions and cards (last answer correct = 0.6, 2+ correct in a row = 1)." }
+  mod.practice: { zh: "练本模块（{n} 题）", en: "Practice this module ({n})" }
+  mod.lessons: { zh: "课程（{n} 篇）", en: "Lessons ({n})" }
+  mod.minutes: { zh: "约 {m} 分钟", en: "~{m} min" }
+  mod.read: { zh: ✓ 已读, en: ✓ Read }
+  mod.master: { zh: ★ 掌握, en: ★ Mastered }
+  mod.prereqs: { zh: 前置模块, en: Prerequisites }
+  mod.noPrereqs: { zh: 无，可直接开始。, en: None — start right away. }
+  mod.unlocks: { zh: 学完可解锁, en: Unlocks }
+  mod.noUnlocks: { zh: 本模块是路径终点之一。, en: This module is an end point. }
+  mod.tracks: { zh: 所在路径, en: On these paths }
+  # 设置面板
+  set.scope: { zh: 范围, en: Scope }
+  set.all: { zh: 全部模块, en: All modules }
+  set.allTest: { zh: 全部模块（综合卷）, en: All modules (comprehensive) }
+  set.groupPaths: { zh: 学习路径, en: Learning paths }
+  set.groupCats: { zh: 分类, en: Categories }
+  set.groupMods: { zh: "模块 · {c}", en: "Modules · {c}" }
+  set.count: { zh: 题量, en: Questions }
+  set.countTime: { zh: 题量 · 限时, en: Questions · time limit }
+  set.n10: { zh: 10 题, en: "10" }
+  set.n20: { zh: 20 题, en: "20" }
+  set.nAll: { zh: 全部, en: All }
+  set.t20: { zh: 20 题 · 20 分钟, en: 20 q · 20 min }
+  set.t30: { zh: 30 题 · 30 分钟, en: 30 q · 30 min }
+  set.t50: { zh: 50 题 · 50 分钟, en: 50 q · 50 min }
+  set.practiceNote: { zh: 选题顺序：到期复习 → 没做过的新题 → 薄弱题 → 其余。单选、判断点选即判；多选、填空、排序点「确认」。键盘：1–4 选项，Enter 下一步。, en: "Order: due reviews → unseen → weak → the rest. Single choice and true/false are judged on tap; multi, fill-in and ordering use Confirm. Keyboard: 1–4 to pick, Enter to continue." }
+  set.testNote: { zh: 每题 1 分钟。可前后翻题修改，时间到自动交卷。各模块按题量比例抽题，结果同样计入掌握度与复习排期。, en: "1 minute per question. Move back and forth to change answers; submits automatically when time runs out. Questions are drawn across modules; results count toward mastery and review scheduling." }
+  set.startPractice: { zh: 开始练习, en: Start practice }
+  set.startTest: { zh: 开始测试, en: Start test }
+  set.deck: { zh: 卡组, en: Deck }
+  set.allDecks: { zh: 全部卡组, en: All decks }
+  set.deckAll: { zh: "{c} · 全部", en: "{c} · all" }
+  set.cardsNote: { zh: 每组 15 张：到期卡优先，其次新卡。先在心里答出来，再翻面自评——「忘了」明天再见，「记得」间隔沿 1→2→4→7→15→30→60 天延长。, en: "15 cards per set: due first, then new. Answer in your head, flip, then rate — \"Forgot\" returns tomorrow, \"Knew it\" stretches the interval 1→2→4→7→15→30→60 days." }
+  # 复习 / 错题 / 记录
+  rev.q: { zh: 到期题目, en: Due questions }
+  rev.c: { zh: 到期记忆卡, en: Due cards }
+  rev.next: { zh: 下一批到期, en: Next due }
+  rev.note: { zh: 答对：间隔沿阶梯延长，答得快（20 秒内）难度因子上调；答错或「忘了」：间隔重置为 1 天并进错题本。记忆卡自评：忘了 / 模糊 / 记得。, en: "Correct: the interval moves up the ladder, and fast answers (<20 s) raise the ease factor. Wrong or \"Forgot\": the interval resets to 1 day and the question enters the mistake book. Cards are self-rated: Forgot / Fuzzy / Knew it." }
+  rev.start: { zh: 开始复习, en: Start review }
+  rev.startN: { zh: "开始复习（{n} 项）", en: "Start review ({n})" }
+  rev.empty: { zh: 今天没有到期项 🎉 可以去练新题或刷新记忆卡，它们之后会按遗忘曲线回来。, en: Nothing due today 🎉 Try new questions or flashcards — they will come back on the forgetting curve. }
+  mk.count: { zh: 错题, en: Mistakes }
+  mk.mods: { zh: 涉及模块, en: Modules }
+  mk.cleared: { zh: 本周已移出, en: Cleared this week }
+  mk.redoAll: { zh: 重练全部错题, en: Redo all mistakes }
+  mk.rule: { zh: 规则同行知学：同一题连续答对 3 次自动离开错题本。重练时题目和选项顺序会重新打乱。, en: "Same rule as Xingzhixue: a question leaves the book after 3 correct answers in a row. Questions and options are reshuffled on every redo." }
+  mk.items: { zh: "{n} 题", en: "{n} items" }
+  mk.redoMod: { zh: 重练本模块, en: Redo module }
+  mk.streak: { zh: "连对 {s}/3", en: "Streak {s}/3" }
+  mk.remove: { zh: 移出错题本, en: Remove }
+  mk.empty: { zh: 错题本是空的 👍 做练习或测试时答错的题会出现在这里。, en: The mistake book is empty 👍 Questions you miss in practice or tests will show up here. }
+  me.heat: { zh: 近 12 周, en: Last 12 weeks }
+  me.hist: { zh: 练习与测试历史, en: Practice & test history }
+  me.histEmpty: { zh: 还没有练习记录。, en: No sessions yet. }
+  me.io: { zh: 导出 / 导入, en: Export / import }
+  me.ioNote: { zh: 记录只保存在本浏览器的 localStorage（事件日志格式）。导入是合并：按事件 id 去重，不会覆盖本机已有记录。云端同步（Cloudflare D1）留作后续可选项，目前不会上传任何数据。, en: "Records live only in this browser's localStorage (as an event log). Import merges by event id and never overwrites local records. Cloud sync (Cloudflare D1) is a possible future option; nothing is uploaded today." }
+  me.export: { zh: 导出 JSON, en: Export JSON }
+  me.import: { zh: 导入 JSON, en: Import JSON }
+  me.reset: { zh: 清空本机记录, en: Clear local records }
+  me.exported: { zh: 已导出。, en: Exported. }
+  me.imported: { zh: "已合并 {n} 条新记录。", en: "Merged {n} new records." }
+  me.importFail: { zh: "导入失败：{e}", en: "Import failed: {e}" }
+  me.confirmReset: { zh: 清空本机全部学习记录？建议先导出备份。, en: Clear all local learning records? Export a backup first. }
+  me.cleared: { zh: 已清空。, en: Cleared. }
+  # 答题器
+  qz.single: { zh: 单选, en: Single }
+  qz.multi: { zh: 多选, en: Multi }
+  qz.tf: { zh: 判断, en: True/False }
+  qz.fill: { zh: 填空, en: Fill-in }
+  qz.order: { zh: 排序, en: Order }
+  qz.card: { zh: 记忆卡, en: Card }
+  qz.true: { zh: 正确, en: "True" }
+  qz.false: { zh: 错误, en: "False" }
+  qz.exit: { zh: 退出, en: Exit }
+  qz.input: { zh: 输入答案, en: Type your answer }
+  qz.multiHint: { zh: 多选：选出全部正确项后点「确认」。, en: "Multiple answers: select all that apply, then Confirm." }
+  qz.orderHint: { zh: 依次点选，排出正确顺序；点已选项可撤回。, en: Tap items in order; tap a picked item to undo. }
+  qz.yourOrder: { zh: 你的顺序, en: Your order }
+  qz.confirm: { zh: 确认, en: Confirm }
+  qz.next: { zh: 下一题, en: Next }
+  qz.seeResult: { zh: 看结果, en: See results }
+  qz.prev: { zh: 上一题, en: Previous }
+  qz.submit: { zh: 交卷, en: Submit }
+  qz.flip: { zh: 翻面看答案, en: Flip to see the answer }
+  qz.forgot: { zh: 忘了, en: Forgot }
+  qz.fuzzy: { zh: 模糊, en: Fuzzy }
+  qz.knew: { zh: 记得, en: Knew it }
+  qz.right: { zh: ✓ 答对了, en: ✓ Correct }
+  qz.wrong: { zh: ✗ 再想想, en: ✗ Not quite }
+  qz.answer: { zh: 正确答案：, en: "Answer: " }
+  qz.src: { zh: 出处：, en: "Source: " }
+  qz.case: { zh: 案例：, en: "Case: " }
+  qz.blankConfirm: { zh: "还有 {n} 题未作答，确定交卷？", en: "{n} questions unanswered. Submit anyway?" }
+  qz.empty: { zh: 这里暂时没有题目。, en: No questions here yet. }
+  qz.back: { zh: 回学习看板, en: Back to dashboard }
+  res.test: { zh: "测试成绩：{p}%", en: "Test score: {p}%" }
+  res.review: { zh: "复习完成：{p}%", en: "Review done: {p}%" }
+  res.practice: { zh: "本组完成：{p}%", en: "Set complete: {p}%" }
+  res.correct: { zh: 答对, en: Correct }
+  res.time: { zh: 用时, en: Time }
+  res.toBook: { zh: 进错题本, en: To mistake book }
+  res.byChapter: { zh: 分章节成绩, en: Score by chapter }
+  res.byModuleWeak: { zh: 分模块（弱项在前）, en: By module (weakest first) }
+  res.byModule: { zh: 按模块, en: By module }
+  res.wrongList: { zh: "错题解析（{n}）", en: "Explanations for misses ({n})" }
+  res.redo: { zh: "再练这 {n} 道错题", en: "Redo these {n} misses" }
+  res.again: { zh: 再来一组, en: Another set }
+  sess.practice: { zh: 练习, en: Practice }
+  sess.redo: { zh: 错题重练, en: Mistake redo }
+tracks:
+  general: { title: Fundamentals, desc: "The shared foundation for every direction: from the big picture to reading an enumeration capture, choosing transfer types and knowing where to debug." }
+  hid: { title: Peripherals / HID, desc: "Keyboards, mice, gamepads and configurators: from report descriptors to firmware, web configurators and host tools, then polling-rate and descriptor debugging." }
+  typec: { title: Type-C / PD power, desc: "From CC detection and BC 1.2 to PD contracts and timers, then USB3/USB4 high speed and PD failure cases." }
+  ble: { title: BLE wireless peripherals, desc: "Link layer and advertising, GATT and pairing, HID over GATT (HOGP), finishing with Web Bluetooth and cases." }
+  driver: { title: Drivers & platforms, desc: "Host controllers, Windows/Linux driver stacks, virtual USB and device firmware, plus common classes such as CDC/MSC/UVC/UAC." }
+  firmware: { title: Device firmware basics, desc: "Your first USB device firmware: MCU hardware and the five-layer architecture, enumeration, EP0, descriptors and stack choice, a first RP2040 keyboard, then low power, firmware upgrade and debugging." }
+  debug: { title: Debugging & testing, desc: "Packets and timing first, then pick tools by observation layer, practise with real cases, and finish with compliance testing and AI-assisted analysis." }
+categories:
+  foundation: { label: Protocol basics, desc: "Generations, physical layer, packets and transactions, the four transfer types, descriptors, enumeration, hubs and power management" }
+  classes: { label: Device classes, desc: "HID, CDC, MSC, UVC, UAC, DFU and other standard classes" }
+  interface: { label: Connectors · power · high speed, desc: "Type-C, BC 1.2, USB PD, USB 3.x LTSSM, USB4 tunnelling" }
+  wireless: { label: Wireless BLE, desc: "Link layer, advertising and connections, ATT/GATT, SMP pairing, HOGP, LLCP" }
+  implement: { label: Implementation, desc: "Host controllers and OS driver stacks, device firmware, browser and native frameworks" }
+  debug: { label: Debug · test · tools, desc: "Capture layers, enumeration troubleshooting, field cases, compliance testing and security" }
+  frontier: { label: AI & spec deep-dives, desc: "Using AI to read specs, review descriptors and read captures; checking timing tables line by line" }
+stages:
+  1: { label: Beginner, desc: Build the big picture; know the terms and boundaries }
+  2: { label: Foundation, desc: Read protocol data field by field; write a minimal working implementation }
+  3: { label: Intermediate, desc: Locate real problems; weigh designs and platform differences }
+  4: { label: Expert, desc: Check every value against spec table numbers }

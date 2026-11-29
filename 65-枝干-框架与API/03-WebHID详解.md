@@ -44,15 +44,23 @@ HIDDevice
 
 ```mermaid
 flowchart TB
-  JS["JS: device.sendFeatureReport(0x05, data)"] --> BK["Blink HIDDevice<br/>报告 ID 合法性检查 · 黑名单检查"]
-  BK -- Mojo device.mojom.HidConnection --> HS["Device Service · HidService<br/>(用 HidReportDescriptor 解析出 collections)"]
+  JS["JS: device.sendFeatureReport<br/>(0x05, data)"] --> BK["Blink HIDDevice<br/>报告 ID 合法性检查 · 黑名单检查"]
+  BK -->|"Mojo device.mojom.HidConnection"| HS["Device Service · HidService<br/>(用 HidReportDescriptor<br/>解析出 collections)"]
   HS --> WIN["Windows: hid_service_win<br/>SetupAPI 枚举 GUID_DEVINTERFACE_HID<br/>HidD_GetPreparsedData / HidP_GetCaps<br/>HidD_SetFeature / HidD_GetFeature<br/>ReadFile/WriteFile (OVERLAPPED)"]
-  HS --> MAC["macOS: hid_service_mac<br/>IOHIDManager · IOHIDDeviceSetReport/GetReport"]
-  HS --> LNX["Linux: hid_service_linux<br/>udev 枚举 + /dev/hidrawN<br/>ioctl HIDIOCSFEATURE / HIDIOCGFEATURE<br/>read()/write()"]
-  WIN --> CD["OS HID 类驱动<br/>(hidclass.sys / IOHIDFamily / hid-core)"]
+  HS --> MAC["macOS: hid_service_mac<br/>IOHIDManager<br/>IOHIDDeviceSetReport/GetReport"]
+  HS --> LNX["Linux: hid_service_linux<br/>udev 枚举 + /dev/hidrawN<br/>ioctl HIDIOCSFEATURE /<br/>HIDIOCGFEATURE<br/>read()/write()"]
+  WIN --> CD["OS HID 类驱动<br/>(hidclass.sys /<br/>IOHIDFamily / hid-core)"]
   MAC --> CD
   LNX --> CD
-  CD --> TR["传输小端口<br/>USB: SET_REPORT/GET_REPORT 控制传输 + 中断端点<br/>BT: HIDP / HOGP"]
+  CD --> TR["传输小端口<br/>USB: SET_REPORT/GET_REPORT<br/>控制传输 + 中断端点<br/>BT: HIDP / HOGP"]
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef driver fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    class JS host
+    class BK,HS,WIN,MAC,LNX os
+    class CD driver
+    class TR hw
 ```
 
 原理要点：

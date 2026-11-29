@@ -10,6 +10,19 @@ doc-path: 78-AI时代的USB/08-USB4雷电外接GPU与AI设备供电.md
 
 笔记本接一个外置显卡盒跑本地大模型、一根 Type-C 线给边缘 AI 盒子供 100 多瓦——这两件事都建立在 USB4/雷电的 PCIe 隧道和 USB PD 之上。本篇只回答两个可量化的问题：**链路有多宽**、**电够不够**。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("USB4/雷电外接<br/>GPU 与 AI 设备供电"))
+    外接 GPU<br/>走的是 PCIe 隧道
+    链路宽度 vs 台式机插槽
+    USB PD 给 AI<br/>边缘设备供电
+    AI PC：Copilot+<br/>PC 的官方要求
+    安全：PCIe<br/>隧道 = DMA 通道
+```
+
 ## 一、外接 GPU 走的是 PCIe 隧道
 
 **【事实】** USB4 通过隧道（tunneling）在同一条链路上承载 USB3、DisplayPort 与 PCIe（见 [USB4 深入：路由、隧道与配置](../40-枝干-高速演进/05-USB4深入-路由隧道与配置.md)）。外置 GPU 盒（eGPU/eGFX）用的就是 PCIe 隧道。

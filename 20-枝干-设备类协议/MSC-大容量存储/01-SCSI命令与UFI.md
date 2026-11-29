@@ -15,6 +15,7 @@ BOT 只解决"命令怎么运"，命令本身是什么由这层回答：U 盘用
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机
     participant D as U盘
     H->>D: INQUIRY (你是谁)

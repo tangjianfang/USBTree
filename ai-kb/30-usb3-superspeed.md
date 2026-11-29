@@ -52,7 +52,7 @@ flowchart TB
     HHUB --> HSDEV[2.0/兼容设备]
 ```
 
-- 每个 3.x 端口物理上有 **4 组差分线**：SSTX±/SSRX±（SuperSpeed，全双工）+ D+/D−（USB 2.0，半双工）；
+- 每个 3.x 单通道端口（Standard-A/B、Micro-B 等）物理上有 **3 组差分对**：SSTX±、SSRX±（SuperSpeed 两条单向差分对，全双工；USB 3.2 §6.2.2 "two unidirectional differential pairs"）+ D+/D−（USB 2.0，半双工）；Type-C 为双通道，SS 最多 4 对（TX1/RX1/TX2/RX2）；
 - 两条总线**电气独立、协议独立**：SS 事务从不走 D+/D−，2.0 事务从不走 SS 对；
 - 设备接哪条总线由自身能力与连接路径决定（详见 [03-各版本对比速查.md](01-overview-versions.md) 的澄清小节）；
 - 3.x 集线器内部实际上是"一个 2.0 hub + 一个 3.x hub"背靠背的两套逻辑（见第六节）。
@@ -194,7 +194,7 @@ Polling.LFPS 是连接初始握手的低频信号（几十 MHz 量级的突发�
 | 类型 | 全称 | 组成 | 职责 | 子类型举例 |
 |---|---|---|---|---|
 | LMP | Link Management Packet | 仅链路控制字（4 B 量级） | 链路两端自身管理，不涉及协议层 | Set Link Function、U2 Inactivity Timeout、Port Configuration 等（见规范原文） |
-| TP | Transaction Packet | 链路控制字 + Header(32 B) + CRC-16 | 事务层握手：流控、重传、停摆、通知 | ACK / NRDY / ERTY / STALL / PING / PING_RESPONSE / DEV_NOTIFICATION |
+| TP | Transaction Packet | 链路控制字 + Header(32 B) + CRC-16 | 事务层握手：流控、重传、停摆、通知 | ACK / NRDY / ERDY / STALL / PING / PING_RESPONSE / DEV_NOTIFICATION |
 | DP | Data Packet | Header(32 B) + Data Packet Payload (DPP) | 承载数据；DPP = Data Payload（≤1024 B）+ LCRC-32 | — |
 | ITP | Isochronous Timestamp Packet | — | 主机周期广播时间戳，等时传输跨设备时间同步 | — |
 | VLPEnd | Vendor Low Power End（有序集） | — | 标识厂商自定义低功耗（VLP）操作结束，与 LGO_VLP/VLPS 配套 | — |
@@ -208,7 +208,7 @@ Polling.LFPS 是连接初始握手的低频信号（几十 MHz 量级的突发�
 | 字段 | 宽度 | 取值/含义 |
 |---|---|---|
 | Type | 4 bit | 包大类：LMP / TP / DP / ITP |
-| SubType | 4 bit | 类内细分：TP 的 ACK/NRDY/ERTY/STALL/PING/DEV_NOTIFICATION 等 |
+| SubType | 4 bit | 类内细分：TP 的 ACK/NRDY/ERDY/STALL/PING/DEV_NOTIFICATION 等 |
 | Route String | 20 bit | 5 bit × 最多 4 级 hub 的下行端口路径；主机发包时填好，沿途 hub 按段转发（位级排布见规范原文） |
 | Device Address | 7 bit | 设备地址（与 2.0 一样由 SET_ADDRESS 分配） |
 | Direction | 1 bit | IN / OUT 方向 |
@@ -232,13 +232,13 @@ DP 专用字段（同在 32 字节头内）：
 |---|---|---|---|
 | ACK | 接收方→发送方 | "序号 n 的 DP 已收下" + 流控汇报 | Seq Number（应答号）、Retry Bit、NumP（可接收包数=信用）、PP (Packet Pending)、Dir |
 | NRDY | 设备→主机 | Not Ready：端点暂不可收发（2.0 NAK 的替代） | 端点/方向 |
-| ERTY | 设备→主机 | Endpoint Ready：NRDY 之后端点恢复就绪 | — |
+| ERDY | 设备→主机 | Endpoint Ready：NRDY 之后端点恢复就绪 | — |
 | STALL | 设备→主机 | 端点永久性错误，需软件介入（语义同 2.0 STALL，见树干 [11 叶](09-errors-testmode.md)） | — |
 | PING | 主机→设备 | 轻量探测：接收端是否可收（如链路低功耗态恢复后先探后发） | — |
 | PING_RESPONSE | 设备→主机 | 对 PING 的应答 | — |
 | DEV_NOTIFICATION | 设备→主机 | 设备通知（DN）：功能级异步事件上报 | 通知类型/数据 |
 
-2.0 → 3.x 事务语义迁移：NAK → NRDY+ERTY 两段式（"现在不行"与"可以了"分开上报），主机无需持续轮询。
+2.0 → 3.x 事务语义迁移：NAK → NRDY+ERDY 两段式（"现在不行"与"可以了"分开上报），主机无需持续轮询。
 
 ### 4. 信用流控（Credit-based Flow Control）
 
@@ -263,7 +263,7 @@ sequenceDiagram
 | 无数据时线上开销 | 反复 IN 令牌 + NAK（HS 还有 PING 优化，见树干 [11 叶 §7](09-errors-testmode.md)） | **零**：无信用不发，静默即空闲 |
 | 流控信息 | 隐含在每次事务结果中 | 显式 NumP 计数，可批量授予 |
 | 方向 | 半双工逐事务 | 全双工双向独立 |
-| 端点未就绪 | 每次轮询都 NAK | NRDY 一次声明，ERTY 一次恢复，期间不打扰 |
+| 端点未就绪 | 每次轮询都 NAK | NRDY 一次声明，ERDY 一次恢复，期间不打扰 |
 
 信用按**接收缓冲区数量**计（不按字节），与 2.0"整包重发"的粒度一致。
 

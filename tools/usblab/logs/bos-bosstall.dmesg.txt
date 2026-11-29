@@ -1,0 +1,16 @@
+[    2.794375] Bluetooth: Core ver 2.22
+[    2.794390] NET: Registered PF_BLUETOOTH protocol family
+[    2.794391] Bluetooth: HCI device and connection manager initialized
+[    2.794395] Bluetooth: HCI socket layer initialized
+[    2.794397] Bluetooth: L2CAP socket layer initialized
+[    2.794400] Bluetooth: SCO socket layer initialized
+[    3.991318] usb 1-1: new full-speed USB device number 2 using dummy_hcd
+[    4.130348] usb 1-1: unable to get BOS descriptor or descriptor too short
+[    4.134662] usb 1-1: New USB device found, idVendor=1209, idProduct=0001, bcdDevice= 1.00
+[    4.134665] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    4.134666] usb 1-1: Product: rawdev-bosstall
+[    4.134667] usb 1-1: Manufacturer: USBTree Lab
+[    4.134668] usb 1-1: SerialNumber: UT0001
+[    4.136988] input: USBTree Lab rawdev-bosstall as /devices/platform/dummy_hcd.0/usb1/1-1/1-1:1.0/0003:1209:0001.0001/input/input4
+[    4.137061] hid-generic 0003:1209:0001.0001: input,hidraw0: USB HID v1.11 Mouse [USBTree Lab rawdev-bosstall] on usb-dummy_hcd.0-1/input0
+[   12.752761] usb 1-1: USB disconnect, device number 2

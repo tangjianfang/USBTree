@@ -18,13 +18,16 @@ USB 枚举只回答"你是什么"（描述符），从不回答"你真的按你�
 
 ```mermaid
 flowchart LR
-    D["插入的 USB 设备"] -->|描述符: HID键盘| OS["操作系统"]
-    OS -->|自动绑定 hid 类驱动| K["键盘输入通道<br/>(无需任何确认)"]
-    OS -->|描述符: RNDIS网卡| N["网络栈接管<br/>(可改路由/DNS)"]
-    OS -->|描述符: 串口| S["COM/tty 设备<br/>(被受信工具自动消费)"]
-    style K fill:#fdd
-    style N fill:#fdd
-    style S fill:#fdd
+    D["插入的 USB 设备"] -->|"描述符: HID键盘"| OS["操作系统"]
+    OS -->|"自动绑定 hid 类驱动"| K["键盘输入通道<br/>(无需任何确认)"]
+    OS -->|"描述符: RNDIS网卡"| N["网络栈接管<br/>(可改路由/DNS)"]
+    OS -->|"描述符: 串口"| S["COM/tty 设备<br/>(被受信工具自动消费)"]
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef error fill:#fff1f2,stroke:#e11d48,color:#881337,stroke-dasharray:4 3
+    class OS os
+    class D device
+    class K,N,S error
 ```
 
 三重放大效应：

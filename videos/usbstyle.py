@@ -8,6 +8,8 @@
     chapter(文字)        左上角章节标签
     say(字幕)            底部字幕条，同时记录时间轴 → videos/out/<Scene>.cues.json（render.sh 转成 WebVTT）
     outro(出处列表)      片尾：规范出处卡
+- 旁白：videos/voice/timing/<SLUG>.json 记录每句字幕的旁白时长（tools/voiceover.py 生成）。
+  存在时，每条字幕至少停留 LEAD + 旁白时长 + TAIL，画面随旁白放慢；USBTREE_NARRATION=0 可关闭（无声版时间轴）。
 """
 from __future__ import annotations
 
@@ -97,6 +99,7 @@ class USBScene(Scene):
     SLUG = "video"
 
     def setup(self):
+        self._narr = self._load_narration()
         self._cues: list[dict] = []
         self._caption = None
         self._chapter = None
@@ -113,13 +116,28 @@ class USBScene(Scene):
         if self._cues and self._cues[-1]["end"] is None:
             self._cues[-1]["end"] = round(self.now, 2)
 
-    READ_CPS = 7.0       # 中文阅读速度（字/秒），字幕至少停留 1.2 s + 字数 / READ_CPS
+    READ_CPS = 7.0       # 中文阅读速度（字/秒），字幕至少停留 1.0 s + 字数 / READ_CPS
+
+    def _load_narration(self) -> dict:
+        if os.environ.get("USBTREE_NARRATION", "1") == "0":
+            return {}
+        f = Path(__file__).resolve().parent / "voice" / "timing" / f"{self.SLUG}.json"
+        if not f.exists():
+            return {}
+        d = json.loads(f.read_text(encoding="utf-8"))
+        return {"lead": d["lead"], "tail": d["tail"], "dur": {k: v["dur"] for k, v in d["lines"].items()}}
+
+    def need_for(self, text: str) -> float:
+        """这条字幕至少要停留多久：读得完，且旁白念得完。"""
+        need = 1.0 + len(text) / self.READ_CPS
+        if self._narr and text in self._narr["dur"]:
+            need = max(need, self._narr["lead"] + self._narr["dur"][text] + self._narr["tail"])
+        return need
 
     def hold(self):
-        """保证当前字幕停留够长、能读完。"""
+        """保证当前字幕停留够长：能读完，旁白也念完。"""
         if self._cues and self._cues[-1]["end"] is None:
-            need = 1.0 + len(self._cues[-1]["text"]) / self.READ_CPS
-            left = need - (self.now - self._cues[-1]["start"])
+            left = self.need_for(self._cues[-1]["text"]) - (self.now - self._cues[-1]["start"])
             if left > 0.05:
                 self.wait(left)
 
@@ -166,8 +184,13 @@ class USBScene(Scene):
         t3.next_to(bar, DOWN, buff=0.3)
         self.play(FadeIn(t1, shift=DOWN * 0.2), Write(t2), run_time=1.2)
         self.play(Create(bar), FadeIn(t3, shift=UP * 0.2), run_time=0.8)
-        self._cues.append({"start": 0.0, "end": round(self.now + 1.2, 2), "text": f"{title}：{subtitle}"})
-        self.wait(1.2)
+        text = f"{title}：{subtitle}"
+        if self._narr and text in self._narr["dur"]:
+            w = max(1.2, self._narr["lead"] + self._narr["dur"][text] + self._narr["tail"] - self.now)
+        else:
+            w = 1.2
+        self._cues.append({"start": 0.0, "end": round(self.now + w, 2), "text": text})
+        self.wait(w)
         self.play(FadeOut(VGroup(t1, t2, t3, bar)), run_time=0.6)
 
     def clear_stage(self, *keep, run_time: float = 0.6):
@@ -194,8 +217,13 @@ class USBScene(Scene):
         rows.align_to(head, LEFT) if False else None
         self.play(FadeIn(head, shift=DOWN * 0.2), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in rows], lag_ratio=0.15), run_time=1.6)
         self.play(FadeIn(foot), FadeIn(link), run_time=0.6)
-        self._cues.append({"start": round(self.now - 2.2, 2), "end": None, "text": "规范出处：" + "；".join(sources)})
-        self.wait(3.2)
+        text = "规范出处：" + "；".join(sources)
+        start = round(self.now - 2.2, 2)
+        self._cues.append({"start": start, "end": None, "text": text})
+        w = 3.2
+        if self._narr and text in self._narr["dur"]:
+            w = max(w, start + self._narr["lead"] + self._narr["dur"][text] + self._narr["tail"] + 0.6 - self.now)
+        self.wait(w)
         self._close_cue()
         self._write_cues()
 

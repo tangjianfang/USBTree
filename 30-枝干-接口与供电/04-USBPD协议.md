@@ -103,6 +103,7 @@ Request 消息中的 32 位对象是 RDO (Request Data Object)，核心字段：
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant Src as Source（充电器）
     participant Snk as Sink（设备）
     Src->>Snk: Source_Capabilities（广播 PDO 列表）
@@ -149,9 +150,11 @@ PD 规范以逻辑分层描述实现（与树干的分层模型同构）：
 
 ```mermaid
 flowchart TB
-    DPM[Device Policy Manager 系统策略<br/>决定要多少电、开哪些功能] --> PE[Policy Engine 每端口状态机<br/>决定何时广播/请求/切换]
-    PE --> PL[Protocol Layer 消息构造<br/>Header/RDO/CRC/重传]
-    PL --> PHY[Physical Layer BMC<br/>CC 上的调制与检测]
+    DPM["Device Policy Manager 系统策略<br/>决定要多少电、开哪些功能"] --> PE["Policy Engine 每端口状态机<br/>决定何时广播/请求/切换"]
+    PE --> PL["Protocol Layer 消息构造<br/>Header/RDO/CRC/重传"]
+    PL --> PHY["Physical Layer BMC<br/>CC 上的调制与检测"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class DPM,PE,PL,PHY state
 ```
 
 | 层 | 职责 |

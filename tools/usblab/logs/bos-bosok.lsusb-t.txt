@@ -1,0 +1,2 @@
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=dummy_hcd/1p, 480M
+    |__ Port 001: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M

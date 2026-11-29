@@ -1,0 +1,178 @@
+# USBTree 工具库 · 软件 · 系统诊断与枚举查看
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: usbview
+  name: USBView
+  vendor: Microsoft
+  category: sw
+  group: diag
+  type: official
+  platforms:
+  - windows
+  license: MS-PL（示例源码）
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - hid
+  use_cases:
+  - enumerate
+  - descriptor
+  official_url: https://learn.microsoft.com/windows-hardware/drivers/debugger/usbview
+  repo_url: https://github.com/microsoft/Windows-driver-samples/tree/main/usb/usbview
+  version: 随 Windows SDK/WDK 调试工具发布
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 微软官方的 USB 拓扑与描述符查看器，按主控→Hub→端口逐级展示设备，并能解码标准描述符。
+  pros:
+  - 官方出品，随 Debugging Tools 一起安装
+  - 源码公开，可自行编译改造
+  - 能看到端口连接状态与速度
+  cons:
+  - 界面老旧，不支持搜索
+  - 只读，不能发请求或抓包
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/07-设备信息与枚举查看工具.md
+  - 70-枝干-调试测试与安全/工具与分析仪/13-案例-Windows代码43与描述符请求失败.md
+  - 70-枝干-调试测试与安全/02-枚举失败排查手册.md
+- id: usbtreeview
+  name: USB Device Tree View
+  vendor: Uwe Sieber
+  category: sw
+  group: diag
+  type: freeware
+  platforms:
+  - windows
+  license: 免费软件（闭源）
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - usb4
+  - hid
+  use_cases:
+  - enumerate
+  - descriptor
+  official_url: https://www.uwe-sieber.de/usbtreeview_e.html
+  version: V4.8.0
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 在 USBView 基础上大幅增强的 Windows 设备树工具，补充了驱动栈、电源状态、Hub 端口能力与描述符原始字节。
+  pros:
+  - 信息量远超 USBView
+  - 单文件免安装
+  - 更新频繁，跟进新 Windows 版本
+  cons:
+  - 仅 Windows
+  - 闭源，无法嵌入自动化流程
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/07-设备信息与枚举查看工具.md
+  - 70-枝干-调试测试与安全/工具与分析仪/13-案例-Windows代码43与描述符请求失败.md
+  - 70-枝干-调试测试与安全/工具与分析仪/18-案例-选择性挂起与LPM唤醒.md
+- id: pnputil
+  name: PnPUtil
+  vendor: Microsoft
+  category: sw
+  group: diag
+  type: official
+  platforms:
+  - windows
+  license: Windows 内置
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - enumerate
+  official_url: https://learn.microsoft.com/windows-hardware/drivers/devtest/pnputil-command-syntax
+  version: Windows 内置
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Windows 自带的命令行驱动与设备管理工具，可列出设备、删除/重装驱动包、重启设备，适合写进排障脚本。
+  pros:
+  - 系统自带，可脚本化
+  - 能批量清理残留驱动
+  cons:
+  - 只到 PnP 层，看不到描述符
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/13-案例-Windows代码43与描述符请求失败.md
+  - 60-枝干-主机侧与实现/08-WindowsUSB驱动开发.md
+- id: lsusb
+  name: lsusb（usbutils）
+  vendor: Linux 社区
+  category: sw
+  group: diag
+  type: open-source
+  platforms:
+  - linux
+  license: GPL-2.0
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - usb4
+  - hid
+  - uvc
+  - uac
+  - msc
+  - cdc
+  use_cases:
+  - enumerate
+  - descriptor
+  official_url: https://github.com/gregkh/usbutils
+  repo_url: https://github.com/gregkh/usbutils
+  version: v020
+  version_date: '2026-10-22'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Linux 下查看 USB 设备与描述符的标准工具，-v 输出完整描述符解码，-t 显示拓扑树。
+  pros:
+  - 几乎所有发行版预装
+  - 类描述符解码覆盖广
+  cons:
+  - 看不到运行时流量
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/07-设备信息与枚举查看工具.md
+  - 60-枝干-主机侧与实现/09-macOS与Linux主机开发.md
+  - 70-枝干-调试测试与安全/工具与分析仪/10-案例-枚举失败与bMaxPacketSize0.md
+- id: ioregistryexplorer
+  name: IORegistryExplorer
+  vendor: Apple
+  category: sw
+  group: diag
+  type: official
+  platforms:
+  - macos
+  license: 免费（Additional Tools for Xcode）
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - usb4
+  - hid
+  use_cases:
+  - enumerate
+  official_url: https://developer.apple.com/download/all/?q=Additional%20Tools
+  version: 待核实
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 版本号未能从官方页面确认
+  desc: macOS 的 I/O Registry 浏览器，可查看 USB 设备节点、属性与驱动匹配情况；命令行可用 ioreg 替代。
+  pros:
+  - 官方工具，信息全
+  - 能看驱动匹配与电源属性
+  cons:
+  - 下载需要 Apple 开发者账号登录
+  - 不做描述符深度解码
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/07-设备信息与枚举查看工具.md
+  - 60-枝干-主机侧与实现/09-macOS与Linux主机开发.md
+  note: 下载页需要 Apple 开发者账号登录，版本号随 Additional Tools for Xcode 发布，待核实。

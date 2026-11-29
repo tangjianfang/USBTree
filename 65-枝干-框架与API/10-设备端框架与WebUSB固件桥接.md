@@ -22,19 +22,20 @@ doc-path: 65-枝干-框架与API/10-设备端框架与WebUSB固件桥接.md
 
 ```mermaid
 sequenceDiagram
+    autonumber
   participant H as 主机 (Windows 8.1+/Chrome)
   participant D as 设备固件
   H->>D: GET_DESCRIPTOR(DEVICE)
   D-->>H: bcdUSB = 0x0210 (≥2.01 才会读 BOS)
   H->>D: GET_DESCRIPTOR(BOS)
-  D-->>H: BOS: [WebUSB 平台能力 (bVendorCode=0x01, iLandingPage=1)] [MS OS 2.0 平台能力 (bMS_VendorCode=0x02)]
+  D-->>H: BOS: [WebUSB 平台能力 (bVendorCode=0x01, iLandingPage=1)]<br/>[MS OS 2.0 平台能力 (bMS_VendorCode=0x02)]
   Note over H: Windows 读取 MS OS 2.0 能力
-  H->>D: 0xC0 bRequest=0x02 wValue=0 wIndex=0x0007 (MS_OS_20_DESCRIPTOR_INDEX)
-  D-->>H: 描述符集: CompatibleID="WINUSB" + DeviceInterfaceGUIDs
+  H->>D: 0xC0 bRequest=0x02 wValue=0<br/>wIndex=0x0007 (MS_OS_20_DESCRIPTOR_INDEX)
+  D-->>H: 描述符集: CompatibleID="WINUSB"<br/>+ DeviceInterfaceGUIDs
   Note over H: 自动绑定 winusb.sys，无 INF、无用户操作
   Note over H: Chrome 读取 WebUSB 能力
-  H->>D: 0xC0 bRequest=0x01 wValue=1 wIndex=0x0002 (GET_URL)
-  D-->>H: URL 描述符 (bDescriptorType=3, bScheme=1 https://)
+  H->>D: 0xC0 bRequest=0x01 wValue=1<br/>wIndex=0x0002 (GET_URL)
+  D-->>H: URL 描述符 (bDescriptorType=3,<br/>bScheme=1 https://)
   Note over H: 网页 / libusb / WinUSB 应用都能直接打开该接口
 ```
 
@@ -188,3 +189,4 @@ echo MSFT100 > $G/os_desc/qw_sign
 - [WebUSB 与厂商自定义类](../20-枝干-设备类协议/其他设备类/06-WebUSB与厂商自定义类.md)（MS OS 1.0/2.0 机制原理）
 - [02-WebUSB详解](02-WebUSB详解.md) · [12-实战案例-外设控制七例](12-实战案例-外设控制七例.md)（案例 2）
 - [描述符详解](../10-树干-USB核心/07-描述符详解.md) · [枚举流程与标准请求](../10-树干-USB核心/08-枚举流程与标准请求.md)
+- [固件开发入门](../60-枝干-主机侧与实现/固件开发入门/00-固件开发入门索引.md)（设备端固件零基础路线：架构、枚举、描述符、协议栈选型）

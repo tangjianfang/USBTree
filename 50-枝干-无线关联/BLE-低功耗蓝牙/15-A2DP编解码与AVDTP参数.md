@@ -38,14 +38,15 @@ AVDTP（Audio/Video Distribution Transport Protocol，L2CAP PSM **0x0019**）在
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant S as SRC（手机）
     participant K as SNK（耳机）
     Note over S,K: ACL 建链后，SRC 发起 L2CAP → PSM 0x0019（信令信道）
     S->>K: DISCOVER
     K-->>S: SEP 列表（SEP_ID + 媒体类型音频 + TSEP=SNK）
-    S->>K: GET_ALL_CAPABILITIES(SEP#1)
-    K-->>S: 服务能力: Media Codec(SBC 44.1/48k, JS, bitpool 2..53…) + Delay Reporting
-    S->>K: SET_CONFIGURATION(SEP#1): Media Codec(SBC, 44.1k, JS, 8sub, blk16, Loudness, min2/max53) + Media Transport + Delay Reporting
+    S->>K: GET_ALL_CAPABILITIES(SEP#35;1)
+    K-->>S: 服务能力: Media Codec(SBC 44.1/48k,<br/>JS, bitpool 2..53…) + Delay Reporting
+    S->>K: SET_CONFIGURATION(SEP#35;1): Media Codec(SBC, 44.1k, JS, 8sub,<br/>blk16, Loudness, min2/max53) + Media Transport + Delay Reporting
     K-->>S: OK → SEP 进入 Configured
     S->>K: OPEN
     K-->>S: OK（动态 PSM 媒体信道建立）
@@ -163,10 +164,11 @@ MP3 曾是 SBC 之外最早的 SIG 可选编码，现基本被 AAC 取代，抓�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant S as SRC（手机，视频播放）
     participant K as SNK（耳机）
     Note over S,K: 耳机发现自身缓冲/解码延迟变化 ≥ 阈值（或流开启时）
-    K->>S: 信令信道: DELAY_REPORT（延迟值，单位 0.1 ms，UiMsbf）
+    K->>S: 信令信道: DELAY_REPORT<br/>（延迟值，单位 0.1 ms，UiMsbf）
     Note over S: 手机把视频轨道同步点后移，实现"唇音同步"（视频 APP + BT 栈协作）
     participant T as TG（耳机 AVRCP Target）
     S->>T: AVRCP REGISTER_NOTIFICATION(VOLUME_CHANGED)

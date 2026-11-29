@@ -1,0 +1,34 @@
+[rawdev 18.754189] scenario short8 started
+[rawdev 18.757029] event CONNECT
+[rawdev 18.876035] event RESET
+[rawdev 18.932155] event RESUME
+[rawdev 18.992446] SETUP 80 06 0100 0000 0040
+[rawdev 18.993000] event RESET
+[rawdev 19.066307] event RESUME
+[rawdev 19.152229] SETUP 80 06 0100 0000 0012
+[rawdev 19.170205] event SUSPEND
+[rawdev 19.176383] event RESET
+[rawdev 19.233398] event RESUME
+[rawdev 19.292588] SETUP 80 06 0100 0000 0040
+[rawdev 19.293461] event RESET
+[rawdev 19.357878] event RESUME
+[rawdev 19.435902] SETUP 80 06 0100 0000 0012
+[rawdev 19.439077] event SUSPEND
+[rawdev 19.447669] event DISCONNECT
+[rawdev 19.450351] event RESET
+[rawdev 19.501770] event RESUME
+[rawdev 19.502168] event RESET
+[rawdev 19.704288] event RESUME
+[rawdev 19.781606] SETUP 80 06 0100 0000 0008
+[rawdev 19.787691] SETUP 80 06 0100 0000 0012
+[rawdev 19.793286] event SUSPEND
+[rawdev 19.796739] event RESET
+[rawdev 19.856561] event RESUME
+[rawdev 19.934042] SETUP 80 06 0100 0000 0008
+[rawdev 19.944802] SETUP 80 06 0100 0000 0012
+[rawdev 19.969726] event SUSPEND
+Traceback (most recent call last):
+  File "/share/rawdev.py", line 76, in <module>
+    try: fcntl.ioctl(fd, EVENT_FETCH, ev)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

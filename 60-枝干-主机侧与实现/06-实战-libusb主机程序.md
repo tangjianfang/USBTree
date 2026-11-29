@@ -14,6 +14,24 @@ doc-path: 60-枝干-主机侧与实现/06-实战-libusb主机程序.md
 - 依赖版本：libusb ≥ 1.0.23（示例只用到 1.0.16 时代稳定 API，最新版以官方 API 文档 [github.com/libusb/libusb](https://github.com/libusb/libusb) 为准）
 - 设备端配套：任意提供批量（Bulk）IN/OUT 端点的自定义设备；可直接用 [05-实战-TinyUSB设备固件](05-实战-TinyUSB设备固件.md) 的思路扩展一个 vendor 接口来配对测试
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("实战：libusb<br/>跨平台主机程序"))
+    环境搭建：<br/>各平台驱动与权限
+      Windows：Zadig 替换<br/>vs MS OS 描述符免驱
+      Linux：udev 规则
+    完整示例：bulk_demo.c
+      逐段讲解
+    异步传输骨架
+    热插拔：到达即打开
+    Python 对照版
+    错误码速查表
+    编译与安装命令
+```
+
 ## 一、环境搭建：各平台驱动与权限
 
 libusb 在各平台走不同内核后端，**设备侧的驱动绑定决定了程序能不能打开设备**：

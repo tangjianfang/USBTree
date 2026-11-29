@@ -1,0 +1,81 @@
+[rawdev 45.137552] scenario cfgstall started
+[rawdev 45.147578] event CONNECT
+[rawdev 45.264278] event RESET
+[rawdev 45.328174] event RESUME
+[rawdev 45.384364] SETUP 80 06 0100 0000 0040
+[rawdev 45.387306] event RESET
+[rawdev 45.449519] event RESUME
+[rawdev 45.522880] SETUP 80 06 0100 0000 0012
+[rawdev 45.523484] SETUP 80 06 0600 0000 000a
+[rawdev 45.524472] -> STALL (unsupported desc)
+[rawdev 45.525010] SETUP 80 06 0600 0000 000a
+[rawdev 45.525357] -> STALL (unsupported desc)
+[rawdev 45.525787] SETUP 80 06 0600 0000 000a
+[rawdev 45.525934] -> STALL (unsupported desc)
+[rawdev 45.526352] SETUP 80 06 0200 0000 0009
+[rawdev 45.526450] -> STALL config
+[rawdev 45.526767] SETUP 80 06 0200 0000 0009
+[rawdev 45.528387] -> STALL config
+[rawdev 45.532553] SETUP 80 06 0200 0000 0009
+[rawdev 45.532967] -> STALL config
+[rawdev 45.555346] event SUSPEND
+[rawdev 45.555901] event RESET
+[rawdev 45.619846] event RESUME
+[rawdev 45.680290] SETUP 80 06 0100 0000 0040
+[rawdev 45.689778] event RESET
+[rawdev 45.754702] event RESUME
+[rawdev 45.824266] SETUP 80 06 0100 0000 0012
+[rawdev 45.824908] SETUP 80 06 0600 0000 000a
+[rawdev 45.825117] -> STALL (unsupported desc)
+[rawdev 45.830416] SETUP 80 06 0600 0000 000a
+[rawdev 45.832576] -> STALL (unsupported desc)
+[rawdev 45.847832] SETUP 80 06 0600 0000 000a
+[rawdev 45.848040] -> STALL (unsupported desc)
+[rawdev 45.848654] SETUP 80 06 0200 0000 0009
+[rawdev 45.852899] -> STALL config
+[rawdev 45.858013] SETUP 80 06 0200 0000 0009
+[rawdev 45.858222] -> STALL config
+[rawdev 45.860200] SETUP 80 06 0200 0000 0009
+[rawdev 45.860415] -> STALL config
+[rawdev 45.871549] event SUSPEND
+[rawdev 45.874261] event DISCONNECT
+[rawdev 45.877620] event RESET
+[rawdev 45.933302] event RESUME
+[rawdev 45.934791] event RESET
+[rawdev 46.142188] event RESUME
+[rawdev 46.208373] SETUP 80 06 0100 0000 0008
+[rawdev 46.210611] SETUP 80 06 0100 0000 0012
+[rawdev 46.211222] SETUP 80 06 0600 0000 000a
+[rawdev 46.211435] -> STALL (unsupported desc)
+[rawdev 46.211800] SETUP 80 06 0600 0000 000a
+[rawdev 46.211901] -> STALL (unsupported desc)
+[rawdev 46.212814] SETUP 80 06 0600 0000 000a
+[rawdev 46.213318] -> STALL (unsupported desc)
+[rawdev 46.214876] SETUP 80 06 0200 0000 0009
+[rawdev 46.214974] -> STALL config
+[rawdev 46.215819] SETUP 80 06 0200 0000 0009
+[rawdev 46.215910] -> STALL config
+[rawdev 46.216744] SETUP 80 06 0200 0000 0009
+[rawdev 46.216836] -> STALL config
+[rawdev 46.219304] event SUSPEND
+[rawdev 46.228976] event RESET
+[rawdev 46.284214] event RESUME
+[rawdev 46.360268] SETUP 80 06 0100 0000 0008
+[rawdev 46.363748] SETUP 80 06 0100 0000 0012
+[rawdev 46.364972] SETUP 80 06 0600 0000 000a
+[rawdev 46.365941] -> STALL (unsupported desc)
+[rawdev 46.373526] SETUP 80 06 0600 0000 000a
+[rawdev 46.374502] -> STALL (unsupported desc)
+[rawdev 46.375366] SETUP 80 06 0600 0000 000a
+[rawdev 46.375683] -> STALL (unsupported desc)
+[rawdev 46.375954] SETUP 80 06 0200 0000 0009
+[rawdev 46.376064] -> STALL config
+[rawdev 46.378069] SETUP 80 06 0200 0000 0009
+[rawdev 46.378245] -> STALL config
+[rawdev 46.379775] SETUP 80 06 0200 0000 0009
+[rawdev 46.379869] -> STALL config
+[rawdev 46.383959] event SUSPEND
+Traceback (most recent call last):
+  File "/share/rawdev.py", line 76, in <module>
+    try: fcntl.ioctl(fd, EVENT_FETCH, ev)
+KeyboardInterrupt

@@ -4,12 +4,23 @@
 # page    ：嵌入到哪篇知识树正文（仓库相对路径），可多篇
 # poster  ：封面取第几秒
 # script  ：旁白 / 字幕稿（videos/scripts/）
+#
+# voice   ：中文旁白（tools/voiceover.py）。换声音或引擎只改这里，再跑 videos/render.sh
+#   engine：azure（Azure AI Speech，需密钥，见 README）| edge-tts（免费、无需密钥，无风格）
+#   name  ：神经语音名，如 zh-CN-XiaoxiaoNeural、zh-CN-YunyangNeural、zh-CN-Xiaochen:DragonHDLatestNeural（仅 azure）
+#   rate  ：语速，建议 -5% ～ +5%；画面会按旁白时长自动放慢，不需要压缩语速
+voice:
+  engine: azure
+  name: zh-CN-Xiaochen:DragonHDLatestNeural
+  rate: "+0%"
+  style: ""        # 仅 azure 普通神经语音，如 YunyangNeural 的 narration-professional（HD 语音不用）
+  region: southeastasia   # Dragon HD 语音所在区域；密钥放 ~/.azure-speech/env（不入库）
 videos:
   - id: 01-enumeration
     title: USB 枚举全过程
     scene: s01_enumeration.py
     class: Enumeration
-    poster: 38
+    poster: 46.7
     script: scripts/01-enumeration.md
     pages: [10-树干-USB核心/08-枚举流程与标准请求.md]
     summary: 从插入、去抖、复位，到读设备描述符、SET_ADDRESS、读配置描述符、SET_CONFIGURATION，主机与设备两条时间线逐步对照，附各步骤的规范时限。
@@ -18,7 +29,7 @@ videos:
     title: 包、事务与数据切换
     scene: s02_packets.py
     class: Packets
-    poster: 99
+    poster: 118.6
     script: scripts/02-packets.md
     pages: [10-树干-USB核心/05-包格式与事务.md]
     summary: PID 的 4 位类型 + 4 位反码，令牌 / 数据 / 握手三类包，IN、OUT、SETUP 三种事务，以及 ACK 丢失时 DATA0/DATA1 如何防止重复数据。
@@ -27,7 +38,7 @@ videos:
     title: 四种传输类型与帧调度
     scene: s03_transfers.py
     class: Transfers
-    poster: 42
+    poster: 56.4
     script: scripts/03-transfers.md
     pages: [10-树干-USB核心/06-四种传输类型.md, 10-树干-USB核心/13-总线带宽与调度计算.md]
     summary: 控制、批量、中断、同步四种传输的特点与最大包长；全速 1 ms 帧与高速 125 µs 微帧里谁先占位，bInterval 如何换算轮询周期，周期性传输的 90% / 80% 上限。
@@ -36,7 +47,7 @@ videos:
     title: HID 报告描述符解析
     scene: s04_hid_report.py
     class: HidReport
-    poster: 66
+    poster: 70.6
     script: scripts/04-hid-report.md
     pages: [20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md, 20-枝干-设备类协议/HID-人机接口设备/06-鼠标详解.md]
     summary: 用 HID 1.11 附录 E.10 的启动鼠标描述符，逐个字节拆出前缀（bTag/bType/bSize），演示解析器状态如何变化、3 字节输入报告如何排布，并解读一条真实报告。
@@ -45,7 +56,7 @@ videos:
     title: Type-C CC 检测与 PD 协商
     scene: s05_typec_pd.py
     class: TypeCPD
-    poster: 84
+    poster: 91.7
     script: scripts/05-typec-pd.md
     pages: [30-枝干-接口与供电/04-USBPD协议.md, 30-枝干-接口与供电/02-USBType-C详解.md]
     summary: Rp / Rd 分压如何告诉 Sink 默认 / 1.5 A / 3.0 A，tCCDebounce 后输出 VBUS，再用 Source_Capabilities → Request → Accept → PS_RDY 建立 9 V 显式契约，并标出关键定时器。
@@ -54,7 +65,7 @@ videos:
     title: NRZI 编码与位填充
     scene: s06_nrzi.py
     class: NRZI
-    poster: 22
+    poster: 30.9
     script: scripts/06-nrzi.md
     pages: [10-树干-USB核心/04-信号编码与比特流.md]
     summary: 逐位画出 SYNC、ACK PID 与 EOP 的 NRZI 波形，演示连续 6 个 1 后插 0 的位填充、接收方如何删除，以及高速 EOP 故意违反位填充的做法。

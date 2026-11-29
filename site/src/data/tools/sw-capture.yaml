@@ -1,0 +1,328 @@
+# USBTree 工具库 · 软件 · 抓包
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: usb-etw
+  name: USB ETW 事件跟踪
+  vendor: Microsoft
+  category: sw
+  group: capture
+  type: official
+  platforms:
+  - windows
+  license: Windows 内置
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - hid
+  use_cases:
+  - capture
+  - analyze
+  - enumerate
+  official_url: https://learn.microsoft.com/windows-hardware/drivers/usbcon/usb-event-tracing-for-windows
+  version: Windows 内置
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Windows USB 驱动栈（usbport/usbhub/USBXHCI/UCX 等）自带的 ETW 事件，可用 logman/netsh trace 或 WPR 采集，定位枚举失败与驱动错误。
+  pros:
+  - 无需额外驱动或硬件
+  - 能看到驱动栈内部状态与错误码
+  - 适合现场远程收集
+  cons:
+  - 看不到线上真实时序
+  - 解析门槛高，通常要配合 WPA 或自写解析脚本
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md
+  - 70-枝干-调试测试与安全/工具与分析仪/13-案例-Windows代码43与描述符请求失败.md
+  - 70-枝干-调试测试与安全/工具与分析仪/01-USB抓包原理与观测分层.md
+- id: wpa
+  name: Windows Performance Analyzer（WPA）
+  vendor: Microsoft
+  category: sw
+  group: capture
+  type: official
+  platforms:
+  - windows
+  license: 免费（Windows ADK 组件）
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - analyze
+  official_url: https://learn.microsoft.com/windows-hardware/test/wpt/windows-performance-analyzer
+  version: 随系统/SDK 发布
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 微软的 ETW 跟踪分析器，可把 USB、电源、中断/DPC 事件放在同一时间轴上，排查延迟与回报率抖动。
+  pros:
+  - 与 WPR 配套，时间轴视图强大
+  - 能把 USB 事件与 CPU/DPC 关联
+  cons:
+  - USB 专用解码有限
+  - 学习曲线陡
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/12-案例-8000Hz鼠标回报率与抖动.md
+  - 70-枝干-调试测试与安全/工具与分析仪/17-案例-同步音频欠载.md
+  - 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md
+- id: usbmon
+  name: usbmon
+  vendor: Linux 内核
+  category: sw
+  group: capture
+  type: official
+  platforms:
+  - linux
+  license: GPL-2.0（内核）
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - hid
+  - uvc
+  - uac
+  - msc
+  - cdc
+  use_cases:
+  - capture
+  official_url: https://docs.kernel.org/usb/usbmon.html
+  version: Linux 内核内置
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Linux 内核里的 URB 级抓包接口，配合 Wireshark 或 tcpdump 直接抓取主机侧 USB 流量。
+  pros:
+  - 零成本，内核自带
+  - 可与 Wireshark 无缝配合
+  cons:
+  - 只能看到 URB，不含 SOF/NAK/位级错误
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md
+  - 70-枝干-调试测试与安全/工具与分析仪/01-USB抓包原理与观测分层.md
+  - 70-枝干-调试测试与安全/工具与分析仪/11-案例-高速握手失败回落全速.md
+- id: wireshark
+  name: Wireshark
+  vendor: Wireshark Foundation
+  category: sw
+  group: capture
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: GPL-2.0
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - hid
+  - uvc
+  - uac
+  - msc
+  - cdc
+  - dfu
+  - ble
+  - bt
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.wireshark.org/
+  repo_url: https://gitlab.com/wireshark/wireshark
+  version: 4.6.10
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 通用协议分析器，内置 USB URB、USBPcap、usbmon、USB 链路层（usbll）与 HID/MSC/UVC/BT HCI 等解码器，是软件抓包的事实标准。
+  pros:
+  - 免费跨平台，解码器多
+  - 过滤表达式强大
+  - 能打开多种分析仪导出的 pcap
+  cons:
+  - 软件抓包看不到总线层细节
+  - 部分类协议解码不完整
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md
+  - 70-枝干-调试测试与安全/工具与分析仪/01-USB抓包原理与观测分层.md
+  - 70-枝干-调试测试与安全/工具与分析仪/10-案例-枚举失败与bMaxPacketSize0.md
+  - 70-枝干-调试测试与安全/工具与分析仪/13-案例-Windows代码43与描述符请求失败.md
+- id: usbpcap
+  name: USBPcap
+  vendor: Tomasz Moń
+  category: sw
+  group: capture
+  type: open-source
+  platforms:
+  - windows
+  license: BSD-2-Clause / GPL-2.0（驱动，待核实）
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - hid
+  - msc
+  - cdc
+  use_cases:
+  - capture
+  official_url: https://desowin.org/usbpcap/
+  repo_url: https://github.com/desowin/usbpcap
+  version: 1.5.4.0
+  version_date: '2020-05-22'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 许可证待核实
+  desc: Windows 上的 USB 过滤驱动抓包工具，Wireshark Windows 安装包可选装，把 URB 写成 pcap。
+  pros:
+  - 与 Wireshark 集成
+  - 可按 Root Hub 选择抓取
+  cons:
+  - 看不到枚举早期失败与总线错误
+  - 维护节奏较慢
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md
+  - 70-枝干-调试测试与安全/工具与分析仪/01-USB抓包原理与观测分层.md
+  - 70-枝干-调试测试与安全/工具与分析仪/13-案例-Windows代码43与描述符请求失败.md
+- id: packetry
+  name: Packetry
+  vendor: Great Scott Gadgets
+  category: sw
+  group: capture
+  type: open-source
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: BSD-3-Clause
+  price: free
+  protocols:
+  - usb2
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://github.com/greatscottgadgets/packetry
+  repo_url: https://github.com/greatscottgadgets/packetry
+  version: v0.5.0
+  version_date: '2025-09-30'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 配合 Cynthion 的开源 USB 2.0 总线分析软件，按 事务→传输 分层展示实时抓包，可导出 pcap。
+  pros:
+  - 真正的总线级视图（含 SOF/NAK）
+  - 开源、跨平台
+  - 实时显示大流量
+  cons:
+  - 需要 Cynthion 硬件
+  - 仅 USB 2.0
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/04-开源与低成本分析工具.md
+  - 70-枝干-调试测试与安全/工具与分析仪/11-案例-高速握手失败回落全速.md
+  - 70-枝干-调试测试与安全/工具与分析仪/12-案例-8000Hz鼠标回报率与抖动.md
+- id: hhd-dms
+  name: Device Monitoring Studio
+  vendor: HHD Software
+  category: sw
+  group: capture
+  type: commercial
+  platforms:
+  - windows
+  license: 商业许可
+  price: low
+  protocols:
+  - usb2
+  - usb3
+  - hid
+  - msc
+  - cdc
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.hhdsoftware.com/device-monitoring-studio
+  version: 待核实
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 版本号未能从官方页面确认
+  desc: Windows 商用软件抓包与分析工具，覆盖 USB、串口与网络，提供协议解析与会话重放。
+  pros:
+  - 界面友好、解析视图多
+  - 支持串口/网络一体
+  cons:
+  - 付费订阅
+  - 依然是主机侧软件抓包
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md
+- id: bushound
+  name: Bus Hound
+  vendor: Perisoft
+  category: sw
+  group: capture
+  type: commercial
+  platforms:
+  - windows
+  license: 商业许可
+  price: low
+  protocols:
+  - usb2
+  - usb3
+  - msc
+  - hid
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://perisoft.net/bushound/
+  version: 待核实
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 版本号未能从官方页面确认
+  desc: 老牌 Windows 总线软件分析器，可抓 USB/SCSI/ATA 等命令与数据，并能手动发送命令。
+  pros:
+  - 可直接发 SCSI/USB 命令
+  - 存储类排障常用
+  cons:
+  - 付费
+  - 界面与解析偏老
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md
+- id: btmon
+  name: btmon（BlueZ）
+  vendor: BlueZ 项目
+  category: sw
+  group: capture
+  type: open-source
+  platforms:
+  - linux
+  license: GPL-2.0
+  price: free
+  protocols:
+  - ble
+  - bt
+  - hid
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://github.com/bluez/bluez
+  repo_url: https://github.com/bluez/bluez
+  version: '5.88'
+  version_date: '2026-11-05'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Linux BlueZ 的 HCI 抓包与解码工具，实时显示 HCI 命令/事件与 ATT/SMP/L2CAP 层，能写 btsnoop 给 Wireshark。
+  pros:
+  - 免费、解码深入
+  - 排查 BLE HOGP 配对必备
+  cons:
+  - 只看到 HCI 层，不含空口
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/16-案例-BLE-HOGP配对与ReportMap.md
+  - 20-枝干-设备类协议/HID-人机接口设备/10-HID跨传输I2C与BLE.md
+  note: bluez.org 官网 2026-11-29 访问返回 500，暂以 GitHub 镜像为准。

@@ -1,0 +1,39 @@
+[rawdev 3.740045] scenario bosstall started
+[rawdev 3.740516] event CONNECT
+[rawdev 3.840449] event RESET
+[rawdev 3.904427] event RESUME
+[rawdev 3.960330] SETUP 80 06 0100 0000 0040
+[rawdev 3.961948] event RESET
+[rawdev 4.024153] event RESUME
+[rawdev 4.096296] SETUP 80 06 0100 0000 0012
+[rawdev 4.097528] SETUP 80 06 0f00 0000 0005
+[rawdev 4.097854] -> STALL BOS
+[rawdev 4.098211] SETUP 80 06 0f00 0000 0005
+[rawdev 4.098361] -> STALL BOS
+[rawdev 4.098760] SETUP 80 06 0f00 0000 0005
+[rawdev 4.098923] -> STALL BOS
+[rawdev 4.099317] SETUP 80 06 0600 0000 000a
+[rawdev 4.099566] -> STALL (unsupported desc)
+[rawdev 4.099998] SETUP 80 06 0600 0000 000a
+[rawdev 4.100291] -> STALL (unsupported desc)
+[rawdev 4.100813] SETUP 80 06 0600 0000 000a
+[rawdev 4.100958] -> STALL (unsupported desc)
+[rawdev 4.101377] SETUP 80 06 0200 0000 0009
+[rawdev 4.101667] SETUP 80 06 0200 0000 0022
+[rawdev 4.101947] SETUP 80 06 0300 0000 00ff
+[rawdev 4.102378] SETUP 80 06 0302 0409 00ff
+[rawdev 4.102800] SETUP 80 06 0301 0409 00ff
+[rawdev 4.103209] SETUP 80 06 0303 0409 00ff
+[rawdev 4.103728] SETUP 00 09 0001 0000 0000
+[rawdev 4.104579] SETUP 80 06 0303 0409 00ff
+[rawdev 4.105001] SETUP 21 0a 0000 0000 0000
+[rawdev 4.105423] SETUP 81 06 2200 0000 0032
+[rawdev 6.695077] SETUP 80 06 0f00 0000 0005
+[rawdev 6.695447] -> STALL BOS
+[rawdev 6.696132] SETUP 80 06 0a00 0000 0004
+[rawdev 6.696227] -> STALL (unsupported desc)
+Traceback (most recent call last):
+  File "/share/rawdev.py", line 81, in <module>
+    try: fcntl.ioctl(fd, EVENT_FETCH, ev)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

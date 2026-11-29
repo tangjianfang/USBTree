@@ -57,7 +57,7 @@ site/
 
 ## 代码视频
 
-`/videos/` 页面和嵌在正文里的讲解视频来自仓库根目录的 [`videos/`](../videos/README.md)（Manim 源码）。成品 `public/videos/<id>.{mp4,png,thumb.jpg,vtt}` 与 `manifest.json` **随仓库提交**，构建时原样发布，CI 不渲染视频。`prepare.mjs` 读取 `videos/videos.yaml`：把 `<video controls preload="none">` 插到 `pages` 所列正文的第一个二级标题之前，生成 `/videos/` 索引页（含字幕全文），首页显示缩略图卡片。改了场景源码就运行 `videos/render.sh <id>` 重新渲染并提交产物。
+`/videos/` 页面和嵌在正文里的讲解视频来自仓库根目录的 [`videos/`](../videos/README.md)（Manim 源码）。成品 `public/videos/<id>.{mp4,png,thumb.jpg,vtt}` 与 `manifest.json` **随仓库提交**，构建时原样发布，CI 不渲染视频。`prepare.mjs` 读取 `videos/videos.yaml`：把 `<video controls preload="none">` 插到 `pages` 所列正文的第一个二级标题之前，生成 `/videos/` 索引页（含字幕全文，读自 `.vtt`），首页显示缩略图卡片。视频带中文旁白，字幕烧录在画面里，所以播放器**不挂** `<track>`（避免 iOS Safari 双字幕）。改了场景源码就运行 `videos/render.sh <id>` 重新渲染并提交产物。
 
 ## 部署
 

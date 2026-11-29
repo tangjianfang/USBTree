@@ -17,10 +17,10 @@ LE Audio 是 SIG 基于 Core 5.2 引入的 **同步通道（Isochronous Channels
 ## 一、体系全景：规范分层
 
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph L1["Core 5.2: 同步通道"]
-        CIS["CIS/CIG<br/>Connected Isochronous Stream/Group（单播）"]
-        BIG["BIG/BIS<br/>Broadcast Isochronous Group/Stream（广播）"]
+        CIS["CIS/CIG<br/>Connected Isochronous<br/>Stream/Group（单播）"]
+        BIG["BIG/BIS<br/>Broadcast Isochronous<br/>Group/Stream（广播）"]
     end
     subgraph L2["流控层（服务）"]
         ASCS["ASCS<br/>Audio Stream Control Service"]
@@ -39,6 +39,14 @@ flowchart TB
     end
     L1 --> L2 --> BAP
     BAP --> CAP --> L4
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+    class TEL,VOL,MED,SET host
+    class ASCS,PACS,BASS os
+    class CIS,BIG state
+    class BAP,CAP note
 ```
 
 | 缩写 | 全称 | 职责 |
@@ -77,6 +85,7 @@ flowchart TB
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H1 as 主机 A
     participant C1 as 控制器 A
     participant C2 as 控制器 B
@@ -213,6 +222,7 @@ Auracast 是基于 BIG/BIS 的公共广播品牌化用例：一个发射源（�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant TX as 广播源
     participant RX as 接收端（耳机/助听器）
     TX->>RX: ADV_EXT_IND（含 SyncInfo → 指向周期广播）
@@ -221,7 +231,7 @@ sequenceDiagram
     TX->>RX: AUX_SYNC_IND（周期广播：BASE 列表 + BIGInfo）
     Note over RX: 解析 BASE（Broadcast Audio Endpoint）：<br/>呈现延迟、子组、BIS 索引、LC3 CSD
     RX->>TX: BIG Create Sync（凭 BIGInfo 时序）
-    TX->>RX: BIS 子事件（AUX 流数据，加密则需 Broadcast Code）
+    TX->>RX: BIS 子事件（AUX 流数据，<br/>加密则需 Broadcast Code）
     Note over RX: 解码播放（声道按 BIS 索引/位置对齐）
 ```
 
@@ -239,19 +249,20 @@ sequenceDiagram
 
 ```mermaid
 flowchart TB
+    %% size: large — 双模共存全貌
     subgraph PHONE["手机（双模）"]
         BR["BR/EDR 控制器"]
         LE["LE 控制器"]
         A2DP["A2DP Source<br/>AVRCP CT"]
         HFP["HFP AG"]
-        LA["LE Audio: ASCS/BAP Source + TBS + VCS"]
+        LA["LE Audio: ASCS/BAP<br/>Source + TBS + VCS"]
     end
     subgraph HS["双模耳机"]
         BR2["BR/EDR 控制器"]
         LE2["LE 控制器"]
         SNK["A2DP Sink<br/>AVRCP TG"]
         HF2["HFP HF"]
-        LSNK["BAP Sink: ASE(PACS/ASCS) + VCS + MICS"]
+        LSNK["BAP Sink: ASE<br/>(PACS/ASCS) + VCS + MICS"]
         SEL["策略层：按对端能力选路"]
     end
     A2DP -->|"ACL + AVDTP（SBC/aptX/LDAC）"| SNK
@@ -259,6 +270,10 @@ flowchart TB
     LA -->|"ACL + CIS（LC3 over ISO）"| LSNK
     SEL --- A2DP
     SEL --- LA
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class BR,LE,A2DP,HFP,LA host
+    class BR2,LE2,SNK,HF2,LSNK,SEL device
 ```
 
 并存策略：双模耳机同时具备 BR/EDR 与 LE 射频，按对端能力与信号质量选路——老旧手机走 A2DP+HFP，新手机可走 LE Audio（TMAP 兼容性更好、功耗更低、还顺带获得 Auracast 接收能力）。迁移期普遍"双栈都留"，互操作由各 Profile 独立保证。

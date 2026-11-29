@@ -29,12 +29,14 @@ HID（Human Interface Device，人机接口设备）是 USB 设备类(Class)中�
 HID 能"通吃"这些设备的根本原因是：**HID 不定义"设备是什么"，只定义"如何描述数据"**。这正是它在 USB 枚举体系中的位置——HID 属于接口级类定义，挂在接口描述符(Interface Descriptor)上：
 
 ```mermaid
-flowchart TD
+flowchart TB
     D["设备描述符 Device Descriptor"] --> C["配置描述符 Configuration Descriptor"]
     C --> I["接口描述符 Interface Descriptor<br/>bInterfaceClass = 0x03 (HID)"]
     I --> HD["HID 类描述符 (0x21)"]
     I --> EP["中断端点描述符"]
     HD -.->|"GET_DESCRIPTOR(0x22) 单独获取"| RD["报告描述符 Report Descriptor<br/>描述设备的数据格式"]
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class D,C,I,HD,EP,RD device
 ```
 
 主机看到 `bInterfaceClass=0x03` 后加载通用 HID 类驱动，再解析报告描述符即可知道"这个设备会上报什么格式的数据"，无需厂商驱动。
@@ -106,6 +108,7 @@ HID 不是一个文档，而是一个文档族。写 HID 描述符时必须区�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机
     participant D as 设备
     loop 每 10ms (bInterval)
