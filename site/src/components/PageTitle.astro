@@ -1,6 +1,7 @@
 ---
 // 页头：分枝 · 标题 · 元信息（难度/阅读时长/更新/核对/待核实/源文件）· 关系（前置阅读/规范出处/实验/概念）
 import LearnBar from './LearnBar.astro';
+import ReadAloud from './ReadAloud.astro';
 const { entry } = Astro.locals.starlightRoute;
 const d = entry.data as any;
 const LEVEL: Record<number, string> = { 1: '入门', 2: '基础', 3: '进阶', 4: '专家' };
@@ -44,5 +45,6 @@ const ext = (h: string) => /^https?:/.test(h);
     </dl>
   )}
   <LearnBar />
+  <ReadAloud />
 </header>
 )}

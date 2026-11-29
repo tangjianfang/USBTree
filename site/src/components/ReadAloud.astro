@@ -1,0 +1,221 @@
+---
+// 页面朗读：只在 site/src/data/tts.json（tools/gen_tts.py 生成）里有本页音频时渲染。
+// 音频是预先合成的 MP3（Azure 晓辰 HD），timing.json 给出每句的块序号、块内字符区间和起止秒，
+// 播放时按 currentTime 找到当前句 → 高亮 + 自动滚动；点击任意一句跳到该句。
+import manifest from '../data/tts.json';
+const d = (Astro.locals as any).starlightRoute?.entry?.data ?? {};
+const info: any = d.source ? (manifest as any)[d.source] : undefined;
+const mins = info ? Math.max(1, Math.round(info.duration / 60)) : 0;
+const voice = info ? String(info.voice).replace(/^zh-CN-/, '').replace(/:DragonHD.*$/, ' HD').replace(/Neural$/, '') : '';
+const VOICE_ZH: Record<string, string> = { 'Xiaochen HD': '晓辰 HD', Xiaochen: '晓辰', Xiaoxiao: '晓晓', Yunyang: '云扬' };
+---
+{info && (
+  <div class="ra" data-pagefind-ignore data-audio={`/audio/${info.slug}/audio.mp3`} data-timing={`/audio/${info.slug}/timing.json`} data-duration={info.duration}>
+    <button type="button" class="ra-start" aria-label="朗读本文">
+      <span class="ra-start-ic" aria-hidden="true">🔊</span>朗读本文
+      <span class="ra-start-meta">约 {mins} 分钟 · {VOICE_ZH[voice] ?? voice} · 逐句高亮</span>
+    </button>
+    <div class="ra-bar" role="region" aria-label="朗读播放器" hidden>
+      <div class="ra-now" aria-live="off"><span class="ra-now-t">准备中…</span></div>
+      <input class="ra-seek" type="range" min="0" max={info.duration} step="0.1" value="0" aria-label="播放进度" />
+      <div class="ra-ctl">
+        <button type="button" class="ra-b ra-prev" aria-label="上一句" title="上一句">⏮</button>
+        <button type="button" class="ra-b ra-play" aria-label="暂停" title="播放 / 暂停">❚❚</button>
+        <button type="button" class="ra-b ra-next" aria-label="下一句" title="下一句">⏭</button>
+        <button type="button" class="ra-b ra-rate" aria-label="语速 1 倍" title="语速">1×</button>
+        <span class="ra-prog"><span class="ra-idx">–</span><span class="ra-time">0:00 / {Math.floor(info.duration / 60)}:{String(Math.round(info.duration % 60)).padStart(2, '0')}</span></span>
+        <button type="button" class="ra-b ra-follow" aria-pressed="true" title="自动滚动到正在朗读的句子">⇣ 跟随</button>
+        <button type="button" class="ra-b ra-close" aria-label="关闭朗读" title="关闭">✕</button>
+      </div>
+    </div>
+  </div>
+)}
+<script>
+  // 分块规则与 tools/gen_tts.py 的 BLOCK / SKIP / STOP 保持一致（改一边必须改另一边）。
+  // 样板行（知识树位置/返回/上一叶下一叶/标签）与「相关节点」「参考来源」等导航小节由 gen_tts.py 的 BOILER_RE / NAV_HEADINGS 过滤，
+  // 不进 timing.json；这里只包裹 timing.json 列出的句子，所以这些行在网页上不会被高亮、也不可点读。
+  const CONTENT = '.sl-markdown-content';
+  const BLOCK = 'h2,h3,h4,h5,h6,p,li,dt,dd';
+  const SKIP = 'pre,table,figure,.expressive-code,.mermaid,.starlight-aside__title,script,style,svg,.footnotes,sup,.sr-only,button,[data-tts-skip]';
+  const STOP = 'p,ul,ol,li,dl,dt,dd,div,blockquote,aside,section,details,h1,h2,h3,h4,h5,h6';
+  const RATES = [0.75, 1, 1.25, 1.5];
+
+  type S = { a: number; z: number; t: string; k: string; b?: number; s?: number; e?: number; f?: number };
+  const host = document.querySelector<HTMLElement>('.ra');
+  if (host) setup(host);
+
+  function ownTextNodes(el: Element, out: Text[] = []): Text[] {
+    for (const ch of Array.from(el.childNodes)) {
+      if (ch.nodeType === 3) out.push(ch as Text);
+      else if (ch.nodeType === 1) {
+        const c = ch as Element;
+        if (c.matches(SKIP) || c.matches(STOP)) continue;
+        ownTextNodes(c, out);
+      }
+    }
+    return out;
+  }
+  function skipped(el: Element, root: Element) {
+    for (let p: Element | null = el; p && p !== root; p = p.parentElement) if (p.matches(SKIP)) return true;
+    return false;
+  }
+  // 把块内 [s,e) 字符区间包成 <span class="ra-s" data-i>；文本对不上时按原文查找，仍找不到就退回整块高亮
+  function wrap(el: Element, s: number, e: number, t: string, i: number): Element[] {
+    let nodes = ownTextNodes(el);
+    const full = nodes.map((n) => n.data).join('');
+    if (full.slice(s, e) !== t) {
+      const k = full.indexOf(t);
+      if (k < 0) { el.classList.add('ra-blk'); (el as HTMLElement).dataset.i = String(i); return [el]; }
+      s = k; e = k + t.length;
+    }
+    const out: Element[] = [];
+    let pos = 0;
+    for (const n of nodes) {
+      const len = n.data.length, a = Math.max(s, pos), b = Math.min(e, pos + len);
+      if (b > a) {
+        let mid = n;
+        if (a > pos) mid = mid.splitText(a - pos);
+        if (b < pos + len) mid.splitText(b - a);
+        const sp = document.createElement('span');
+        sp.className = 'ra-s'; sp.dataset.i = String(i);
+        mid.replaceWith(sp); sp.append(mid); out.push(sp);
+      }
+      pos += len;
+      if (pos >= e) break;
+    }
+    return out;
+  }
+  const fmt = (x: number) => { x = Math.max(0, Math.floor(x)); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; };
+
+  function setup(host: HTMLElement) {
+    const $ = <T extends Element>(q: string) => host.querySelector<T>(q)!;
+    const bar = $<HTMLElement>('.ra-bar'), play = $<HTMLButtonElement>('.ra-play'), rateB = $<HTMLButtonElement>('.ra-rate');
+    const seek = $<HTMLInputElement>('.ra-seek'), idxEl = $<HTMLElement>('.ra-idx'), timeEl = $<HTMLElement>('.ra-time');
+    const nowT = $<HTMLElement>('.ra-now-t'), follow = $<HTMLButtonElement>('.ra-follow');
+    const audio = new Audio();
+    audio.preload = 'none';
+    let S: S[] = [], els: Element[][] = [], cur = -1, ready = false, raf = 0, userScrollAt = 0, pendingSeek = -1;
+    let rate = Number(localStorage.getItem('ra:rate')) || 1; if (!RATES.includes(rate)) rate = 1;
+    let follows = localStorage.getItem('ra:follow') !== '0';
+    const applyRate = () => { audio.defaultPlaybackRate = rate; audio.playbackRate = rate; rateB.textContent = `${rate}×`; rateB.setAttribute('aria-label', `语速 ${rate} 倍`); };
+    const applyFollow = () => { follow.setAttribute('aria-pressed', String(follows)); };
+    applyRate(); applyFollow();
+
+    async function load() {
+      if (ready) return;
+      const T = await fetch(host.dataset.timing!).then((r) => r.json());
+      S = T.sentences;
+      const root = document.querySelector(CONTENT)!;
+      const blocks = Array.from(root.querySelectorAll(BLOCK)).filter((el) => !skipped(el, root));
+      const figs = Array.from(root.querySelectorAll('.mermaid'));
+      const h1 = document.querySelector('h1#_top');
+      els = S.map((x, i) => {
+        if (x.k === 'f') { const f = figs[x.f!]; return f ? [f.closest('.mz-wrap') ?? f] : []; }
+        const el = x.b === -1 ? h1 : blocks[x.b!];
+        return el ? wrap(el, x.s!, x.e!, x.t, i) : [];
+      });
+      ready = true;
+      document.documentElement.classList.add('ra-ready');
+      tick(true);
+    }
+    const find = (t: number) => { let lo = 0, hi = S.length - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (S[m].a <= t + 0.02) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+    function setCur(i: number) {
+      if (i === cur) return;
+      if (cur >= 0) els[cur]?.forEach((e) => e.classList.remove('ra-on'));
+      cur = i;
+      const list = els[i] ?? [];
+      list.forEach((e) => e.classList.add('ra-on'));
+      idxEl.textContent = `第 ${i + 1}/${S.length} 句`;
+      nowT.textContent = S[i].k === 'f' ? '（图）' : S[i].t;
+      if (follows && list[0] && Date.now() - userScrollAt > 4000) {
+        const r = list[0].getBoundingClientRect();
+        const top = 72, bottom = innerHeight - bar.offsetHeight - 16;
+        if (r.top < top || r.bottom > bottom) scrollTo({ top: scrollY + r.top - Math.max(top + 8, innerHeight * 0.3), behavior: 'smooth' });
+      }
+    }
+    function tick(once = false) {
+      const t = audio.currentTime;
+      if (ready && S.length) setCur(find(t));
+      seek.value = String(t);
+      timeEl.textContent = `${fmt(t)} / ${fmt(audio.duration || Number(host.dataset.duration))}`;
+      if (!once && !audio.paused) raf = requestAnimationFrame(() => tick());
+    }
+    function seekTo(t: number) {
+      if (audio.readyState >= 1) audio.currentTime = t; else pendingSeek = t;
+      tick(true);
+    }
+    const go = (i: number) => { i = Math.max(0, Math.min(S.length - 1, i)); seekTo(S[i].a); if (audio.paused) start(); };
+    function start() {
+      if (!audio.src) audio.src = host.dataset.audio!;
+      bar.hidden = false; document.documentElement.classList.add('ra-active');
+      const p = audio.play(); applyRate(); p?.catch(() => {});
+      load();
+    }
+    audio.addEventListener('loadedmetadata', () => { if (pendingSeek >= 0) { audio.currentTime = pendingSeek; pendingSeek = -1; } });
+    audio.addEventListener('play', () => { applyRate(); play.textContent = '❚❚'; play.setAttribute('aria-label', '暂停'); cancelAnimationFrame(raf); tick(); });
+    audio.addEventListener('pause', () => { play.textContent = '▶'; play.setAttribute('aria-label', '播放'); tick(true); });
+    audio.addEventListener('ended', () => { play.textContent = '↻'; play.setAttribute('aria-label', '从头播放'); });
+    audio.addEventListener('seeked', () => tick(true));
+    audio.addEventListener('waiting', () => { if (!ready) nowT.textContent = '加载中…'; });
+
+    $<HTMLButtonElement>('.ra-start').addEventListener('click', start);
+    play.addEventListener('click', () => (audio.paused ? (audio.ended && seekTo(0), start()) : audio.pause()));
+    $<HTMLButtonElement>('.ra-prev').addEventListener('click', () => { if (!ready) return; go(cur > 0 && audio.currentTime - S[cur].a < 1.2 ? cur - 1 : cur); });
+    $<HTMLButtonElement>('.ra-next').addEventListener('click', () => { if (ready) go(cur + 1); });
+    rateB.addEventListener('click', () => { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; localStorage.setItem('ra:rate', String(rate)); applyRate(); });
+    follow.addEventListener('click', () => { follows = !follows; localStorage.setItem('ra:follow', follows ? '1' : '0'); applyFollow(); if (follows) { userScrollAt = 0; const c = cur; cur = -1; if (c >= 0) setCur(c); } });
+    seek.addEventListener('input', () => seekTo(Number(seek.value)));
+    $<HTMLButtonElement>('.ra-close').addEventListener('click', () => {
+      audio.pause(); bar.hidden = true; document.documentElement.classList.remove('ra-active');
+      if (cur >= 0) els[cur]?.forEach((e) => e.classList.remove('ra-on')); cur = -1;
+    });
+    // 手动滚动后 4 秒内不自动滚动
+    for (const ev of ['wheel', 'touchmove']) addEventListener(ev, () => { userScrollAt = Date.now(); }, { passive: true });
+    // 点句跳转（链接照常跳转；有选中文字时不打断复制）
+    document.addEventListener('click', (ev) => {
+      if (!ready || bar.hidden) return;
+      const t = ev.target as Element;
+      if (t.closest('a,button,input')) return;
+      const s = t.closest<HTMLElement>('.ra-s,.ra-blk');
+      if (!s || String(getSelection() ?? '').length > 0) return;
+      userScrollAt = 0; go(Number(s.dataset.i));
+    });
+    // 锁屏 / 耳机线控（iPhone 控制中心）
+    if ('mediaSession' in navigator) {
+      const ms = navigator.mediaSession;
+      ms.metadata = new MediaMetadata({ title: document.querySelector('h1#_top')?.textContent ?? document.title, artist: 'USBTree 朗读', album: 'USBTree' });
+      ms.setActionHandler('play', () => start());
+      ms.setActionHandler('pause', () => audio.pause());
+      ms.setActionHandler('previoustrack', () => ready && go(cur - 1));
+      ms.setActionHandler('nexttrack', () => ready && go(cur + 1));
+      try { ms.setActionHandler('seekto', (d) => d.seekTime != null && seekTo(d.seekTime)); } catch {}
+    }
+  }
+</script>
+<style is:global>
+.ra { margin: .7rem 0 0; }
+.ra-start { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .15rem .5rem; min-height: 44px; padding: .4rem .9rem; border: 1px solid color-mix(in srgb, var(--sl-color-accent) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--sl-color-accent) 10%, var(--sl-color-bg)); color: var(--sl-color-text); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.ra-start:hover { border-color: var(--sl-color-accent); }
+.ra-start-meta { font-weight: 400; font-size: .78rem; color: var(--sl-color-gray-3); }
+.ra-start:focus-visible, .ra-b:focus-visible, .ra-seek:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
+.ra-bar { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(.6rem + env(safe-area-inset-bottom, 0px)); width: min(46rem, calc(100vw - 1rem)); box-sizing: border-box; padding: .5rem .7rem .55rem; border: 1px solid var(--sl-color-hairline); border-radius: 16px; background: color-mix(in srgb, var(--sl-color-bg) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
+.ra-bar[hidden] { display: none; }
+.ra-now { font-size: .8rem; color: var(--sl-color-gray-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 .15rem; }
+.ra-seek { width: 100%; margin: .3rem 0 .2rem; accent-color: var(--sl-color-accent); height: 22px; }
+.ra-ctl { display: flex; align-items: center; gap: .3rem; }
+.ra-b { min-width: 44px; min-height: 40px; padding: 0 .55rem; border: 1px solid var(--sl-color-gray-5); border-radius: 10px; background: var(--sl-color-bg); color: var(--sl-color-text); font: inherit; font-size: .95rem; cursor: pointer; touch-action: manipulation; }
+.ra-play { background: var(--sl-color-accent); border-color: var(--sl-color-accent); color: var(--sl-color-black); font-weight: 700; }
+:root[data-theme='light'] .ra-play { color: #fff; }
+.ra-rate { font-variant-numeric: tabular-nums; font-size: .85rem; min-width: 52px; }
+.ra-follow { font-size: .8rem; }
+.ra-follow[aria-pressed='false'] { opacity: .55; }
+.ra-prog { flex: 1; display: flex; flex-direction: column; align-items: flex-end; font-size: .74rem; line-height: 1.25; color: var(--sl-color-gray-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 30rem) { .ra-follow { display: none; } .ra-b { min-width: 40px; padding: 0 .4rem; } }
+html.ra-active body { padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px)); }
+/* 句子：激活后可点；当前句高亮 */
+html.ra-active.ra-ready .ra-s, html.ra-active.ra-ready .ra-blk { cursor: pointer; }
+html.ra-active.ra-ready .ra-s:hover { text-decoration: underline dotted color-mix(in srgb, var(--sl-color-accent) 60%, transparent); text-underline-offset: 3px; }
+.ra-s.ra-on, .ra-blk.ra-on { background: color-mix(in srgb, var(--sl-color-accent) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sl-color-accent) 22%, transparent); border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .15s; }
+.mermaid.ra-on, .mz-wrap.ra-on { outline: 3px solid color-mix(in srgb, var(--sl-color-accent) 55%, transparent); outline-offset: 4px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .ra-s.ra-on { transition: none; } }
+</style>

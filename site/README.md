@@ -59,6 +59,16 @@ site/
 
 `/videos/` 页面和嵌在正文里的讲解视频来自仓库根目录的 [`videos/`](../videos/README.md)（Manim 源码）。成品 `public/videos/<id>.{mp4,png,thumb.jpg,vtt}` 与 `manifest.json` **随仓库提交**，构建时原样发布，CI 不渲染视频。`prepare.mjs` 读取 `videos/videos.yaml`：把 `<video controls preload="none">` 插到 `pages` 所列正文的第一个二级标题之前，生成 `/videos/` 索引页（含字幕全文，读自 `.vtt`），首页显示缩略图卡片。视频带中文旁白，字幕烧录在画面里，所以播放器**不挂** `<track>`（避免 iOS Safari 双字幕）。改了场景源码就运行 `videos/render.sh <id>` 重新渲染并提交产物。
 
+## 页面朗读（试点）
+
+`tools/tts.yaml` 里列出的文章，页头会出现「🔊 朗读本文」按钮（`src/components/ReadAloud.astro`；`src/data/tts.json` 里没有本页就不渲染）。音频是预先合成的，不在浏览器里实时合成：
+
+1. `cd site && npm run build`，再在仓库根运行 `python3 tools/gen_tts.py --all`（或只写某个 slug）。文本从 `dist/` 里构建好的页面提取，所以和网页正文逐字一致；标题和正文段落、列表项会读，代码块、表格、视频不读，Mermaid 图只播报一句「这里有一张图，请看页面」。
+2. 每句单独调用 Azure 语音合成（声音在 `tools/tts.yaml` 的 `voice.name`，现为晓辰 Dragon HD；密钥在 `~/.azure-speech/env`，不入库），去掉首尾静音后按采样数拼接，句间加固定停顿。所以 `timing.json` 里每句的起止秒是拼接时精确算出来的，不是估算。逐句结果缓存在 `~/.cache/usbtree-tts/`，改一句只重合成那一句。
+3. 产物 `public/audio/<slug>/audio.mp3`（CBR 单声道，iPhone Safari 拖动进度条也准）和 `timing.json` **随仓库提交**，CI 不合成。
+
+播放时按 `currentTime` 二分查找当前句，给这句包上的 `<span class="ra-s">` 加高亮，并在它离开可视区时滚动过去（手动滚动后 4 秒内不抢滚动，可关「跟随」）。点任意一句跳到该句；语速 0.75/1/1.25/1.5；支持锁屏和耳机线控（Media Session）。分块规则（`BLOCK / SKIP / STOP` 三个选择器）在 `gen_tts.py` 与 `ReadAloud.astro` 各有一份，改一边必须改另一边。文章改过而没重新生成时，validate 第 14 项会提醒；页面照样能播，对不上原文的句子退回整段高亮。
+
 ## 部署
 
 `.github/workflows/site.yml`：PR 上构建 + 检查；`main` 上若配置了 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID` 就部署到 Pages 项目 `usbtree`。手动部署：
