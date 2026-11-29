@@ -65,10 +65,10 @@ User gesture + chooser + grant per origin; the permissions-policy feature name i
 ### 5. Sample code
 
 ```javascript
-// 示例：Web Serial 行协议读写（在 click 回调中调用）
-const port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x2e8a }] }); // 示例 VID
+// Example: Web Serial line-protocol read and write (call this from a click callback)
+const port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x2e8a }] }); // example VID
 await port.open({ baudRate: 115200 });
-await port.setSignals({ dataTerminalReady: true });   // 固件据此判断"已连接"
+await port.setSignals({ dataTerminalReady: true });   // the firmware treats this as "connected"
 
 const writer = port.writable.getWriter();
 await writer.write(new TextEncoder().encode('version\r\n'));
@@ -141,24 +141,24 @@ USB and BLE meet here: most Bluetooth controllers on a PC are USB Bluetooth cont
 ### 5. Sample code
 
 ```javascript
-// 示例：Web Bluetooth 连接厂商配置服务，写命令并订阅通知
-const SVC = '0000ff00-0000-1000-8000-00805f9b34fb';   // 示例：替换为你的 128 位厂商服务 UUID
+// Example: Web Bluetooth connects to a vendor configuration service, writes a command, and subscribes to notifications
+const SVC = '0000ff00-0000-1000-8000-00805f9b34fb';   // example: replace with your 128-bit vendor service UUID
 const CMD = '0000ff01-0000-1000-8000-00805f9b34fb';
 const EVT = '0000ff02-0000-1000-8000-00805f9b34fb';
 
 const device = await navigator.bluetooth.requestDevice({
   filters: [{ namePrefix: 'MyMouse' }],
-  optionalServices: [SVC],          // 不列出就无权访问
+  optionalServices: [SVC],          // if it is not listed, there is no permission to access it
 });
 const server = await device.gatt.connect();
 const svc = await server.getPrimaryService(SVC);
 const evt = await svc.getCharacteristic(EVT);
 await evt.startNotifications();
 evt.addEventListener('characteristicvaluechanged', e =>
-  console.log('通知', new Uint8Array(e.target.value.buffer)));
+  console.log('notification', new Uint8Array(e.target.value.buffer)));
 const cmd = await svc.getCharacteristic(CMD);
-await cmd.writeValueWithResponse(new Uint8Array([0x01, 0x20, 0x03])); // 示例命令
-device.addEventListener('gattserverdisconnected', () => console.log('断开'));
+await cmd.writeValueWithResponse(new Uint8Array([0x01, 0x20, 0x03])); // example command
+device.addEventListener('gattserverdisconnected', () => console.log('disconnected'));
 ```
 
 ## References

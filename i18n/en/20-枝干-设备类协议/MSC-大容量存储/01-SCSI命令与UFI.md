@@ -7,7 +7,7 @@ doc-path: 20-枝干-设备类协议/MSC-大容量存储/01-SCSI命令与UFI.md
 # SCSI Commands and UFI
 
 > 🌿 Knowledge-tree location: trunk → branch [device class] → sub-branch [MSC] → leaf
-> ⬆️ Parent: [00-MSC概述与BOT](00-MSC概述与BOT.md)
+> ⬆️ Parent: [00-MSC Overview and BOT](00-MSC概述与BOT.md)
 
 BOT only answers "how a command is carried." What the command itself is, is answered by this layer: a flash drive uses a reduced subset of **SCSI block commands (SBC)**. Inside CBWCB is a CDB (Command Descriptor Block), and **every multi-byte field is big-endian** — the opposite of the little-endian USB descriptors. That is the first pitfall for a beginner.
 
@@ -97,11 +97,11 @@ The UFI (USB Floppy Interface) specification is an ancestral cut-down of SBC. Th
 ## 4. BOT × SCSI: the packet flow of one complete sector read
 
 ```
-CBW(31B): READ(10), LBA=1000, 1 块, DataLen=512, 方向 IN
-  ↓ 批量 OUT
-设备解析 → 命中缓存/读闪存 → 端点 IN 送出 512B (可能 NAK 数轮)
-  ↓ 批量 IN
-CSW(13B): Tag 配对, Residue=0, Status=0x00
+CBW(31B): READ(10), LBA=1000, 1 block, DataLen=512, direction IN
+  ↓ bulk OUT
+Device parses → cache hit / flash read → endpoint IN sends 512B (may NAK for several rounds)
+  ↓ bulk IN
+CSW(13B): Tag paired, Residue=0, Status=0x00
 ```
 
 When looking at a capture, read the trace as the three-stage loop CBW → Data → CSW. After every CSW with Status=0x01, REQUEST SENSE must follow ([BOT main page](00-MSC概述与BOT.md), [capture methodology](../../70-枝干-调试测试与安全/01-协议分析仪与抓包.md)).
@@ -116,6 +116,6 @@ When looking at a capture, read the trace as the three-stage loop CBW → Data �
 
 ## Related nodes
 
-- Previous leaf: [00-MSC概述与BOT.md](00-MSC概述与BOT.md) · Specification-level tables: [02-SCSI操作码与Sense全表](02-SCSI操作码与Sense全表.md)
+- Previous leaf: [00-MSC概述与BOT.md](00-MSC概述与BOT.md) · Specification-level tables: [02-SCSI opcodes and Sense tables](02-SCSI操作码与Sense全表.md)
 - Trunk: [Packet format and transactions](../../10-树干-USB核心/05-包格式与事务.md)
 - Comparison: [PTP and MTP](../其他设备类/03-PTP与MTP.md) (why file-level access replaced block-level access)

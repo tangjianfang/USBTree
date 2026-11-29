@@ -33,7 +33,7 @@ Do not upload a pcapng to the model directly: it is binary, it is large, and mos
 | `usb.capdata` / `usbhid.data` | Payload data / HID report data |
 
 ```bash
-# 只导出出错的 URB 和全部控制传输，作为给模型的第一份材料
+# Export only the error URBs and every control transfer, as the first material given to the model
 tshark -r enum_fail.pcapng -Y 'usb.urb_status != 0 || usb.transfer_type == 2' \
   -T fields -E header=y -E separator=, \
   -e frame.number -e frame.time_relative -e usb.src -e usb.dst \
@@ -80,9 +80,9 @@ Deliberately **not provided**: sending a control transfer, writing an endpoint, 
 When this article was written, the three tools had been called through the SDK's in-memory `Client` under `mcp` 2.3.0, and the path guardrail had been verified (reading a file outside the directory raises).
 
 ```python
-"""usb_lab_server.py —— 只读 USB 实验台 MCP server（Linux，MCP Python SDK v2）。
-运行: uv run --with "mcp[cli]" mcp dev usb_lab_server.py   # 用 MCP Inspector 调试
-注意: stdio 传输下 stdout 是协议通道，调试输出只能写 stderr。
+"""usb_lab_server.py — read-only USB lab MCP server (Linux, MCP Python SDK v2).
+Run: uv run --with "mcp[cli]" mcp dev usb_lab_server.py   # debug with MCP Inspector
+Note: under the stdio transport, stdout is the protocol channel; debug output may be written only to stderr.
 """
 import pathlib
 import subprocess
@@ -91,9 +91,9 @@ import time
 from mcp.server import MCPServer
 from mcp.types import ToolAnnotations
 
-CAPTURE_DIR = pathlib.Path.home() / "usb-captures"   # 抓包只允许落在这里
-MAX_SECONDS = 30                                      # 单次抓包时长上限
-MAX_ROWS = 400                                        # 单次返回给模型的行数上限
+CAPTURE_DIR = pathlib.Path.home() / "usb-captures"   # captures may be written only here
+MAX_SECONDS = 30                                      # cap on one capture, in seconds
+MAX_ROWS = 400                                        # cap on rows returned to the model in one call
 FIELDS = ["frame.number", "frame.time_relative", "usb.src", "usb.dst",
           "usb.transfer_type", "usb.urb_type", "usb.urb_status",
           "usb.data_len", "usb.setup.bRequest"]
@@ -104,12 +104,12 @@ mcp = MCPServer("usb-lab")
 
 @mcp.tool(annotations=RO)
 def list_usb_devices() -> list[dict]:
-    """列出当前 USB 设备（读 sysfs，不发任何控制传输）。"""
+    """List the USB devices currently present (read sysfs; send no control transfer)."""
     out = []
     for d in sorted(pathlib.Path("/sys/bus/usb/devices").glob("*")):
         vid = d / "idVendor"
         if not vid.exists():
-            continue                      # 跳过接口节点（如 1-1:1.0）
+            continue                      # skip interface nodes (such as 1-1:1.0)
         rd = lambda n: (d / n).read_text().strip() if (d / n).exists() else ""
         out.append({"port": d.name, "vid": rd("idVendor"), "pid": rd("idProduct"),
                     "speed_mbps": rd("speed"), "bcdUSB": rd("version"),
@@ -119,9 +119,9 @@ def list_usb_devices() -> list[dict]:
 
 @mcp.tool(annotations=RO)
 def capture_usb(bus: int, seconds: int = 5) -> str:
-    """在 usbmon<bus> 上抓包 seconds 秒（≤30），返回 pcapng 路径。需要已 modprobe usbmon 且有权限。"""
+    """Capture on usbmon<bus> for `seconds` seconds (≤30) and return the pcapng path. usbmon must already be loaded with modprobe, and you need permission."""
     if not (0 <= bus <= 64):
-        raise ValueError("bus 超出范围")
+        raise ValueError("bus out of range")
     seconds = max(1, min(int(seconds), MAX_SECONDS))
     CAPTURE_DIR.mkdir(parents=True, exist_ok=True)
     path = CAPTURE_DIR / f"usbmon{bus}-{int(time.time())}.pcapng"
@@ -133,10 +133,10 @@ def capture_usb(bus: int, seconds: int = 5) -> str:
 
 @mcp.tool(annotations=RO)
 def summarize_capture(path: str, display_filter: str = "", max_rows: int = 200) -> str:
-    """把抓包导出为 CSV 行（字段固定），可加 Wireshark 显示过滤器，例如 usb.urb_status != 0。"""
+    """Export the capture as CSV rows (fixed fields). A Wireshark display filter may be added, for example usb.urb_status != 0."""
     p = pathlib.Path(path).resolve()
     if CAPTURE_DIR.resolve() not in p.parents:
-        raise ValueError("只能读取 CAPTURE_DIR 下的抓包文件")
+        raise ValueError("only capture files under CAPTURE_DIR may be read")
     cmd = ["tshark", "-r", str(p), "-T", "fields", "-E", "header=y", "-E", "separator=,"]
     if display_filter:
         cmd += ["-Y", display_filter]
@@ -145,20 +145,20 @@ def summarize_capture(path: str, display_filter: str = "", max_rows: int = 200) 
     rows = subprocess.run(cmd, check=True, capture_output=True, text=True,
                           timeout=60).stdout.splitlines()
     n = max(1, min(int(max_rows), MAX_ROWS))
-    tail = f"\n…（共 {len(rows) - 1} 行，已截断到 {n} 行）" if len(rows) > n + 1 else ""
+    tail = f"\n…({len(rows) - 1} rows in total, truncated to {n} rows)" if len(rows) > n + 1 else ""
     return "\n".join(rows[: n + 1]) + tail
 
 
 if __name__ == "__main__":
-    mcp.run()   # 无参数 = stdio 传输
+    mcp.run()   # no arguments = stdio transport
 ```
 
 How to use it:
 
 ```bash
-pip install "mcp[cli]"              # 需要 Python 3.11+；Wireshark/tshark 另装
-sudo modprobe usbmon                # 打开内核 usbmon
-mcp dev usb_lab_server.py           # 用 MCP Inspector 交互调试
+pip install "mcp[cli]"              # requires Python 3.11+; install Wireshark/tshark separately
+sudo modprobe usbmon                # load the kernel usbmon module
+mcp dev usb_lab_server.py           # interactive debugging with MCP Inspector
 ```
 
 A host (an IDE or a desktop assistant) usually registers a stdio server with a "launch command." A common form looks like the following; the exact key names follow each host's documentation:

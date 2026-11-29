@@ -19,8 +19,8 @@ Prerequisites: Python 3, curl, poppler-utils (`pdftotext`), unzip.
 
 ```bash
 cd /workspace/usb-specs
-python3 tools/fetch_all.py        # 按清单下载，校验官方域名并写 manifest.json / manifest.md
-bash tools/extract_text.sh        # 解压 ZIP，PDF 转文本到 text/
+python3 tools/fetch_all.py        # download from the list, check official domains, and write manifest.json / manifest.md
+bash tools/extract_text.sh        # unzip ZIPs and convert PDFs to text under text/
 grep -n "tSenderResponse" text/*PD_R3.3_V1.0_2026_10_16.pdf.txt
 ```
 

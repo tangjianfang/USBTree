@@ -68,7 +68,7 @@ The first-generation mechanism has three parts:
 1. **MS OS 1.0 string descriptor**: hung on string index **0xEE**, read automatically when the device is plugged into Windows:
 
 ```
-bLength=0x12  bDescriptorType=0x03(字符串)
+bLength=0x12  bDescriptorType=0x03 (string)
 qwSignature="MSFT100"(UTF-16LE: 4D 00 53 00 46 00 54 00 31 00 30 00 30 00)
 bMS_VendorCode=0x01   bPad=0x00
 ```
@@ -91,15 +91,15 @@ The two generations can be implemented at the same time (new systems read 2.0, o
 Typical contents of an MS OS 1.0 Extended Compat ID descriptor (a single-interface device bound to WinUSB):
 
 ```
-头:  28 00 00 00                    ; dwLength = 0x28(40)
+Header:  28 00 00 00                 ; dwLength = 0x28(40)
      00 01                          ; bcdVersion = 0x0100
      04 00                          ; wIndex = 0x0004 (Extended Compat ID)
-     01                             ; bCount = 1 个函数条目
-     00*7                           ; 保留
-条目: 00                             ; bFirstInterfaceNumber = 0
-     00                             ; 保留
+     01                             ; bCount = 1 function entry
+     00*7                           ; reserved
+Entry: 00                            ; bFirstInterfaceNumber = 0
+     00                             ; reserved
      57 49 4E 55 53 42 53 00        ; compatibleID = "WINUSB"
-     00*8                           ; subCompatibleID = 空
+     00*8                           ; subCompatibleID = empty
 ```
 
 The complete bytes of the 0xEE string descriptor (0x12 = 18 bytes in all):
@@ -107,7 +107,7 @@ The complete bytes of the 0xEE string descriptor (0x12 = 18 bytes in all):
 ```
 12 03 4D 00 53 00 46 00 54 00 31 00 30 00 30 00 01 00
 │  │  └─"MSFT100" UTF-16LE──────────────────────┘  │  └─bPad
-│  └─字符串描述符                                   └─bMS_VendorCode=0x01
+│  └─string descriptor                              └─bMS_VendorCode=0x01
 └─bLength
 ```
 
@@ -130,15 +130,15 @@ The host then sends a **GET_URL** request with that vendor code (`bmRequestType=
 ### 4.2 Host-side JavaScript API
 
 ```javascript
-// 必须在用户手势（点击等）中调用
+// Must be called from a user gesture (a click, and so on)
 const device = await navigator.usb.requestDevice({
   filters: [{ vendorId: 0x2e8a, productId: 0x000a }]
 });
 await device.open();
-await device.claimInterface(0);            // 类似 libusb 的 claim
-await device.transferOut(0x01, data);      // 批量 OUT
-const res = await device.transferIn(0x81, 64); // 批量 IN
-await device.controlTransferOut({          // 控制传输(厂商请求)
+await device.claimInterface(0);            // like libusb claim
+await device.transferOut(0x01, data);      // bulk OUT
+const res = await device.transferIn(0x81, 64); // bulk IN
+await device.controlTransferOut({          // control transfer (vendor request)
   requestType: 'vendor', recipient: 'interface',
   request: 0x01, value: 0x00, index: 0
 }, payload);

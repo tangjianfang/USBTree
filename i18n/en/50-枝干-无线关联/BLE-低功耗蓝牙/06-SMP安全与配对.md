@@ -102,8 +102,8 @@ Once the LTK is ready, LLCP finishes the job (at the level of field names; detai
 ```
 LL_ENC_REQ  (Rand + EDIV[legacy] + SKDm + IVm)
 LL_ENC_RSP  (SKDs + IVs)
-→ 双方组合 SKD=SKDm‖SKDs、IV=IVm‖IVs，以 LTK 派生会话密钥
-LL_START_ENC_REQ → LL_START_ENC_RSP（切换加密，之后所有包带 4 字节 MIC）
+→ both sides combine SKD=SKDm‖SKDs and IV=IVm‖IVs, and derive the session key from the LTK
+LL_START_ENC_REQ → LL_START_ENC_RSP (switch to encryption; every packet after that carries a 4-byte MIC)
 ```
 
 - Legacy: LTK → (mixed with SKD) → STK → session key; SC: the session key is derived from the LTK directly.

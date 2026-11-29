@@ -7,7 +7,7 @@ doc-path: 70-枝干-调试测试与安全/工具与分析仪/10-案例-枚举失
 # Case: Enumeration Failure and a bMaxPacketSize0 Mismatch
 
 > 🌿 Knowledge-tree location: trunk → branch [Debug, Test, and Security] → sub-branch [Tools and Analyzers] → leaf [case 10]
-> ⬆️ Parent: [00-工具与分析仪索引.md](00-工具与分析仪索引.md) · Concepts: [Enumeration Flow and Standard Requests](../../10-树干-USB核心/08-枚举流程与标准请求.md) · [Descriptors in Detail](../../10-树干-USB核心/07-描述符详解.md) · Handbook: [Enumeration-Failure Troubleshooting Handbook](../02-枚举失败排查手册.md) · Data: [09-实战抓包数据集](09-实战抓包数据集与复现实验室.md)
+> ⬆️ Parent: [00-工具与分析仪索引.md](00-工具与分析仪索引.md) · Concepts: [Enumeration Flow and Standard Requests](../../10-树干-USB核心/08-枚举流程与标准请求.md) · [Descriptors in Detail](../../10-树干-USB核心/07-描述符详解.md) · Handbook: [Enumeration-Failure Troubleshooting Handbook](../02-枚举失败排查手册.md) · Data: [09 Hands-on Capture Data Set and Reproduction Lab](09-实战抓包数据集与复现实验室.md)
 
 > 📌 **Data on this page**: the dmesg, usbmon, and Wireshark screenshots in §5 are all ✅ **measured** — reproduced on a real Linux 6.12 host stack with Raw Gadget, deliberately making the device "return only 8 bytes". The captures can be downloaded: [fault](../../site/public/data/ut-enum-short8-emsgsize.pcapng), [after the fix](../../site/public/data/ut-enum-ok-hid-mouse.pcapng), [variant bMaxPacketSize0=7](../../site/public/data/ut-enum-bmaxpacketsize0-7.pcapng). On-wire packet length (§5.6) is visible only to a hardware analyzer, and is shown with a 📦 Packetry real-hardware sample.
 
@@ -74,9 +74,9 @@ The same kind of problem on Windows: Device Manager shows "Unknown USB Device (D
 
 ```bash
 sudo modprobe usbmon
-lsusb -t                                   # 找到设备所在总线（本例 Bus 001）
-sudo dumpcap -i usbmon1 -w enum.pcapng &   # 先开抓，再插设备
-sudo cat /sys/kernel/debug/usb/usbmon/1u   # 文本接口：快速看一眼
+lsusb -t                                   # find the bus the device is on (Bus 001 in this example)
+sudo dumpcap -i usbmon1 -w enum.pcapng &   # start the capture first, then plug the device in
+sudo cat /sys/kernel/debug/usb/usbmon/1u   # text interface: a quick look
 ```
 
 Wireshark display filter: `usb.transfer_type == 0x02 && usb.device_address != 1` (control transfers only, drop the root hub). Note: on a real xHCI host, SET_ADDRESS is completed by the controller's Address Device command and usbmon does not see it. This experiment uses dummy_hcd, so `s 00 05` is visible.

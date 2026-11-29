@@ -12,7 +12,7 @@ This directory is **technical documentation for AI reference**: USBTree body tex
 | `01-` … `92-*.md` | 38 topics. Frontmatter contains `level`, `keywords`, `sources` (repository paths and GitHub URLs), `spec_refs`, `related`, `usbtree_commit` |
 | [llms-full.md](llms-full.md) | A single file concatenating the index and every topic in order, with topics separated by `<!-- file: … -->` |
 
-The body order of each topic is: Key Facts (hand-written, kept in `tools/ai-kb/topics.py`) → `原文：…` (cleaned from the matching USBTree page: navigation and emoji removed, in-site links rewritten as knowledge-base links or GitHub URLs, tables, code, and Mermaid kept).
+The body order of each topic is: Key Facts (hand-written, kept in `tools/ai-kb/topics.py`) → `Original: …` (cleaned from the matching USBTree page: navigation and emoji removed, in-site links rewritten as knowledge-base links or GitHub URLs, tables, code, and Mermaid kept).
 
 ## Rebuild
 

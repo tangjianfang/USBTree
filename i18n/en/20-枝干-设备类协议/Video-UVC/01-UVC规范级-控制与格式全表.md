@@ -250,4 +250,4 @@ The remaining payloads (DV 0x0C, MPEG2-TS 0x0A, Stream-Based 0x12, VP8 0x16) eac
 
 - Parent sub-branch: [00-UVC in Detail.md](00-UVC详解.md) (device model, Probe/Commit state machine, enumeration flow)
 - Source-text cache: [../../80-参考资料/README.md](../../80-参考资料/README.md) (UVC-1.5.zip contains the main spec + 8 Payload white papers)
-- Peer appendices: HID/UAC/CDC/MSC spec-level quick references are the `*规范级*` files of each sub-branch
+- Peer appendices: HID/UAC/CDC/MSC spec-level quick references are the `spec-level` files of each sub-branch

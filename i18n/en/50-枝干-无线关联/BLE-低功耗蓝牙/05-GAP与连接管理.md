@@ -66,11 +66,11 @@ This is the same mechanism behind "the phone reconnects to the band, an AirTag r
 ### 2.2 Byte-level address examples
 
 ```
-C0 56 34 12 9F D2   → 最高字节 0xC0 = 11xxxxxx → Random Static（0xC0/0xF0/0xFC...）
-F1 8A 3B 22 44 02   → 最高字节 0xF1 = 11...   → Random Static
-42 11 22 33 44 55   → 最高字节 0x42 = 01...   → RPA（Resolvable Private）
-08 77 66 55 44 33   → 最高字节 0x08 = 00...   → Non-resolvable Private
-AC:BC:32:80:00:01   → 以 0xAC 开头（OUI）      → Public（IEEE 分配）
+C0 56 34 12 9F D2   → most-significant byte 0xC0 = 11xxxxxx → Random Static (0xC0/0xF0/0xFC...)
+F1 8A 3B 22 44 02   → most-significant byte 0xF1 = 11...   → Random Static
+42 11 22 33 44 55   → most-significant byte 0x42 = 01...   → RPA (Resolvable Private)
+08 77 66 55 44 33   → most-significant byte 0x08 = 00...   → Non-resolvable Private
+AC:BC:32:80:00:01   → starts with 0xAC (OUI)               → Public (IEEE-assigned)
 ```
 
 (Addresses are little-endian on the air and in HCI, lowest byte first; the test looks only at the **top 2 bits of the highest byte**.)

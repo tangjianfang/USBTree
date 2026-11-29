@@ -7,7 +7,7 @@
 
 | Local file | Specification | Official source | Knowledge-tree mapping |
 |---|---|---|---|
-| USB2.0-Specification.zip | USB 2.0 Specification (the 2025-06-03 revision; the zip contains the PDF) | [usb.org document library](https://www.usb.org/documents?search=USB+2.0) | all of [10-树干](../10-树干-USB核心/01-概述与版本演进.md) |
+| USB2.0-Specification.zip | USB 2.0 Specification (the 2025-06-03 revision; the zip contains the PDF) | [usb.org document library](https://www.usb.org/documents?search=USB+2.0) | all of [10-trunk](../10-树干-USB核心/01-概述与版本演进.md) |
 | USB3.2-Specification-2018.zip | USB 3.2 Specification rev 1.0 (2018-09-12, including the historical merge of 3.0/3.1) | [usb.org](https://www.usb.org/sites/default/files/documents/usb_32_20180912.zip) | [High-speed evolution](../40-枝干-高速演进/01-USB3x与SuperSpeed.md), [Packet format and LTSSM](../40-枝干-高速演进/04-USB3x包格式与LTSSM.md) |
 | USB4-Specification-v2-2025-11.zip | USB4 Specification Version 2.0 (2025-11) | [usb.org document library](https://www.usb.org/documents) | [USB4 in depth](../40-枝干-高速演进/05-USB4深入-路由隧道与配置.md) |
 | USB-TypeC-Spec-2.5-2026.zip | USB Type-C Cable and Connector Release 2.5 (2026-03, **current latest**) | [usb.org](https://www.usb.org/sites/default/files/USB%20Type-C%202.5%20Release%20202603.zip) | [Type-C in detail](../30-枝干-接口与供电/02-USBType-C详解.md) |
@@ -15,8 +15,8 @@
 | USB-PD-3.3-V1.0.zip | USB Power Delivery **Rev 3.3 Ver 1.0** (2026-10-16, **current latest**; contains the Reorganization Guide, the previous R3.2 V1.2 edition, and the redline; added 2026-11) | [usb.org document library](https://www.usb.org/document-library/usb-power-delivery) | [PD protocol](../30-枝干-接口与供电/04-USBPD协议.md), [Timing-parameter tables §4](../90-附录/03-时序参数全表.md) |
 | UCSI-3.2.zip | UCSI Revision 3.2 (2026-09, **current latest**, including ECNs; added 2026-11) | [usb.org document library](https://www.usb.org/document-library/usb-type-cr-connector-system-software-interface-ucsi-specification) | same as the UCSI 3.1 row |
 | BC-1.2.zip | Battery Charging v1.2 (including the 2012-03-15 errata; added 2026-11) | [usb.org document library](https://www.usb.org/document-library/battery-charging-v12-spec-and-adopters-agreement) | [BC1.2 and proprietary fast charge](../30-枝干-接口与供电/03-BC1.2与专有快充.md) |
-| eUSB2-PHY-Supplement-1.2.zip | eUSB2 physical-layer supplement Rev 1.2 (added 2026-11) | [usb.org document library](https://www.usb.org/document-library/embedded-usb2-eusb2-physical-layer-supplement-usb-revision-20-specification-rev-12) | 10-树干 physical layer |
-| USB-Authentication-1.0-2019.zip | USB Type-C Authentication 1.0 (ECN/errata through 2019-01-07; added 2026-11) | [usb.org document library](https://www.usb.org/document-library/usb-authentication-specification-rev-10-ecn-and-errata-through-january-7-2019) | 70-枝干 security |
+| eUSB2-PHY-Supplement-1.2.zip | eUSB2 physical-layer supplement Rev 1.2 (added 2026-11) | [usb.org document library](https://www.usb.org/document-library/embedded-usb2-eusb2-physical-layer-supplement-usb-revision-20-specification-rev-12) | 10-trunk physical layer |
+| USB-Authentication-1.0-2019.zip | USB Type-C Authentication 1.0 (ECN/errata through 2019-01-07; added 2026-11) | [usb.org document library](https://www.usb.org/document-library/usb-authentication-specification-rev-10-ecn-and-errata-through-january-7-2019) | 70-branch security |
 | USB-TypeC-Spec-R2.0.pdf | Type-C Release 2.0 (2019-08, a readable single PDF, historical reference) | [usb.org](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf) | same as above |
 | UCSI-3.1.zip | USB Type-C Connector System Software Interface (UCSI) 3.1 | [usb.org](https://www.usb.org/sites/default/files/USB%20Type-C%20Connector%20System%20Software%20Interface%20UCSI%20Revision_3.1.zip) | [PD in depth](../30-枝干-接口与供电/07-USBPD深入-状态机与消息全表.md) (the OS-side interface) |
 | USB-PD-3.2-V1.2.zip | **USB Power Delivery Specification Rev 3.2 Ver 1.2** (public package `USB_PD_R3.2_V1.2_2.zip`, containing the historical R3.2 V1.1/R2.0 editions and the accompanying PDUSB specification — **EP-1 material unlocked**. The document library has a newer package as well; when changing editions, edit `tools/spec_fetch.sh` and recheck 30/08) | [usb.org direct link](https://www.usb.org/sites/default/files/USB_PD_R3.2_V1.2_2.zip) · [document library](https://www.usb.org/document-library/usb-power-delivery) | [PD in depth](../30-枝干-接口与供电/07-USBPD深入-状态机与消息全表.md), [PD message tables](../30-枝干-接口与供电/08-USBPD消息全表.md) |
@@ -106,9 +106,9 @@ Billboard, AV-1.0, AV-BDP, and PHDC are all cached. Direct links are in section 
 ## 6. How to update the cache
 
 ```bash
-# 按 tools/spec_fetch.sh 的清单重建全部可直链的缓存（假 PDF/ZIP 会被拒绝并删除）
+# Rebuild every directly linked cache entry from the tools/spec_fetch.sh list (fake PDFs/ZIPs are rejected and deleted)
 bash tools/spec_fetch.sh
-# 只拉某一份，例如 USB4
+# Fetch only one, for example USB4
 bash tools/spec_fetch.sh USB4
 ```
 

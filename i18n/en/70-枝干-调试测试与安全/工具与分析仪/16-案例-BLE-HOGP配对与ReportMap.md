@@ -62,9 +62,9 @@ A new dual-mode keyboard firmware added a vendor configuration report matching t
 ### 5.3 Capture setup
 
 ```bash
-sudo btmon -w hogp.btsnoop            # 先开始记录
-bluetoothctl                          # remove <addr> 后重新 pair/connect，复现完整流程
-# 嗅探：Wireshark 选 nRF Sniffer 接口，在广播阶段选定目标设备，再让主机发起连接
+sudo btmon -w hogp.btsnoop            # start recording first
+bluetoothctl                          # remove <addr>, then pair/connect again to reproduce the full flow
+# Sniff: in Wireshark select the nRF Sniffer interface, pick the target during advertising, then have the host start the connection
 ```
 
 ### 5.4 Annotated capture
@@ -79,7 +79,7 @@ bluetoothctl                          # remove <addr> 后重新 pair/connect，�
 < ACL  ATT: Read Blob Request (0x0c)      Handle: 0x001c  Offset: 246
 > ACL  ATT: Read Blob Response (0x0d)     len 246
 < ACL  ATT: Read Blob Request (0x0c)      Handle: 0x001c  Offset: 492
-> ACL  ATT: Read Blob Response (0x0d)     len 20                  ← 总计 512，短响应 → 读结束
+> ACL  ATT: Read Blob Response (0x0d)     len 20                  ← 512 in total; short response → read ends
 ```
 
 ```text
@@ -95,8 +95,8 @@ hid-generic 0005:1209:0001.0007: probe with driver hid-generic failed with error
 ```text
 No.  Time      Info
  41  0.000000  CONNECT_IND
- 57  0.211     LL_ENC_REQ / LL_ENC_RSP / LL_START_ENC_REQ    → 之后 ATT 为加密 PDU（未提供 LTK 时不可解）
-...  无 LL_TERMINATE_IND，连接一直保持                         → 空口正常，问题在内容
+ 57  0.211     LL_ENC_REQ / LL_ENC_RSP / LL_START_ENC_REQ    → ATT after this is encrypted PDUs (undecryptable without the LTK)
+...  no LL_TERMINATE_IND; the connection stays up               → the air is fine; the problem is the content
 ```
 
 ### 5.5 Root cause

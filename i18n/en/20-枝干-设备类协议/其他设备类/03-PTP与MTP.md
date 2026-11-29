@@ -173,16 +173,16 @@ The host opens a session (SessionID=1):
 
 ```
 0C 00 00 00  01 00  02 10  01 00 00 00
-│  总长12    │类型1  │操作码   │TransactionID=1
-│           │操作容器 │0x1002  │
+│  total length 12 │ type 1 │ opcode │ TransactionID=1
+│                  │ operation container │ 0x1002 │
 ```
 
 The device responds with success:
 
 ```
 0C 00 00 00  03 00  01 20  01 00 00 00
-│           │类型3   │响应码   │同事务号
-│           │响应容器 │0x2001=OK│
+│           │ type 3 │ response code │ same transaction ID
+│           │ response container │ 0x2001=OK │
 ```
 
 ## 12. Practical points

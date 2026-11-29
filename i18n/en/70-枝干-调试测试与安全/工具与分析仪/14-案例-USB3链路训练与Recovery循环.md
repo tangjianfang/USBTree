@@ -92,7 +92,7 @@ t(s)   LinkErrCnt
 60      41
 120    118
 240    502
-290    -- 端口断开 --
+290    -- port disconnect --
 ```
 
 > 🧪 **Example** (LTSSM view, constructed for teaching; times are relative)
@@ -100,21 +100,21 @@ t(s)   LinkErrCnt
 ```text
 Time          Dir  Event
 0.000 000     ↓    HP Seq=12  (DPH+DPP 1024B)
-0.000 000     ↑    LBAD                          ← 设备收到的包头 CRC 错：重传，不计 Link Error
-0.000 001     ↓    LRTY + HP Seq=12              ← 重传成功
+0.000 000     ↑    LBAD                          ← device received a header CRC error: retransmit; does not count as a Link Error
+0.000 001     ↓    LRTY + HP Seq=12              ← retransmit succeeded
 …
 4.212 330     ↓    HP Seq=7
-4.212 333     —    (PENDING_HP_TIMER 超时，无 LGOOD_7)
+4.212 333     —    (PENDING_HP_TIMER timed out; no LGOOD_7)
 4.212 334     ↑↓   U0 → Recovery                 ← Link Error Count +1
 4.212 336     ↑↓   Recovery.Active   TS1 ×N
 4.212 351     ↑↓   Recovery.Configuration TS2 ×N
-4.212 358     ↑↓   Recovery.Idle → U0             ← 一次正常 Recovery，约 24 µs
+4.212 358     ↑↓   Recovery.Idle → U0             ← one normal Recovery, about 24 µs
 …
 290.104 220   ↑↓   U0 → Recovery
-290.104 222   ↑↓   Recovery.Active  （设备 TS1 识别失败）
+290.104 222   ↑↓   Recovery.Active  (device failed to recognize TS1)
 290.116 222   ↑↓   tRecoveryActiveTimeout 12 ms → eSS.Inactive   ✗
 290.180 000   ↓    Warm Reset (LFPS)
-290.540 ...   ↑↓   Polling.LFPS 超时 360 ms → 端口放弃 SS
+290.540 ...   ↑↓   Polling.LFPS timed out at 360 ms → port gives up on SS
 ```
 
 **Reading**: the first 290 s are an accumulation of "error → Recovery → successful recovery" (each one on the order of tens of µs, eating throughput). In the last Recovery the device cannot reliably recognize even TS1, the substate times out into eSS.Inactive, training also fails after Warm Reset, and the host finally sees the device only on the USB 2.0 port.

@@ -78,23 +78,23 @@ usb 1-2: reset high-speed USB device number 6 using xhci_hcd
 
 ```text
 S Bi:1:006:1 -115 512 <
-C Bi:1:006:1 -71 0                 ← 第三次总线错误后才报出
+C Bi:1:006:1 -71 0                 ← reported only after the third bus error
 ```
 
 > 🧪 **Example** (analyzer statistics, constructed for teaching; one upgrade, about 4 MB)
 
 ```text
-方向          事务数      CRC16 错   位填充错   超时   主机重试成功   最终失败
-设备→主机 IN   8,412       57         5          0      59             1
-主机→设备 OUT    211        0         0          0       0             0
+Direction        Transactions   CRC16 err   Bit-stuff err   Timeout   Host retry OK   Final fail
+Device→host IN    8,412          57          5               0         59              1
+Host→device OUT     211           0          0               0          0              0
 ```
 
 > 🧪 **Example** (the transaction sequence of one failure)
 
 ```text
-IN  EP1  DATA0 512B  CRC16 ✗        ← 主机丢弃，不 ACK
-IN  EP1  DATA0 512B  CRC16 ✗        ← 重试 1
-IN  EP1  DATA0 512B  bit-stuff ✗    ← 重试 2，CErr 用尽 → USB Transaction Error → -EPROTO
+IN  EP1  DATA0 512B  CRC16 ✗        ← host discards it and does not ACK
+IN  EP1  DATA0 512B  CRC16 ✗        ← retry 1
+IN  EP1  DATA0 512B  bit-stuff ✗    ← retry 2; CErr exhausted → USB Transaction Error → -EPROTO
 ```
 
 **Reading**: errors appear only in the device→host direction, and 98 % are hidden by retries. Software sees only the 1 that finally failed.
@@ -142,7 +142,7 @@ Statistics of [packetry-analyzer-test-bad-cable.pcap](../../site/public/data/pac
 tshark -r packetry-analyzer-test-bad-cable.pcap -T fields -e usbll.pid | sort | uniq -c | sort -rn
 #  14590 0xa5 (SOF)   36 0xd2 (ACK)   22 0x4b (DATA1)   18 0x69 (IN)   14 0xc3 (DATA0)   10 0x2d (SETUP)   8 0xe1 (OUT)
 tshark -r packetry-analyzer-test-bad-cable.pcap -Y 'usbll.crc16.wrong' -T fields -e frame.number -e frame.len -e _ws.expert.message
-#  14562 316 Wrong CRC [should be 0x1242]   14581 514 ...   14600 159 ...   …共 8 个
+#  14562 316 Wrong CRC [should be 0x1242]   14581 514 ...   14600 159 ...   … 8 in total
 ```
 
 All 8 CRC16 errors are DATA packets inside IN transactions to device 1 endpoint 1 (once every 2 ms). The lengths are 316, 514, 159, 506, 61, … bytes, jumping between long and short (the normal data-packet length of the same endpoint ought to be stable), which means the **packet boundary the analyzer saw may itself already be damaged**. But about 9 µs after every bad DATA there is an **ACK**: the version the host received has a correct CRC, and only **the copy the analyzer saw** is bad. The sample name `analyzer-test-bad-cable` also indicates that this is a test scenario of the analyzer itself (the judgment is to be verified).

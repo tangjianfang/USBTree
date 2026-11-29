@@ -50,20 +50,20 @@ Key conditions:
 ### 3.1 BOS (two platform capabilities, 57 bytes in total)
 
 ```text
-示例：BOS 描述符
+Example: BOS descriptor
 05 0F 39 00 02                         ; bLength=5, BOS, wTotalLength=0x0039, bNumDeviceCaps=2
 
-; WebUSB Platform Capability（24 字节，WebUSB 规范 §4.1）
+; WebUSB Platform Capability (24 bytes, WebUSB specification §4.1)
 18 10 05 00                            ; bLength=24, DEVICE CAPABILITY, PLATFORM, bReserved
-38 B6 08 34 A9 09 A0 47 8B FD A0 76 88 15 B6 65   ; UUID {3408B638-09A9-47A0-8BFD-A0768815B665}（GUID 小端字节序）
+38 B6 08 34 A9 09 A0 47 8B FD A0 76 88 15 B6 65   ; UUID {3408B638-09A9-47A0-8BFD-A0768815B665} (GUID little-endian byte order)
 00 01                                  ; bcdVersion = 0x0100
 01                                     ; bVendorCode = 0x01
-01                                     ; iLandingPage = 1（0 表示无落地页）
+01                                     ; iLandingPage = 1 (0 means no landing page)
 
-; Microsoft OS 2.0 Platform Capability（28 字节）
+; Microsoft OS 2.0 Platform Capability (28 bytes)
 1C 10 05 00                            ; bLength=28, DEVICE CAPABILITY, PLATFORM, bReserved
 DF 60 DD D8 89 45 C7 4C 9C D2 65 9D 9E 64 8A 9F   ; UUID {D8DD60DF-4589-4CC7-9CD2-659D9E648A9F}
-00 00 03 06                            ; dwWindowsVersion = 0x06030000（Windows 8.1）
+00 00 03 06                            ; dwWindowsVersion = 0x06030000 (Windows 8.1)
 A2 00                                  ; wMSOSDescriptorSetTotalLength = 0x00A2 (162)
 02                                     ; bMS_VendorCode = 0x02
 00                                     ; bAltEnumCode = 0
@@ -72,16 +72,16 @@ A2 00                                  ; wMSOSDescriptorSetTotalLength = 0x00A2 
 ### 3.2 MS OS 2.0 descriptor set (single function, non-composite device, 162 bytes)
 
 ```text
-示例：MS OS 2.0 描述符集
-0A 00 00 00 00 00 03 06 A2 00          ; 集合头: wLength=10, MS_OS_20_SET_HEADER_DESCRIPTOR(0x00), Win8.1, wTotalLength=162
-14 00 03 00 57 49 4E 55 53 42 00 00    ; 兼容 ID: wLength=20, MS_OS_20_FEATURE_COMPATBLE_ID(0x03), "WINUSB\0\0"
-00 00 00 00 00 00 00 00                ;          SubCompatibleID 全 0
-84 00 04 00 07 00 2A 00                ; 注册表属性: wLength=132, MS_OS_20_FEATURE_REG_PROPERTY(0x04),
+Example: MS OS 2.0 descriptor set
+0A 00 00 00 00 00 03 06 A2 00          ; set header: wLength=10, MS_OS_20_SET_HEADER_DESCRIPTOR(0x00), Win8.1, wTotalLength=162
+14 00 03 00 57 49 4E 55 53 42 00 00    ; compatible ID: wLength=20, MS_OS_20_FEATURE_COMPATBLE_ID(0x03), "WINUSB\0\0"
+00 00 00 00 00 00 00 00                ;          SubCompatibleID all zeros
+84 00 04 00 07 00 2A 00                ; registry property: wLength=132, MS_OS_20_FEATURE_REG_PROPERTY(0x04),
                                        ;   wPropertyDataType=7 (REG_MULTI_SZ), wPropertyNameLength=42
 44 00 65 00 76 00 69 00 63 00 65 00 49 00 6E 00 74 00 65 00 72 00
 66 00 61 00 63 00 65 00 47 00 55 00 49 00 44 00 73 00 00 00   ; L"DeviceInterfaceGUIDs\0"
 50 00                                  ; wPropertyDataLength = 80
-; L"{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}\0\0"（38 字符 + 2 个结束符 = 40 个 UTF-16 = 80 字节，GUID 自行生成）
+; L"{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}\0\0" (38 characters + 2 terminators = 40 UTF-16 code units = 80 bytes; generate the GUID yourself)
 ```
 
 For a composite device, insert a **configuration subset header** (`MS_OS_20_SUBSET_HEADER_CONFIGURATION`, 0x01) and a **function subset header** (`MS_OS_20_SUBSET_HEADER_FUNCTION`, 0x02, with `bFirstInterface` pointing at the vendor interface) after the set header, and put the compatible ID and the registry property inside the function subset. The TinyUSB `webusb_serial` example (CDC + vendor interface) uses exactly this layout, with a total length of 0xB2.
@@ -89,25 +89,25 @@ For a composite device, insert a **configuration subset header** (`MS_OS_20_SUBS
 ### 3.3 URL descriptor
 
 ```text
-示例：URL 描述符（WebUSB 规范 §4.3.1）
+Example: URL descriptor (WebUSB specification §4.3.1)
 13 03 01 65 78 61 6D 70 6C 65 2E 63 6F 6D 2F 63 66 67 2F
-│  │  │  └─ "example.com/cfg/"（UTF-8，不含方案前缀）
-│  │  └─ bScheme: 0x00=http://  0x01=https://  0xFF=URL 字段即完整 URL
+│  │  │  └─ "example.com/cfg/" (UTF-8, without the scheme prefix)
+│  │  └─ bScheme: 0x00=http://  0x01=https://  0xFF=the URL field is the complete URL
 │  └─ bDescriptorType = WEBUSB_URL (3)
-└─ bLength = 3 + URL 字节数
+└─ bLength = 3 + URL byte count
 ```
 
 ## 4. Firmware callback (TinyUSB style, example)
 
 ```c
-/* 示例：处理 WebUSB GET_URL 与 MS OS 2.0 描述符集请求（基于 TinyUSB device API） */
+/* Example: handle WebUSB GET_URL and the MS OS 2.0 descriptor-set request (based on the TinyUSB device API) */
 #include "tusb.h"
 
 enum { VENDOR_REQUEST_WEBUSB = 0x01, VENDOR_REQUEST_MICROSOFT = 0x02 };
-#define WEBUSB_REQUEST_GET_URL      2   /* WebUSB 规范: GET_URL */
+#define WEBUSB_REQUEST_GET_URL      2   /* WebUSB specification: GET_URL */
 #define MS_OS_20_DESCRIPTOR_INDEX   7
 
-extern uint8_t const desc_ms_os_20[];   /* 3.2 节的 162 字节 */
+extern uint8_t const desc_ms_os_20[];   /* the 162 bytes from section 3.2 */
 static const tusb_desc_webusb_url_t desc_url = {
   .bLength = 3 + sizeof("example.com/cfg/") - 1,
   .bDescriptorType = 3,                 /* WEBUSB_URL */
@@ -123,7 +123,7 @@ bool tud_vendor_control_xfer_cb(uint8_t rhport, uint8_t stage, tusb_control_requ
     case VENDOR_REQUEST_WEBUSB:
       if (req->wIndex == WEBUSB_REQUEST_GET_URL && req->wValue == 1)
         return tud_control_xfer(rhport, req, (void *)(uintptr_t)&desc_url, desc_url.bLength);
-      return false;                     /* 其他索引 → STALL */
+      return false;                     /* any other index → STALL */
     case VENDOR_REQUEST_MICROSOFT:
       if (req->wIndex == MS_OS_20_DESCRIPTOR_INDEX) {
         uint16_t total; memcpy(&total, desc_ms_os_20 + 8, 2);
@@ -139,7 +139,7 @@ bool tud_vendor_control_xfer_cb(uint8_t rhport, uint8_t stage, tusb_control_requ
 The equivalent Linux gadget configuration (configfs, example):
 
 ```bash
-# 示例：Linux 6.3+ gadget 启用 WebUSB 落地页；os_desc 提供 MS OS 1.0 风格的 OS String
+# Example: a Linux 6.3+ gadget enables the WebUSB landing page; os_desc supplies the MS OS 1.0-style OS String
 G=/sys/kernel/config/usb_gadget/g1
 echo 0x0210 > $G/bcdUSB
 echo 1      > $G/webusb/use

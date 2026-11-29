@@ -7,7 +7,7 @@ doc-path: 20-枝干-设备类协议/CDC-通信设备类/02-网络子类ECM-NCM-R
 # Network Subclasses: ECM, NCM, and RNDIS
 
 > 🌿 Knowledge-tree location: trunk → branch [device class] → sub-branch [CDC] → leaf
-> ⬆️ Parent: [00-CDC概述](00-CDC概述.md)
+> ⬆️ Parent: [00-CDC Overview](00-CDC概述.md)
 
 <!-- overview -->
 **Structure of this article (mind map)**
@@ -49,10 +49,10 @@ The core idea: **pack N Ethernet frames into one NTB (NCM Transfer Block) and se
 Skeleton of an NTB (16-bit NTB, NTB-16):
 
 ```
-| NHHeader (12B): "NCMH" 签名 0x484D434E, wHeaderLength,
-|                 wSequence, wBlockLength(整块长度), wNdpIndex |
-| 以太网帧 1 | 帧 2 | ... | 帧 N |
-| NDP (网络数据指针): "NCDP"? → 项数组: wDatagramIndex(偏移), wDatagramLen |
+| NHHeader (12B): "NCMH" signature 0x484D434E, wHeaderLength,
+|                 wSequence, wBlockLength (whole-block length), wNdpIndex |
+| Ethernet frame 1 | frame 2 | ... | frame N |
+| NDP (network datagram pointer): "NCDP"? → entry array: wDatagramIndex (offset), wDatagramLen |
 ```
 
 - Device and host exchange NTBs; `GET_NTB_PARAMETERS` (0x86) negotiates the maximum block length, NDP alignment, and similar parameters;
@@ -89,6 +89,6 @@ Remote NDIS is a proprietary protocol Microsoft defined before CDC-ECM matured (
 
 ## Related nodes
 
-- Parent: [00-CDC概述](00-CDC概述.md) · Sibling: [01-虚拟串口ACM](01-虚拟串口ACM.md)
+- Parent: [00-CDC Overview](00-CDC概述.md) · Sibling: [01-Virtual Serial Port ACM](01-虚拟串口ACM.md)
 - Trunk: [Packet format and transactions](../../10-树干-USB核心/05-包格式与事务.md) (where the "overhead" comes from)
 - Neighbor: [MSC and BOT](../MSC-大容量存储/00-MSC概述与BOT.md) (the same design: bulk endpoints carrying a large flow)

@@ -7,7 +7,7 @@ doc-path: 20-枝干-设备类协议/CDC-通信设备类/00-CDC概述.md
 # CDC Overview
 
 > 🌿 Knowledge-tree location: trunk → branch [device class] → sub-branch [CDC] → leaf
-> ⬆️ Parent: [00-设备类索引](../00-设备类索引.md) · Trunk foundation: [Descriptors in detail](../../10-树干-USB核心/07-描述符详解.md)
+> ⬆️ Parent: [00-Device Class Index](../00-设备类索引.md) · Trunk foundation: [Descriptors in detail](../../10-树干-USB核心/07-描述符详解.md)
 
 ## 1. What CDC is
 
@@ -70,9 +70,9 @@ The parsing rule matches standard descriptors: bLength + bDescriptorType(0x24) +
 | Subclass | Model | Location in this library |
 |---|---|---|
 | 0x01 | Direct Line Control (legacy modem) | — |
-| 0x02 | **ACM** Abstract Control Model (virtual serial port) | [01-虚拟串口ACM](01-虚拟串口ACM.md) |
+| 0x02 | **ACM** Abstract Control Model (virtual serial port) | [01-Virtual Serial Port ACM](01-虚拟串口ACM.md) |
 | 0x03 | Telephone control | — |
-| 0x06 | **ECM** Ethernet Control Model | [02-网络子类](02-网络子类ECM-NCM-RNDIS.md) |
+| 0x06 | **ECM** Ethernet Control Model | [02-Network subclasses](02-网络子类ECM-NCM-RNDIS.md) |
 | 0x08 | WHCM Wireless Handset Control | — |
 | 0x09 | Device Management | 4G module management channel |
 | 0x0B | OBEX | — |
@@ -96,7 +96,7 @@ ACM protocol field: 0x01 = AT commands (V.250), 0x02 = GSM 07.07 AT, 0x00/0xFF =
 **Device → host** uses notifications (Notification, on the interrupt IN endpoint):
 
 ```
-| bmRequestType=0xA1 | bNotification | wValue | wIndex(接口) | wLength | 数据 |
+| bmRequestType=0xA1 | bNotification | wValue | wIndex (interface) | wLength | data |
 ```
 
 Common notifications: SERIAL_STATE (0x20, DCD/DSR/RI/break status bitmap), RESPONSE_AVAILABLE (0x01), NETWORK_CONNECTION (0x00), CONNECTION_SPEED_CHANGE (0x2A). A notification is a **hardware event mechanism** — without it, the host would not know that the far-end state changed.
@@ -109,6 +109,6 @@ Common notifications: SERIAL_STATE (0x20, DCD/DSR/RI/break status bitmap), RESPO
 
 ## Related nodes
 
-- Within the sub-branch: [01-虚拟串口ACM.md](01-虚拟串口ACM.md) · [02-网络子类ECM-NCM-RNDIS.md](02-网络子类ECM-NCM-RNDIS.md) · [03-CDC规范级-请求与通知全表](03-CDC规范级-请求与通知全表.md)
+- Within the sub-branch: [01-虚拟串口ACM.md](01-虚拟串口ACM.md) · [02-网络子类ECM-NCM-RNDIS.md](02-网络子类ECM-NCM-RNDIS.md) · [03-CDC specification-level request and notification tables](03-CDC规范级-请求与通知全表.md)
 - Trunk: [Enumeration and standard requests](../../10-树干-USB核心/08-枚举流程与标准请求.md)
 - Neighbor: [HID across transports](../HID-人机接口设备/10-HID跨传输I2C与BLE.md) (the same idea: a logical protocol running on USB)

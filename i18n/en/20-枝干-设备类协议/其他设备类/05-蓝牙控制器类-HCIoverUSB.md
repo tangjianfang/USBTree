@@ -89,15 +89,15 @@ The internal format of an HCI packet (command header 3 bytes = Opcode 2 bytes + 
 The interface descriptors of an old dongle (such as a CSR8510 design) usually look like this (values follow the physical device; these are common values):
 
 ```
-接口 0:
+Interface 0:
   bInterfaceClass=0xE0, SubClass=0x01, Protocol=0x01, bNumEndpoints=3
-  EP 0x81  中断 IN   bInterval=1        ← HCI 事件
-  EP 0x02  批量 OUT  wMaxPacketSize=64   ← ACL（主机→控制器）
-  EP 0x82  批量 IN   wMaxPacketSize=64   ← ACL（控制器→主机）
-接口 1（多个备用设置）:
-  bAlternateSetting=0: 0 端点（无语音时省带宽）
-  bAlternateSetting=1: EP 0x03 等时 OUT / EP 0x83 等时 IN, wMaxPacketSize=9~49 等 ← SCO
-  bAlternateSetting=2..5: 等时包尺寸逐步加大（支持多条 SCO 同时活动）
+  EP 0x81  interrupt IN   bInterval=1        ← HCI events
+  EP 0x02  bulk OUT       wMaxPacketSize=64   ← ACL (host → controller)
+  EP 0x82  bulk IN        wMaxPacketSize=64   ← ACL (controller → host)
+Interface 1 (several alternate settings):
+  bAlternateSetting=0: 0 endpoints (saves bandwidth when there is no voice)
+  bAlternateSetting=1: EP 0x03 isochronous OUT / EP 0x83 isochronous IN, wMaxPacketSize=9–49, and so on ← SCO
+  bAlternateSetting=2..5: isochronous packet size grows step by step (several SCO links active at once)
 ```
 
 When the host establishes an SCO connection it switches voice bandwidth on demand with `SetInterface(interface 1, alt=N)` — that is the point of an isochronous interface carrying alternate settings.

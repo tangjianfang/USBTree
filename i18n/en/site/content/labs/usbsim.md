@@ -53,9 +53,9 @@ flowchart LR
 
 ```bash
 cd usb-labs
-python simulator/examples/run_enumeration.py     # 枚举一台虚拟 HID 复合设备并轮询报告
-python simulator/examples/run_pd_negotiation.py  # Source/Sink 协商 9V 合同
-python simulator/tests/test_sim.py               # 全部自测
+python simulator/examples/run_enumeration.py     # enumerate one virtual HID composite device and poll reports
+python simulator/examples/run_pd_negotiation.py  # Source/Sink negotiate a 9 V contract
+python simulator/tests/test_sim.py               # all self-tests
 ```
 
 This re-run: the enumeration example assigned the device address 5 and read VID `0x1234` / PID `0x0002` (the same as [Lab1](page:labs/lab1-hid-composite)), and recorded 3124 bus events over the whole run.

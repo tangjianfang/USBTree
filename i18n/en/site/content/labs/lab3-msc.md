@@ -51,10 +51,10 @@ sequenceDiagram
 
 ```bash
 cd labs/lab3-msc/firmware
-# Flash RAM 盘（默认，不需要卡）
+# Flash RAM disk (the default; no card needed)
 cmake -S . -B build -DPICO_SDK_PATH=~/pico-sdk -DPICO_BOARD=pico
 cmake --build build -j
-# SPI TF 卡真盘
+# SPI TF card as a real disk
 cmake -S . -B build-sd -DPICO_SDK_PATH=~/pico-sdk -DPICO_BOARD=pico -DMSC_USE_SD_CARD=1
 cmake --build build-sd -j
 ```

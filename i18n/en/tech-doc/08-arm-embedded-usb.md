@@ -95,7 +95,7 @@ DWC3 dual role + a Type-C connector (every field name comes from the official bi
 ```dts
 usb@a600000 {
     compatible = "snps,dwc3";
-    dr_mode = "otg";            /* host | peripheral | otg(默认) */
+    dr_mode = "otg";            /* host | peripheral | otg (default) */
     usb-role-switch;
     role-switch-default-mode = "peripheral";
     maximum-speed = "super-speed";

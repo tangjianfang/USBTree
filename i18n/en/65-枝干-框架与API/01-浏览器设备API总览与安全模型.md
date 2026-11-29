@@ -137,8 +137,8 @@ Chrome enterprise policy can pre-authorize devices for a given URL and skip the 
 ## 7. Practical code sample (example: feature detection and the common grant flow)
 
 ```html
-<!-- 示例：四个 API 的特性检测 + 用户手势内请求设备 -->
-<button id="pick">连接设备</button>
+<!-- Example: feature detection for the four APIs, plus requesting a device inside a user gesture -->
+<button id="pick">Connect a device</button>
 <script type="module">
 const support = {
   usb: 'usb' in navigator,
@@ -146,23 +146,23 @@ const support = {
   serial: 'serial' in navigator,
   bluetooth: 'bluetooth' in navigator,
 };
-console.log('API 支持情况', support);
+console.log('API support', support);
 
-// 页面加载时：只能拿"之前授权过"的设备，不会弹窗
+// On page load: only devices "granted earlier" can be obtained; no dialog appears
 const known = support.hid ? await navigator.hid.getDevices() : [];
-console.log('已授权 HID 设备', known.map(d => d.productName));
+console.log('granted HID devices', known.map(d => d.productName));
 
 document.getElementById('pick').addEventListener('click', async () => {
-  // 必须在点击处理函数里调用（transient activation）
+  // Must be called inside the click handler (transient activation)
   const [dev] = await navigator.hid.requestDevice({
-    filters: [{ usagePage: 0xff00 }],   // 只列出含厂商自定义集合的设备
+    filters: [{ usagePage: 0xff00 }],   // list only devices that contain a vendor-defined collection
   });
-  if (!dev) return;                      // 用户取消
+  if (!dev) return;                      // the user cancelled
   await dev.open();
-  console.log('已打开', dev.productName, dev.collections);
+  console.log('opened', dev.productName, dev.collections);
 });
 
-navigator.hid?.addEventListener('disconnect', e => console.log('拔出', e.device.productName));
+navigator.hid?.addEventListener('disconnect', e => console.log('unplugged', e.device.productName));
 </script>
 ```
 

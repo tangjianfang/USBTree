@@ -103,14 +103,14 @@ echo <VID> > idVendor; echo <PID> > idProduct
 mkdir strings/0x409 configs/c.1 functions/ncm.usb0
 echo 120 > configs/c.1/MaxPower
 ln -s functions/ncm.usb0 configs/c.1
-echo <udc name> > UDC      # <udc name> 取自 /sys/class/udc/*
-echo "" > UDC              # 解绑
+echo <udc name> > UDC      # <udc name> is taken from /sys/class/udc/*
+echo "" > UDC              # unbind
 ```
 
 A failing call: a FunctionFS gadget is not registered until every function filesystem is mounted and descriptors have been written to each `ep0`.
 
 ```text
-mount -t functionfs hid /dev/ffs-hid   # 未写 ep0 描述符 -> gadget 不注册
+mount -t functionfs hid /dev/ffs-hid   # ep0 descriptors not written -> the gadget is not registered
 ```
 
 ## Items to be confirmed

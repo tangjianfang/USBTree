@@ -50,8 +50,8 @@ Format: the first 2 bytes are the **big-endian length** (including the length by
 ```
 00 37 "MFG:HEWLETT-PACKARD;MDL:DESKJET 990C;CMD:MLC,PCL,PML;"
 │ │
-│ └─字符串53字节 + 2字节长度 = 55 = 0x37
-└─大端长度高字节
+│ └─string 53 bytes + 2-byte length = 55 = 0x37
+└─big-endian length high byte
 ```
 
 Common keys:
@@ -96,21 +96,21 @@ Because it is a straight pass-through, any program that can "speak" these langua
 After enumeration the host identifies the device first, then pours in data:
 
 ```
-① GET_DEVICE_ID（控制读取）
-   请求: A1 00  00 00  00 00  09 04  FF 00
-         │请求   │wValue │wIndex │wLength
-         │0x00   │配置0/接口0 │LangID │255字节
-   响应: 00 37 "MFG:EPSON;MDL:TM-T20III;CMD:ESC/POS;CLS:PRINTER;"
+① GET_DEVICE_ID (control read)
+   Request: A1 00  00 00  00 00  09 04  FF 00
+            │ request │ wValue │ wIndex │ wLength
+            │ 0x00    │ config 0/interface 0 │ LangID │ 255 bytes
+   Response: 00 37 "MFG:EPSON;MDL:TM-T20III;CMD:ESC/POS;CLS:PRINTER;"
 
 ② GET_PORT_STATUS
-   请求: A1 01  00 00  00 00  00 00  01 00   → 响应: 18（选中+无错+有纸）
+   Request: A1 01  00 00  00 00  00 00  01 00   → response: 18 (selected + no error + paper present)
 
-③ 打印数据（批量 OUT，直接是 ESC/POS 指令流）
-   1B 40          ; ESC @ 初始化
-   1D 68 50       ; GS h 80   (条码高度)
-   1B 61 01       ; ESC a 1   (居中)
-   "Hello USB" 0A ; 文本 + 换行
-   1D 56 42 00    ; GS V 66 0 (切纸)
+③ Print data (bulk OUT; the bytes are the ESC/POS command stream itself)
+   1B 40          ; ESC @ initialize
+   1D 68 50       ; GS h 80   (barcode height)
+   1B 61 01       ; ESC a 1   (center)
+   "Hello USB" 0A ; text + newline
+   1D 56 42 00    ; GS V 66 0 (cut paper)
 ```
 
 ## 6. Host side: CUPS and usb:// addressing

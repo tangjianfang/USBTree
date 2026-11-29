@@ -64,20 +64,20 @@ The `kb_rag.py` below uses only the Python standard library: it reads the number
 
 ```python
 #!/usr/bin/env python3
-"""kb_rag.py —— 用本地 Ollama 给 USBTree 的 ai-kb/ 与 tech-doc/ 建检索索引并回答问题（仅标准库）。
-用法（在 USBTree 仓库根目录）:
-  python3 kb_rag.py index                    # 切块 + 向量化，写 kb_index.json
-  python3 kb_rag.py ask "HS 中断端点 bInterval 上限是多少？"
-环境变量: OLLAMA=http://127.0.0.1:11434  EMBED_MODEL=<嵌入模型>  CHAT_MODEL=<对话模型>
+"""kb_rag.py — with a local Ollama, build a retrieval index for USBTree's ai-kb/ and tech-doc/ and answer questions (standard library only).
+Usage (from the USBTree repository root):
+  python3 kb_rag.py index                    # chunk and embed, and write kb_index.json
+  python3 kb_rag.py ask "What is the upper bound of bInterval for an HS interrupt endpoint?"
+Environment variables: OLLAMA=http://127.0.0.1:11434  EMBED_MODEL=<embedding model>  CHAT_MODEL=<chat model>
 """
 import json, math, os, pathlib, re, sys, urllib.request
 
 OLLAMA = os.environ.get("OLLAMA", "http://127.0.0.1:11434")
-EMBED_MODEL = os.environ.get("EMBED_MODEL", "embeddinggemma")  # Ollama 文档示例中的嵌入模型
-CHAT_MODEL = os.environ.get("CHAT_MODEL", "")          # 必填：你在 Ollama 里拉取的对话模型名
+EMBED_MODEL = os.environ.get("EMBED_MODEL", "embeddinggemma")  # the embedding model used in the Ollama documentation example
+CHAT_MODEL = os.environ.get("CHAT_MODEL", "")          # required: the name of the chat model you pulled in Ollama
 SOURCES = ["ai-kb/[0-9]*.md", "tech-doc/[0-9]*.md"]
 INDEX = pathlib.Path("kb_index.json")
-MAX_CHARS = 2400          # 单块上限；表格尽量整块保留
+MAX_CHARS = 2400          # cap on one chunk; keep a table in one chunk when you can
 
 
 def post(path, payload):
@@ -101,7 +101,7 @@ def chunks(path):
             mm = re.search(rf"^{key}:\s*(.+)$", m.group(1), re.M)
             if mm:
                 meta[key] = mm.group(1).strip().strip('"')
-    for sec in re.split(r"\n(?=## )", body):           # 按二级标题切
+    for sec in re.split(r"\n(?=## )", body):           # split on second-level headings
         head = sec.strip().splitlines()[0] if sec.strip() else ""
         for i in range(0, len(sec), MAX_CHARS):
             piece = sec[i:i + MAX_CHARS].strip()
@@ -130,22 +130,22 @@ def search(q, k=6):
     return sorted(items, key=lambda it: cos(qv, it["vec"]), reverse=True)[:k]
 
 
-SYSTEM = ("你是 USB/BLE 协议助手。只依据提供的资料回答。每个数字、字段值、时序参数后面用 [n] 标注资料编号，"
-          "并写出资料里给出的规范章节/表号。资料没有覆盖的内容写『资料未覆盖，需查规范原文』，不得推测。"
-          "资料之间冲突时以官方规范原文 > Key Facts > 正文 的顺序取舍，并指出冲突。")
+SYSTEM = ("You are a USB/BLE protocol assistant. Answer only from the material provided. After every number, field value, and timing parameter, mark the material number with [n], "
+          "and write the specification section or table number given in the material. Where the material does not cover it, write 'not covered by the material; check the specification text', and do not guess. "
+          "When the material conflicts, prefer official specification text > Key Facts > body text, and point out the conflict.")
 
 
 def cmd_ask(q):
     if not CHAT_MODEL:
-        sys.exit("请先设置 CHAT_MODEL 环境变量")
+        sys.exit("set the CHAT_MODEL environment variable first")
     hits = search(q)
     ctx = "\n\n".join(f"[{i + 1}] {h['file']} · {h['section']} · spec_refs={h['meta'].get('spec_refs', '-')}\n{h['text']}"
                       for i, h in enumerate(hits))
     r = post("/api/chat", {"model": CHAT_MODEL, "stream": False, "messages": [
         {"role": "system", "content": SYSTEM},
-        {"role": "user", "content": f"资料：\n{ctx}\n\n问题：{q}"}]})
+        {"role": "user", "content": f"Material:\n{ctx}\n\nQuestion: {q}"}]})
     print(r["message"]["content"])
-    print("\n— 资料来源 —")
+    print("\n— sources —")
     for i, h in enumerate(hits):
         print(f"[{i + 1}] {h['file']} · {h['section']}")
 
@@ -161,9 +161,9 @@ if __name__ == "__main__":
 
 ```bash
 cd USBTree
-export EMBED_MODEL=embeddinggemma CHAT_MODEL=<你本地的对话模型>
+export EMBED_MODEL=embeddinggemma CHAT_MODEL=<your local chat model>
 python3 kb_rag.py index
-python3 kb_rag.py ask "高速中断端点 bInterval 的取值范围和最长周期？"
+python3 kb_rag.py ask "What is the value range of bInterval for a high-speed interrupt endpoint, and what is the longest period?"
 ```
 
 **[Experience]** To let the specification text itself take part in retrieval: first download the specifications with `bash tools/spec_fetch.sh`, then extract the text with `tools/spec_extract.sh` (see [80-参考资料](../80-参考资料/README.md)), and add the extracted text directory to `SOURCES`. A specification-text chunk should name the specification and the revision in its metadata.
@@ -181,7 +181,7 @@ A typical local work loop:
 |---|---|---|
 | Plug in a new sample, enumeration is abnormal | `usb-lab.list_usb_devices` / `capture_usb` | Device list, capture file |
 | Export error URBs and control transfers | `usb-lab.summarize_capture` | CSV |
-| Look up the relevant specification clauses | `search_usb_kb("GET_DESCRIPTOR 超时 EP0")` | Material chunks with sources |
+| Look up the relevant specification clauses | `search_usb_kb("GET_DESCRIPTOR timeout EP0")` | Material chunks with sources |
 | Generate hypotheses and the next step | Local chat model + T4 | Hypotheses + evidence frame numbers |
 | Check | A new session + T2 | A list of supported / unsupported claims |
 

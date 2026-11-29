@@ -121,7 +121,7 @@ sequenceDiagram
     participant D as Sink (power consumer)
     S->>C: Rp pull-ups on CC1/CC2
     C->>S: The orientation-side CC connects through the cable to Rd
-    S->>S: Detect the Rd divider → debounce (100–200 ms)
+    S->>S: Detect the Rd divider → debounce (≈100–200 ms)
     S->>D: VBUS powered at 5 V
     Note over D: Sink reads the CC voltage and infers the Rp tier<br/>(default / 1.5 A / 3.0 A)
     D->>D: Decide the current it may draw from the tier

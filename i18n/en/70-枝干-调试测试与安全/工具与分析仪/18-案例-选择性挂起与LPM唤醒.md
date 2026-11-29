@@ -79,7 +79,7 @@ In this view, this case measures three stretches: 3 ms of bus idle → Suspend; 
 ```bash
 echo auto > /sys/bus/usb/devices/1-4/power/control
 echo 2000 > /sys/bus/usb/devices/1-4/power/autosuspend_delay_ms
-cat /sys/bus/usb/devices/1-4/power/wakeup        # 应为 enabled
+cat /sys/bus/usb/devices/1-4/power/wakeup        # should be enabled
 ```
 
 Analyzer: do not filter bus events. Trigger = Resume (initiated by the device). Record digital inputs (GPIO) at the same time.
@@ -89,16 +89,16 @@ Analyzer: do not filter bus events. Trigger = Resume (initiated by the device). 
 > 🧪 **Example** (bus events + transactions, constructed for teaching; time is relative to the key press)
 
 ```text
-Time        Event / Transaction                    注释
--2.100 s    Suspend（总线空闲 > 3 ms）
- 0.000 ms   DIN0 ↑ 扫描检测到按键 A
- 0.020 ms   DIN1 ↑ 报告写入 EP1 缓冲               ← 报告已准备好
- 5.000 ms   Resume K（device）  2.0 ms             TWTRSM 5 ms 后发起，TDRSMUP 2.0 ms ✓
- 7.000 ms   Resume K（host）   20.4 ms             TDRSMDN ≥ 20 ms ✓
-27.400 ms   EOP → SOF 恢复
-27.402 ms   DIN2 ↑ 固件"恢复"回调                   ← 回调里执行了 EP 缓冲 flush
-37.600 ms   IN EP1 → NAK                           TRSMRCY 10 ms 后第一次轮询
-45.900 ms   IN EP1 → DATA 'B'                      第二个键
+Time        Event / Transaction                    Notes
+-2.100 s    Suspend (bus idle > 3 ms)
+ 0.000 ms   DIN0 ↑ scan detected key A
+ 0.020 ms   DIN1 ↑ report written to the EP1 buffer               ← report is ready
+ 5.000 ms   Resume K (device)  2.0 ms             started after TWTRSM 5 ms; TDRSMUP 2.0 ms ✓
+ 7.000 ms   Resume K (host)   20.4 ms             TDRSMDN ≥ 20 ms ✓
+27.400 ms   EOP → SOF restored
+27.402 ms   DIN2 ↑ firmware "resume" callback                   ← the callback flushed the EP buffer
+37.600 ms   IN EP1 → NAK                           first poll after TRSMRCY 10 ms
+45.900 ms   IN EP1 → DATA 'B'                      second key
 ```
 
 ### 5.5 Root cause

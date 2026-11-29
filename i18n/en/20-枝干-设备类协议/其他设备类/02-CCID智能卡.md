@@ -115,7 +115,7 @@ The host powers on slot 0 (automatic voltage), command 1 (bSeq=0x01):
 
 ```
 62 00 00 00 00  00  01  00 00
-│  └─dwLength=0─┘ │   │  └─消息专属(RFU/供电选择)
+│  └─dwLength=0─┘ │   │  └─message-specific (RFU/voltage selection)
 │                 │   └─bSeq=01
 │                 └─bSlot=0
 └─IccPowerOn
@@ -127,8 +127,8 @@ The reader returns the ATR (example; the actual ATR varies by card):
 80 0D 00 00 00  00  01  00  3B F8 13 00 00 ...
 │ └─dwLength=13─┘ │   │   │  └─abData: ATR
 │                 │   │   └─bError
-│                 │   └─bStatus: 0x00=成功+卡激活
-│                 └─bSeq(回带01)
+│                 │   └─bStatus: 0x00=success + card active
+│                 └─bSeq (echoes 01)
 └─DataBlock
 ```
 

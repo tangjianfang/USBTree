@@ -50,14 +50,14 @@ A complete audio function (bundled by an IAD):
 
 ```
 IAD
-├── 接口0: 音频控制 AC (0x01/0x01/0x00)
-│   ├── 类特定 AC 头 + 实体图描述符
-│   └── (可选) 中断 IN 端点: 音量变化/静音状态主动上报
-├── 接口1: 音频流 AS (0x01/0x02/0x00)
-│   ├── Alt0: 零带宽(无端点) ← 挂起/停流用
-│   ├── Alt1: 48kHz/16bit 立体声 + 同步端点
-│   └── Alt2: 96kHz/24bit ...（带宽换挡）
-└── (可选) 同步反馈端点: 挂在 AS 接口上
+├── Interface 0: Audio Control AC (0x01/0x01/0x00)
+│   ├── Class-specific AC header + entity-graph descriptors
+│   └── (optional) interrupt IN endpoint: volume-change/mute status reported by the device
+├── Interface 1: Audio Streaming AS (0x01/0x02/0x00)
+│   ├── Alt0: zero bandwidth (no endpoints) ← used to suspend/stop the stream
+│   ├── Alt1: 48 kHz/16-bit stereo + isochronous endpoint
+│   └── Alt2: 96 kHz/24-bit ... (bandwidth step)
+└── (optional) synchronization feedback endpoint: attached to the AS interface
 ```
 
 Three key points:

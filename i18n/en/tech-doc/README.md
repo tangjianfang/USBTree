@@ -46,7 +46,7 @@ From the repository root:
 
 ```bash
 git clone https://github.com/tangjianfang/tech-doc.git
-export TECH_DOC_SKILL="$PWD/../tech-doc"   # 或 ~/.claude/skills/tech-doc
+export TECH_DOC_SKILL="$PWD/../tech-doc"   # or ~/.claude/skills/tech-doc
 export USB_OS_KB=/path/to/os-kb            # 01-linux.md … 06-cross-platform-comparison.md
 bash tech-doc/build/all.sh
 ```

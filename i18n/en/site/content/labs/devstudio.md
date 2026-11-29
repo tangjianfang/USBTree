@@ -52,14 +52,14 @@ The four channels (HID, serial, WinUSB, MSC) share the `IChannel` contract in [c
 ## Build and run
 
 ```powershell
-# 方式 A：VS2022 打开 USBTestStudio.sln（v143），Release | x64
-# 方式 B：CMake
+# Method A: open USBTestStudio.sln in VS2022 (v143), Release | x64
+# Method B: CMake
 cd apps\win\USBTestStudio
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
-USBTestStudio.exe                                  # DevStudio 工作站
-USBTestStudio.exe --console                        # 工程师通信控制台
-USBTestStudio.exe --plan plan.json --dut-sn SN0001 --auto   # 产线：跑完自动退出并返回退出码
+USBTestStudio.exe                                  # DevStudio workstation
+USBTestStudio.exe --console                        # engineer communication console
+USBTestStudio.exe --plan plan.json --dut-sn SN0001 --auto   # production line: exit automatically when finished and return the exit code
 ```
 
 CMake also produces several `*_selftest` self-test targets (channel, discovery, descriptors, parse, session, engine, trace, virtual device, workstation shell, and others), and CI runs them one by one.

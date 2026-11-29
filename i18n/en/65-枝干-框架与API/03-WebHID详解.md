@@ -27,17 +27,17 @@ WebHID lets a web page talk to a HID device in units of **reports**: receive inp
 navigator.hid
   getDevices() → Promise<sequence<HIDDevice>>
   requestDevice({ filters: [HIDDeviceFilter], exclusionFilters?: [HIDDeviceFilter] })
-  事件: connect / disconnect  (HIDConnectionEvent.device)
+  events: connect / disconnect  (HIDConnectionEvent.device)
 
 HIDDeviceFilter { vendorId, productId, usagePage, usage }
 
 HIDDevice
   opened, vendorId, productId, productName, collections
   open() / close() / forget()
-  sendReport(reportId, data)                // 输出报告
-  sendFeatureReport(reportId, data)         // 特性报告 SET
-  receiveFeatureReport(reportId) → DataView // 特性报告 GET
-  事件: inputreport  (HIDInputReportEvent { device, reportId, data: DataView })
+  sendReport(reportId, data)                // output report
+  sendFeatureReport(reportId, data)         // feature report SET
+  receiveFeatureReport(reportId) → DataView // feature report GET
+  events: inputreport  (HIDInputReportEvent { device, reportId, data: DataView })
 ```
 
 ## 2. Architecture and implementation
@@ -119,18 +119,18 @@ Compared with native libraries (details in [article 12, case 5](12-实战案例-
 ## 7. Practical code sample
 
 ```javascript
-// 示例：WebHID 打开厂商配置集合，读写特性报告，监听输入报告
-// 假设固件在 Usage Page 0xFF00 / Usage 0x01 的顶层集合中定义了 Report ID 0x05 的 64 字节特性报告
+// Example: WebHID opens a vendor configuration collection, reads and writes a feature report, and listens for input reports
+// Assume the firmware defines a 64-byte feature report with Report ID 0x05 in the top-level collection at Usage Page 0xFF00 / Usage 0x01
 const VENDOR_PAGE = 0xff00;
 
-export async function connect() {                      // 在 click 回调中调用
+export async function connect() {                      // call this from a click callback
   const [device] = await navigator.hid.requestDevice({
-    filters: [{ vendorId: 0x1532, usagePage: VENDOR_PAGE }], // 示例 VID
+    filters: [{ vendorId: 0x1532, usagePage: VENDOR_PAGE }], // example VID
   });
-  if (!device) throw new Error('用户取消');
+  if (!device) throw new Error('user cancelled');
   if (!device.opened) await device.open();
 
-  // 从 collections 里确认特性报告存在，避免硬编码报告 ID
+  // confirm from collections that the feature report exists, instead of hardcoding the report ID
   const cfg = device.collections.find(c => c.usagePage === VENDOR_PAGE);
   console.log('feature report ids =', cfg.featureReports.map(r => r.reportId));
 
@@ -143,11 +143,11 @@ export async function connect() {                      // 在 click 回调中调
 export async function getFeature(device, reportId) {
   const view = await device.receiveFeatureReport(reportId);
   let bytes = new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
-  if (bytes[0] === reportId) bytes = bytes.subarray(1);  // 规范: 首字节可能是报告 ID
+  if (bytes[0] === reportId) bytes = bytes.subarray(1);  // specification: the first byte may be the report ID
   return bytes;
 }
 
-export async function setFeature(device, reportId, payload /* Uint8Array, 不含报告 ID */) {
+export async function setFeature(device, reportId, payload /* Uint8Array, not including the report ID */) {
   await device.sendFeatureReport(reportId, payload);
 }
 ```

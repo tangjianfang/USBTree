@@ -36,9 +36,9 @@ DROM is read with an ordinary **Read Configuration Request** (the same way Route
 
 ```
 USB4 DROM
-├── Header Section（必选, §5）
-├── Adapter Entries（§6：DP Adapter 条目等）
-└── Generic Entries（§7：厂商/通用条目）
+├── Header Section (required, §5)
+├── Adapter Entries (§6: DP Adapter entries and others)
+└── Generic Entries (§7: vendor / generic entries)
 ```
 
 - Reserved fields must be written as 0, and any Reserved value that is read is ignored;

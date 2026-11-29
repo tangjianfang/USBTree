@@ -65,15 +65,15 @@ In the report descriptor, the keyboard/mouse function collection (Generic Deskto
 ### Design point 3: a suggested protocol frame
 
 ```text
-示例：64 字节特性报告（Report ID 0x05）
-Byte 0      : Report ID（仅原生 API 缓冲区中出现；WebHID 单独传参）
-Byte 1      : 事务 ID（主机递增，设备原样回显，用于丢包/错序检测）
-Byte 2      : 命令类（0x01=系统 0x02=DPI 0x03=灯效 ...）
-Byte 3      : 命令 ID
-Byte 4      : 状态（主机发 0x00；设备回 0x01=忙 0x02=成功 0x03=失败 0x04=不支持）
-Byte 5      : 负载长度 N
-Byte 6..6+N : 负载
-最后 1 字节  : 校验（XOR 或 CRC8）
+Example: a 64-byte feature report (Report ID 0x05)
+Byte 0      : Report ID (present only in a native API buffer; WebHID passes it as a separate argument)
+Byte 1      : transaction ID (the host increments it; the device echoes it unchanged, to detect loss or reordering)
+Byte 2      : command class (0x01=system 0x02=DPI 0x03=lighting ...)
+Byte 3      : command ID
+Byte 4      : status (the host sends 0x00; the device returns 0x01=busy 0x02=success 0x03=failure 0x04=unsupported)
+Byte 5      : payload length N
+Byte 6–6+N : payload
+Last 1 byte : checksum (XOR or CRC8)
 ```
 
 This is the shared shape of many vendor-private protocols: a "request–busy–done" three-state machine + a transaction ID + a checksum. If the firmware needs a slow operation after receiving SET (writing Flash), GET returns "busy" first, and the host polls until "success."
@@ -122,30 +122,30 @@ After QMK firmware enables `RAW_ENABLE = yes`, it adds a separate HID interface 
 Firmware side (example, a fragment of an HID report descriptor: mouse TLC + vendor configuration TLC, sharing one interface):
 
 ```c
-// 示例：同一 HID 接口中两个顶层集合；报告 ID 0x01 鼠标输入，0x05 厂商特性
+// Example: two top-level collections in the same HID interface; report ID 0x01 is mouse input, 0x05 is a vendor feature
 static const uint8_t hid_report_desc[] = {
   0x05, 0x01,        // Usage Page (Generic Desktop)
-  0x09, 0x02,        // Usage (Mouse)            ← 被 WebHID 黑名单命中
+  0x09, 0x02,        // Usage (Mouse)            ← hits the WebHID blocklist
   0xA1, 0x01,        // Collection (Application)
   0x85, 0x01,        //   Report ID (1)
   0x09, 0x01,        //   Usage (Pointer)
   0xA1, 0x00,        //   Collection (Physical)
   0x05, 0x09, 0x19, 0x01, 0x29, 0x05, 0x15, 0x00, 0x25, 0x01,
-  0x95, 0x05, 0x75, 0x01, 0x81, 0x02,             // 5 个按键
-  0x95, 0x01, 0x75, 0x03, 0x81, 0x01,             // 填充
+  0x95, 0x05, 0x75, 0x01, 0x81, 0x02,             // 5 buttons
+  0x95, 0x01, 0x75, 0x03, 0x81, 0x01,             // padding
   0x05, 0x01, 0x09, 0x30, 0x09, 0x31, 0x16, 0x01, 0x80, 0x26, 0xFF, 0x7F,
-  0x75, 0x10, 0x95, 0x02, 0x81, 0x06,             // X/Y 16 位相对量
+  0x75, 0x10, 0x95, 0x02, 0x81, 0x06,             // X/Y, 16-bit relative
   0xC0,              //   End Collection
   0xC0,              // End Collection
 
-  0x06, 0x00, 0xFF,  // Usage Page (Vendor Defined 0xFF00)  ← 配置通道
+  0x06, 0x00, 0xFF,  // Usage Page (Vendor Defined 0xFF00)  ← configuration channel
   0x09, 0x01,        // Usage (0x01)
   0xA1, 0x01,        // Collection (Application)
   0x85, 0x05,        //   Report ID (5)
   0x09, 0x02,        //   Usage (0x02)
   0x15, 0x00, 0x26, 0xFF, 0x00,
   0x75, 0x08, 0x96, 0x3F, 0x00,                   //   Report Size 8, Report Count 63
-  0xB1, 0x02,        //   Feature (Data,Var,Abs)   → 63 字节负载 + 1 字节报告 ID = 64
+  0xB1, 0x02,        //   Feature (Data,Var,Abs)   → 63-byte payload + 1-byte report ID = 64
   0xC0               // End Collection
 };
 ```

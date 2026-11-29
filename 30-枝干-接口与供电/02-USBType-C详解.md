@@ -121,7 +121,7 @@ sequenceDiagram
     participant D as Sink（取电方）
     S->>C: CC1/CC2 挂 Rp 上拉
     C->>S: 方向侧 CC 经线缆连通 Rd
-    S->>S: 检测 Rd 分压 → 去抖（≈100-200 ms）
+    S->>S: 检测 Rd 分压 → 去抖（≈100–200 ms）
     S->>D: VBUS 上电 5 V
     Note over D: Sink 读 CC 电压反推 Rp 档位<br/>（默认 / 1.5 A / 3.0 A）
     D->>D: 按档位决定可吸取电流

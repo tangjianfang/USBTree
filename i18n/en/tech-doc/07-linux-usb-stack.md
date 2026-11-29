@@ -142,14 +142,14 @@ Minimal HID gadget flow (paths and attribute names follow the official documenta
 ```sh
 modprobe libcomposite
 cd /sys/kernel/config/usb_gadget && mkdir g1 && cd g1
-echo 0x1d6b > idVendor; echo 0x0104 > idProduct   # 示例 ID
+echo 0x1d6b > idVendor; echo 0x0104 > idProduct   # example IDs
 mkdir -p strings/0x409 configs/c.1 functions/hid.usb0
-echo 1 > functions/hid.usb0/protocol      # 1=键盘
+echo 1 > functions/hid.usb0/protocol      # 1=keyboard
 echo 1 > functions/hid.usb0/subclass      # 1=Boot
 echo 8 > functions/hid.usb0/report_length
 cat my_report_desc.bin > functions/hid.usb0/report_desc
 ln -s functions/hid.usb0 configs/c.1/
-echo <udc name> > UDC                      # 名称取自 /sys/class/udc/
+echo <udc name> > UDC                      # the name is taken from /sys/class/udc/
 ```
 The gadget side then writes input reports through `/dev/hidgN` [L18].
 

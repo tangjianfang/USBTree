@@ -129,11 +129,11 @@ That has three engineering consequences:
 
 1. **The analyzer is part of the channel**: it changes insertion loss and equalization conditions. When a link is already on the edge, inserting an analyzer can "cure" or "induce" the problem. The M4x manual specifically requires that 40 Gbps use the short, low-loss cable shipped with the unit.
 2. **A retimer splits the link**: the USB 3.2 specification defines training behavior for a retimer separately (this library has cached the related ECN). An analyzer sees only the segment it sits on; a training failure on the other side of a retimer is visible only after the analyzer is moved there.
-3. **It must be able to see the LTSSM**: states such as Polling, U0, Recovery, U1/U2/U3, and eSS.Inactive, plus LFPS, are the main battlefield of SS faults (the case is [14-案例-USB3链路训练与Recovery循环](14-案例-USB3链路训练与Recovery循环.md)). Data Center has an LTSSM graphical view; the Advisor T3 can trigger on ordered sets (U0, SKP, and similar), packet type, and header fields.
+3. **It must be able to see the LTSSM**: states such as Polling, U0, Recovery, U1/U2/U3, and eSS.Inactive, plus LFPS, are the main battlefield of SS faults (the case is [14 Case: USB 3 Link Recovery Loop and Fallback to USB 2.0](14-案例-USB3链路训练与Recovery循环.md)). Data Center has an LTSSM graphical view; the Advisor T3 can trigger on ordered sets (U0, SKP, and similar), packet type, and header fields.
 
 ### 2.4 Protocol versus electrical
 
-A protocol analyzer tells you "whether the packet is right." **An oscilloscope tells you "whether the signal is good."** USB 2.0 electrical compliance is measured, after the device under test enters `TEST_MODE` (`SET_FEATURE(TEST_MODE)`, selectors such as Test_Packet), with an oscilloscope plus a test fixture: eye template, rise time, and jitter. USB 3.x uses Compliance Mode to send compliance patterns. Details and practice are in [Hands-on Compliance Testing](../05-合规测试实操.md) and [TestMode and Debug Mode](../../10-树干-USB核心/12-TestMode与调试模式.md); instruments are in [03-PD与Type-C分析仪及电气测试仪器](03-PD与Type-C分析仪及电气测试仪器.md).
+A protocol analyzer tells you "whether the packet is right." **An oscilloscope tells you "whether the signal is good."** USB 2.0 electrical compliance is measured, after the device under test enters `TEST_MODE` (`SET_FEATURE(TEST_MODE)`, selectors such as Test_Packet), with an oscilloscope plus a test fixture: eye template, rise time, and jitter. USB 3.x uses Compliance Mode to send compliance patterns. Details and practice are in [Hands-on Compliance Testing](../05-合规测试实操.md) and [TestMode and Debug Mode](../../10-树干-USB核心/12-TestMode与调试模式.md); instruments are in [03 PD and Type-C Analyzers and Electrical Test Instruments](03-PD与Type-C分析仪及电气测试仪器.md).
 
 ## 3. Visibility matrix (check this table before choosing a tool)
 
@@ -181,13 +181,13 @@ How to read it (field definitions are in the kernel usbmon document "Raw text da
 **(b) Hardware-analyzer transaction view (Data Center / Ellisys-style columns)**
 
 ```text
-#    时间(相对)        方向  事务                        结果
+#    Time (relative)   Dir    Transaction                 Result
 120  +0.000 000 000   SETUP  ADDR 7 EP0  80 06 00 01 00 00 12 00   ACK
 121  +0.000 000 950   IN     ADDR 7 EP0                            NAK
 122  +0.000 001 900   IN     ADDR 7 EP0                            NAK
-...  (共 37 个 NAK，约 35 µs)
-159  +0.000 036 200   IN     ADDR 7 EP0  DATA1 18 字节             ACK
-160  +0.000 036 900   OUT    ADDR 7 EP0  DATA1 0 字节（状态阶段）  ACK
+...  (37 NAKs in total, about 35 µs)
+159  +0.000 036 200   IN     ADDR 7 EP0  DATA1 18 bytes            ACK
+160  +0.000 036 900   OUT    ADDR 7 EP0  DATA1 0 bytes (status stage)  ACK
 ```
 
 The same request, from the hardware view, additionally shows: **every IN token, 37 NAKs, intervals precise to the nanosecond, and the DATA0/1 PID**. Device firmware spent 35 µs preparing the descriptor — the software layer can see only a total duration of "completed in 0.38 ms" (mixed with driver scheduling latency).
@@ -200,7 +200,7 @@ USBHUB3  Enumeration  Port 3  Device descriptor request completed  Status=STATUS
 USBXHCI  Command      Address Device  CompletionCode=Success  SlotId=5
 ```
 
-The event wording of the three lines above is illustrative. The actual event names follow the event list of the Microsoft-Windows-USB-USBHUB3 / USBXHCI providers in WPA. ETW can fill in the **enumeration stage and the xHCI command completion code** that USBPcap cannot see, and it is the first choice on Windows for investigating "device descriptor request failed" (see [13-案例-Windows代码43与描述符请求失败](13-案例-Windows代码43与描述符请求失败.md)).
+The event wording of the three lines above is illustrative. The actual event names follow the event list of the Microsoft-Windows-USB-USBHUB3 / USBXHCI providers in WPA. ETW can fill in the **enumeration stage and the xHCI command completion code** that USBPcap cannot see, and it is the first choice on Windows for investigating "device descriptor request failed" (see [13 Case: Windows Code 43 and a Failed BOS Descriptor Request](13-案例-Windows代码43与描述符请求失败.md)).
 
 ## Sources
 

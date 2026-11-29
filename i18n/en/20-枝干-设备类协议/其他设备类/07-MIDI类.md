@@ -68,17 +68,17 @@ Press the C4 key (Note On, channel 0, velocity 0x40): the MIDI message is `90 3C
 
 ```
 09 90 3C 40
-│  │  │  └─力度 0x40
-│  │  └─音符 C4=60=0x3C
-│  └─状态字节 0x90(通道0 Note On)
+│  │  │  └─velocity 0x40
+│  │  └─note C4=60=0x3C
+│  └─status byte 0x90 (channel 0 Note On)
 └─0x09: CN=0, CIN=9(Note On)
 ```
 
 One SysEx `F0 7E 7F 09 01 F7` (6 bytes) must be split into two event packets:
 
 ```
-包1: 04 F0 7E 7F   ; CIN=0x4 SysEx开始，载 3 字节
-包2: 07 09 01 F7   ; CIN=0x7 SysEx结束，载 3 字节
+Packet 1: 04 F0 7E 7F   ; CIN=0x4 SysEx start, carries 3 bytes
+Packet 2: 07 09 01 F7   ; CIN=0x7 SysEx end, carries 3 bytes
 ```
 
 ## 4. Descriptor model: Jack and Element
@@ -114,12 +114,12 @@ flowchart LR
 ### 4.1 Descriptor-chain layout (inside the MIDIStreaming interface)
 
 ```
-标准接口描述符        bInterfaceClass=0x01, SubClass=0x03
-└─类专属 MS 接口头     子类型 0x01: bcdADC=0x0100, wTotalLength=拓扑描述总长
-   ├─MIDI IN Jack 1   子类型 0x02: 类型=Embedded(0x01), JackID=1
-   ├─MIDI OUT Jack 2  子类型 0x03: 类型=External(0x02), JackID=2, 输入Pin=1
-   └─批量端点描述符
-      └─类专属端点描述符 子类型 0x01: bNumEmbMIDIJack=1, baAssocJackID=[1]
+Standard interface descriptor        bInterfaceClass=0x01, SubClass=0x03
+└─Class-specific MS interface header   subtype 0x01: bcdADC=0x0100, wTotalLength=total length of the topology description
+   ├─MIDI IN Jack 1   subtype 0x02: type=Embedded(0x01), JackID=1
+   ├─MIDI OUT Jack 2  subtype 0x03: type=External(0x02), JackID=2, input Pin=1
+   └─Bulk endpoint descriptor
+      └─Class-specific endpoint descriptor  subtype 0x01: bNumEmbMIDIJack=1, baAssocJackID=[1]
 ```
 
 Byte-level example (MS interface header, 7 bytes in all):
@@ -127,9 +127,9 @@ Byte-level example (MS interface header, 7 bytes in all):
 ```
 07 24 01 00 00 42 00
 │  │  │  └─bcdADC=0x0100
-│  │  └─子类型 0x01 (MS_HEADER)
+│  │  └─subtype 0x01 (MS_HEADER)
 │  └─bDescriptorType=0x24 (CS_INTERFACE)
-└─bLength           └─wTotalLength 低字节=0x42(示例值)
+└─bLength           └─wTotalLength low byte=0x42 (example value)
 ```
 
 ## 5. Host-side drivers: driverless on every platform

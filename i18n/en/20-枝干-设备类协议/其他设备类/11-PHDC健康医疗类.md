@@ -96,21 +96,21 @@ Glucose meters, pulse oximeters, heart-rate sensors, and so on likewise have cor
 ### 4.1 Configuration-descriptor skeleton (a 11073 scale, single interface, as the example)
 
 ```text
-设备描述符        bDeviceClass=0x0F（或留 00，改在接口级声明）
-└─ 配置描述符
-   └─ 接口描述符  bInterfaceClass=0x0F, SubClass=0x00, Protocol=0x00
-      ├─ PHDC Class Function 描述符 (0x20)
+Device descriptor        bDeviceClass=0x0F (or leave 00 and declare it at the interface level)
+└─ Configuration descriptor
+   └─ Interface descriptor  bInterfaceClass=0x0F, SubClass=0x00, Protocol=0x00
+      ├─ PHDC Class Function descriptor (0x20)
       │    bPHDCDataCode=02h (PHDC_11073_20601)
-      │    bmCapability.bit0=1  → 支持元数据前导
-      ├─ 11073 PHD Function Extension 描述符
-      │    bNumDevSpecs=1, wDevSpecializations=0x30DF (体重秤)
-      ├─ 批量 IN 端点描述符
-      │  └─ PHDC QoS 描述符 (0x21)   bmLatencyReliability=bit4(High.Best)…
-      │     └─ （可选）PHDC Meta-Data 描述符 (0x22)
-      ├─ 批量 OUT 端点描述符
-      │  └─ PHDC QoS 描述符 (0x21)
-      └─ （可选）中断 IN 端点描述符
-         └─ PHDC QoS 描述符 (0x21)  仅 bit0 (Low.Good)
+      │    bmCapability.bit0=1  → metadata preamble supported
+      ├─ 11073 PHD Function Extension descriptor
+      │    bNumDevSpecs=1, wDevSpecializations=0x30DF (weighing scale)
+      ├─ Bulk IN endpoint descriptor
+      │  └─ PHDC QoS descriptor (0x21)   bmLatencyReliability=bit4(High.Best)…
+      │     └─ (optional) PHDC Meta-Data descriptor (0x22)
+      ├─ Bulk OUT endpoint descriptor
+      │  └─ PHDC QoS descriptor (0x21)
+      └─ (optional) interrupt IN endpoint descriptor
+         └─ PHDC QoS descriptor (0x21)  only bit0 (Low.Good)
 ```
 
 ### 4.2 How the host determines the real QoS of one stream (Figure 10 of the specification, put into words)

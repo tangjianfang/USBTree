@@ -157,9 +157,9 @@ sequenceDiagram
 Byte example — `Read By Group Type Request`:
 
 ```
-04 00            ; L2CAP: 长度 4
+04 00            ; L2CAP: length 4
 04 00            ; L2CAP: CID 0x0004 (ATT)
-10 01 00 FF FF 00 28   ; ATT: opcode 0x10, 起始 0x0001, 结束 0xFFFF, 类型 0x2800
+10 01 00 FF FF 00 28   ; ATT: opcode 0x10, start 0x0001, end 0xFFFF, type 0x2800
 ```
 
 ## 6. GATT caching and Service Changed

@@ -40,7 +40,7 @@ The MessageID counter, retry state, and so on are **maintained independently per
 ## 3. Message-frame structure and reliable transfer
 
 ```
-| Preamble(64bit) | SOP(K码x4) | Header(16bit) | Payload(0~7个32bit数据对象) | CRC-32 | EOP |
+| Preamble(64bit) | SOP(K-code x4) | Header(16bit) | Payload(0–7 32-bit data objects) | CRC-32 | EOP |
 ```
 
 The three pieces of reliable transfer:

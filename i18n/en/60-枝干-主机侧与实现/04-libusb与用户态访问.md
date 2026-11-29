@@ -66,13 +66,13 @@ On the asynchronous path, after claim you instead allocate a transfer, fill it, 
 
 int main(void) {
     libusb_context *ctx = NULL;
-    libusb_init(&ctx);                                /* 1. 初始化库 */
+    libusb_init(&ctx);                                /* 1. Initialize the library */
 
     libusb_device **list;
-    ssize_t n = libusb_get_device_list(ctx, &list);   /* 2. 枚举所有设备 */
+    ssize_t n = libusb_get_device_list(ctx, &list);   /* 2. Enumerate every device */
     for (ssize_t i = 0; i < n; i++) {
         struct libusb_device_descriptor d;
-        libusb_get_device_descriptor(list[i], &d);    /* 3. 读设备描述符(18B) */
+        libusb_get_device_descriptor(list[i], &d);    /* 3. Read the device descriptor (18 B) */
         printf("%04x:%04x bus=%03d addr=%03d\n",
                d.idVendor, d.idProduct,
                libusb_get_bus_number(list[i]),
@@ -80,34 +80,34 @@ int main(void) {
     }
     libusb_free_device_list(list, 1);
 
-    /* 4. 打开目标设备（也常先 get_device_list 逐个比对再 libusb_open） */
+    /* 4. Open the target device (it is also common to walk get_device_list, compare, then libusb_open) */
     libusb_device_handle *h =
         libusb_open_device_with_vid_pid(ctx, 0x1234, 0x5678);
     if (!h) { libusb_exit(ctx); return 1; }
 
-    libusb_set_auto_detach_kernel_driver(h, 1);       /* 5. 内核驱动自动分离 */
-    if (libusb_claim_interface(h, 0) != 0) {          /* 6. 声明接口 0 */
-        fprintf(stderr, "claim 失败：接口被内核驱动占用？\n");
+    libusb_set_auto_detach_kernel_driver(h, 1);       /* 5. Auto-detach the kernel driver */
+    if (libusb_claim_interface(h, 0) != 0) {          /* 6. Claim interface 0 */
+        fprintf(stderr, "claim failed: is the interface held by a kernel driver?\n");
         return 1;
     }
 
     unsigned char buf[512]; int done = 0;
-    /* 7a. 同步 bulk 读：EP 0x81，超时 1000ms */
+    /* 7a. Synchronous bulk read: EP 0x81, timeout 1000 ms */
     int rc = libusb_bulk_transfer(h, 0x81, buf, sizeof buf, &done, 1000);
     if (rc == 0) printf("bulk: %d bytes\n", done);
 
-    /* 7b. 同步中断读：EP 0x83 */
+    /* 7b. Synchronous interrupt read: EP 0x83 */
     rc = libusb_interrupt_transfer(h, 0x83, buf, 64, &done, 1000);
 
-    /* 7c. 同步控制传输：GET_DESCRIPTOR(设备描述符, 前 18 字节) */
+    /* 7c. Synchronous control transfer: GET_DESCRIPTOR(device descriptor, first 18 bytes) */
     rc = libusb_control_transfer(h,
-            0x80,           /* bmRequestType: IN | 标准 | 设备 */
+            0x80,           /* bmRequestType: IN | standard | device */
             0x06,           /* GET_DESCRIPTOR */
             0x0100,         /* wValue: type=DEVICE */
             0x0000,         /* wIndex */
             buf, 18, 1000);
 
-    libusb_release_interface(h, 0);                   /* 8. 释放 */
+    libusb_release_interface(h, 0);                   /* 8. Release */
     libusb_close(h);                                  /* 9. */
     libusb_exit(ctx);
     return 0;
@@ -126,7 +126,7 @@ static void LIBUSB_CALL on_done(struct libusb_transfer *t) {
         printf("%d bytes\n", t->actual_length);
     else
         fprintf(stderr, "status=%d\n", t->status);
-    libusb_free_transfer(t);          /* 生产中通常重新 fill+submit */
+    libusb_free_transfer(t);          /* In production, usually refill and submit again */
 }
 
 void submit_read(libusb_device_handle *h, libusb_context *ctx) {
@@ -136,7 +136,7 @@ void submit_read(libusb_device_handle *h, libusb_context *ctx) {
     libusb_submit_transfer(t);
 
     while (1)
-        libusb_handle_events_completed(ctx, NULL);   /* 驱动事件循环 */
+        libusb_handle_events_completed(ctx, NULL);   /* Drive the event loop */
 }
 ```
 
@@ -148,14 +148,14 @@ Throughput experience: submitting several transfers at once (commonly 8–64) ti
 static int LIBUSB_CALL hot_cb(libusb_context *ctx, libusb_device *dev,
                               libusb_hotplug_event ev, void *user) {
     /* ev == LIBUSB_HOTPLUG_EVENT_DEVICE_ARRIVED / _DEVICE_LEFT */
-    return 0;   /* 返回 0 继续，非 0 注销回调 */
+    return 0;   /* Return 0 to continue; nonzero deregisters the callback */
 }
 
 libusb_hotplug_register_callback(ctx,
     LIBUSB_HOTPLUG_EVENT_DEVICE_ARRIVED | LIBUSB_HOTPLUG_EVENT_DEVICE_LEFT,
     0, 0x1234, 0x5678, LIBUSB_HOTPLUG_MATCH_ANY, hot_cb, NULL, &handle);
 
-while (1) libusb_handle_events(ctx);   /* 热插拔回调在事件线程触发 */
+while (1) libusb_handle_events(ctx);   /* The hotplug callback fires on the event thread */
 ```
 
 Probe first with `libusb_has_capability(LIBUSB_CAP_HAS_HOTPLUG)`. Older Windows backends may not support it.
@@ -175,10 +175,10 @@ Probe first with `libusb_has_capability(LIBUSB_CAP_HAS_HOTPLUG)`. Older Windows 
 On Linux a standard class driver (`usb-storage`, `usbhid`, and so on) binds automatically when the device appears. Once the interface is taken, `claim_interface` returns `LIBUSB_ERROR_BUSY`:
 
 ```c
-/* 方式一：自动分离（推荐） */
+/* Method 1: auto-detach (recommended) */
 libusb_set_auto_detach_kernel_driver(h, 1);
 
-/* 方式二：显式分离（需权限，Windows/macOS 返回不支持错误） */
+/* Method 2: explicit detach (needs permission; Windows/macOS return an unsupported error) */
 if (libusb_kernel_driver_active(h, 0) == 1)
     libusb_detach_kernel_driver(h, 0);
 ```
@@ -195,14 +195,14 @@ The tradeoff: after you detach `usb-storage`, that device no longer has a block-
 | libusb C + ctypes | Call the native API directly | — | When you need hotplug/async and other abilities pyusb does not cover |
 
 ```python
-# pyusb 快速示例
+# pyusb quick example
 import usb.core
 dev = usb.core.find(idVendor=0x1234, idProduct=0x5678)
 dev.set_configuration()
 print(dev.write(0x01, b'hello', 1000))       # EP1 OUT bulk
 print(bytes(dev.read(0x81, 512, 1000)))      # EP1 IN bulk
 
-# hidapi 快速示例（HID 设备推荐）
+# hidapi quick example (recommended for HID devices)
 import hid
 h = hid.device(0x1234, 0x5678); h.open()
 print(h.read(64, timeout_ms=1000))
@@ -225,14 +225,14 @@ When debugging passthrough, remember: both usbip and usbredir move **raw URB-lev
 ## 6. A debugging combination
 
 ```bash
-lsusb                        # 一行一设备：VID:PID
-lsusb -v -d 1234:5678        # 全量描述符树形解析（枚举问题先看这个）
-lsusb -t                     # 树形：速度/驱动/带宽
-usbhid-dump -a 1:2           # 转储 HID 报告描述符与原始报告(usbutils)
-udevadm info -q all -n /dev/bus/usb/001/005   # sysfs 全属性
+lsusb                        # One device per line: VID:PID
+lsusb -v -d 1234:5678        # Full descriptor tree (look here first for enumeration problems)
+lsusb -t                     # Tree: speed / driver / bandwidth
+usbhid-dump -a 1:2           # Dump the HID report descriptor and raw reports (usbutils)
+udevadm info -q all -n /dev/bus/usb/001/005   # All sysfs attributes
 ```
 
-The Windows equivalent is UsbTreeView (see [02-操作系统USB支持](02-操作系统USB支持.md)), together with Wireshark+USBPcap (see [../70-枝干-调试测试与安全/01-协议分析仪与抓包.md](../70-枝干-调试测试与安全/01-协议分析仪与抓包.md)).
+The Windows equivalent is UsbTreeView (see [Operating System USB Support](02-操作系统USB支持.md)), together with Wireshark+USBPcap (see [../70-枝干-调试测试与安全/01-协议分析仪与抓包.md](../70-枝干-调试测试与安全/01-协议分析仪与抓包.md)).
 
 ## 7. Common pitfalls
 
@@ -250,6 +250,6 @@ The Windows equivalent is UsbTreeView (see [02-操作系统USB支持](02-操作�
 
 - [../10-树干-USB核心/06-四种传输类型.md](../10-树干-USB核心/06-四种传输类型.md): the transfer semantics behind the transfer API
 - [../10-树干-USB核心/08-枚举流程与标准请求.md](../10-树干-USB核心/08-枚举流程与标准请求.md): these are the requests `control_transfer` sends
-- [02-操作系统USB支持](02-操作系统USB支持.md): the kernel layer libusb lands on, per platform
+- [Operating System USB Support](02-操作系统USB支持.md): the kernel layer libusb lands on, per platform
 - [../70-枝干-调试测试与安全/01-协议分析仪与抓包.md](../70-枝干-调试测试与安全/01-协议分析仪与抓包.md): capturing to verify libusb behavior
 - [../70-枝干-调试测试与安全/04-USB安全与BadUSB.md](../70-枝干-调试测试与安全/04-USB安全与BadUSB.md): user-space access is an attack surface too; know the controls

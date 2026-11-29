@@ -92,36 +92,36 @@ Key points:
 ## 6. Practical code sample
 
 ```javascript
-// 示例：WebUSB 枚举 → 打开 → 读设备描述符（标准请求）→ 厂商请求 → 批量收发
-// 运行环境：https 或 localhost 页面，在按钮 click 回调中调用 main()
+// Example: WebUSB enumerate → open → read the device descriptor (standard request) → vendor request → bulk send and receive
+// Environment: an https or localhost page; call main() from a button's click callback
 async function main() {
   const device = await navigator.usb.requestDevice({
-    filters: [{ vendorId: 0xcafe }],          // 示例 VID，替换为你的设备
+    filters: [{ vendorId: 0xcafe }],          // example VID; replace it with your device
   });
   await device.open();
   if (device.configuration === null) await device.selectConfiguration(1);
 
-  // 1) 标准请求 GET_DESCRIPTOR(DEVICE)：bmRequestType=0x80, bRequest=6, wValue=0x0100
+  // 1) standard request GET_DESCRIPTOR(DEVICE): bmRequestType=0x80, bRequest=6, wValue=0x0100
   const dd = await device.controlTransferIn(
     { requestType: 'standard', recipient: 'device', request: 0x06, value: 0x0100, index: 0 },
     18,
   );
   console.log('bcdUSB=', dd.data.getUint16(2, true).toString(16), 'idVendor=', dd.data.getUint16(8, true).toString(16));
 
-  // 2) 找到第一个厂商类接口并认领
+  // 2) find the first vendor-class interface and claim it
   const iface = device.configuration.interfaces.find(
     i => i.alternate.interfaceClass === 0xff);
   await device.claimInterface(iface.interfaceNumber);
   const epOut = iface.alternate.endpoints.find(e => e.direction === 'out' && e.type === 'bulk');
   const epIn  = iface.alternate.endpoints.find(e => e.direction === 'in'  && e.type === 'bulk');
 
-  // 3) 厂商控制请求（固件自定义 bRequest=0x01）
+  // 3) vendor control request (firmware-defined bRequest=0x01)
   await device.controlTransferOut(
     { requestType: 'vendor', recipient: 'interface', request: 0x01, value: 0, index: iface.interfaceNumber },
     new Uint8Array([0xaa]),
   );
 
-  // 4) 批量回环
+  // 4) bulk loopback
   await device.transferOut(epOut.endpointNumber, new TextEncoder().encode('ping'));
   const r = await device.transferIn(epIn.endpointNumber, epIn.packetSize);
   console.log(r.status, new TextDecoder().decode(r.data));

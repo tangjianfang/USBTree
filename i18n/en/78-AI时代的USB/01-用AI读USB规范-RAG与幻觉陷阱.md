@@ -41,7 +41,7 @@ Split the retrievable material into four layers, and fall back layer by layer du
 - **Cut by section and by table, not by a fixed character count.** One table (for example USB 2.0 Table 9-8, the device descriptor) must be stored as a whole chunk. A table cut in half is the main source of "the field offset is off by one."
 - **Every chunk carries metadata**: `spec` (specification name), `rev` (revision number and date), `section`, `table`, `page`. Feed the retrieved chunks to the model together with the metadata, so the answer can cite a table number.
 - **Store the definitions of the same field from multiple versions side by side.** For example, `bMaxPacketSize0` retrieves USB 2.0 Table 9-8 and USB 3.2 §9.6.1 together, so the model sees the difference itself instead of retrieving only one.
-- **Write Chinese and English terms together.** A Chinese question "端点零最大包长" must be able to retrieve the English original `bMaxPacketSize0`. This library's [ai-kb/index.md](../ai-kb/index.md) maintains a Chinese–English term list that can be used directly as a synonym table.
+- **Write Chinese and English terms together.** A Chinese question for "maximum packet length of endpoint zero" must be able to retrieve the English original `bMaxPacketSize0`. This library's [ai-kb/index.md](../ai-kb/index.md) maintains a Chinese–English term list that can be used directly as a synonym table.
 
 **[Fact]** The frontmatter of every topic file under this library's `ai-kb/` contains `level`, `keywords`, `sources` (repository path and GitHub URL), `spec_refs`, `related`, and `usbtree_commit` (see [ai-kb/README.md](../ai-kb/README.md)). That is a ready-made sample of "chunking with metadata": `spec_refs` supplies the citation, and `usbtree_commit` supplies version traceability.
 

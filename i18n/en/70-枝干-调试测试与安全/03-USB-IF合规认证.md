@@ -141,27 +141,27 @@ Self-check priority: protocol (USBCV) → suspend current (measured) → interop
 Descriptor self-consistency can be fully scripted (a low-cost line of defense besides USBCV):
 
 ```python
-# desc_check.py —— 描述符结构自检骨架（读 /sys 下原始描述符或抓包提取均可）
+# desc_check.py — skeleton that self-checks descriptor structure (read the raw descriptor under /sys, or extract it from a capture)
 def check_cfg(buf: bytes):
     total = int.from_bytes(buf[2:4], "little")      # wTotalLength
-    assert total == len(buf), f"wTotalLength={total} != 实际 {len(buf)}"
-    i, n_if = 9, buf[4]                              # 跳过配置描述符
+    assert total == len(buf), f"wTotalLength={total} != actual {len(buf)}"
+    i, n_if = 9, buf[4]                              # skip the configuration descriptor
     seen_if = 0
     while i < len(buf):
         ln, typ = buf[i], buf[i+1]
-        assert ln >= 2, f"非法 bLength={ln} @ {i}"   # bLength 必须自洽
-        if typ == 0x04:                              # 接口描述符
+        assert ln >= 2, f"illegal bLength={ln} @ {i}"  # bLength must be self-consistent
+        if typ == 0x04:                              # interface descriptor
             n_ep = buf[i + 4]
             seen_if += 1
             eps = 0
             i += ln
-            while i < len(buf) and buf[i+1] == 0x05: # 数本接口的端点
+            while i < len(buf) and buf[i+1] == 0x05: # count this interface's endpoints
                 eps += 1; i += buf[i]
-            assert eps == n_ep, f"接口{seen_if-1}: bNumEndpoints={n_ep} 实际{eps}"
+            assert eps == n_ep, f"interface {seen_if-1}: bNumEndpoints={n_ep} actual {eps}"
             continue
         i += ln
-    assert seen_if == n_if, f"bNumInterfaces={n_if} 实际 {seen_if}"
-    print("描述符结构自检通过")
+    assert seen_if == n_if, f"bNumInterfaces={n_if} actual {seen_if}"
+    print("descriptor structure self-check passed")
 ```
 
 Wire this check into CI: automatically check the descriptor binary on every firmware build, and catch most low-level mistakes before "it falls over on another computer".

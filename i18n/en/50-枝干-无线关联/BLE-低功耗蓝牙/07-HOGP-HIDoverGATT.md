@@ -103,8 +103,8 @@ Keyboard Input Report (Report ID=1, the standard 8 B layout, descriptor the same
 ```
 01 00 00 04 00 00 00 00
 │  │  │  └─ Key1 = 0x04 = 'a'
-│  │  └─ 保留
-│  └─ Modifier = 0x00（无 Ctrl/Shift）
+│  │  └─ reserved
+│  └─ Modifier = 0x00 (no Ctrl/Shift)
 └─ Report ID = 1
 ```
 
@@ -139,7 +139,7 @@ A typical dual-mode keyboard controller: cable inserted → enumerates as a USB-
 ## 7. A GATT database fragment (YAML)
 
 ```yaml
-# 一只 BLE 鼠标的 GATT 数据库（节选）
+# GATT database of one BLE mouse (excerpt)
 services:
   - uuid: 0x1800        # GAP
     characteristics:
@@ -151,13 +151,13 @@ services:
   - uuid: 0x1812        # HID Service
     characteristics:
       - { uuid: 0x2A4A, value: [0x11, 0x01, 0x00, 0x03] }  # bcdHID=1.11, flags: RW+NC
-      - { uuid: 0x2A4B, read: true, value: "<报告描述符原始字节>" }
+      - { uuid: 0x2A4B, read: true, value: "<raw report-descriptor bytes>" }
       - { uuid: 0x2A4E, value: 0x01 }          # Protocol Mode = Report
-      - uuid: 0x2A4D                           # Report 实例 1
+      - uuid: 0x2A4D                           # Report instance 1
         descriptors:
           - { uuid: 0x2908, value: [0x01, 0x01] }   # ID=1, Input
         notify: true
-      - uuid: 0x2A4D                           # Report 实例 2
+      - uuid: 0x2A4D                           # Report instance 2
         descriptors:
           - { uuid: 0x2908, value: [0x01, 0x02] }   # ID=1, Output
         write: true

@@ -101,8 +101,8 @@ Read three places in this figure: ①`Connection Status : 0x02 (Device failed en
 ```text
 #   Addr EP  Transaction
 21  4    0   SETUP 80 06 00 0F 00 00 05 00   ACK    ← GET_DESCRIPTOR(BOS), wLength=5
-22  4    0   IN  → STALL                             ← 设备不认识描述符类型 0x0F
-… 复位，重新枚举，重复 3 次 …
+22  4    0   IN  → STALL                             ← device does not recognize descriptor type 0x0F
+… reset, re-enumerate, repeated 3 times …
 ```
 
 > 🧪 **Example** (ETW / WPA; event names are illustrative)

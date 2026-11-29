@@ -70,7 +70,7 @@ An HCI link carries only three kinds of information (from 5.2 there is also an I
 
 ```
  16-bit Opcode = OGF(6 bits) << 10 | OCF(10 bits)
-随后 1 字节参数总长 + 参数。
+Then 1 byte of total parameter length + the parameters.
 ```
 
 | OGF | Group | Example |
@@ -98,16 +98,16 @@ An HCI link carries only three kinds of information (from 5.2 there is also an I
 The advertising report is the main way the Host learns about BLE devices outside (HCI Event 0x3E, LE Meta subevent 0x02):
 
 ```
-04                          ; HCI Event 包类型
-3E                          ; 事件码 = LE Meta Event
-14                          ; 参数长度 = 20 字节（单设备时）
+04                          ; HCI Event packet type
+3E                          ; event code = LE Meta Event
+14                          ; parameter length = 20 bytes (one device)
 02                          ; Subevent = LE Advertising Report
 01                          ; Num Reports = 1
-00                          ; Event Type = ADV_IND（可连接）
+00                          ; Event Type = ADV_IND (connectable)
 01                          ; Addr Type = 0x01 Random
-C1 02 34 56 78 AB           ; 地址 AB:78:56:34:02:C1（小端）
-08 09 4E 52 46 35 32 38 33  ; AD 数据: len=8, type=0x09, "NRF5283"
-C8                          ; RSSI = -56 dBm（有符号，最后一个字节）
+C1 02 34 56 78 AB           ; address AB:78:56:34:02:C1 (little-endian)
+08 09 4E 52 46 35 32 38 33  ; AD data: len=8, type=0x09, "NRF5283"
+C8                          ; RSSI = -56 dBm (signed, the last byte)
 ```
 
 ## 3. HCI transports
@@ -161,10 +161,10 @@ Fixed channels have no connection-setup cost. ATT/SMP PDUs are wrapped directly 
 ### 5.2 PDU encapsulation example (ATT Read Request over ACL)
 
 ```
-02                     ; HCI ACL 包类型
-40 00                  ; 连接句柄+PB/BC 标志（小端）
-07 00                  ; ACL 数据总长 = 7
-04 00                  ; L2CAP 长度 = 4
+02                     ; HCI ACL packet type
+40 00                  ; connection handle + PB/BC flags (little-endian)
+07 00                  ; ACL data total length = 7
+04 00                  ; L2CAP length = 4
 04 00                  ; CID = 0x0004 (ATT)
 0A                     ; ATT Read Request
 15 00                  ; Handle = 0x0015

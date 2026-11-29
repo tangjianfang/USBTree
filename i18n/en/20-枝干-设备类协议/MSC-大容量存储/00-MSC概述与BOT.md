@@ -7,18 +7,18 @@ doc-path: 20-枝干-设备类协议/MSC-大容量存储/00-MSC概述与BOT.md
 # MSC Overview and BOT Transport
 
 > 🌿 Knowledge-tree location: trunk → branch [device class] → sub-branch [MSC] → leaf
-> ⬆️ Parent: [00-设备类索引](../00-设备类索引.md) · Trunk foundation: [The four transfer types](../../10-树干-USB核心/06-四种传输类型.md)
+> ⬆️ Parent: [00-Device Class Index](../00-设备类索引.md) · Trunk foundation: [The four transfer types](../../10-树干-USB核心/06-四种传输类型.md)
 
 ## 1. Where MSC sits on the tree
 
 The Mass Storage Class = two layers bolted together: **the USB transport layer + a block-device command set**:
 
 ```
-应用(文件系统) → 驱动 → SCSI/SBC 命令 (CDB)   ← 命令层: 借用 SCSI
-                        ↓ 封装
-                 BOT 或 UAS 传输协议           ← 传输层: 本篇主角
-                        ↓
-                 USB 批量端点 (FS 64B / HS 512B)
+Application (file system) → driver → SCSI/SBC command (CDB)   ← command layer: borrowed from SCSI
+                                                ↓ encapsulate
+                                 BOT or UAS transport protocol   ← transport layer: the subject of this page
+                                                ↓
+                                 USB bulk endpoints (FS 64B / HS 512B)
 ```
 
 Interface signature (the standard shape of a flash drive): `bInterfaceClass=0x08, bInterfaceSubClass=0x06 (SCSI transparent command set), bInterfaceProtocol=0x50 (BOT)`, one interface + two endpoints, bulk IN/OUT.
@@ -121,6 +121,6 @@ BOT's performance ceiling comes from "the next command cannot be sent until the 
 
 ## Related nodes
 
-- Next leaf: [01-SCSI命令与UFI.md](01-SCSI命令与UFI.md) · [02-SCSI操作码与Sense全表](02-SCSI操作码与Sense全表.md)
+- Next leaf: [01-SCSI命令与UFI.md](01-SCSI命令与UFI.md) · [02-SCSI opcodes and Sense tables](02-SCSI操作码与Sense全表.md)
 - Trunk: [Error handling and reliability](../../10-树干-USB核心/11-错误处理与可靠性.md) (the outline of the STALL/HALT mechanism)
 - Branch: [The high-speed evolution](../../40-枝干-高速演进/01-USB3x与SuperSpeed.md) (why UAS belongs to the 3.x era)

@@ -32,11 +32,11 @@ The end result: after the board is plugged into USB, the host sees both a keyboa
 
 ```
 cdc_hid_kbd/
-├── CMakeLists.txt          # 构建脚本
-├── pico_sdk_import.cmake   # 从 pico-sdk 仓库/external 目录复制
-├── tusb_config.h           # TinyUSB 配置（栈裁剪、缓冲）
-├── usb_descriptors.c       # 全部描述符 + TinyUSB 描述符回调
-└── main.c                  # 应用逻辑 + 类回调（HID get/set report）
+├── CMakeLists.txt          # build script
+├── pico_sdk_import.cmake   # copied from the pico-sdk repository's external/ directory
+├── tusb_config.h           # TinyUSB configuration (stack trim, buffers)
+├── usb_descriptors.c       # all descriptors + TinyUSB descriptor callbacks
+└── main.c                  # application logic + class callbacks (HID get/set report)
 ```
 
 > Note: the official TinyUSB examples put descriptors and callbacks together in `usb_descriptors.c`. Some tutorials split them into `usb_desc.c` (descriptor data only) + `usb_descriptors.c` (callbacks). The content is equivalent.
@@ -52,25 +52,25 @@ Key design of a composite device:
 ## 2. tusb_config.h: stack configuration
 
 ```c
-/* tusb_config.h —— TinyUSB 裁剪与缓冲配置
- * 依赖：TinyUSB 0.17.x；RP2040 + Pico SDK（其他 MCU 只需改 CFG_TUSB_MCU/CFG_TUSB_OS） */
+/* tusb_config.h — TinyUSB trim and buffer configuration
+ * Depends on: TinyUSB 0.17.x; RP2040 + Pico SDK (other MCUs only need CFG_TUSB_MCU/CFG_TUSB_OS changed) */
 #ifndef _TUSB_CONFIG_H_
 #define _TUSB_CONFIG_H_
 
-//---- MCU 与 OS：Pico SDK 集成下也可由构建系统注入 ----
+//---- MCU and OS: under the Pico SDK integration the build system may inject these too ----
 #define CFG_TUSB_MCU               OPT_MCU_RP2040
 #define CFG_TUSB_OS                OPT_OS_PICO
 
-//---- 设备栈总开关：本例只做设备（device），不开主机（host）----
+//---- device-stack master switch: this example is device-only and does not enable host----
 #define CFG_TUD_ENABLED            1
-#define CFG_TUD_MAX_SPEED          OPT_MODE_FULL_SPEED  // RP2040 仅全速（Full Speed, 12 Mbps）
+#define CFG_TUD_MAX_SPEED          OPT_MODE_FULL_SPEED  // RP2040 is full speed only (Full Speed, 12 Mbps)
 
-//---- 端点 ----
-#define CFG_TUD_ENDPOINT0_SIZE     64   // EP0 最大包：全速设备 64
-// 可用端点地址数上限；老版本该宏拼写为 CFG_TUD_ENDPPOINT_MAX（以所用版本头文件为准）
-#define CFG_TUD_ENDPPOINT_MAX      8    // 注意官方拼写就是双 P（ENDPPOINT），见 tusb_option.h
+//---- endpoints ----
+#define CFG_TUD_ENDPOINT0_SIZE     64   // EP0 max packet: 64 for a full-speed device
+// upper bound on usable endpoint addresses; older versions spell this macro CFG_TUD_ENDPPOINT_MAX (the header of the version in use is authoritative)
+#define CFG_TUD_ENDPPOINT_MAX      8    // note: the official spelling really is a double P (ENDPPOINT); see tusb_option.h
 
-//---- 内存对齐（DMA 需按字对齐）----
+//---- memory alignment (DMA needs word alignment)----
 #ifndef CFG_TUSB_MEM_SECTION
 #define CFG_TUSB_MEM_SECTION
 #endif
@@ -78,20 +78,20 @@ Key design of a composite device:
 #define CFG_TUSB_MEM_ALIGN         TU_ATTR_ALIGNED(4)
 #endif
 
-//---- 类使能：只用 HID 与 CDC，其余关掉省 ROM/RAM ----
+//---- class enables: only HID and CDC; the rest are off to save ROM/RAM ----
 #define CFG_TUD_CDC                1
 #define CFG_TUD_MSC                0
 #define CFG_TUD_HID                1
 #define CFG_TUD_MIDI               0
 #define CFG_TUD_VENDOR             0
 
-//---- CDC 缓冲：端点包大小与环形缓冲（Ring Buffer）----
-#define CFG_TUD_CDC_EP_BUFSIZE     64   // 批量端点包大小
-#define CFG_TUD_CDC_RX_BUFSIZE     256  // 设备→主机方向缓冲
-#define CFG_TUD_CDC_TX_BUFSIZE     256  // 主机→设备方向缓冲
-#define CFG_TUD_CDC_NOTIF_EP_BUFSIZE 8  // 通知端点（中断 IN）
+//---- CDC buffers: endpoint packet size and ring buffers----
+#define CFG_TUD_CDC_EP_BUFSIZE     64   // bulk endpoint packet size
+#define CFG_TUD_CDC_RX_BUFSIZE     256  // device→host direction buffer
+#define CFG_TUD_CDC_TX_BUFSIZE     256  // host→device direction buffer
+#define CFG_TUD_CDC_NOTIF_EP_BUFSIZE 8  // notification endpoint (interrupt IN)
 
-//---- HID 缓冲：Boot 键盘 8 字节足够，给 64 通用 ----
+//---- HID buffer: 8 bytes is enough for a Boot keyboard; 64 is for general use ----
 #define CFG_TUD_HID_EP_BUFSIZE     64
 
 #endif
@@ -116,16 +116,16 @@ Layout of the whole configuration descriptor (100 bytes). This is the core of th
 | HID endpoint | 7 | 0x83 interrupt IN, bInterval=1 |
 
 ```c
-/* usb_descriptors.c —— 设备/配置/HID 报告/字符串描述符 + TinyUSB 回调
- * 依赖：TinyUSB 0.17.x；与 tusb_config.h 同一工程 */
+/* usb_descriptors.c — device/configuration/HID report/string descriptors + TinyUSB callbacks
+ * Depends on: TinyUSB 0.17.x; same project as tusb_config.h */
 #include "tusb.h"
 
-/* VID/PID：仅测试用（pid.codes 测试段），量产请换成自己注册的 VID */
+/* VID/PID: for testing only (the pid.codes test range); use your own registered VID in production */
 #define USB_VID        0xCAFE
 #define USB_PID        0x4004
-#define USB_BCD        0x0200   // USB 2.0；用 0x0210+ 需要 BOS 描述符配合
+#define USB_BCD        0x0200   // USB 2.0; 0x0210 or above needs a BOS descriptor as well
 
-// 接口编号（顺序必须与配置描述符一致）
+// interface numbers (order must match the configuration descriptor)
 enum {
   ITF_NUM_CDC_CTRL = 0,
   ITF_NUM_CDC_DATA,
@@ -133,21 +133,21 @@ enum {
   ITF_NUM_TOTAL
 };
 
-// 端点分配
-#define EPNUM_CDC_NOTIF  0x81   // CDC 通知（中断 IN）
-#define EPNUM_CDC_OUT    0x02   // CDC 数据 OUT
-#define EPNUM_CDC_IN     0x82   // CDC 数据 IN
-#define EPNUM_HID_IN     0x83   // HID 键盘输入（中断 IN）
+// endpoint assignment
+#define EPNUM_CDC_NOTIF  0x81   // CDC notification (interrupt IN)
+#define EPNUM_CDC_OUT    0x02   // CDC data OUT
+#define EPNUM_CDC_IN     0x82   // CDC data IN
+#define EPNUM_HID_IN     0x83   // HID keyboard input (interrupt IN)
 
-// 配置描述符总长 = 各宏展开长度之和，杜绝手算错
+// configuration-descriptor total length = sum of each macro's expanded length, so it cannot be miscounted by hand
 #define CONFIG_TOTAL_LEN    (TUD_CONFIG_DESC_LEN + TUD_CDC_DESC_LEN + TUD_HID_DESC_LEN)
 
-// 设备描述符（18 字节）
+// device descriptor (18 bytes)
 tusb_desc_device_t const desc_device = {
     .bLength            = sizeof(tusb_desc_device_t),
     .bDescriptorType    = TUSB_DESC_DEVICE,
     .bcdUSB             = USB_BCD,
-    // IAD 复合设备的固定三元组，缺了主机不会按 IAD 聚合接口
+    // fixed triple for an IAD composite device; without it the host will not group interfaces by IAD
     .bDeviceClass       = 0xEF,
     .bDeviceSubClass    = 0x02,
     .bDeviceProtocol    = 0x01,
@@ -161,75 +161,75 @@ tusb_desc_device_t const desc_device = {
     .bNumConfigurations = 0x01
 };
 
-// HID 报告描述符：标准 Boot 键盘（Input 8 字节 + Output 1 字节 LED），
-// 与《HID 键盘详解》中的 Boot 键盘描述符逐字节一致
+// HID report descriptor: standard Boot keyboard (8-byte Input + 1-byte LED Output),
+// byte-for-byte the same as the Boot keyboard descriptor in HID Keyboard in Detail
 uint8_t const desc_hid_report[] = {
     TUD_HID_REPORT_DESC_KEYBOARD()
 };
 
-// 配置描述符：9 配置 + [8 IAD + CDC 双接口] + HID 接口 = 100 字节
+// configuration descriptor: 9 configuration + [8 IAD + CDC dual interface] + HID interface = 100 bytes
 uint8_t const desc_configuration[] = {
-    // 配置描述符: 配置号1, 3个接口, 无字符串, 总长, 属性(总线供电), 100mA
+    // configuration descriptor: config number 1, 3 interfaces, no string, total length, attributes (bus powered), 100 mA
     TUD_CONFIG_DESCRIPTOR(1, ITF_NUM_TOTAL, 0, CONFIG_TOTAL_LEN, 0x00, 100),
 
-    // 接口 0+1: CDC-ACM。宏内部自动展开 IAD(8B) + 控制接口(9B) +
-    // Header/CallMgmt/ACM/Union 功能描述符(19B) + 通知端点(7B) + 数据接口(9B) + 2 批量端点(14B)
+    // interfaces 0+1: CDC-ACM. The macro expands IAD (8 B) + control interface (9 B) +
+    // Header/CallMgmt/ACM/Union functional descriptors (19 B) + notification endpoint (7 B) + data interface (9 B) + 2 bulk endpoints (14 B)
     TUD_CDC_DESCRIPTOR(ITF_NUM_CDC_CTRL, 4, EPNUM_CDC_NOTIF, 8,
                        EPNUM_CDC_OUT, EPNUM_CDC_IN, 64),
 
-    // 接口 2: HID Boot 键盘。参数: 接口号, 字符串, 子类/协议, 报告描述符长度, 端点, 包大小, 轮询间隔
+    // interface 2: HID Boot keyboard. Parameters: interface number, string, subclass/protocol, report-descriptor length, endpoint, packet size, polling interval
     TUD_HID_DESCRIPTOR(ITF_NUM_HID, 5, HID_SUBCLASS_BOOT, HID_PROTOCOL_KEYBOARD,
                        sizeof(desc_hid_report), EPNUM_HID_IN,
                        CFG_TUD_HID_EP_BUFSIZE, 1)
 };
 
-// 字符串描述符（UTF-16 由回调转换）
+// string descriptors (the callback converts them to UTF-16)
 char const *string_desc_arr[] = {
-    (const char[]) { 0x09, 0x04 },  // 0: 语言 ID = 英语美国 0x0409
-    "USBTree",                      // 1: 厂商
-    "TinyUSB HID+CDC Composite",    // 2: 产品
-    "20260001",                     // 3: 序列号（建议每板唯一）
-    "TinyUSB CDC",                  // 4: CDC 接口
-    "TinyUSB HID",                  // 5: HID 接口
+    (const char[]) { 0x09, 0x04 },  // 0: language ID = English (United States) 0x0409
+    "USBTree",                      // 1: manufacturer
+    "TinyUSB HID+CDC Composite",    // 2: product
+    "20260001",                     // 3: serial number (unique per board is recommended)
+    "TinyUSB CDC",                  // 4: CDC interface
+    "TinyUSB HID",                  // 5: HID interface
 };
 
-static uint16_t desc_str[32];  // 转换缓冲：UTF-16 最多 31 字符 + 头
+static uint16_t desc_str[32];  // conversion buffer: UTF-16, at most 31 characters + header
 
-//---- TinyUSB 描述符回调：枚举时协议栈调用它们取描述符 ----
+//---- TinyUSB descriptor callbacks: the stack calls these during enumeration to fetch descriptors ----
 
-// 设备描述符请求（GET_DESCRIPTOR Device）
+// device-descriptor request (GET_DESCRIPTOR Device)
 uint8_t const *tud_descriptor_device_cb(void) {
   return (uint8_t const *) &desc_device;
 }
 
-// 配置描述符请求（GET_DESCRIPTOR Configuration，index 从 0 起）
+// configuration-descriptor request (GET_DESCRIPTOR Configuration; index starts at 0)
 uint8_t const *tud_descriptor_configuration_cb(uint8_t index) {
-  (void) index;  // 单配置，忽略
+  (void) index;  // single configuration, ignored
   return desc_configuration;
 }
 
-// HID 报告描述符请求（类特定请求 GET_DESCRIPTOR Report）
+// HID report-descriptor request (class-specific GET_DESCRIPTOR Report)
 uint8_t const *tud_hid_report_descriptor_cb(uint8_t instance) {
   (void) instance;
   return desc_hid_report;
 }
 
-// 字符串描述符请求
+// string-descriptor request
 uint16_t const *tud_descriptor_string_cb(uint8_t index, uint16_t langid) {
   (void) langid;
   uint8_t len = 0;
 
   if (index == 0) {
-    desc_str[1] = 0x0409;           // 返回支持的语言
+    desc_str[1] = 0x0409;           // return the supported language
     len = 1;
   } else {
     if (index >= sizeof(string_desc_arr) / sizeof(string_desc_arr[0])) return NULL;
     const char *str = string_desc_arr[index];
-    for (; *str && len < 31; str++) {   // ASCII 逐字节升位为 UTF-16
+    for (; *str && len < 31; str++) {   // promote ASCII one byte at a time to UTF-16
       desc_str[1 + len++] = (uint16_t)(*str);
     }
   }
-  desc_str[0] = (uint16_t)((TUSB_DESC_STRING << 8) | (2 * len + 2));  // bLength 含 2 字节头
+  desc_str[0] = (uint16_t)((TUSB_DESC_STRING << 8) | (2 * len + 2));  // bLength includes the 2-byte header
   return desc_str;
 }
 ```
@@ -239,15 +239,15 @@ uint16_t const *tud_descriptor_string_cb(uint8_t index, uint16_t langid) {
 ## 4. main.c: the application (polling skeleton)
 
 ```c
-/* main.c —— 应用逻辑：按键敲 "hello" + CDC 回环透传
- * 依赖：Pico SDK 2.x（pico_stdlib / hardware_gpio）+ TinyUSB */
+/* main.c — application logic: the button types "hello" + CDC loopback
+ * Depends on: Pico SDK 2.x (pico_stdlib / hardware_gpio) + TinyUSB */
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 #include "tusb.h"
 
-#define BUTTON_GPIO 15   // 按键接 GPIO15 与 GND 之间，内部上拉
+#define BUTTON_GPIO 15   // button between GPIO15 and GND, internal pull-up
 
-// 'a'~'z' → HID 键码 0x04~0x1D；数字键 0x1E~0x27（键码表见《键盘详解》）
+// 'a'–'z' → HID keycodes 0x04–0x1D; digit keys 0x1E–0x27 (keycode table is in HID Keyboard in Detail)
 static uint8_t char_to_keycode(char c) {
   if (c >= 'a' && c <= 'z') return (uint8_t)(0x04 + (c - 'a'));
   if (c >= '1' && c <= '9') return (uint8_t)(0x1E + (c - '1'));
@@ -255,15 +255,15 @@ static uint8_t char_to_keycode(char c) {
   return 0;
 }
 
-// 敲一段文本：按下-抬起各发一帧 8 字节 Boot 键盘报告
+// type a string: press and release each send one 8-byte Boot keyboard report
 static void send_text(const char *text) {
   for (const char *p = text; *p; p++) {
     uint8_t kc = char_to_keycode(*p);
     if (!kc) continue;
 
     uint8_t down[6] = { kc, 0, 0, 0, 0, 0 };
-    if (!tud_hid_keyboard_report(0, 0, down)) return;   // 参数: 报告ID, 修饰键, 6键码
-    while (!tud_hid_ready()) tud_task();                // 等上一帧送达
+    if (!tud_hid_keyboard_report(0, 0, down)) return;   // parameters: report ID, modifiers, 6 keycodes
+    while (!tud_hid_ready()) tud_task();                // wait until the previous report is delivered
 
     uint8_t up[6] = { 0, 0, 0, 0, 0, 0 };
     tud_hid_keyboard_report(0, 0, up);
@@ -272,40 +272,40 @@ static void send_text(const char *text) {
 }
 
 static void hid_task(void) {
-  static bool last = true;                 // 上拉：松开为高
+  static bool last = true;                 // pull-up: released reads high
   static uint32_t t_last = 0;
   bool now = gpio_get(BUTTON_GPIO);
   uint32_t now_ms = to_ms_since_boot(get_absolute_time());
 
-  if (last && !now && (now_ms - t_last) > 200) {   // 下降沿 + 200ms 消抖
+  if (last && !now && (now_ms - t_last) > 200) {   // falling edge + 200 ms debounce
     t_last = now_ms;
     send_text("hello");
   }
   last = now;
 }
 
-// CDC 透传：主机发什么就回什么。tud_cdc_* 是 0 号实例的便捷宏
+// CDC loopback: echo whatever the host sends. tud_cdc_* are convenience macros for instance 0
 static void cdc_task(void) {
-  if (tud_cdc_connected()) {               // 主机打开串口并拉起 DTR 才为真
+  if (tud_cdc_connected()) {               // true only after the host opens the port and asserts DTR
     uint8_t buf[64];
     uint32_t n = tud_cdc_read(buf, sizeof(buf));
     if (n > 0) {
       tud_cdc_write(buf, n);
-      tud_cdc_write_flush();               // 不 flush 会滞留在 TX 缓冲
+      tud_cdc_write_flush();               // without flush it stays in the TX buffer
     }
   }
 }
 
 int main(void) {
-  stdio_init_all();                        // 仅用于 UART 日志，与 USB 无关
+  stdio_init_all();                        // UART logs only; unrelated to USB
   gpio_init(BUTTON_GPIO);
   gpio_set_dir(BUTTON_GPIO, GPIO_IN);
   gpio_pull_up(BUTTON_GPIO);
 
-  tud_init(0);                             // 初始化设备栈，rhport=0
+  tud_init(0);                             // initialize the device stack, rhport=0
 
   while (true) {
-    tud_task();                            // USB 协议栈心跳，绝不能饿着
+    tud_task();                            // USB stack heartbeat; it must never be starved
     cdc_task();
     hid_task();
     sleep_ms(1);
@@ -313,12 +313,12 @@ int main(void) {
   return 0;
 }
 
-//---- TinyUSB HID 类要求应用实现的两个回调（缺了直接链接失败）----
+//---- the two callbacks the TinyUSB HID class requires (missing them fails the link)----
 uint16_t tud_hid_get_report_cb(uint8_t instance, uint8_t report_id,
                                hid_report_type_t report_type,
                                uint8_t *buffer, uint16_t reqlen) {
   (void)instance; (void)report_id; (void)report_type; (void)buffer; (void)reqlen;
-  return 0;   // 本例不支持 GET_REPORT
+  return 0;   // this example does not support GET_REPORT
 }
 
 void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id,
@@ -326,7 +326,7 @@ void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id,
                            uint8_t const *buffer, uint16_t bufsize) {
   (void)instance; (void)report_id; (void)bufsize;
   if (report_type == HID_REPORT_TYPE_OUTPUT && bufsize >= 1) {
-    // 主机写 LED 状态：bit0=NumLock bit1=CapsLock bit2=ScrollLock，可驱动板上 LED
+    // host writes LED state: bit0=NumLock bit1=CapsLock bit2=ScrollLock; can drive the onboard LED
   }
 }
 ```
@@ -336,16 +336,16 @@ void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id,
 ```cmake
 # CMakeLists.txt
 cmake_minimum_required(VERSION 3.13)
-include(pico_sdk_import.cmake)          # 从 pico-sdk/external/ 复制
+include(pico_sdk_import.cmake)          # copied from pico-sdk/external/
 project(cdc_hid_kbd C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 pico_sdk_init()
 
 add_executable(cdc_hid_kbd main.c usb_descriptors.c)
-target_include_directories(cdc_hid_kbd PRIVATE ${CMAKE_CURRENT_LIST_DIR})  # 提供 tusb_config.h
+target_include_directories(cdc_hid_kbd PRIVATE ${CMAKE_CURRENT_LIST_DIR})  # provides tusb_config.h
 target_link_libraries(cdc_hid_kbd pico_stdlib hardware_gpio tinyusb_device)
 
-pico_enable_stdio_usb(cdc_hid_kbd 0)    # 关闭 SDK 自带 USB stdio，避免与本设备冲突
+pico_enable_stdio_usb(cdc_hid_kbd 0)    # turn off the SDK's built-in USB stdio so it does not conflict with this device
 pico_enable_stdio_uart(cdc_hid_kbd 1)
 pico_add_extra_outputs(cdc_hid_kbd)
 ```
@@ -354,8 +354,8 @@ pico_add_extra_outputs(cdc_hid_kbd)
 export PICO_SDK_PATH=~/pico-sdk
 cmake -B build -S . -DPICO_BOARD=pico
 cmake --build build
-# 烧录：按住 BOOTSEL 插 USB → 出现 U 盘 RPI-RP2 → 拷入 build/cdc_hid_kbd.uf2
-# 或使用 picotool: picotool load build/cdc_hid_kbd.uf2 -fx
+# flash: hold BOOTSEL and plug in USB → the RPI-RP2 drive appears → copy in build/cdc_hid_kbd.uf2
+# or use picotool: picotool load build/cdc_hid_kbd.uf2 -fx
 ```
 
 **Porting notes**:
@@ -369,13 +369,13 @@ cmake --build build
 ## 6. An RTOS skeleton (FreeRTOS)
 
 ```c
-/* RTOS 版骨架：USB 任务独立，应用任务另起。tusb_config.h 需:
- * #define CFG_TUSB_OS OPT_OS_FREERTOS，并保证 FreeRTOSConfig.h 在包含路径中 */
+/* RTOS skeleton: the USB task stands alone and the application task is separate. tusb_config.h needs:
+ * #define CFG_TUSB_OS OPT_OS_FREERTOS, and FreeRTOSConfig.h must be on the include path */
 static void usb_device_task(void *arg) {
   (void)arg;
   tud_init(0);
   while (1) {
-    tud_task();          // FreeRTOS 下内部阻塞在事件队列，无需额外 delay
+    tud_task();          // under FreeRTOS this blocks internally on the event queue; no extra delay
   }
 }
 
@@ -389,7 +389,7 @@ static void app_task(void *arg) {
 }
 
 int rtos_main(void) {
-  xTaskCreate(usb_device_task, "usbd", 2048, NULL, 5, NULL);  // 优先级高于应用
+  xTaskCreate(usb_device_task, "usbd", 2048, NULL, 5, NULL);  // priority higher than the application
   xTaskCreate(app_task, "app", 2048, NULL, 4, NULL);
   vTaskStartScheduler();
   return 0;
@@ -416,4 +416,4 @@ Rules: `tud_task` runs in exactly one task in the whole system. A task stack of 
 - [../20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md](../20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md): byte-by-byte comparison of the Boot protocol's 8-byte report and this example's report descriptor
 - [../20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md](../20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md): the protocol basis of this example's CDC dual interface and functional descriptors
 - [../10-树干-USB核心/08-枚举流程与标准请求.md](../10-树干-USB核心/08-枚举流程与标准请求.md): the order in which the descriptor callbacks are called
-- [第一个固件：RP2040 HID 键盘](固件开发入门/06-第一个固件-RP2040-HID键盘.md): the introductory prerequisite for this article (a single HID interface, UF2 flashing, and item-by-item verification)
+- [First Firmware: an RP2040 HID Keyboard](固件开发入门/06-第一个固件-RP2040-HID键盘.md): the introductory prerequisite for this article (a single HID interface, UF2 flashing, and item-by-item verification)

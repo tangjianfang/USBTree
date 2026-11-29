@@ -58,13 +58,13 @@ Conclusion: **if you are writing the firmware yourself, implement the MS OS desc
 A non-root user needs udev (userspace dev) authorization to access the device. Create `/etc/udev/rules.d/99-usbtree.rules`:
 
 ```
-# VID=cafe PID=4004：放开读写权限
+# VID=cafe PID=4004: open read/write permission
 SUBSYSTEM=="usb", ATTRS{idVendor}=="cafe", ATTRS{idProduct}=="4004", MODE="0666"
 ```
 
 ```bash
 sudo udevadm control --reload-rules && sudo udevadm trigger
-# 重插设备生效；查询设备节点: udevadm info -n /dev/bus/usb/001/005
+# takes effect after the device is replugged; query the device node: udevadm info -n /dev/bus/usb/001/005
 ```
 
 ## 2. Complete example: bulk_demo.c (a single file of about 120 lines)
@@ -72,9 +72,9 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 What it does: find the device → open it and claim the interface → synchronous bulk write + read (loopback) → a control transfer that reads the device descriptor and sends a vendor-specific request → release and exit.
 
 ```c
-/* bulk_demo.c —— libusb 1.0 跨平台示例
- * 平台: Linux / Windows(需 WinUSB 驱动) / macOS；依赖: libusb >= 1.0.16
- * 编译: gcc bulk_demo.c -o bulk_demo $(pkg-config --cflags --libs libusb-1.0)
+/* bulk_demo.c — a cross-platform libusb 1.0 example
+ * platforms: Linux / Windows (needs the WinUSB driver) / macOS; depends on: libusb >= 1.0.16
+ * build: gcc bulk_demo.c -o bulk_demo $(pkg-config --cflags --libs libusb-1.0)
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -83,14 +83,14 @@ What it does: find the device → open it and claim the interface → synchronou
 
 #define VENDOR_ID  0xCAFE
 #define PRODUCT_ID 0x4004
-#define EP_OUT     0x02      // 批量 OUT 端点地址（与固件描述符一致）
-#define EP_IN      0x82      // 批量 IN
-#define IFACE      0         // 接口号
+#define EP_OUT     0x02      // bulk OUT endpoint address (must match the firmware descriptor)
+#define EP_IN      0x82      // bulk IN
+#define IFACE      0         // interface number
 
-/* 出错即打印可读错误名并退出 */
+/* on error, print a readable error name and exit */
 static void check(int rc, const char *what) {
     if (rc != LIBUSB_SUCCESS) {
-        fprintf(stderr, "%s 失败: %s (%d)\n", what, libusb_error_name(rc), rc);
+        fprintf(stderr, "%s failed: %s (%d)\n", what, libusb_error_name(rc), rc);
         exit(1);
     }
 }
@@ -100,63 +100,63 @@ int main(void) {
     libusb_device_handle *h = NULL;
     int rc;
 
-    /* 1. 初始化库（也可用 libusb_init_context 附带日志选项，>=1.0.27） */
+    /* 1. initialize the library (libusb_init_context can also attach log options, >=1.0.27) */
     rc = libusb_init(&ctx);
     check(rc, "libusb_init");
     libusb_set_option(ctx, LIBUSB_OPTION_LOG_LEVEL, LIBUSB_LOG_LEVEL_WARNING);
 
-    /* 2. 按 VID/PID 查找：内部遍历设备列表、读设备描述符比对 */
+    /* 2. find by VID/PID: internally walks the device list and compares device descriptors */
     h = libusb_open_device_with_vid_pid(ctx, VENDOR_ID, PRODUCT_ID);
     if (!h) {
-        fprintf(stderr, "未找到 %04x:%04x；检查插接/驱动绑定(Windows)/udev 权限(Linux)\n",
+        fprintf(stderr, "not found %04x:%04x; check the connection / driver binding (Windows) / udev permissions (Linux)\n",
                 VENDOR_ID, PRODUCT_ID);
         libusb_exit(ctx);
         return 1;
     }
 
-    /* 3. 配置与接口：进配置 1，分离内核驱动，声明接口 */
+    /* 3. configuration and interface: enter configuration 1, detach the kernel driver, claim the interface */
     int cfg = 0;
     libusb_get_configuration(h, &cfg);
     if (cfg != 1)
         check(libusb_set_configuration(h, 1), "set_configuration");
 
-    libusb_set_auto_detach_kernel_driver(h, 1);   /* Linux 下自动解绑类驱动，其余平台无害 */
+    libusb_set_auto_detach_kernel_driver(h, 1);   /* on Linux, automatically unbind the class driver; harmless on other platforms */
     check(libusb_claim_interface(h, IFACE), "claim_interface");
 
-    /* 4. 同步批量写 + 读（设备固件需把收到数据原样回发） */
+    /* 4. synchronous bulk write + read (the device firmware must echo received data unchanged) */
     unsigned char wr[64], rd[64];
     int transferred = 0;
     for (int i = 0; i < 64; i++) wr[i] = (unsigned char)i;
 
     rc = libusb_bulk_transfer(h, EP_OUT, wr, sizeof wr, &transferred, 2000);
     check(rc, "bulk OUT");
-    printf("bulk OUT %d 字节\n", transferred);
+    printf("bulk OUT %d bytes\n", transferred);
 
     memset(rd, 0, sizeof rd);
     rc = libusb_bulk_transfer(h, EP_IN, rd, sizeof rd, &transferred, 2000);
     check(rc, "bulk IN");
-    printf("bulk IN  %d 字节, rd[0]=0x%02X\n", transferred, rd[0]);
+    printf("bulk IN  %d bytes, rd[0]=0x%02X\n", transferred, rd[0]);
 
-    /* 5a. 控制传输：标准请求 GET_DESCRIPTOR 读设备描述符 18 字节
-     * bmRequestType=0x80: 方向IN | 标准请求 | 接收方设备 */
+    /* 5a. control transfer: standard request GET_DESCRIPTOR reads the 18-byte device descriptor
+     * bmRequestType=0x80: direction IN | standard request | recipient device */
     unsigned char desc[18];
     rc = libusb_control_transfer(h, 0x80, 0x06, 0x0100, 0x0000,
                                  desc, sizeof desc, 1000);
     check(rc, "GET_DESCRIPTOR");
-    printf("设备描述符: bcdUSB=%04x VID=%04x PID=%04x\n",
+    printf("device descriptor: bcdUSB=%04x VID=%04x PID=%04x\n",
            desc[0] | (desc[1] << 8),
            desc[8] | (desc[9] << 8), desc[10] | (desc[11] << 8));
 
-    /* 5b. 控制传输：厂商自定义 OUT 请求（bRequest 与固件约定，标准请求占用 0x00~0x0C）
-     * bmRequestType=0x40: 方向OUT | 厂商请求 | 接收方设备 */
+    /* 5b. control transfer: a vendor-specific OUT request (bRequest is agreed with the firmware; standard requests occupy 0x00–0x0C)
+     * bmRequestType=0x40: direction OUT | vendor request | recipient device */
     unsigned char payload[4] = { 0xA1, 0xB2, 0xC3, 0xD4 };
-    rc = libusb_control_transfer(h, 0x40, 0xB0,   /* 厂商命令号 0xB0 仅为示例 */
-                                 0x0001, 0x0000,  /* wValue/wIndex 自定义语义 */
+    rc = libusb_control_transfer(h, 0x40, 0xB0,   /* vendor command number 0xB0 is only an example */
+                                 0x0001, 0x0000,  /* wValue/wIndex have a custom meaning */
                                  payload, sizeof payload, 1000);
     check(rc, "vendor control OUT");
-    printf("厂商控制请求已发送: %d 字节\n", rc);
+    printf("vendor control request sent: %d bytes\n", rc);
 
-    /* 6. 释放退出（顺序：release → close → exit） */
+    /* 6. release and exit (order: release → close → exit) */
     libusb_release_interface(h, IFACE);
     libusb_close(h);
     libusb_exit(ctx);
@@ -178,28 +178,28 @@ int main(void) {
 The synchronous API sends one transfer per thread. Filling the bandwidth needs "several transfers in flight + an event loop":
 
 ```c
-/* async_demo.c 骨架 —— 连续批量 IN：提交 N 个 transfer，回调里重新入队
- * 依赖: libusb >= 1.0.16；编译同 bulk_demo.c
+/* async_demo.c skeleton — continuous bulk IN: submit N transfers and requeue them in the callback
+ * depends on: libusb >= 1.0.16; build the same way as bulk_demo.c
  */
 #include "libusb.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-#define QUEUE_DEPTH 16          /* 同时在飞的传输数 */
-#define BUF_SIZE    16384       /* 单缓冲越大越省中断 */
+#define QUEUE_DEPTH 16          /* number of transfers in flight at once */
+#define BUF_SIZE    16384       /* a larger single buffer means fewer interrupts */
 
 static int pending = 0;
 
 static void LIBUSB_CALL on_bulk_in(struct libusb_transfer *t) {
     pending--;
     if (t->status == LIBUSB_TRANSFER_COMPLETED) {
-        /* 处理 t->actual_length 字节数据（t->buffer）…… */
+        /* process t->actual_length bytes of data (t->buffer)… */
         libusb_fill_bulk_transfer(t, t->dev_handle, t->endpoint, t->buffer,
                                   BUF_SIZE, on_bulk_in, t->user_data, 5000);
-        if (libusb_submit_transfer(t) == 0) pending++;   /* 复用 transfer 再次入队 */
+        if (libusb_submit_transfer(t) == 0) pending++;   /* reuse the transfer and queue it again */
         return;
     }
-    /* 错误/拔出：释放缓冲并停止 */
+    /* error / unplug: free the buffer and stop */
     free(t->buffer);
     libusb_free_transfer(t);
 }
@@ -207,14 +207,14 @@ static void LIBUSB_CALL on_bulk_in(struct libusb_transfer *t) {
 void run(libusb_device_handle *h, libusb_context *ctx) {
     for (int i = 0; i < QUEUE_DEPTH; i++) {
         struct libusb_transfer *t = libusb_alloc_transfer(0);
-        unsigned char *buf = malloc(BUF_SIZE);            /* 生命周期归回调管 */
+        unsigned char *buf = malloc(BUF_SIZE);            /* lifetime is owned by the callback */
         libusb_fill_bulk_transfer(t, h, 0x82, buf, BUF_SIZE,
                                   on_bulk_in, NULL, 5000);
         libusb_submit_transfer(t);
         pending++;
     }
     while (pending > 0)
-        libusb_handle_events_completed(ctx, NULL);        /* 阻塞式事件循环 */
+        libusb_handle_events_completed(ctx, NULL);        /* blocking event loop */
 }
 ```
 
@@ -223,8 +223,8 @@ Rule of thumb: `QUEUE_DEPTH × BUF_SIZE` sets the throughput ceiling. On Linux, 
 ## 4. Hotplug: open on arrival
 
 ```c
-/* hotplug_demo.c 骨架 —— 插入设备自动打开并 claim
- * 依赖: libusb >= 1.0.16，且后端支持 LIBUSB_CAP_HAS_HOTPLUG（先探测）
+/* hotplug_demo.c skeleton — open and claim automatically when a device is plugged in
+ * depends on: libusb >= 1.0.16, and a backend that supports LIBUSB_CAP_HAS_HOTPLUG (probe first)
  */
 #include "libusb.h"
 #include <stdio.h>
@@ -232,34 +232,34 @@ Rule of thumb: `QUEUE_DEPTH × BUF_SIZE` sets the throughput ceiling. On Linux, 
 static int LIBUSB_CALL on_hotplug(libusb_context *ctx, libusb_device *dev,
                                   libusb_hotplug_event event, void *user_data) {
     libusb_device_handle *h = NULL;
-    if (libusb_open(dev, &h) != 0) return 0;          /* 打不开就放过 */
+    if (libusb_open(dev, &h) != 0) return 0;          /* if it cannot be opened, let it go */
     libusb_set_auto_detach_kernel_driver(h, 1);
     if (libusb_claim_interface(h, 0) == 0) {
-        printf("设备到达并已占用接口 0\n");
-        /* 交给工作线程做传输；此处演示直接持有 */
+        printf("device arrived and interface 0 is claimed\n");
+        /* hand it to a worker thread for transfers; this demo just holds it */
     } else {
         libusb_close(h);
     }
-    return 0;   /* 返回 0 继续监听，非 0 注销本回调 */
+    return 0;   /* return 0 to keep listening; non-zero deregisters this callback */
 }
 
 int main(void) {
     libusb_context *ctx = NULL;
     libusb_init(&ctx);
     if (!libusb_has_capability(LIBUSB_CAP_HAS_HOTPLUG)) {
-        fprintf(stderr, "此后端不支持热插拔，退化为轮询设备列表\n");
+        fprintf(stderr, "this backend does not support hotplug; fall back to polling the device list\n");
         return 1;
     }
     libusb_hotplug_callback_handle ch;
     libusb_hotplug_register_callback(ctx,
         LIBUSB_HOTPLUG_EVENT_DEVICE_ARRIVED | LIBUSB_HOTPLUG_EVENT_DEVICE_LEFT,
-        0,                        /* flags：1.0.27+ 可用 LIBUSB_HOTPLUG_NO_FLAGS */
-        0xCAFE, 0x4004,           /* VID/PID 过滤；LIBUSB_HOTPLUG_MATCH_ANY 匹配任意 */
-        LIBUSB_HOTPLUG_MATCH_ANY, /* 设备类过滤 */
+        0,                        /* flags: 1.0.27+ may use LIBUSB_HOTPLUG_NO_FLAGS */
+        0xCAFE, 0x4004,           /* VID/PID filter; LIBUSB_HOTPLUG_MATCH_ANY matches anything */
+        LIBUSB_HOTPLUG_MATCH_ANY, /* device-class filter */
         on_hotplug, NULL, &ch);
 
     while (1)
-        libusb_handle_events(ctx);   /* 回调在此事件循环内被调用 */
+        libusb_handle_events(ctx);   /* the callback is invoked inside this event loop */
 }
 ```
 
@@ -268,23 +268,23 @@ Note: the callback runs on the thread that called `libusb_handle_events`. **Do n
 ## 5. Python counterpart (pyusb, about 20 lines)
 
 ```python
-# pyusb_demo.py —— 与 bulk_demo.c 等价的 pyusb（libusb 1.0 的 Python 封装）版本
-# 依赖: pip install pyusb；系统需有 libusb(Linux 自带 / Windows 可用 libusb 官方发行包)
+# pyusb_demo.py — the pyusb (Python wrapper of libusb 1.0) version equivalent to bulk_demo.c
+# depends on: pip install pyusb; the system needs libusb (built into Linux / the official libusb release package works on Windows)
 import usb.core
 import usb.util
 
 dev = usb.core.find(idVendor=0xCAFE, idProduct=0x4004)
 if dev is None:
-    raise SystemExit("设备未找到")
+    raise SystemExit("device not found")
 
-dev.set_configuration()                       # 默认配置 1
-if dev.is_kernel_driver_active(0):            # Linux 必要，Windows 可跳过
+dev.set_configuration()                       # default configuration 1
+if dev.is_kernel_driver_active(0):            # required on Linux; can be skipped on Windows
     dev.detach_kernel_driver(0)
 
-print(dev.write(0x02, bytes(range(64)), 2000))   # 批量 OUT: 返回写入字节数
-print(bytes(dev.read(0x82, 64, 2000)))           # 批量 IN
-print(dev.ctrl_transfer(0x80, 0x06, 0x0100, 0, 18))  # 控制传输: 读设备描述符
-usb.util.dispose_resources(dev)               # 释放接口与资源
+print(dev.write(0x02, bytes(range(64)), 2000))   # bulk OUT: returns the number of bytes written
+print(bytes(dev.read(0x82, 64, 2000)))           # bulk IN
+print(dev.ctrl_transfer(0x80, 0x06, 0x0100, 0, 18))  # control transfer: read the device descriptor
+usb.util.dispose_resources(dev)               # release the interface and resources
 ```
 
 For an HID device, use hidapi directly (`pip install hid`). You do not detach the kernel HID driver. The selection comparison is in [04-libusb与用户态访问](04-libusb与用户态访问.md).
@@ -317,15 +317,15 @@ sudo apt install libusb-1.0-0-dev pkg-config
 gcc bulk_demo.c -o bulk_demo $(pkg-config --cflags --libs libusb-1.0)
 
 # macOS
-brew install libusb          # 命令同上
+brew install libusb          # same command as above
 
 # MSYS2 (Windows)
 pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-libusb
 gcc bulk_demo.c -o bulk_demo.exe $(pkg-config --cflags --libs libusb-1.0)
 
-# Windows + vcpkg (CMake 工程)
+# Windows + vcpkg (a CMake project)
 vcpkg install libusb:x64-windows
-# 在 CMake 中 find_package 链接的目标名以 vcpkg 安装完成时打印的 usage 提示为准
+# the target name that find_package links in CMake follows the usage hint vcpkg prints when the install finishes
 ```
 
 ## Related nodes

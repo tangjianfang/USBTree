@@ -8,7 +8,7 @@ doc-path: 60-枝干-主机侧与实现/02-操作系统USB支持.md
 > 🌿 Place in the knowledge tree: Trunk → Branch [Host Side and Implementation] → Leaf
 > ⬆️ Back: [../10-树干-USB核心/02-体系架构与分层模型.md](../10-树干-USB核心/02-体系架构与分层模型.md)
 
-The USB subsystems of the three desktop systems plus Android are each their own design, but they all follow the same layered skeleton (see [01-主机控制器栈全景](01-主机控制器栈全景.md)). This article walks through each platform's key components, driver-binding mechanism, and toolchain as they are used in current mainstream practice.
+The USB subsystems of the three desktop systems plus Android are each their own design, but they all follow the same layered skeleton (see [Host Controller Stack Overview](01-主机控制器栈全景.md)). This article walks through each platform's key components, driver-binding mechanism, and toolchain as they are used in current mainstream practice.
 
 <!-- overview -->
 **Structure of this article (mind map)**
@@ -87,38 +87,38 @@ To see the real problem code: `Device Manager → Properties → General/Events`
 ### 2.1 Kernel component map
 
 ```
-usbcore (USB 核心: usb_devices、hub 事件、驱动匹配)
- ├─ 主机侧: xhci-hcd / ehci-hcd / ohci-hcd / uhci-hcd (HCD 层)
- ├─ 集线器驱动 hub.ko（kmalloc 探测、端口电源管理）
- ├─ 类驱动: usb-storage.ko / usbhid.ko / cdc-acm.ko / cdc_ether.ko / uvcvideo.ko ...
- ├─ 设备侧(gadget): libcomposite.ko + 各 function 驱动
- └─ 用户态接口: usbfs (/dev/bus/usb/BB/DD) + /sys/bus/usb
+usbcore (USB core: usb_devices, hub events, driver matching)
+ ├─ Host side: xhci-hcd / ehci-hcd / ohci-hcd / uhci-hcd (HCD layer)
+ ├─ Hub driver hub.ko (kmalloc probe, port power management)
+ ├─ Class drivers: usb-storage.ko / usbhid.ko / cdc-acm.ko / cdc_ether.ko / uvcvideo.ko ...
+ ├─ Device side (gadget): libcomposite.ko + each function driver
+ └─ User-space interface: usbfs (/dev/bus/usb/BB/DD) + /sys/bus/usb
 ```
 
 - **usbcore**: device lifecycle (attach/configure/detach), URB submission, driver binding, bandwidth arbitration.
-- **usbfs**: one node per device, `/dev/bus/usb/<bus>/<dev>`, which is libusb's backend. For high throughput, watch the `usbfs_memory_mb` memory cap (see [04-libusb与用户态访问](04-libusb与用户态访问.md)).
+- **usbfs**: one node per device, `/dev/bus/usb/<bus>/<dev>`, which is libusb's backend. For high throughput, watch the `usbfs_memory_mb` memory cap (see [libusb and User-Space Access](04-libusb与用户态访问.md)).
 - **sysfs**: nodes of the form `1-2.1` under `/sys/bus/usb/devices/` expose every descriptor field (`idVendor`, `bcdDevice`, `bMaxPower`, …), readable from a shell script.
 
 ### 2.2 udev rules: permissions and names
 
 ```
 # /etc/udev/rules.d/99-mydevice.rules
-# 1) 放开串口权限并固定别名（ATTRS 逐级回溯到 USB 设备节点）
+# 1) Open serial-port permission and pin an alias (ATTRS walks up to the USB device node)
 SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", \
   MODE="0666", SYMLINK+="my_serial"
 
-# 2) 通用：让 plugdev 组可访问指定 USB 设备
+# 2) General: let the plugdev group access a specified USB device
 SUBSYSTEM=="usb", ATTRS{idVendor}=="1234", ATTRS{idProduct}=="5678", \
   MODE="0660", GROUP="plugdev"
 
-# 3) 禁止某设备被 sudo 之外的用户访问（安全场景，见 70/04）
+# 3) Deny access to a device except through sudo (security case; see 70/04)
 SUBSYSTEM=="usb", ATTRS{idVendor}=="0781", MODE="0000"
 ```
 
 Commands:
 
 ```bash
-udevadm info --attribute-walk -n /dev/ttyUSB0   # 查完整属性链，写规则的依据
+udevadm info --attribute-walk -n /dev/ttyUSB0   # Dump the full attribute chain, the basis for writing rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
@@ -127,15 +127,15 @@ Matching rules: `SUBSYSTEM` selects the event type, and `ATTRS{}` (with an S) wa
 ### 2.3 Driver bind and unbind
 
 ```bash
-# 查看当前绑定
-lsusb -t                          # 树形：驱动名、速度、带宽占用
+# Show the current binding
+lsusb -t                          # Tree: driver name, speed, bandwidth use
 readlink /sys/bus/usb/devices/1-2/driver   # -> ../../../../../../bus/usb/drivers/usb-storage
 
-# 手动解绑/换绑（免重插）
+# Unbind / rebind by hand (no replug)
 echo 1-2 | sudo tee /sys/bus/usb/devices/1-2/driver/unbind
 echo 1-2 | sudo tee /sys/bus/usb/drivers/usbserial/bind
 
-# 为已有驱动追加新 VID/PID（无需改代码重编译）
+# Add a new VID/PID to an existing driver (no code change or rebuild)
 echo "1234 5678" | sudo tee /sys/bus/usb/drivers/usb-storage/new_id
 ```
 
@@ -156,24 +156,24 @@ echo "Demo Corp" > strings/0x409/manufacturer
 echo "HID+CDC Demo" > strings/0x409/product
 mkdir -p configs/c.1/strings/0x409
 echo "hid+acm" > configs/c.1/strings/0x409/configuration
-echo 100 > configs/c.1/MaxPower   # 单位 2mA → 200mA
+echo 100 > configs/c.1/MaxPower   # Unit is 2 mA → 200 mA
 
-# 功能 1：HID 鼠标
+# Function 1: HID mouse
 mkdir functions/hid.usb0
-echo 1 > functions/hid.usb0/protocol      # 1=鼠标
+echo 1 > functions/hid.usb0/protocol      # 1=mouse
 echo 1 > functions/hid.usb0/subclass      # 1=Boot
 echo 8 > functions/hid.usb0/report_length
 printf '\x05\x01\x09\x02\xa1\x01\x05\x09\x19\x01\x29\x03\x15\x00\x25\x01\x95\x03\x75\x01\x81\x02\x95\x01\x75\x05\x81\x01\x05\x01\x09\x30\x09\x31\x15\x81\x25\x7f\x75\x08\x95\x02\x81\x06\xc0\xc0' \
   > functions/hid.usb0/report_desc
 
-# 功能 2：CDC-ACM 虚拟串口
+# Function 2: CDC-ACM virtual serial port
 mkdir functions/acm.usb1
 
 ln -s functions/hid.usb0 configs/c.1/
 ln -s functions/acm.usb1 configs/c.1/
 
 UDC=$(ls /sys/class/udc | head -1)
-echo "$UDC" > UDC                 # 绑定控制器，开始枚举
+echo "$UDC" > UDC                 # Bind the controller and start enumeration
 ```
 
 The resulting device looks like a "composite device" on the host: a `/dev/ttyGS0` on the gadget side, plus an HID interface and a serial interface on the host. USB/IP and embedded applications depend heavily on this stack.
@@ -211,8 +211,8 @@ The resulting device looks like a "composite device" on the host: a `/dev/ttyGS0
 
 ## Related nodes
 
-- [01-主机控制器栈全景](01-主机控制器栈全景.md): the hardware contract shared by every platform
-- [03-设备端固件栈](03-设备端固件栈.md): how the device side cooperates with enumeration and composite devices
-- [04-libusb与用户态访问](04-libusb与用户态访问.md): the cross-platform user-space access abstraction
+- [Host Controller Stack Overview](01-主机控制器栈全景.md): the hardware contract shared by every platform
+- [Device-Side Firmware Stack](03-设备端固件栈.md): how the device side cooperates with enumeration and composite devices
+- [libusb and User-Space Access](04-libusb与用户态访问.md): the cross-platform user-space access abstraction
 - [../70-枝干-调试测试与安全/04-USB安全与BadUSB.md](../70-枝干-调试测试与安全/04-USB安全与BadUSB.md): device-admission control on the platform side
 - [../10-树干-USB核心/08-枚举流程与标准请求.md](../10-树干-USB核心/08-枚举流程与标准请求.md): the standard-request sequence the OS runs during enumeration

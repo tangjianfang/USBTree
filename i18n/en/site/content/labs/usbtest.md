@@ -53,10 +53,10 @@ flowchart LR
 
 ```bash
 cd usb-labs/tools
-pip install -r usbtest/requirements.txt              # 或按后端最小安装
+pip install -r usbtest/requirements.txt              # or a minimal install for the backend you use
 python -m usbtest --plan ../labs/lab1-hid-composite/host/autotest.yaml --mock
 python -m usbtest --plan ../labs/lab1-hid-composite/host/autotest.yaml \
-                  --dut-sn SN0001 --station STN-01  # 真机
+                  --dut-sn SN0001 --station STN-01  # real device
 echo $?                                              # 0=PASS 1=FAIL
 ```
 

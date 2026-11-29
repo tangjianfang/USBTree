@@ -52,13 +52,13 @@ Three amplifying effects:
 Legitimate educational use: show the shape of HID injection (open Notepad and type a warning). **Run it on your own test machine**.
 
 ```
-REM 教学演示：仅展示键盘注入的形态
+REM Teaching demo: show only the shape of keyboard injection
 DELAY 2000
 GUI r
 STRING notepad
 ENTER
 DELAY 800
-STRING 演示文字：这台机器的外设策略需要检查！
+STRING Demo text: this machine's peripheral policy needs a check!
 ENTER
 ```
 
@@ -93,19 +93,19 @@ Conclusion: single-machine software defense (antivirus) is basically ineffective
 USBGuard implements "decide on insertion" on top of udev/netlink. The rule language matches device attributes. Default deny is the core idea:
 
 ```
-# /etc/usbguard/rules.conf  —— 自上而下首个匹配生效，建议兜底 block
+# /etc/usbguard/rules.conf  — first match from the top wins; a trailing block is recommended
 
-# 1) 允许内部根集线器
+# 1) Allow the internal root hub
 allow id 1d6b:0002 name "xHCI Root Hub"
 
-# 2) 允许指定序号的员工键盘鼠标（接口级约束：只许 HID Boot 键盘/鼠标）
+# 2) Allow a numbered employee keyboard/mouse (interface-level constraint: HID boot keyboard/mouse only)
 allow id 046d:c52b serial "12345678" name "USB Receiver" \
      with-interface { 03:01:01 03:01:02 }
 
-# 3) 允许公司采购批次 U 盘
+# 3) Allow a company-purchased batch of USB drives
 allow id 0781:55a3 serial "AA0102030405" with-interface 08:06:50
 
-# 4) 兜底：其余全部拒绝
+# 4) Fallback: reject everything else
 block
 ```
 
@@ -129,7 +129,7 @@ Path: `Computer Configuration → Administrative Templates → System → Device
 ### 6.4 Linux udev policy (lightweight alternative)
 
 ```
-# 只允许 plugdev 组读某个已知加密狗，其余该 VID 全拒
+# Allow only the plugdev group to read one known dongle; reject every other device of this VID
 SUBSYSTEM=="usb", ATTRS{idVendor}=="1234", ATTRS{idProduct}=="5678", GROUP="plugdev", MODE="0660"
 SUBSYSTEM=="usb", ATTRS{idVendor}=="1234", MODE="0000"
 ```

@@ -186,10 +186,10 @@ Implementation hint: the ioctls of the Linux kernel usbtmc driver (`USBTMC488_IO
 
 ```python
 import pyvisa
-rm = pyvisa.ResourceManager()          # 纯 Python 后端用 ResourceManager("@py")
+rm = pyvisa.ResourceManager()          # pure Python backend: use ResourceManager("@py")
 print(rm.list_resources())             # 'USB0::0x0699::0x0368::C000001::INSTR'
 scope = rm.open_resource("USB0::0x0699::0x0368::C000001::INSTR")
-print(scope.query("*IDN?"))            # 写 *IDN? 并等待响应
+print(scope.query("*IDN?"))            # write *IDN? and wait for the response
 ```
 
 At open_resource, VISA completes: enumerate → match 0xFE/0x03 → GET_CAPABILITIES → subsequent reads and writes are all mapped to the messages of sections 3–5 of this article. For debugging, Wireshark + usbmon (Linux) or a BusBee/hardware capture analyzer can be used. Focus on whether bTag increments, where EOM sits, and the short-packet ending.

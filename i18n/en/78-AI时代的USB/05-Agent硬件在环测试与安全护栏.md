@@ -17,8 +17,8 @@ Letting an Agent plug and unplug devices, capture, run functional tests, and rec
 **[Fact]** The open-source tool [uhubctl](https://github.com/mvp/uhubctl) controls a "smart hub" on exactly this mechanism (its definition is a hub that supports per-port power switching). The README also reminds you: hubs that truly and correctly support per-port switching are not many; you can use `sudo lsusb -v` to see the hub's power-switching type; uhubctl compiles on Windows but cannot switch power (a limit of libusb on Windows).
 
 ```bash
-uhubctl                        # 列出支持逐端口切换的集线器及端口状态
-uhubctl -l 1-1 -p 2 -a cycle   # 对集线器 1-1 的 2 号端口断电再上电
+uhubctl                        # list hubs that support per-port switching, and the port status
+uhubctl -l 1-1 -p 2 -a cycle   # power port 2 of hub 1-1 off, then back on
 ```
 
 **[Experience]**
@@ -75,10 +75,10 @@ Do not give the Agent a `flash_firmware(path)` tool. Give it a tool that only ge
 ```python
 import hashlib, json, pathlib
 
-ALLOWED = {("cafe", "4011"): "sha256-of-approved-image"}   # 白名单：VID:PID → 允许的镜像哈希
+ALLOWED = {("cafe", "4011"): "sha256-of-approved-image"}   # allowlist: VID:PID → hash of the allowed image
 
 def plan_dfu_flash(vid: str, pid: str, image: str) -> str:
-    """只生成刷写计划，不执行。返回给人看的命令与校验结果。"""
+    """Only generate a flash plan; do not execute it. Return the command and the check result for a person to read."""
     p = pathlib.Path(image).resolve()
     digest = hashlib.sha256(p.read_bytes()).hexdigest()
     expect = ALLOWED.get((vid.lower(), pid.lower()))
@@ -88,7 +88,7 @@ def plan_dfu_flash(vid: str, pid: str, image: str) -> str:
         "sha256": digest,
         "allowed": expect == digest,
         "command_for_human": f"dfu-util -d {vid}:{pid} -D {p}",
-        "checklist": ["确认恢复路径（bootloader 只读/双镜像/SWD）", "确认供电稳定", "确认只连接了一台目标设备"],
+        "checklist": ["confirm a recovery path (read-only bootloader / dual images / SWD)", "confirm the power supply is stable", "confirm only one target device is connected"],
     }
     return json.dumps(plan, ensure_ascii=False, indent=2)
 ```

@@ -50,9 +50,9 @@ Traits:
      ┌─────────┼─────┼─────┐
      │  bTag   │bType│bSize│
      └─────────┴─────┴─────┘
-  bSize: 00=0字节  01=1字节  10=2字节  11=4字节   （数据部分字节数）
+  bSize: 00=0 bytes  01=1 byte  10=2 bytes  11=4 bytes   (byte count of the data part)
   bType: 00=Main  01=Global  10=Local
-  bTag:  Item 功能码（随 bType 分空间）
+  bTag:  Item function code (namespace depends on bType)
 ```
 
 - The header is the encoding: `prefix = bTag<<4 | bType<<2 | bSize`. For example, `Usage Page` has bTag=0x0, bType=01, and 1 byte of data → prefix `0b0000_01_01 = 0x05`.
@@ -160,13 +160,13 @@ A Long Item (prefix 0xFE) does not enter these three classes. HID 1.11 also defi
 
 
 ```text
-Global 状态: { Usage Page, Logical Min/Max, Phys Min/Max,
-               Unit/Exponent, Report Size, Report Count, Report ID }
-   → 一直保持, 直到被新的 Global Item 覆盖或 Pop 恢复
+Global state: { Usage Page, Logical Min/Max, Phys Min/Max,
+                Unit/Exponent, Report Size, Report Count, Report ID }
+   → stays in effect until a new Global Item overwrites it or Pop restores it
 
-Local 标签: { Usage, Usage Min/Max 累积列表 }
-   → 每遇到一个 Main Item(Input/Output/Feature/Collection)
-     即"贴"到该 Main Item 上, 然后【清空】
+Local tags: { Usage, the accumulated Usage Min/Max list }
+   → each time a Main Item (Input/Output/Feature/Collection) is met,
+     they are attached to that Main Item, then cleared
 ```
 
 So the usual writing order is: "set Global parameters (Page/Logical/Size/Count) → attach Local tags → emit a field with Main." The same `95 08` (Report Count=8) can serve several Input Items in a row until it is overwritten; each Input must have its Usage attached again.
@@ -193,38 +193,38 @@ So the usual writing order is: "set Global parameters (Page/Logical/Size/Count) 
 This is an equivalent form of the Boot keyboard descriptor in the HID 1.11 appendix, **63 bytes (0x3F)** in all, matching `wDescriptorLength=0x003F` in the example of [01-HID描述符.md](01-HID描述符.md):
 
 ```text
-05 01        Usage Page (Generic Desktop)      ; Global: 页=0x01
-09 06        Usage    (Keyboard)               ; Local : TLC 用法=键盘
-A1 01        Collection (Application)          ; 顶层集合开始
-  05 07      Usage Page (Keyboard/Keypad)      ; 切到键码页
-  19 E0      Usage Minimum (0xE0)              ; 左Ctrl
-  29 E7      Usage Maximum (0xE7)              ; 右GUI
-  15 00      Logical Minimum (0)               ; 位值域 0..1
+05 01        Usage Page (Generic Desktop)      ; Global: page=0x01
+09 06        Usage    (Keyboard)               ; Local: TLC Usage = keyboard
+A1 01        Collection (Application)          ; top-level collection starts
+  05 07      Usage Page (Keyboard/Keypad)      ; switch to the key-code page
+  19 E0      Usage Minimum (0xE0)              ; Left Ctrl
+  29 E7      Usage Maximum (0xE7)              ; Right GUI
+  15 00      Logical Minimum (0)               ; bit domain 0–1
   25 01      Logical Maximum (1)
-  75 01      Report Size (1)                   ; 每字段 1 位
-  95 08      Report Count (8)                  ; 8 个 → 第 1 字节
-  81 02      Input (Data,Var,Abs)              ; [字节0] 修饰键位图
+  75 01      Report Size (1)                   ; 1 bit per field
+  95 08      Report Count (8)                  ; 8 of them → the 1st byte
+  81 02      Input (Data,Var,Abs)              ; [byte 0] modifier-key bitmap
   95 01      Report Count (1)
   75 08      Report Size (8)
-  81 03      Input (Const,Var,Abs)             ; [字节1] 保留, 恒 0
-  95 06      Report Count (6)                  ; 6 个 8 位 Array 字段
+  81 03      Input (Const,Var,Abs)             ; [byte 1] reserved, always 0
+  95 06      Report Count (6)                  ; six 8-bit Array fields
   75 08      Report Size (8)
-  15 00      Logical Minimum (0)               ; 0 = 无事件
-  25 65      Logical Maximum (101)             ; 0x65 = 键码上限
-  19 00      Usage Minimum (0)                 ; Array 值域映射 Usage 0x00..0x65
+  15 00      Logical Minimum (0)               ; 0 = no event
+  25 65      Logical Maximum (101)             ; 0x65 = key-code ceiling
+  19 00      Usage Minimum (0)                 ; Array value domain maps Usage 0x00–0x65
   29 65      Usage Maximum (101)
-  81 00      Input (Data,Array,Abs)            ; [字节2..7] 6 键数组
-  05 08      Usage Page (LEDs)                 ; 以下为 LED Output 报告
+  81 00      Input (Data,Array,Abs)            ; [bytes 2–7] 6-key array
+  05 08      Usage Page (LEDs)                 ; the LED Output report follows
   19 01      Usage Minimum (Num Lock)
   29 05      Usage Maximum (Kana)
   15 00      Logical Minimum (0)
   25 01      Logical Maximum (1)
   75 01      Report Size (1)
   95 05      Report Count (5)
-  91 02      Output (Data,Var,Abs)             ; 5 个 LED 位
+  91 02      Output (Data,Var,Abs)             ; 5 LED bits
   95 03      Report Count (3)
-  91 03      Output (Const,Var,Abs)            ; [bit5..7] 填充补齐 1 字节
-C0           End Collection                    ; 顶层集合结束
+  91 03      Output (Const,Var,Abs)            ; [bits 5–7] padding to fill 1 byte
+C0           End Collection                    ; top-level collection ends
 ```
 
 The corresponding report byte stream (no Report ID):

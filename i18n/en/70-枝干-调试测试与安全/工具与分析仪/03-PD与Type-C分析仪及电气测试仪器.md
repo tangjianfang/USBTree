@@ -99,21 +99,21 @@ Tektronix and Teledyne LeCroy oscilloscopes also offer USB compliance-test optio
 > 🧪 **Example trace** (an Ellisys/LeCroy-style PD message list, constructed for teaching)
 
 ```text
-时间(ms)   SOP   方向       报文                         关键字段                                 VBUS(V)
+Time (ms)  SOP   Dir        Message                      Key fields                               VBUS (V)
 0.000      SOP   SRC→SNK    Source_Capabilities          PDO1 5V/3A  PDO2 9V/3A  PDO3 15V/3A  PDO4 20V/3.25A   5.02
 0.950      SOP   SNK→SRC    GoodCRC                                                                5.02
 8.400      SOP   SNK→SRC    Request                      ObjPos=4  OpCurrent=3.25A  MaxCurrent=3.25A  5.02
 9.300      SOP   SRC→SNK    GoodCRC                                                                5.02
 11.100     SOP   SRC→SNK    Reject                                                                 5.02
-...        （Sink 回到等待；随后每次重发 Request 都得到 Reject）
+...        (Sink returns to wait; every later Request is Rejected)
 ```
 
 **How to read it**: the timing itself is compliant — the Sink sends Request within tReceiverResponse (≤15 ms, PD R3.3 Table 7.10), and the Source also replies within that limit. The Request selects PDO number 4 (20 V/3.25 A), and the current does not exceed that PDO's maximum, yet the Source returns Reject. Move the analyzer between the Source and the e-marker cable and look at SOP′:
 
 ```text
-时间(ms)   SOP    方向        报文                        关键字段
+Time (ms)  SOP    Dir         Message                     Key fields
 -120.0     SOP'   SRC→CABLE   Discover_Identity (REQ)
--119.1     SOP'   —           （无 GoodCRC，重试 nRetryCount 次后放弃）
+-119.1     SOP'   —           (no GoodCRC; gave up after nRetryCount retries)
 ```
 
 **Root cause**: the cable has no e-marker (or the e-marker does not answer SOP′ Discover Identity). The Source can only treat it as a 3 A cable, but its Source_Capabilities still advertised PDO4 at 3.25 A — the Request is compliant, and it is rejected by the Source's own cable current-limit policy. This is the Source firmware's advertised capability disagreeing with the cable's capability.

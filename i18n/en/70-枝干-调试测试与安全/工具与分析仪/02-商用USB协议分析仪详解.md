@@ -7,7 +7,7 @@ doc-path: 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议�
 # Commercial USB Protocol Analyzers in Detail
 
 > 🌿 Knowledge-tree location: trunk → branch [Debug, Test, and Security] → sub-branch [Tools and Analyzers] → leaf [commercial analyzers]
-> ⬆️ Parent: [00-工具与分析仪索引.md](00-工具与分析仪索引.md) · Principles: [01-USB抓包原理与观测分层](01-USB抓包原理与观测分层.md)
+> ⬆️ Parent: [00-工具与分析仪索引.md](00-工具与分析仪索引.md) · Principles: [01 USB Capture Principles and Observation Layers](01-USB抓包原理与观测分层.md)
 
 Three mainstream vendors: **Total Phase** (the Beagle series, strong on price/performance and the API), **Teledyne LeCroy** (Mercury / Advisor / Voyager; the CATC Trace view is the de facto industry standard, covering USB4 and compliance testing), and **Ellisys** (Explorer / Tracker, capturing USB + PD + VBUS + logic signals together). Every parameter in the tables below is taken from a vendor product page, data sheet, or user manual (checked 2026-11). An item the vendor has not published is written "not published".
 
@@ -157,18 +157,18 @@ Scenario: a peripheral configuration client on Windows (lighting, DPI settings) 
 > 🧪 **Example trace** (transaction level, constructed for teaching)
 
 ```text
-#     时间          事务                                              结果
+#     Time          Transaction                                       Result
 2041  12.400 115    SETUP  ADDR 3 EP0  21 09 05 03 01 00 41 00          ACK    ← SET_REPORT Feature ID=5, wLength=65
-2042  12.400 118    OUT    ADDR 3 EP0  DATA1 64 字节                     ACK
-2043  12.400 121    OUT    ADDR 3 EP0  DATA0 1 字节                      NAK
-2044  12.400 124    PING   ADDR 3 EP0                                    NAK    ← HS 控制/批量 OUT 走 PING 流控
-...   (PING/NAK × 811，约 1.9 ms)
+2042  12.400 118    OUT    ADDR 3 EP0  DATA1 64 bytes                    ACK
+2043  12.400 121    OUT    ADDR 3 EP0  DATA0 1 byte                      NAK
+2044  12.400 124    PING   ADDR 3 EP0                                    NAK    ← HS control/bulk OUT uses PING flow control
+...   (PING/NAK × 811, about 1.9 ms)
 2856  12.402 057    PING   ADDR 3 EP0                                    ACK
-2857  12.402 060    OUT    ADDR 3 EP0  DATA0 1 字节                      ACK
-2858  12.402 066    IN     ADDR 3 EP0  DATA1 0 字节（状态阶段）          ACK
-2859  12.402 190    SETUP  ADDR 3 EP0  21 09 05 03 01 00 41 00          ACK    ← 客户端立刻发下一条
-2860  12.402 193    OUT    ADDR 3 EP0  DATA1 64 字节                     ACK
-2861  12.402 196    OUT    ADDR 3 EP0  DATA0 1 字节                      ACK    ← 第二条没有 NAK，很快完成
+2857  12.402 060    OUT    ADDR 3 EP0  DATA0 1 byte                      ACK
+2858  12.402 066    IN     ADDR 3 EP0  DATA1 0 bytes (status stage)      ACK
+2859  12.402 190    SETUP  ADDR 3 EP0  21 09 05 03 01 00 41 00          ACK    ← the client sends the next one immediately
+2860  12.402 193    OUT    ADDR 3 EP0  DATA1 64 bytes                    ACK
+2861  12.402 196    OUT    ADDR 3 EP0  DATA0 1 byte                      ACK    ← the second one has no NAK and finishes quickly
 ```
 
 **Analysis**: the last 1 byte of the first request was NAKed for 1.9 ms (at HS the host switches to PING probes and retransmits the data only after the device ACKs; see USB 2.0 §8.5.1; the software layer cannot see these PINGs at all) — the device does not accept data while it is writing Flash/EEPROM, which is allowed; but when the second request arrives immediately, the device **ACKs it directly**, which means the firmware, while "busy", accepted the new data into the same buffer and overwrote the first request before it was committed. The software layer can see only that both "succeeded".

@@ -90,12 +90,12 @@ The decision in detail, and the code, are in [article 12, case 7](12-实战案�
 ## 7. Practical code samples
 
 ```javascript
-// 示例：node-usb（WebUSB 兼容 API）——Node 中跑与浏览器同构的代码
+// Example: node-usb (WebUSB-compatible API) — run, in Node, code that is isomorphic with the browser
 import { WebUSB } from 'usb';
 
-const webusb = new WebUSB({ allowAllDevices: true });  // Node 端无选择器，直接列出全部
+const webusb = new WebUSB({ allowAllDevices: true });  // Node has no chooser; it lists every device directly
 const devices = await webusb.getDevices();
-const dev = devices.find(d => d.vendorId === 0xcafe);  // 示例 VID
+const dev = devices.find(d => d.vendorId === 0xcafe);  // example VID
 await dev.open();
 await dev.selectConfiguration(1);
 await dev.claimInterface(0);
@@ -106,25 +106,25 @@ await dev.close();
 ```
 
 ```javascript
-// 示例：node-hid 异步 API——按 Usage Page 找厂商集合并读写特性报告
+// Example: node-hid async API — find the vendor collection by Usage Page and read and write a feature report
 import HID from 'node-hid';
 
 const list = await HID.devicesAsync();
-const info = list.find(d => d.vendorId === 0x1532 && d.usagePage === 0xff00); // 示例 VID
+const info = list.find(d => d.vendorId === 0x1532 && d.usagePage === 0xff00); // example VID
 const dev = await HID.HIDAsync.open(info.path);
-await dev.sendFeatureReport([0x05, 0x01, 0x02, 0x01, 0x00, 0x00]); // 首字节=报告 ID
-const buf = await dev.getFeatureReport(0x05, 64);                    // 长度含报告 ID
+await dev.sendFeatureReport([0x05, 0x01, 0x02, 0x01, 0x00, 0x00]); // first byte = report ID
+const buf = await dev.getFeatureReport(0x05, 64);                    // length includes the report ID
 console.log(buf);
 dev.on('data', d => console.log('input', d));
 dev.on('error', e => console.error(e));
 ```
 
 ```javascript
-// 示例：serialport 行协议
+// Example: serialport line protocol
 import { SerialPort, ReadlineParser } from 'serialport';
 
 const ports = await SerialPort.list();
-const p = ports.find(x => x.vendorId?.toLowerCase() === '2e8a'); // 示例 VID（字符串形式）
+const p = ports.find(x => x.vendorId?.toLowerCase() === '2e8a'); // example VID (string form)
 const port = new SerialPort({ path: p.path, baudRate: 115200 });
 const parser = port.pipe(new ReadlineParser({ delimiter: '\n' }));
 parser.on('data', line => console.log('RX', line));

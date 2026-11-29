@@ -57,10 +57,10 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-gcc.cmake
 cmake --build build
 
 pip install pyserial
-python host/serial_tool.py --vidpid 0xCAFE:0x4010  # 只认本 Lab 设备，断线自动重连
-dfu-util -l                                        # 看到 Runtime 接口
-dfu-util -e                                        # 发 DFU_DETACH
-dfu-util -a 0 -s 0x08003000:leave -D app.bin       # 升级 App 分区
+python host/serial_tool.py --vidpid 0xCAFE:0x4010  # accept only this lab's device; reconnect automatically after a disconnect
+dfu-util -l                                        # the Runtime interface is visible
+dfu-util -e                                        # send DFU_DETACH
+dfu-util -a 0 -s 0x08003000:leave -D app.bin       # upgrade the App partition
 ```
 
 The upgrade flow is detailed in [host/dfu_guide.md](labsrc:labs/lab2-cdc-dfu/host/dfu_guide.md).

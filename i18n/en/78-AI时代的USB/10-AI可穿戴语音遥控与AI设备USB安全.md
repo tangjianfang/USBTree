@@ -54,9 +54,9 @@ mindmap
 **[Fact] Linux USB authorization.** The kernel can set new devices on a bus to be unauthorized by default, and user space then allows them one by one ([kernel documentation · Authorizing USB devices](https://docs.kernel.org/usb/authorization.html)):
 
 ```bash
-echo 0 > /sys/bus/usb/devices/usb1/authorized_default            # 总线 1 上新设备默认不授权
-echo 1 > /sys/bus/usb/devices/1-2/authorized                      # 放行某个设备
-echo 0 > /sys/bus/usb/devices/usb1/interface_authorized_default  # 也可以按接口粒度控制
+echo 0 > /sys/bus/usb/devices/usb1/authorized_default            # new devices on bus 1 are not authorized by default
+echo 1 > /sys/bus/usb/devices/1-2/authorized                      # allow one device
+echo 0 > /sys/bus/usb/devices/usb1/interface_authorized_default  # this can also be controlled per interface
 ```
 
 **[Fact] USBGuard** builds a rule language on top of that, and allows or rejects a device by attributes such as VID:PID, serial number, interface class, and connection port ([usbguard.github.io](https://usbguard.github.io/); rule examples are in [USB security and BadUSB](../70-枝干-调试测试与安全/04-USB安全与BadUSB.md)).

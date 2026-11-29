@@ -43,11 +43,11 @@ See [protocol analyzers and capture](../../70-枝干-调试测试与安全/01-�
 ## Step 3: common filters and extraction
 
 ```
-usb.transfer_type == 0x02        # 中断传输
-usb.transfer_type == 0x03        # 批量传输
+usb.transfer_type == 0x02        # interrupt transfer
+usb.transfer_type == 0x03        # bulk transfer
 usb.bmRequestType == 0x80 && usb.setup.bRequest == 6   # GET_DESCRIPTOR IN
-usb.src == "1.2.1"               # 总线1.端口2.地址1 的设备
-usb.capdata                      # 原始数据载荷
+usb.src == "1.2.1"               # the device at bus 1, port 2, address 1
+usb.capdata                      # raw data payload
 ```
 
 Export the payload: `tshark -r trace.pcapng -T fields -e usb.capdata`.

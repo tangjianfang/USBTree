@@ -83,10 +83,10 @@ flowchart LR
 ## 5. Practical code samples
 
 ```python
-# 示例：pyusb 读取设备描述符与字符串（标准请求）
+# Example: pyusb reads the device descriptor and strings (standard requests)
 import usb.core, usb.util
 
-dev = usb.core.find(idVendor=0xcafe, idProduct=0x4000)   # 示例 VID/PID
+dev = usb.core.find(idVendor=0xcafe, idProduct=0x4000)   # example VID/PID
 if dev is None:
     raise SystemExit("not found")
 # bmRequestType=0x80 (IN|Standard|Device), bRequest=6 GET_DESCRIPTOR, wValue=(DEVICE<<8)|0
@@ -96,26 +96,26 @@ print("product:", usb.util.get_string(dev, dev.iProduct))
 ```
 
 ```python
-# 示例：PyPI 包 hidapi（cython-hidapi）读写特性报告
+# Example: the PyPI package hidapi (cython-hidapi) reads and writes a feature report
 import hid
 h = hid.device()
-h.open(0x1532, 0x0001)                       # 示例 VID/PID
-h.send_feature_report([0x05, 0x01, 0x02])    # 首字节=报告 ID
-print(h.get_feature_report(0x05, 65))        # 长度含报告 ID
+h.open(0x1532, 0x0001)                       # example VID/PID
+h.send_feature_report([0x05, 0x01, 0x02])    # first byte = report ID
+print(h.get_feature_report(0x05, 65))        # length includes the report ID
 h.close()
 ```
 
 ```rust
-// 示例：nusb 0.2.x 控制传输（改编自 nusb 官方 examples/control.rs）
+// Example: nusb 0.2.x control transfer (adapted from nusb's official examples/control.rs)
 use std::time::Duration;
 use nusb::{transfer::{ControlIn, ControlType, Recipient}, MaybeFuture};
 
 fn main() {
     let info = nusb::list_devices().wait().unwrap()
-        .find(|d| d.vendor_id() == 0xcafe)            // 示例 VID
+        .find(|d| d.vendor_id() == 0xcafe)            // example VID
         .expect("device not connected");
     let device = info.open().wait().unwrap();
-    // Windows 需要先认领接口，再在 Interface 上发控制请求
+    // On Windows, claim the interface first, then send the control request on the Interface
     let interface = device.claim_interface(0).wait().unwrap();
     let data = interface.control_in(ControlIn {
         control_type: ControlType::Vendor, recipient: Recipient::Interface,
@@ -126,7 +126,7 @@ fn main() {
 ```
 
 ```go
-// 示例：gousb 发送厂商控制请求
+// Example: gousb sends a vendor control request
 package main
 
 import ("fmt"; "log"; "github.com/google/gousb")
@@ -134,7 +134,7 @@ import ("fmt"; "log"; "github.com/google/gousb")
 func main() {
 	ctx := gousb.NewContext()
 	defer ctx.Close()
-	dev, err := ctx.OpenDeviceWithVIDPID(0xcafe, 0x4000) // 示例 VID/PID
+	dev, err := ctx.OpenDeviceWithVIDPID(0xcafe, 0x4000) // example VID/PID
 	if err != nil || dev == nil { log.Fatal("open failed: ", err) }
 	defer dev.Close()
 	buf := make([]byte, 64)
@@ -145,13 +145,13 @@ func main() {
 ```
 
 ```csharp
-// 示例：HidSharp 读写特性报告
+// Example: HidSharp reads and writes a feature report
 using HidSharp;
-var dev = DeviceList.Local.GetHidDevices(0x1532)            // 示例 VID
+var dev = DeviceList.Local.GetHidDevices(0x1532)            // example VID
             .First(d => d.GetMaxFeatureReportLength() > 0);
 if (dev.TryOpen(out HidStream s)) using (s) {
     var buf = new byte[dev.GetMaxFeatureReportLength()];
-    buf[0] = 0x05; buf[1] = 0x01;                            // [报告 ID, 命令]
+    buf[0] = 0x05; buf[1] = 0x01;                            // [report ID, command]
     s.SetFeature(buf);
     Array.Clear(buf); buf[0] = 0x05;
     s.GetFeature(buf);
@@ -160,9 +160,9 @@ if (dev.TryOpen(out HidStream s)) using (s) {
 ```
 
 ```kotlin
-// 示例：Android USB Host 控制传输（需在 Activity 中、已获得权限）
+// Example: Android USB Host control transfer (must run in an Activity, after permission is granted)
 val mgr = getSystemService(Context.USB_SERVICE) as UsbManager
-val dev = mgr.deviceList.values.first { it.vendorId == 0xcafe }   // 示例 VID
+val dev = mgr.deviceList.values.first { it.vendorId == 0xcafe }   // example VID
 if (!mgr.hasPermission(dev)) {
     val pi = PendingIntent.getBroadcast(this, 0, Intent("com.example.USB_PERMISSION"),
                                         PendingIntent.FLAG_IMMUTABLE)

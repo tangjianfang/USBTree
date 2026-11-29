@@ -16,9 +16,9 @@ A Usage is HID's "semantic vocabulary": every field in a report descriptor uses 
 ```text
  31              16 15               0
 ┌──────────────────┬──────────────────┐
-│  Usage Page(高)   │   Usage ID(低)   │
+│ Usage Page(high) │ Usage ID (low)   │
 └──────────────────┴──────────────────┘
-例: 0x00010030 = Generic Desktop 页的 X 轴
+Example: 0x00010030 = the X axis on the Generic Desktop page
 ```
 
 - Usage Page and Usage ID are both 16-bit code spaces (0x0000–0xFFFF). Together they are a 32-bit extended Usage (HID 1.11 §5.5 and §6.2.2.8: the high 16 bits are the Usage Page and the low 16 bits are the Usage ID; HUT 1.7 Chapter 3 Usage Pages: Usage page values are limited to 16 bits);

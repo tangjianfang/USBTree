@@ -22,12 +22,12 @@
 - **verification**: validate + a sample UUID comparison
 - **rollback**: not needed
 - **estimate**: 2 rounds
-- **status**: **completed** (2026-09-10: the current GSS PDF entered the cache through an Azure blob direct link (btprodspecificationrefs.blob.core.windows.net; the body no longer contains UUID numbers); the full UUID table is now machine-generated from the SIG’s official YAML repository (bitbucket.org/bluetooth-SIG/public, assigned_numbers/uuids) as [BLE/16 Standard UUID tables](../50-枝干-无线关联/BLE-低功耗蓝牙/16-标准UUID全表.md) (declared 4 / services 76 / characteristics 511 / descriptors 24, anchors 0x2A00/0x1800/0x2902 checked and passed); the quick-reference section of 04-ATT与GATT now cross-references the full table. The cache index and `tools/spec_fetch.sh` have registered `bluetooth/GATT_Specification_Supplement.pdf`)
+- **status**: **completed** (2026-09-10: the current GSS PDF entered the cache through an Azure blob direct link (btprodspecificationrefs.blob.core.windows.net; the body no longer contains UUID numbers); the full UUID table is now machine-generated from the SIG’s official YAML repository (bitbucket.org/bluetooth-SIG/public, assigned_numbers/uuids) as [BLE/16 Standard UUID tables](../50-枝干-无线关联/BLE-低功耗蓝牙/16-标准UUID全表.md) (declared 4 / services 76 / characteristics 511 / descriptors 24, anchors 0x2A00/0x1800/0x2902 checked and passed); the quick-reference section of 04 ATT and GATT now cross-references the full table. The cache index and `tools/spec_fetch.sh` have registered `bluetooth/GATT_Specification_Supplement.pdf`)
 
 ## EP-3 · Automated guard for the naming convention (long term)
 
 - **type**: innovate
-- **trigger**: (e) — the mapping between USB-IF marketing names (5G/10G/20G/40G/80Gbps) and specification names is scattered across 01/03-各版本对比/速查表 and elsewhere, and has been at risk of drifting; validate cannot check semantics
+- **trigger**: (e) — the mapping between USB-IF marketing names (5G/10G/20G/40G/80Gbps) and specification names is scattered across 01 / 03 version comparison / the cheat sheet and elsewhere, and has been at risk of drifting; validate cannot check semantics
 - **hypothesis**: make “specification name ↔ marketing name ↔ rate” a single source of truth in `graph/naming.yaml` plus a validate check, so hand-copied drift in several places is impossible
 - **sketch**: data file → a new validate check → each document cites it instead of copying it again
 - **verification**: the new validate check + a sample comparison

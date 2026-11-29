@@ -34,8 +34,8 @@ Welcome to adding branches and leaves to USBTree. The repository's role and four
 ## Local verification
 
 ```bash
-bash tools/validate.sh        # 15 项检查：链接/围栏/图谱引用/frontmatter/边端点/title≡H1/导出新鲜度/H1 唯一/命名区块/孤页/统计/学习中心题库/工具库数据/朗读音频/首页版本标记
-bash tools/gen_graph.sh       # 图谱数据变更后重新生成 export.mmd
-python3 tools/gen_tts.py --all # 朗读音频：改了 tools/tts.yaml 里的文章或声音后重新生成（先 cd site && npm run build）
-bash tools/spec_extract.sh "80-参考资料/usb-core/USB4-Specification-v2-2025-11.zip" "tunnel"   # 规范检索
+bash tools/validate.sh        # 15 checks: links / fences / graph references / frontmatter / edge endpoints / title≡H1 / export freshness / unique H1 / naming block / orphan pages / statistics / learning-center question bank / tool-library data / narration audio / homepage version marker
+bash tools/gen_graph.sh       # regenerate export.mmd after the graph data changes
+python3 tools/gen_tts.py --all # narration audio: regenerate after the articles or voices in tools/tts.yaml change (cd site && npm run build first)
+bash tools/spec_extract.sh "80-参考资料/usb-core/USB4-Specification-v2-2025-11.zip" "tunnel"   # specification lookup
 ```

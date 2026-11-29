@@ -90,7 +90,7 @@ flowchart LR
 ## 5. Practical code samples
 
 ```c
-/* 示例：Windows HID.dll 读写特性报告（MSVC: link hid.lib setupapi.lib） */
+/* Example: Windows HID.dll reads and writes a feature report (MSVC: link hid.lib setupapi.lib) */
 #include <windows.h>
 #include <setupapi.h>
 #include <hidsdi.h>
@@ -110,16 +110,16 @@ int main(void) {
     HANDLE h = CreateFileW(det->DevicePath, GENERIC_READ | GENERIC_WRITE,
                            FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
     free(det);
-    if (h == INVALID_HANDLE_VALUE) continue;          /* 键鼠 TLC 会在这里失败 */
+    if (h == INVALID_HANDLE_VALUE) continue;          /* keyboard/mouse TLCs fail here */
     HIDD_ATTRIBUTES a = { sizeof a };
     PHIDP_PREPARSED_DATA pp; HIDP_CAPS caps;
-    if (HidD_GetAttributes(h, &a) && a.VendorID == 0x1532 &&          /* 示例 VID */
+    if (HidD_GetAttributes(h, &a) && a.VendorID == 0x1532 &&          /* example VID */
         HidD_GetPreparsedData(h, &pp)) {
       HidP_GetCaps(pp, &caps);
       if (caps.UsagePage == 0xFF00 && caps.FeatureReportByteLength) {
         BYTE buf[256] = {0};
-        buf[0] = 0x05;                                  /* 报告 ID 放第 0 字节 */
-        buf[1] = 0x01;                                  /* 示例命令 */
+        buf[0] = 0x05;                                  /* put the report ID in byte 0 */
+        buf[1] = 0x01;                                  /* example command */
         HidD_SetFeature(h, buf, caps.FeatureReportByteLength);
         ZeroMemory(buf, sizeof buf); buf[0] = 0x05;
         if (HidD_GetFeature(h, buf, caps.FeatureReportByteLength))
@@ -134,7 +134,7 @@ int main(void) {
 ```
 
 ```c
-/* 示例：Linux hidraw 读写特性报告与报告描述符 */
+/* Example: Linux hidraw reads and writes a feature report and the report descriptor */
 #include <fcntl.h>
 #include <linux/hidraw.h>
 #include <stdio.h>
@@ -152,26 +152,26 @@ int main(int argc, char **argv) {
   ioctl(fd, HIDIOCGRDESC, &rd);
   printf("report descriptor %d bytes, first item %02x\n", size, rd.value[0]);
 
-  unsigned char buf[65] = { 0x05, 0x01 };                 /* [报告 ID, 命令...] */
+  unsigned char buf[65] = { 0x05, 0x01 };                 /* [report ID, command...] */
   if (ioctl(fd, HIDIOCSFEATURE(sizeof buf), buf) < 0) perror("SFEATURE");
   buf[0] = 0x05;
-  int n = ioctl(fd, HIDIOCGFEATURE(sizeof buf), buf);     /* 返回长度含报告 ID */
+  int n = ioctl(fd, HIDIOCGFEATURE(sizeof buf), buf);     /* the returned length includes the report ID */
   printf("GFEATURE %d bytes\n", n);
   close(fd);
 }
 ```
 
 ```swift
-// 示例：macOS 15+ CoreHID 发现厂商集合并读写特性报告（签名取自 Apple CoreHID 文档）
+// Example: macOS 15+ CoreHID finds a vendor collection and reads and writes a feature report (signatures taken from Apple's CoreHID documentation)
 import CoreHID
 
 let manager = HIDDeviceManager()
 let criteria = HIDDeviceManager.DeviceMatchingCriteria(
-  primaryUsage: HIDUsage(page: 0xFF00, usage: 0x01))       // 厂商自定义集合
+  primaryUsage: HIDUsage(page: 0xFF00, usage: 0x01))       // vendor-defined collection
 for try await note in await manager.monitorNotifications(matchingCriteria: [criteria]) {
   guard case .deviceMatched(let ref) = note,
         let client = HIDDeviceClient(deviceReference: ref) else { continue }
-  let id = HIDReportID(rawValue: 5)                         // 报告 ID 单独传参
+  let id = HIDReportID(rawValue: 5)                         // the report ID is passed separately
   try await client.dispatchSetReportRequest(type: .feature, id: id,
                                             data: Data([0x01, 0x02]), timeout: nil)
   let reply = try await client.dispatchGetReportRequest(type: .feature, id: id, timeout: nil)

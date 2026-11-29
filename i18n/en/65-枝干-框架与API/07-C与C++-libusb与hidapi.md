@@ -108,8 +108,8 @@ Linux has two backends: **hidraw** goes through the kernel HID stack (supports B
 ## Part 3 · Practical code samples
 
 ```c
-/* 示例：libusb 1.0.27+ 初始化 + 热插拔（1.0.30 起 Windows 也支持）
- * 编译: cc hotplug.c $(pkg-config --cflags --libs libusb-1.0) */
+/* Example: libusb 1.0.27+ init + hotplug (Windows is supported too starting with 1.0.30)
+ * Build: cc hotplug.c $(pkg-config --cflags --libs libusb-1.0) */
 #include <libusb.h>
 #include <stdio.h>
 
@@ -119,7 +119,7 @@ static int LIBUSB_CALL on_hotplug(libusb_context *ctx, libusb_device *dev,
   libusb_get_device_descriptor(dev, &d);
   printf("%s %04x:%04x\n", ev == LIBUSB_HOTPLUG_EVENT_DEVICE_ARRIVED ? "ARRIVED" : "LEFT",
          d.idVendor, d.idProduct);
-  return 0;                                   /* 返回 0 表示继续接收事件 */
+  return 0;                                   /* returning 0 means keep receiving events */
 }
 
 int main(void) {
@@ -131,19 +131,19 @@ int main(void) {
       LIBUSB_HOTPLUG_EVENT_DEVICE_ARRIVED | LIBUSB_HOTPLUG_EVENT_DEVICE_LEFT,
       LIBUSB_HOTPLUG_ENUMERATE, LIBUSB_HOTPLUG_MATCH_ANY, LIBUSB_HOTPLUG_MATCH_ANY,
       LIBUSB_HOTPLUG_MATCH_ANY, on_hotplug, NULL, &h);
-  for (;;) libusb_handle_events(ctx);         /* 事件循环 */
+  for (;;) libusb_handle_events(ctx);         /* event loop */
 }
 ```
 
 ```c
-/* 示例：hidapi 按 Usage Page 打开厂商集合，读写特性报告 */
+/* Example: hidapi opens the vendor collection by Usage Page and reads and writes a feature report */
 #include <hidapi.h>
 #include <stdio.h>
 #include <string.h>
 
 int main(void) {
   hid_init();
-  struct hid_device_info *all = hid_enumerate(0x1532, 0x0000), *it; /* 示例 VID；PID=0 表示任意 */
+  struct hid_device_info *all = hid_enumerate(0x1532, 0x0000), *it; /* example VID; PID=0 means any */
   hid_device *dev = NULL;
   for (it = all; it; it = it->next)
     if (it->usage_page == 0xFF00) { dev = hid_open_path(it->path); break; }
@@ -151,12 +151,12 @@ int main(void) {
   if (!dev) { puts("not found"); return 1; }
 
   unsigned char buf[65] = {0};
-  buf[0] = 0x05;                     /* 报告 ID */
-  buf[1] = 0x01; buf[2] = 0x02;      /* 示例命令 */
+  buf[0] = 0x05;                     /* report ID */
+  buf[1] = 0x01; buf[2] = 0x02;      /* example command */
   if (hid_send_feature_report(dev, buf, sizeof buf) < 0) fwprintf(stderr, L"%ls\n", hid_error(dev));
 
   memset(buf, 0, sizeof buf); buf[0] = 0x05;
-  int n = hid_get_feature_report(dev, buf, sizeof buf);  /* 返回字节数含报告 ID */
+  int n = hid_get_feature_report(dev, buf, sizeof buf);  /* the returned byte count includes the report ID */
   printf("got %d bytes\n", n);
 
   unsigned char desc[HID_API_MAX_REPORT_DESCRIPTOR_SIZE];

@@ -42,14 +42,14 @@ flowchart LR
 ## Build and run
 
 ```bash
-# pico-sdk（tinyusb 是它的 submodule，必须拉全）
+# pico-sdk (tinyusb is its submodule; the clone must be complete)
 git clone -b 1.5.1 https://github.com/raspberrypi/pico-sdk.git
 cd pico-sdk && git submodule update --init && cd ..
 export PICO_SDK_PATH=$(pwd)/pico-sdk
 
 cd usb-labs/labs/lab1-hid-composite/firmware
 mkdir build && cd build && cmake .. && make
-# 按住 BOOTSEL 插 USB，把 lab1_hid_composite.uf2 拖进出现的 U 盘
+# Hold BOOTSEL, plug in USB, and drag lab1_hid_composite.uf2 onto the drive that appears
 
 pip install hidapi
 python host/hid_monitor.py --list

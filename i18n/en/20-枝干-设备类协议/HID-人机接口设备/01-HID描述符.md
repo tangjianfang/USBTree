@@ -120,20 +120,20 @@ Interrupt-endpoint parameters at a glance:
 Total length of the configuration descriptor for a minimal Boot keyboard (one interface, no OUT endpoint):
 
 ```
-配置描述符 9 + 接口描述符 9 + HID 类描述符 9 + 中断IN端点描述符 7 = 34 字节
+configuration descriptor 9 + interface descriptor 9 + HID class descriptor 9 + interrupt IN endpoint descriptor 7 = 34 bytes
 ```
 
 Byte-by-byte hexadecimal (`wTotalLength = 0x0022 = 34`):
 
 ```text
-09 02 22 00 01 01 00 A0 32   ; 配置描述符: 总长34, 1接口, bConfigurationValue=1,
-                             ;   iConfiguration=0, bmAttributes=0xA0(总线供电+远程唤醒),
-                             ;   bMaxPower=0x32(100mA)
-09 04 00 00 01 03 01 01 00   ; 接口描述符: 接口0, 1端点, Class=0x03,
-                             ;   SubClass=0x01(Boot), Protocol=0x01(键盘)
-09 21 11 01 00 01 22 3F 00   ; HID 类描述符: bcdHID=0x0111, 国家=0(不支持),
-                             ;   1个描述符, 报告描述符长 0x003F=63 字节
-07 05 81 03 08 00 0A         ; 端点描述符: EP1 IN, 中断, 8字节包, bInterval=10ms
+09 02 22 00 01 01 00 A0 32   ; configuration descriptor: total length 34, 1 interface, bConfigurationValue=1,
+                             ;   iConfiguration=0, bmAttributes=0xA0 (bus-powered + remote wakeup),
+                             ;   bMaxPower=0x32 (100 mA)
+09 04 00 00 01 03 01 01 00   ; interface descriptor: interface 0, 1 endpoint, Class=0x03,
+                             ;   SubClass=0x01 (Boot), Protocol=0x01 (keyboard)
+09 21 11 01 00 01 22 3F 00   ; HID class descriptor: bcdHID=0x0111, country=0 (not supported),
+                             ;   1 descriptor, report descriptor length 0x003F = 63 bytes
+07 05 81 03 08 00 0A         ; endpoint descriptor: EP1 IN, interrupt, 8-byte packet, bInterval=10 ms
 ```
 
 Checks:

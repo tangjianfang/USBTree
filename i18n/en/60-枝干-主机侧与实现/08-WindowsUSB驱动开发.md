@@ -7,7 +7,7 @@ doc-path: 60-枝干-主机侧与实现/08-WindowsUSB驱动开发.md
 
 > 🌿 Place in the knowledge tree: Trunk → Branch [Host Side and Implementation] → Leaf
 > ⬆️ Back: [../10-树干-USB核心/02-体系架构与分层模型.md](../10-树干-USB核心/02-体系架构与分层模型.md) · Cached specification index: [../80-参考资料/README.md](../80-参考资料/README.md)
-> Prerequisites: [02-操作系统USB支持](02-操作系统USB支持.md) (the WDF/WinUSB overview) · [04-libusb与用户态访问](04-libusb与用户态访问.md) (the cross-platform alternative)
+> Prerequisites: [Operating System USB Support](02-操作系统USB支持.md) (the WDF/WinUSB overview) · [libusb and User-Space Access](04-libusb与用户态访问.md) (the cross-platform alternative)
 
 Before writing a Windows USB driver, answer one question: **can you avoid writing one**. Standard classes (HID/CDC-ACM/MSC/UVC) and WinUSB devices that carry an MS OS descriptor are all driverless. Only a need for low latency, special power management, or filtering an existing driver stack falls back to the kernel. This article gives a selection decision tree, a continuous-reader skeleton for the KMDF USB target model, a comparison of the two driverless paths, and power and debugging points. API details evolve with the WDK version; **the official Microsoft Learn documentation is authoritative**.
 
@@ -44,10 +44,10 @@ HANDLE h = CreateFile(L"\\\\?\\usb#vid_1234&pid_5678#...#{f72fe0d4-cbcb-402d-944
                       GENERIC_WRITE | GENERIC_READ, 0, NULL, OPEN_EXISTING,
                       FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OVERLAPPED, NULL);
 WINUSB_INTERFACE_HANDLE w;
-WinUsb_Initialize(h, &w);                    /* 打开默认接口 */
+WinUsb_Initialize(h, &w);                    /* Open the default interface */
 UCHAR alt = 0; WinUsb_AbortPipe(w, 0x81);
 ULONG len = 64; UCHAR buf[64];
-WinUsb_ReadPipe(w, 0x81, buf, len, &len, NULL);   /* 批量/中断管道收包 */
+WinUsb_ReadPipe(w, 0x81, buf, len, &len, NULL);   /* Receive on a bulk or interrupt pipe */
 WinUsb_Free(w); CloseHandle(h);
 ```
 
@@ -80,7 +80,7 @@ flowchart TB
 The usual pattern for an interrupt IN endpoint: the framework pre-posts N read requests on the pipe, and data arrival is a callback, avoiding high-rate allocation and submission. A compilable-level skeleton of about 60–80 lines follows (**the WDF version and DDI signatures follow the official documentation**):
 
 ```c
-/* myusb.c —— KMDF USB 驱动骨架：中断 IN 走连续读取器，批量 IN 经 EvtIoRead 转发 */
+/* myusb.c — KMDF USB driver skeleton: interrupt IN uses the continuous reader; bulk IN is forwarded via EvtIoRead */
 #include <wdm.h>
 #include <wdf.h>
 #include <usb.h>
@@ -92,34 +92,34 @@ The usual pattern for an interrupt IN endpoint: the framework pre-posts N read r
 DEFINE_GUID(GUID_DEVINTERFACE_MYUSB, 0x11111111,0x2222,0x3333,0x44,0x44,0x55,0x55,0x55,0x55,0x55,0x55);
 
 typedef struct _DEVICE_CONTEXT {
-    WDFUSBDEVICE    UsbDevice;        /* WDF USB 目标三对象 */
+    WDFUSBDEVICE    UsbDevice;        /* The three WDF USB target objects */
     WDFUSBINTERFACE UsbInterface;
-    WDFUSBPIPE      InterruptInPipe;  /* 连续读取器宿主 */
-    WDFUSBPIPE      BulkInPipe;       /* EvtIoRead 转发目标 */
+    WDFUSBPIPE      InterruptInPipe;  /* Host of the continuous reader */
+    WDFUSBPIPE      BulkInPipe;       /* EvtIoRead forward target */
 } DEVICE_CONTEXT, *PDEVICE_CONTEXT;
 
 WDF_DECLARE_CONTEXT_TYPE_WITH_NAME(DEVICE_CONTEXT, GetDeviceContext)
 
-/* 连续读取器收包回调（数据已在 buffer 中） */
+/* Continuous-reader receive callback (the data is already in the buffer) */
 static VOID EvtIntInReadComplete(WDFUSBPIPE Pipe, WDFMEMORY Buffer,
                                  size_t Offset, size_t NumBytesTransferred, PVOID Ctx)
 {
     PDEVICE_CONTEXT ctx = GetDeviceContext((WDFDEVICE)Ctx);
     UNREFERENCED_PARAMETER(Pipe); UNREFERENCED_PARAMETER(ctx);
-    /* 示例：直接取内存指针解析报告；生产代码应转投自有队列再由工作项处理 */
+    /* Example: take the memory pointer and parse the report; production code should queue it and handle it from a work item */
     UCHAR *p = (UCHAR *)WdfMemoryGetBuffer(Buffer, NULL) + Offset;
     UNREFERENCED_PARAMETER(p);
-    /* 重新消费数据后无需重新提交：框架自动补挂下一个读请求 */
+    /* After the data is consumed there is nothing to resubmit: the framework posts the next read */
 }
 
-/* 读取器失败回调：返回 TRUE 让框架重试，返回 FALSE 停止读取器 */
+/* Reader-failure callback: return TRUE to let the framework retry, FALSE to stop the reader */
 static BOOLEAN EvtReadersFailed(WDFUSBPIPE Pipe, NTSTATUS Status, USBD_STATUS UsbdStatus)
 {
     UNREFERENCED_PARAMETER(Pipe); UNREFERENCED_PARAMETER(UsbdStatus);
     return NT_SUCCESS(Status);
 }
 
-/* 队列读请求 → 批量 IN 管道 */
+/* Queue read request → bulk IN pipe */
 static VOID EvtIoRead(WDFQUEUE Queue, WDFREQUEST Request, size_t Length)
 {
     PDEVICE_CONTEXT ctx = GetDeviceContext(WdfIoQueueGetDevice(Queue));
@@ -147,9 +147,9 @@ static NTSTATUS EvtDeviceAdd(WDFDRIVER Driver, PWDFDEVICE_INIT pInit)
 
     WDF_PNPPOWER_EVENT_CALLBACKS_INIT(&pnp);
     pnp.EvtDevicePrepareHardware = EvtDevicePrepareHardware;
-    pnp.EvtDeviceReleaseHardware = NULL;             /* 简化骨架，生产需实现 */
+    pnp.EvtDeviceReleaseHardware = NULL;             /* Simplified skeleton; production must implement this */
     WdfDeviceInitSetPnpPowerEventCallbacks(pInit, &pnp);
-    WdfDeviceInitSetExclusive(pInit, TRUE);          /* 独占打开，防多进程并发直访 */
+    WdfDeviceInitSetExclusive(pInit, TRUE);          /* Exclusive open, so several processes cannot access it at once */
 
     WDF_OBJECT_ATTRIBUTES_INIT_CONTEXT_TYPE(&attrs, DEVICE_CONTEXT);
     st = WdfDeviceCreate(&pInit, &attrs, &device);
@@ -169,21 +169,21 @@ static NTSTATUS EvtDevicePrepareHardware(WDFDEVICE Device, WDFCMRESLIST R1, WDFC
     WDF_USB_CONTINUOUS_READER_CONFIG reader;
     NTSTATUS st;
 
-    st = WdfUsbTargetDeviceCreate(Device, WDF_NO_OBJECT_ATTRIBUTES, &ctx->UsbDevice); /* UMDF2 用 WithParameters 版本 */
+    st = WdfUsbTargetDeviceCreate(Device, WDF_NO_OBJECT_ATTRIBUTES, &ctx->UsbDevice); /* UMDF2 uses the WithParameters variant */
     if (!NT_SUCCESS(st)) return st;
     WDF_USB_DEVICE_SELECT_CONFIG_PARAMS_INIT_SINGLE_INTERFACE(&sel);
     st = WdfUsbTargetDeviceSelectConfig(ctx->UsbDevice, WDF_NO_OBJECT_ATTRIBUTES, &sel);
     if (!NT_SUCCESS(st)) return st;
     ctx->UsbInterface    = sel.Types.SingleInterface.ConfiguredUsbInterface;
-    ctx->InterruptInPipe = WdfUsbInterfaceGetConfiguredPipe(ctx->UsbInterface, 0, NULL); /* 索引按自家描述符 */
+    ctx->InterruptInPipe = WdfUsbInterfaceGetConfiguredPipe(ctx->UsbInterface, 0, NULL); /* Index follows your own descriptor */
     ctx->BulkInPipe      = WdfUsbInterfaceGetConfiguredPipe(ctx->UsbInterface, 1, NULL);
     if (ctx->InterruptInPipe == NULL || ctx->BulkInPipe == NULL) return STATUS_INVALID_DEVICE_STATE;
 
-    /* 需要非默认 alternate setting 时在此用 WdfUsbInterfaceSelectSetting() 重选 */
-    WDF_USB_CONTINUOUS_READER_CONFIG_INIT(&reader, EvtIntInReadComplete, Device, 8); /* 报文 8 字节 */
-    reader.BufferCount = 8;                                    /* 预挂 8 个读请求 */
+    /* When a non-default alternate setting is needed, reselect here with WdfUsbInterfaceSelectSetting() */
+    WDF_USB_CONTINUOUS_READER_CONFIG_INIT(&reader, EvtIntInReadComplete, Device, 8); /* The report is 8 bytes */
+    reader.BufferCount = 8;                                    /* Pre-post 8 read requests */
     reader.EvtUsbTargetPipeReadersFailed = EvtReadersFailed;
-    return WdfUsbTargetPipeConfigContinuousReader(ctx->InterruptInPipe, &reader); /* 缓冲须为 MaxPacketSize 整数倍 */
+    return WdfUsbTargetPipeConfigContinuousReader(ctx->InterruptInPipe, &reader); /* The buffer must be an integer multiple of MaxPacketSize */
 }
 
 NTSTATUS DriverEntry(PDRIVER_OBJECT DriverObject, PUNICODE_STRING RegistryPath)
@@ -208,27 +208,27 @@ There are two ways to make Windows bind WinUSB to a custom device. Both tell the
 | Distribution limit | The driver package should be signed | No host-side package |
 | Fits | Compatibility with old systems, cases that must install accompanying software | The first choice for a modern firmware device |
 
-An MS OS 2.0 descriptor hangs on the BOS Platform Capability (`bcdUSB >= 0x0210`) and declares `compatibleID = "WINUSB"`. Writing it on the firmware side is the same construction as the WebUSB BOS descriptor; see [../20-枝干-设备类协议/其他设备类/06-WebUSB与厂商自定义类.md](../20-枝干-设备类协议/其他设备类/06-WebUSB与厂商自定义类.md). The install-binding mechanism and the hardware/compatible ID matching rules are in [02-操作系统USB支持](02-操作系统USB支持.md).
+An MS OS 2.0 descriptor hangs on the BOS Platform Capability (`bcdUSB >= 0x0210`) and declares `compatibleID = "WINUSB"`. Writing it on the firmware side is the same construction as the WebUSB BOS descriptor; see [../20-枝干-设备类协议/其他设备类/06-WebUSB与厂商自定义类.md](../20-枝干-设备类协议/其他设备类/06-WebUSB与厂商自定义类.md). The install-binding mechanism and the hardware/compatible ID matching rules are in [Operating System USB Support](02-操作系统USB支持.md).
 
 ## 4. Power: selective suspend (Idle Usb)
 
 KMDF implements USB selective suspend with the framework idle timer: after the device has been idle past the timeout, the framework sends the idle notification for you, and the hub suspends that port. The corresponding specification semantics are in [../10-树干-USB核心/10-电源管理与挂起唤醒.md](../10-树干-USB核心/10-电源管理与挂起唤醒.md). Skeleton:
 
 ```c
-/* EvtDeviceAdd 里，WdfDeviceCreate 之后调用 */
+/* Call this inside EvtDeviceAdd, after WdfDeviceCreate */
 static NTSTATUS SetupIdle(WDFDEVICE Device)
 {
     WDF_DEVICE_POWER_POLICY_IDLE_SETTINGS idle;
     NTSTATUS st;
 
     WDF_DEVICE_POWER_POLICY_IDLE_SETTINGS_INIT(&idle, IdleUsbSelectiveSuspend);
-    idle.IdleTimeout = 5000;                       /* 空闲 5 s 申请挂起（毫秒） */
-    idle.UserControlOfIdleSettings = IdleAllowUserControl;   /* 允许设备管理器/电源策略覆盖 */
-    st = WdfDeviceAssignS0IdleSettings(Device, &idle);       /* 枚举常量名以官方文档为准 */
+    idle.IdleTimeout = 5000;                       /* After 5 s idle, request suspend (milliseconds) */
+    idle.UserControlOfIdleSettings = IdleAllowUserControl;   /* Allow Device Manager / the power policy to override */
+    st = WdfDeviceAssignS0IdleSettings(Device, &idle);       /* Enumeration constant names follow the official documentation */
     if (!NT_SUCCESS(st)) return st;
 
-    /* 设备固件已置 bmAttributes.bit5（远程唤醒）且需系统级(Sx)唤醒时，
-     * 再用 WDF_DEVICE_POWER_POLICY_SX_WAKE_SETTINGS + WdfDeviceAssignSxWakeSettings 配置 */
+    /* When device firmware has set bmAttributes.bit5 (remote wakeup) and system-level (Sx) wake is required,
+     * configure it with WDF_DEVICE_POWER_POLICY_SX_WAKE_SETTINGS + WdfDeviceAssignSxWakeSettings */
     return st;
 }
 ```
@@ -244,9 +244,9 @@ Key points:
 The WDK's standard approach is **WPP tracing**: write `DoTraceMessage`-style record points in the source. At compile time the WPP preprocessor expands them into ETW registration and formatting metadata. At run time, collect them by GUID/flag with `tracelog`/`logman` (or TraceView), and decode with `tracefmt`/`netsh trace convert`. The overhead is low enough to leave in a shipping driver; when something goes wrong, turn the playback switch on. Minimal wiring:
 
 ```c
-/* DriverEntry: */ WPP_INIT_TRACING(DriverObject, RegistryPath);   /* UMDF2 传上下文句柄 */
-/* 卸载回调:   */ WPP_CLEANUP();
-/* 任意记录点: */ DoTraceMessage(FLAG_INFO, "select config %!STATUS!", status);
+/* DriverEntry: */ WPP_INIT_TRACING(DriverObject, RegistryPath);   /* UMDF2 passes a context handle */
+/* Unload callback: */ WPP_CLEANUP();
+/* Any trace point: */ DoTraceMessage(FLAG_INFO, "select config %!STATUS!", status);
 ```
 
 Dynamic debugging has two more legs: WinDbg's `!wdfkd.wdflogdump` dumps the framework's built-in black-box log directly (no WPP has to be planted in advance), and `!wdfkd.wdfusbpipe`/`wdfusbinterface` inspect pipe state. KMDF Verification On (registry/Verifier) breaks immediately on object misuse or an IRQL violation. To capture protocol-layer traffic, go back to [../70-枝干-调试测试与安全/01-协议分析仪与抓包.md](../70-枝干-调试测试与安全/01-协议分析仪与抓包.md) (USBPcap/a hardware analyzer).
@@ -265,8 +265,8 @@ Dynamic debugging has two more legs: WinDbg's `!wdfkd.wdflogdump` dumps the fram
 
 ## Related nodes
 
-- [02-操作系统USB支持](02-操作系统USB支持.md): the Windows stack overview, binding rules, and error-code lookup
-- [04-libusb与用户态访问](04-libusb与用户态访问.md): the cross-platform alternative that needs no driver
+- [Operating System USB Support](02-操作系统USB支持.md): the Windows stack overview, binding rules, and error-code lookup
+- [libusb and User-Space Access](04-libusb与用户态访问.md): the cross-platform alternative that needs no driver
 - [../20-枝干-设备类协议/其他设备类/06-WebUSB与厂商自定义类.md](../20-枝干-设备类协议/其他设备类/06-WebUSB与厂商自定义类.md): the firmware-side implementation of MS OS descriptors / driverless WinUSB
 - [../10-树干-USB核心/10-电源管理与挂起唤醒.md](../10-树干-USB核心/10-电源管理与挂起唤醒.md): the protocol-layer semantics of selective suspend
 - [../70-枝干-调试测试与安全/01-协议分析仪与抓包.md](../70-枝干-调试测试与安全/01-协议分析仪与抓包.md): driver problems eventually have to be looked at on the wire

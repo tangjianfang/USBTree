@@ -41,16 +41,16 @@ How the configfs directory tree corresponds to descriptors:
 
 ```
 /sys/kernel/config/usb_gadget/g1/
-├── idVendor / idProduct / bcdUSB / bcdDevice   ← 设备描述符字段
+├── idVendor / idProduct / bcdUSB / bcdDevice   ← device-descriptor fields
 ├── bDeviceClass / bDeviceSubClass / bDeviceProtocol
-├── strings/0x409/{serialnumber,manufacturer,product}  ← 字符串描述符
-├── functions/                   ← 功能（= 接口群 + 类驱动行为）
+├── strings/0x409/{serialnumber,manufacturer,product}  ← string descriptors
+├── functions/                   ← functions (= a group of interfaces + class-driver behavior)
 │   ├── hid.usb0/  {protocol, subclass, report_length, report_desc}
 │   └── acm.usb0/
-├── configs/c.1/                 ← 一个目录 = 一个配置描述符
+├── configs/c.1/                 ← one directory = one configuration descriptor
 │   ├── MaxPower / bmAttributes / strings/0x409/configuration
-│   └── hid.usb0@ → ../../../functions/hid.usb0   ← 符号链接 = 把接口装进配置
-└── UDC                          ← 写入控制器名 = 开始枚举
+│   └── hid.usb0@ → ../../../functions/hid.usb0   ← symlink = put the interface into the configuration
+└── UDC                          ← write the controller name = start enumeration
 ```
 
 What that correspondence means: one gadget directory is one device; each subdirectory under `configs/` is one configuration descriptor; however many function symlinks you put into a configuration, that is how many interface groups the configuration descriptor contains (a composite device comes from this).
@@ -61,63 +61,63 @@ Run this as root **on the board** (the same recipe has been verified on boards w
 
 ```bash
 #!/bin/bash
-# gadget_hid_cdc.sh —— HID 键盘 + CDC-ACM 复合 gadget
+# gadget_hid_cdc.sh — HID keyboard + CDC-ACM composite gadget
 set -e
 
-# [1] 加载复合 gadget 框架（自动带出 configfs 挂载点）
+# [1] load the composite gadget framework (this also brings up the configfs mount point)
 modprobe libcomposite
 
-# [2] 进入 gadget 配置目录，新建一个 gadget "g1"
+# [2] enter the gadget config directory and create a gadget "g1"
 cd /sys/kernel/config/usb_gadget
 mkdir -p g1
 cd g1
 
-# [3] 设备描述符级属性：VID/PID/版本/USB 版本
-echo 0x1d6b > idVendor      # Linux Foundation（测试用；量产换自己的 VID）
-echo 0x0104 > idProduct     # Multifunction Composite Gadget 约定值
-echo 0x0100 > bcdDevice     # 设备版本号 v1.00
+# [3] device-descriptor-level attributes: VID/PID/version/USB version
+echo 0x1d6b > idVendor      # Linux Foundation (for testing; use your own VID in production)
+echo 0x0104 > idProduct     # the conventional value for Multifunction Composite Gadget
+echo 0x0100 > bcdDevice     # device version number v1.00
 echo 0x0200 > bcdUSB        # USB 2.0
 
-# [4] 字符串描述符（语言 0x0409 = 英语美国）
+# [4] string descriptors (language 0x0409 = English, United States)
 mkdir -p strings/0x409
-echo "fedcba9876543210" > strings/0x409/serialnumber  # 序列号：Windows 对 CDC 复合设备要求非空
+echo "fedcba9876543210" > strings/0x409/serialnumber  # serial number: Windows requires it to be non-empty for a CDC composite device
 echo "USBTree Lab"       > strings/0x409/manufacturer
 echo "Gadget HID+CDC"    > strings/0x409/product
 
-# [5] HID 功能：写报告描述符（标准 Boot 键盘，63 字节）必须在绑 UDC 前完成
+# [5] HID function: the report descriptor (standard Boot keyboard, 63 bytes) must be written before the UDC is bound
 mkdir -p functions/hid.usb0
-echo 1 > functions/hid.usb0/protocol        # 键盘协议
-echo 1 > functions/hid.usb0/subclass        # Boot 子类（可进 BIOS）
-echo 8 > functions/hid.usb0/report_length   # Input 报告 8 字节
-# 63 字节 Boot 键盘报告描述符（与《HID 键盘详解》逐字节一致）
+echo 1 > functions/hid.usb0/protocol        # keyboard protocol
+echo 1 > functions/hid.usb0/subclass        # Boot subclass (can be used from the BIOS)
+echo 8 > functions/hid.usb0/report_length   # Input report, 8 bytes
+# 63-byte Boot keyboard report descriptor (byte-for-byte the same as HID Keyboard in Detail)
 printf '\x05\x01\x09\x06\xa1\x01\x05\x07\x19\xe0\x29\xe7\x15\x00\x25\x01\x75\x01\x95\x08\x81\x02\x95\x01\x75\x08\x81\x01\x95\x05\x75\x01\x05\x08\x19\x01\x29\x05\x91\x02\x95\x01\x75\x03\x91\x01\x95\x06\x75\x08\x15\x00\x25\x65\x05\x07\x19\x00\x29\x65\x81\x00\xc0' > functions/hid.usb0/report_desc
 
-# [6] CDC-ACM 功能：无需额外配置，节点出现在绑定后（/dev/ttyGS0）
+# [6] CDC-ACM function: no extra configuration; the node appears after binding (/dev/ttyGS0)
 mkdir -p functions/acm.usb0
 
-# [7] 配置 c.1：功率与配置字符串
+# [7] configuration c.1: power and the configuration string
 mkdir -p configs/c.1/strings/0x409
 echo 250  > configs/c.1/MaxPower                    # mA
-echo 0x80 > configs/c.1/bmAttributes                # bit7 必须为 1（总线供电）
+echo 0x80 > configs/c.1/bmAttributes                # bit 7 must be 1 (bus powered)
 echo "HID+CDC Config" > configs/c.1/strings/0x409/configuration
 
-# [8] 把功能链接进配置——这一步才决定配置描述符里有什么接口
+# [8] link the functions into the configuration — this step decides which interfaces the configuration descriptor contains
 ln -s functions/hid.usb0 configs/c.1/
 ln -s functions/acm.usb0 configs/c.1/
 
-# [9] 绑定 UDC：写入控制器名，主机立刻开始枚举
-UDC=$(ls /sys/class/udc | head -n1)         # 例如 20980000.usb / musb-hdrc.0 / ci_hdrc.0
-echo "使用 UDC: $UDC"
+# [9] bind the UDC: write the controller name, and the host starts enumeration immediately
+UDC=$(ls /sys/class/udc | head -n1)         # for example 20980000.usb / musb-hdrc.0 / ci_hdrc.0
+echo "using UDC: $UDC"
 echo "$UDC" > UDC
 
-echo "gadget 已上线。设备侧串口节点: /dev/ttyGS0"
+echo "gadget is online. device-side serial node: /dev/ttyGS0"
 ```
 
 Unbind and clean up (you must take it offline before changing descriptors):
 
 ```bash
 cd /sys/kernel/config/usb_gadget/g1
-echo "" > UDC                        # 解绑控制器，主机侧设备消失
+echo "" > UDC                        # unbind the controller; the device disappears on the host
 rm configs/c.1/hid.usb0 configs/c.1/acm.usb0
 rmdir functions/hid.usb0 functions/acm.usb0
 cd /sys/kernel/config/usb_gadget && rmdir g1
@@ -133,7 +133,7 @@ dmesg | tail
 # [ 5432.35] usb 1-1.2: New USB device found, idVendor=1d6b, idProduct=0104
 # [ 5432.40] cdc_acm 1-1.2:1.0: ttyACM0: USB ACM device
 # [ 5432.45] hid-generic 1-1.2:1.2: hiddev0,hidraw2: USB HID v1.11 Keyboard
-lsusb                                        # 应看到 1d6b:0104 复合设备
+lsusb                                        # you should see the 1d6b:0104 composite device
 lsusb -v -d 1d6b:0104 | grep -E "bInterfaceClass|iProduct"
 ```
 
@@ -156,29 +156,29 @@ usbip (USB over IP) is kernel modules plus the `usbip` tool. The server wraps th
 ### Server (Linux, the device is plugged into this machine)
 
 ```bash
-# [1] 加载服务端内核模块
+# [1] load the server kernel module
 sudo modprobe usbip_host
 
-# [2] 列出本地设备，拿到 busid（形如 1-1.2）
+# [2] list local devices and get the busid (of the form 1-1.2)
 usbip list -l
 #  - busid 1-1.2 (1d6b:0104) USBTree Lab :: Gadget HID+CDC (…)
 
-# [3] 把设备标记为可导出
+# [3] mark the device as exportable
 sudo usbip bind --busid=1-1.2
 
-# [4] 启动服务守护进程（监听 TCP 3240；新版本发现流程另用 UDP 3240）
+# [4] start the server daemon (listens on TCP 3240; newer discovery also uses UDP 3240)
 sudo usbipd -D
 ```
 
 ### Client A: Linux
 
 ```bash
-sudo modprobe vhci_hcd                    # 虚拟主机控制器
-usbip list --remote=192.168.1.10          # 看服务端导出的设备
+sudo modprobe vhci_hcd                    # virtual host controller
+usbip list --remote=192.168.1.10          # see the devices the server exports
 sudo usbip attach --remote=192.168.1.10 --busid=1-1.2
-usbip port                                # 查看已 attach 的端口
-lsusb                                     # 设备已出现在本地
-sudo usbip detach --port=00               # 用完解绑
+usbip port                                # show ports that are already attached
+lsusb                                     # the device now shows up locally
+sudo usbip detach --port=00               # detach when finished
 ```
 
 ### Client B: Windows
@@ -187,9 +187,9 @@ The most mature option on Windows is **usbipd-win** (recommended by Microsoft, u
 
 ```powershell
 winget install usbipd
-usbipd list                                # 找到 busid，如 2-3
-usbipd bind --busid 2-3                    # 注册共享
-usbipd attach --wsl --busid 2-3            # 附给 WSL；WSL 内 lsusb 可见
+usbipd list                                # find the busid, such as 2-3
+usbipd bind --busid 2-3                    # register the share
+usbipd attach --wsl --busid 2-3            # attach to WSL; lsusb inside WSL can see it
 ```
 
 "Windows as a usbip client connecting to a Linux server" needs the third-party usbip-win project (the driver needs test signing; stability follows that project's README). **Watch the direction**: usbipd-win is the server; usbip-win is the client. Do not mix them up.
@@ -235,4 +235,4 @@ Example QEMU passthrough command: `qemu-system-x86_64 -device qemu-xhci -device 
 - [../10-树干-USB核心/08-枚举流程与标准请求.md](../10-树干-USB核心/08-枚举流程与标准请求.md): the full enumeration triggered at the moment the UDC is written
 - [../20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md](../20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md): the protocol basis of acm.usb0 in this example
 - [../20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md](../20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md): a line-by-line explanation of the 63-byte report descriptor in the script
-- [固件开发入门](固件开发入门/00-固件开发入门索引.md): the introductory path for implementing the same kind of device on an MCU
+- [Getting Started with Firmware](固件开发入门/00-固件开发入门索引.md): the introductory path for implementing the same kind of device on an MCU
