@@ -1,0 +1,22 @@
+# 页面朗读（tools/gen_tts.py）配置：哪些文章有朗读音频、用什么声音。
+# 改声音：只改 voice.name（或 rate），再跑 python3 tools/gen_tts.py --all 重新生成；validate 第 14 项会提示声音与音频不一致。
+# 文本从构建后的 site/dist 页面提取（与网页上看到的正文逐字一致，朗读时才能逐句高亮），
+# 所以生成前先 cd site && npm run build。代码块、表格、视频不读；Mermaid 图只播报一句「这里有一张图」。
+voice:
+  engine: azure
+  name: zh-CN-Xiaochen:DragonHDLatestNeural
+  rate: "+0%"
+  region: southeastasia   # 密钥在 ~/.azure-speech/env（AZURE_SPEECH_KEY=…，chmod 600，不入库）
+  bitrate: 40k            # MP3 CBR 单声道 24 kHz；CBR 才能在 iPhone Safari 上精确跳转
+# slug：音频目录名 site/public/audio/<slug>/（ASCII，便于 CDN 缓存与分享）
+pages:
+  - source: 10-树干-USB核心/08-枚举流程与标准请求.md
+    slug: usb-enumeration
+  - source: 10-树干-USB核心/06-四种传输类型.md
+    slug: usb-transfer-types
+  - source: 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+    slug: hid-report-descriptor
+  - source: 30-枝干-接口与供电/02-USBType-C详解.md
+    slug: usb-type-c
+  - source: 60-枝干-主机侧与实现/固件开发入门/01-USB设备固件整体架构.md
+    slug: firmware-architecture
