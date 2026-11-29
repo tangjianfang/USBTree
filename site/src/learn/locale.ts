@@ -14,7 +14,7 @@ export function barePath(pathname: string): string {
   return pathname.startsWith('/en/') ? pathname.slice(3) : pathname;
 }
 
-const ASSET = /^\/(audio|assets|_astro|data)(\/|$)/;
+const ASSET = /^\/(audio|assets|_astro|data|img)(\/|$)/;
 
 export function withLocale(en: boolean, href: string): string {
   if (!en || !href.startsWith('/') || href.startsWith('//') || href.startsWith('/en/') || href === '/en') return href;
@@ -23,7 +23,7 @@ export function withLocale(en: boolean, href: string): string {
   const cut = [hashAt, queryAt].filter((n) => n >= 0).sort((a, b) => a - b)[0] ?? href.length;
   const pathOnly = href.slice(0, cut);
   if (ASSET.test(pathOnly)) return href;
-  if (/\.(mp4|webm|png|jpe?g|svg|gif|vtt|pdf|zip|ya?ml|json|txt|mmd|md|html)$/i.test(pathOnly)) return href;
+  if (/\.(mp4|webm|png|jpe?g|svg|gif|webp|vtt|pdf|zip|ya?ml|json|txt|mmd|md|html|pcapng?)$/i.test(pathOnly)) return href;
   return '/en' + href;
 }
 

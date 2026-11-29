@@ -45,8 +45,8 @@ function prefixHref(url) {
   const pathOnly = hashAt >= 0 ? url.slice(0, hashAt) : url;
   const hash = hashAt >= 0 ? url.slice(hashAt) : '';
   if (pathOnly === '/en' || pathOnly.startsWith('/en/')) return url;
-  if (/^\/(audio|assets|_astro|data)(\/|$)/.test(pathOnly)) return url;
-  if (/\.(mp4|webm|png|jpe?g|svg|gif|vtt|pdf|zip|ya?ml|json|txt|mmd|md|html)$/i.test(pathOnly)) return url;
+  if (/^\/(audio|assets|_astro|data|img)(\/|$)/.test(pathOnly)) return url;
+  if (/\.(mp4|webm|png|jpe?g|svg|gif|webp|vtt|pdf|zip|ya?ml|json|txt|mmd|md|html|pcapng?)$/i.test(pathOnly)) return url;
   return (pathOnly === '/' ? '/en/' : '/en' + pathOnly) + hash;
 }
 const tr = (zh, en) => (LANG === 'en' ? en : zh);
