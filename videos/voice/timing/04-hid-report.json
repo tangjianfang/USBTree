@@ -1,0 +1,87 @@
+{
+ "voice": {
+  "engine": "azure",
+  "name": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "rate": "+0%",
+  "style": ""
+ },
+ "lead": 0.25,
+ "tail": 0.45,
+ "lines": {
+  "HID 报告描述符解析：以规范附录里的启动鼠标为例：50 个字节如何变成 3 字节报告": {
+   "spoken": "HID 报告描述符解析：以规范附录里的启动鼠标为例：50 个字节如何变成 3 字节报告",
+   "dur": 7.846,
+   "clip": "b11992499a5e3191.wav"
+  },
+  "这是 HID 1.11 附录 E.10 给出的鼠标报告描述符，一共 50 个字节": {
+   "spoken": "这是 HID 1.11 附录 E.10 给出的鼠标报告描述符，一共 50 个字节",
+   "dur": 5.742,
+   "clip": "80fabda76d92ed61.wav"
+  },
+  "每个短 Item 的第一个字节是前缀：bTag 4 位、bType 2 位、bSize 2 位": {
+   "spoken": "每个短 Item 的第一个字节是前缀：b Tag 4 位、b Type 2 位、b Size 2 位",
+   "dur": 6.797,
+   "clip": "9640486d5e2a62d6.wav"
+  },
+  "bType 区分 Main、Global、Local 三类；bSize 说明后面跟几个数据字节": {
+   "spoken": "b Type 区分 Main、Global、Local 三类；b Size 说明后面跟几个数据字节",
+   "dur": 6.707,
+   "clip": "b5ae0dbd47063a04.wav"
+  },
+  "解析器自上而下读 Item：Global 更新全局状态，Local 只对下一个 Main 有效": {
+   "spoken": "解析器自上而下读 Item：Global 更新全局状态，Local 只对下一个 Main 有效",
+   "dur": 6.799,
+   "clip": "e0b1bbc419460ae4.wav"
+  },
+  "先声明用途：Generic Desktop 页里的 Mouse，再开 Application 和 Physical 两层集合": {
+   "spoken": "先声明用途：Generic Desktop 页里的 Mouse，再开 Application 和 Physical 两层集合",
+   "dur": 7.201,
+   "clip": "afe466f71b8a1e8a.wav"
+  },
+  "三个按键：每个 1 位、取值 0/1，Report Count 3 × Report Size 1": {
+   "spoken": "三个按键：每个 1 位、取值 0 或 1，Report Count 3 乘 Report Size 1",
+   "dur": 6.499,
+   "clip": "21159eadd6a78056.wav"
+  },
+  "再补 5 个常量位，把按键凑成完整的 1 个字节": {
+   "spoken": "再补 5 个常量位，把按键凑成完整的 1 个字节",
+   "dur": 3.885,
+   "clip": "3e6072c2b629d3d9.wav"
+  },
+  "X、Y 各 8 位，取值 −127～127，Input 标记为相对量": {
+   "spoken": "X、Y 各 8 位，取值 负127到127，Input 标记为相对量",
+   "dur": 6.337,
+   "clip": "70e4c50d9d2aad68.wav"
+  },
+  "两个 End Collection 收尾，描述符结束": {
+   "spoken": "两个 End Collection 收尾，描述符结束",
+   "dur": 2.834,
+   "clip": "cd63e47f4e1798ba.wav"
+  },
+  "每个 Main Item 之后 Local 状态清空，Global 状态一直保留到被改写": {
+   "spoken": "每个 Main Item 之后 Local 状态清空，Global 状态一直保留到被改写",
+   "dur": 5.437,
+   "clip": "0232ee2200fce707.wav"
+  },
+  "设备发来 3 个字节：01 05 FB": {
+   "spoken": "设备发来 3 个字节：零一、零五、F B",
+   "dur": 3.815,
+   "clip": "b43e62dc2ce5fa77.wav"
+  },
+  "HUT 规定 Y 值随“由远及近”增大（屏幕上向下），所以 −5 是向上": {
+   "spoken": "HUT 规定 Y 值随“由远及近”增大，屏幕上向下，所以 负5 是向上",
+   "dur": 6.534,
+   "clip": "82f7fa08fdcfd08b.wav"
+  },
+  "掌握这四条，就能手工读懂任何 HID 报告描述符": {
+   "spoken": "掌握这四条，就能手工读懂任何 HID 报告描述符",
+   "dur": 4.407,
+   "clip": "d943071a8d4d87ab.wav"
+  },
+  "规范出处：HID 1.11 §6.2.2.2（短 Item：bSize / bType / bTag）；HID 1.11 §6.2.2.4–§6.2.2.8（Main / Global / Local Item 与 Input 标志位）；HID 1.11 附录 B.2（启动鼠标报告格式）、附录 E.10（鼠标报告描述符字节）；HID Usage Tables 1.7 §4.2（X 由左到右增大、Y 由远及近增大）": {
+   "spoken": "以上数值均按官方规范原文核对，具体章节见画面。",
+   "dur": 4.493,
+   "clip": "f47db4f93c9399b2.wav"
+  }
+ }
+}

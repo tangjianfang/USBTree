@@ -364,10 +364,11 @@ for (const pg of pages.values()) {
 // ───────────────────────────── 代码视频：嵌入对应正文 ─────────────────────────────
 const escA = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function videoFigure(v, { heading = true } = {}) {
-  const meta = [v.duration ? mmss(v.duration) : '', v.bytes ? `${(v.bytes / 1048576).toFixed(1)} MB` : ''].filter(Boolean).join(' · ');
+  // 字幕已烧录在画面里，不再挂 track 字幕轨（iOS Safari 等会再叠一层字幕）；字幕全文见 /videos/
+  const meta = [v.duration ? mmss(v.duration) : '', '中文旁白', v.bytes ? `${(v.bytes / 1048576).toFixed(1)} MB` : ''].filter(Boolean).join(' · ');
   return `<figure class="ut-video" id="video-${v.id}">\n` +
     `<div class="ut-video-frame"><video controls preload="none" playsinline width="1280" height="720" poster="/videos/${v.id}.png" aria-label="${escA(v.title)}（代码动画讲解）">` +
-    `<source src="/videos/${v.id}.mp4" type="video/mp4"><track kind="captions" srclang="zh-CN" label="中文字幕" src="/videos/${v.id}.vtt"></video></div>\n` +
+    `<source src="/videos/${v.id}.mp4" type="video/mp4"></video></div>\n` +
     `<figcaption>${heading ? `<span class="ut-video-title">🎬 代码视频：${escA(v.title)}</span>` : ''}<span class="ut-video-meta">${meta}</span>` +
     `<span class="ut-video-sum">${escA(v.summary)}</span>` +
     `<span class="ut-video-links"><a href="/videos/#${v.id}">全部代码视频</a><a href="/videos/${v.id}.mp4" download>下载 MP4</a><a href="${GH}/blob/main/videos/scenes/${v.scene}">动画源码</a></span></figcaption>\n</figure>`;
@@ -510,7 +511,7 @@ for (const s of sheetsCfg.sheets) {
 }
 {
   // 代码视频索引页
-  let body = `用 [Manim](https://www.manim.community/) 写成的代码动画：每个场景都是一份 Python 源码（[videos/](${GH}/tree/main/videos)），画面里的数值与时序都按官方规范核对，片尾列出章节号。视频不自动播放，点开才加载；字幕可在播放器里打开。\n\n`;
+  let body = `用 [Manim](https://www.manim.community/) 写成的代码动画：每个场景都是一份 Python 源码（[videos/](${GH}/tree/main/videos)），画面里的数值与时序都按官方规范核对，片尾列出章节号。每个视频都配有中文旁白，字幕已烧录在画面里；视频不自动播放，点开才加载。下方可展开每个视频的字幕全文。\n\n`;
   body += `<div class="ut-video-grid">\n`;
   for (const v of VIDEOS) {
     const vtt = fs.readFileSync(path.join(VIDEO_PUB, `${v.id}.vtt`), 'utf8');

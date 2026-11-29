@@ -1,0 +1,107 @@
+{
+ "voice": {
+  "engine": "azure",
+  "name": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "rate": "+0%",
+  "style": ""
+ },
+ "lead": 0.25,
+ "tail": 0.45,
+ "lines": {
+  "包、事务与数据切换：令牌 · 数据 · 握手，以及 DATA0/DATA1 如何防重复": {
+   "spoken": "包、事务与数据切换：令牌、数据、握手，以及 DATA0、DATA1 如何防重复",
+   "dur": 7.631,
+   "clip": "b4502568b0168e2a.wav"
+  },
+  "每个包都以 SYNC 开头，紧跟 8 位 PID，最后以 EOP 结束": {
+   "spoken": "每个包都以 SYNC 开头，紧跟 8 位 PID，最后以 EOP 结束",
+   "dur": 5.952,
+   "clip": "ffa49bd5dbd102d6.wav"
+  },
+  "PID 低 4 位是类型，高 4 位是它的反码；对不上就整个包丢弃": {
+   "spoken": "PID 低 4 位是类型，高 4 位是它的反码；对不上就整个包丢弃",
+   "dur": 6.109,
+   "clip": "500049cc738c150d.wav"
+  },
+  "常用 PID：令牌 OUT/IN/SOF/SETUP，数据 DATA0/DATA1，握手 ACK/NAK/STALL/NYET": {
+   "spoken": "常用 PID：令牌 OUT、IN、SOF、SETUP，数据 DATA0、DATA1，握手 ACK、NAK、STALL、NYET",
+   "dur": 11.204,
+   "clip": "48b26c2e97865318.wav"
+  },
+  "令牌包：PID + 7 位地址 + 4 位端点号 + CRC5，由主机发出": {
+   "spoken": "令牌包：PID 加 7 位地址 加 4 位端点号 加 CRC5，由主机发出",
+   "dur": 5.963,
+   "clip": "e4f5dfb7380de366.wav"
+  },
+  "数据包：PID + 载荷 + CRC16；握手包只有一个 PID": {
+   "spoken": "数据包：PID 加 载荷 加 CRC16；握手包只有一个 PID",
+   "dur": 5.797,
+   "clip": "96151bd31bfccde7.wav"
+  },
+  "三类包组成一笔事务，总线上一切都由主机发令牌开始": {
+   "spoken": "三类包组成一笔事务，总线上一切都由主机发令牌开始",
+   "dur": 4.662,
+   "clip": "b64bed1192ee3c39.wav"
+  },
+  "IN 事务：主机发 IN，设备回数据，主机回 ACK": {
+   "spoken": "IN 事务：主机发 IN，设备回数据，主机回 ACK",
+   "dur": 5.303,
+   "clip": "77e05aca2da519c1.wav"
+  },
+  "设备没数据就回 NAK，主机下次再问；端点出错则回 STALL": {
+   "spoken": "设备没数据就回 NAK，主机下次再问；端点出错则回 STALL",
+   "dur": 4.87,
+   "clip": "6f92dd966399612b.wav"
+  },
+  "OUT 事务方向相反：主机发数据，设备用 ACK / NAK / STALL 应答": {
+   "spoken": "OUT 事务方向相反：主机发数据，设备用 ACK、NAK、STALL 应答",
+   "dur": 7.774,
+   "clip": "b42eda69ac32a75d.wav"
+  },
+  "SETUP 事务：设备必须接收并 ACK，不允许 NAK 或 STALL": {
+   "spoken": "SETUP 事务：设备必须接收并 ACK，不允许 NAK 或 STALL",
+   "dur": 5.839,
+   "clip": "b591e442203475be.wav"
+  },
+  "收发双方各存一个序列位，数据包的 PID 携带发送方的序列位": {
+   "spoken": "收发双方各存一个序列位，数据包的 PID 携带发送方的序列位",
+   "dur": 5.175,
+   "clip": "74af6c89395726c8.wav"
+  },
+  "正常：DATA0 被接收，接收方翻转；发送方收到 ACK 后才翻转": {
+   "spoken": "正常：DATA0 被接收，接收方翻转；发送方收到 ACK 后才翻转",
+   "dur": 6.724,
+   "clip": "fb02145265bac7fb.wav"
+  },
+  "下一包用 DATA1，同样成功，双方回到 0": {
+   "spoken": "下一包用 DATA1，同样成功，双方回到 0",
+   "dur": 4.111,
+   "clip": "0edc254645cf7063.wav"
+  },
+  "但如果 ACK 在线上损坏，发送方以为失败，不翻转": {
+   "spoken": "但如果 ACK 在线上损坏，发送方以为失败，不翻转",
+   "dur": 4.259,
+   "clip": "b47d753fa4bc2d49.wav"
+  },
+  "发送方重发 DATA1；接收方发现 PID 与自己的序列位不符，判定为重复包": {
+   "spoken": "发送方重发 DATA1；接收方发现 PID 与自己的序列位不符，判定为重复包",
+   "dur": 7.322,
+   "clip": "e8133787d260634c.wav"
+  },
+  "丢弃数据但照样回 ACK，双方重新同步，数据不重不漏": {
+   "spoken": "丢弃数据但照样回 ACK，双方重新同步，数据不重不漏",
+   "dur": 6.292,
+   "clip": "f80cfb7ea142b456.wav"
+  },
+  "记住这四点，抓包时就能一眼读懂每一笔事务": {
+   "spoken": "记住这四点，抓包时就能一眼读懂每一笔事务",
+   "dur": 3.89,
+   "clip": "442c80e837de6b71.wav"
+  },
+  "规范出处：USB 2.0 §8.3.1 图 8-1、表 8-1（PID 格式与编码）；USB 2.0 §8.4.1–§8.4.6（令牌、数据、握手包与握手应答；§8.4.6.4 SETUP 不得 NAK/STALL）；USB 2.0 §8.5.2–§8.5.5（批量/控制/中断/同步事务）；USB 2.0 §8.6.1–§8.6.4（数据切换同步与重试，图 8-44～8-47）": {
+   "spoken": "以上数值均按官方规范原文核对，具体章节见画面。",
+   "dur": 4.493,
+   "clip": "f47db4f93c9399b2.wav"
+  }
+ }
+}
