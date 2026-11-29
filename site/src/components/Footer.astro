@@ -2,11 +2,13 @@
 import Default from '@astrojs/starlight/components/Footer.astro';
 import MermaidZoom from './MermaidZoom.astro';
 import MermaidRender from './MermaidRender.astro';
+import { isEnPath, withLocale } from '../learn/locale';
+const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
 ---
 <Default><slot /></Default>
 <div class="site-foot">
-  <span>USBTree · 内容以 MIT 许可发布 · 第三方规范原文不随站点分发</span>
-  <span><a href="https://github.com/tangjianfang/USBTree">源仓库</a> · <a href="/reference/specs/">规范索引</a> · <a href="/llms.txt">llms.txt</a></span>
+  <span>{en ? 'USBTree · MIT licensed · third-party specifications are not redistributed' : 'USBTree · 内容以 MIT 许可发布 · 第三方规范原文不随站点分发'}</span>
+  <span><a href="https://github.com/tangjianfang/USBTree">{en ? 'Repository' : '源仓库'}</a> · <a href={withLocale(en, '/reference/specs/')}>{en ? 'Specification index' : '规范索引'}</a> · <a href="/llms.txt">llms.txt</a></span>
 </div>
 <MermaidRender />
 <MermaidZoom />

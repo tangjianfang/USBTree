@@ -32,15 +32,15 @@ USB Power Delivery (PD) 是运行在 **CC 线**上的供电协商协议：Source
 
 ## 三、消息帧结构
 
-每条 PD 消息 = **16 位 Header** + 0~7 个 **32 位数据对象**。
+每条 PD 消息 = **16 位 Header** + 0–7 个 **32 位数据对象**。
 
 ### 3.1 Header 位段表
 
 | 位 | 字段 | 说明 |
 | --- | --- | --- |
 | 15 | Extended | 1 = 扩展消息（可跨多块，PD 3.0 分块传输） |
-| 14:12 | Number of Data Objects | 后续 32 位对象个数（0~7） |
-| 11:9 | Message ID | 消息序号（0~7 循环），配合 GoodCRC 去重/确认 |
+| 14:12 | Number of Data Objects | 后续 32 位对象个数（0–7） |
+| 11:9 | Message ID | 消息序号（0–7 循环），配合 GoodCRC 去重/确认 |
 | 8 | Port Power Role / Cable Plug | SOP 消息：电源角色（0=Sink,1=Source）；SOP'/SOP''：线缆插头端标识 |
 | 7:6 | Specification Revision | 00=Rev1, 01=Rev2（PD2.0）, 10=Rev3（PD3.0） |
 | 5 | Port Data Role | 0=UFP, 1=DFP |
@@ -69,9 +69,9 @@ Source_Capabilities 中的每个 32 位对象是一个 PDO (Power Data Object)�
 | Fixed Supply | 固定电压 + 最大电流 | 5 V 必为第 1 个；常用 9/15/20 V 档 |
 | Battery | 电压范围 + 最大功率 | 按功率请求，电池供电系统 |
 | Variable Supply（非电池） | Vmin/Vmax + 电流 | 电压可漂移的适配器 |
-| APDO: PPS (Augmented) | 3.3~21 V 内连续、**20 mV 步进**、电流 50 mA 步进、可随时再协商 | 直充/恒压恒流闭环，游戏手机快充主力 |
+| APDO: PPS (Augmented) | 3.3–21 V 内连续、**20 mV 步进**、电流 50 mA 步进、可随时再协商 | 直充/恒压恒流闭环，游戏手机快充主力 |
 | APDO: EPR | 28/36/48 V 固定档 | PD 3.1，需 5 A E-marker 线，进入 EPR 模式须专门流程 |
-| APDO: AVS | 连续可调电压（100 mV 步进量级） | SPR 档 15~20 V，EPR 档更高，档位细节见规范 |
+| APDO: AVS | 连续可调电压（100 mV 步进量级） | SPR 档 15–20 V，EPR 档更高，档位细节见规范 |
 
 ### 功率档位速查
 
@@ -95,7 +95,7 @@ Request 消息中的 32 位对象是 RDO (Request Data Object)，核心字段：
 | 23 | USB Comm Capable | 具备 USB 数据通信能力 |
 | 27 | GiveBack | 支持降档到最小工作电流（PD 3.0 起弱化为历史位） |
 | 26 | Capability Mismatch（能力不匹配位） | 1 = Source 无一档完全满足 Sink 需求，仅按最接近档位供电（evolve 勘误：曾误写为 B27，内核 `RDO_CAP_MISMATCH`=26） |
-| 31:28 | Object Position（对象位置） | 1~7：指向 Source_Capabilities 中被请求的那个 PDO（内核 `RDO_OBJ_POS_SHIFT`=28；evolve 勘误——曾误写为"EPR Mode"，进入 EPR 走 EPR_Mode Entry 消息序列，见 [08 篇](08-USBPD消息全表.md)） |
+| 31:28 | Object Position（对象位置） | 1–7：指向 Source_Capabilities 中被请求的那个 PDO（内核 `RDO_OBJ_POS_SHIFT`=28；evolve 勘误——曾误写为"EPR Mode"，进入 EPR 走 EPR_Mode Entry 消息序列，见 [08 篇](08-USBPD消息全表.md)） |
 
 **能力不匹配位**是诊断"能充但不满速"的关键证据；Object Position 指出请求的是第几个 PDO；**240 W 不是普通 Request 一步可达**——需先经 EPR Mode Entry 消息序列进入 EPR 模式（见 [08 篇](08-USBPD消息全表.md)）。
 

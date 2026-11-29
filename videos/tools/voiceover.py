@@ -25,6 +25,8 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent          # videos/
+sys.path.insert(0, str(HERE.parent / "tools"))
+from tts_lang import detect_lang, spoken_en, voice_cfg  # noqa: E402
 TIMING = HERE / "voice" / "timing"
 CACHE = Path(os.environ.get("USBTREE_VIDEO_OUT", HERE / "out")) / "voice"
 
@@ -157,7 +159,8 @@ def _azure(cfg: dict, s: str, dest: Path):
     if cfg.get("style"):
         body = f"<mstts:express-as style='{cfg['style']}'>{body}</mstts:express-as>"
     ssml = ("<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' "
-            "xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang='zh-CN'>"
+            "xmlns:mstts='https://www.w3.org/2001/mstts' "
+            f"xml:lang='{cfg.get('xml_lang') or 'zh-CN'}'>"
             f"<voice name='{cfg['name']}'>{body}</voice></speak>")
     req = urllib.request.Request(
         f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml.encode("utf-8"), method="POST",
@@ -207,13 +210,20 @@ def synth(cfg: dict, s: str) -> Path:
     raise SystemExit(f"合成失败：{s}")
 
 
+def _line_voice(cfg: dict, text: str) -> tuple[str, dict]:
+    """页面/稿件默认中文；一句英文（或中英混排里拉丁字母更多的一句）改用英语声音。"""
+    lang = detect_lang(text, "zh")
+    s = spoken_en(text) if lang == "en" else spoken(text)
+    return s, voice_cfg(cfg, lang)
+
+
 def cmd_tts(vid: str, cues_path: Path):
     cfg = load_voice_cfg()
     cues = json.loads(cues_path.read_text(encoding="utf-8"))["cues"]
     lines = {}
     for c in cues:
-        s = spoken(c["text"])
-        p = synth(cfg, s)
+        s, one = _line_voice(cfg, c["text"])
+        p = synth(one, s)
         d = round(duration(p), 3)
         lines[c["text"]] = {"spoken": s, "dur": d, "clip": p.name}
         print(f"  {d:5.2f}s  {s}")
@@ -237,7 +247,8 @@ def cmd_mix(vid: str, cues_path: Path, out: Path):
             raise SystemExit(f"时长表缺少这句字幕，请先重跑 tts：{c['text']}")
         clip = CACHE / ln["clip"]
         if not clip.exists():
-            clip = synth(cfg, ln["spoken"])
+            _s, one = _line_voice(cfg, c["text"])
+            clip = synth(one, ln["spoken"])
         start = c["start"] + tm["lead"]
         end = start + ln["dur"]
         cue_end = c["end"] if c["end"] is not None else total
@@ -277,6 +288,7 @@ if __name__ == "__main__":
     elif cmd == "mix":
         cmd_mix(args[0], Path(args[1]), Path(args[2]))
     elif cmd == "say":
-        print(spoken(args[0]))
+        s, one = _line_voice(load_voice_cfg(), args[0])
+        print(f"[{one['xml_lang']} {one['name']}] {s}")
     else:
         raise SystemExit(__doc__)

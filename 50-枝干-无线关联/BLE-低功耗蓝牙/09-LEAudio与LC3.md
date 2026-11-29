@@ -75,9 +75,9 @@ flowchart LR
 | 参数 | 典型取值 | 含义 |
 |---|---|---|
 | SDU_Interval | 7,500 / 10,000 μs | 上层交付一帧语音数据的周期（与 LC3 帧长对齐） |
-| Max_SDU | 26~120+ 字节 | 单个 SDU 上限（由码率×帧长决定） |
-| RTN（Retransmission Number） | 1~5 | 每个 CIS 事件内的重传次数 |
-| Max_Transport_Latency | 10~100 ms | 控制器侧允许的最大传输延迟 |
+| Max_SDU | 26–120+ 字节 | 单个 SDU 上限（由码率×帧长决定） |
+| RTN（Retransmission Number） | 1–5 | 每个 CIS 事件内的重传次数 |
+| Max_Transport_Latency | 10–100 ms | 控制器侧允许的最大传输延迟 |
 | Presentation_Delay | 数十 ms 起 | 接收端"收齐到播出"的缓冲延迟（约束见 BAP） |
 | CIG_Sync_Delay / CIS_Sync_Delay | 控制器计算 | 同步参考点，保证多声道同时对齐播放 |
 
@@ -184,7 +184,7 @@ LC3 是 SIG 为 LE Audio 指定的编码器（规范《Low Complexity Communicat
 |---|---|
 | 帧时长 | 7.5 ms 或 10 ms（二选一，逐流配置） |
 | 采样率 | 8 / 16 / 24 / 32 / 44.1 / 48 kHz |
-| 码率 | 16~320 kbps，逐帧可变（帧长按字节整数配置） |
+| 码率 | 16–320 kbps，逐帧可变（帧长按字节整数配置） |
 | 声道 | 单声道流；立体声 = 两条流/两个 ASE（保证声道同步与独立重传） |
 | 算法骨架 | DC 去除 + LTPF 长时后滤波 + MDCT 变换 + 谱系数量化 + 算术编码；帧间无依赖，丢一帧不扩散 |
 
@@ -198,7 +198,7 @@ LC3 是 SIG 为 LE Audio 指定的编码器（规范《Low Complexity Communicat
 | 帧时长 | 固定 7.5/10 ms 两档 | 随参数变化（子带/块配置），约数 ms 量级 |
 | 算法 | MDCT + 算术编码 | 子带编码（4/8 子带）+ 位分配 + 块缩放 |
 | 同码率质量 | 显著优于 SBC；SIG 宣称同质量下码率约为 SBC 一半 | 基线 |
-| 码率范围 | 16~320 kbps 连续可调 | A2DP 高质量档典型上限 ~328 kbps（44.1 kHz Joint Stereo） |
+| 码率范围 | 16–320 kbps 连续可调 | A2DP 高质量档典型上限 ≈328 kbps（44.1 kHz Joint Stereo） |
 | 承载 | LE ISO（CIS/BIS） | BR/EDR ACL（L2CAP，见 A2DP 篇） |
 | 系统延迟 | 算法延迟约一帧量级，且端到端延迟由 QoS 参数显式控制 | 算法延迟低但系统延迟由 A2DP 缓冲策略支配，不可显式协商 |
 

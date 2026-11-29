@@ -54,7 +54,7 @@ USBTMC 的所有批量通信都以一个 **12 字节消息头**开头，之后�
 | 偏移 | 字段 | 大小 | 说明 |
 |---|---|---|---|
 | 0 | MsgID | 1 | 消息类型（见第 4 节表） |
-| 1 | bTag | 1 | 传输标识，主机每发新头 +1，取值 1~255 |
+| 1 | bTag | 1 | 传输标识，主机每发新头 +1，取值 1–255 |
 | 2 | bTagInverse | 1 | bTag 的反码（如 0x5B ↔ 0xA4），用于帧完整性校验 |
 | 3 | Reserved | 1 | 必须 0x00 |
 | 4-7 | TransferSize | 4 | 消息数据字节数（不含头与对齐字节），小端（LSB 在前） |
@@ -64,7 +64,7 @@ USBTMC 的所有批量通信都以一个 **12 字节消息头**开头，之后�
 
 - 主机发出的每个批量 OUT 头携带新 bTag；设备的批量 IN 响应头必须**原样回显**引起该响应的命令的 MsgID/bTag/bTagInverse；
 - 若响应头与请求不匹配（bTagInverse ≠ bTag 反码、bTag 对不上、MsgID 不认识），主机按规范丢弃数据并走中止（INITIATE_ABORT_BULK_IN）恢复同步；设备侧发现参数非法则停转（Halt）批量端点；
-- 主机发送的每笔批量 OUT 事务总长须为 **4 字节对齐**（末尾补 0~3 个对齐字节）；设备的批量 IN 传输**必须以短包（short packet，含零长包）结束**。
+- 主机发送的每笔批量 OUT 事务总长须为 **4 字节对齐**（末尾补 0–3 个对齐字节）；设备的批量 IN 传输**必须以短包（short packet，含零长包）结束**。
 
 一次典型的 `*IDN?` 查询（USB488 设备）：
 
@@ -88,11 +88,11 @@ sequenceDiagram
 | 0x01 | OUT | DEV_DEP_MSG_OUT | 设备相关命令消息：主机向仪器写数据（SCPI 命令文本就坐在这里） |
 | 0x02 | OUT | REQUEST_DEV_DEP_MSG_IN | 请求响应：主机通知仪器"请在批量 IN 上回送数据"，TransferSize = 主机最多愿收多少 |
 | 0x02 | IN | DEV_DEP_MSG_IN | 对 REQUEST_DEV_DEP_MSG_IN 的响应消息（**与请求共用 MsgID 2**，靠方向与 bTag 区分） |
-| 0x03~0x7D | — | 保留 | USBTMC 保留 |
+| 0x03–0x7D | — | 保留 | USBTMC 保留 |
 | 0x7E | OUT | VENDOR_SPECIFIC_OUT | 厂商自定义命令消息 |
 | 0x7F | OUT/IN | REQUEST_VENDOR_SPECIFIC_IN / VENDOR_SPECIFIC_IN | 厂商自定义请求/响应 |
-| 0x80~0xBF | — | 保留 | **留给 USBTMC 子类**：USB488 子类在此定义了 0x80 TRIGGER |
-| 0xC0~0xFF | — | 保留 | 留给 VISA 规范 |
+| 0x80–0xBF | — | 保留 | **留给 USBTMC 子类**：USB488 子类在此定义了 0x80 TRIGGER |
+| 0xC0–0xFF | — | 保留 | 留给 VISA 规范 |
 
 > 注意两个易错点：其一，**响应消息 MsgID=2 而不是 3**（0x03 起均为保留值，Linux 内核 usbtmc 驱动即校验 `MsgID == 2`）；其二，主机一次必须把整条命令消息用**一笔传输**发完（DEV_DEP_MSG_OUT 例外，允许多笔传输续传）。完整表见 USBTMC 1.0 规范 Table 2。
 
@@ -100,7 +100,7 @@ sequenceDiagram
 
 | 消息 | 偏移 8 | 偏移 9 |
 |---|---|---|
-| DEV_DEP_MSG_OUT | bmTransferAttributes：D0=**EOM**（本传输最后一个数据字节即整条 USBTMC 消息的最后一个字节），D1~D7 保留 | 保留 |
+| DEV_DEP_MSG_OUT | bmTransferAttributes：D0=**EOM**（本传输最后一个数据字节即整条 USBTMC 消息的最后一个字节），D1–D7 保留 | 保留 |
 | REQUEST_DEV_DEP_MSG_IN | bmTransferAttributes：**D1=TermCharEnabled**（须设备在 GET_CAPABILITIES 中声明支持），D0 必须 0 | TermChar（终止字符值） |
 | DEV_DEP_MSG_IN | bmTransferAttributes：D0=EOM；D1=确实因 TermChar 而截断 | 保留 |
 
@@ -172,7 +172,7 @@ USB488 子类（bInterfaceProtocol=0x01）的核心设计是"**SCPI/IEEE 488.2 �
 | SRQ 服务请求 | 中断 IN 端点 |
 > 🔍 对抗抽查（evolve #60）：bNotify1 D7=1 + bNotify2 状态字节结构，与 USB488 子类规范 §4.3.1.3 比对一致。
  **bNotify1=0x81**（D7=1 子类格式，D6..D0=bTag=0x01）+ **bNotify2=状态字节（Status Byte）**；入队后设备须清除状态字节中的 RQS 位。主机读到 SRQ 即可串行轮询（serial poll）查明是谁在求助 |
-| READ_STATUS_BYTE | 控制请求 0x80 | 主机指定 bTag（2~127），响应 3 字节；**状态字节本体从中断 IN 端点回送**（bNotify1 的 bTag 字段回显请求 bTag，bNotify2=状态字节）；无中断端点时才直接在控制响应里给（RQS 恒 0） |
+| READ_STATUS_BYTE | 控制请求 0x80 | 主机指定 bTag（2–127），响应 3 字节；**状态字节本体从中断 IN 端点回送**（bNotify1 的 bTag 字段回显请求 bTag，bNotify2=状态字节）；无中断端点时才直接在控制响应里给（RQS 恒 0） |
 | 远地/本地 | 控制请求 0xA0/0xA1/0xA2 | REN_CONTROL（wValue=1/0 置位/复位 REN）、GO_TO_LOCAL（面板解锁）、LOCAL_LOCKOUT（本地锁定），能力位 RL1 |
 | 状态字节 MAV 位 | — | 488.2 接口在"输出队列有数据待读"时必须置 MAV，供主机同步等待 |
 
@@ -192,7 +192,7 @@ scope = rm.open_resource("USB0::0x0699::0x0368::C000001::INSTR")
 print(scope.query("*IDN?"))            # 写 *IDN? 并等待响应
 ```
 
-open_resource 时 VISA 完成：枚举 → 匹配 0xFE/0x03 → GET_CAPABILITIES → 后续读写全部映射为本文第 3~5 节的消息。调试看门道可用 Wireshark + usbmon（Linux）或 BusBee/硬件抓包仪，重点看 bTag 是否递增、EOM 位置、短包结尾。
+open_resource 时 VISA 完成：枚举 → 匹配 0xFE/0x03 → GET_CAPABILITIES → 后续读写全部映射为本文第 3–5 节的消息。调试看门道可用 Wireshark + usbmon（Linux）或 BusBee/硬件抓包仪，重点看 bTag 是否递增、EOM 位置、短包结尾。
 
 **Windows**：多数仪器装厂商 VISA（NI-VISA/Keysight/ TekVISA）后由其驱动接管；系统自带的 usbtmc.sys 也支持基本通道。
 

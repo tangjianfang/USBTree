@@ -1,5 +1,6 @@
 // 看板 / 路径 / 知识体系 / 模块页的客户端投影：把本机学习记录映射到服务端渲染好的节点上
 import { t } from './i18n';
+import { isEnPath, pickTitle, withLocale } from './locale';
 import { data, bank, project, moduleStates, recommend, streak, todayCount, dueIds, emit, esc, starStr, ago, DAILY_GOAL } from './engine';
 
 const SL = (s: string) => t(`state.${s}`);
@@ -7,6 +8,8 @@ const SL = (s: string) => t(`state.${s}`);
 const setT = (el: Element | null, k: string, v?: Record<string, unknown>) => { if (!el) return; const h = el as HTMLElement; h.dataset.i18n = k; if (v) h.dataset.i18nVars = JSON.stringify(v); else delete h.dataset.i18nVars; h.textContent = t(k, v); };
 
 export async function hydrate() {
+  const en = isEnPath(location.pathname);
+  const go = (href: string) => withLocale(en, href);
   const d = data(); const b = await bank(); const p = project();
   const { stats, states } = moduleStates(d, b);
   const M = new Map(d.modules.map((m: any) => [m.id, m]));
@@ -23,7 +26,7 @@ export async function hydrate() {
       li.querySelector('.pn-stars')!.textContent = starStr(st.stars);
       li.querySelector('.pn-state')!.textContent = id === rec ? (s === 'doing' ? `${t('state.next')} · ${st.mastery}%` : t('state.next')) : s === 'doing' ? `${SL(s)} ${st.mastery}%` : s === 'locked' ? t('state.lockedShort') : SL(s);
       const dot = li.querySelector('.pn-dot span'); if (dot && s === 'done') dot.textContent = '✓';
-      li.querySelector('.pn-link')!.setAttribute('aria-label', `${M.get(id).title}: ${SL(s)}, ${st.mastery}%, ${st.stars}★${id === rec ? ' · ' + t('state.next') : ''}`);
+      li.querySelector('.pn-link')!.setAttribute('aria-label', `${pickTitle(en, M.get(id))}: ${SL(s)}, ${st.mastery}%, ${st.stars}★${id === rec ? ' · ' + t('state.next') : ''}`);
       for (const l of li.querySelectorAll<HTMLElement>('[data-lesson]')) {
         const u = l.dataset.lesson!; const mk = l.querySelector('.ls-mark')!;
         mk.textContent = p.master.has(u) ? '★' : p.read.has(u) ? '✓' : '○'; l.dataset.read = p.master.has(u) ? 'master' : p.read.has(u) ? 'read' : '';
@@ -84,22 +87,22 @@ export async function hydrate() {
     const recId = recommend(track, states); const m = recId ? M.get(recId) : null;
     const tt = next.querySelector('.today-title'), ts = next.querySelector('.today-sub'); let href = '', cta = '';
     const tr = t(`track.${track.id}.title`);
-    if (due >= 5) { setT(tt, 'today.review.title', { n: due }); setT(ts, 'today.review.sub'); href = '/learn/review/'; cta = 'cta.review'; }
+    if (due >= 5) { setT(tt, 'today.review.title', { n: due }); setT(ts, 'today.review.sub'); href = go('/learn/review/'); cta = 'cta.review'; }
     else if (m) {
       const unread = m.lessons.find((l: any) => !p.read.has(l.url)); const st = stats.get(m.id)!;
-      if (unread) { setT(tt, 'today.read.title', { t: unread.title }); setT(ts, 'today.read.sub', { track: tr, m: m.title, r: st.readN, n: st.lessons }); href = unread.url; cta = 'cta.read'; }
-      else { setT(tt, 'today.practice.title', { m: m.title }); setT(ts, 'today.practice.sub', { p: st.mastery }); href = `/learn/practice/?m=${m.id}`; cta = 'cta.practice'; }
-    } else { setT(tt, 'today.done.title', { track: tr }); setT(ts, 'today.done.sub'); href = '/learn/test/'; cta = 'cta.test'; }
+      if (unread) { setT(tt, 'today.read.title', { t: pickTitle(en, unread) }); setT(ts, 'today.read.sub', { track: tr, m: pickTitle(en, m), r: st.readN, n: st.lessons }); href = go(unread.url); cta = 'cta.read'; }
+      else { setT(tt, 'today.practice.title', { m: pickTitle(en, m) }); setT(ts, 'today.practice.sub', { p: st.mastery }); href = go(`/learn/practice/?m=${m.id}`); cta = 'cta.practice'; }
+    } else { setT(tt, 'today.done.title', { track: tr }); setT(ts, 'today.done.sub'); href = go('/learn/test/'); cta = 'cta.test'; }
     const a = next.querySelector<HTMLAnchorElement>('.today-cta')!; a.href = href; setT(a.querySelector('.cta-t'), cta);
   }
 
   // 最近活动
   const rec = document.querySelector('.recent');
   if (rec) {
-    const lessonTitle = new Map<string, string>(); for (const m of d.modules) for (const l of m.lessons) lessonTitle.set(l.url, l.title);
+    const lessonTitle = new Map<string, string>(); for (const m of d.modules) for (const l of m.lessons) lessonTitle.set(l.url, pickTitle(en, l));
     const items = p.recent.slice(0, 6).map((e) => {
       if (e.t === 'session') return `<li><span>${e.d.kind === 'test' ? '📝' : e.d.kind === 'review' ? '🔁' : '✏️'} ${esc(e.d.title)} · ${e.d.ok}/${e.d.n}</span><time>${ago(e.at)}</time></li>`;
-      return `<li><span>${e.t === 'master' ? t('recent.master') : t('recent.read')} <a href="${e.id}">${esc(lessonTitle.get(e.id!) ?? e.id)}</a></span><time>${ago(e.at)}</time></li>`;
+      return `<li><span>${e.t === 'master' ? t('recent.master') : t('recent.read')} <a href="${go(String(e.id))}">${esc(lessonTitle.get(e.id!) ?? e.id)}</a></span><time>${ago(e.at)}</time></li>`;
     });
     rec.innerHTML = items.length ? items.join('') : `<li class="muted">${t('recent.empty')}</li>`;
   }

@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { buildToolsHub } from './tools-hub.mjs';
 import { writeBuildInfo } from './build-info.mjs';
+import { DIR_LABEL_EN, TOPIC_EN, LEVEL_EN, VIDEO_GROUP_EN, VIDEO_EN, PATH_EN, LAB_EN, NAV_EN } from './i18n-copy.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '..');
@@ -29,6 +30,26 @@ const posix = (p) => p.split(path.sep).join('/');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const warn = [];
+let LANG = 'zh';
+const EN_DIR = path.join(ROOT, 'i18n/en');
+function readLocale(rel) {
+  if (LANG === 'en') {
+    const p = path.join(EN_DIR, rel);
+    if (fs.existsSync(p)) return fs.readFileSync(p, 'utf8');
+  }
+  return read(rel);
+}
+function prefixHref(url) {
+  if (LANG !== 'en' || typeof url !== 'string' || !url.startsWith('/') || url.startsWith('//')) return url;
+  const hashAt = url.indexOf('#');
+  const pathOnly = hashAt >= 0 ? url.slice(0, hashAt) : url;
+  const hash = hashAt >= 0 ? url.slice(hashAt) : '';
+  if (pathOnly === '/en' || pathOnly.startsWith('/en/')) return url;
+  if (/^\/(audio|assets|_astro|data|img)(\/|$)/.test(pathOnly)) return url;
+  if (/\.(mp4|webm|png|jpe?g|svg|gif|webp|vtt|pdf|zip|ya?ml|json|txt|mmd|md|html|pcapng?)$/i.test(pathOnly)) return url;
+  return (pathOnly === '/' ? '/en/' : '/en' + pathOnly) + hash;
+}
+const tr = (zh, en) => (LANG === 'en' ? en : zh);
 
 const labsCfg = YAML.parse(fs.readFileSync(path.join(SITE, 'data/labs.yaml'), 'utf8'));
 const pathsCfg = YAML.parse(fs.readFileSync(path.join(SITE, 'data/paths.yaml'), 'utf8'));
@@ -107,7 +128,11 @@ const DIR_LABEL = {
   'Video-UVC': 'UVC 视频类', 'Audio-UAC': 'UAC 音频类', '其他设备类': '其他设备类', 'BLE-低功耗蓝牙': 'BLE 低功耗蓝牙',
   '固件开发入门': '固件开发入门',
 };
-const dirLabel = (d) => DIR_LABEL[path.posix.basename(d)] || path.posix.basename(d).replace(/^\d\d-(树干|枝干)?-?/, '');
+const dirLabel = (d) => {
+  const base = path.posix.basename(d);
+  const zh = DIR_LABEL[base] || base.replace(/^\d\d-(树干|枝干)?-?/, '');
+  return LANG === 'en' ? (DIR_LABEL_EN[base] || zh) : zh;
+};
 
 function topicOf(rel) {
   if (/^(README|00-知识树总图|COVERAGE|CONTRIBUTING)\.md$/.test(rel) || rel.startsWith('docs/')) return 'guide';
@@ -242,7 +267,7 @@ function titleForUrl(url) {
   if (_titleCache.has(u)) return _titleCache.get(u);
   let t = null;
   for (const pg of pages.values()) if (pg.url === u) {
-    const src = fs.readFileSync(path.join(ROOT, pg.rel), 'utf8');
+    const src = readLocale(pg.rel);
     t = (src.match(/^title:\s*["']?(.+?)["']?\s*$/m) || src.match(/^# (.+)$/m) || [])[1] || null;
     break;
   }
@@ -302,13 +327,16 @@ function transformBody(body, srcRel, ctx, { isTechDoc } = {}) {
     // 待核实 标记（跳过行内代码）
     seg = seg.split(/(`[^`\n]*`)/).map((s, i) => i % 2 ? s : s
       .replace(/\*\*待核实\*\*/g, '<span class="tbv">待核实</span>')
-      .replace(/(?<![">])待核实(?![<])/g, '<span class="tbv">待核实</span>')).join('');
+      .replace(/(?<![">\w])待核实(?![<\w])/g, '<span class="tbv">待核实</span>')
+      .replace(/\*\*to be verified\*\*/gi, '<span class="tbv">to be verified</span>')
+      .replace(/(?<![">\w])to be verified(?![<\w])/gi, '<span class="tbv">to be verified</span>')).join('');
     return rewriteLinks(seg, srcRel, ctx);
   });
   // mermaid：去掉写死浅色主题的 init 指令，让图随站点明暗切换
   body = body.replace(/(```mermaid\n)%%\{init:[^\n]*\}%%\n/g, '$1');
   ctx.tbv = (body.match(/class="tbv"/g) || []).length;
-  ctx.tbvAnchor = /^#{2,3} 待确认项/m.test(body);
+  const tbvHead = body.match(/^#{2,3} (待确认项|.*\bto be verified\b.*)$/im);
+  ctx.tbvAnchor = tbvHead ? tbvHead[1].trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff\s-]/g, '').trim().replace(/\s+/g, '-') : '';
   return body;
 }
 
@@ -316,7 +344,7 @@ function transformBody(body, srcRel, ctx, { isTechDoc } = {}) {
 const labByConcept = {};
 for (const lab of labsCfg.labs) for (const c of lab.concepts) {
   if (!pages.has(c)) { warn.push(`labs.yaml: 概念页不存在 ${c}`); continue; }
-  (labByConcept[c] ||= []).push({ title: lab.title, href: `/labs/${lab.id}/` });
+  (labByConcept[c] ||= []).push({ id: lab.id, title: lab.title, href: `/labs/${lab.id}/` });
 }
 
 // ───────────────────────────── 图谱：实体 → 文档 ─────────────────────────────
@@ -334,23 +362,56 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.rmSync(GEN, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(GEN, { recursive: true });
 const writeDoc = (slug, fm, body, ext = 'md') => {
-  const file = path.join(OUT, (slug || 'index') + (slug && !slug.includes('/') && false ? '' : '') + '.' + ext);
+  const root = LANG === 'en' ? path.join(OUT, 'en') : OUT;
+  const file = path.join(root, (slug || 'index') + '.' + ext);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const clean = Object.fromEntries(Object.entries(fm).filter(([, v]) => v !== undefined && v !== null && !(Array.isArray(v) && !v.length)));
-  fs.writeFileSync(file, `---\n${YAML.stringify(clean, { lineWidth: 0 })}---\n\n${body.trim()}\n`);
+  // Astro 把 frontmatter slug 当作内容 id。中英两份若写成同一个 slug 会互相覆盖，
+  // 根路径会渲出英文正文。英文 id 必须带 en/ 前缀，Starlight 才把它当成 /en/ 路由。
+  if (LANG === 'en') {
+    const raw = clean.slug !== undefined ? String(clean.slug) : String(slug || '');
+    const base = raw.replace(/^\/+|\/+$/g, '');
+    clean.slug = base === '' || base === 'index' ? 'en' : (base === 'en' || base.startsWith('en/') ? base : `en/${base}`);
+  }
+  let outBody = String(body);
+  if (LANG === 'en' && ext === 'mdx') outBody = outBody.replace(/(from\s+['"])(\.\.\/)/g, '$1../$2');
+  if (LANG === 'en') {
+    outBody = outBody.replaceAll('/diagrams/usb2-packet-layouts.svg', '/diagrams/usb2-packet-layouts.en.svg');
+    outBody = outBody.replace(/(\]\(|href=")(\/[^)"\s]+)/g, (m, a, u) => a + prefixHref(u));
+  }
+  for (const key of ['prereqs', 'labs', 'concepts']) {
+    if (Array.isArray(clean[key])) clean[key] = clean[key].map((x) => (x && x.href ? { ...x, href: prefixHref(x.href) } : x));
+  }
+  fs.writeFileSync(file, `---\n${YAML.stringify(clean, { lineWidth: 0 })}---\n\n${outBody.trim()}\n`);
 };
 
+const localeSidebars = {};
+const localePacks = {};
+function emit(lang) {
+  LANG = lang;
+  const enYaml = (rel) => {
+    const p = path.join(EN_DIR, rel);
+    if (!fs.existsSync(p)) return {};
+    try { return YAML.parse(fs.readFileSync(p, 'utf8')) || {}; } catch { return {}; }
+  };
+  const pathOver = enYaml('learn/paths.yaml');
+  const labOver = enYaml('learn/labs.yaml');
+  const pathEn = (id) => pathOver[id] || PATH_EN[id];
+  const labEn = (id) => (typeof labOver[id] === 'string' ? labOver[id] : null) || LAB_EN[id];
+_titleCache.clear();
 const meta = {}; // rel -> computed meta for listings
 for (const pg of pages.values()) {
-  const { fm, body: raw } = splitFrontmatter(read(pg.rel));
+  const zhSplit = splitFrontmatter(read(pg.rel));
+  const { fm, body: raw } = splitFrontmatter(readLocale(pg.rel));
   let title = fm.title || (raw.match(/^# (.+)$/m) || [])[1]?.trim() || path.posix.basename(pg.rel, '.md');
   if (pg.rel.startsWith('skills/')) title = (raw.match(/^# (.+)$/m) || [])[1]?.trim() || fm.name || title;
-  if (pg.rel === 'README.md') title = '关于 USBTree';
+  if (pg.rel === 'README.md') title = tr('关于 USBTree', 'About USBTree');
   const ctx = { links: [], specs: [], scope: [], prevLeaf: null };
   const isTechDoc = pg.rel.startsWith('tech-doc/');
   const body = transformBody(raw, pg.rel, ctx, { isTechDoc });
-  const fl = String(fm.level ?? '').replace(/^L/i, ''); // frontmatter level: 1~4 / L1~L4 覆盖自动推断
-  const level = /^[1-4]$/.test(fl) ? +fl : levelOf(pg.rel, title);
+  const fl = String(fm.level ?? zhSplit.fm.level ?? '').replace(/^L/i, ''); // frontmatter level: 1~4 / L1~L4 覆盖自动推断
+  const zhTitle = zhSplit.fm.title || (zhSplit.body.match(/^# (.+)$/m) || [])[1]?.trim() || title;
+  const level = /^[1-4]$/.test(fl) ? +fl : levelOf(pg.rel, zhTitle);
   // 前置阅读：上一叶 + 图谱 prerequisite
   const prereqs = [];
   const pushPre = (rel) => { if (rel && pages.has(rel) && rel !== pg.rel && !prereqs.some((p) => p.rel === rel)) prereqs.push({ rel }); };
@@ -366,17 +427,23 @@ for (const pg of pages.values()) {
 }
 // ───────────────────────────── 代码视频：嵌入对应正文 ─────────────────────────────
 const escA = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function videoCopy(v) {
+  const en = LANG === 'en' ? VIDEO_EN[v.id] : null;
+  return en ? { ...v, title: en.title, summary: en.summary } : v;
+}
 function videoFigure(v, { heading = true } = {}) {
   // 字幕已烧录在画面里，不再挂 track 字幕轨（iOS Safari 等会再叠一层字幕）；字幕全文见 /videos/
-  const metaBits = [v.order ? `第 ${v.order} 集` : '', v.duration ? mmss(v.duration) : '', '中文旁白', v.bytes ? `${(v.bytes / 1048576).toFixed(1)} MB` : ''].filter(Boolean).join(' · ');
-  const series = `<a href="/videos/#${v.id}">${v.order ? `系列第 ${v.order} 集` : '全部代码视频'}</a>`;
-  const script = v.script ? `<a href="${GH}/blob/main/videos/${v.script}">旁白稿</a>` : '';
+  // 成片旁白仍是中文（本轮不重渲）。英文页只改标题与说明，并标明旁白语言。
+  const c = videoCopy(v);
+  const metaBits = [v.order ? tr(`第 ${v.order} 集`, `Episode ${v.order}`) : '', v.duration ? mmss(v.duration) : '', tr('中文旁白', 'Chinese narration'), v.bytes ? `${(v.bytes / 1048576).toFixed(1)} MB` : ''].filter(Boolean).join(' · ');
+  const series = `<a href="/videos/#${v.id}">${v.order ? tr(`系列第 ${v.order} 集`, `Episode ${v.order}`) : tr('全部代码视频', 'All code videos')}</a>`;
+  const script = v.script ? `<a href="${GH}/blob/main/videos/${v.script}">${tr('旁白稿', 'narration script')}</a>` : '';
   return `<figure class="ut-video" id="video-${v.id}">\n` +
-    `<div class="ut-video-frame"><video controls preload="none" playsinline width="1280" height="720" poster="/videos/${v.id}.png" aria-label="${escA(v.title)}（代码动画讲解）">` +
+    `<div class="ut-video-frame"><video controls preload="none" playsinline width="1280" height="720" poster="/videos/${v.id}.png" aria-label="${escA(c.title)}">` +
     `<source src="/videos/${v.id}.mp4" type="video/mp4"></video></div>\n` +
-    `<figcaption>${heading ? `<span class="ut-video-title">🎬 代码视频：${escA(v.title)}</span>` : ''}<span class="ut-video-meta">${metaBits}</span>` +
-    `<span class="ut-video-sum">${escA(v.summary)}</span>` +
-    `<span class="ut-video-links">${series}<a href="/videos/${v.id}.mp4" download>下载 MP4</a><a href="${GH}/blob/main/videos/scenes/${v.scene}">动画源码</a>${script}</span></figcaption>\n</figure>`;
+    `<figcaption>${heading ? `<span class="ut-video-title">🎬 ${tr('代码视频：', 'Code video: ')}${escA(c.title)}</span>` : ''}<span class="ut-video-meta">${metaBits}</span>` +
+    `<span class="ut-video-sum">${escA(c.summary)}</span>` +
+    `<span class="ut-video-links">${series}<a href="/videos/${v.id}.mp4" download>${tr('下载 MP4', 'Download MP4')}</a><a href="${GH}/blob/main/videos/scenes/${v.scene}">${tr('动画源码', 'animation source')}</a>${script}</span></figcaption>\n</figure>`;
 }
 for (const v of VIDEOS) for (const rel of v.pages || []) {
   const pg = pages.get(rel);
@@ -385,7 +452,7 @@ for (const v of VIDEOS) for (const rel of v.pages || []) {
   // 放在第一个 H2 之前（导语之后）；正文没有 H2 时放最前
   const i = pg.body.search(/^## /m);
   pg.body = i >= 0 ? pg.body.slice(0, i) + fig + '\n\n' + pg.body.slice(i) : fig + '\n\n' + pg.body;
-  (meta[rel].videos ||= []).push({ id: v.id, title: v.title });
+  (meta[rel].videos ||= []).push({ id: v.id, title: videoCopy(v).title });
 }
 
 for (const pg of pages.values()) {
@@ -394,22 +461,22 @@ for (const pg of pages.values()) {
   writeDoc(pg.slug, {
     title: m.title, description: m.desc || undefined, slug: pg.slug, topic: m.topic,
     lastUpdated: m.lastUpdated ? new Date(m.lastUpdated) : undefined,
-    editUrl: `${GH}/edit/main/${encodeURI(pg.rel)}`,
+    editUrl: `${GH}/edit/main/${encodeURI(LANG === 'en' && fs.existsSync(path.join(EN_DIR, pg.rel)) ? 'i18n/en/' + pg.rel : pg.rel)}`,
     level: m.level, readingMinutes: m.minutes, source: pg.rel, sourceUrl: `${GH}/blob/main/${encodeURI(pg.rel)}`,
     section: section || undefined,
     prereqs: m.prereqs.slice(0, 3).map((p) => ({ title: meta[p.rel].title, href: meta[p.rel].url })),
-    specs: m.specs, labs: labByConcept[pg.rel] || [], tbv: m.tbv || undefined, tbvAnchor: m.tbvAnchor || undefined, verified: m.verified, docType: m.docType,
+    specs: m.specs, labs: (labByConcept[pg.rel] || []).map((l) => ({ title: LANG === 'en' && labEn(l.id) ? labEn(l.id) : l.title, href: l.href })), tbv: m.tbv || undefined, tbvAnchor: m.tbvAnchor || undefined, verified: m.verified, docType: m.docType,
   }, pg.body);
 }
 
 // ───────────────────────────── 目录落地页 ─────────────────────────────
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const levelChip = (l) => `<span class="lvl lvl-${l}">L${l} ${LEVEL_NAME[l]}</span>`;
+const levelChip = (l) => `<span class="lvl lvl-${l}">L${l} ${LANG === 'en' ? LEVEL_EN[l] : LEVEL_NAME[l]}</span>`;
 function card(rel) {
   const m = meta[rel];
   return `<a class="doc-card" href="${m.url}"><span class="doc-card-title">${esc(m.title)}</span>` +
-    `<span class="doc-card-desc">${esc(m.desc)}</span><span class="doc-card-meta">${levelChip(m.level)}<span>约 ${m.minutes} 分钟</span>` +
-    `${(labByConcept[rel] || []).length ? '<span class="has-lab">🧪 有配套实验</span>' : ''}</span></a>`;
+    `<span class="doc-card-desc">${esc(m.desc)}</span><span class="doc-card-meta">${levelChip(m.level)}<span>${tr(`约 ${m.minutes} 分钟`, `about ${m.minutes} min`)}</span>` +
+    `${(labByConcept[rel] || []).length ? `<span class="has-lab">🧪 ${tr('有配套实验', 'has a lab')}</span>` : ''}</span></a>`;
 }
 const childrenOf = (dir) => {
   const files = [...pages.keys()].filter((r) => path.posix.dirname(r) === dir && !r.endsWith('/README.md'));
@@ -423,16 +490,16 @@ for (const [dir, url] of dirIndex) {
   const intro = idx ? meta[idx].desc : '';
   let body = intro ? `${intro}\n\n` : '';
   const total = [...pages.keys()].filter((r) => r.startsWith(dir + '/')).length;
-  body += `<div class="dir-stats"><span>${total} 篇</span>${[1, 2, 3, 4].map((l) => {
+  body += `<div class="dir-stats"><span>${tr(`${total} 篇`, `${total} pages`)}</span>${[1, 2, 3, 4].map((l) => {
     const n = [...pages.keys()].filter((r) => r.startsWith(dir + '/') && meta[r].level === l).length; return n ? levelChip(l) + `<b>${n}</b>` : '';
   }).join('')}</div>\n\n`;
-  if (files.length) body += `## 本分枝文档\n\n<div class="doc-grid">\n${files.map(card).join('\n')}\n</div>\n\n`;
+  if (files.length) body += `## ${tr('本分枝文档', 'Documents in this branch')}\n\n<div class="doc-grid">\n${files.map(card).join('\n')}\n</div>\n\n`;
   for (const sd of subdirs) {
     const sub = [...pages.keys()].filter((r) => r.startsWith(sd + '/'));
     body += `## [${dirLabel(sd)}](${dirIndex.get(sd)})\n\n<div class="doc-grid">\n${sub.map(card).join('\n')}\n</div>\n\n`;
   }
   const lab = labsCfg.labs.filter((l) => l.concepts.some((c) => c.startsWith(dir + '/')));
-  if (lab.length) body += `## 配套实验\n\n${lab.map((l) => `- [${l.title}](/labs/${l.id}/)`).join('\n')}\n`;
+  if (lab.length) body += `## ${tr('配套实验', 'Related labs')}\n\n${lab.map((l) => `- [${LANG === 'en' && labEn(l.id) ? labEn(l.id) : l.title}](/labs/${l.id}/)`).join('\n')}\n`;
   writeDoc(dir, { title: dirLabel(dir), description: intro || `${dirLabel(dir)}：${total} 篇文档总览`, slug: dir, topic: topicOf(dir + '/x.md'),
     tableOfContents: false, section: dir.includes('/') ? dirLabel(path.posix.dirname(dir)) : undefined }, body);
 }
@@ -440,7 +507,8 @@ for (const [dir, url] of dirIndex) {
 // ───────────────────────────── 手写内容（site/content） ─────────────────────────────
 const authoredLinks = [];
 for (const rel of walkAbs(AUTHORED)) {
-  const src = fs.readFileSync(path.join(AUTHORED, rel), 'utf8');
+  const enAuth = path.join(EN_DIR, 'site/content', rel);
+  const src = (LANG === 'en' && fs.existsSync(enAuth)) ? fs.readFileSync(enAuth, 'utf8') : fs.readFileSync(path.join(AUTHORED, rel), 'utf8');
   const { fm, body } = splitFrontmatter(src);
   const slug = rel.replace(/\.(md|mdx)$/, '').replace(/(^|\/)index$/, '');
   const ext = rel.endsWith('.mdx') ? 'mdx' : 'md';
@@ -461,67 +529,95 @@ function walkAbs(base, sub = '') {
 }
 
 // ───────────────────────────── 学习路线 ─────────────────────────────
-const labTitle = Object.fromEntries(labsCfg.labs.map((l) => [l.id, l.title]));
+const labTitle = Object.fromEntries(labsCfg.labs.map((l) => [l.id, LANG === 'en' && labEn(l.id) ? labEn(l.id) : l.title]));
 const stages = pathsCfg.stages.map((s, i) => ({
-  ...s, n: i + 1,
+  ...s, title: LANG === 'en' && pathEn(s.id) ? pathEn(s.id).title : s.title, goal: LANG === 'en' && pathEn(s.id) ? pathEn(s.id).goal : s.goal, n: i + 1,
   pages: s.pages.map((r) => { if (!meta[r]) { warn.push(`paths.yaml: 页面不存在 ${r}`); return null; } return { rel: r, title: meta[r].title, url: meta[r].url, level: meta[r].level, minutes: meta[r].minutes, desc: meta[r].desc }; }).filter(Boolean),
   labs: (s.labs || []).map((id) => ({ id, title: labTitle[id], url: `/labs/${id}/` })),
 }));
 {
-  let body = `按“由浅入深”排好的 ${stages.length} 个阶段。每个阶段列出必读文档（难度、预计阅读时长）与可以动手验证的实验。只想查资料，直接用顶部搜索或[速查卡](/reference/cheatsheets/)。\n\n`;
+  let body = tr(
+    `按“由浅入深”排好的 ${stages.length} 个阶段。每个阶段列出必读文档（难度、预计阅读时长）与可以动手验证的实验。只想查资料，直接用顶部搜索或[速查卡](/reference/cheatsheets/)。\n\n`,
+    `${stages.length} stages, from the map of USB to spec-level reading. Each stage lists the pages to read (level and time) and a lab you can run. To look something up, use search or the [cheat sheets](/reference/cheatsheets/).\n\n`,
+  );
   body += `<ol class="path-timeline">\n`;
   for (const s of stages) {
     const mins = s.pages.reduce((a, p) => a + p.minutes, 0);
     body += `<li class="path-stage" id="${s.id}"><div class="path-stage-head"><span class="path-num">${s.n}</span><div><h2>${esc(s.title)}</h2><p>${esc(s.goal)}</p>` +
-      `<p class="path-meta">${s.pages.length} 篇 · 阅读约 ${Math.round(mins / 6) / 10 >= 1 ? (Math.round(mins / 6) / 10) + ' 小时' : mins + ' 分钟'}</p></div></div>\n<ul class="path-pages">\n` +
-      s.pages.map((p) => `<li><a href="${p.url}">${esc(p.title)}</a> ${levelChip(p.level)}<span class="muted">${p.minutes} 分钟</span></li>`).join('\n') +
-      `\n</ul>${s.labs.length ? `<p class="path-labs">🧪 动手：${s.labs.map((l) => `<a href="${l.url}">${esc(l.title)}</a>`).join(' · ')}</p>` : ''}</li>\n`;
+      `<p class="path-meta">${tr(`${s.pages.length} 篇 · 阅读约 ${Math.round(mins / 6) / 10 >= 1 ? (Math.round(mins / 6) / 10) + ' 小时' : mins + ' 分钟'}`, `${s.pages.length} pages · about ${Math.round(mins / 6) / 10 >= 1 ? (Math.round(mins / 6) / 10) + ' h' : mins + ' min'}`)}</p></div></div>\n<ul class="path-pages">\n` +
+      s.pages.map((p) => `<li><a href="${p.url}">${esc(p.title)}</a> ${levelChip(p.level)}<span class="muted">${tr(`${p.minutes} 分钟`, `${p.minutes} min`)}</span></li>`).join('\n') +
+      `\n</ul>${s.labs.length ? `<p class="path-labs">🧪 ${tr('动手：', 'Try: ')}${s.labs.map((l) => `<a href="${l.url}">${esc(l.title)}</a>`).join(' · ')}</p>` : ''}</li>\n`;
   }
   body += `</ol>\n`;
-  writeDoc('guide/learning-paths', { title: '学习路线', description: `从入门到规范精读的 ${stages.length} 个阶段，附每阶段必读文档与配套实验。`, slug: 'guide/learning-paths', topic: 'guide', tableOfContents: false }, body);
+  writeDoc('guide/learning-paths', { title: tr('学习路线', 'Learning paths'), description: tr(`从入门到规范精读的 ${stages.length} 个阶段，附每阶段必读文档与配套实验。`, `${stages.length} stages from the introduction to spec-level reading, with the pages and labs for each.`), slug: 'guide/learning-paths', topic: 'guide', tableOfContents: false }, body);
 }
 
 // ───────────────────────────── 速查卡（按章节原样摘取） ─────────────────────────────
-function extractSection(rel, matchRe) {
-  const { body } = splitFrontmatter(read(rel));
+function headingIndex(body, matchRe) {
   const lines = body.split('\n');
-  let start = -1, lvl = 0, inCode = false;
-  for (let i = 0; i < lines.length; i++) {
-    if (lines[i].startsWith('```')) inCode = !inCode;
-    const h = !inCode && lines[i].match(/^(#{2,4}) (.*)$/);
-    if (h && new RegExp(matchRe).test(h[2].trim())) { start = i; lvl = h[1].length; break; }
+  let inCode = false, n = 0;
+  for (const line of lines) {
+    if (line.startsWith('```')) { inCode = !inCode; continue; }
+    const h = !inCode && line.match(/^(#{2,4}) (.*)$/);
+    if (!h) continue;
+    if (!matchRe || new RegExp(matchRe).test(h[2].trim())) return n;
+    n++;
   }
-  if (start < 0) { warn.push(`cheatsheets: ${rel} 未找到 ${matchRe}`); return null; }
+  return -1;
+}
+function sectionAt(body, index) {
+  const lines = body.split('\n');
+  let inCode = false, n = -1, start = -1, lvl = 0;
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].startsWith('```')) { inCode = !inCode; continue; }
+    const h = !inCode && lines[i].match(/^(#{2,4}) (.*)$/);
+    if (!h) continue;
+    n++;
+    if (n === index) { start = i; lvl = h[1].length; break; }
+  }
+  if (start < 0) return null;
   let end = lines.length; inCode = false;
   for (let i = start + 1; i < lines.length; i++) {
     if (lines[i].startsWith('```')) inCode = !inCode;
     const h = !inCode && lines[i].match(/^(#{1,6}) /);
     if (h && h[1].length <= lvl) { end = i; break; }
   }
-  const heading = lines[start].replace(/^#+ /, '');
-  return { heading, text: lines.slice(start + 1, end).join('\n') };
+  return { heading: lines[start].replace(/^#+ /, ''), text: lines.slice(start + 1, end).join('\n') };
+}
+function extractSection(rel, matchRe) {
+  const zh = splitFrontmatter(read(rel)).body;
+  const index = headingIndex(zh, matchRe);
+  if (index < 0) { warn.push(`cheatsheets: ${rel} 未找到 ${matchRe}`); return null; }
+  const src = splitFrontmatter(readLocale(rel)).body;
+  return sectionAt(src, index) || sectionAt(zh, index);
 }
 const sheetList = [];
 for (const s of sheetsCfg.sheets) {
-  let body = `:::note[本页内容从正文原样摘取]\n每一节下方标注了出处；修改请改源文档，速查卡在构建时自动同步。\n:::\n\n`;
+  let body = tr(
+    `:::note[本页内容从正文原样摘取]\n每一节下方标注了出处；修改请改源文档，速查卡在构建时自动同步。\n:::\n\n`,
+    `:::note[Copied from the source pages]\nEach section cites its source. Edit the source document; this card is rebuilt with the site.\n:::\n\n`,
+  );
   for (const b of s.blocks) {
     const sec = extractSection(b.file, b.match);
     if (!sec) continue;
     const ctx = { links: [], specs: [], scope: [] };
     const text = transformBody(sec.text, b.file, ctx);
-    body += `## ${sec.heading}\n\n${text.trim()}\n\n<p class="cheat-src">出处：<a href="${meta[b.file].url}">${esc(meta[b.file].title)}</a></p>\n\n`;
+    body += `## ${sec.heading}\n\n${text.trim()}\n\n<p class="cheat-src">${tr('出处：', 'Source: ')}<a href="${meta[b.file].url}">${esc(meta[b.file].title)}</a></p>\n\n`;
   }
   writeDoc(`reference/cheatsheets/${s.id}`, { title: s.title, description: s.description, slug: `reference/cheatsheets/${s.id}`, topic: 'reference', wide: true, level: 2 }, body);
   sheetList.push({ id: s.id, title: s.title, desc: s.description, url: `/reference/cheatsheets/${s.id}/` });
 }
-const videosByOrder = [...VIDEOS].sort((a, b) => (a.order || 999) - (b.order || 999) || String(a.id).localeCompare(String(b.id)));
-const videoGroupMeta = Object.fromEntries(videoGroupsCfg.map((g) => [g.id, g]));
+const videosByOrder = [...VIDEOS].sort((a, b) => (a.order || 999) - (b.order || 999) || String(a.id).localeCompare(String(b.id))).map((v) => videoCopy(v));
+const videoGroupMeta = Object.fromEntries(videoGroupsCfg.map((g) => [g.id, LANG === 'en' && VIDEO_GROUP_EN[g.id] ? { ...g, ...VIDEO_GROUP_EN[g.id] } : g]));
 {
-  // 代码视频索引页：只列出已经渲染的成片，按学习顺序和主题分组
-  const listed = videosByOrder.slice(0, 8).map((v) => v.title).join('、');
-  const more = videosByOrder.length > 8 ? `等 ${videosByOrder.length} 集` : '';
-  let body = `用 [Manim](https://www.manim.community/) 写成的代码动画：每个场景都是一份 Python 源码（[videos/](${GH}/tree/main/videos)），画面里的数值与时序都按官方规范核对，片尾列出章节号。每个视频都配有中文旁白，字幕已烧录在画面里；视频不自动播放，点开才加载。下面先按学习顺序排，再按主题把播放器、配套文章和动画源码放在一起。\n\n`;
-  body += `## 学习顺序\n\n<ol class="ut-video-path">\n`;
+  // 代码视频索引页：只列出已经渲染的成片，按学习顺序和主题分组。成片旁白仍是中文。
+  const listed = videosByOrder.slice(0, 8).map((v) => v.title).join(tr('、', ', '));
+  const more = videosByOrder.length > 8 ? tr(`等 ${videosByOrder.length} 集`, `, ${videosByOrder.length} episodes`) : '';
+  let body = tr(
+    `用 [Manim](https://www.manim.community/) 写成的代码动画：每个场景都是一份 Python 源码（[videos/](${GH}/tree/main/videos)），画面里的数值与时序都按官方规范核对，片尾列出章节号。每个视频都配有中文旁白，字幕已烧录在画面里；视频不自动播放，点开才加载。下面先按学习顺序排，再按主题把播放器、配套文章和动画源码放在一起。\n\n`,
+    `Code animations written with [Manim](https://www.manim.community/). Each scene is a Python file ([videos/](${GH}/tree/main/videos)); the numbers and timing follow the official specs, and the spec sections are listed at the end of each video. Narration and burned-in captions are in Chinese. Nothing autoplays. The list below is in learning order, then grouped by topic with the player, the related article, and the source.\n\n`,
+  );
+  body += `## ${tr('学习顺序', 'Learning order')}\n\n<ol class="ut-video-path">\n`;
   for (const v of videosByOrder) {
     const g = videoGroupMeta[v.group];
     body += `<li><a href="#${v.id}"><span class="ut-vp-n">${String(v.order || 0).padStart(2, '0')}</span><span class="ut-vp-t">${escA(v.title)}</span><span class="ut-vp-d">${v.duration ? mmss(v.duration) : ''}</span><span class="ut-vp-g">${escA(g?.title || '')}</span></a></li>\n`;
@@ -544,17 +640,20 @@ const videoGroupMeta = Object.fromEntries(videoGroupsCfg.map((g) => [g.id, g]));
       const scene = `${GH}/blob/main/videos/scenes/${v.scene}`;
       const script = v.script ? `${GH}/blob/main/videos/${v.script}` : '';
       body += `<section class="ut-video-item"><h3 id="${v.id}">${escA(v.title)}</h3>\n` +
-        `<p class="ut-video-kicker"><span>学习顺序 ${String(v.order || 0).padStart(2, '0')}</span><span>${escA(g.title)}</span>${v.duration ? `<span>${mmss(v.duration)}</span>` : ''}</p>\n` +
+        `<p class="ut-video-kicker"><span>${tr('学习顺序', 'Order')} ${String(v.order || 0).padStart(2, '0')}</span><span>${escA(g.title)}</span>${v.duration ? `<span>${mmss(v.duration)}</span>` : ''}</p>\n` +
         `${videoFigure(v, { heading: false })}\n` +
-        `<p class="ut-video-rel"><b>配套文章</b> ${pagesLinks || '—'}</p>\n` +
-        `<p class="ut-video-rel"><b>动画源码</b> <a href="${scene}">videos/scenes/${escA(v.scene)}</a>${script ? ` · <a href="${script}">旁白稿</a>` : ''}</p>\n` +
-        `<p class="ut-video-spec">规范出处：${(v.specs || []).map(escA).join('；')}</p>\n` +
-        `<details><summary>字幕全文</summary><ol>${lines.map((l) => `<li>${escA(l)}</li>`).join('')}</ol></details></section>\n`;
+        `<p class="ut-video-rel"><b>${tr('配套文章', 'Related articles')}</b> ${pagesLinks || '—'}</p>\n` +
+        `<p class="ut-video-rel"><b>${tr('动画源码', 'Animation source')}</b> <a href="${scene}">videos/scenes/${escA(v.scene)}</a>${script ? ` · <a href="${script}">${tr('旁白稿', 'narration script')}</a>` : ''}</p>\n` +
+        `<p class="ut-video-spec">${tr('规范出处：', 'Spec sources: ')}${(v.specs || []).map(escA).join(tr('；', '; '))}</p>\n` +
+        `<details><summary>${tr('字幕全文（中文旁白）', 'Full captions (Chinese narration)')}</summary><ol>${lines.map((l) => `<li>${escA(l)}</li>`).join('')}</ol></details></section>\n`;
     }
     body += `</section>\n`;
   }
-  body += `\n## 自己渲染\n\n源码与旁白稿在仓库 [videos/](${GH}/tree/main/videos)：\`pip install -r videos/requirements.txt\` 后运行 \`videos/render.sh\`。16:9 成品写到 \`site/public/videos/\`。同一条命令会顺手生成短视频发布包（竖版 MP4、封面和可粘贴文案），放在仓库 \`videos/publish/\`，不放进站点静态资源。详见 [videos/README.md](${GH}/blob/main/videos/README.md)。\n`;
-  if (VIDEOS.length) writeDoc('videos', { title: '代码视频讲解', description: `${VIDEOS.length} 个代码动画，按主题与学习顺序编排：${listed}${more}。`, slug: 'videos', topic: 'guide', tableOfContents: false }, body);
+  body += tr(
+    `\n## 自己渲染\n\n源码与旁白稿在仓库 [videos/](${GH}/tree/main/videos)：\`pip install -r videos/requirements.txt\` 后运行 \`videos/render.sh\`。16:9 成品写到 \`site/public/videos/\`。同一条命令会顺手生成短视频发布包（竖版 MP4、封面和可粘贴文案），放在仓库 \`videos/publish/\`，不放进站点静态资源。详见 [videos/README.md](${GH}/blob/main/videos/README.md)。\n`,
+    `\n## Render it yourself\n\nSource and narration scripts live in [videos/](${GH}/tree/main/videos). After \`pip install -r videos/requirements.txt\`, run \`videos/render.sh\`. The 16:9 files are written to \`site/public/videos/\`. The same command also writes a short-video package (vertical MP4, cover, and paste-ready copy) under \`videos/publish/\` in the repo, which is not copied into the site. See [videos/README.md](${GH}/blob/main/videos/README.md).\n`,
+  );
+  if (VIDEOS.length) writeDoc('videos', { title: tr('代码视频讲解', 'Code videos'), description: tr(`${VIDEOS.length} 个代码动画，按主题与学习顺序编排：${listed}${more}。`, `${VIDEOS.length} code animations, grouped by topic and learning order: ${listed}${more}.`), slug: 'videos', topic: 'guide', tableOfContents: false }, body);
 }
 writeDoc('reference/cheatsheets', { title: '速查卡', description: '开发时随手查：协议字段、请求码、类代码、PD 定时器、BLE 操作码。', slug: 'reference/cheatsheets', topic: 'reference', tableOfContents: false },
   `开发时随手查的表格合集。每张卡都从正文按章节原样摘取，与正文保持同步。\n\n<div class="doc-grid">\n${sheetList.map((s) => `<a class="doc-card" href="${s.url}"><span class="doc-card-title">${esc(s.title)}</span><span class="doc-card-desc">${esc(s.desc)}</span></a>`).join('\n')}\n<a class="doc-card" href="${meta['90-附录/02-速查表大全.md'].url}"><span class="doc-card-title">开发者速查表大全（完整版）</span><span class="doc-card-desc">所有速查表在一页，适合打印或 Ctrl+F。</span></a>\n<a class="doc-card" href="${meta['90-附录/03-时序参数全表.md'].url}"><span class="doc-card-title">时序参数全表</span><span class="doc-card-desc">USB 2.0 / Type-C / PD / BLE 的时序参数与出处。</span></a>\n</div>\n`);
@@ -578,21 +677,37 @@ writeDoc('reference/cheatsheets', { title: '速查卡', description: '开发时�
 
 // ───────────────────────────── 图谱数据 ─────────────────────────────
 const graph = {
-  nodes: ent.map((e) => ({ id: e.id, name: e.name, type: e.type, code: e.code || null, doc: e.docs && meta[e.docs] ? { title: meta[e.docs].title, url: meta[e.docs].url } : null })),
-  edges: relsAll.map((r) => ({ id: r.id, from: r.from, to: r.to, type: r.type, note: r.note || null, evidence: r.evidence && meta[r.evidence] ? { title: meta[r.evidence].title, url: meta[r.evidence].url } : null })),
+  nodes: ent.map((e) => ({ id: e.id, name: e.name, type: e.type, code: e.code || null, doc: e.docs && meta[e.docs] ? { title: meta[e.docs].title, url: prefixHref(meta[e.docs].url) } : null })),
+  edges: relsAll.map((r) => ({ id: r.id, from: r.from, to: r.to, type: r.type, note: r.note || null, evidence: r.evidence && meta[r.evidence] ? { title: meta[r.evidence].title, url: prefixHref(meta[r.evidence].url) } : null })),
 };
-fs.writeFileSync(path.join(GEN, 'graph.json'), JSON.stringify(graph));
+fs.writeFileSync(path.join(GEN, LANG === 'en' ? 'graph.en.json' : 'graph.json'), JSON.stringify(graph));
 
 // ───────────────────────────── 工具库（site/src/data/tools/*.yaml → /tools-hub/） ─────────────────────────────
-const toolsHub = buildToolsHub({ SITE, GEN, writeDoc, meta, warn });
+const toolsHub = buildToolsHub({ SITE, GEN, writeDoc, meta, warn, lang: LANG });
 
 // ───────────────────────────── 侧栏 topics ─────────────────────────────
 const sideLabel = (t) => t.replace(/（[^）]*）$/, '').replace(/\s*\([^)]*\)$/, '');
-const item = (rel) => ({ label: sideLabel(meta[rel].title), link: meta[rel].url, ...(meta[rel].level === 4 ? { badge: { text: '规范级', variant: 'note' } } : {}) });
+const item = (rel) => ({ label: sideLabel(meta[rel].title), link: meta[rel].url, ...(meta[rel].level === 4 ? { badge: { text: tr('规范级', 'Spec'), variant: 'note' } } : {}) });
 const filesIn = (dir) => [...pages.keys()].filter((r) => path.posix.dirname(r) === dir && !r.endsWith('/README.md'));
 const group = (label, dir, collapsed = false) => ({ label, collapsed, items: [{ label: '分枝概览', link: dirIndex.get(dir) }, ...filesIn(dir).map(item)] });
 const subGroups = (dir, collapsed) => [...dirIndex.keys()].filter((d) => path.posix.dirname(d) === dir).sort().map((d) => group(dirLabel(d), d, collapsed));
 const techDoc = (re) => [...pages.keys()].filter((r) => r.startsWith('tech-doc/') && re.test(r)).sort().map(item);
+function navLabel(label) {
+  if (LANG !== 'en' || typeof label !== 'string') return label;
+  if (NAV_EN[label]) return NAV_EN[label];
+  let m = label.match(/^实战案例（(\d+)）$/); if (m) return `Case studies (${m[1]})`;
+  m = label.match(/^代码视频讲解（(\d+)）$/); if (m) return `Code videos (${m[1]})`;
+  m = label.match(/^(.+)（建设中）$/); if (m) return `${NAV_EN[m[1]] || m[1]} (in progress)`;
+  return label;
+}
+function locNode(node) {
+  if (Array.isArray(node)) return node.map(locNode);
+  if (!node || typeof node !== 'object') return node;
+  const out = { ...node };
+  if (typeof out.label === 'string') out.label = navLabel(out.label);
+  if (out.items) out.items = locNode(out.items);
+  return out;
+}
 const L = (label, link) => ({ label, link });
 const resItems = (id) => { const r = RES[id]; return r.dir
   ? (() => { // 案例篇 ≥3 时单独成组（工具与分析仪：10~19 篇实战案例）
@@ -620,8 +735,8 @@ const items = {
   ai: [...resItems('ai'),
     { label: '站内相关', items: [L('给 AI 用（llms.txt / ai-kb）', '/reference/for-ai/'), L('ai-kb 主题知识库', '/ai-kb/'), L('可执行技能：抓包分析', '/skills/usb-capture-analysis/'), L('可执行技能：枚举排障', '/skills/usb-enum-troubleshoot/'), L('研究路线：虚拟 USB · 驱动 · 固件', '/guide/research/'), L('usbsim 协议仿真器', '/labs/usbsim/')] }],
   spec: [L('规范可追溯知识库', '/tech-doc/'), ...techDoc(/\/0[0-5]-/)],
-  labs: [L('实验室总览', '/labs/'), { label: '七个全栈实验', items: labsCfg.labs.filter((l) => l.id.startsWith('lab')).map((l) => L(l.title, `/labs/${l.id}/`)) },
-    { label: '工具链', items: labsCfg.labs.filter((l) => !l.id.startsWith('lab')).map((l) => L(l.title, `/labs/${l.id}/`)) }],
+  labs: [L('实验室总览', '/labs/'), { label: '七个全栈实验', items: labsCfg.labs.filter((l) => l.id.startsWith('lab')).map((l) => L(labTitle[l.id], `/labs/${l.id}/`)) },
+    { label: '工具链', items: labsCfg.labs.filter((l) => !l.id.startsWith('lab')).map((l) => L(labTitle[l.id], `/labs/${l.id}/`)) }],
   reference: [L('速查与参考', '/reference/'), { label: '速查卡', items: [L('全部速查卡', '/reference/cheatsheets/'), ...sheetList.map((s) => L(s.title, s.url))] },
     L('知识图谱', '/explore/graph/'), L('术语表', '/90-附录/01-术语表/'), L('规范索引', '/reference/specs/'),
     { label: '附录', items: [L('附录概览', '/90-附录/'), ...filesIn('90-附录').map(item), L('参考资料缓存索引', '/80-参考资料/')] },
@@ -632,29 +747,62 @@ for (const d of CONTENT_DIRS.filter((d) => !RESERVED.some((r) => r.dir === d) &&
   items.reference.splice(1, 0, { label: dirLabel(d), collapsed: true, items: [L('分枝概览', `/${d}/`), ...filesIn(d).map(item)] }, ...subGroups(d, true));
 }
 if (toolsHub) items.hub = toolsHub.sidebar;
-fs.writeFileSync(path.join(GEN, 'topics.json'), JSON.stringify({ topics: TOPICS.map((t) => ({ ...t, id: t.id, items: items[t.id] })), exclude: ['/'] }, null, 1));
+for (const id of Object.keys(items)) items[id] = locNode(items[id]);
+localeSidebars[LANG] = TOPICS.map((t) => ({ id: t.id, label: t.label, link: t.link, icon: t.icon, items: items[t.id] }));
 
 // ───────────────────────────── 站点统计（首页） ─────────────────────────────
 const contentRels = [...pages.keys()].filter((r) => /^\d\d-/.test(r) && !r.startsWith('80-'));
 const recent = [...pages.keys()].filter((r) => lastMod[r] && !r.startsWith('docs/')).sort((a, b) => lastMod[b].localeCompare(lastMod[a])).slice(0, 6)
-  .map((r) => ({ title: meta[r].title, url: meta[r].url, date: lastMod[r].slice(0, 10), section: path.posix.dirname(r) === '.' ? '项目' : dirLabel(path.posix.dirname(r)) }));
-fs.writeFileSync(path.join(GEN, 'site-data.json'), JSON.stringify({
-  stats: { pages: contentRels.length, techdoc: [...pages.keys()].filter((r) => /^tech-doc\/\d\d-/.test(r)).length, entities: ent.length, relations: relsAll.length,
-    specs: SPEC_LIST.length, labs: labsCfg.labs.length, cheatsheets: sheetList.length, tools: toolsHub?.stats.total || 0 },
+  .map((r) => ({ title: meta[r].title, url: meta[r].url, date: lastMod[r].slice(0, 10), section: path.posix.dirname(r) === '.' ? tr('项目', 'Project') : dirLabel(path.posix.dirname(r)) }));
+localePacks[LANG] = {
   stages, recent, cheatsheets: sheetList, labsCommit: labsCfg.commit,
   videos: videosByOrder.map((v) => {
     const rel = (v.pages || []).find((r) => meta[r]);
     const g = videoGroupMeta[v.group] || {};
     const gi = videoGroupsCfg.findIndex((x) => x.id === v.group);
+    const c = videoCopy(v);
     return {
-      id: v.id, title: v.title, duration: mmss(v.duration), summary: v.summary,
-      order: v.order || 0, group: v.group || '', groupOrder: gi < 0 ? 999 : gi, groupTitle: g.title || '其他', groupBlurb: g.blurb || '',
+      id: v.id, title: c.title, duration: mmss(v.duration), summary: c.summary,
+      order: v.order || 0, group: v.group || '', groupOrder: gi < 0 ? 999 : gi, groupTitle: g.title || tr('其他', 'Other'), groupBlurb: g.blurb || '',
       articleTitle: rel ? meta[rel].title : '', articleUrl: rel ? meta[rel].url : '',
       sceneUrl: `${GH}/blob/main/videos/scenes/${v.scene}`,
     };
   }),
-  topics: TOPICS.map((t) => ({ ...t, count: [...pages.keys()].filter((r) => meta[r].topic === t.id).length })),
-}, null, 1));
+  topics: TOPICS.map((t) => ({ id: t.id, icon: t.icon, link: t.link, label: LANG === 'en' ? (TOPIC_EN[t.id] || t.label) : t.label, count: [...pages.keys()].filter((r) => meta[r].topic === t.id).length })),
+  stats: { pages: contentRels.length, techdoc: [...pages.keys()].filter((r) => /^tech-doc\/\d\d-/.test(r)).length, entities: ent.length, relations: relsAll.length,
+    specs: SPEC_LIST.length, labs: labsCfg.labs.length, cheatsheets: sheetList.length, tools: toolsHub?.stats.total || 0 },
+};
+
+}
+
+function mergeItems(zhItems, enItems) {
+  if (!Array.isArray(zhItems)) return [];
+  return zhItems.map((it, i) => {
+    const en = (enItems || [])[i] || {};
+    const out = { ...it };
+    if (typeof en.label === 'string' && en.label !== it.label) out.translations = { en: en.label };
+    if (it.badge || en.badge) {
+      const zt = typeof it.badge?.text === 'string' ? it.badge.text : it.badge?.text?.['zh-CN'];
+      const et = typeof en.badge?.text === 'string' ? en.badge.text : en.badge?.text?.en;
+      if (zt || et) out.badge = { variant: (it.badge || en.badge).variant || 'note', text: { 'zh-CN': zt || et, en: et || zt } };
+    }
+    if (it.items || en.items) out.items = mergeItems(it.items, en.items);
+    return out;
+  });
+}
+emit('zh');
+emit('en');
+{
+  const enById = Object.fromEntries((localeSidebars.en || []).map((t) => [t.id, t]));
+  const topics = (localeSidebars.zh || []).map((t) => {
+    const { items, label, ...rest } = t;
+    return { ...rest, label: { 'zh-CN': label, en: TOPIC_EN[t.id] || label }, items: mergeItems(items, enById[t.id]?.items) };
+  });
+  fs.writeFileSync(path.join(GEN, 'topics.json'), JSON.stringify({ topics, exclude: ['/'] }, null, 1));
+  const stats = (localePacks.zh || localePacks.en || {}).stats || {};
+  fs.writeFileSync(path.join(GEN, 'site-data.json'), JSON.stringify({ stats, zh: localePacks.zh, en: localePacks.en }, null, 1));
+}
+
 
 const buildInfo = writeBuildInfo(ROOT, GEN, path.join(SITE, 'public'));
 if (warn.length) { console.warn(`prepare: ${warn.length} 条提示`); for (const w of warn) console.warn('  · ' + w); }

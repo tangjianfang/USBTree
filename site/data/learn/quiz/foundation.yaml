@@ -303,9 +303,9 @@ questions:
     q: 端点描述符 bEndpointAddress=0x81 表示？
     options: [端点 1，方向 IN, 端点 1，方向 OUT, 端点 81, 端点 0，方向 IN]
     answer: 0
-    explain: bit7 为方向（IN=0x80），bit3~0 为端点号，0x81 = EP1 IN。
+    explain: bit7 为方向（IN=0x80），bit3–0 为端点号，0x81 = EP1 IN。
     src: 10-树干-USB核心/07-描述符详解.md
-    ev: '| 2 | bEndpointAddress | bit7=方向(IN=0x80)，bit3~0=端点号 |'
+    ev: '| 2 | bEndpointAddress | bit7=方向(IN=0x80)，bit3–0=端点号 |'
   - id: desc-003
     m: core-desc
     type: single
@@ -550,16 +550,16 @@ questions:
     m: core-timing
     type: single
     q: HS 握手中，设备发出 Chirp K 的持续时间（TUCH）范围是？
-    options: [1.0 ~ 7.0 ms, 40 ~ 60 µs, 10 ~ 20 ms, 100 ~ 500 µs]
+    options: [1.0–7.0 ms, 40–60 µs, 10–20 ms, 100–500 µs]
     answer: 0
-    explain: 设备 Chirp K 1~7 ms；hub 的 K/J 每拍 40~60 µs（TDCHBIT）。
+    explain: 设备 Chirp K 1–7 ms；hub 的 K/J 每拍 40–60 µs（TDCHBIT）。
     src: 90-附录/03-时序参数全表.md
     ev: '| 设备 Chirp K 时长（TUCH/TUCHEND） | 1.0 | — | 7.0 | ms |'
   - id: tim-002
     m: core-timing
     type: single
     q: hub 回应的 Chirp K/J 交替序列，每拍宽度 TDCHBIT 是？
-    options: [40 ~ 60 µs, 40 ~ 60 ms, 1 ~ 7 ms, 2.5 µs]
+    options: [40–60 µs, 40–60 ms, 1–7 ms, 2.5 µs]
     answer: 0
     explain: 单位是 µs 不是 ms——全表专门注明过这个常见笔误。
     src: 90-附录/03-时序参数全表.md
@@ -603,9 +603,9 @@ questions:
     m: core-timing
     type: single
     q: FS/LS 事务超时（响应未到）的判定窗口是多少位时间？
-    options: [16 ~ 18, 736 ~ 816, 88, 3]
+    options: [16–18, 736–816, 88, 3]
     answer: 0
-    explain: FS/LS 16~18 位时间；HS 不得早于 736、不得晚于 816 个 HS 位时间判超时。
+    explain: FS/LS 16–18 位时间；HS 不得早于 736、不得晚于 816 个 HS 位时间判超时。
     src: 90-附录/03-时序参数全表.md
     ev: '| FS/LS 事务超时（响应未到） | 16 | — | 18 | 位时间 |'
   - id: tim-008

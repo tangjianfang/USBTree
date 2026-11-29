@@ -29,7 +29,7 @@ USB 规范是典型的"数字密集型"文档：字段偏移、位域、定时�
 |---|---|---|---|
 | L0 | 规范原文（PDF 提取文本，带章节号/表号/页码） | [80-参考资料](../80-参考资料/README.md)（二进制不入库，`bash tools/spec_fetch.sh` 拉取） | 最终裁判 |
 | L1 | 人工核对过的事实表 | [ai-kb/](../ai-kb/index.md) 各主题的 Key Facts、[速查表大全](../90-附录/02-速查表大全.md) | 高频查数 |
-| L2 | 结构化讲解 | 10~90 正文、[tech-doc/](../tech-doc/README.md) | 解释"为什么" |
+| L2 | 结构化讲解 | 10–90 正文、[tech-doc/](../tech-doc/README.md) | 解释"为什么" |
 | L3 | 平台文档、源码 | Microsoft Learn、kernel.org、Apple Developer | 实现细节 |
 
 **【事实】** 本站同时提供 `/llms.txt` 入口（源文件 [site/public/llms.txt](../site/public/llms.txt)），格式遵循 [llmstxt.org](https://llmstxt.org/) 提议：一个放在站点根目录的 Markdown 文件，列出给大模型读的精简入口与全量文本链接。
@@ -77,7 +77,7 @@ flowchart TB
 | 问题 | 常见错误答案 | 正确答案与出处 | 本库修正提交 |
 |---|---|---|---|
 | `bMaxPacketSize0` 是不是 2^n 编码？ | "是唯一用 2^n 编码的字段" | USB 2.0 及更早是**字节数**（8/16/32/64，高速必须 64；USB 2.0 Table 9-8、§5.5.3）；只有 SuperSpeed 是指数，唯一合法值 09H = 512 字节（USB 3.2 §9.6.1） | `5202cf1` |
-| 高速中断端点 `bInterval` 上限？ | "1~16 微帧，即 125 µs~256 ms" | 2^(bInterval−1) × 125 µs，bInterval 1~16，上限 **4.096 s**（USB 2.0 §9.6.6、§5.7.4） | `5202cf1` |
+| 高速中断端点 `bInterval` 上限？ | "1–16 微帧，即 125 µs–256 ms" | 2^(bInterval−1) × 125 µs，bInterval 1–16，上限 **4.096 s**（USB 2.0 §9.6.6、§5.7.4） | `5202cf1` |
 | 1000 Hz 鼠标怎么实现？ | "高速 bInterval=1 再加微帧内多事务" | 全速中断 bInterval=1 即 1 ms = 1000 Hz；高速 bInterval=1 是 8000 Hz，bInterval=4 才是 1000 Hz；高带宽多事务只加字节数且要求 bInterval=1（§5.7.4） | `5202cf1` |
 | USB 2.0 有效速率为什么低于 480 Mbit/s？ | "8b/10b 编码损耗" | USB 2.0 用 **NRZI + 位填充**（§7.1.8、§7.1.9），没有块编码；8b/10b 从 USB 3.0 Gen 1 才开始 | `5202cf1` |
 | BC 1.2 的 CDP 会不会短接 D+/D−？ | "会，和 DCP 一样" | 不会。短接 D+/D− 的是 DCP；CDP 不短接（BC 1.2 §1.4.4），额定电流见 Table 5-2 | `819e5db` |

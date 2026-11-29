@@ -55,7 +55,7 @@ bmRequestType：D7 方向（0 OUT/1 IN）；D6:5 类型（0 Standard/1 Class/2 V
 
 | 偏移 | 字段 | 分解 |
 |---|---|---|
-| 0 | bmRequestType | D7=方向(1=IN 设备→主机)；D6~5=类型(00 标准/01 类/10 厂商/11 保留)；D4~0=接收者(00000 设备/00001 接口/00010 端点/00011 其他) |
+| 0 | bmRequestType | D7=方向(1=IN 设备→主机)；D6–5=类型(00 标准/01 类/10 厂商/11 保留)；D4–0=接收者(00000 设备/00001 接口/00010 端点/00011 其他) |
 | 1 | bRequest | 请求号（标准请求见下表） |
 | 2 | wValue | 2 字节，含义随请求（如描述符类型<<8 \| 索引） |
 | 4 | wIndex | 2 字节，通常接口号或端点地址 |
@@ -70,7 +70,7 @@ bmRequestType：D7 方向（0 OUT/1 IN）；D6:5 类型（0 Standard/1 Class/2 V
 | 0x00 | GET_STATUS | IN | 设备/接口/端点 | 0 | 0 或接口/端点 | 自供电/远程唤醒位；端点=HALT 位 |
 | 0x01 | CLEAR_FEATURE | OUT | 同上 | 特征号 | — | 0=ENDPOINT_HALT，1=DEVICE_REMOTE_WAKEUP，2=TEST_MODE |
 | 0x03 | SET_FEATURE | OUT | 同上 | 同上 | — | 唤醒授权=SET_FEATURE(REMOTE_WAKEUP) |
-| 0x05 | SET_ADDRESS | OUT | 设备 | 地址 1~127 | 0 | **状态阶段完成后生效** |
+| 0x05 | SET_ADDRESS | OUT | 设备 | 地址 1–127 | 0 | **状态阶段完成后生效** |
 | 0x06 | GET_DESCRIPTOR | IN | 设备 | 类型<<8 \| 索引 | LANGID(字符串时) | 0x01 设备/0x02 配置/0x03 字符串/0x06 限定符/0x0F BOS + 类级(如 0x22 报告) |
 | 0x07 | SET_DESCRIPTOR | OUT | 设备 | 同上 | 同上 | 可选，极少用 |
 | 0x08 | GET_CONFIGURATION | IN | 设备 | 0 | 0 | 返回当前配置值 |

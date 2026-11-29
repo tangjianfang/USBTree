@@ -1,0 +1,137 @@
+questions:
+  - id: tc-001
+    q: What pull-down Rd does a Type-C device (a Sink) put on each CC?
+    options: ["5.1 kΩ (±10%)", "56 kΩ", "1.5 kΩ", "1 kΩ"]
+    explain: "Rd = 5.1 kΩ to ground. The Source uses it to detect the connection and the orientation. 56 kΩ is the default-current Rp (3.3 V). About 1 kΩ is Ra on an E-marker cable."
+  - id: tc-002
+    q: When a Source's Rp pull-up is tied to 3.3 V, which current does 10 kΩ advertise?
+    options: ["3.0 A", "1.5 A", "Default USB current", "5 A"]
+    explain: "Tied to 3.3 V: 56 kΩ is default current, 22 kΩ is 1.5 A, and 10 kΩ is 3.0 A. 5 A cannot be advertised by Rp. It needs PD plus an E-marker cable."
+  - id: tc-003
+    q: How does a Source decide which way a Type-C cable is plugged in?
+    options: ["By which CC shows the Rd divider", "By whether D+ or D- is pulled up", "By asking in a PD message", "By measuring the VBUS voltage"]
+    explain: "The plug has only one CC wire, pulled down to the device through Rd. Whichever CC shows the Rd divider tells the orientation."
+  - id: tc-004
+    q: A cable with an E-marker presents about 1 kΩ of Ra on CC at one end, which tells the Source to supply VCONN.
+    explain: "An E-marker cable (5 A, USB4 40 Gbps, Thunderbolt, and similar) clamps with Ra ≈ 1 kΩ (about 800 Ω–1.2 kΩ)."
+  - id: tc-005
+    q: What SVID does DisplayPort Alt Mode use?
+    options: ["0xFF01", "0x8087", "0x0001", "0x2109"]
+    explain: "VESA's SVID is 0xFF01. Thunderbolt uses an SVID assigned to Intel."
+  - id: tc-006
+    q: Put the VDM discovery steps for entering an Alt Mode in order.
+    items: ["Discover Identity", "Discover SVIDs", "Discover Modes", "Enter Mode"]
+    explain: "All of it rides on PD VDMs (message type 15): identify first, then ask which SVIDs are supported and which modes that SVID has, and finally Enter Mode."
+  - id: tc-007
+    q: What is the range of Type-C CC connect debounce, tCCDebounce?
+    options: ["100–200 ms", "10–20 ms", "50–100 ms", "550–650 ms"]
+    explain: "Type-C 2.5 Table 4-34: tCCDebounce is 100–200 ms, tPDDebounce is 10–20 ms, and tErrorRecovery is 550–650 ms."
+  - id: tc-008
+    q: How many pins does a Type-C connector have?
+    options: ["24", "9", "5", "20"]
+    explain: "It is a 24-pin reversible symmetric connector. The core change is the CC pin system."
+  - id: bc-001
+    q: In BC 1.2, which port is the one with D+ shorted to D−?
+    options: ["A DCP, a dedicated charging port", "A CDP, a charging downstream port", "An SDP, a standard downstream port", "An OTG port"]
+    explain: "A DCP shorts D+ to D− (no more than 200 Ω). The device can decide that a large current is allowed without enumerating. A CDP is not shorted; it answers with VDM_SRC."
+  - id: bc-002
+    q: Put BC 1.2 portable-device detection in order.
+    items: ["DCD, data contact detect (optional)", "Primary Detection", "Secondary Detection"]
+    explain: "§3.3.2: DCD (optional), then Primary, then Secondary. Primary separates an SDP from a DCP or CDP. Secondary then separates a DCP from a CDP."
+  - id: bc-003
+    q: How much current can an SDP (standard downstream port) supply after a USB 2.0 configuration?
+    options: ["500 mA", "1.5 A", "100 mA", "900 mA"]
+    explain: "An SDP behaves like an ordinary USB port and requires enumeration. After a USB 2.0 configuration it is 500 mA. A 3.0 port is 900 mA."
+  - id: bc-004
+    q: A CDP can both charge and carry data.
+    explain: "A CDP (Charging Downstream Port) has data communication, and ICDP is 1.5–5.0 A."
+  - id: bc-005
+    q: During Primary detection, what does the portable device apply on D+, and what does it enable on D−?
+    options: ["VDP_SRC on D+, and IDM_SINK on D−", "IDP_SRC on D+, and VDM_SRC on D−", "D+ shorted to D−", "5 V on D+"]
+    explain: "Primary turns on VDP_SRC and IDM_SINK and compares D− with VDAT_REF. If D− follows, the port is shorted or it is a CDP."
+  - id: pd-001
+    q: What encoding does the USB PD physical layer use on CC, and about what rate?
+    options: ["BMC, biphase mark coding, about 300 kbps", "NRZI, 12 Mbps", "BPSK carrier, about 300 kbps", "8b/10b, 5 Gbps"]
+    explain: "Once the connection is up, CC switches from resistor encoding to BMC modulation, about 300 kbps, half duplex. The VBUS BPSK of PD 1.0 is obsolete."
+  - id: pd-002
+    q: Put the messages of one explicit PD contract negotiation in order.
+    items: ["Source_Capabilities (1–7 PDO)", "Request (one PDO chosen)", "Accept", "PS_RDY (the power supply has finished switching)"]
+    explain: "Every message has to be answered with GoodCRC. The Sink must return Request within tSenderResponse. PS_RDY means the new voltage is in place."
+  - id: pd-003
+    q: In PD R3.3 Table 7.10, what is the range of tSenderResponse (the sender waiting for a response)?
+    options: ["27–50 ms", "24–30 ms", "0.9–1.1 ms", "100–200 ms"]
+    explain: "27–50 ms. The older table's 24–30 ms has been corrected to the specification. 0.9–1.1 ms is tReceive."
+  - id: pd-004
+    q: What is the range of Message ID in a PD message header?
+    options: ["0–7, wrapping", "0–15, wrapping", "0–255", "Only 0 and 1"]
+    explain: "Message ID occupies bits 11:9. It runs 0–7 and wraps, and together with GoodCRC it deduplicates and confirms."
+  - id: pd-005
+    q: How many PDO values can Source_Capabilities carry at most?
+    options: ["7", "4", "8", "16"]
+    explain: "A message is a 16-bit header plus 0–7 data objects of 32 bits each."
+  - id: pd-006
+    q: What is the highest power of PD 3.1 EPR?
+    options: ["240 W", "100 W", "140 W", "180 W"]
+    explain: "EPR adds 28/36/48 V, up to 240 W (48 V × 5 A). The SPR ceiling is 100 W (20 V × 5 A)."
+  - id: pd-007
+    q: A cable that carries more than 3 A (5 A) needs an eMarker.
+    explain: "A fixed PDO is advertised by the Source, and the Sink requests it with an RDO. A cable above 3 A must carry an eMarker."
+  - id: pd-008
+    q: What is nCapsCount (the Source Capabilities resend count)?
+    options: ["50", "3", "8", "100"]
+    explain: "PD R3.3 Table 7.12: nCapsCount = 50."
+  - id: pd-009
+    q: Which statements about the PD physical layer are correct?
+    options: ["It is half duplex, and every transmission must receive GoodCRC", "Line coding is 4b5b + BMC, and the frame carries a CRC-32", "It travels on only the one CC that matches the connect orientation", "From PD 2.0 on it uses BPSK on VBUS"]
+    explain: "PD 1.0 used BPSK on VBUS. From PD 2.0 on it is unified as CC+BMC."
+  - id: pd-010
+    q: In SPR mode, what is the typical value of tPSTransition (waiting for PS_RDY)?
+    options: ["500 ms", "50 ms", "925 ms", "15 s"]
+    explain: "SPR is 450/500/550 ms. EPR is 830/925/1020 ms."
+  - id: u3-001
+    q: What line coding does USB 3.2 Gen 2 (10 Gbps) use?
+    options: ["128b/132b", "8b/10b", "NRZI", "PAM-3"]
+    explain: "Gen 1 uses 8b/10b (80% efficiency). Gen 2 uses 128b/132b (about 2.3% overhead)."
+  - id: u3-002
+    q: About what is the effective data rate of USB 3.2 Gen 1 (5 Gbps, 8b/10b)?
+    options: ["4 Gbps (80%)", "5 Gbps (100%)", "About 9.7 Gbps", "2.5 Gbps"]
+    explain: "8b/10b carries 8 bits of data in every 10 bits, about 4 Gbps effective. Gen 2's 128b/132b is about 9.7 Gbps."
+  - id: u3-003
+    q: Which ordered set, during link training, exchanges rate, lanes, and equalization capability?
+    options: ["TS1", "TS2", "FTS", "SKP"]
+    explain: "TS1 is the main ordered set of Polling and Recovery. TS2 confirms training and carries the Hot Reset, Loopback, and Disable flags."
+  - id: u3-004
+    q: What is tPollingLFPSTimeout?
+    options: ["360 ms", "12 ms", "2 ms", "100 ms"]
+    explain: "USB 3.2 Table 7-12: Polling.LFPS times out at 360 ms. Recovery.Active is 2 ms."
+  - id: u3-005
+    q: When USB 3.x has no data, the wire still has to repeat IN tokens and collect NAK.
+    explain: "3.x uses credit flow control. With no credit, nothing is sent, and silence is idle. With no data, the on-wire overhead is zero."
+  - id: u3-006
+    q: What is the tolerance on a USB 3.x link-layer timer?
+    options: ["0–+50%", "±10%", "±500 ppm", "0–+10%"]
+    explain: "USB 3.2 spec §7.5: link-layer timer tolerance is uniformly 0–+50%."
+  - id: u3-007
+    q: About what is the nominal frequency of LFPS signaling?
+    options: ["About 60 MHz", "About 5 GHz", "About 32 kHz", "About 300 kHz"]
+    explain: "LFPS is a square-wave burst, nominally about 60 MHz. Next to a 5/10 Gbps line rate that is \"low frequency,\" and it does not require the high-speed PLL to be locked first."
+  - id: u3-008
+    q: After the sender's wait for ACK times out, how does it resend the data packet?
+    options: ["Resend the same DP with the Retry bit set to 1", "Resend it under a new sequence number", "Drop the data", "Enter Recovery"]
+    explain: "The receiver compares the sequence number, drops the duplicate, and ACKs again. The sequence number plus the Retry bit gives no loss and no duplicate."
+  - id: u4-001
+    q: What is the protocol basis of USB4?
+    options: ["The Thunderbolt 3 protocol", "USB 3.2 Gen 2×2", "PCIe 4.0", "DisplayPort 2.0"]
+    explain: "USB4 (2019) takes the Thunderbolt 3 protocol as its base. A shared bus becomes a packet-routed network."
+  - id: u4-002
+    q: In a USB4 Domain, what enumerates, configures, and manages the routers?
+    options: ["The CM, a connection manager (a software entity)", "The Host Router hardware, on its own", "Each Device Router", "The hub driver"]
+    explain: "A Domain has exactly one CM. It usually lives in the host OS or firmware, and it talks to routers only with control packets."
+  - id: u4-003
+    q: What are the modulation and the rates of USB4 v2?
+    options: ["PAM-3, 80G symmetric / 120G asymmetric", "NRZ, 40G symmetric", "PAM-4, 100G", "8b/10b, 20G"]
+    explain: "USB4 v2, in 2022: PAM-3, 80G symmetric / 120G asymmetric."
+  - id: u4-004
+    q: Which of these are adapter types on a USB4 router?
+    options: ["A USB3 adapter", "A DP adapter", "A PCIe adapter", "A SATA adapter"]
+    explain: "An adapter is a router's port-like exit: USB3, DP, PCIe, and USB2 adapters, among others. Upper-layer protocols are carried as tunnels."

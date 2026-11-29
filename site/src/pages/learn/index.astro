@@ -7,32 +7,36 @@ import { T } from '../../learn/T';
 import { Icon } from '@astrojs/starlight/components';
 import learn from '../../generated/learn.json';
 const L: any = learn;
+import { siteLang, withLocale } from '../../learn/locale';
+const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en' ? 'en' as const : 'zh' as const;
+const lp = (href: string) => withLocale(lang === 'en', href);
+const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={T('page.dashboard')} titleKey="page.dashboard" description={`USBTree 学习中心：${L.tracks.length} 条学习路径、${L.totals.modules} 个模块、${L.totals.questions} 道题与 ${L.totals.cards} 张记忆卡；练习、模拟测试、错题本与间隔复习，进度只存在本机。`} search>
+<LearnPage title={TT('page.dashboard')} titleKey="page.dashboard" description={`USBTree 学习中心：${L.tracks.length} 条学习路径、${L.totals.modules} 个模块、${L.totals.questions} 道题与 ${L.totals.cards} 张记忆卡；练习、模拟测试、错题本与间隔复习，进度只存在本机。`} search>
   <BuildStamp />
-  <section class="dash-stats" aria-label={T('page.dashboard')}>
+  <section class="dash-stats" aria-label={TT('page.dashboard')}>
     <div class="st"><b data-k="mastery">0%</b><I k="stat.mastery" /></div>
     <div class="st"><b><span data-k="streak">0</span> <I k="stat.days" /></b><I k="stat.streak" /></div>
     <div class="st st-ring"><span class="ring" aria-hidden="true"></span><b><span data-k="today">0</span>/20</b><I k="stat.today" /></div>
-    <a class="st" href="/learn/review/"><b data-k="due">0</b><I k="stat.due" /></a>
+    <a class="st" href={lp("/learn/review/")}><b data-k="due">0</b><I k="stat.due" /></a>
   </section>
 
-  <section class="today card-hi" aria-label={T('today.eyebrow')}>
+  <section class="today card-hi" aria-label={TT('today.eyebrow')}>
     <p class="eyebrow"><I k="today.eyebrow" /></p>
-    <h2 class="today-title" data-i18n="today.init.title">{T('today.init.title')}</h2>
-    <p class="today-sub" data-i18n="today.init.sub">{T('today.init.sub')}</p>
-    <div class="row"><a class="qz-btn primary today-cta" href="/learn/path/general/"><span class="cta-t" data-i18n="cta.start">{T('cta.start')}</span> <Icon name="right-arrow" size="1rem" /></a>
-      <a class="qz-btn" href="/learn/review/" data-show-if-due hidden><I k="btn.review" /> <span data-k="due">0</span></a>
-      <a class="qz-btn ghost" href="/learn/practice/"><I k="btn.practice" /></a></div>
+    <h2 class="today-title" data-i18n="today.init.title">{TT('today.init.title')}</h2>
+    <p class="today-sub" data-i18n="today.init.sub">{TT('today.init.sub')}</p>
+    <div class="row"><a class="qz-btn primary today-cta" href={lp("/learn/path/general/")}><span class="cta-t" data-i18n="cta.start">{TT('cta.start')}</span> <Icon name="right-arrow" size="1rem" /></a>
+      <a class="qz-btn" href={lp("/learn/review/")} data-show-if-due hidden><I k="btn.review" /> <span data-k="due">0</span></a>
+      <a class="qz-btn ghost" href={lp("/learn/practice/")}><I k="btn.practice" /></a></div>
   </section>
 
   <section class="l-block" aria-labelledby="h-path">
-    <div class="l-h"><h2 id="h-path"><I k="sec.paths" /></h2><a href="/learn/map/"><I k="link.map" /></a></div>
-    <div class="track-switch" role="group" aria-label={T('nav.paths')} data-i18n-attr="aria-label:nav.paths">
+    <div class="l-h"><h2 id="h-path"><I k="sec.paths" /></h2><a href={lp("/learn/map/")}><I k="link.map" /></a></div>
+    <div class="track-switch" role="group" aria-label={TT('nav.paths')} data-i18n-attr="aria-label:nav.paths">
       {L.tracks.map((t: any) => (
         <button data-pick={t.id} aria-pressed="false" data-track-pct={t.id}>
           <Icon name={t.icon} size="1.1rem" /><span class="ts-t"><I k={`track.${t.id}.title`} /></span>
-          <span class="tp-bar" aria-hidden="true"><i></i></span><span class="ts-n"><span class="tp-num">0%</span> · <span class="tp-done" data-i18n="path.stops" data-i18n-vars={JSON.stringify({ d: 0, n: t.modules.length })}>{T('path.stops', { d: 0, n: t.modules.length })}</span></span>
+          <span class="tp-bar" aria-hidden="true"><i></i></span><span class="ts-n"><span class="tp-num">0%</span> · <span class="tp-done" data-i18n="path.stops" data-i18n-vars={JSON.stringify({ d: 0, n: t.modules.length })}>{TT('path.stops', { d: 0, n: t.modules.length })}</span></span>
         </button>
       ))}
     </div>
@@ -41,7 +45,7 @@ const L: any = learn;
         <div data-track-panel={t.id} hidden={i !== 0}>
           <p class="muted"><I k={`track.${t.id}.desc`} /></p>
           <PathTree track={t} />
-          <a class="more" href={`/learn/path/${t.id}/`}><I k="path.more" /></a>
+          <a class="more" href={lp(`/learn/path/${t.id}/`)}><I k="path.more" /></a>
         </div>
       ))}
     </div>
@@ -50,20 +54,20 @@ const L: any = learn;
   <section class="l-block" aria-labelledby="h-tools">
     <h2 id="h-tools" class="l-h2"><I k="sec.drill" /></h2>
     <div class="tool-grid">
-      <a href="/learn/practice/"><span>✏️</span><b><I k="tool.practice" /></b><small><I k="tool.practice.d" /></small></a>
-      <a href="/learn/test/"><span>📝</span><b><I k="tool.test" /></b><small><I k="tool.test.d" /></small></a>
-      <a href="/learn/review/"><span>🔁</span><b><I k="tool.review" /></b><small data-i18n="tool.review.d" data-i18n-vars='{"n":0}' data-dyn="due">{T('tool.review.d', { n: 0 })}</small></a>
-      <a href="/learn/mistakes/"><span>📕</span><b><I k="tool.mistakes" /></b><small data-i18n="tool.mistakes.d" data-i18n-vars='{"n":0}' data-dyn="mistakes">{T('tool.mistakes.d', { n: 0 })}</small></a>
-      <a href="/learn/cards/"><span>🃏</span><b><I k="tool.cards" /></b><small><I k="tool.cards.d" v={{ n: L.totals.cards }} /></small></a>
-      <a href="/learn/me/"><span>📊</span><b><I k="tool.me" /></b><small><I k="tool.me.d" /></small></a>
+      <a href={lp("/learn/practice/")}><span>✏️</span><b><I k="tool.practice" /></b><small><I k="tool.practice.d" /></small></a>
+      <a href={lp("/learn/test/")}><span>📝</span><b><I k="tool.test" /></b><small><I k="tool.test.d" /></small></a>
+      <a href={lp("/learn/review/")}><span>🔁</span><b><I k="tool.review" /></b><small data-i18n="tool.review.d" data-i18n-vars='{"n":0}' data-dyn="due">{TT('tool.review.d', { n: 0 })}</small></a>
+      <a href={lp("/learn/mistakes/")}><span>📕</span><b><I k="tool.mistakes" /></b><small data-i18n="tool.mistakes.d" data-i18n-vars='{"n":0}' data-dyn="mistakes">{TT('tool.mistakes.d', { n: 0 })}</small></a>
+      <a href={lp("/learn/cards/")}><span>🃏</span><b><I k="tool.cards" /></b><small><I k="tool.cards.d" v={{ n: L.totals.cards }} /></small></a>
+      <a href={lp("/learn/me/")}><span>📊</span><b><I k="tool.me" /></b><small><I k="tool.me.d" /></small></a>
     </div>
   </section>
 
   <section class="l-block" aria-labelledby="h-cat">
-    <div class="l-h"><h2 id="h-cat"><I k="sec.cats" /></h2><a href="/learn/map/"><I k="link.byStage" /></a></div>
+    <div class="l-h"><h2 id="h-cat"><I k="sec.cats" /></h2><a href={lp("/learn/map/")}><I k="link.byStage" /></a></div>
     <ul class="cat-list">
       {L.categories.map((c: any) => (
-        <li data-cat={c.id}><a href={`/learn/map/#cat-${c.id}`}><Icon name={c.icon} size="1rem" /><span class="cl-t"><I k={`cat.${c.id}`} /></span><span class="tp-bar" aria-hidden="true"><i></i></span><span class="tp-num">0%</span></a></li>
+        <li data-cat={c.id}><a href={lp(`/learn/map/#cat-${c.id}`)}><Icon name={c.icon} size="1rem" /><span class="cl-t"><I k={`cat.${c.id}`} /></span><span class="tp-bar" aria-hidden="true"><i></i></span><span class="tp-num">0%</span></a></li>
       ))}
     </ul>
   </section>
@@ -71,7 +75,7 @@ const L: any = learn;
   <section class="l-block" aria-labelledby="h-recent">
     <h2 id="h-recent" class="l-h2"><I k="sec.recent" /></h2>
     <ul class="recent"><li class="muted"><I k="recent.loading" /></li></ul>
-    <p class="note"><a href="/learn/me/"><I k="note.local" /></a></p>
+    <p class="note"><a href={lp("/learn/me/")}><I k="note.local" /></a></p>
   </section>
 </LearnPage>
 <script>import { boot } from '../../learn/dash'; boot();</script>

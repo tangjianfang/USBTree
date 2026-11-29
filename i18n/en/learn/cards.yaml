@@ -1,0 +1,214 @@
+cards:
+  - id: card-001
+    front: "PID: the 4-bit code of the OUT token, and its on-wire byte"
+    back: 0001 → 0xE1
+  - id: card-002
+    front: "PID: the IN token"
+    back: 1001 → 0x69
+  - id: card-003
+    front: "PID: SOF"
+    back: 0101 → 0xA5 (start of frame + frame number)
+  - id: card-004
+    front: "PID: SETUP"
+    back: 1101 → 0x2D (setup stage of a control transfer)
+  - id: card-005
+    front: "PID: DATA0 / DATA1"
+    back: 0011 → 0xC3 / 1011 → 0x4B
+  - id: card-006
+    front: "PID: ACK"
+    back: 0010 → 0xD2
+  - id: card-007
+    front: "PID: NAK (is it an error?)"
+    back: 1010 → 0x5A; not ready, and it is not an error
+  - id: card-008
+    front: "PID: STALL"
+    back: 1110 → 0x1E; endpoint stalled / request not supported
+  - id: card-009
+    front: What PID NYET means
+    back: 0110 → 0x96; received, but wait before the next packet
+  - id: card-010
+    front: Which PID shares PRE's code?
+    back: ERR (1100, 0x3C, split-transaction error)
+  - id: card-011
+    front: When is PING used?
+    back: High-speed bulk OUT flow-control probe (0100, 0xB4)
+  - id: card-012
+    front: "SYNC length: FS/LS and HS"
+    back: 8 bits / 32 bits
+  - id: card-013
+    front: Descriptor types 0x01 / 0x02 / 0x03
+    back: DEVICE / CONFIGURATION / STRING
+  - id: card-014
+    front: Descriptor types 0x04 / 0x05
+    back: INTERFACE / ENDPOINT
+  - id: card-015
+    front: Descriptor type 0x06
+    back: DEVICE_QUALIFIER (required on an HS device)
+  - id: card-016
+    front: Descriptor type 0x0B
+    back: INTERFACE_ASSOCIATION (IAD)
+  - id: card-017
+    front: Descriptor type 0x0F
+    back: BOS, Binary Object Store
+  - id: card-018
+    front: Type values of the HID descriptor and the report descriptor
+    back: 0x21 / 0x22
+  - id: card-019
+    front: EP0 maximum packet size at each speed (LS/FS/HS/SS)
+    back: 8 / 8·16·32·64 / 64 / 512
+  - id: card-020
+    front: Bulk endpoint maximum packet size (FS/HS/SS)
+    back: 64 / 512 / 1024 (low speed has no bulk)
+  - id: card-021
+    front: Full-speed isochronous endpoint maximum packet size
+    back: ≤1023 bytes
+  - id: card-022
+    front: Period formula for an HS interrupt or isochronous bInterval
+    back: 2^(bInterval−1) × 125 µs (values 1–16)
+  - id: card-023
+    front: What bInterval means on an FS interrupt endpoint
+    back: 1–255 ms (a frame count), not an exponent
+  - id: card-024
+    front: Standard request 0x05
+    back: SET_ADDRESS (wValue = address 1–127)
+  - id: card-025
+    front: Standard request 0x06
+    back: GET_DESCRIPTOR (wValue high byte is the type, low byte is the index)
+  - id: card-026
+    front: Standard request 0x09
+    back: SET_CONFIGURATION (0 = not configured)
+  - id: card-027
+    front: Standard request 0x0B
+    back: SET_INTERFACE (switch the alternate setting)
+  - id: card-028
+    front: wLength of standard request 0x00
+    back: GET_STATUS; it returns 2 bytes
+  - id: card-029
+    front: Values of bmRequestType bits D6..D5
+    back: 00 standard / 01 class / 10 vendor / 11 reserved
+  - id: card-030
+    front: How soon after SET_ADDRESS does the new address take effect?
+    back: ≤2 ms (after the status stage completes)
+  - id: card-031
+    front: How long the host waits after detecting a connection, before reset
+    back: ≥100 ms attach-settle wait
+  - id: card-032
+    front: Class codes 0x03 / 0x08 / 0x09
+    back: HID / Mass Storage / Hub
+  - id: card-033
+    front: Class codes 0x02 and 0x0A
+    back: CDC-Control and CDC-Data (used as a pair)
+  - id: card-034
+    front: Class codes 0x0E / 0x01
+    back: Video (UVC) / Audio (UAC)
+  - id: card-035
+    front: The device-level class triple for a composite device that uses an IAD
+    back: class 0xEF / subclass 0x02 / protocol 0x01
+  - id: card-036
+    front: Class code 0xFF
+    back: Vendor Specific; it needs your own driver (or a WinUSB binding)
+  - id: card-037
+    front: Keyboard modifier-key byte, bit0 / bit1 / bit3
+    back: Left Ctrl / Left Shift / Left GUI
+  - id: card-038
+    front: "HID key codes: A–Z and Enter"
+    back: 0x04–0x1D / 0x28
+  - id: card-039
+    front: HID class requests SET_REPORT / GET_REPORT
+    back: 0x09 / 0x01
+  - id: card-040
+    front: "HID class request SET_PROTOCOL, and what the protocol values mean"
+    back: 0x0B; 0 = Boot, 1 = Report
+  - id: card-041
+    front: HID class request SET_IDLE
+    back: 0x0A; it sets the idle repeat rate
+  - id: card-042
+    front: Frame interval / microframe interval
+    back: 1.000 ms ±500 ns / 125.0 µs ±62.5 ns
+  - id: card-043
+    front: How long must the bus stay idle before it counts as suspend?
+    back: 3.0 ms
+  - id: card-044
+    front: Root-port reset width TDRSTR
+    back: ≥50 ms (it may be split into segments, each ≥10 ms)
+  - id: card-045
+    front: Device Chirp K duration TUCH
+    back: 1.0–7.0 ms
+  - id: card-046
+    front: Width of each host Chirp K/J, TDCHBIT
+    back: 40–60 µs
+  - id: card-047
+    front: Host downstream resume signaling TDRSMDN
+    back: ≥20 ms
+  - id: card-048
+    front: "Remote wakeup: how long idle first, and how long is the wakeup K?"
+    back: Suspended for a full 5 ms (TWTRSM); the K lasts 1–15 ms (TDRSMUP)
+  - id: card-049
+    front: FS/LS transaction timeout
+    back: 16–18 bit times
+  - id: card-050
+    front: HS transaction timeout window
+    back: 736 (do not time out below this)–816 (must time out) HS bit times
+  - id: card-051
+    front: Time limit for entering test mode
+    back: ≤3 ms after the status stage completes
+  - id: card-052
+    front: "Rp pull-up to 5 V: default / 1.5 A / 3.0 A"
+    back: 56 kΩ / 22 kΩ / 10 kΩ
+  - id: card-053
+    front: "Rp current source: default / 1.5 A / 3.0 A"
+    back: 80 µA / 180 µA / 330 µA
+  - id: card-054
+    front: Sink-side Rd resistance
+    back: 5.1 kΩ (±10%) to ground
+  - id: card-055
+    front: Ra of an E-marker cable
+    back: ≈1 kΩ (about 800 Ω–1.2 kΩ); the Source then supplies VCONN
+  - id: card-056
+    front: The physical signature of a DCP
+    back: D+ shorted to D− (≤200 Ω); it can charge without enumeration
+  - id: card-057
+    front: How much current a CDP can supply
+    back: ICDP 1.5–5.0 A, and it carries data
+  - id: card-058
+    front: PD SPR upper limit
+    back: 20 V × 5 A = 100 W (needs a 5 A cable)
+  - id: card-059
+    front: PD 3.1 EPR fixed-voltage steps
+    back: 28 V / 36 V / 48 V, up to 240 W
+  - id: card-060
+    front: PPS step size
+    back: 20 mV (SPR 3.3–21 V, 5 A)
+  - id: card-061
+    front: Specification names for USB 5Gbps / 10Gbps / 20Gbps
+    back: USB 3.2 Gen 1 / Gen 2 / Gen 2×2
+  - id: card-062
+    front: Specification names for USB 40Gbps / 80Gbps
+    back: USB4 Gen 3×2 / USB4 v2
+  - id: card-063
+    front: Channel numbers and frequencies of the three BLE advertising channels
+    back: 37/38/39 → 2402 / 2426 / 2480 MHz
+  - id: card-064
+    front: How many BLE physical channels, and how far apart
+    back: 40 channels, 2 MHz each (f = 2402 + 2k MHz)
+  - id: card-065
+    front: BLE advertising-interval range
+    back: 20 ms–10.24 s (steps of 0.625 ms)
+  - id: card-066
+    front: BLE connection-interval range
+    back: 7.5 ms–4 s (units of 1.25 ms)
+  - id: card-067
+    front: Default ATT MTU
+    back: 23 bytes
+  - id: card-068
+    front: UUID 0x2902
+    back: CCCD (subscribe to notifications / indications)
+  - id: card-069
+    front: UUID 0x180F / 0x180A
+    back: Battery Service / Device Information
+  - id: card-070
+    front: ATT opcode 0x1B / 0x1D
+    back: Handle Value Notification / Indication
+  - id: card-071
+    front: ATT opcode 0x52
+    back: Write Command (no response)

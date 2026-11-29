@@ -92,9 +92,9 @@ flowchart TB
 | 参数 | 典型取值 | 含义 |
 |---|---|---|
 | SDU_Interval | 7,500 / 10,000 μs | 上层交付一帧语音数据的周期（与 LC3 帧长对齐） |
-| Max_SDU | 26~120+ 字节 | 单个 SDU 上限（由码率×帧长决定） |
-| RTN（Retransmission Number） | 1~5 | 每个 CIS 事件内的重传次数 |
-| Max_Transport_Latency | 10~100 ms | 控制器侧允许的最大传输延迟 |
+| Max_SDU | 26–120+ 字节 | 单个 SDU 上限（由码率×帧长决定） |
+| RTN（Retransmission Number） | 1–5 | 每个 CIS 事件内的重传次数 |
+| Max_Transport_Latency | 10–100 ms | 控制器侧允许的最大传输延迟 |
 | Presentation_Delay | 数十 ms 起 | 接收端"收齐到播出"的缓冲延迟（约束见 BAP） |
 | CIG_Sync_Delay / CIS_Sync_Delay | 控制器计算 | 同步参考点，保证多声道同时对齐播放 |
 
@@ -200,7 +200,7 @@ LC3 是 SIG 为 LE Audio 指定的编码器（规范《Low Complexity Communicat
 |---|---|
 | 帧时长 | 7.5 ms 或 10 ms（二选一，逐流配置） |
 | 采样率 | 8 / 16 / 24 / 32 / 44.1 / 48 kHz |
-| 码率 | 16~320 kbps，逐帧可变（帧长按字节整数配置） |
+| 码率 | 16–320 kbps，逐帧可变（帧长按字节整数配置） |
 | 声道 | 单声道流；立体声 = 两条流/两个 ASE（保证声道同步与独立重传） |
 | 算法骨架 | DC 去除 + LTPF 长时后滤波 + MDCT 变换 + 谱系数量化 + 算术编码；帧间无依赖，丢一帧不扩散 |
 
@@ -214,7 +214,7 @@ LC3 是 SIG 为 LE Audio 指定的编码器（规范《Low Complexity Communicat
 | 帧时长 | 固定 7.5/10 ms 两档 | 随参数变化（子带/块配置），约数 ms 量级 |
 | 算法 | MDCT + 算术编码 | 子带编码（4/8 子带）+ 位分配 + 块缩放 |
 | 同码率质量 | 显著优于 SBC；SIG 宣称同质量下码率约为 SBC 一半 | 基线 |
-| 码率范围 | 16~320 kbps 连续可调 | A2DP 高质量档典型上限 ~328 kbps（44.1 kHz Joint Stereo） |
+| 码率范围 | 16–320 kbps 连续可调 | A2DP 高质量档典型上限 ≈328 kbps（44.1 kHz Joint Stereo） |
 | 承载 | LE ISO（CIS/BIS） | BR/EDR ACL（L2CAP，见 A2DP 篇） |
 | 系统延迟 | 算法延迟约一帧量级，且端到端延迟由 QoS 参数显式控制 | 算法延迟低但系统延迟由 A2DP 缓冲策略支配，不可显式协商 |
 
@@ -370,9 +370,9 @@ flowchart TB
 | 0 | 1 bit | IVI | IV Index 最低位，接收端据此匹配当前/上一 IV Index |
 | 0 | 7 bit | NID | 由 NetKey 派生（k2 算法）的网络标识，节点据此判断"是否认识这个网络" |
 | 1 | 1 bit + 7 bit | CTL + TTL | CTL=1 为控制消息（走 DeviceKey、可免应用层加密）；TTL 每次转发减 1 |
-| 2~4 | 3 字节 | SEQ | 序列号，防重放（同一 SRC 不允许重复） |
-| 5~6 | 2 字节 | SRC | 源单播地址 |
-| 7~8 | 2 字节 | DST | 目的地址（单播/组播/虚拟，见下表） |
+| 2–4 | 3 字节 | SEQ | 序列号，防重放（同一 SRC 不允许重复） |
+| 5–6 | 2 字节 | SRC | 源单播地址 |
+| 7–8 | 2 字节 | DST | 目的地址（单播/组播/虚拟，见下表） |
 | 9~ | 变长 | 传输 PDU + NetMIC | 下层运输 PDU + 网络层 MIC（CTL=0 为 4 字节，CTL=1 为 8 字节） |
 
 整个 Network PDU 上限 **29 字节**——所以应用有效载荷极小，长内容必须靠分段。
@@ -382,9 +382,9 @@ flowchart TB
 | 地址范围 | 类型 |
 |---|---|
 | 0x0000 | 未分配（Unassigned） |
-| 0x0001~0x7FFF | 单播（Unicast，每个 Element 一个） |
-| 0x8000~0xBFFF | 虚拟（Virtual，16 字节 Label UUID 的哈希标签） |
-| 0xC000~0xFFFF | 组播（Group，如 0xFFFF 全节点、0xC000 起 SIG 预留组） |
+| 0x0001–0x7FFF | 单播（Unicast，每个 Element 一个） |
+| 0x8000–0xBFFF | 虚拟（Virtual，16 字节 Label UUID 的哈希标签） |
+| 0xC000–0xFFFF | 组播（Group，如 0xFFFF 全节点、0xC000 起 SIG 预留组） |
 
 #### 3.2 Lower Transport：分段重组（SAR）
 
@@ -568,7 +568,7 @@ PDU 头：PDU ID（1）+ Transaction ID（2）+ Parameter Length（2）+ 参数�
 
 ### 三、RFCOMM：串口仿真
 
-RFCOMM 基于 ETSI TS 07.10（GSM 串口复用标准）裁剪，跑在 L2CAP PSM **0x0003** 上，向上提供多达 60 条虚拟串口（Server Channel 0~30，两个方向）。
+RFCOMM 基于 ETSI TS 07.10（GSM 串口复用标准）裁剪，跑在 L2CAP PSM **0x0003** 上，向上提供多达 60 条虚拟串口（Server Channel 0–30，两个方向）。
 
 #### 3.1 帧结构与 DLCI
 
@@ -576,7 +576,7 @@ RFCOMM 基于 ETSI TS 07.10（GSM 串口复用标准）裁剪，跑在 L2CAP PSM
 |---|---|
 | Address | EA(1) + CR(1) + **DLCI（6 bit）**；DLCI = 2 × ServerChannel + 方向位，标识一条数据链路连接（DLC, Data Link Connection） |
 | Control | UIH（0xEF，带校验不重传，数据帧主流）、SABM（建链请求 0x2F/0x3F）、UA（应答 0x63/0x73）、DISC |
-| Length | 1~2 字节，EA 位指示是否续字节 |
+| Length | 1–2 字节，EA 位指示是否续字节 |
 | Data | 有效载荷（受 MFS 限制） |
 | Credits | 信用流控（Credit-based Flow Control，RFCOMM 特有扩展）：每个 UIH 帧头带 1 字节信用数，收发互赠 |
 | FCS | 帧校验（UIH 仅覆盖 Address+Control） |
@@ -639,10 +639,10 @@ flowchart LR
 
 | 编码 | 地位 | 说明 |
 |---|---|---|
-| SBC | **必选** | 子带编码，44.1 kHz Joint Stereo 高质量档 ~328 kbps；bitpool 越大质量越高 |
+| SBC | **必选** | 子带编码，44.1 kHz Joint Stereo 高质量档 ≈328 kbps；bitpool 越大质量越高 |
 | MPEG-1,2 Audio / MPEG-2,4 AAC | SIG 可选 | AAC 常见于苹果生态 |
 | aptX / aptX HD / aptX Adaptive | 厂商扩展（高通，Vendor Specific + Company ID） | 低延迟与自适应码率（公开资料：Adaptive 数十至数百 kbps 动态） |
-| LDAC | 厂商扩展（索尼） | 三档 ~330/660/990 kbps，Hi-Res 认证路线 |
+| LDAC | 厂商扩展（索尼） | 三档 ≈330/660/990 kbps，Hi-Res 认证路线 |
 | LHDC | 厂商扩展（SAVITECH 等联盟） | 高码率低延迟路线 |
 
 协商规则：Source 汇总两边 GET_CAPABILITIES 的交集，选一个双方都支持的编码写进 SET_CONFIGURATION；厂商编码走 Vendor Specific A2DP Codec（媒体载荷格式由厂商定义）。音频流媒体包带简单 RTP 式头部（版本/序号/时间戳）。
@@ -660,14 +660,14 @@ AVRCP（Audio/Video Remote Control Profile）跑在 AVCTP（PSM **0x0017**）上
 | 1.4 | **浏览信道（Browsing，独立 L2CAP，PSM 0x001B）**、多播放器选择、**绝对音量（Absolute Volume）** |
 | 1.5/1.6 | 多播放器/浏览目录细节完善（UID Counter、Cover Art 引用等），1.6 为当前主流实现版本 |
 
-- **绝对音量**：手机侧 CT 发 `SetAbsoluteVolume`（0~127），耳机侧 TG 用 `VOLUME_CHANGED` 通知回推——解决"耳机旋钮与手机音量条各自为政"的经典痛点。
+- **绝对音量**：手机侧 CT 发 `SetAbsoluteVolume`（0–127），耳机侧 TG 用 `VOLUME_CHANGED` 通知回推——解决"耳机旋钮与手机音量条各自为政"的经典痛点。
 - **与 A2DP 协作**：暂停/播放经 AVRCP 翻译成 A2DP 的 SUSPEND/START；播放进度靠 AVRCP 通知驱动。二者角色配对：A2DP Source ↔ AVRCP Controller（CT），A2DP Sink ↔ AVRCP Target（TG）。
 
 ### 七、HFP：免提
 
->  规范原文已缓存（evolve #14）：[HFP-1.10.pdf](https://github.com/tangjianfang/USBTree/blob/main/80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4~5 章）。
+>  规范原文已缓存（evolve #14）：[HFP-1.10.pdf](https://github.com/tangjianfang/USBTree/blob/main/80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4–5 章）。
 
->  规范原文已缓存（evolve #14）：[HFP-1.10.pdf](https://github.com/tangjianfang/USBTree/blob/main/80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4~5 章）。
+>  规范原文已缓存（evolve #14）：[HFP-1.10.pdf](https://github.com/tangjianfang/USBTree/blob/main/80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4–5 章）。
 
 **常用 AT 命令速查**（evolve #23 自 HFP-1.10 原文提取，数值/行为均可溯源）：
 
@@ -677,17 +677,17 @@ AVRCP（Audio/Video Remote Control Profile）跑在 AVCTP（PSM **0x0017**）上
 | AT+BAC=<codec...> | HF→AG | 声明可用编解码（mSBC 等），触发 Codec Negotiation |
 | AT+CIND=? / AT+CIND? | HF→AG | 查询指示器定义/当前状态（call、callsetup、service…） |
 | AT+CMER | HF→AG | 订阅指示器变化上报 |
-| AT+CHLD=? / AT+CHLD=<n> | HF→AG | 三方呼叫能力查询与保持/挂断操作（n=0~4） |
+| AT+CHLD=? / AT+CHLD=<n> | HF→AG | 三方呼叫能力查询与保持/挂断操作（n=0–4） |
 | AT+BIEV=<ind>,<val> | HF→AG | HF Indicator 状态上报（电量 2、语音识别文本 4 等） |
 | AT+BVRA=<0/1> | 双向 | 语音识别开关（AG 侧唤起语音助手） |
 | AT+NREC=<0/1> | HF→AG | 回声消除/降噪开关 |
 | AT+CCLK? / AT+CNUM | HF→AG | 取网络时间 / 本机号码 |
-**eSCO 语音参数速查**（evolve #56 自 HFP-1.10 Tables 6.11~6.14 提取）：
+**eSCO 语音参数速查**（evolve #56 自 HFP-1.10 Tables 6.11–6.14 提取）：
 
 | 场景 | 分组 | 包类型 | Voice_Setting | Max_Latency | Retransmission_Effort |
 |---|---|---|---|---|---|
 | SCO/CVSD 基础 | — | HV1 | CVSD | 4 ms | 0x00/0xFF |
-| eSCO CVSD | S1~S4 | EV3 / 2-EV3 | CVSD | 7 / 7 / 10 / 12 ms | 0x01 / 0x01 / 0x01 / 0x02 |
+| eSCO CVSD | S1–S4 | EV3 / 2-EV3 | CVSD | 7 / 7 / 10 / 12 ms | 0x01 / 0x01 / 0x01 / 0x02 |
 | **mSBC 宽带语音（T1/T2 必选）** | T1 | EV3 | Transparent Data | 不重传语义 | — |
 | | T2 | 2-EV3 | Transparent Data | — | — |
 
@@ -774,15 +774,15 @@ PAN（Personal Area Networking Profile）基于 BNEP（Bluetooth Network Encapsu
 
 > Source: [50-枝干-无线关联/BLE-低功耗蓝牙/12-LLCP控制过程全表.md](https://github.com/tangjianfang/USBTree/blob/main/50-枝干-无线关联/BLE-低功耗蓝牙/12-LLCP控制过程全表.md)
 
->  规范依据: Bluetooth Core 6.0（2024-08-27）Vol 6 Part B §2.4.2（PDU 定义）、§4.6（FeatureSet）、§5.1~5.5（控制过程/超时/冲突），本地缓存见 [../../80-参考资料/README.md](92-spec-references.md)
+>  规范依据: Bluetooth Core 6.0（2024-08-27）Vol 6 Part B §2.4.2（PDU 定义）、§4.6（FeatureSet）、§5.1–5.5（控制过程/超时/冲突），本地缓存见 [../../80-参考资料/README.md](92-spec-references.md)
 
 ---
 
 LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据信道 PDU，载荷为 1 字节 Opcode + 定长 CtrData。它管理链路本身的一切——参数、信道图、加密、PHY、DLE、CIS、功控、测距。本文是 [02-链路层与物理层](61-ble-core.md) 第六节 LLCP 简表的"附录化"全量版。
 
-### 一、LL Control PDU 全表（Opcode 0x00~0x4A）
+### 一、LL Control PDU 全表（Opcode 0x00–0x4A）
 
-下表 0x00~0x3C 逐条来自 Core 6.0 Vol 6 Part B Table 2.22；0x3D~0x4A 是 Core 6.0 之后新增、取自 Core 7.0 同表（位级 CtrData 布局见规范 §2.4.2 各小节，本文只给"方向+用途一句话"）。方向列：C=仅 Central 发起，P=仅 Peripheral 发起，双=任一方发起。
+下表 0x00–0x3C 逐条来自 Core 6.0 Vol 6 Part B Table 2.22；0x3D–0x4A 是 Core 6.0 之后新增、取自 Core 7.0 同表（位级 CtrData 布局见规范 §2.4.2 各小节，本文只给"方向+用途一句话"）。方向列：C=仅 Central 发起，P=仅 Peripheral 发起，双=任一方发起。
 
 | Opcode | 名称 | 方向 | 用途一句话 |
 |---|---|---|---|
@@ -818,7 +818,7 @@ LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据�
 | 0x1D | LL_CLOCK_ACCURACY_REQ | 双 | 查询对端睡眠时钟精度 SCA（对应 HCI LE Request Peer SCA） |
 | 0x1E | LL_CLOCK_ACCURACY_RSP | 双 | 回报本端 SCA，可据此收紧/放宽锚点窗口 |
 | 0x1F | LL_CIS_REQ |
->  对抗抽查（evolve #44）：CIS 组 0x1F/0x20/0x21/0x22 与 6.0 新增 0x23~0x26（POWER_CONTROL/SUBRATE）经 Core 6.0 提取文本证实。
+>  对抗抽查（evolve #44）：CIS 组 0x1F/0x20/0x21/0x22 与 6.0 新增 0x23–0x26（POWER_CONTROL/SUBRATE）经 Core 6.0 提取文本证实。
  C→P | 建立 CIS：CIG/CIS 编号、ISO 间隔、BN/FT/NSE、PHY、时间窗 |
 | 0x20 | LL_CIS_RSP | P→C | 接受（回传收紧后的时间窗）或随后用 0x11 拒绝 |
 | 0x21 | LL_CIS_IND | C→P | 最终裁定 CIS 锚点时刻 + CIG/CIS_Sync_Delay，收到即建流 |
@@ -863,7 +863,7 @@ LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据�
 | 0x48 | LL_CIS_PERIPHERAL_UPDATE_REQ | 见规范 | Core 7.0 表中定义（6.0 无） |
 | 0x49 | LL_CIS_UPDATE_REQ | 见规范 | Core 7.0 表中定义（6.0 无） |
 | 0x4A | LL_CIS_UPDATE_RSP | 见规范 | Core 7.0 表中定义（6.0 无） |
-| 0xF0~0xFB | 保留 | — | 留给规范开发（specification development purposes） |
+| 0xF0–0xFB | 保留 | — | 留给规范开发（specification development purposes） |
 | 其余 | 保留 | — | 收到不支持的 Opcode 必须回 LL_UNKNOWN_RSP |
 
 > 注：Vol 6 Part B 对大表格的 PDF 排版偶有错位，上表 Opcode↔名称映射已逐段核对；个别 CtrData 字节级布局未在本文展开，位级见 Core 6.0 Vol 6 Part B §2.4.2。
@@ -892,7 +892,7 @@ flowchart LR
 
 #### 3.1 连接参数更新（Connection Update / 参数请求协商）
 
-新规范（4.1+）优先走"协商"：任一方发 LL_CONNECTION_PARAM_REQ（给出 Interval_Min/Max 窗口、Latency、Timeout、偏好周期与 6 个锚点偏移 Offset0~5），对端 LL_CONNECTION_PARAM_RSP 收窄窗口；最终仍由 **Central 发 LL_CONNECTION_UPDATE_IND**（WinSize、WinOffset、Interval、Latency、Timeout、Instant）拍板。Peripheral 若不支持协商特性，只能走 L2CAP CoC 信令向 Host 汇报，由 Central 的 Host 触发 0x00。
+新规范（4.1+）优先走"协商"：任一方发 LL_CONNECTION_PARAM_REQ（给出 Interval_Min/Max 窗口、Latency、Timeout、偏好周期与 6 个锚点偏移 Offset0–5），对端 LL_CONNECTION_PARAM_RSP 收窄窗口；最终仍由 **Central 发 LL_CONNECTION_UPDATE_IND**（WinSize、WinOffset、Interval、Latency、Timeout、Instant）拍板。Peripheral 若不支持协商特性，只能走 L2CAP CoC 信令向 Host 汇报，由 Central 的 Host 触发 0x00。
 
 生效规则：从 Instant 前一个连接事件起，双方必须"按时到场"；Instant 处切换 connIntervalOLD→NEW，监督定时器在 Instant 复位；若 peripheral latency 变大，同一 Instant 内还要迁移锚点（WinSize/WinOffset 描述第一个新锚点窗口）。
 
@@ -984,7 +984,7 @@ Core 6.0 Vol 6 Part B Table 4.10（本表为位号→特征名摘录；"Send to 
 | 20 | Connectionless CTE Receiver | 46 | Channel Sounding |
 | 21 | Antenna Switching During CTE Transmission (AoD) | 47 | Channel Sounding (Host Support) |
 | 22 | Antenna Switching During CTE Reception (AoA) | 48 | Channel Sounding Tone Quality Indication |
-| 23 | Receiving Constant Tone Extensions | 56~62 | 保留（规范开发用） |
+| 23 | Receiving Constant Tone Extensions | 56–62 | 保留（规范开发用） |
 | 24 | Periodic Advertising Sync Transfer - Sender | 63 | LL Extended Feature Set（支持 64+ 位特征者必置） |
 | — | — | 64/65 | Monitoring Advertisers / Frame Space Update |
 
@@ -994,7 +994,7 @@ LL_FEATURE_RSP 的 FeatureSet[0] 是"双方交集"语义（双方都必须支持
 
 > Source: [50-枝干-无线关联/BLE-低功耗蓝牙/13-测向与信道探测.md](https://github.com/tangjianfang/USBTree/blob/main/50-枝干-无线关联/BLE-低功耗蓝牙/13-测向与信道探测.md)
 
->  规范依据: Bluetooth Core 6.0（2024-08-27）——测向：Vol 6 Part B §2.1.5/§2.5（CTE）+ Part A §5（天线切换）；信道探测（CS）：Vol 6 Part H（新分卷）+ Part B §2.4.2.45~2.4.2.58/§4.5.18/§5.1.25~5.1.27 + Part A §3.4/§5.3/§6，本地缓存见 [../../80-参考资料/README.md](92-spec-references.md)
+>  规范依据: Bluetooth Core 6.0（2024-08-27）——测向：Vol 6 Part B §2.1.5/§2.5（CTE）+ Part A §5（天线切换）；信道探测（CS）：Vol 6 Part H（新分卷）+ Part B §2.4.2.45–2.4.2.58/§4.5.18/§5.1.25–5.1.27 + Part A §3.4/§5.3/§6，本地缓存见 [../../80-参考资料/README.md](92-spec-references.md)
 
 ---
 
@@ -1008,7 +1008,7 @@ CTE 是追加在包尾（CRC 之后）的一段**恒定单音**：内容为不�
 
 | 参数 | 值 | 说明 |
 |---|---|---|
-| 总时长 | 16 ~ 160 µs | CTEInfo 的 CTETime 字段，以 8 µs 为单位，取值 2~20（其余保留） |
+| 总时长 | 16–160 µs | CTEInfo 的 CTETime 字段，以 8 µs 为单位，取值 2–20（其余保留） |
 | Guard period | 4 µs | 防御段，切换天线只允许发生在它和 switch slot 内 |
 | Reference period | 8 µs | 参考段，固定用切换序列的第 1 根天线，采 8 个 IQ 样点 |
 | Switch/Sample slot | 各 1 µs 或 2 µs | 交替排列；2 µs 为必选，1 µs 为可选（选了则所有支持 CTE 的 PHY 都得支持） |
@@ -1022,7 +1022,7 @@ flowchart LR
         P["Preamble+AA+PDU+CRC"] --> CTE
     end
     subgraph CTE["Constant Tone Extension"]
-        G["Guard<br/>4µs"] --> R["Reference<br/>8µs<br/>天线 A0"] --> S1["Switch<br/>slot"] --> S2["Sample<br/>slot 1"] --> S3["Switch"] --> S4["Sample<br/>slot 2"] --> SD["…交替 1~37 轮…"]
+        G["Guard<br/>4µs"] --> R["Reference<br/>8µs<br/>天线 A0"] --> S1["Switch<br/>slot"] --> S2["Sample<br/>slot 1"] --> S3["Switch"] --> S4["Sample<br/>slot 2"] --> SD["…交替 1–37 轮…"]
     end
 ```
 
@@ -1033,7 +1033,7 @@ flowchart LR
 | **AoA**（Angle of Arrival） | **接收端**切（发射端单天线不切换） | 标签便宜（单天线发射），定位器/基站做阵列——资产追踪、室内定位经典拓扑 |
 | **AoD**（Angle of Departure） | **发射端**切（接收端单天线即可，可不切换） | 信标侧做阵列，手机侧便宜——导航类广播场景（常配连接less CTE 挂在周期广播上） |
 
-IQ 采样规则（Part B §2.5.4）：参考段内**每微秒采 1 个 IQ 样点**（共 8 个），每个 sample slot 采 1 个；2 µs slot 时建议采在后 1 µs。总样点数 9~82（2 µs 槽 1~37 个、1 µs 槽 2~74 个）。规范还给出采样窗建议：每个 1 µs 周期开头 0.125 µs 与结尾 0.125 µs 之外取 0.75 µs 窗口采样，保证样点间一致性好。CRC 错的包也**可以**做 IQ 采样（丢 CRC 不丢相位）。
+IQ 采样规则（Part B §2.5.4）：参考段内**每微秒采 1 个 IQ 样点**（共 8 个），每个 sample slot 采 1 个；2 µs slot 时建议采在后 1 µs。总样点数 9–82（2 µs 槽 1–37 个、1 µs 槽 2–74 个）。规范还给出采样窗建议：每个 1 µs 周期开头 0.125 µs 与结尾 0.125 µs 之外取 0.75 µs 窗口采样，保证样点间一致性好。CRC 错的包也**可以**做 IQ 采样（丢 CRC 不丢相位）。
 
 三个常见坑：CTE 不参与 CRC/MIC 计算（截掉它不影响链路层校验）；CTE 不能跑在 LE Coded PHY 上（远距与测向互斥，只能 1M/2M）；等时信道（CIS/BIS，LE Audio）的包禁止携带 CTE。
 
@@ -1055,7 +1055,7 @@ flowchart TB
 Δφ = 2π · d · sin(θ) / λ   →   θ = arcsin( Δφ · λ / (2π·d) )
 ```
 
-- 2.4 GHz 时 λ≈12.2 cm，工程上常取 d≈λ/2≈5~6 cm（d 过大出现相位模糊，过小则分辨率差）。
+- 2.4 GHz 时 λ≈12.2 cm，工程上常取 d≈λ/2≈5–6 cm（d 过大出现相位模糊，过小则分辨率差）。
 - **数值例**：d=5 cm、来波 θ=30° 时，Δφ = 2π×0.05×sin30°/0.1224 ≈ 1.28 rad ≈ 73.6°——阵列测量的是这个相位差，逐 slot 采样后按天线分组求平均相对相位（MRP）再反解 θ；规范规定的测试判据（95% 相对相位偏差 ≤±0.52 rad 等）保证了样点可用于此类解算。
 - 多 slot/多天线数据融合：同一根天线在多个 sample slot 的相位取平均（Arg(Σe^iφ) 形式，Part A §5.2.1 定义），等效压制高斯噪声——这也是"CTE 越长精度越好"的原因。
 - 规范把"原始 IQ→相对相位→每根天线的平均相对相位（MRP）"的定义与**测试通过判据**写在 Vol 6 Part A §5.2（如 95% 的相对相位偏差落在 ±0.52 rad 内、MRPD ∈ ±1.125 rad），并给出标准测试切换模式（2 天线 A0,A1,A0,A0；3/4 天线见 Table 5.2）。**角度解算算法本身不在规范内**，由厂商/上层实现（MUSIC、加权最小二乘等）。
@@ -1069,12 +1069,12 @@ flowchart TB
 | LLCP | LL_PERIODIC_SYNC_IND（0x1C） | 连接less CTE（周期广播带 CTE）+ PAST 转移同步 |
 | HCI | LE_Set_Connection_CTE_Receive_Parameters、LE_Set_Connection_CTE_Transmit_Parameters、LE_Connection_CTE_Request_Enable、LE_Connectionless_CTE_Transmit / _Receive、LE_Set_Connectionless_CTE_Sampling_Enable、LE_Antenna_Information | 配置切换模式、slot 时长、使能采样上报（Vol 4 Part E §7.8） |
 | HCI 事件 | LE Connection IQ Report（连接态采样结果）、LE Connectionless IQ Report（周期广播采样结果）、LE CTE Request Failed | IQ 样点流式上报：包统计 + 通道索引 + RSSI + 天线编号 + I/Q 样点数组 |
-| 特征位 | FeatureSet bit17~23 | 连接 CTE 请求/应答、连接less 收发、AoD 发切/AoA 收切、IQ 采样能力 |
+| 特征位 | FeatureSet bit17–23 | 连接 CTE 请求/应答、连接less 收发、AoD 发切/AoA 收切、IQ 采样能力 |
 
 #### 1.5 天线阵列与解算实践（工程知识，非规范内容）
 
-- **阵列几何**：线性阵（ULA）只解一个维度的角度且存在 ±θ 镜像模糊；矩形阵/均匀圆阵（UCA）可解方位角+俯仰角。天线间距常取 d≈λ/2≈5~6 cm；d 越大分辨率越高，但相位差超过 ±π 出现解模糊（需多间距组合或连续性约束消解）。
-- **开关时序**：切换序列（antenna switching pattern）由 Host 配置并循环使用；Part A Table 5.1 强制支持长度：2 天线 1~4、3 天线 1~8、4 天线 1~12；天线只能在 guard period 与 switch slot 内换（换件噪声不能污染 sample slot）。
+- **阵列几何**：线性阵（ULA）只解一个维度的角度且存在 ±θ 镜像模糊；矩形阵/均匀圆阵（UCA）可解方位角+俯仰角。天线间距常取 d≈λ/2≈5–6 cm；d 越大分辨率越高，但相位差超过 ±π 出现解模糊（需多间距组合或连续性约束消解）。
+- **开关时序**：切换序列（antenna switching pattern）由 Host 配置并循环使用；Part A Table 5.1 强制支持长度：2 天线 1–4、3 天线 1–8、4 天线 1–12；天线只能在 guard period 与 switch slot 内换（换件噪声不能污染 sample slot）。
 - **精度账本**：规范侧给的是"能解算的原始材料"（IQ 样点质量与切换时序），最终角度精度由阵列一致性校准（幅度±1 dB、相位±5° 量级的工程目标）、多径环境、CTE 时长/样点数共同决定——室内多径下"米级定位"是合理预期，Free-space 标定环境可到分米级。
 
 ### 二、Channel Sounding（CS，Core 6.0 新增）
@@ -1083,7 +1083,7 @@ flowchart TB
 
 | 方法 | 原理 | 优点 | 局限 |
 |---|---|---|---|
-| **RTT**（Round-Trip Time，step mode-1） | A 发 CS_SYNC 包、B 秒回，测 ToA/ToD 差得往返时间，减去固定收发偏移 T_SY_CENTER_DELTA = T_SY+T_RD+T_IP1 | 只要包级时间戳，最抗多径漂移 | 精度受时基采样分辨率限制（故规范又定义基于 sounding/random 序列的**分数级** timing 精化，Part H §3.2~3.4） |
+| **RTT**（Round-Trip Time，step mode-1） | A 发 CS_SYNC 包、B 秒回，测 ToA/ToD 差得往返时间，减去固定收发偏移 T_SY_CENTER_DELTA = T_SY+T_RD+T_IP1 | 只要包级时间戳，最抗多径漂移 | 精度受时基采样分辨率限制（故规范又定义基于 sounding/random 序列的**分数级** timing 精化，Part H §3.2–3.4） |
 | **PBR**（Phase-Based Ranging，step mode-2） | 多个频率点上测信道相位（CS tone 交换，双方报 IQ/PCT），相位随频率的变化率对应传播时延，解出距离 | 分数级精度高（毫米级理论分辨率） | 存在相位-距离多值模糊（需多频解模糊）；对多径相位失真敏感 |
 
 规范明确：**距离解算算法不在规范内**，只给出数学表示（Vol 1 Part A §9.2）：对称信道下 CH(f) 为信道相位、LO(f) 为双方本振相位差，双方测得 INIT(f)=CH(f)−LO(f)、REFL(f)=CH(f)+LO(f)——两式结合可消掉 LO(f)，再以跨频率的相位斜率估时延。
@@ -1112,7 +1112,7 @@ flowchart TB
     SE2 --> ST2["CS Step（步）<br/>每步以 T_FCS 跳频开始"]
 ```
 
-规模上限（Part B §4.5.18）：每过程 ≤32 个 subevent；每 subevent 2~160 步；每过程 ≤256 步；每 subevent 首步必须是 mode-0。subevent 间留时间空隙以利共存。事件按 T_EVENT_INTERVAL（LE 连接间隔倍数）周期重入，可配 N_PROCEDURE_COUNT 个连续过程实例。
+规模上限（Part B §4.5.18）：每过程 ≤32 个 subevent；每 subevent 2–160 步；每过程 ≤256 步；每 subevent 首步必须是 mode-0。subevent 间留时间空隙以利共存。事件按 T_EVENT_INTERVAL（LE 连接间隔倍数）周期重入，可配 N_PROCEDURE_COUNT 个连续过程实例。
 
 #### 2.3 四种 step 模式
 
@@ -1125,7 +1125,7 @@ flowchart TB
 
 一次 CS 过程最多两种非 mode-0 模式（Main_Mode + Sub_Mode），合法组合：1/2/3 单独、2+1、2+3、3+2（Table 4.11）；Sub_Mode 插入节奏由 DRBG 随机化（Main_Mode_Min/Max_Steps）。跳频准备期 T_FCS 合法值 15/20/30/40/50/60/80/100/120/150 µs 十档（Table 4.3，150 µs 为必选档），一次 CS 过程内固定用同一档；T_IP1/T_IP2 类似（145 µs 档对 T_IP1 必选）。
 
-射频侧配套（Part A）：CS 用 **72 个专用信道**（2402+k MHz，k=2~22 与 26~76，避开广播信道频点）；CS_SYNC 包可跑 LE 1M/2M/**2M 2BT**（BT=2.0，仅 CS 可用）三种 PHY；CS tone 是**未调制单音**（ASK 仅用于 extension slot 的有/无）；要求发射**稳定相位**（T_PM_MEAS 期间 95% 去趋势相位残差 ≤20°）与天线路径切换 N_AP≤4（1:1/1:N/N:1/2:2 配置）。
+射频侧配套（Part A）：CS 用 **72 个专用信道**（2402+k MHz，k=2–22 与 26–76，避开广播信道频点）；CS_SYNC 包可跑 LE 1M/2M/**2M 2BT**（BT=2.0，仅 CS 可用）三种 PHY；CS tone 是**未调制单音**（ASK 仅用于 extension slot 的有/无）；要求发射**稳定相位**（T_PM_MEAS 期间 95% 去趋势相位残差 ≤20°）与天线路径切换 N_AP≤4（1:1/1:N/N:1/2:2 配置）。
 
 #### 2.4 安全特性：为什么 CS 敢说"防中继"
 
@@ -1138,7 +1138,7 @@ flowchart TB
 
 | 层 | 机制 | 内容 |
 |---|---|---|
-| LLCP | 0x2E~0x3A 共 13 条 LL_CS_* | 能力交换、配置、启动/终止、FAE 表、CS 信道图（见 [12-LLCP控制过程全表](62-ble-advanced.md)） |
+| LLCP | 0x2E–0x3A 共 13 条 LL_CS_* | 能力交换、配置、启动/终止、FAE 表、CS 信道图（见 [12-LLCP控制过程全表](62-ble-advanced.md)） |
 | HCI | LE_CS_Read_Remote_Supported_Capabilities、LE_CS_Create_Config / Remove_Config、LE_CS_Set_Channel_Classification、LE_CS_Set_Procedure_Parameters、LE_CS_Procedure_Enable、LE_CS_Test（另含 Security Start 系列） | Vol 4 Part E；对应 HCI 事件回报 IQ/RTT 样本与 NADM |
 | 特征位 | bit46/47 Channel Sounding (Host Support)、bit48 Tone Quality Indication | bit63 扩展页机制承载更多 |
 
@@ -1155,13 +1155,13 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 
 #### 2.6 应用与 UWB 对比（一句话版）
 
-应用：**CCC 数字钥匙（Digital Key 3.0 选定 BLE CS 做精测距）**、Apple Find My 类"精确查找"、门禁/保险柜/防丢器；测向（CTE）则统治室内定位基建（AoA 锚点阵列）。对比 **UWB**（802.15.4z，500 MHz+ 带宽）：UWB 测距精度与抗多径天生更强（约 ±10 cm 级 vs CS 约 ±0.5~1 m 级工程表现，具体见各家实测），但 CS 复用既有 BLE 芯片、成本与部署门槛低一个量级——"够用且便宜"是 CS 的立足点。
+应用：**CCC 数字钥匙（Digital Key 3.0 选定 BLE CS 做精测距）**、Apple Find My 类"精确查找"、门禁/保险柜/防丢器；测向（CTE）则统治室内定位基建（AoA 锚点阵列）。对比 **UWB**（802.15.4z，500 MHz+ 带宽）：UWB 测距精度与抗多径天生更强（约 ±10 cm 级 vs CS 约 ±0.5–1 m 级工程表现，具体见各家实测），但 CS 复用既有 BLE 芯片、成本与部署门槛低一个量级——"够用且便宜"是 CS 的立足点。
 
 #### 2.7 天线路径与天线配置（Part A §5.3）
 
 | 项 | 规范内容 |
 |---|---|
-| N_AP（天线路径数） | 1~4；一条"路径"= Initiator 某天线 × Reflector 某天线的组合（AP1~AP4） |
+| N_AP（天线路径数） | 1–4；一条"路径"= Initiator 某天线 × Reflector 某天线的组合（AP1–AP4） |
 | 配置类别（ACI） | 1:1（双方单天线）、1:N_AP、N_AP:1、2:2（N_AP=4） |
 | 用途 | mode-2/3 的相位测量在每个天线路径上重复（(T_SW+T_PM)×(N_AP+1) 的 +1 即尾部 tone extension slot），多路径数据可解更稳的相位斜率并辅助校准 |
 
@@ -1196,14 +1196,14 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 
 ### 一、频段与信道（Part A §2）
 
-- 工作频段：**2400~2483.5 MHz ISM**，40 个射频信道，中心频率 2402+2k MHz（k=0..39），间隔 2 MHz。
+- 工作频段：**2400–2483.5 MHz ISM**，40 个射频信道，中心频率 2402+2k MHz（k=0..39），间隔 2 MHz。
 - **CS 专用 72 信道**（6.0）：2402+k MHz，k∈{2..22} ∪ {26..76}，间隔 1 MHz——信道探测（见 [13-测向与信道探测](62-ble-advanced.md)）独有的窄格信道。
 
 ### 二、发射参数（Part A §3）
 
 #### 2.1 发射功率与功率等级
 
-最大设定下的辐射发射功率须在 **0.01 mW（−20 dBm）~ 100 mW（+20 dBm）**之间（天线接口处，无接口按 0 dBi 参考天线折算）。功率等级（Table 3.1）：
+最大设定下的辐射发射功率须在 **0.01 mW（−20 dBm）≈ 100 mW（+20 dBm）**之间（天线接口处，无接口按 0 dBi 参考天线折算）。功率等级（Table 3.1）：
 
 | Power Class | 要求（Pmax = 最大辐射功率） |
 |---|---|
@@ -1221,12 +1221,12 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 | 参数 | 规范值 | 备注 |
 |---|---|---|
 | 调制方式 | GFSK，BT = 0.5 | '1'=正频偏，'0'=负频偏 |
-| 调制指数 | 0.45 ~ 0.55 | "稳定调制指数"发射机：0.495~0.505（可声明特征 bit9/bit10） |
+| 调制指数 | 0.45–0.55 | "稳定调制指数"发射机：0.495–0.505（可声明特征 bit9/bit10） |
 | 最小频偏 Fmin | ≥ 80% 满频偏；且 ≥ **185 kHz**（1 Msym/s）、≥ **370 kHz**（2 Msym/s） | 对应调制指数恰为 0.5 时偏差 250/500 kHz |
 | 符号定时精度 | 优于 **±50 ppm** | 晶振选型直接约束（见 §7） |
 | 过零误差 | ≤ ±1/8 符号周期 | |
 | LE 2M 2BT（CS 专用） | BT = 2.0，符号中心最小频偏 ≥ 420 kHz | 仅 CS_SYNC 包可用 |
-| CS SNR 输出控制 | SOI 0~4 → 18/21/24/27/30 dB | 可选；控制误差 ≤3 dB（95% 步） |
+| CS SNR 输出控制 | SOI 0–4 → 18/21/24/27/30 dB | 可选；控制误差 ≤3 dB（95% 步） |
 
 #### 2.3 频率容限（§3.3）
 
@@ -1255,13 +1255,13 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 
 | PHY | 参考灵敏度 | 备注 |
 |---|---|---|
-| LE 1M / LE 2M（未编码） | **−70 dBm** | 实际灵敏度按 BER 与最大载荷长度分级：载荷 1~37 B 时 BER≤0.1%，128~255 B 时 BER≤0.017% |
+| LE 1M / LE 2M（未编码） | **−70 dBm** | 实际灵敏度按 BER 与最大载荷长度分级：载荷 1–37 B 时 BER≤0.1%，128–255 B 时 BER≤0.017% |
 | LE Coded S=2（500 kb/s） | **−75 dBm** | |
 | LE Coded S=8（125 kb/s） | **−82 dBm** | **6.0 已由旧版 −80 dBm 收紧为 −82 dBm**（引用旧文献注意） |
 
-芯片实测灵敏度通常显著优于规范值（1M 典型 −90~−97 dBm，datasheet 值），规范值是互操作底线。
+芯片实测灵敏度通常显著优于规范值（1M 典型 −90–−97 dBm，datasheet 值），规范值是互操作底线。
 
-#### 3.2 抗干扰性能（Tables 4.3~4.6）
+#### 3.2 抗干扰性能（Tables 4.3–4.6）
 
 测量条件：有用信号 −67 dBm（未编码）/ −72 dBm（S=2）/ −79 dBm（S=8），BER ≤0.1%。注意 PDF 表格易错位，下表数值已按原始提取顺序核对（干扰类型→比值一一对应）。
 
@@ -1281,10 +1281,10 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 
 | 干扰频率 | 干扰电平 | 分辨率带宽 |
 |---|---|---|
-| 30 MHz ~ 2000 MHz | −30 dBm | 10 MHz |
-| 2003 ~ 2399 MHz | −35 dBm | 3 MHz |
-| 2484 ~ 2997 MHz | −35 dBm | 3 MHz |
-| 3000 MHz ~ 12.75 GHz | −30 dBm | 25 MHz |
+| 30 MHz–2000 MHz | −30 dBm | 10 MHz |
+| 2003–2399 MHz | −35 dBm | 3 MHz |
+| 2484–2997 MHz | −35 dBm | 3 MHz |
+| 3000 MHz–12.75 GHz | −30 dBm | 25 MHz |
 
 允许 10 个整数 MHz 中心的例外频点（至少 7 个可放宽到 −50 dBm，最多 3 个更低）。
 
@@ -1334,9 +1334,9 @@ flowchart LR
 |---|---|---|
 | LE 1M | ≈2120 µs | 8+32+16+2040+24 bit = 2120 bit ÷ 1 Mb/s；与 connMaxTxTime 上限一致 |
 | LE 2M | ≈1064 µs | 前导/头按 2M 时序折算，载荷减半 |
-| LE Coded | 462 ~ 17040 µs | Part B Table 2.1 原文（S=2/S=8 合并范围） |
+| LE Coded | 462–17040 µs | Part B Table 2.1 原文（S=2/S=8 合并范围） |
 
-**睡眠时钟精度 SCA 分档**（HCI/LLCP 用 0x00~0x07 表达，Vol 4 Part E；连接参数里 Peripheral 最低须 ±500 ppm）：
+**睡眠时钟精度 SCA 分档**（HCI/LLCP 用 0x00–0x07 表达，Vol 4 Part E；连接参数里 Peripheral 最低须 ±500 ppm）：
 
 | 编码 | 0x00 | 0x01 | 0x02 | 0x03 | 0x04 | 0x05 | 0x06 | 0x07 |
 |---|---|---|---|---|---|---|---|---|
@@ -1348,14 +1348,14 @@ SCA 决定 Peripheral 锚点漂移窗口：connInterval=1 s、SCA=±50 ppm 时�
 
 | PHY | 空口码率 | 空口净荷速率（去 FEC 开销后） | 应用层吞吐（工程估算，1 包/事件理想化） | 说明 |
 |---|---|---|---|---|
-| LE 1M | 1 Mb/s | 1 Mb/s | ~0.6~0.8 Mb/s | 计入接入地址/前导/CRC/帧间隔与重传 |
-| LE 2M | 2 Mb/s | 2 Mb/s | ~1.3~1.6 Mb/s | 帧头开销比例同 1M，包时间减半 |
-| LE Coded S=2 | 1 Msym/s + FEC（S=2，符号组 P=1） | 500 kb/s | ~0.3~0.4 Mb/s | FEC 扩展 2 倍，覆盖换取可靠 |
-| LE Coded S=8 | 1 Msym/s + FEC（S=8，符号组 P=4） | 125 kb/s | ~0.07~0.1 Mb/s | 8 倍扩展；包最长 17040 µs，连接间隔下限也随之抬高 |
+| LE 1M | 1 Mb/s | 1 Mb/s | ≈0.6–0.8 Mb/s | 计入接入地址/前导/CRC/帧间隔与重传 |
+| LE 2M | 2 Mb/s | 2 Mb/s | ≈1.3–1.6 Mb/s | 帧头开销比例同 1M，包时间减半 |
+| LE Coded S=2 | 1 Msym/s + FEC（S=2，符号组 P=1） | 500 kb/s | ≈0.3–0.4 Mb/s | FEC 扩展 2 倍，覆盖换取可靠 |
+| LE Coded S=8 | 1 Msym/s + FEC（S=8，符号组 P=4） | 125 kb/s | ≈0.07–0.1 Mb/s | 8 倍扩展；包最长 17040 µs，连接间隔下限也随之抬高 |
 
 > 空口净荷速率是定义值（S=2/S=8 编码后数据速率 500/125 kb/s，规范原文）；"应用层吞吐"为按 DLE=251 B、无干扰、无重传的典型链路估算值，**非规范数据**，实际取决于连接间隔、MTU、事件内包数（MD 位滚动）。
 
-吞吐三杠杆，按影响排序：**连接间隔**（7.5 ms 间隔下事件密度翻倍再翻倍）、**DLE**（27 B→251 B 使单包有效载荷占比从 ~50% 提到 ~93%）、**PHY**（2M 使包时间减半，T_IFS 占比反而上升）。BLE 5 起还允许一个连接事件内塞多组"包+应答"，逼近空口极限。
+吞吐三杠杆，按影响排序：**连接间隔**（7.5 ms 间隔下事件密度翻倍再翻倍）、**DLE**（27 B→251 B 使单包有效载荷占比从 ≈50% 提到 ≈93%）、**PHY**（2M 使包时间减半，T_IFS 占比反而上升）。BLE 5 起还允许一个连接事件内塞多组"包+应答"，逼近空口极限。
 
 ### 六、链路预算估算示例（工程估算）
 
@@ -1464,7 +1464,7 @@ Audio Codec Type 取值（Bluetooth Assigned Numbers）：**0x00 SBC、0x01 MPEG
 | Octet1 b7..b4 | 块长 | b7=4、b6=8、b5=12、b4=**16**（双侧全必选） |
 | Octet1 b3..b2 | 子带数 | b3=4、b2=**8**（SRC 必须支持 8） |
 | Octet1 b1..b0 | 分配法 | b1=SNR、b0=**LOUDNESS**（SRC 至少支持 Loudness） |
-| Octet2 | 最小 bitpool | 独立 8 位 UiMsbf：**合法范围 2~250** |
+| Octet2 | 最小 bitpool | 独立 8 位 UiMsbf：**合法范围 2–250** |
 | Octet3 | 最大 bitpool | 同上；SNK 至少须支持 2 到"High Quality bitpool"（下表）；能力查询时表示"允许区间"，配置时表示"INT 想用的值" |
 
 现网最常见的一条 SBC 配置即 `21 15 02 35`（BlueZ 默认）——逐字节回读：0x21=44.1k+Joint Stereo，0x15=块 16+8 子带+Loudness，min bitpool=2，max bitpool=53。
@@ -1488,16 +1488,16 @@ Audio Codec Type 取值（Bluetooth Assigned Numbers）：**0x00 SBC、0x01 MPEG
 
 编码信息元素共 **8 字节**。注意：**A2DP 1.4.1（2025）重排了位段**，而现网设备按 1.3 布局互通——两版对照如下（1.3 列为 Android/BlueZ 实现惯例，规范细节见规范）：
 
-| 字段 | A2DP 1.3（部署基线） | A2DP 1.4.1（缓存规范 Table 4.14~4.20） |
+| 字段 | A2DP 1.3（部署基线） | A2DP 1.4.1（缓存规范 Table 4.14–4.20） |
 |---|---|---|
 | Object Type（Octet0） |
 >  对抗抽查（evolve #42）：Object Type 位段描述与 A2DP 1.4.1 原文 §4.5.2.1 比对一致（1.3/1.4.1 差异已在表中并列）。
  b7=**MPEG-2 AAC LC（必选）**、b6=MPEG-4 LC、b5=MPEG-4 SBR、b4=MPEG-4 LD | b7=MPEG-2 LC（必选）、b6=MPEG-4 LC、b5=LTP、b4=scalable、b3=HE-AAC 等扩展；**b0=MPEG-D DRC**（新增，不支持 MPEG-2 LC 时才可置 1） |
-| 采样频率（16 位位图，Octet1~2） | 0x8000=8k、…、0x0100=44.1k、0x0080=48k、…、0x0010=96k | 同布局：Octet1 b7..b0=8k/11.025k/12k/16k/22.05k/24k/32k/44.1k，Octet2 b7..b4=48k/64k/88.2k/96k（SNK 必选 44.1/48） |
+| 采样频率（16 位位图，Octet1–2） | 0x8000=8k、…、0x0100=44.1k、0x0080=48k、…、0x0010=96k | 同布局：Octet1 b7..b0=8k/11.025k/12k/16k/22.05k/24k/32k/44.1k，Octet2 b7..b4=48k/64k/88.2k/96k（SNK 必选 44.1/48） |
 | 声道（Octet2） | b1=1 声道、b0=2 声道 | **重排**：b3=1ch、b2=2ch、b1=5.1、b0=7.1（新增多声道；SNK 必选 1/2ch） |
 | VBR | 与码率同字段最高位 | Octet3 b7=VBR（SNK 必选支持 VBR） |
 | 码率 | 23 位 UiMsbf，单位 b/s；CBR=平均码率，VBR=每帧峰值码率；0=未知 | Octet3 b6..b0 + Octet4 + Octet5，23 位 UiMsbf，语义同左 |
-| 其余 | 保留 | Octet6~7 保留 |
+| 其余 | 保留 | Octet6–7 保留 |
 
 载荷格式：MPEG-4 **LATM**（muxConfigPresent=1）；发 MPEG-2 AAC LC 时 SRC 须先改写编解码信息转成 MPEG-4 LC 再打包（A2DP 1.4.1 §4.5.4 原文要求）。苹果生态大量使用 AAC（典型 SBR+LC 组合、VBR），这也是"iPhone 上 AAC 比 SBC 明显好"的规范层原因。
 
@@ -1527,10 +1527,10 @@ MP3 曾是 SBC 之外最早的 SIG 可选编码，现基本被 AAC 取代，抓�
 |---|---|---|---|
 | aptX（经典） | APT/Qualcomm | 16-bit，44.1/48 kHz，352/384 kb/s 固定（4:1 ADPCM） | 专利授权制；延迟低于 SBC |
 | aptX HD | Qualcomm | 24-bit/48 kHz，576 kb/s 固定 | aptX 的高码率版 |
-| aptX Adaptive | Qualcomm | 最高 24-bit/96 kHz；约 279~420 kb/s 动态自适应 | 按 RF/内容动态调码率与量化，延迟亦动态 |
+| aptX Adaptive | Qualcomm | 最高 24-bit/96 kHz；约 279–420 kb/s 动态自适应 | 按 RF/内容动态调码率与量化，延迟亦动态 |
 | LDAC | Sony | 最高 96 kHz/24-bit；330/660/990 kb/s 三档 + 自适应 | Hi-Res Audio Wireless 认证路线；安卓 8 起集成于 AOSP |
 | LHDC（HWA 联盟） | Savitech/Hi-Res 联盟 | 最高 96 kHz/24-bit，约 900 kb/s 量级（LHDC 3.0/4.0/5.0 逐代提高） | 华为等采用过；认证体系独立 |
-| Samsung Seamless（原 Scalable） | Samsung | 约 88.2~303 kb/s 自适应（官方公开值域） | 三星自家耳机/手机封闭生态 |
+| Samsung Seamless（原 Scalable） | Samsung | 约 88.2–303 kb/s 自适应（官方公开值域） | 三星自家耳机/手机封闭生态 |
 
 厂商编码互操作矩阵完全由授权清单决定：同一副耳机在小米/索尼/苹果手机上可选到的编码列表可以完全不同——这正是 SET_CONFIGURATION 前"能力交集"逻辑的后果。
 
@@ -1545,13 +1545,13 @@ sequenceDiagram
     Note over S: 手机把视频轨道同步点后移，实现"唇音同步"（视频 APP + BT 栈协作）
     participant T as TG（耳机 AVRCP Target）
     S->>T: AVRCP REGISTER_NOTIFICATION(VOLUME_CHANGED)
-    T-->>S: VOLUME_CHANGED（0~127 绝对音量）
+    T-->>S: VOLUME_CHANGED（0–127 绝对音量）
     S->>T: SET_ABSOLUTE_VOLUME(0x5A)
     Note over S,T: AVRCP 1.4 起绝对音量打通"耳机旋钮=手机音量条"
 ```
 
 - **DELAY_REPORT（AVDTP 1.3）**：只有声明了 Delay Reporting 能力（服务类别 0x08）的 SNK 才会发；手机据此校准 A/V 同步——蓝牙耳机看视频不对口型的历史遗留，靠它收敛。
-- **绝对音量（AVRCP 1.4）**：范围 0x00~0x7F；与 A2DP 独立跑在 AVCTP（PSM 0x0017）上。两者与 1.3 之前"耳机只能相对音量、视频永远不同步"的裸 A2DP 时代形成对照。
+- **绝对音量（AVRCP 1.4）**：范围 0x00–0x7F；与 A2DP 独立跑在 AVCTP（PSM 0x0017）上。两者与 1.3 之前"耳机只能相对音量、视频永远不同步"的裸 A2DP 时代形成对照。
 
 ### 9. 双模耳机的音频路径选择策略
 
@@ -1580,4 +1580,4 @@ sequenceDiagram
 | 音量键不同步 | 对端 AVRCP < 1.4，绝对音量不存在；回退相对音量策略 |
 | 视频对口型差 | SNK 不支持 Delay Reporting（AVDTP 1.3 前的老栈），只能靠平台静态延迟估计 |
 
-工具侧： HCI 日志里 `AVDTP_SET_CONFIGURATION_CMD` 的 Configuration Object 直接按第 4~6 节字节表翻译；社区在线工具可自动解析 SBC/AAC 信息元素（btcodecs 类解析器，公开资料）。
+工具侧： HCI 日志里 `AVDTP_SET_CONFIGURATION_CMD` 的 Configuration Object 直接按第 4–6 节字节表翻译；社区在线工具可自动解析 SBC/AAC 信息元素（btcodecs 类解析器，公开资料）。

@@ -4,16 +4,18 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import learn from '../generated/learn.json';
 import I from './I.astro';
 import { T } from './T';
+import { siteLang } from './locale';
 import './learn.css';
-interface Props { title: string; titleKey?: string; description?: string; search?: boolean }
+interface Props { title: string; titleKey?: string; description?: string; search?: boolean; locale?: 'zh' | 'en' }
 const { title, titleKey, description, search = false } = Astro.props;
+const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en' ? 'en' : 'zh';
 const slim = { ...learn, modules: learn.modules.map((m: any) => ({ ...m, lessons: m.lessons.map((l: any) => ({ url: l.url, title: l.title })) })) };
 ---
 <StarlightPage frontmatter={{ title, description, topic: 'learn', tableOfContents: false, pagefind: search, pagination: false } as any}>
   <script is:inline type="application/json" id="learn-data" set:html={JSON.stringify(slim)} />
-  <div class="learn" lang="zh-CN" data-title-key={titleKey} data-pagefind-ignore={search ? undefined : 'all'}>
-    <div class="lang-tg" role="group" aria-label={T('lang.switch')} data-i18n-attr="aria-label:lang.switch">
-      <button type="button" data-lang="zh" aria-pressed="true" lang="zh-CN">中</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+  <div class="learn" lang={lang === 'en' ? 'en' : 'zh-CN'} data-title-key={titleKey} data-pagefind-ignore={search ? undefined : 'all'}>
+    <div class="lang-tg" role="group" aria-label={T('lang.switch', undefined, lang)} data-i18n-attr="aria-label:lang.switch">
+      <button type="button" data-lang="zh" aria-pressed={lang === 'zh' ? 'true' : 'false'} lang="zh-CN">中</button><button type="button" data-lang="en" aria-pressed={lang === 'en' ? 'true' : 'false'} lang="en">EN</button>
       <small class="lang-note"><I k="lang.note" /></small>
     </div>
     <slot />

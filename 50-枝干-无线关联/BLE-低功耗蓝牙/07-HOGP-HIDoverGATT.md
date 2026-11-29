@@ -49,7 +49,7 @@ flowchart LR
 | HID Control Point | 0x2A4C | 写 | 0x00=挂起（SUSPEND）、0x01=退出挂起（EXIT_SUSPEND） |
 | Report | 0x2A4D | 读/写/Notify | 报告本体；同一 UUID 可有多个实例，靠 Report Reference 区分 |
 | Boot Keyboard Input Report | 0x2A22 | 读/Notify | BIOS 兼容的 8 B 键盘报告 |
-| Boot Mouse Input Report | 0x2A33 | 读/Notify | BIOS 兼容的 3~4 B 鼠标报告 |
+| Boot Mouse Input Report | 0x2A33 | 读/Notify | BIOS 兼容的 3–4 B 鼠标报告 |
 
 ### 2.2 Report Reference 描述符（0x2908）：与 USB wValue 同构
 
@@ -57,7 +57,7 @@ flowchart LR
 
 | 偏移 | 字段 | 取值 |
 |---|---|---|
-| 0 | Report ID | 1~255（0 表示无 ID） |
+| 0 | Report ID | 1–255（0 表示无 ID） |
 | 1 | Report Type | 0x01 Input / 0x02 Output / 0x03 Feature |
 
 对照 USB 的 `GET_REPORT/SET_REPORT`：`wValue 低字节 = 报告类型（1/2/3），高字节 = 报告 ID`——**同样的二元组**，两边编码同构，主机栈可以共用查找表。
@@ -66,7 +66,7 @@ flowchart LR
 
 | 服务 | UUID | 内容 |
 |---|---|---|
-| Battery Service | 0x180F | Battery Level 0x2A19（0~100%，Notify；键鼠电量显示靠它） |
+| Battery Service | 0x180F | Battery Level 0x2A19（0–100%，Notify；键鼠电量显示靠它） |
 | Device Information | 0x180A | **PnP ID 0x2A50**：VID Source(1)+VID(2)+PID(2)+Version(2)；注意 VID Source 0x01 = USB-IF 分配的 VID——BLE 设备沿用 USB 的厂商编号体系 |
 | Scan Parameters | 0x1813 | Scan Interval Window 0x2A10：外设告诉主机"请按此节奏扫描"，为主机省电 |
 

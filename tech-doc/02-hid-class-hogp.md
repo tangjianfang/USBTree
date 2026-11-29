@@ -74,7 +74,7 @@ sequenceDiagram
 | Type | Field | Format | Required | Notes |
 |---|---|---|---|---|
 | 报告类型 | `01` Input，`02` Output，`03` Feature | `wValue` 高字节 | 是 | HID 1.11 §7.2.1 |
-| 空闲时长 | 0 = 无限期；1~255 × 4 ms | 1 字节 | 是 | 0.004~1.020 s，精度 ±(10% + 2 ms)（§7.2.4） |
+| 空闲时长 | 0 = 无限期；1–255 × 4 ms | 1 字节 | 是 | 0.004–1.020 s，精度 ±(10% + 2 ms)（§7.2.4） |
 | 默认空闲速率 | 键盘 500 ms；摇杆与鼠标为无限期 | 推荐值 | 否 | HID 1.11 §7.2.4 |
 | GATT UUID | HID Service `0x1812`，Battery `0x180F`，Device Information `0x180A`，Scan Parameters `0x1813` | 16 位 | 是 | Assigned Numbers |
 | GATT UUID | HID Information `0x2A4A`，Report Map `0x2A4B`，Report `0x2A4D`，Protocol Mode `0x2A4E` | 16 位 | 是 | Assigned Numbers |

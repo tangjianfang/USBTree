@@ -1,0 +1,120 @@
+core-map:
+  title: The USB big picture
+  goal: Explain generations, speed names, the layered model, and topology limits
+core-phy:
+  title: Physical layer and signal coding
+  goal: Speed detection by pull-up, NRZI and bit stuffing, SYNC/EOP
+core-packet:
+  title: Packet format and transactions
+  goal: Know the PID groups, and read token, data, and handshake packets plus the DATA0/1 toggle
+core-transfer:
+  title: The four transfer types and bandwidth
+  goal: Choose a transfer by reliability, latency, and bandwidth; calculate bInterval and the periodic budget
+core-desc:
+  title: Descriptors
+  goal: Read device, configuration, interface, and endpoint descriptors field by field, plus IAD and BOS
+core-enum:
+  title: Enumeration and standard requests
+  goal: The 8-byte Setup packet, the 11 standard requests, and enumeration timing and time limits
+core-hub-power:
+  title: Hubs, power management, and error handling
+  goal: Port status changes, TT split transactions, suspend/remote wakeup/LPM, babble, and retries
+core-timing:
+  title: Timing parameters and TestMode
+  goal: Check reset, Chirp, suspend, resume, and transaction timeout against the tables, one item at a time; the TestMode selector
+cls-overview:
+  title: Device class overview
+  goal: Know at which level a class code is declared, and which transfer each class uses
+cls-hid:
+  title: HID basics
+  goal: The HID descriptor, report-descriptor Item encoding, Usages and collections, and class requests
+cls-hid-adv:
+  title: "HID in practice: keyboards, mice, and media"
+  goal: Boot keyboard and mouse reports, NKRO, the Consumer page, and a complete report descriptor
+cls-cdc-msc:
+  title: CDC serial/network and MSC storage
+  goal: ACM line coding and control lines, ECM/NCM, and BOT CBW/CSW with reset recovery
+cls-av:
+  title: UVC video and UAC audio
+  goal: Control plane and data plane, Probe/Commit, Alt Setting changes, and asynchronous feedback
+cls-other:
+  title: DFU and vendor-specific classes
+  goal: DFU's two modes and the update flow, plus WebUSB and vendor classes
+pwr-typec:
+  title: Type-C and CC detection
+  goal: Rp/Rd/Ra, orientation and connect detection, current advertisement, Alt Mode, and E-markers
+pwr-bc:
+  title: BC 1.2 charger detection
+  goal: Telling SDP, CDP, and DCP apart, and primary versus secondary detection
+pwr-pd:
+  title: USB PD negotiation
+  goal: The BMC physical layer, messages and PDO/RDO, and contract timing and timers
+hs-usb3:
+  title: USB 3.x and the LTSSM
+  goal: Coding efficiency, link states U0–U3, LFPS and training ordered sets, and link timeouts
+hs-usb4:
+  title: USB4 and tunneling
+  goal: Router topology, adapters and Paths, and tunneled USB3, DP, and PCIe
+ble-basic:
+  title: "BLE basics: PHY and advertising"
+  goal: 40 channels and the 3 advertising channels, PHY options, the advertising PDU, and connection setup
+ble-gatt:
+  title: ATT/GATT and SMP pairing
+  goal: Handles and MTU, notifications and indications, the CCCD, pairing methods, and MITM
+ble-hogp:
+  title: HOGP and link control
+  goal: The HID over GATT service layout, LLCP control procedures, the inter-frame space, and connection parameters
+plat-host:
+  title: Host controllers and operating-system stacks
+  goal: How UHCI, OHCI, EHCI, and xHCI divide the work, the TRB and the Doorbell, and each OS user-mode path
+plat-win:
+  title: Windows drivers and user-mode access
+  goal: Choosing among WinUSB, UMDF, and KMDF, and the libusb life cycle
+plat-linux:
+  title: The Linux stack and virtual USB
+  goal: URB and usbcore, usbmon, ConfigFS gadgets, dummy_hcd, and USB/IP
+plat-fw:
+  title: Device firmware
+  goal: How MCU USB peripherals differ, and TinyUSB project structure and callbacks
+fwb-arch:
+  title: Device firmware architecture and the toolchain
+  goal: What the clock, pull-up, PHY, SIE, and endpoint buffers each do inside an MCU, which five layers the firmware has, and which tools belong on the bench
+fwb-enum:
+  title: Enumeration and EP0 from the firmware side
+  goal: What the firmware does at each step from power-on to Configured, and how much time each step has; the SETUP, data, and status stages, and the NAK, STALL, and ZLP rules
+fwb-desc:
+  title: Designing and writing descriptors
+  goal: Derive the descriptor tree from the requirements, write the configuration set correctly byte by byte, and check it yourself
+fwb-stack:
+  title: Choosing a stack and a first firmware
+  goal: Pick a device stack by chip, RTOS, and license; bring up an HID keyboard with RP2040 + TinyUSB and verify it
+fwb-boot:
+  title: Bootloaders and DFU / UF2 updates
+  goal: Flash partitioning and ways to enter update mode; the flow and the tradeoffs of DFU 1.1 and UF2
+fwb-power:
+  title: Firmware low power and remote wakeup
+  goal: Suspend current and timing, the three switches of remote wakeup, and the firmware implementation
+fwb-debug:
+  title: Firmware debugging
+  goal: "Locate the fault with four decision trees: not recognized, a descriptor error, repeated re-enumeration, and a stuck transfer"
+fw-web:
+  title: Browser device API
+  goal: The security model and blocklists of WebUSB, WebHID, Web Serial, and Web Bluetooth
+fw-native:
+  title: Node.js, libusb/hidapi, and how to choose
+  goal: What the three Node packages sit on, the libusb synchronous and asynchronous API, licenses, and how to choose
+dbg-tools:
+  title: Capture principles and tools
+  goal: "The capture point decides what you can see: usbmon and USBPcap see a URB, and an analyzer sees the bus"
+dbg-enum:
+  title: Enumeration troubleshooting and USB security
+  goal: Follow the fault tree by symptom, and understand why BadUSB works and how to defend against it
+dbg-cases:
+  title: Analyzer case studies
+  goal: bMaxPacketSize0, an 8 kHz report rate, a PD Hard Reset loop, and suspend and wakeup
+dbg-compliance:
+  title: Compliance certification and hands-on testing
+  goal: The USB-IF compliance program, the Logo and the membership system, eye diagrams, and TestMode
+ai-usb:
+  title: AI for USB engineering
+  goal: Source layering and citation discipline, an independent parser as a cross-check, exporting captures to tables, and hardware-in-the-loop guardrails

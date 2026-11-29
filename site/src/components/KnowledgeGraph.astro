@@ -1,33 +1,46 @@
 ---
 // 知识图谱：graph/entities.yaml + relations.yaml → Cytoscape 力导向图（全部自托管，无 CDN）
-import graph from '../generated/graph.json';
-const TYPES: Record<string, string> = {
+import graphZh from '../generated/graph.json';
+import graphEn from '../generated/graph.en.json';
+import { isEnPath } from '../learn/locale';
+const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
+const graph = en ? graphEn : graphZh;
+const TYPES: Record<string, string> = en ? {
+  protocol: 'Protocol', 'device-class': 'Device class', profile: 'Profile', 'transfer-type': 'Transfer',
+  mechanism: 'Mechanism', standard: 'Standard', tool: 'Tool', 'external-protocol': 'External protocol',
+} : {
   protocol: '协议', 'device-class': '设备类', profile: 'Profile', 'transfer-type': '传输类型',
   mechanism: '机制', standard: '标准', tool: '工具', 'external-protocol': '外部协议',
 };
-const REL: Record<string, string> = {
+const REL: Record<string, string> = en ? {
+  'part-of': 'part of', carries: 'carries', 'runs-on': 'runs on', uses: 'uses', specifies: 'specifies', reuses: 'reuses',
+  supersedes: 'supersedes', enables: 'enables', prerequisite: 'prerequisite', tunnels: 'tunnels', 'similar-to': 'similar to', extends: 'extends',
+} : {
   'part-of': '组成', carries: '承载', 'runs-on': '运行于', uses: '使用', specifies: '规定', reuses: '复用',
   supersedes: '取代', enables: '使能', prerequisite: '前置', tunnels: '隧道化', 'similar-to': '对照', extends: '扩展',
 };
+const UI = en
+  ? { search: 'Search entities, such as HID, PD, xHCI…', searchLabel: 'Search the graph', filter: 'Filter by type', fit: 'Fit', entities: 'entities', rels: 'relations', hint: 'Select a node to open its page and see neighbors. Drag to pan, scroll or pinch to zoom.', source: 'Source:', read: 'Read:', relTitle: 'Relations', clear: 'Clear selection', evidence: 'Source' }
+  : { search: '搜索实体，如 HID、PD、xHCI…', searchLabel: '搜索图谱实体', filter: '按类型筛选', fit: '适应窗口', entities: '个实体', rels: '条关系', hint: '点选节点查看定义文档与上下游关系；拖动画布平移，滚轮或双指缩放。', source: '数据源：', read: '阅读：', relTitle: '关系', clear: '清除选择', evidence: '依据' };
 const counts = Object.fromEntries(Object.keys(TYPES).map((t) => [t, graph.nodes.filter((n: any) => n.type === t).length]));
 ---
-<div class="kg" data-types={JSON.stringify(TYPES)} data-rels={JSON.stringify(REL)}>
+<div class="kg" data-types={JSON.stringify(TYPES)} data-rels={JSON.stringify(REL)} data-ui={JSON.stringify(UI)}>
   <div class="kg-toolbar">
-    <input class="kg-search" type="search" placeholder="搜索实体，如 HID、PD、xHCI…" aria-label="搜索图谱实体" />
-    <div class="kg-filters" role="group" aria-label="按类型筛选">
+    <input class="kg-search" type="search" placeholder={UI.search} aria-label={UI.searchLabel} />
+    <div class="kg-filters" role="group" aria-label={UI.filter}>
       {Object.entries(TYPES).filter(([t]) => counts[t]).map(([t, l]) => (
         <button type="button" class="kg-chip on" data-type={t} aria-pressed="true"><i class={`kg-dot t-${t}`}></i>{l}<small>{counts[t]}</small></button>
       ))}
     </div>
-    <button type="button" class="kg-fit">适应窗口</button>
+    <button type="button" class="kg-fit">{UI.fit}</button>
   </div>
   <div class="kg-body">
-    <div class="kg-canvas" role="img" aria-label={`USBTree 知识图谱：${graph.nodes.length} 个实体、${graph.edges.length} 条关系`}></div>
+    <div class="kg-canvas" role="img" aria-label={`USBTree ${en ? 'knowledge graph' : '知识图谱'}: ${graph.nodes.length} ${UI.entities}, ${graph.edges.length} ${UI.rels}`}></div>
     <aside class="kg-panel" aria-live="polite">
       <div class="kg-empty">
-        <p><b>{graph.nodes.length}</b> 个实体 · <b>{graph.edges.length}</b> 条关系</p>
-        <p>点选节点查看定义文档与上下游关系；拖动画布平移，滚轮或双指缩放。</p>
-        <p class="muted">数据源：<a href="/graph/entities.yaml">entities.yaml</a> · <a href="/graph/relations.yaml">relations.yaml</a></p>
+        <p><b>{graph.nodes.length}</b> {UI.entities} · <b>{graph.edges.length}</b> {UI.rels}</p>
+        <p>{UI.hint}</p>
+        <p class="muted">{UI.source}<a href="/graph/entities.yaml">entities.yaml</a> · <a href="/graph/relations.yaml">relations.yaml</a></p>
       </div>
     </aside>
   </div>
@@ -38,6 +51,7 @@ const counts = Object.fromEntries(Object.keys(TYPES).map((t) => [t, graph.nodes.
   const root = document.querySelector<HTMLElement>('.kg')!;
   const data = JSON.parse(root.querySelector('.kg-data')!.textContent!);
   const TYPES = JSON.parse(root.dataset.types!); const REL = JSON.parse(root.dataset.rels!);
+  const UI = JSON.parse(root.dataset.ui!);
   const PALETTE: Record<string, string> = { protocol: '#0f766e', 'device-class': '#7c3aed', profile: '#db2777', 'transfer-type': '#ea580c',
     mechanism: '#2563eb', standard: '#64748b', tool: '#ca8a04', 'external-protocol': '#059669' };
   const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -72,12 +86,13 @@ const counts = Object.fromEntries(Object.keys(TYPES).map((t) => [t, graph.nodes.
     const n = byId[id];
     const rels = data.edges.filter((e: any) => e.from === id || e.to === id).map((e: any) => {
       const out = e.from === id; const other = byId[out ? e.to : e.from];
-      return `<li><span class="kg-rel">${out ? '' : '← '}${esc(REL[e.type] || e.type)}${out ? ' →' : ''}</span> <a href="#" data-id="${other.id}">${esc(other.name)}</a>${e.note ? `<small>${esc(e.note)}</small>` : ''}${e.evidence ? ` <a class="kg-ev" href="${e.evidence.url}" title="陈述此关系的文档">依据</a>` : ''}</li>`;
+      return `<li><span class="kg-rel">${out ? '' : '← '}${esc(REL[e.type] || e.type)}${out ? ' →' : ''}</span> <a href="#" data-id="${other.id}">${esc(other.name)}</a>${e.note ? `<small>${esc(e.note)}</small>` : ''}${e.evidence ? ` <a class="kg-ev" href="${e.evidence.url}" title="${esc(UI.evidence)}">${UI.evidence}</a>` : ''}</li>`;
     }).join('');
+    const nRel = data.edges.filter((e: any) => e.from === id || e.to === id).length;
     panel.innerHTML = `<p class="kg-type"><i class="kg-dot t-${n.type}"></i>${esc(TYPES[n.type] || n.type)}${n.code ? ` · <code>${esc(n.code)}</code>` : ''}</p>
-      <h3>${esc(n.name)}</h3>${n.doc ? `<p><a class="kg-doc" href="${n.doc.url}">阅读：${esc(n.doc.title)} →</a></p>` : ''}
-      <h4>关系（${data.edges.filter((e: any) => e.from === id || e.to === id).length}）</h4><ul class="kg-rels">${rels}</ul>
-      <button type="button" class="kg-clear">清除选择</button>`;
+      <h3>${esc(n.name)}</h3>${n.doc ? `<p><a class="kg-doc" href="${n.doc.url}">${UI.read}${esc(n.doc.title)} →</a></p>` : ''}
+      <h4>${UI.relTitle} (${nRel})</h4><ul class="kg-rels">${rels}</ul>
+      <button type="button" class="kg-clear">${UI.clear}</button>`;
   }
   cy.on('tap', 'node', (e) => select(e.target.id()));
   cy.on('tap', (e) => { if (e.target === cy) select(null); });

@@ -64,9 +64,9 @@ flowchart LR
 
 | 阶段 | 动作 | 参数 |
 | --- | --- | --- |
-| ① 数据线脉冲 (Data Line Pulsing) | B 打开自己的数据线上拉：全速设备拉 **D+**，低速设备拉 **D-**，持续 **5~10 ms** | 脉宽区间为规范规定（一致性测试 E22 即测此区间） |
+| ① 数据线脉冲 (Data Line Pulsing) | B 打开自己的数据线上拉：全速设备拉 **D+**，低速设备拉 **D-**，持续 **5–10 ms** | 脉宽区间为规范规定（一致性测试 E22 即测此区间） |
 | ② VBUS 脉冲 (VBUS Pulsing) | B 用微弱电流源给 VBUS 充电，**至少充到约 2.1 V**（A 侧检测阈值，规范记作 VA_SRP_DET 一类参数），但不允许充到 VBUS 有效值以上（避免被误判为已有供电） | 弱充电，拉不动重负载 |
-| 前提 | B 发起前须确认会话确已结束：**VBUS 低于会话结束阈值**（约 0.8~2 V 区间的实现值）且数据线保持 SE0 一段时间（规范 b_se0_srp 条件） | 具体定时器名与取值见规范原文 |
+| 前提 | B 发起前须确认会话确已结束：**VBUS 低于会话结束阈值**（约 0.8–2 V 区间的实现值）且数据线保持 SE0 一段时间（规范 b_se0_srp 条件） | 具体定时器名与取值见规范原文 |
 | 核心定时器（evolve #26 自 OTG 2.0 v1.1a 定时表提取） | TA_AIDL_BDIS=200 ms（A-Idle→B-Detach，超时 A 可结束会话）；TA_BDIS_ACON≤100 ms（A 检出 SE0 后转主控）；TB_ASE0_BRST≥155 ms；TA_WAIT_BCON≥1.1 s；TA_BCON_SDB_WIN 典型 1.75 s | 取值单位 ms，出处 OTG 2.0 §5.3.1/§5.2.1 |
 | 失败处理 | A 无响应时 B 放弃，须**等 VBUS 完全放电**到会话结束阈值以下才能重试 | 防止残余电压导致 A 误判 |
 
@@ -77,7 +77,7 @@ sequenceDiagram
     participant A as A设备(默认主机/供电方)
     Note over A,B: 会话结束态: VBUS 已关闭放电, 数据线 SE0
     B->>B: 等待 VBUS 低于会话结束阈值 且 SE0 满足
-    B->>A: ① 数据线脉冲: D+ 上拉 5~10 ms (低速设备用 D-)
+    B->>A: ① 数据线脉冲: D+ 上拉 5–10 ms (低速设备用 D-)
     B->>A: ② VBUS 脉冲: 弱充电至 ≥ 约 2.1 V
     A->>A: 检测到任一脉冲, 决定接受会话
     A->>B: ③ 施加 VBUS (a_wait_vrise, 最低 8 mA 供电能力)
@@ -206,7 +206,7 @@ stateDiagram-v2
 | B 设备请求供电 | SRP 两段脉冲 | 插入检测 + PD Request | Type-C 下插入即被 Rp/Rd 检测，SRP 消亡 |
 | 主机角色让渡 | HNP（挂起+SE0+上拉移交） | PD **DR_Swap**（数据角色交换） | 都不需重新插拔 |
 | ——（OTG 无此能力） | — | PD **PR_Swap**（电源角色交换） | OTG 时代 VBUS 永远归 A；PD 才能换 |
-| A/B 双方协商偏好 | 应用层约定 | DRP 轮换 (tDRP，约 50~100 ms) + **Try.SRC/Try.SNK** | "谁说了算"的现代解法 |
+| A/B 双方协商偏好 | 应用层约定 | DRP 轮换 (tDRP，约 50–100 ms) + **Try.SRC/Try.SNK** | "谁说了算"的现代解法 |
 | 探测接入 | ADP / SRP | CC 线连接检测（Type-C 规范原生能力） | Type-C 恒有 CC 检测，问题天然简化 |
 
 OTG 的剩余价值：

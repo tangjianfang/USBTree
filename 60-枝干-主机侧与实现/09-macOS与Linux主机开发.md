@@ -142,7 +142,7 @@ int main(void)
 
 ### 2.2 内核态最小驱动骨架
 
-需要内核级集成（作为标准设备类、深度定制错误恢复、被其它内核子系统消费）时，写 `usb_driver` 客户端驱动。约 50~70 行骨架（**内核版本 API 以[内核文档](https://www.kernel.org/doc/html/latest/driver-api/usb/index.html)为准**）：
+需要内核级集成（作为标准设备类、深度定制错误恢复、被其它内核子系统消费）时，写 `usb_driver` 客户端驱动。约 50–70 行骨架（**内核版本 API 以[内核文档](https://www.kernel.org/doc/html/latest/driver-api/usb/index.html)为准**）：
 
 ```c
 /* my_usb.c —— Linux USB 客户端驱动最小骨架 */

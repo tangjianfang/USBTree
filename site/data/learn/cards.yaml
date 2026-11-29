@@ -129,21 +129,21 @@ cards:
 - id: card-022
   m: core-transfer
   front: HS 中断/同步 bInterval 的周期公式
-  back: 2^(bInterval−1) × 125 µs（取值 1~16）
+  back: 2^(bInterval−1) × 125 µs（取值 1–16）
   src: 90-附录/02-速查表大全.md
-  ev: '| 高速 HS | 1~16，周期 = 2^(bInterval−1) × 125µs | 同左 |'
+  ev: '| 高速 HS | 1–16，周期 = 2^(bInterval−1) × 125µs | 同左 |'
 - id: card-023
   m: core-transfer
   front: FS 中断端点 bInterval 的含义
-  back: 1~255 ms（帧数），不是指数
+  back: 1–255 ms（帧数），不是指数
   src: 90-附录/02-速查表大全.md
-  ev: '| 全速 FS | 1~255 ms（帧数） |'
+  ev: '| 全速 FS | 1–255 ms（帧数） |'
 - id: card-024
   m: core-enum
   front: 标准请求 0x05
-  back: SET_ADDRESS（wValue = 地址 1~127）
+  back: SET_ADDRESS（wValue = 地址 1–127）
   src: 90-附录/02-速查表大全.md
-  ev: '| 0x05 | SET_ADDRESS | OUT | 设备 | 设备地址 1~127 |'
+  ev: '| 0x05 | SET_ADDRESS | OUT | 设备 | 设备地址 1–127 |'
 - id: card-025
   m: core-enum
   front: 标准请求 0x06
@@ -224,10 +224,10 @@ cards:
   ev: '| 键 | 左Ctrl | 左Shift | 左Alt | 左GUI |'
 - id: card-038
   m: cls-hid
-  front: HID 键码：A~Z 与 Enter
-  back: 0x04~0x1D / 0x28
+  front: HID 键码：A–Z 与 Enter
+  back: 0x04–0x1D / 0x28
   src: 90-附录/02-速查表大全.md
-  ev: '| A~Z | 0x04~0x1D | Enter | 0x28 |'
+  ev: '| A–Z | 0x04–0x1D | Enter | 0x28 |'
 - id: card-039
   m: cls-hid
   front: HID 类请求 SET_REPORT / GET_REPORT
@@ -267,13 +267,13 @@ cards:
 - id: card-045
   m: core-timing
   front: 设备 Chirp K 时长 TUCH
-  back: 1.0 ~ 7.0 ms
+  back: 1.0–7.0 ms
   src: 90-附录/03-时序参数全表.md
   ev: '| 设备 Chirp K 时长（TUCH/TUCHEND） | 1.0 | — | 7.0 | ms |'
 - id: card-046
   m: core-timing
   front: 主机 Chirp K/J 每拍宽度 TDCHBIT
-  back: 40 ~ 60 µs
+  back: 40–60 µs
   src: 90-附录/03-时序参数全表.md
   ev: '| 每个 Chirp K/J 拍宽（TDCHBIT） | 40 | — | 60 | µs |'
 - id: card-047
@@ -285,19 +285,19 @@ cards:
 - id: card-048
   m: core-timing
   front: 远程唤醒：先空闲多久？唤醒 K 多长？
-  back: 挂起满 5 ms（TWTRSM）；K 持续 1~15 ms（TDRSMUP）
+  back: 挂起满 5 ms（TWTRSM）；K 持续 1–15 ms（TDRSMUP）
   src: 90-附录/03-时序参数全表.md
   ev: '| 设备驱动唤醒 K（TDRSMUP） | 1 | — | 15 | ms |'
 - id: card-049
   m: core-timing
   front: FS/LS 事务超时
-  back: 16 ~ 18 位时间
+  back: 16–18 位时间
   src: 90-附录/03-时序参数全表.md
   ev: '| FS/LS 事务超时（响应未到） | 16 | — | 18 | 位时间 |'
 - id: card-050
   m: core-timing
   front: HS 事务超时窗口
-  back: 736（不超时下限）~ 816（必须超时）HS 位时间
+  back: 736（不超时下限）≈ 816（必须超时）HS 位时间
   src: 90-附录/03-时序参数全表.md
   ev: '| HS 必须超时上限 | — | — | 816 | HS 位时间 |'
 - id: card-051
@@ -339,9 +339,9 @@ cards:
 - id: card-057
   m: pwr-bc
   front: CDP 能提供的电流
-  back: ICDP 1.5~5.0 A，且有数据
+  back: ICDP 1.5–5.0 A，且有数据
   src: 30-枝干-接口与供电/03-BC1.2与专有快充.md
-  ev: '| CDP | Charging Downstream Port（充电下行口） | 有 | ICDP 1.5~5.0 A |'
+  ev: '| CDP | Charging Downstream Port（充电下行口） | 有 | ICDP 1.5–5.0 A |'
 - id: card-058
   m: pwr-pd
   front: PD SPR 上限
@@ -357,7 +357,7 @@ cards:
 - id: card-060
   m: pwr-pd
   front: PPS 步进
-  back: 20 mV（SPR 3.3~21 V，5 A）
+  back: 20 mV（SPR 3.3–21 V，5 A）
   src: 90-附录/02-速查表大全.md
   ev: 任意步进 20mV
 - id: card-061
@@ -387,15 +387,15 @@ cards:
 - id: card-065
   m: ble-basic
   front: BLE 广播间隔范围
-  back: 20 ms ~ 10.24 s（0.625 ms 步进）
+  back: 20 ms–10.24 s（0.625 ms 步进）
   src: 50-枝干-无线关联/BLE-低功耗蓝牙/00-BLE概述.md
-  ev: '| 20 ms ~ 10.24 s | 广播间隔范围（0.625 ms 步进） |'
+  ev: '| 20 ms–10.24 s | 广播间隔范围（0.625 ms 步进） |'
 - id: card-066
   m: ble-hogp
   front: BLE 连接间隔范围
-  back: 7.5 ms ~ 4 s（1.25 ms 单位）
+  back: 7.5 ms–4 s（1.25 ms 单位）
   src: 50-枝干-无线关联/BLE-低功耗蓝牙/02-链路层与物理层.md
-  ev: '| 连接间隔 ConnInterval | 7.5 ms ~ 4 s（1.25 ms 单位） |'
+  ev: '| 连接间隔 ConnInterval | 7.5 ms–4 s（1.25 ms 单位） |'
 - id: card-067
   m: ble-gatt
   front: ATT 默认 MTU

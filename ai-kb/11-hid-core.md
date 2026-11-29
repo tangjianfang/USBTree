@@ -161,7 +161,7 @@ HID 不是一个文档，而是一个文档族。写 HID 描述符时必须区�
 | 中断 IN 端点 | **必选**（每个 HID 接口恰好 1 个） | 周期上报 Input 报告（按键/移动） |
 | 中断 OUT 端点 | 可选 | 主机向设备推 Output 报告（如键盘 LED）；没有时退化为控制管道上的 `SET_REPORT` |
 
-`bInterval` 与延迟直接挂钩：全速(Full-Speed)下 `bInterval=1ms` 即 1000Hz 轮询，低速率键盘用 10~20ms 也够用。高速(High-Speed)中断端点的 `bInterval` 以微帧(µFrame)为单位按 2^(n−1) 解释。
+`bInterval` 与延迟直接挂钩：全速(Full-Speed)下 `bInterval=1ms` 即 1000Hz 轮询，低速率键盘用 10–20ms 也够用。高速(High-Speed)中断端点的 `bInterval` 以微帧(µFrame)为单位按 2^(n−1) 解释。
 
 ### 6. 在 USB 事务中的样子
 
@@ -274,7 +274,7 @@ HID 类描述符固定挂在接口描述符之后，最常见形态为 9 字节�
 | 13 | International (ISO) | 32 | UK |
 | 14 | Italian | **33** | **US** |
 
-完整 0~35 的取值表见 HID 1.11 附录。非键盘设备一律填 0。
+完整 0–35 的取值表见 HID 1.11 附录。非键盘设备一律填 0。
 
 #### 物理描述符(0x23)简介
 
@@ -321,8 +321,8 @@ sequenceDiagram
 
 | 速率 | wMaxPacketSize 上限 | bInterval 单位/范围 |
 |---|---|---|
-| 低速 | 8 字节 | ms，10~255 |
-| 全速 | 64 字节 | ms，1~255 |
+| 低速 | 8 字节 | ms，10–255 |
+| 全速 | 64 字节 | ms，1–255 |
 | 高速 | 64 字节 | µFrame，按 2^(n−1) 解释 |
 
 ### 5. 完整示例：USB Boot 键盘的配置描述符
@@ -348,7 +348,7 @@ sequenceDiagram
 
 要点核对：
 
-- `wTotalLength`（偏移 2~3，小端 `22 00`）= 9+9+9+7 = **34**。
+- `wTotalLength`（偏移 2–3，小端 `22 00`）= 9+9+9+7 = **34**。
 - 若增加一个中断 OUT 端点，总长变为 41 字节（+7）。
 - `wDescriptorLength = 0x003F` 对应 [05-键盘详解.md](12-hid-devices.md) 中那份 63 字节的 Boot 键盘报告描述符——两份描述符的数值互相咬合。
 - 多接口复合设备（如键盘+鼠标）则为"每接口一套 接口+HID+端点"，配置描述符的 `bNumInterfaces` 相应增加。
@@ -412,7 +412,7 @@ sequenceDiagram
 
 #### 2.2 长 Item（Long Item）
 
-前缀固定 `0xFE`（bTag=0xF, bType=11, bSize=10），随后 1 字节说明：高半字节 `bLongItemTag`、低半字节 `bDataSize`，其后跟 0~255 字节数据。长 Item 是规范预留的扩展通道，HID 1.11 未定义任何具体长 Item，实际描述符中不应出现。
+前缀固定 `0xFE`（bTag=0xF, bType=11, bSize=10），随后 1 字节说明：高半字节 `bLongItemTag`、低半字节 `bDataSize`，其后跟 0–255 字节数据。长 Item 是规范预留的扩展通道，HID 1.11 未定义任何具体长 Item，实际描述符中不应出现。
 
 ### 3. 三类 Item 总表
 
@@ -436,7 +436,7 @@ Input/Output/Feature 的 1 字节数据是**位图标志**：
 | bit3 | No Wrap | Wrap | 数值回绕 |
 | bit4 | Linear | Non Linear | 物理映射是否线性 |
 | bit5 | Preferred State | No Preferred State | 是否有默认回落状态 |
-| bit6 | No Null Position | Null State | Null State=存在"无意义"取值（如帽开关 8~15） |
+| bit6 | No Null Position | Null State | Null State=存在"无意义"取值（如帽开关 8–15） |
 | bit7 | Non Volatile | Volatile | 仅 Output/Feature 有意义：主机是否可主动改写 |
 | bit8 | Bit Field | Buffered Bytes | 按位打包 vs 按字节缓冲 |
 
@@ -454,7 +454,7 @@ Input/Output/Feature 的 1 字节数据是**位图标志**：
 | Unit Exponent | 0x5 | `55 <e>` | 物理单位指数 |
 | Unit | 0x6 | `65 <u>` | 物理单位编码 |
 | Report Size | 0x7 | `75 <n>` | 每个字段的位数 |
-| Report ID | 0x8 | `85 <id>` | 为随后的报告定义 1~255 的编号 |
+| Report ID | 0x8 | `85 <id>` | 为随后的报告定义 1–255 的编号 |
 | Report Count | 0x9 | `95 <n>` | 相同 Size 字段的个数 |
 | Push | 0xA | `A4`（无数据） | 压栈保存全部 Global 状态 |
 | Pop | 0xB | `B4`（无数据） | 出栈恢复 |
@@ -493,7 +493,7 @@ Local 标签: { Usage, Usage Min/Max 累积列表 }
 
 ### 6. Report ID 规则
 
-- `85 <id>` 给"随后定义的报告"赋予 1~255 的编号；**Report ID 0 不可用**（0 表示"无 Report ID"的保留语义）。
+- `85 <id>` 给"随后定义的报告"赋予 1–255 的编号；**Report ID 0 不可用**（0 表示"无 Report ID"的保留语义）。
 - 使用 Report ID 后，**该报告在线上传输时第一个字节恒为 Report ID**，数据紧随其后；主机按 ID 分发到不同解析分支。
 - 同一接口内 Input/Output/Feature **共用同一套 ID 编号空间**，每个 ID 唯一。
 - 一旦接口中任何报告使用了 Report ID，则**所有报告都必须带 ID**（不存在"部分带"的混合状态）。
@@ -545,7 +545,7 @@ C0           End Collection                    ; 顶层集合结束
 |---|---|---|---|---|---|---|---|---|
 | 0 | 右GUI | 右Alt | 右Shift | 右Ctrl | 左GUI | 左Alt | 左Shift | 左Ctrl |
 | 1 | 保留（恒 0） | | | | | | | |
-| 2~7 | 键码数组（0=无按键，值域 0x00~0x65） | | | | | | | |
+| 2–7 | 键码数组（0=无按键，值域 0x00–0x65） | | | | | | | |
 
 ## 原文：03-Usage体系与集合
 
@@ -563,9 +563,9 @@ Usage（用法）是 HID 的"语义词汇表"：报告描述符里的每个字�
 例: 0x00010030 = Generic Desktop 页的 X 轴
 ```
 
-- Usage Page 与 Usage ID 都是 16 位编码空间（0x0000~0xFFFF），合起来是 32 位扩展 Usage（HID 1.11 §5.5 与 §6.2.2.8：高 16 位为 Usage Page、低 16 位为 Usage ID；HUT 1.7 第 3 章 Usage Pages：Usage page values are limited to 16 bits）；
+- Usage Page 与 Usage ID 都是 16 位编码空间（0x0000–0xFFFF），合起来是 32 位扩展 Usage（HID 1.11 §5.5 与 §6.2.2.8：高 16 位为 Usage Page、低 16 位为 Usage ID；HUT 1.7 第 3 章 Usage Pages：Usage page values are limited to 16 bits）；
 - `Usage Page(Generic Desktop)` 后跟 `Usage(X 0x30)`，等价于完整 Usage `0x00010030`；
-- 分配权威是 USB-IF 的《HID Usage Tables》，任何页/ID 都应能在其中查到出处，**禁止私造**——厂商私有功能应使用厂商自定义页（0xFF00~0xFFFF）。
+- 分配权威是 USB-IF 的《HID Usage Tables》，任何页/ID 都应能在其中查到出处，**禁止私造**——厂商私有功能应使用厂商自定义页（0xFF00–0xFFFF）。
 
 ### 2. 常用 Usage Page 一览
 
@@ -591,7 +591,7 @@ Usage（用法）是 HID 的"语义词汇表"：报告描述符里的每个字�
 | `0x8D` | Scale | 电子秤 |
 | `0x91` | Camera Control | 相机控制 |
 | `0x92` | Arcade | 街机设备 |
-| `0xFF00`~`0xFFFF` | Vendor Defined | 厂商私有 |
+| `0xFF00`–`0xFFFF` | Vendor Defined | 厂商私有 |
 
 传感器(Sensor)类 Usage（Windows HIDSensor 使用）由微软规范单独定义，具体页码与 ID 请查阅最新《HID Usage Tables》及微软 HID Sensors 文档。另外 0x04(Sport)、0x0B(Telephony)、0x0E(Haptics) 等页也存在，此处不展开。
 
@@ -656,7 +656,7 @@ flowchart LR
 
 ### 5. 键盘修饰键 Usage（0xE0–0xE7）
 
-Keyboard/Keypad 页(0x07)的 0xE0~0xE7 是 8 个修饰键，天然构成 1 字节位图（Boot 报告字节 0，见 [05-键盘详解.md](12-hid-devices.md)）：
+Keyboard/Keypad 页(0x07)的 0xE0–0xE7 是 8 个修饰键，天然构成 1 字节位图（Boot 报告字节 0，见 [05-键盘详解.md](12-hid-devices.md)）：
 
 | Usage ID | 修饰键 | 报告位 |
 |---|---|---|
@@ -672,7 +672,7 @@ Keyboard/Keypad 页(0x07)的 0xE0~0xE7 是 8 个修饰键，天然构成 1 字�
 ### 6. 使用规则速查
 
 1. `Usage Page` 属于 **Global** 状态：设置后一直有效，直到下次设置；`Usage/Usage Min/Usage Max` 属于 **Local**：贴完一个 Main Item 即清空（见 [02-报告描述符与Item编码.md](11-hid-core.md)）。
-2. 位图字段用 `Usage Minimum~Usage Maximum` 连续区间一次声明（如 LED 0x01~0x05）；离散 Usage 则逐个 `Usage` 列举。
+2. 位图字段用 `Usage Minimum–Usage Maximum` 连续区间一次声明（如 LED 0x01–0x05）；离散 Usage 则逐个 `Usage` 列举。
 3. Array 字段中，**报告值本身就是要选中的 Usage ID**，因此 Usage Min/Max 必须覆盖 Logical Min/Max 的取值范围，否则解析器查表落空。
 4. Usage 超出当前页 16 位 ID 空间的"扩展用法"（Extended Usages）在部分新版 Usage Tables 中存在，遇到时请以最新 Usage Tables 为准。
 
@@ -699,7 +699,7 @@ Keyboard/Keypad 页(0x07)的 0xE0~0xE7 是 8 个修饰键，天然构成 1 字�
 1. 确定 TLC（Application Collection 的 Usage）——决定 OS 归类；
 2. 在 Usage Tables 索引中找到对应 Usage Page，确认页码与所需 Usage ID 及其类型标注；
 3. 检查该 Usage 要求的值域/位宽（DV 类常注明建议 Logical 范围）；
-4. 厂商私有功能一律进 0xFF00~0xFFFF 厂商页，不得占用标准编号；
+4. 厂商私有功能一律进 0xFF00–0xFFFF 厂商页，不得占用标准编号；
 5. 记录版本：Usage Tables 有多个版本，编号偶有增补，描述符注释里注明依据的版本，便于回归。
 
 ### 9. Ordinal 页(0x0A)与编号语义
@@ -774,7 +774,7 @@ Input 报告默认"变化才上报"，但对某些设备（如 joystick 中位�
 
 | wValue | 协议 | 报告格式 |
 |---|---|---|
-| 0 | Boot 协议 | 固定极简格式（键盘 8 字节 / 鼠标 3~4 字节），见 [05-键盘详解.md](12-hid-devices.md)、[06-鼠标详解.md](12-hid-devices.md) |
+| 0 | Boot 协议 | 固定极简格式（键盘 8 字节 / 鼠标 3–4 字节），见 [05-键盘详解.md](12-hid-devices.md)、[06-鼠标详解.md](12-hid-devices.md) |
 | 1 | Report 协议 | 报告描述符描述的完整格式 |
 
 - 协议状态**逐接口独立**（同一设备的不同接口可处于不同协议）。

@@ -60,7 +60,7 @@ sequenceDiagram
     participant D as I2C-HID 触摸板
     Note over D: ACPI _DSM 给出 HID 描述符地址
     H->>D: 读 HID 描述符
-    D-->>H: 寄存器映射 (0x20~0x24) + bcdVersion
+    D-->>H: 寄存器映射 (0x20–0x24) + bcdVersion
     H->>D: 命令: RESET
     D-->>H: 中断脚: 就绪
     H->>D: 读 0x0020 → 报告描述符

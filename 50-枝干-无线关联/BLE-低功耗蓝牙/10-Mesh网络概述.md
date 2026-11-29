@@ -70,9 +70,9 @@ flowchart TB
 | 0 | 1 bit | IVI | IV Index 最低位，接收端据此匹配当前/上一 IV Index |
 | 0 | 7 bit | NID | 由 NetKey 派生（k2 算法）的网络标识，节点据此判断"是否认识这个网络" |
 | 1 | 1 bit + 7 bit | CTL + TTL | CTL=1 为控制消息（走 DeviceKey、可免应用层加密）；TTL 每次转发减 1 |
-| 2~4 | 3 字节 | SEQ | 序列号，防重放（同一 SRC 不允许重复） |
-| 5~6 | 2 字节 | SRC | 源单播地址 |
-| 7~8 | 2 字节 | DST | 目的地址（单播/组播/虚拟，见下表） |
+| 2–4 | 3 字节 | SEQ | 序列号，防重放（同一 SRC 不允许重复） |
+| 5–6 | 2 字节 | SRC | 源单播地址 |
+| 7–8 | 2 字节 | DST | 目的地址（单播/组播/虚拟，见下表） |
 | 9~ | 变长 | 传输 PDU + NetMIC | 下层运输 PDU + 网络层 MIC（CTL=0 为 4 字节，CTL=1 为 8 字节） |
 
 整个 Network PDU 上限 **29 字节**——所以应用有效载荷极小，长内容必须靠分段。
@@ -82,9 +82,9 @@ flowchart TB
 | 地址范围 | 类型 |
 |---|---|
 | 0x0000 | 未分配（Unassigned） |
-| 0x0001~0x7FFF | 单播（Unicast，每个 Element 一个） |
-| 0x8000~0xBFFF | 虚拟（Virtual，16 字节 Label UUID 的哈希标签） |
-| 0xC000~0xFFFF | 组播（Group，如 0xFFFF 全节点、0xC000 起 SIG 预留组） |
+| 0x0001–0x7FFF | 单播（Unicast，每个 Element 一个） |
+| 0x8000–0xBFFF | 虚拟（Virtual，16 字节 Label UUID 的哈希标签） |
+| 0xC000–0xFFFF | 组播（Group，如 0xFFFF 全节点、0xC000 起 SIG 预留组） |
 
 ### 3.2 Lower Transport：分段重组（SAR）
 

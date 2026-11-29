@@ -7,7 +7,7 @@
 BC 1.2 让便携设备（PD）只用 D+/D− 上的模拟信号，在枚举前区分三类下行端口：**SDP、CDP、DCP**。
 
 - SDP：标准下行端口，按 USB 2.0 规则供电。
-- CDP：主机或集线器端口，可枚举，D+ 落在 VDAT_REF~VLGC 时在 D− 输出 VDM_SRC（BC 1.2 §1.4.4）。
+- CDP：主机或集线器端口，可枚举，D+ 落在 VDAT_REF–VLGC 时在 D− 输出 VDM_SRC（BC 1.2 §1.4.4）。
 - DCP：不能枚举，D+ 与 D− 短接，阻值 ≤ RDCP_DAT = 200 Ω（§1.4.7，Table 5-3）。
 - 检测顺序：DCD（可选）→ Primary Detection → Secondary Detection（§3.3.2）。
 
@@ -54,9 +54,9 @@ sequenceDiagram
 
 | Operation | Direction | Request | Response | Errors | Since |
 |---|---|---|---|---|---|
-| `Data Contact Detect` | PD → 端口 | IDP_SRC = 7~13 µA 注入 D+ | D+ 保持 VLGC_LOW 达 TDCD_DBNC | `DCD_TIMEOUT` | BC 1.2 |
-| `Primary Detection` | PD → 端口 | VDP_SRC = 0.5~0.7 V 加到 D+ | D− 电压 | `PS2_FALSE_POSITIVE` | BC 1.2 |
-| `Secondary Detection` | PD → 端口 | VDM_SRC = 0.5~0.7 V 加到 D− | D+ 电压 | `PS2_FALSE_POSITIVE` | BC 1.2 |
+| `Data Contact Detect` | PD → 端口 | IDP_SRC = 7–13 µA 注入 D+ | D+ 保持 VLGC_LOW 达 TDCD_DBNC | `DCD_TIMEOUT` | BC 1.2 |
+| `Primary Detection` | PD → 端口 | VDP_SRC = 0.5–0.7 V 加到 D+ | D− 电压 | `PS2_FALSE_POSITIVE` | BC 1.2 |
+| `Secondary Detection` | PD → 端口 | VDM_SRC = 0.5–0.7 V 加到 D− | D+ 电压 | `PS2_FALSE_POSITIVE` | BC 1.2 |
 | `DCP connect` | PD → 端口 | 开 VDP_SRC 或经 RDP_UP 上拉 D+ | 保持 D+ > VDAT_REF | `DCD_TIMEOUT` | BC 1.2 |
 
 DCP 上的 PD 必须在附着后 TSVLD_CON_PWD（≤1 s）内开 VDP_SRC 或上拉 D+（§3.3.2，Table 5-5）。
@@ -65,12 +65,12 @@ DCP 上的 PD 必须在附着后 TSVLD_CON_PWD（≤1 s）内开 VDP_SRC 或上�
 
 | Type | Field | Format | Required | Notes |
 |---|---|---|---|---|
-| 电压 | VDAT_REF 0.25~0.4 V；VDP_SRC、VDM_SRC 0.5~0.7 V；VLGC 0.8~2.0 V | 模拟量 | 是 | Table 5-1 |
-| 电流 | ICDP 1.5~5.0 A；IDCP 0.5~5.0 A | 端口额定 | 是 | Table 5-2 |
+| 电压 | VDAT_REF 0.25–0.4 V；VDP_SRC、VDM_SRC 0.5–0.7 V；VLGC 0.8–2.0 V | 模拟量 | 是 | Table 5-1 |
+| 电流 | ICDP 1.5–5.0 A；IDCP 0.5–5.0 A | 端口额定 | 是 | Table 5-2 |
 | 电流 | IDEV_CHG ≤ 1.5 A：PD 从充电端口可取的电流 | 上限 | 是 | Table 5-2，§4.6 |
-| 电流 | IDP_SRC 7~13 µA；IDM_SINK、IDP_SINK 25~175 µA | 模拟量 | 是 | Table 5-2 |
-| 电阻 | RDCP_DAT ≤ 200 Ω；RDM_DWN、RDP_DWN 14.25~24.8 kΩ | 模拟量 | 是 | Table 5-3 |
-| 时间 | TDCD_DBNC ≥ 10 ms；TDCD_TIMEOUT 300~900 ms | 定时 | 是 | Table 5-5 |
+| 电流 | IDP_SRC 7–13 µA；IDM_SINK、IDP_SINK 25–175 µA | 模拟量 | 是 | Table 5-2 |
+| 电阻 | RDCP_DAT ≤ 200 Ω；RDM_DWN、RDP_DWN 14.25–24.8 kΩ | 模拟量 | 是 | Table 5-3 |
+| 时间 | TDCD_DBNC ≥ 10 ms；TDCD_TIMEOUT 300–900 ms | 定时 | 是 | Table 5-5 |
 | 时间 | TVDPSRC_ON、TVDMSRC_ON ≥ 40 ms；TVDMSRC_EN、TVDMSRC_DIS ≤ 20 ms | 定时 | 是 | Table 5-5 |
 
 ## Errors

@@ -174,7 +174,7 @@ IAD (0x0B: FirstInterface=0, Count=2, Class=0x02/0x02/0x01)
 | 0 | dwDTERate | 4 字节 LE，波特率数值（如 115200） |
 | 4 | bCharFormat | 停止位：0=1 位，1=1.5 位，2=2 位 |
 | 5 | bParityType | 校验：0=无，1=奇，2=偶，3=标志，4=空格 |
-| 6 | bDataBits | 数据位 5~8/16 |
+| 6 | bDataBits | 数据位 5–8/16 |
 
 关键语义：**这是"抽象"参数**——设备应当记住它（应用层可能据此适配），但对 USB 传输本身毫无影响（USB 永远全速跑批量端点）。固件实现要点：`GET_LINE_CODING 必须可回读`，只实现 SET 的设备会被部分驱动拒绝。
 
@@ -206,7 +206,7 @@ wValue = break 持续毫秒数（0xFFFF 特殊含义见规范）。用于线路 
 ```
 
 - 零长度包 (ZLP) 语义：当传输长度恰为 wMaxPacketSize 整数倍时，框架用 ZLP 标记"这次请求结束"——固件必须正确处理，否则短包粘包（[固件栈](43-device-firmware.md)）；
-- 实测吞吐：FS 下 300~700 KB/s，HS 下 5~40 MB/s（取决于主机驱动与固件缓冲策略）；
+- 实测吞吐：FS 下 300–700 KB/s，HS 下 5–40 MB/s（取决于主机驱动与固件缓冲策略）；
 - 流控缺失提醒：ACM 没有硬件流控语义（RTS/CTS 是抽象的），高速数据流靠批量 NAK 天然反压——设备端缓冲满了让端点 NAK 即可，这是批量传输的礼物（[传输类型](05-transfer-types-bandwidth.md)）。
 
 ### 6. 主机侧驱动
@@ -249,7 +249,7 @@ wValue = break 持续毫秒数（0xFFFF 特殊含义见规范）。用于线路 
 - 控制面：通信接口带 **Ethernet Networking 功能描述符**（0x0F：48 位 MAC 地址、bmEthernetStatistics、wMaxSegmentSize=1514、段过滤器能力位）；
 - 类请求：SET_ETHERNET_PACKET_FILTER (0x0E，wValue=过滤位图：广播/组播/单播/全收)；
 - 通知：NETWORK_CONNECTION (0x00，链路 up/down)、CONNECTION_SPEED_CHANGE (0x2A，wValue=上行速率，wIndex=下行速率，单位 bps)；
-- 性能天花板：**一帧一事务 + 每帧 52 字节协议开销**（令牌+握手+ACK 链），FS 上约 0.5~0.8 MB/s，HS 上约 20~30 MB/s 就难再高——千兆时代不可用，于是有了 NCM。
+- 性能天花板：**一帧一事务 + 每帧 52 字节协议开销**（令牌+握手+ACK 链），FS 上约 0.5–0.8 MB/s，HS 上约 20–30 MB/s 就难再高——千兆时代不可用，于是有了 NCM。
 
 ### 3. NCM：聚合传输（现代标准）
 
@@ -285,7 +285,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 |---|---|---|---|---|
 | 标准化 | USB-IF | USB-IF | 微软私有 | USB-IF |
 | 聚合 | 无（1 帧/事务） | NTB 多帧 | 无 | 帧束（bundle） |
-| HS 实测吞吐 | ~20 MB/s | 40+ MB/s | ~30 MB/s | ~35 MB/s |
+| HS 实测吞吐 | ≈20 MB/s | 40+ MB/s | ≈30 MB/s | ≈35 MB/s |
 | 驱动覆盖 | 全平台内置 | Win8+/Linux/macOS | 全平台(存量) | Linux 为主 |
 | 现状 | 教学/兼容 | **推荐** | 遗留维护 | 少见 |
 
@@ -306,7 +306,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 
 接口类：通信控制接口 `bInterfaceClass=0x02 (COMM)`；数据接口 `0x0A (Data Interface Class)`（其子类未用填 0）。
 
-**通信接口子类全表（CDC 1.2 Table 4，0x00~0x0F）：**
+**通信接口子类全表（CDC 1.2 Table 4，0x00–0x0F）：**
 
 | 代码 | 子类/模型 | 出处 | | 代码 | 子类/模型 | 出处 |
 |---|---|---|---|---|---|---|
@@ -317,15 +317,15 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 04h | Multi-Channel Control Model | ISDN1.2 | | 0Ch | Ethernet Emulation Model (EEM) | EEM1.0 |
 | 05h | CAPI Control Model | ISDN1.2 | | 0Dh | Network Control Model (NCM) | NCM1.0 |
 | 06h | Ethernet Networking Control Model (ECM) | ECM1.2 | | 0Eh | Mobile Broadband Interface Model (MBIM)* | MBIM1.0 |
-| 07h | ATM Networking Control Model | ATM1.2 | | 0Fh~7Fh 保留 / 80h~FEh 厂商 | | |
+| 07h | ATM Networking Control Model | ATM1.2 | | 0Fh–7Fh 保留 / 80h–FEh 厂商 | | |
 
 \* 0Eh/MBIM 不在 CDC 1.2 表内，取自 MBIM 1.0 规范（zip 未缓存该文档），谨慎引用。
 
-**通信接口协议编码（CDC 1.2 Table 5）：** `00h` 无类协议、`01h` AT 命令 (ITU-T V.250)、`02h` PCCA-101 AT、`03h` PCCA-101 & Annex O、`04h` GSM 07.07 AT、`05h` 3GPP 27.007 AT、`06h` C-S0017-0 (CDMA TIA AT)、`07h` USB EEM、`08h~FDh` 由 Command Set Functional Descriptor 声明的外部协议、`FEh` 保留、`FFh` 厂商自定义。
+**通信接口协议编码（CDC 1.2 Table 5）：** `00h` 无类协议、`01h` AT 命令 (ITU-T V.250)、`02h` PCCA-101 AT、`03h` PCCA-101 & Annex O、`04h` GSM 07.07 AT、`05h` 3GPP 27.007 AT、`06h` C-S0017-0 (CDMA TIA AT)、`07h` USB EEM、`08h–FDh` 由 Command Set Functional Descriptor 声明的外部协议、`FEh` 保留、`FFh` 厂商自定义。
 
-**数据接口协议（Table 7 摘要）**：`00h` 无、`01h` Network Transfer Block（NCM 的 NTB，数据接口唯一类协议值）；`30h~32h+` ISDN BRI 物理层协议（I.430/HDLC 等）。
+**数据接口协议（Table 7 摘要）**：`00h` 无、`01h` Network Transfer Block（NCM 的 NTB，数据接口唯一类协议值）；`30h–32h+` ISDN BRI 物理层协议（I.430/HDLC 等）。
 
-### 2. 类特定请求全表（CDC 1.2 Table 19，0x00~0x8A，按子规范归属）
+### 2. 类特定请求全表（CDC 1.2 Table 19，0x00–0x8A，按子规范归属）
 >  对抗抽查（evolve #20）：SET_LINE_CODING=20h、SET_CONTROL_LINE_STATE=22h（PSTN）、SET_ETHERNET_PACKET_FILTER=**43h**（ECM——注意常见误传 0x0E）与 CDC 1.2 原文比对一致。
 
 所有类请求 bmRequestType：SET=`00100001b (0x21)`，GET=`10100001b (0xA1)`；接收者为通信接口（wIndex=接口号，wValue 多为 0 或选择子）。
@@ -337,7 +337,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 02h | SET_COMM_FEATURE | PSTN1.2 | OUT：wValue=Feature Selector（00h ABSTRACT_STATE / 01h COUNTRY_SETTING），Data=2B 状态 |
 | 03h | GET_COMM_FEATURE | PSTN1.2 | IN：同上，返回当前特征 |
 | 04h | CLEAR_COMM_FEATURE | PSTN1.2 | 恢复默认特征，无 Data |
-| 05h~0Fh | 保留 | — | — |
+| 05h–0Fh | 保留 | — | — |
 | 10h | SET_AUX_LINE_STATE | PSTN | wValue: 0 断开 / 1 连接副话机 |
 | 11h | SET_HOOK_STATE | PSTN | wValue: 0000h ON_HOOK / 0001h OFF_HOOK / 0002h SNOOPING（来电显示） |
 | 12h | PULSE_SETUP | PSTN | wValue=FFFFh 结束脉冲拨号保持，其他=准备 |
@@ -360,14 +360,14 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 43h | SET_ETHERNET_PACKET_FILTER | ECM | wValue 位图（广播/组播/单播等，ECM §6.3.x）；**注意网络旧文常误写 0x0E，规范值为 43h** |
 | 44h | GET_ETHERNET_STATISTIC | ECM | IN：统计计数器结构 |
 | 50h | SET_ATM_DATA_FORMAT / 51h GET_ATM_DEVICE_STATISTICS / 52h SET_ATM_DEFAULT_VC / 53h GET_ATM_VC_STATISTICS | ATM | ATM 数据格式/统计 |
-| 60h~7Fh | MDLM 语义模型专用请求（32 个） | WMC1.1 Table 5-4 | 具体值由 MDLM Detail 描述符声明的语义模型定义 |
+| 60h–7Fh | MDLM 语义模型专用请求（32 个） | WMC1.1 Table 5-4 | 具体值由 MDLM Detail 描述符声明的语义模型定义 |
 | 80h | GET_NTB_PARAMETERS | NCM1.0 | IN：NTB 参数结构（NTB 格式、缓冲大小等） |
 | 81h | GET_NET_ADDRESS / 82h SET_NET_ADDRESS | NCM1.0 | 6 字节 MAC 地址 |
 | 83h | GET_NTB_FORMAT / 84h SET_NTB_FORMAT | NCM1.0 | wValue：0001h=16bit NTB，0002h=32bit NTB |
 | 85h | GET_NTB_INPUT_SIZE / 86h SET_NTB_INPUT_SIZE | NCM1.0 | 4 字节 dwNtbInMaxSize |
 | 87h | GET_MAX_DATAGRAM_SIZE / 88h SET_MAX_DATAGRAM_SIZE | NCM1.0 | 2 字节最大数据报（NCM1.0 新增） |
 | 89h | GET_CRC_MODE / 8Ah SET_CRC_MODE | NCM1.0 | wValue：0000h 无 CRC / 0001h 32bit CRC |
-| 8Bh~FFh | 保留 | — | — |
+| 8Bh–FFh | 保留 | — | — |
 
 **COMM_FEATURE 选择子（PSTN Table 14，SET/GET/CLEAR_COMM_FEATURE 的 wValue）：**
 
@@ -392,10 +392,10 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | SET_ETHERNET_MULTICAST_FILTERS (40h) | 过滤器数 N | N×6 字节组播 MAC 列表（网络字节序）；改一个须整表重发 |
 | SET_ETHERNET_POWER_MANAGEMENT_PATTERN_FILTER (41h) | 过滤器编号 | 电源管理唤醒模式结构：MaskSize(2B)+Mask+Pattern（模式从以太帧 DA 起匹配）；wLength=0 表示清除该滤波器 |
 | GET_ETHERNET_POWER_MANAGEMENT_PATTERN_FILTER (42h) | 过滤器编号 | 返回 2B 布尔：0x0001 生效 / 0x0000 未设置或装不下 |
-| SET_ETHERNET_PACKET_FILTER (43h) | 过滤位图 | 无 Data。位图：D0 PACKET_TYPE_PROMISCUOUS、D1 ALL_MULTICAST、D2 DIRECTED、D3 BROADCAST、D4 MULTICAST（列表内组播）；D5~D15 保留 |
+| SET_ETHERNET_PACKET_FILTER (43h) | 过滤位图 | 无 Data。位图：D0 PACKET_TYPE_PROMISCUOUS、D1 ALL_MULTICAST、D2 DIRECTED、D3 BROADCAST、D4 MULTICAST（列表内组播）；D5–D15 保留 |
 | GET_ETHERNET_STATISTIC (44h) | 统计特征选择子 | 返回 4B 无符号计数（上电/复位起累计，回绕） |
 
-统计特征选择子（ECM Table 9）：`01h XMIT_OK`、`02h RCV_OK`、`03h XMIT_ERROR`、`04h RCV_ERROR`、`05h RCV_NO_BUFFER`、`06h~0Bh DIRECTED/MULTICAST/BROADCAST_BYTES/FRAMES_XMIT`、`0Ch~11h …_RCV`（各 4B）。
+统计特征选择子（ECM Table 9）：`01h XMIT_OK`、`02h RCV_OK`、`03h XMIT_ERROR`、`04h RCV_ERROR`、`05h RCV_NO_BUFFER`、`06h–0Bh DIRECTED/MULTICAST/BROADCAST_BYTES/FRAMES_XMIT`、`0Ch–11h …_RCV`（各 4B）。
 
 ### 3. 类特定通知全表（CDC 1.2 §6.3 + PSTN Table 30 + ECM Table 11）
 
@@ -411,10 +411,10 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 28h | CALL_STATE_CHANGE | PSTN | wValue 高字节=呼叫索引、低字节=状态变更；Data=变长附信息（来电显示等） |
 | 29h | LINE_STATE_CHANGE | PSTN | 线路状态变更 |
 | 2Ah | CONNECTION_SPEED_CHANGE | 核心/ECM | wLength=8：DLBitRate(4B)+ULBitRate(4B)，bps；规范要求每次 NETWORK_CONNECTION 后必须紧跟本通知 |
-| 40h~5Fh | MDLM 语义模型专用通知（32 个） | WMC1.1 Table 5-5 | 语义模型定义 |
-| 0Ah~07h/21h~27h/2Bh~3Fh/60h~FFh | 保留 | — | — |
+| 40h–5Fh | MDLM 语义模型专用通知（32 个） | WMC1.1 Table 5-5 | 语义模型定义 |
+| 0Ah–07h/21h–27h/2Bh–3Fh/60h–FFh | 保留 | — | — |
 
-**SERIAL_STATE UART 位图（PSTN Table 31）**：D0 bRxCarrier（DCD，V.24-109）、D1 bTxCarrier（DSR，V.24-106）、D2 bBreak、D3 bRingSignal、D4 bFraming、D5 bParity、D6 bOverRun；D7~D15 保留。一次性信号（break/ring/overrun）通知后自动清零，等状态再次变化才重发；载波类信号仅在变化时通知。
+**SERIAL_STATE UART 位图（PSTN Table 31）**：D0 bRxCarrier（DCD，V.24-109）、D1 bTxCarrier（DSR，V.24-106）、D2 bBreak、D3 bRingSignal、D4 bFraming、D5 bParity、D6 bOverRun；D7–D15 保留。一次性信号（break/ring/overrun）通知后自动清零，等状态再次变化才重发；载波类信号仅在变化时通知。
 
 ### 4. 功能描述符子类型全表（CDC 1.2 Table 13，CS_INTERFACE 内）
 
@@ -435,7 +435,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 0Ah | Network Channel Terminal（PSTN） | | 17h | Command Set Detail（WMC） |
 | 0Bh | Protocol Unit（PSTN） | | 18h | Telephone Control Model（WMC） |
 | 0Ch | Extension Unit（PSTN） | | 19h | OBEX Service Identifier（WMC） |
-| 1Ah | NCM Functional Descriptor（NCM1.0） | | 1Bh~7Fh 保留 / 80h~FEh 厂商 | |
+| 1Ah | NCM Functional Descriptor（NCM1.0） | | 1Bh–7Fh 保留 / 80h–FEh 厂商 | |
 
 数据类功能描述符（Table 14）只有 `00h Header`，其余保留/厂商。MBIM 功能描述符子类型 0x1F（MBIM 1.0，zip 未缓存，谨慎引用）。
 
@@ -477,7 +477,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 0 | bFunctionLength | 4 |
 | 1 | bDescriptorType | 0x24 |
 | 2 | bDescriptorSubtype | 0x02 |
-| 3 | bmCapabilities | D0：支持 SET/GET/CLEAR_COMM_FEATURE；D1：支持 SET_LINE_CODING+SET_CONTROL_LINE_STATE+GET_LINE_CODING+SERIAL_STATE 通知；D2：支持 SEND_BREAK；D3：支持 NETWORK_CONNECTION 通知；D4~D7 保留。虚拟串口设备典型值 **0x02** 或 **0x06** |
+| 3 | bmCapabilities | D0：支持 SET/GET/CLEAR_COMM_FEATURE；D1：支持 SET_LINE_CODING+SET_CONTROL_LINE_STATE+GET_LINE_CODING+SERIAL_STATE 通知；D2：支持 SEND_BREAK；D3：支持 NETWORK_CONNECTION 通知；D4–D7 保留。虚拟串口设备典型值 **0x02** 或 **0x06** |
 
 **Direct Line Management（子类型 03h，PSTN Table 5）：**
 
@@ -486,7 +486,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 0 | bFunctionLength | 4 |
 | 1 | bDescriptorType | 0x24 |
 | 2 | bDescriptorSubtype | 0x03 |
-| 3 | bmCapabilities | D0：支持 PULSE_SETUP+SEND_PULSE+SET_PULSE_TIME；D1：支持 SET_AUX_LINE_STATE+RING_AUX_JACK+AUX_JACK_HOOK_STATE 通知；D2：脉冲拨号需额外 PULSE_SETUP 释放保持电路；D3~D7 保留 |
+| 3 | bmCapabilities | D0：支持 PULSE_SETUP+SEND_PULSE+SET_PULSE_TIME；D1：支持 SET_AUX_LINE_STATE+RING_AUX_JACK+AUX_JACK_HOOK_STATE 通知；D2：脉冲拨号需额外 PULSE_SETUP 释放保持电路；D3–D7 保留 |
 
 Country Selection（子类型 07h，核心 Table 17）：iCountryCodeRelDate(1，字符串索引，日期格式 ddmmyyyy) + wCountryCode0..N-1(各 2B，ISO3166 十六进制码)。
 

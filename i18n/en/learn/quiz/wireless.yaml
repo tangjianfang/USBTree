@@ -1,0 +1,102 @@
+questions:
+  - id: ble-001
+    q: How many physical channels does BLE have in the 2.4 GHz band, and how wide is each?
+    options: ["40 channels, 2 MHz", "79 channels, 1 MHz", "40 channels, 1 MHz", "37 channels, 2 MHz"]
+    explain: "There are 40 physical channels, 2 MHz each, f = 2402 + 2k MHz (k=0..39). 79 × 1 MHz is classic Bluetooth."
+  - id: ble-002
+    q: Which of these are BLE primary advertising channels?
+    options: ["37", "38", "39", "0", "36"]
+    explain: "37 (2402 MHz), 38 (2426 MHz), and 39 (2480 MHz) avoid the Wi-Fi 1/6/11 primary channels. 0–36 are data channels."
+  - id: ble-003
+    q: Which PHY has been mandatory since BLE 4.0, and is the interoperability baseline?
+    options: ["LE 1M", "LE 2M", "LE Coded S=2", "LE Coded S=8"]
+    explain: "LE 1M has been mandatory since 4.0. 2M and Coded (S=2 is 500 kbps, S=8 is 125 kbps) arrived in 5.0."
+  - id: ble-004
+    q: What is the range of the legacy advertising interval, N × 0.625 ms?
+    options: ["20 ms–10.24 s", "7.5 ms–4 s", "100 ms–1 s", "1.25 ms–10 s"]
+    explain: "N is in [0x20, 0x4000], which is 20 ms–10.24 s. Each advertising event also adds a random delay of 0–10 ms."
+  - id: ble-005
+    q: Which PDU is the non-connectable, non-scannable, one-way broadcast (the iBeacon kind)?
+    options: ["ADV_NONCONN_IND", "ADV_IND", "ADV_DIRECT_IND", "CONNECT_IND"]
+    explain: "ADV_IND is connectable and scannable. ADV_DIRECT_IND is only for a named peer, and is used to reconnect. CONNECT_IND is the Central's connection request."
+  - id: ble-006
+    q: With which Bluetooth specification was BLE formally published?
+    options: ["Bluetooth 4.0 (2010)", "Bluetooth 3.0 (2009)", "Bluetooth 5.0 (2016)", "Bluetooth 4.2 (2014)"]
+    explain: "BLE was finished at the end of 2009 and formally published with Bluetooth 4.0 (2010)."
+  - id: ble-007
+    q: What is the range of the connection interval, connInterval?
+    options: ["7.5 ms–4 s (N × 1.25 ms)", "20 ms–10.24 s", "1 ms–1 s", "150 µs–1 s"]
+    explain: "The range is 0x0006–0x0C80, in steps of 1.25 ms, which is 7.5 ms–4 s."
+  - id: ble-008
+    q: Passive scanning can receive the contents of SCAN_RSP.
+    explain: "Passive scanning receives only ADV_IND. Active scanning adds one SCAN_REQ / SCAN_RSP exchange."
+  - id: ble-009
+    q: Which of these are the four GAP roles?
+    options: ["Broadcaster", "Observer", "Central", "Peripheral", "Gateway"]
+    explain: "Only Central and Peripheral involve a connection. Broadcaster and Observer are roles in a broadcast-only world."
+  - id: gatt-001
+    q: How many bytes is the default ATT MTU?
+    options: ["23", "27", "251", "517"]
+    explain: "The default is 23 bytes (1 byte of opcode + 22 bytes of payload). Exchange MTU can negotiate up to the LE ceiling of 517."
+  - id: gatt-002
+    q: Which descriptor do you write to subscribe to notifications or indications?
+    options: ["CCCD 0x2902", "0x2901, the user description", "0x2803, the Characteristic declaration", "0x2800, Primary Service"]
+    explain: "The Client Characteristic Configuration Descriptor (0x2902) turns notifications and indications on and off."
+  - id: gatt-003
+    q: What is the difference between a Notification and an Indication?
+    options: ["An Indication needs a Confirmation back; a Notification does not", "A Notification needs confirmation", "They are exactly the same", "Only the client can send an Indication"]
+    explain: "A Notification is fire-and-forget. An Indication needs a Confirmation from the peer (opcode 0x1E), and it is used when delivery has to be reliable, such as Service Changed."
+  - id: gatt-004
+    q: The ATT opcode of Write Command (a write with no response) is 0x__.
+    explain: "Write Request is 0x12, Write Response is 0x13, Write Command is 0x52, and Handle Value Notification is 0x1B."
+  - id: gatt-005
+    q: What is the valid range of an ATT Handle?
+    options: ["0x0001–0xFFFF", "0x0000–0xFFFF", "0x0001–0x00FF", "0x0000–0x7FFF"]
+    explain: "A Handle is 2 bytes, 0x0001–0xFFFF, unique inside the server and stored in increasing order."
+  - id: gatt-006
+    q: Both sides are DisplayYesNo and they use LE Secure Connections. Which pairing method is that?
+    options: ["Numeric Comparison (both sides compare a 6-digit number)", "Just Works", "Passkey Entry", "OOB"]
+    explain: "Under LE Secure Connections, DisplayYesNo on both sides uses Numeric Comparison. If either side is NoInputNoOutput, the only method is Just Works."
+  - id: gatt-007
+    q: Just Works pairing provides MITM (man-in-the-middle) protection.
+    explain: "MITM protection has to come from a secret outside the channel (comparing a number by eye, typing a passkey, or NFC). Software alone cannot create one."
+  - id: gatt-008
+    q: In the SMP AuthReq bitmap, what does bit2 mean?
+    options: ["MITM", "Bonding", "SC (Secure Connections)", "Keypress"]
+    explain: "bit0-1 is Bonding, bit2 is MITM, bit3 is SC, bit4 is Keypress, and bit5 is CT2."
+  - id: gatt-009
+    q: From which version are LE Secure Connections available?
+    options: ["4.2", "4.0", "5.0", "5.2"]
+    explain: "LE Legacy is 4.0/4.1. LE Secure Connections starts at 4.2."
+  - id: hogp-001
+    q: What is the HID Service UUID of HID over GATT?
+    options: ["0x1812", "0x180F", "0x1800", "0x2A4B"]
+    explain: "HID Service is 0x1812. 0x180F is Battery Service. 0x2A4B is the Report Map characteristic."
+  - id: hogp-002
+    q: What does the Report Map characteristic (0x2A4B) contain?
+    options: ["The complete HID report-descriptor byte string (byte for byte the same as USB)", "A key-to-action map", "The battery level", "The device name"]
+    explain: "HOGP reuses the USB HID report descriptor directly, so a parser can be reused as it is."
+  - id: hogp-003
+    q: Why must a Bluetooth keyboard or mouse be paired before it can be used?
+    options: ["HOGP requires report access to travel on an encrypted link", "GATT cannot be read before pairing", "Advertising carries no reports", "Pairing is what negotiates the MTU"]
+    explain: "The HOGP specification requires report access on an encrypted link (some permissions require authentication). Until pairing finishes, the reports are usually unavailable."
+  - id: hogp-004
+    q: Writing 0x00 to the Protocol Mode characteristic (0x2A4E) means what?
+    options: ["Boot protocol", "Report protocol", "HID off", "Enter pairing"]
+    explain: "0x00 is Boot and 0x01 is Report, the same meaning as USB SET_PROTOCOL."
+  - id: hogp-005
+    q: What is the default BLE link-layer inter-frame space, T_IFS?
+    options: ["150 µs", "125 µs", "1.25 ms", "625 µs"]
+    explain: "The default is 150 µs. Frame Space Update can change it per connection and per PHY (T_IFS_150 excepted)."
+  - id: hogp-006
+    q: What must be returned when an unsupported or reserved LL Control opcode is received?
+    options: ["LL_UNKNOWN_RSP", "LL_REJECT_IND", "LL_TERMINATE_IND", "No response"]
+    explain: "The reply must be LL_UNKNOWN_RSP, with UnknownType set to the opcode that was received."
+  - id: hogp-007
+    q: What are the opcode and the direction of LL_CONNECTION_UPDATE_IND?
+    options: ["0x00, C→P", "0x02, both directions", "0x08, both directions", "0x0C, both directions"]
+    explain: "0x00 is connection update (C→P), 0x01 is the channel map (C→P), and 0x02 is LL_TERMINATE_IND (both directions)."
+  - id: hogp-008
+    q: Which service do keyboard and mouse battery indicators use?
+    options: ["Battery Service 0x180F", "Device Information 0x180A", "HID Service 0x1812", "Generic Access 0x1800"]
+    explain: "Battery Level is 0x2A19 (0–100%, Notify)."

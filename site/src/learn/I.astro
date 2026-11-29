@@ -1,7 +1,9 @@
 ---
 // 可切换语言的文案片段：<I k="stat.due" /> → <span data-i18n="stat.due">待复习</span>
-import { T, V } from './T';
+import { T, V, type Lang } from './T';
+import { siteLang } from './locale';
 interface Props { k: string; v?: Record<string, unknown> }
 const { k, v } = Astro.props;
+const lang: Lang = siteLang(Astro.url.pathname);
 ---
-<span data-i18n={k} data-i18n-vars={V(v)}>{T(k, v)}</span>
+<span data-i18n={k} data-i18n-vars={V(v)}>{T(k, v, lang)}</span>

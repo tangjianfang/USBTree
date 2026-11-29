@@ -136,7 +136,7 @@ questions:
     q: 设备在总线空闲多久后才可以发起远程唤醒（TWTRSM）？
     options: [5 ms, 3 ms, 1 ms, 20 ms]
     answer: 0
-    explain: 挂起满 5 ms 才可唤醒；设备驱动唤醒 K 持续 1~15 ms（TDRSMUP）。
+    explain: 挂起满 5 ms 才可唤醒；设备驱动唤醒 K 持续 1–15 ms（TDRSMUP）。
     src: 90-附录/03-时序参数全表.md
     ev: '| 远程唤醒前须持续 Idle（TWTRSM） | 5 |'
     see: 70-枝干-调试测试与安全/工具与分析仪/18-案例-选择性挂起与LPM唤醒.md

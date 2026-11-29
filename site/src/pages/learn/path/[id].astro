@@ -8,16 +8,20 @@ export function getStaticPaths() { return (learn as any).tracks.map((t: any) => 
 const { track } = Astro.props;
 const L: any = learn;
 const others = L.tracks.filter((t: any) => t.id !== track.id);
+import { siteLang, withLocale } from '../../../learn/locale';
+const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en' ? 'en' as const : 'zh' as const;
+const lp = (href: string) => withLocale(lang === 'en', href);
+const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={track.title} titleKey={`track.${track.id}.title`} description={track.desc}>
+<LearnPage title={TT(`track.${track.id}.title`)} titleKey={`track.${track.id}.title`} description={TT(`track.${track.id}.desc`)}>
   <section class="path-head" data-track-pct={track.id}>
     <p class="muted"><I k={`track.${track.id}.desc`} /></p>
-    <div class="ph-prog"><span class="tp-bar" aria-hidden="true"><i></i></span><b class="tp-num">0%</b><span class="tp-done muted" data-i18n="path.stops" data-i18n-vars={JSON.stringify({ d: 0, n: track.modules.length })}>{T('path.stops', { d: 0, n: track.modules.length })}</span></div>
+    <div class="ph-prog"><span class="tp-bar" aria-hidden="true"><i></i></span><b class="tp-num">0%</b><span class="tp-done muted" data-i18n="path.stops" data-i18n-vars={JSON.stringify({ d: 0, n: track.modules.length })}>{TT('path.stops', { d: 0, n: track.modules.length })}</span></div>
     <p class="legend"><span class="lg done"><I k="legend.done" /></span><span class="lg doing"><I k="state.doing" /></span><span class="lg rec"><I k="state.next" /></span><span class="lg open"><I k="state.open" /></span><span class="lg locked"><I k="legend.locked" /></span></p>
     <p class="note"><I k="path.rule" /></p>
   </section>
   <PathTree track={track} lessons />
   <section class="l-block"><h2 class="l-h2"><I k="sec.otherPaths" /></h2>
-    <ul class="chip-list">{others.map((t: any) => <li><a href={`/learn/path/${t.id}/`}><I k={`track.${t.id}.title`} /></a></li>)}</ul></section>
+    <ul class="chip-list">{others.map((t: any) => <li><a href={lp(`/learn/path/${t.id}/`)}><I k={`track.${t.id}.title`} /></a></li>)}</ul></section>
 </LearnPage>
 <script>import { boot } from '../../../learn/dash'; boot();</script>

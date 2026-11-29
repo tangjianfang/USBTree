@@ -22,7 +22,7 @@ doc-path: 50-枝干-无线关联/BLE-低功耗蓝牙/08-经典蓝牙与BLE对比
 | 峰值速率 | 1 / 2 / 3 Mbps（EDR） | 1 / 2 Mbps；Coded 125k/500k；实用吞吐更低 |
 | 拓扑 | Piconet：1 主 7 活跃从机，可组 Scatternet | 星型多连接（Central 带多个 Peripheral），数量由芯片调度器定 |
 | 连接建立 | inquiry 扫描（典型 10.24 s）+ page 呼叫，秒级~十秒级 | 广播 + CONNECT_IND，毫秒级 |
-| 时间模型 | 持续收发的时隙轮询 | 连接事件 + 深睡（Interval 7.5 ms~4 s + Latency） |
+| 时间模型 | 持续收发的时隙轮询 | 连接事件 + 深睡（Interval 7.5 ms–4 s + Latency） |
 | 功耗 | mW 级持续，不适合纽扣电池 | µA 级平均，纽扣电池数年 |
 | 配对/安全 | PIN（ legacy）→ SSP（Secure Simple Pairing，ECDH P-256） | SMP：Legacy Pairing → LE Secure Connections（同为 ECDH P-256） |
 | 数据模型 | RFCOMM 串口流 / L2CAP 信道 / SDP 服务发现 | ATT 属性表 + GATT 服务/特征 |
@@ -117,7 +117,7 @@ BLE 的安全模型是向经典蓝牙 SSP"抄作业"后按低功耗重写的，�
 | 编码 | 所属 | 典型码率 | 评语 |
 |---|---|---|---|
 | SBC | A2DP 强制 | 328 kbps（高音质档） | 兼容性之王，效率一般 |
-| AAC/aptX/LDAC | A2DP 可选扩展 | 256~990 kbps | 厂商授权与专利生态 |
+| AAC/aptX/LDAC | A2DP 可选扩展 | 256–990 kbps | 厂商授权与专利生态 |
 | LC3 | LE Audio 强制 | 160 kbps 起（48 kHz） | 同音质更省电；广播音频唯一标准 |
 
 经典蓝牙 HID 逐渐退出 BLE HOGP 的原因小结：连接建立慢（秒级 vs 毫秒级）、功耗高一个数量级、需要 page/inquiry 全套流程、双模芯片中 BR/EDR 射频成本高——对"纽扣电池遥控器、便携键盘"这类新设计已无理由再选经典 HID。
@@ -130,7 +130,7 @@ BLE 的安全模型是向经典蓝牙 SSP"抄作业"后按低功耗重写的，�
 |---|---|
 | 与手机/电脑低功耗交换小数据、传感器、穿戴 | BLE |
 | 键鼠等 HID，要跨平台连手机 | BLE（HOGP） |
-| 键鼠等 HID，只要连 PC 且要 1k~8k Hz 回报率 | 2.4G 私有 dongle（见 [../00-无线概览与USB交汇](../00-无线概览与USB交汇.md)） |
+| 键鼠等 HID，只要连 PC 且要 1k–8k Hz 回报率 | 2.4G 私有 dongle（见 [../00-无线概览与USB交汇](../00-无线概览与USB交汇.md)） |
 | 立体声音乐、通话，需最大兼容性 | 经典蓝牙（A2DP+HFP），可加 LE Audio 双栈 |
 | 虚拟串口连老仪器/产测工具 | 经典 SPP（BLE 没有标准等价物） |
 | 一对多广播音频（公共空间） | LE Audio Auracast（经典蓝牙无此能力） |

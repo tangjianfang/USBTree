@@ -55,7 +55,7 @@ generated: 2026-11-29
 | 0x24 | CS_INTERFACE 类接口（功能描述符） | 类（CDC 等） |
 | 0x25 | CS_ENDPOINT 类端点 | 类（CDC） |
 | 0x29 | HUB 集线器描述符 | 类（Hub） |
-| 0x30~0x3F | 保留给标准未来扩展 | —— |
+| 0x30–0x3F | 保留给标准未来扩展 | —— |
 
 ### 2) 11 个标准 bRequest 表
 
@@ -66,7 +66,7 @@ generated: 2026-11-29
 | 0x00 | GET_STATUS | IN | D/I/E | 0 | 0 / 接口 / 端点 | 2 |
 | 0x01 | CLEAR_FEATURE | OUT | D/I/E | 特性选择子 | 0 / 接口 / 端点 | 0 |
 | 0x03 | SET_FEATURE | OUT | D/I/E | 特性选择子 | 0 / 接口 / 端点 | 0 |
-| 0x05 | SET_ADDRESS | OUT | 设备 | 设备地址 1~127 | 0 | 0 |
+| 0x05 | SET_ADDRESS | OUT | 设备 | 设备地址 1–127 | 0 | 0 |
 | 0x06 | GET_DESCRIPTOR | IN | 设备 | 高字节类型<低字节索引 | 0 / 语言 ID | 描述符长度 |
 | 0x07 | SET_DESCRIPTOR | OUT | 设备 | 同上 | 0 / 语言 ID | 描述符长度 |
 | 0x08 | GET_CONFIGURATION | IN | 设备 | 0 | 0 | 1 |
@@ -81,7 +81,7 @@ generated: 2026-11-29
 
 详见 [../10-树干-USB核心/08-枚举流程与标准请求.md](07-enumeration-requests.md)
 
-| 位 | D7 | D6 D5 | D4~D0 |
+| 位 | D7 | D6 D5 | D4–D0 |
 |---|---|---|---|
 | 含义 | 传输方向 | 请求类型 | 接收者 |
 | 取值 | 0=OUT(主机→设备)<br>1=IN(设备→主机) | 00=标准<br>01=类<br>10=厂商<br>11=保留 | 00000=设备<br>00001=接口<br>00010=端点<br>00011=其他 |
@@ -124,7 +124,7 @@ generated: 2026-11-29
 | 中断 | ≤8 | ≤64 | ≤1024 | ≤1024 |
 | 同步 | 不支持 | ≤1023 | ≤1024 | ≤1024 |
 
-超速批量/中断/同步单次传输可经 burst 聚合（1~16 包/突发），`wMaxPacketSize` 高 11 位记录突发尺寸。
+超速批量/中断/同步单次传输可经 burst 聚合（1–16 包/突发），`wMaxPacketSize` 高 11 位记录突发尺寸。
 
 ### 6) bInterval 语义换算表
 
@@ -132,10 +132,10 @@ generated: 2026-11-29
 
 | 速度 | 中断传输 | 同步传输 |
 |---|---|---|
-| 低速 LS | 1~255 ms（帧数） | 不支持 |
-| 全速 FS | 1~255 ms（帧数） | 1~16，周期 = 2^(bInterval−1) ms |
-| 高速 HS | 1~16，周期 = 2^(bInterval−1) × 125µs | 同左 |
-| 超速 SS | 1~16，周期 = 2^(bInterval−1) × 125µs | 同左 |
+| 低速 LS | 1–255 ms（帧数） | 不支持 |
+| 全速 FS | 1–255 ms（帧数） | 1–16，周期 = 2^(bInterval−1) ms |
+| 高速 HS | 1–16，周期 = 2^(bInterval−1) × 125µs | 同左 |
+| 超速 SS | 1–16，周期 = 2^(bInterval−1) × 125µs | 同左 |
 
 例：HS 中断 bInterval=4 → 8×125µs = 1ms；bInterval=1 → 125µs（8000 次/秒）。超速的表述与高速一致（以 125µs 为单位）。
 
@@ -180,10 +180,10 @@ generated: 2026-11-29
 
 | 键 | ID | 键 | ID |
 |---|---|---|---|
-| A~Z | 0x04~0x1D | Enter | 0x28 |
-| 1~9 | 0x1E~0x26 | Esc | 0x29 |
+| A–Z | 0x04–0x1D | Enter | 0x28 |
+| 1–9 | 0x1E–0x26 | Esc | 0x29 |
 | 0 | 0x27 | Backspace | 0x2A |
-| F1~F12 | 0x3A~0x45 | Tab | 0x2B |
+| F1–F12 | 0x3A–0x45 | Tab | 0x2B |
 | ↑↓←→ | 0x52/0x51/0x50/0x4F | Space | 0x2C |
 
 **HID 类请求**（bmRequestType 高位：SET=0x21 / GET=0xA1）：
@@ -237,8 +237,8 @@ generated: 2026-11-29
 | SPR 常用档 | 9V / 15V | 3A | 27W / 45W |
 | SPR 上限 | 20V | 3A / 5A | 60W / **100W** |
 | PD 3.1 EPR 档 | 28V / 36V / 48V | 5A | 140W / 180W / **240W** |
-| PPS（可编程） | SPR 3.3~11V / 3.3~16V / 3.3~21V | 5A | 任意步进 20mV |
-| AVS（EPR 可调） | 15~48V 连续可调 | — | 至 240W |
+| PPS（可编程） | SPR 3.3–11V / 3.3–16V / 3.3–21V | 5A | 任意步进 20mV |
+| AVS（EPR 可调） | 15–48V 连续可调 | — | 至 240W |
 
 固定 PDO 是"电压档+电流"组合，由源端广播、受电端按 RDO 请求；线缆承载 >3A（5A）需带 eMarker。
 
@@ -249,14 +249,14 @@ generated: 2026-11-29
 
 | 参数 | 数值 | 说明 |
 |---|---|---|
-| 复位时长（SE0） | ≥10ms | 主机驱动典型发 10~20ms |
+| 复位时长（SE0） | ≥10ms | 主机驱动典型发 10–20ms |
 | 插入稳定等待 | ≥100ms | 主机检测到连接后到复位前 |
 | SET_ADDRESS 恢复 | ≤2ms | status 完成后地址生效，随后可请求 |
 | 挂起判定 | 3ms | 总线持续空闲 3ms 后进入挂起 |
 | 恢复信号 | ≥20ms | 主机/远程唤醒的 RESUME 保持时长 |
 | 恢复后到首个 SOF | ≤3ms | §7.1.7.7 |
 | 唤醒后恢复传输 | 见全表 §1.3 | resume 撤除到设备可收发的完整定时以 [03 全表](90-quick-reference.md)为准 |
-| HS Chirp K（设备, TUCH） | 1~7ms | 复位末段设备发 K；主机 KJ 交替每拍 40~60µs |
+| HS Chirp K（设备, TUCH） | 1–7ms | 复位末段设备发 K；主机 KJ 交替每拍 40–60µs |
 | 帧长度 | 1ms（FS）/125µs（HS 微帧） | bInterval 的基准 |
 | EOP 定界 | 2 位 SE0 + 1 位 J | 低速为 1 位 SE0 + 1 位 J |
 
@@ -306,10 +306,10 @@ generated: 2026-11-29
 
 | 定时器 | 数值 | 用途 |
 |---|---|---|
-| tReceive | 0.9~1.1 ms | GoodCRC 等待窗口，超时重发 |
-| tSenderResponse | 27~50 ms | 命令后等响应（PD R3.3 Table 7.10） |
+| tReceive | 0.9–1.1 ms | GoodCRC 等待窗口，超时重发 |
+| tSenderResponse | 27–50 ms | 命令后等响应（PD R3.3 Table 7.10） |
 | nCapsCount | 50 | Source Capabilities 重发上限 |
-| tTypeCSendSourceCap | 100~200 ms | 上电后首广播窗口 |
+| tTypeCSendSourceCap | 100–200 ms | 上电后首广播窗口 |
 
 ## 16) 速度命名单一事实源表（graph/naming.yaml 生成）
 
@@ -368,15 +368,15 @@ generated: 2026-11-29
 | 设备转 HS（TWTHS） | — | — | 500 | µs | §7.1.7.5 步骤 8a |
 | 未见到 KJKJKJ 回退 FS（TWTFS） | 1.0 | — | 2.5 | ms | §7.1.7.5 步骤 8b |
 
-> 说明：任务稿中"主机 KJ 序列 40~60ms"的单位应为 **µs**（TDCHBIT，40~60 µs/拍），整段 hub chirp 序列持续到复位结束前 100~500 µs 才停止。
+> 说明：任务稿中"主机 KJ 序列 40–60ms"的单位应为 **µs**（TDCHBIT，40–60 µs/拍），整段 hub chirp 序列持续到复位结束前 100–500 µs 才停止。
 
 ```mermaid
 flowchart LR
   A[hub 发复位 SE0 ≥10ms] --> B[设备 2.5µs 后启动 HS 握手]
-  B --> C[设备 Chirp K 1~7ms]
-  C --> D[hub ≤100µs 内回 KJ 交替 序列<br>每拍 40~60µs]
+  B --> C[设备 Chirp K 1–7ms]
+  C --> D[hub ≤100µs 内回 KJ 交替 序列<br>每拍 40–60µs]
   D --> E[设备见到 KJKJKJ<br>≤500µs 内切 HS]
-  D --> F[1~2.5ms 未见到<br>回退 FS]
+  D --> F[1–2.5ms 未见到<br>回退 FS]
 ```
 
 #### 1.3 挂起/恢复/远程唤醒
@@ -417,10 +417,10 @@ flowchart LR
 | 参数 | 含义 | 最小 | 最大 | 单位 | 出处 |
 |---|---|---|---|---|---|
 | TA_WAIT_BCON | A 等待 B 连接 | 1.1 | 30 | s | §5.2.1 |
-| TA_AIDL_BDIS | A-Idle 到 B 断开 | 200 | 5 | ms / s（200 ms~5 s）※ | §5.3.1 |
+| TA_AIDL_BDIS | A-Idle 到 B 断开 | 200 | 5 | ms / s（200 ms–5 s）※ | §5.3.1 |
 | TA_BIDL_ADIS | B-Idle 到 A 断开 | 155 | 200 | ms | §5.2.1 |
 | TA_BCON_SDB | B 连接短去抖 | 2.5 | — | µs | §5.2.3 |
-| TA_BCON_LDB | B 连接长去抖 | 100 | 30 | ms / s（100 ms~30 s）※ | §5.2.1 |
+| TA_BCON_LDB | B 连接长去抖 | 100 | 30 | ms / s（100 ms–30 s）※ | §5.2.1 |
 | TA_SRP_RSPNS | A 响应 SRP | — | 4.9 | s | §5.1.6 |
 | TB_SSEND_SRP | 会话结束到 B 发起 SRP | 1.5 | 2.0 | s ※ | §5.1.2 |
 | TB_SE0_SRP | SRP 前 SE0 时长 | 100 | 150 | ms ※ | §5.1.2 |
@@ -432,7 +432,7 @@ flowchart LR
 
 ### 3. USB 3.x LTSSM 与链路定时
 
-来源：`80-参考资料/usb-core/USB3.2-Specification-2018.zip` 内 `USB 3.2 Revision 1.0.pdf`（下称 USB 3.2 spec）。链路层定时器容差统一为 **0~+50%**（§7.5）。
+来源：`80-参考资料/usb-core/USB3.2-Specification-2018.zip` 内 `USB 3.2 Revision 1.0.pdf`（下称 USB 3.2 spec）。链路层定时器容差统一为 **0–+50%**（§7.5）。
 
 #### 3.1 LFPS 电气与信令（表 6-29/6-30，§6.9.1）
 
@@ -446,14 +446,14 @@ flowchart LR
 | U2/Loopback 退出 tBurst | 900 ns | — | 2 µs | — | 表 6-30（evolve #29 以 -table 重提取确认） |
 | U3 唤醒 tBurst | 80 µs | — | 10 ms | — | 表 6-30（evolve #29 确认） |
 
-> ※ 表 6-30 两行已于 evolve #29 以 -table 重提取对照原文确认（Polling.LFPS tBurst 0.6~1.4 µs、tRepeat 6~14 µs 亦同步核实）。**tNoCommonMode、tNoRxTermination** 这两个名字在 USB 3.2 规范文本中未检索到（为 USB 3.0/3.1 时代资料常用名），USB 3.2 以 tNoLFPSResponseTimeout 及表 6-29/6-30 参数承担同类判据——如需这两个符号的权威数值，请查 USB 3.0 规范原文。
+> ※ 表 6-30 两行已于 evolve #29 以 -table 重提取对照原文确认（Polling.LFPS tBurst 0.6–1.4 µs、tRepeat 6–14 µs 亦同步核实）。**tNoCommonMode、tNoRxTermination** 这两个名字在 USB 3.2 规范文本中未检索到（为 USB 3.0/3.1 时代资料常用名），USB 3.2 以 tNoLFPSResponseTimeout 及表 6-29/6-30 参数承担同类判据——如需这两个符号的权威数值，请查 USB 3.0 规范原文。
 
 #### 3.2 LTSSM 状态转移超时（表 7-12，§7.5）
 
 | 参数 | 起始状态 | 超时值 | 出处 |
 |---|---|---|---|
 | teSSInactiveQuietTimeout | eSS.Inactive.Quiet | 12 ms | 表 7-12 |
-| tRxDetectQuietTimeoutDFP | Rx.Detect.Quiet | 12 ms（min）~120 ms（max） | 表 7-12 |
+| tRxDetectQuietTimeoutDFP | Rx.Detect.Quiet | 12 ms（min）≈120 ms（max） | 表 7-12 |
 | tRxDetectQuietTimeoutUFP | Rx.Detect.Quiet | 12 ms | 表 7-12 |
 | tPollingLFPSTimeout | Polling.LFPS(+Plus) | 360 ms | 表 7-12 |
 | tPollingSCDLFPSTimeout（SSP） | Polling.LFPS | 60 µs | 表 7-12 |
@@ -507,7 +507,7 @@ flowchart LR
 | tPSTransition（EPR 模式） | 830 | 925 | 1020 | ms | PD R3.3 Table 7.10 |
 | tSinkEPRKeepAlive / tSourceEPRKeepAlive | 250 / 750 | 375 / 875 | 500 / 1000 | ms | PD R3.3 Table 7.10 |
 
-> 勘误（2026-11 复核）：旧版本表把 tSenderResponse 写成 24~30 ms、tFirstSourceCap 写成 100~250 ms、tPPSRequest 写成 4/6/7.5 s，均与 PD 规范 Table 7.10 不符，已按规范原文更正。Linux TCPM 的 `PD_T_*` 常量是实现取值，不能代替规范表。
+> 勘误（2026-11 复核）：旧版本表把 tSenderResponse 写成 24–30 ms、tFirstSourceCap 写成 100–250 ms、tPPSRequest 写成 4/6/7.5 s，均与 PD 规范 Table 7.10 不符，已按规范原文更正。Linux TCPM 的 `PD_T_*` 常量是实现取值，不能代替规范表。
 
 ### 5. USB Type-C（Release 2.5）
 
@@ -552,15 +552,15 @@ flowchart LR
 |---|---|---|---|---|---|
 | T_IFS_150（帧间隔，不可协商） | — | 150 | — | µs | Core 6.0 Vol 6 Part B §4.1.1 |
 | T_IFS_ACL_CP / T_IFS_ACL_PC / T_IFS_CIS | — | 150（默认） | — | µs | 同上（可经 Frame Space Update 按 PHY 协商） |
-| connInterval | 7.5（N×1.25） | — | 4 s（N=0x0C80） | ms | Vol 6 Part B §4.5；Vol 4 Part E（Range 0x0006~0x0C80） |
+| connInterval | 7.5（N×1.25） | — | 4 s（N=0x0C80） | ms | Vol 6 Part B §4.5；Vol 4 Part E（Range 0x0006–0x0C80） |
 | 监督超时 supervisionTimeout | 100（N×10） | — | 32 s | ms | Vol 4 Part E HCI 参数 |
 | 监督超时约束 | > (1+Max_Latency)×Subrate_Factor×connIntervalMax×2 | — | — | — | Vol 6 Part B §5.3（连接更新约束） |
 | 连接未建立即判丢 | 6×connInterval（或 6 个连接事件） | — | — | — | Vol 6 Part B §4.5.2 |
-| 传统广播事件间隔 | 20 | — | 10.24 | s | Vol 4 Part E LE Set Advertising Parameters（N×0.625 ms，0x0020~0x4000） |
+| 传统广播事件间隔 | 20 | — | 10.24 | s | Vol 4 Part E LE Set Advertising Parameters（N×0.625 ms，0x0020–0x4000） |
 | 扩展广播事件间隔 | 20 | — | 10,485.759375 | s | Vol 6 Part B（N×1.25 ms） |
 
 ### 7. 使用注意
 
-1. USB 3.x 链路层定时器公差统一 0~+50%（USB 3.2 spec §7.5）；USB 2.0 多数参数只给单边界，"最小"即规范要求。
+1. USB 3.x 链路层定时器公差统一 0–+50%（USB 3.2 spec §7.5）；USB 2.0 多数参数只给单边界，"最小"即规范要求。
 2. Type-C 明确要求 DRP 切换时钟**不要**用精密时钟源（表 4-33 前文），以便两端随机化避免死锁。
 3. 本表不含主机控制器调度类数值（帧预算、事务开销），见 [../10-树干-USB核心/13-总线带宽与调度计算.md](05-transfer-types-bandwidth.md)。

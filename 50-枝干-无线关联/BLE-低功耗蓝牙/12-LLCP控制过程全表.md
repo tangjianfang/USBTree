@@ -8,15 +8,15 @@ doc-path: 50-枝干-无线关联/BLE-低功耗蓝牙/12-LLCP控制过程全表.m
 
 > 🌿 知识树位置: 树干 → 枝干[无线关联] → 分枝[BLE] → 叶[12-LLCP控制过程全表]
 > ⬆️ 父节点: [02-链路层与物理层](02-链路层与物理层.md)
-> 📎 规范依据: Bluetooth Core 6.0（2024-08-27）Vol 6 Part B §2.4.2（PDU 定义）、§4.6（FeatureSet）、§5.1~5.5（控制过程/超时/冲突），本地缓存见 [../../80-参考资料/README.md](../../80-参考资料/README.md)
+> 📎 规范依据: Bluetooth Core 6.0（2024-08-27）Vol 6 Part B §2.4.2（PDU 定义）、§4.6（FeatureSet）、§5.1–5.5（控制过程/超时/冲突），本地缓存见 [../../80-参考资料/README.md](../../80-参考资料/README.md)
 
 ---
 
 LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据信道 PDU，载荷为 1 字节 Opcode + 定长 CtrData。它管理链路本身的一切——参数、信道图、加密、PHY、DLE、CIS、功控、测距。本文是 [02-链路层与物理层](02-链路层与物理层.md) 第六节 LLCP 简表的"附录化"全量版。
 
-## 一、LL Control PDU 全表（Opcode 0x00~0x4A）
+## 一、LL Control PDU 全表（Opcode 0x00–0x4A）
 
-下表 0x00~0x3C 逐条来自 Core 6.0 Vol 6 Part B Table 2.22；0x3D~0x4A 是 Core 6.0 之后新增、取自 Core 7.0 同表（位级 CtrData 布局见规范 §2.4.2 各小节，本文只给"方向+用途一句话"）。方向列：C=仅 Central 发起，P=仅 Peripheral 发起，双=任一方发起。
+下表 0x00–0x3C 逐条来自 Core 6.0 Vol 6 Part B Table 2.22；0x3D–0x4A 是 Core 6.0 之后新增、取自 Core 7.0 同表（位级 CtrData 布局见规范 §2.4.2 各小节，本文只给"方向+用途一句话"）。方向列：C=仅 Central 发起，P=仅 Peripheral 发起，双=任一方发起。
 
 | Opcode | 名称 | 方向 | 用途一句话 |
 |---|---|---|---|
@@ -52,7 +52,7 @@ LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据�
 | 0x1D | LL_CLOCK_ACCURACY_REQ | 双 | 查询对端睡眠时钟精度 SCA（对应 HCI LE Request Peer SCA） |
 | 0x1E | LL_CLOCK_ACCURACY_RSP | 双 | 回报本端 SCA，可据此收紧/放宽锚点窗口 |
 | 0x1F | LL_CIS_REQ |
-> 🔍 对抗抽查（evolve #44）：CIS 组 0x1F/0x20/0x21/0x22 与 6.0 新增 0x23~0x26（POWER_CONTROL/SUBRATE）经 Core 6.0 提取文本证实。
+> 🔍 对抗抽查（evolve #44）：CIS 组 0x1F/0x20/0x21/0x22 与 6.0 新增 0x23–0x26（POWER_CONTROL/SUBRATE）经 Core 6.0 提取文本证实。
  C→P | 建立 CIS：CIG/CIS 编号、ISO 间隔、BN/FT/NSE、PHY、时间窗 |
 | 0x20 | LL_CIS_RSP | P→C | 接受（回传收紧后的时间窗）或随后用 0x11 拒绝 |
 | 0x21 | LL_CIS_IND | C→P | 最终裁定 CIS 锚点时刻 + CIG/CIS_Sync_Delay，收到即建流 |
@@ -97,7 +97,7 @@ LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据�
 | 0x48 | LL_CIS_PERIPHERAL_UPDATE_REQ | 见规范 | Core 7.0 表中定义（6.0 无） |
 | 0x49 | LL_CIS_UPDATE_REQ | 见规范 | Core 7.0 表中定义（6.0 无） |
 | 0x4A | LL_CIS_UPDATE_RSP | 见规范 | Core 7.0 表中定义（6.0 无） |
-| 0xF0~0xFB | 保留 | — | 留给规范开发（specification development purposes） |
+| 0xF0–0xFB | 保留 | — | 留给规范开发（specification development purposes） |
 | 其余 | 保留 | — | 收到不支持的 Opcode 必须回 LL_UNKNOWN_RSP |
 
 > 注：Vol 6 Part B 对大表格的 PDF 排版偶有错位，上表 Opcode↔名称映射已逐段核对；个别 CtrData 字节级布局未在本文展开，位级见 Core 6.0 Vol 6 Part B §2.4.2。
@@ -130,7 +130,7 @@ flowchart TB
 
 ### 3.1 连接参数更新（Connection Update / 参数请求协商）
 
-新规范（4.1+）优先走"协商"：任一方发 LL_CONNECTION_PARAM_REQ（给出 Interval_Min/Max 窗口、Latency、Timeout、偏好周期与 6 个锚点偏移 Offset0~5），对端 LL_CONNECTION_PARAM_RSP 收窄窗口；最终仍由 **Central 发 LL_CONNECTION_UPDATE_IND**（WinSize、WinOffset、Interval、Latency、Timeout、Instant）拍板。Peripheral 若不支持协商特性，只能走 L2CAP CoC 信令向 Host 汇报，由 Central 的 Host 触发 0x00。
+新规范（4.1+）优先走"协商"：任一方发 LL_CONNECTION_PARAM_REQ（给出 Interval_Min/Max 窗口、Latency、Timeout、偏好周期与 6 个锚点偏移 Offset0–5），对端 LL_CONNECTION_PARAM_RSP 收窄窗口；最终仍由 **Central 发 LL_CONNECTION_UPDATE_IND**（WinSize、WinOffset、Interval、Latency、Timeout、Instant）拍板。Peripheral 若不支持协商特性，只能走 L2CAP CoC 信令向 Host 汇报，由 Central 的 Host 触发 0x00。
 
 生效规则：从 Instant 前一个连接事件起，双方必须"按时到场"；Instant 处切换 connIntervalOLD→NEW，监督定时器在 Instant 复位；若 peripheral latency 变大，同一 Instant 内还要迁移锚点（WinSize/WinOffset 描述第一个新锚点窗口）。
 
@@ -223,7 +223,7 @@ Core 6.0 Vol 6 Part B Table 4.10（本表为位号→特征名摘录；"Send to 
 | 20 | Connectionless CTE Receiver | 46 | Channel Sounding |
 | 21 | Antenna Switching During CTE Transmission (AoD) | 47 | Channel Sounding (Host Support) |
 | 22 | Antenna Switching During CTE Reception (AoA) | 48 | Channel Sounding Tone Quality Indication |
-| 23 | Receiving Constant Tone Extensions | 56~62 | 保留（规范开发用） |
+| 23 | Receiving Constant Tone Extensions | 56–62 | 保留（规范开发用） |
 | 24 | Periodic Advertising Sync Transfer - Sender | 63 | LL Extended Feature Set（支持 64+ 位特征者必置） |
 | — | — | 64/65 | Monitoring Advertisers / Frame Space Update |
 

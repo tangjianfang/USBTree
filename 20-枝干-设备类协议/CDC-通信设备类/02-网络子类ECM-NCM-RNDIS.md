@@ -40,7 +40,7 @@ mindmap
 - 控制面：通信接口带 **Ethernet Networking 功能描述符**（0x0F：48 位 MAC 地址、bmEthernetStatistics、wMaxSegmentSize=1514、段过滤器能力位）；
 - 类请求：SET_ETHERNET_PACKET_FILTER (0x0E，wValue=过滤位图：广播/组播/单播/全收)；
 - 通知：NETWORK_CONNECTION (0x00，链路 up/down)、CONNECTION_SPEED_CHANGE (0x2A，wValue=上行速率，wIndex=下行速率，单位 bps)；
-- 性能天花板：**一帧一事务 + 每帧 52 字节协议开销**（令牌+握手+ACK 链），FS 上约 0.5~0.8 MB/s，HS 上约 20~30 MB/s 就难再高——千兆时代不可用，于是有了 NCM。
+- 性能天花板：**一帧一事务 + 每帧 52 字节协议开销**（令牌+握手+ACK 链），FS 上约 0.5–0.8 MB/s，HS 上约 20–30 MB/s 就难再高——千兆时代不可用，于是有了 NCM。
 
 ## 3. NCM：聚合传输（现代标准）
 
@@ -76,7 +76,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 |---|---|---|---|---|
 | 标准化 | USB-IF | USB-IF | 微软私有 | USB-IF |
 | 聚合 | 无（1 帧/事务） | NTB 多帧 | 无 | 帧束（bundle） |
-| HS 实测吞吐 | ~20 MB/s | 40+ MB/s | ~30 MB/s | ~35 MB/s |
+| HS 实测吞吐 | ≈20 MB/s | 40+ MB/s | ≈30 MB/s | ≈35 MB/s |
 | 驱动覆盖 | 全平台内置 | Win8+/Linux/macOS | 全平台(存量) | Linux 为主 |
 | 现状 | 教学/兼容 | **推荐** | 遗留维护 | 少见 |
 

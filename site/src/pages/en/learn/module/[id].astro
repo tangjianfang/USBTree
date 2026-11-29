@@ -1,0 +1,5 @@
+---
+export { getStaticPaths } from '../../../learn/module/[id].astro';
+import Page from '../../../learn/module/[id].astro';
+---
+<Page locale="en" mod={Astro.props.mod} />

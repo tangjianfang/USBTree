@@ -38,11 +38,14 @@ import yaml
 from bs4 import BeautifulSoup, NavigableString, Tag
 from bs4.element import Comment, Doctype, CData, ProcessingInstruction, Declaration
 
+from tts_lang import FIG_SPOKEN, detect_lang, spoken_en, voice_cfg
+
 ROOT = Path(__file__).resolve().parent.parent
 CFG_PATH = ROOT / "tools" / "tts.yaml"
 DIST = ROOT / "site" / "dist"
 OUT = ROOT / "site" / "public" / "audio"
 MANIFEST = ROOT / "site" / "src" / "data" / "tts.json"
+MANIFEST_EN = ROOT / "site" / "src" / "data" / "tts.en.json"
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "usbtree-tts"
 RATE_HZ = 24000
 TIMING_VERSION = 1
@@ -60,7 +63,7 @@ GAP_BLOCK = 0.45  # 段落 / 列表项之间
 GAP_HEAD = 0.65   # 标题前后
 LEAD_IN = 0.15
 
-FIG_SPOKEN = "这里有一张图，请看页面。"
+# FIG_SPOKEN 按句语言取 tools/tts_lang.py（中文原文保持不变，英文页用英文一句）。
 
 # 不朗读的样板：知识树位置 / 返回 / 上一叶下一叶 / 标签 行，以及「相关节点」这类纯导航小节。
 # 网页端只高亮 timing.json 里列出的句子，所以这里跳过的句子在网页上自然不会被包裹或高亮（两端一致）。
@@ -256,10 +259,10 @@ def spoken(text: str) -> str:
 _last_call = [0.0]
 
 
-def synth(cfg: dict, text: str) -> bytes:
-    """返回去掉首尾静音的 24 kHz 16-bit 单声道 PCM。"""
-    v = cfg["voice"]
-    h = hashlib.sha1(json.dumps([v["name"], v.get("rate", "+0%"), text], ensure_ascii=False).encode()).hexdigest()[:20]
+def synth(cfg: dict, text: str, lang: str = "zh") -> bytes:
+    """返回去掉首尾静音的 24 kHz 16-bit 单声道 PCM。lang 决定这一句的声音和 xml:lang。"""
+    v = voice_cfg(cfg["voice"], lang)
+    h = hashlib.sha1(json.dumps([v["name"], v.get("rate", "+0%"), v.get("xml_lang"), text], ensure_ascii=False).encode()).hexdigest()[:20]
     CACHE.mkdir(parents=True, exist_ok=True)
     dest = CACHE / f"{h}.pcm"
     if dest.exists() and dest.stat().st_size > 1000:
@@ -269,7 +272,8 @@ def synth(cfg: dict, text: str) -> bytes:
     rate = v.get("rate") or "+0%"
     if rate not in ("+0%", "0%", "-0%"):
         body = f"<prosody rate='{rate}'>{body}</prosody>"
-    ssml = ("<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='zh-CN'>"
+    ssml = ("<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' "
+            f"xml:lang='{v.get('xml_lang', 'zh-CN')}'>"
             f"<voice name='{v['name']}'>{body}</voice></speak>")
     for attempt in range(8):
         wait = 3.2 - (time.time() - _last_call[0])      # F0 每分钟约 20 次请求
@@ -306,21 +310,26 @@ def silence(sec: float) -> bytes:
 
 
 # ── 主流程 ───────────────────────────────────────────────────────────
-def build_page(cfg: dict, page: dict, dry: bool) -> dict | None:
+def build_page(cfg: dict, page: dict, dry: bool, lang: str = "zh") -> dict | None:
     src, slug = page["source"], page["slug"]
-    html_path = DIST / page_url(src).strip("/") / "index.html"
+    url = page_url(src)
+    if lang == "en":
+        url = "/en/" if url == "/" else "/en" + url
+    html_path = DIST / url.strip("/") / "index.html"
     if not html_path.exists():
         raise SystemExit(f"找不到构建页面 {html_path.relative_to(ROOT)}；先 cd site && npm run build")
     items = extract(html_path.read_text(encoding="utf-8"))
     for it in items:
-        it["sp"] = FIG_SPOKEN if it["k"] == "f" else spoken(it["t"])
+        sent = lang if it["k"] == "f" else detect_lang(it["t"], lang)
+        it["lang"] = sent
+        it["sp"] = FIG_SPOKEN[sent] if it["k"] == "f" else (spoken_en(it["t"]) if sent == "en" else spoken(it["t"]))
     items = [it for it in items if it["sp"]]
     # 连续多张图只播报一次
     items = [it for i, it in enumerate(items) if not (it["k"] == "f" and i and items[i - 1]["k"] == "f")]
     if dry:
         for it in items:
             loc = f"图{it['f']}" if it["k"] == "f" else f"b{it['b']}[{it['s']}:{it['e']}]"
-            print(f"{loc:>16} {it['k']} │ {it['sp']}")
+            print(f"{loc:>16} {it['k']} {it['lang']} │ {it['sp']}")
         print(f"共 {len(items)} 句，朗读稿 {sum(len(it['sp']) for it in items)} 字")
         return None
     pcm = io.BytesIO()
@@ -332,7 +341,7 @@ def build_page(cfg: dict, page: dict, dry: bool) -> dict | None:
             gap = GAP_HEAD if (it["k"] == "h" or items[i - 1]["k"] == "h") else (
                 GAP_BLOCK if (it["k"] == "f" or items[i - 1]["k"] == "f" or it.get("b") != items[i - 1].get("b")) else GAP_SENT)
             g = silence(gap); pcm.write(g); pos += len(g) // 2
-        clip = synth(cfg, it["sp"])
+        clip = synth(cfg, it["sp"], it["lang"])
         a = pos / RATE_HZ
         pcm.write(clip); pos += len(clip) // 2
         rec = {"a": round(a, 3), "z": round(pos / RATE_HZ, 3), "t": it["t"], "k": it["k"]}
@@ -343,7 +352,7 @@ def build_page(cfg: dict, page: dict, dry: bool) -> dict | None:
         sentences.append(rec)
         print(f"  [{i + 1}/{len(items)}] {a:7.2f}s {it['t'][:30]}", flush=True)
     pcm.write(silence(0.6))
-    out_dir = OUT / slug
+    out_dir = OUT / slug / "en" if lang == "en" else OUT / slug
     out_dir.mkdir(parents=True, exist_ok=True)
     mp3 = out_dir / "audio.mp3"
     br = cfg["voice"].get("bitrate", "40k")
@@ -351,33 +360,58 @@ def build_page(cfg: dict, page: dict, dry: bool) -> dict | None:
                     "-c:a", "libmp3lame", "-b:a", br, "-write_xing", "0", "-id3v2_version", "0", str(mp3)],
                    input=pcm.getvalue(), check=True)
     duration = round(pos / RATE_HZ + 0.6, 3)
-    src_hash = hashlib.sha1((ROOT / src).read_bytes()).hexdigest()[:12]
-    timing = {"v": TIMING_VERSION, "source": src, "url": page_url(src), "voice": cfg["voice"]["name"],
+    hash_path = ROOT / "i18n" / "en" / src if lang == "en" and (ROOT / "i18n" / "en" / src).is_file() else ROOT / src
+    src_hash = hashlib.sha1(hash_path.read_bytes()).hexdigest()[:12]
+    vname = voice_cfg(cfg["voice"], lang)["name"]
+    audio_url = f"/audio/{slug}/en/audio.mp3" if lang == "en" else f"/audio/{slug}/audio.mp3"
+    timing = {"v": TIMING_VERSION, "source": src, "url": url, "lang": lang, "voice": vname,
               "rate": cfg["voice"].get("rate", "+0%"), "srcHash": src_hash, "duration": duration,
-              "audio": f"/audio/{slug}/audio.mp3", "sentences": sentences}
+              "audio": audio_url, "sentences": sentences}
     (out_dir / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     info = {"slug": slug, "duration": duration, "sentences": len(sentences), "bytes": mp3.stat().st_size,
-            "voice": cfg["voice"]["name"]}
+            "voice": vname, "lang": lang, "audio": audio_url}
     print(f"✔ {slug}: {len(sentences)} 句，{duration / 60:.1f} 分钟，{mp3.stat().st_size / 1e6:.2f} MB")
     return info
+
+
+def _lang_arg(argv: list[str]) -> str:
+    if "--lang" in argv:
+        i = argv.index("--lang")
+        if i + 1 >= len(argv) or argv[i + 1] not in ("zh", "en"):
+            raise SystemExit("--lang 只能是 zh 或 en")
+        return argv[i + 1]
+    for a in argv:
+        if a.startswith("--lang="):
+            v = a.split("=", 1)[1]
+            if v not in ("zh", "en"):
+                raise SystemExit("--lang 只能是 zh 或 en")
+            return v
+    return "zh"
 
 
 def main(argv: list[str]) -> int:
     cfg = load_cfg()
     dry = "--dry-run" in argv
-    want = [a for a in argv if not a.startswith("--")]
+    lang = _lang_arg(argv)
+    want = [a for a in argv if not a.startswith("--") and a not in ("zh", "en")]
+    # `--lang en` consumes the following token; drop it from page filters
+    if "--lang" in argv:
+        i = argv.index("--lang")
+        if i + 1 < len(argv):
+            want = [a for a in want if a != argv[i + 1]]
     pages = cfg["pages"] if ("--all" in argv or not want) else [p for p in cfg["pages"] if p["slug"] in want or p["source"] in want]
     if not pages:
         print("没有匹配的页面（看 tools/tts.yaml）"); return 1
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    manifest_path = MANIFEST_EN if lang == "en" else MANIFEST
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     for p in pages:
-        info = build_page(cfg, p, dry)
+        info = build_page(cfg, p, dry, lang)
         if info:
             manifest[p["source"]] = info
     if not dry:
         known = {p["source"] for p in cfg["pages"]}
         manifest = {k: v for k, v in sorted(manifest.items()) if k in known}
-        MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0
 
 

@@ -215,7 +215,7 @@ sequenceDiagram
 
 | Version | Change | Breaking |
 |---|---|---|
-| USB 2.0 | 定义第 9 章标准请求、描述符类型 1~8 与设备状态机 | No |
+| USB 2.0 | 定义第 9 章标准请求、描述符类型 1–8 与设备状态机 | No |
 | USB 3.2 | 新增 `SET_SEL`、`SET_ISOCH_DELAY`、BOS 与 SuperSpeed 端点伴随描述符；SS 设备 EP0 包长改为指数编码 `09H` | No |
 
 ## Examples
@@ -315,7 +315,7 @@ sequenceDiagram
 | Type | Field | Format | Required | Notes |
 |---|---|---|---|---|
 | 报告类型 | `01` Input，`02` Output，`03` Feature | `wValue` 高字节 | 是 | HID 1.11 §7.2.1 |
-| 空闲时长 | 0 = 无限期；1~255 × 4 ms | 1 字节 | 是 | 0.004~1.020 s，精度 ±(10% + 2 ms)（§7.2.4） |
+| 空闲时长 | 0 = 无限期；1–255 × 4 ms | 1 字节 | 是 | 0.004–1.020 s，精度 ±(10% + 2 ms)（§7.2.4） |
 | 默认空闲速率 | 键盘 500 ms；摇杆与鼠标为无限期 | 推荐值 | 否 | HID 1.11 §7.2.4 |
 | GATT UUID | HID Service `0x1812`，Battery `0x180F`，Device Information `0x180A`，Scan Parameters `0x1813` | 16 位 | 是 | Assigned Numbers |
 | GATT UUID | HID Information `0x2A4A`，Report Map `0x2A4B`，Report `0x2A4D`，Protocol Mode `0x2A4E` | 16 位 | 是 | Assigned Numbers |
@@ -368,7 +368,7 @@ bmRequestType=0x21  bRequest=0x0B  wValue=0x0000  wIndex=0x0000  wLength=0x0000 
 
 USB PD 在 Type-C 的 CC 线上交换消息，协商电压、电流与角色。本文取 usb.org 现行版 **PD R3.3 V1.0**（2026-10-16）。
 
-- 消息 = 16 位消息头 + 0~7 个 32 位数据对象；扩展消息另带扩展头（PD R3.3 Table 6.2、§6.5.1）。
+- 消息 = 16 位消息头 + 0–7 个 32 位数据对象；扩展消息另带扩展头（PD R3.3 Table 6.2、§6.5.1）。
 - 功率范围：SPR 最高 100 W；EPR 最高 240 W，EPR Mode 最高电压 48 V（PD R3.3 §2 术语表）。
 - 可靠传输：每条消息由对端回 `GoodCRC`，其 MessageID 与原消息一致（§6.3.1）。
 - R3.3 重组章节，目标是与上一版技术等价（R3.3 包内 Reorganization Guide）。
@@ -388,7 +388,7 @@ sequenceDiagram
     box rgba(255,237,213,0.45) Sink
         participant K as Sink Policy Engine
     end
-    S->>K: Source_Capabilities（1~7 个 PDO）
+    S->>K: Source_Capabilities（1–7 个 PDO）
     K->>S: Request（选定一个 PDO）
     alt 可满足
         S-->>K: ✅ Accept
@@ -419,7 +419,7 @@ sequenceDiagram
 | `Get_Source_Cap` (控制 00111b) | Sink → Source | — | `Source_Capabilities` | `Not_Supported` | PD 2.0 |
 | `Soft_Reset` (控制 01101b) | 双向 | — | `Accept` | `Hard_Reset` | PD 2.0 |
 | `Get_Revision` (控制 11000b) | 双向 | — | `Revision` (数据 01100b) | `Not_Supported` | PD 3.3 |
-| `Source_Capabilities` (数据 00001b) | Source → Sink | 1~7 个 PDO | `Request` | `Soft_Reset` | PD 2.0 |
+| `Source_Capabilities` (数据 00001b) | Source → Sink | 1–7 个 PDO | `Request` | `Soft_Reset` | PD 2.0 |
 | `Request` (数据 00010b) | Sink → Source | 1 个 RDO | `Accept` / `Reject` / `Wait` | `Soft_Reset` | PD 2.0 |
 | `EPR_Request` (数据 01001b) | Sink → Source | RDO + PDO 副本 | `Accept` / `Reject` | `Soft_Reset` | PD 3.1 |
 | `Vendor_Defined` (数据 01111b) | 双向 | VDM 头 + VDO | 依命令 | `Not_Supported` | PD 2.0 |
@@ -442,7 +442,7 @@ sequenceDiagram
 
 | Code | Meaning | Caller action |
 |---|---|---|
-| `Retry` | 发送后 tReceive（0.9~1.1 ms）内未收到 GoodCRC（Table 7.10） | 按协议层规则重发同一 MessageID |
+| `Retry` | 发送后 tReceive（0.9–1.1 ms）内未收到 GoodCRC（Table 7.10） | 按协议层规则重发同一 MessageID |
 | `Not_Supported` | 收到保留或不支持的消息类型（Table 6.4 / 6.5） | 放弃该请求，不要重发 |
 | `Soft_Reset` | 协议错误，复位协议层与 MessageID（§6.3.13） | 等 `Accept` 后重新协商 |
 | `Hard_Reset` | 软复位失败或电源异常；VBUS 回到 USB 默认（§7.1.3，术语表） | 重新附着并从 Source_Capabilities 开始 |
@@ -494,7 +494,7 @@ Header: Extended=0 NumDO=1 MessageType=01101b  ->  Not_Supported
 BC 1.2 让便携设备（PD）只用 D+/D− 上的模拟信号，在枚举前区分三类下行端口：**SDP、CDP、DCP**。
 
 - SDP：标准下行端口，按 USB 2.0 规则供电。
-- CDP：主机或集线器端口，可枚举，D+ 落在 VDAT_REF~VLGC 时在 D− 输出 VDM_SRC（BC 1.2 §1.4.4）。
+- CDP：主机或集线器端口，可枚举，D+ 落在 VDAT_REF–VLGC 时在 D− 输出 VDM_SRC（BC 1.2 §1.4.4）。
 - DCP：不能枚举，D+ 与 D− 短接，阻值 ≤ RDCP_DAT = 200 Ω（§1.4.7，Table 5-3）。
 - 检测顺序：DCD（可选）→ Primary Detection → Secondary Detection（§3.3.2）。
 
@@ -541,9 +541,9 @@ sequenceDiagram
 
 | Operation | Direction | Request | Response | Errors | Since |
 |---|---|---|---|---|---|
-| `Data Contact Detect` | PD → 端口 | IDP_SRC = 7~13 µA 注入 D+ | D+ 保持 VLGC_LOW 达 TDCD_DBNC | `DCD_TIMEOUT` | BC 1.2 |
-| `Primary Detection` | PD → 端口 | VDP_SRC = 0.5~0.7 V 加到 D+ | D− 电压 | `PS2_FALSE_POSITIVE` | BC 1.2 |
-| `Secondary Detection` | PD → 端口 | VDM_SRC = 0.5~0.7 V 加到 D− | D+ 电压 | `PS2_FALSE_POSITIVE` | BC 1.2 |
+| `Data Contact Detect` | PD → 端口 | IDP_SRC = 7–13 µA 注入 D+ | D+ 保持 VLGC_LOW 达 TDCD_DBNC | `DCD_TIMEOUT` | BC 1.2 |
+| `Primary Detection` | PD → 端口 | VDP_SRC = 0.5–0.7 V 加到 D+ | D− 电压 | `PS2_FALSE_POSITIVE` | BC 1.2 |
+| `Secondary Detection` | PD → 端口 | VDM_SRC = 0.5–0.7 V 加到 D− | D+ 电压 | `PS2_FALSE_POSITIVE` | BC 1.2 |
 | `DCP connect` | PD → 端口 | 开 VDP_SRC 或经 RDP_UP 上拉 D+ | 保持 D+ > VDAT_REF | `DCD_TIMEOUT` | BC 1.2 |
 
 DCP 上的 PD 必须在附着后 TSVLD_CON_PWD（≤1 s）内开 VDP_SRC 或上拉 D+（§3.3.2，Table 5-5）。
@@ -552,12 +552,12 @@ DCP 上的 PD 必须在附着后 TSVLD_CON_PWD（≤1 s）内开 VDP_SRC 或上�
 
 | Type | Field | Format | Required | Notes |
 |---|---|---|---|---|
-| 电压 | VDAT_REF 0.25~0.4 V；VDP_SRC、VDM_SRC 0.5~0.7 V；VLGC 0.8~2.0 V | 模拟量 | 是 | Table 5-1 |
-| 电流 | ICDP 1.5~5.0 A；IDCP 0.5~5.0 A | 端口额定 | 是 | Table 5-2 |
+| 电压 | VDAT_REF 0.25–0.4 V；VDP_SRC、VDM_SRC 0.5–0.7 V；VLGC 0.8–2.0 V | 模拟量 | 是 | Table 5-1 |
+| 电流 | ICDP 1.5–5.0 A；IDCP 0.5–5.0 A | 端口额定 | 是 | Table 5-2 |
 | 电流 | IDEV_CHG ≤ 1.5 A：PD 从充电端口可取的电流 | 上限 | 是 | Table 5-2，§4.6 |
-| 电流 | IDP_SRC 7~13 µA；IDM_SINK、IDP_SINK 25~175 µA | 模拟量 | 是 | Table 5-2 |
-| 电阻 | RDCP_DAT ≤ 200 Ω；RDM_DWN、RDP_DWN 14.25~24.8 kΩ | 模拟量 | 是 | Table 5-3 |
-| 时间 | TDCD_DBNC ≥ 10 ms；TDCD_TIMEOUT 300~900 ms | 定时 | 是 | Table 5-5 |
+| 电流 | IDP_SRC 7–13 µA；IDM_SINK、IDP_SINK 25–175 µA | 模拟量 | 是 | Table 5-2 |
+| 电阻 | RDCP_DAT ≤ 200 Ω；RDM_DWN、RDP_DWN 14.25–24.8 kΩ | 模拟量 | 是 | Table 5-3 |
+| 时间 | TDCD_DBNC ≥ 10 ms；TDCD_TIMEOUT 300–900 ms | 定时 | 是 | Table 5-5 |
 | 时间 | TVDPSRC_ON、TVDMSRC_ON ≥ 40 ms；TVDMSRC_EN、TVDMSRC_DIS ≤ 20 ms | 定时 | 是 | Table 5-5 |
 
 ## Errors
@@ -608,7 +608,7 @@ D- pulled high by PS/2 port -> D- > VDAT_REF -> wrong "DCP/CDP" (PS2_FALSE_POSIT
 BLE 连接建立后，两端链路层用 **LL Control PDU** 协商特性、版本、参数、加密与帧间隔。本文以 Core 7.0 Vol 6 Part B 为准。
 
 - LL Control PDU = 1 字节 `Opcode` + 可变长 `CtrData`（Vol 6 Part B §2.4.2）。
-- Core 7.0 定义 Opcode `0x00`~`0x4A`；`0xF0`~`0xFB` 留给规范开发用途（Table 2.22）。
+- Core 7.0 定义 Opcode `0x00`–`0x4A`；`0xF0`–`0xFB` 留给规范开发用途（Table 2.22）。
 - 收到不支持或保留的 Opcode，必须回 `LL_UNKNOWN_RSP`，`UnknownType` = 收到的 Opcode（§2.4.2）。
 - 每个过程受 **TPRT = 40 s** 超时约束；Connection Update 与 Channel Map Update 例外（§5.2）。
 - 帧间隔默认 **150 µs**；可用 Frame Space Update 过程按连接、按 PHY 调整，`T_IFS_150` 除外（§4.1.1）。
@@ -652,7 +652,7 @@ sequenceDiagram
 
 ## Operations
 
-下表选列常用 Opcode；完整 0x00~0x4A 见 Core 7.0 Table 2.22。
+下表选列常用 Opcode；完整 0x00–0x4A 见 Core 7.0 Table 2.22。
 
 | Operation | Direction | Request | Response | Errors | Since |
 |---|---|---|---|---|---|
@@ -694,9 +694,9 @@ sequenceDiagram
 | Core 4.2 | 增加数据长度扩展 `LL_LENGTH_REQ/RSP`（推断，原因同上） | No |
 | Core 5.0 | 增加 PHY 更新 `LL_PHY_*`（推断，原因同上） | No |
 | Core 6.0 | 已缓存的 6.0 表止于 0x3C，含 `LL_FRAME_SPACE_REQ/RSP` | No |
-| Core 7.0 | 2026-11 发布；表扩展到 0x4A（0x3D~0x4A 在 6.0 中没有） | No |
+| Core 7.0 | 2026-11 发布；表扩展到 0x4A（0x3D–0x4A 在 6.0 中没有） | No |
 
-0x3D~0x4A 可能在 6.1~6.3 之间分批引入；这几版原文未缓存，具体归属未确认。
+0x3D–0x4A 可能在 6.1–6.3 之间分批引入；这几版原文未缓存，具体归属未确认。
 
 ## Examples
 
@@ -714,7 +714,7 @@ LL_LENGTH_REQ -> (no response) ... TPRT reaches 40 s -> Standby, reason 0x22 LL 
 
 ## 待确认项
 
-- [ ] Core 4.0~5.x 与 6.1~6.3 原文未在本次下载范围内；“Since”列中 4.1/4.2/5.0 为推断，0x3D 以后各条的引入版本未确认。
+- [ ] Core 4.0–5.x 与 6.1–6.3 原文未在本次下载范围内；“Since”列中 4.1/4.2/5.0 为推断，0x3D 以后各条的引入版本未确认。
 - [ ] `TPRT_TIMEOUT` 是本文为结构化起的名字；规范描述为“procedure response timeout”。
 
 
@@ -796,7 +796,7 @@ sequenceDiagram
 | usbip_header_basic | `devid` | 4 字节 | 是 | 请求方为 `(busnum << 16) \| devnum`；服务端填 0 |
 | usbip_header_basic | `direction` | 4 字节 | 是 | 0 OUT，1 IN；只客户端使用，服务端填 0 |
 | usbip_header_basic | `ep` | 4 字节 | 是 | 端点号；服务端与 UNLINK 填 0 |
-| ConfigFS 路径 | `usb_gadget/g1`、`strings/0x409`、`configs/c.1/MaxPower`、`functions/ncm.usb0` | 目录与属性文件 | 是 | gadget_configfs 第 1~4 节 |
+| ConfigFS 路径 | `usb_gadget/g1`、`strings/0x409`、`configs/c.1/MaxPower`、`functions/ncm.usb0` | 目录与属性文件 | 是 | gadget_configfs 第 1–4 节 |
 | Raw Gadget | `USB_RAW_IOCTL_EPS_INFO` | ioctl | 否 | 收到 `USB_RAW_EVENT_CONNECT` 后查询 UDC 端点 |
 
 ## Errors

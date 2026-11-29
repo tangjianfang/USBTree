@@ -45,7 +45,7 @@ UAC2 的两个根本变化：
 | | UAC 1.0 | UAC 2.0 |
 |---|---|---|
 | 读/写当前值 | GET_CUR=**0x81** / SET_CUR=0x01（evolve #37 按 Table A-9 勘误） | CUR：0x01(SET)/0x01(GET, bit7 区分? — 2.0 中请求码 CUR=0x01, RANGE=0x02，方向由 bmRequestType 区分) |
-| 范围查询 | GET_MIN/GET_MAX/GET_RES (0x84~0x86) | **RANGE (0x02)** 一次返回 [Min,Max,Res] 列表 |
+| 范围查询 | GET_MIN/GET_MAX/GET_RES (0x84–0x86) | **RANGE (0x02)** 一次返回 [Min,Max,Res] 列表 |
 | 采样率挂在哪 | 同步端点 (SAMPLING_FREQ_CONTROL) | **Clock Source 实体** (CS_SAM_FREQ_CONTROL=0x01) |
 | 寻址 | wValue/wIndex 简单 | wValue=(控制选择子<<8)\|通道号, wIndex=(实体ID<<8)\|接口——**一切控制都经实体 ID** |
 | 控制位图 | 8 位 | 16 位（支持更多控制类型） |
@@ -64,7 +64,7 @@ UAC2 的 GET_INFO 返回能力位（bit0=可读，bit1=可写），驱动先问�
 | 指标 | UAC1 (FS) | UAC2 (HS) |
 |---|---|---|
 | 典型上限 | 16bit/48kHz 立体声舒适 | 24bit/192kHz × 8 通道可行 |
-| 多设备同总线 | 2~3 个即挤占 | 数十个无压力 |
+| 多设备同总线 | 2–3 个即挤占 | 数十个无压力 |
 | DSD/DoP、专业多轨 | 不可行 | DAC 旗舰标配 |
 
 ### 1.5 驱动支持现状

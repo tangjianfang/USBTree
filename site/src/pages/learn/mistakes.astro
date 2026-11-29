@@ -2,8 +2,12 @@
 import LearnPage from '../../learn/LearnPage.astro';
 import I from '../../learn/I.astro';
 import { T } from '../../learn/T';
+import { siteLang, withLocale } from '../../learn/locale';
+const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en' ? 'en' as const : 'zh' as const;
+const lp = (href: string) => withLocale(lang === 'en', href);
+const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={T('page.mistakes')} titleKey="page.mistakes" description="答错的题自动收进错题本，连续答对 3 次自动移出；可按模块重练或手动移出。">
+<LearnPage title={TT('page.mistakes')} titleKey="page.mistakes" description="答错的题自动收进错题本，连续答对 3 次自动移出；可按模块重练或手动移出。">
   <div class="setup card-hi">
     <div class="dash-stats three"><div class="st"><b id="mn">0</b><I k="mk.count" /></div><div class="st"><b id="mm">0</b><I k="mk.mods" /></div><div class="st"><b id="mo">0</b><I k="mk.cleared" /></div></div>
     <div class="row"><button class="qz-btn primary" id="redo"><I k="mk.redoAll" /></button></div>
@@ -26,13 +30,15 @@ import { T } from '../../learn/T';
     out = [...s].filter((id) => !p.mistakes.has(id)).length; document.getElementById('mo')!.textContent = String(out);
     const redo = document.getElementById('redo') as HTMLButtonElement; redo.disabled = !ids.length;
     redo.onclick = () => go(ids.map(([id]) => id));
-    const T = new Map(d.modules.map((m: any) => [m.id, m.title]));
-    document.getElementById('list')!.innerHTML = ids.length ? [...byM.entries()].map(([m, qs]) => `<section class="mk-sec"><h2 class="l-h2">${esc(T.get(m))} <small>${t('mk.items', { n: qs.length })}</small><button class="mini-btn" data-redo="${m}">${t('mk.redoMod')}</button></h2>${qs.map((id) => { const q = b.byId.get(id); const it = p.items.get(id)!; return `<details class="mk"><summary><span>${rich(q.q)}</span><small>${t('mk.streak', { s: it.streak })} · ${ago(p.mistakes.get(id)!)}</small></summary><p>${rich(q.explain)}</p><p class="qz-src">${t('qz.src')}<a href="${q.src.url}">${esc(q.src.title)}</a></p><button class="mini-btn" data-del="${id}">${t('mk.remove')}</button></details>`; }).join('')}</section>`).join('') : `<p class="lr-empty">${t('mk.empty')}</p>`;
+    const en = location.pathname === '/en' || location.pathname.startsWith('/en/');
+    const loc = (href: string) => en && href.startsWith('/') && !href.startsWith('/en/') ? '/en' + href : href;
+    const T = new Map(d.modules.map((m: any) => [m.id, en && m.titleEn ? m.titleEn : m.title]));
+    document.getElementById('list')!.innerHTML = ids.length ? [...byM.entries()].map(([m, qs]) => `<section class="mk-sec"><h2 class="l-h2">${esc(T.get(m))} <small>${t('mk.items', { n: qs.length })}</small><button class="mini-btn" data-redo="${m}">${t('mk.redoMod')}</button></h2>${qs.map((id) => { const q = b.byId.get(id); const it = p.items.get(id)!; const qt = en && q.qEn ? q.qEn : q.q; const qe = en && q.explainEn ? q.explainEn : q.explain; const st = en && q.src.titleEn ? q.src.titleEn : q.src.title; return `<details class="mk"><summary><span>${rich(qt)}</span><small>${t('mk.streak', { s: it.streak })} · ${ago(p.mistakes.get(id)!)}</small></summary><p>${rich(qe)}</p><p class="qz-src">${t('qz.src')}<a href="${loc(q.src.url)}">${esc(st)}</a></p><button class="mini-btn" data-del="${id}">${t('mk.remove')}</button></details>`; }).join('')}</section>`).join('') : `<p class="lr-empty">${t('mk.empty')}</p>`;
     document.getElementById('list')!.onclick = (e) => {
       const t = (e.target as HTMLElement); if (t.dataset.del) { emit('unmistake', { id: t.dataset.del }); render(); }
       if (t.dataset.redo) go(byM.get(t.dataset.redo)!);
     };
-    function go(list: string[]) { document.querySelector<HTMLElement>('.setup')!.hidden = true; document.getElementById('list')!.hidden = true; runQuiz(document.getElementById('stage')!, list.map((id) => b.byId.get(id)), { mode: 'practice', title: t('sess.redo'), back: '/learn/mistakes/', again: () => location.reload() }); }
+    function go(list: string[]) { document.querySelector<HTMLElement>('.setup')!.hidden = true; document.getElementById('list')!.hidden = true; runQuiz(document.getElementById('stage')!, list.map((id) => b.byId.get(id)), { mode: 'practice', title: t('sess.redo'), back: (location.pathname.startsWith('/en/') ? '/en/learn/mistakes/' : '/learn/mistakes/'), again: () => location.reload() }); }
   };
   render(); window.addEventListener('learn:lang', render);
 </script>

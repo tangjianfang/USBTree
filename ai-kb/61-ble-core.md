@@ -96,7 +96,7 @@ flowchart LR
 | 设备发现 | 枚举（主机主动拉描述符） | 广播（设备主动推名片） |
 | 速率哲学 | 够快，且越来越快 | 够用就好，睡眠优先 |
 
-吞吐参考（工程口径，随芯片/参数浮动）：LE 1M PHY 不开 DLE 时实用吞吐约 0.6~0.7 Mbps；DLE + LE 2M PHY 后可到 1~1.4 Mbps。别拿它传文件——BLE 的强项是"每秒几次、每次几十字节"的传感器节拍。
+吞吐参考（工程口径，随芯片/参数浮动）：LE 1M PHY 不开 DLE 时实用吞吐约 0.6–0.7 Mbps；DLE + LE 2M PHY 后可到 1–1.4 Mbps。别拿它传文件——BLE 的强项是"每秒几次、每次几十字节"的传感器节拍。
 
 ### 三、典型应用
 
@@ -149,11 +149,11 @@ Core Specification（当前 5.4/6.0）按卷组织，本子树章节与卷的对
 | 40 = 3 + 37 | 2.4 GHz 信道总数 = 广播 + 数据信道 |
 | 2402 / 2426 / 2480 MHz | 三个广播信道（信道号 37/38/39） |
 | 0x8E89BED6 | 广播包固定 Access Address |
-| 7.5 ms ~ 4 s | 连接间隔范围 |
-| 20 ms ~ 10.24 s | 广播间隔范围（0.625 ms 步进） |
+| 7.5 ms–4 s | 连接间隔范围 |
+| 20 ms–10.24 s | 广播间隔范围（0.625 ms 步进） |
 | 23 / 517 | ATT MTU 默认值 / 上限 |
 | 31 + 31 / 255 | 传统广播数据+扫描响应 / 扩展广播单包载荷上限 |
-| 5~16 | 连接跳频增量（Hop Increment） |
+| 5–16 | 连接跳频增量（Hop Increment） |
 | 150 µs | 广播→SCAN_REQ/CONNECT_IND 的帧间隔（T_IFS） |
 | 15 min（典型） | RPA 地址轮换周期 |
 
@@ -204,7 +204,7 @@ f = 2402 + 2k MHz，k = 0..39
 | 广播（Advertising） | **37** | 2402 MHz | 频段最低端 |
 | 广播 | **38** | 2426 MHz | Wi-Fi 信道 1(2412) 与 6(2437) 之间的空隙 |
 | 广播 | **39** | 2480 MHz | 频段最高端，高于 Wi-Fi 11(2462) |
-| 数据（Data） | 0~36 | 2404~2476 MHz | 跳频使用，由信道图控制 |
+| 数据（Data） | 0–36 | 2404–2476 MHz | 跳频使用，由信道图控制 |
 
 三个广播信道刻意安排在频段两端与中间空隙，**避开 Wi-Fi 最常用的 1/6/11 热点信道中心频点**，降低广播被吞的概率——但只是"降低"，2.4 GHz ISM 从不承诺无干扰（与 USB 的电气隔离不同，见 [../../10-树干-USB核心/03-物理层与电气特性](03-physical-signaling.md) 的确定性对比）。
 
@@ -220,7 +220,7 @@ f = 2402 + 2k MHz，k = 0..39
 | LE Coded S=2 | 5.0 | 500 kbps | -75 dBm | 中距，2 倍编码扩展 |
 | LE Coded S=8 | 5.0 | 125 kbps | -80 dBm | 远距（视距数百米级），前向纠错 FEC + 脉冲扩展 |
 
-发射功率：规范允许 -20 ~ +20 dBm（0.01~100 mW），5.2 起 LE 功率控制（LE Power Control）允许对端请求升降功率。典型芯片 0~+8 dBm，空旷视距 10~100 m 量级；Coded PHY 产品可宣传 1 km+（具体取决于天线与噪声环境，见 Core Spec Vol 6 Part A）。
+发射功率：规范允许 -20–+20 dBm（0.01–100 mW），5.2 起 LE 功率控制（LE Power Control）允许对端请求升降功率。典型芯片 0–+8 dBm，空旷视距 10–100 m 量级；Coded PHY 产品可宣传 1 km+（具体取决于天线与噪声环境，见 Core Spec Vol 6 Part A）。
 
 ### 三、链路层状态机
 
@@ -259,7 +259,7 @@ stateDiagram-v2
 | Preamble | 1 B（LE 1M）/ 2 B（LE 2M） | 01010101 或 10101010（2M 时 0x5555/0xAAAA），按 Access Address 首位取反对齐，用于接收端时钟同步 |
 | Access Address | 4 B | 包的身份；广播固定 `0x8E89BED6`；每个连接一个随机生成值 |
 | Header | 2 B | 广播头/数据头两种格式，见下 |
-| Payload | 0~255 B | 广播 ≤31+6（含 AdvA）；连接态 DLE 后 ≤251 B |
+| Payload | 0–255 B | 广播 ≤31+6（含 AdvA）；连接态 DLE 后 ≤251 B |
 | MIC | 0 或 4 B | 加密时的消息完整性校验码（Message Integrity Check，CCM 产生） |
 | CRC24 | 3 B | 多项式 x^24+x^10+x^9+x^6+x^4+x^3+x+1（0x00065B）；广播包初值 0x555555，连接包初值由 CONNECT_IND 下发 |
 
@@ -284,7 +284,7 @@ stateDiagram-v2
 | 4 | MD | More Data：我还有数据，别睡 |
 | 5 | CP | 时钟精度字段存在（5.2+） |
 | 6-7 | RFU | 保留 |
-| 8-15 | Length | 载荷字节数（0~251，DLE 后；0 表示空包仅作应答） |
+| 8-15 | Length | 载荷字节数（0–251，DLE 后；0 表示空包仅作应答） |
 
 LE Coded PHY 的帧在此基础上前移：Preamble+AA 经 S=2/S=8 编码扩展，头部携带 2-bit CI（Coding Indicator）声明载荷所用编码，载荷+CRC+MIC 进入 FEC 块——细节见 Core Spec Vol 6 Part B 3.x。
 
@@ -294,16 +294,16 @@ LE Coded PHY 的帧在此基础上前移：Preamble+AA 经 S=2/S=8 编码扩展�
 
 | 参数 | 范围/单位 | 说明 |
 |---|---|---|
-| 连接间隔 ConnInterval | 7.5 ms ~ 4 s（1.25 ms 单位） | 两次连接事件的周期 |
-| 从机延迟 ConnLatency | 0~499 个事件 | 允许外设连续跳过 N 个事件 |
-| 监督超时 SupervisionTimeout | 100 ms ~ 32 s（10 ms 单位） | 超时未收到有效包则断链；必须 > 2×(1+Latency)×Interval |
+| 连接间隔 ConnInterval | 7.5 ms–4 s（1.25 ms 单位） | 两次连接事件的周期 |
+| 从机延迟 ConnLatency | 0–499 个事件 | 允许外设连续跳过 N 个事件 |
+| 监督超时 SupervisionTimeout | 100 ms–32 s（10 ms 单位） | 超时未收到有效包则断链；必须 > 2×(1+Latency)×Interval |
 
 #### 5.1 跳频机制
 
 | 要素 | 内容 |
 |---|---|
 | Channel Map | 5 字节位图（40 bit 中数据信道 37 bit 有效），把被 Wi-Fi 干扰的信道标 0 剔除（AFH 思想） |
-| Hop Increment | 5 bit，取值 5~16，连接建立时由 Central 指定 |
+| Hop Increment | 5 bit，取值 5–16，连接建立时由 Central 指定 |
 | CSA #1 | 信道选择算法 1：先在未剔除信道里算，再映射回物理信道号 |
 | CSA #2 | 4.2 引入，用信道图生成伪随机重映射表，抗窄带干扰更均匀；广播头 ChSel 位声明 |
 
@@ -330,7 +330,7 @@ flowchart LR
 | 0x08/0x09 | LL_FEATURE_REQ / RSP | 特性交换 |
 | 0x0F/0x10 | LL_CONNECTION_PARAM_REQ / RSP | 4.1+ 双方协商连接参数（Peripheral 也能发起） |
 | 0x14/0x15 | LL_LENGTH_REQ / RSP | **DLE**：把空口载荷从 27 B 扩到 251 B |
-| 0x16~0x18 | LL_PHY_REQ / RSP / UPDATE_IND | PHY 切换（2M/Coded） |
+| 0x16–0x18 | LL_PHY_REQ / RSP / UPDATE_IND | PHY 切换（2M/Coded） |
 
 ### 七、加密与白化
 
@@ -361,23 +361,23 @@ PDU Type（4 bit）定义于广播头（见 [02-链路层与物理层](61-ble-co
 
 ### 二、广播间隔与功耗权衡
 
-- 间隔 = N × 0.625 ms，N ∈ [0x20, 0x4000] → **20 ms ~ 10.24 s**；规范还要求每次广播事件叠加 0~10 ms 随机延迟（防碰撞）。
+- 间隔 = N × 0.625 ms，N ∈ [0x20, 0x4000] → **20 ms–10.24 s**；规范还要求每次广播事件叠加 0–10 ms 随机延迟（防碰撞）。
 - ADV_IND（可连接）最小 20 ms；不可连接广播 5.x 起也允许到 20 ms（4.x 曾限制 100 ms）。
 
 | 广播间隔 | 被发现速度 | 平均电流（数量级示意） |
 |---|---|---|
 | 20 ms | 毫秒级扫到 | 数十~数百 µA |
-| 100 ms | ~0.1 s | 十 µA 级 |
+| 100 ms | ≈0.1 s | 十 µA 级 |
 | 1 s | 秒级 | 个位数 µA |
 | 10 s | 十秒级 | 亚 µA |
 
-经验法则：待配对期用 20~100 ms，配对成功后停广播；长期 beacon 视场景 1 s+。这就是 BLE 能跑纽扣电池而 USB 外设可以"永远在线"的代价差异。
+经验法则：待配对期用 20–100 ms，配对成功后停广播；长期 beacon 视场景 1 s+。这就是 BLE 能跑纽扣电池而 USB 外设可以"永远在线"的代价差异。
 
 ### 三、扫描
 
 | 参数 | 含义 | 范围 |
 |---|---|---|
-| Scan Interval | 相邻扫描窗口起点间隔 | 2.5 ms ~ 10.24 s |
+| Scan Interval | 相邻扫描窗口起点间隔 | 2.5 ms–10.24 s |
 | Scan Window | 每次连续射频收听时长 | ≤ Scan Interval |
 | 占空比 | Window/Interval | 100%（连续扫描）到个位数 % |
 
@@ -390,7 +390,7 @@ sequenceDiagram
     Note over P,C: 主动扫描（Active）
     P->>C: ADV_IND (ch38)
     C->>P: SCAN_REQ (ScanA+AdvA)
-    P->>C: SCAN_RSP（补 0~31 字节，如完整设备名）
+    P->>C: SCAN_RSP（补 0–31 字节，如完整设备名）
 ```
 
 - **被动扫描**只收 ADV_IND，看不到 SCAN_RSP 内容；**主动扫描**多一次问答，把名片凑成两页。
@@ -481,7 +481,7 @@ sequenceDiagram
 | Latency | 2 B | 从机延迟 |
 | Timeout | 2 B | 监督超时（10 ms 单位） |
 | ChM | 5 B | 初始信道图 |
-| Hop(5b) + SCA(3b) | 1 B | 跳频增量 5~16；Central 睡眠时钟精度 |
+| Hop(5b) + SCA(3b) | 1 B | 跳频增量 5–16；Central 睡眠时钟精度 |
 
 ### 七、连接参数协商
 
@@ -489,11 +489,11 @@ sequenceDiagram
 - 外设主动要：4.1+ 走 `LL_CONNECTION_PARAM_REQ/RSP`（链路层协商）；或 L2CAP 信令信道 0x0005 的 CONNECTION_PARAM_UPDATE（只能 Peripheral→Central）。
 - 合法性约束：`SupervisionTimeout > 2 × (1 + Latency) × Interval`（同时各自满足规范范围），否则链路可能被误判断开。
 
-**功耗计算示例**：Interval = 1 s，Latency = 4 → 外设最多每 `1 s × (4+1) = 5 s` 醒一次；若每次唤醒射频活动 3 mA × 3 ms，平均电流 ≈ 3 mA × 3 ms / 5 s = **1.8 µA**（未计广播），CR2032（~220 mAh）理论上可用十年级——参数每放宽 10 倍间隔，平均电流近似降 10 倍。
+**功耗计算示例**：Interval = 1 s，Latency = 4 → 外设最多每 `1 s × (4+1) = 5 s` 醒一次；若每次唤醒射频活动 3 mA × 3 ms，平均电流 ≈ 3 mA × 3 ms / 5 s = **1.8 µA**（未计广播），CR2032（≈220 mAh）理论上可用十年级——参数每放宽 10 倍间隔，平均电流近似降 10 倍。
 
 ### 八、多连接拓扑
 
-Central 可同时维持多连接（Nordic SoC 常见 8~20 条），调度器把各连接事件在时间轴上**交错**排布；连接间隔小、连接数多时事件拥挤，吞吐与实时性互相挤压——这也是 2.4G 私有 dongle 在游戏键鼠场景仍占优的原因之一（一条独占链路，回报率可做到 1 kHz/8 kHz）。
+Central 可同时维持多连接（Nordic SoC 常见 8–20 条），调度器把各连接事件在时间轴上**交错**排布；连接间隔小、连接数多时事件拥挤，吞吐与实时性互相挤压——这也是 2.4G 私有 dongle 在游戏键鼠场景仍占优的原因之一（一条独占链路，回报率可做到 1 kHz/8 kHz）。
 
 ### 九、广播配置伪代码（nRF / ESP32 风格）
 
@@ -533,7 +533,7 @@ on_connection(ble_conn_params_set(INTERVAL_45MS, LATENCY_2, TIMEOUT_4S));
 
 | 元素 | 大小 | 说明 |
 |---|---|---|
-| Handle | 2 B（0x0001~0xFFFF） | 表内索引，服务器内唯一、递增排列 |
+| Handle | 2 B（0x0001–0xFFFF） | 表内索引，服务器内唯一、递增排列 |
 | Type | UUID 16 bit 或 128 bit | 属性类型；16-bit UUID 由 SIG 分配，128-bit 厂商自定义 |
 | Value | ≤ MTU-1 | 任意字节 |
 | Permissions | — | 访问权限：可读/可写/加密后可读/认证后可读等（与本表元数据无关，不占用空口字节） |
@@ -638,11 +638,11 @@ CCCD（Client Characteristic Configuration Descriptor，UUID **0x2902**）：2 �
 | 0x1800 | GAP 服务 | Device Name 0x2A00、Appearance 0x2A01、PPCP 0x2A04 |
 | 0x1801 | GATT 服务 | **Service Changed 0x2A05**、Database Hash 0x2B2A（5.1） |
 | 0x180A | Device Information | Manufacturer 0x2A29、Model 0x2A24、Firmware Rev 0x2A26、**PnP ID 0x2A50** |
-| 0x180F | Battery Service | Battery Level 0x2A19（0~100%，Notify） |
+| 0x180F | Battery Service | Battery Level 0x2A19（0–100%，Notify） |
 | 0x1812 | HID 服务 | HOGP 核心，见 [07-HOGP-HIDoverGATT](60-usb-wireless-intersection.md) |
 | 0x1813 | Scan Parameters | Scan Interval Window 0x2A10（客户端建议扫描节奏） |
 
-> **全量编号**：本节为速查（高频 6 服务）；完整标准 UUID 表（声明 0x28xx / 服务 0x18xx / 特征 0x2Axx~0x2Bxx / 描述符 0x29xx，SIG 官方 Assigned Numbers 数据机生成 615 项）见 [16-标准UUID全表](63-ble-uuid.md)。字段结构与语义以缓存规范 GATT_Specification_Supplement.pdf（2026-02-05 版）为准——注意现行 GSS 正文已不含 UUID 编号，编号以 Assigned Numbers 为单一事实源。
+> **全量编号**：本节为速查（高频 6 服务）；完整标准 UUID 表（声明 0x28xx / 服务 0x18xx / 特征 0x2Axx–0x2Bxx / 描述符 0x29xx，SIG 官方 Assigned Numbers 数据机生成 615 项）见 [16-标准UUID全表](63-ble-uuid.md)。字段结构与语义以缓存规范 GATT_Specification_Supplement.pdf（2026-02-05 版）为准——注意现行 GSS 正文已不含 UUID 编号，编号以 Assigned Numbers 为单一事实源。
 
 ### 五、服务发现完整流程（抓包级）
 
@@ -777,7 +777,7 @@ GAP 用**过滤接受表（Filter Accept List，旧称白名单 White List）**�
 | 外设主动更新 | L2CAP 信令 `CONNECTION_PARAM_UPDATE`（仅 Peripheral→Central）或链路层 LLCP `LL_CONNECTION_PARAM_REQ/RSP`（双方协商） |
 | 合法性约束 | `SupervisionTimeout > 2 × (1 + Latency) × Interval`，且 Interval ∈ [7.5 ms, 4 s]、Timeout ∈ [100 ms, 32 s] |
 
-手机（Central）常在连接初期用激进参数（7.5~30 ms）快速交换数据，随后按省电需求放宽——主机侧策略不同，同一外设的续航可差数倍。
+手机（Central）常在连接初期用激进参数（7.5–30 ms）快速交换数据，随后按省电需求放宽——主机侧策略不同，同一外设的续航可差数倍。
 
 ### 四、设备名称与外观
 
@@ -850,7 +850,7 @@ flowchart LR
 | 1 | 1 | IO Capability | 见 1.2 表 |
 | 2 | 1 | OOB data flag | 0x00 无 / 0x01 有（NFC 等，4.x；5.x 扩展） |
 | 3 | 1 | AuthReq | 见下 |
-| 4 | 1 | MaxEncKeySize | 7~16 字节 |
+| 4 | 1 | MaxEncKeySize | 7–16 字节 |
 | 5 | 1 | Initiator Key Distribution | 位图（加密后发起方想收的密钥） |
 | 6 | 1 | Responder Key Distribution | 位图（加密后响应方想收的密钥） |
 
@@ -985,7 +985,7 @@ GATT 属性权限据此拦人：权限不足时 ATT 回 `Insufficient Authentica
 | 峰值速率 | 1 / 2 / 3 Mbps（EDR） | 1 / 2 Mbps；Coded 125k/500k；实用吞吐更低 |
 | 拓扑 | Piconet：1 主 7 活跃从机，可组 Scatternet | 星型多连接（Central 带多个 Peripheral），数量由芯片调度器定 |
 | 连接建立 | inquiry 扫描（典型 10.24 s）+ page 呼叫，秒级~十秒级 | 广播 + CONNECT_IND，毫秒级 |
-| 时间模型 | 持续收发的时隙轮询 | 连接事件 + 深睡（Interval 7.5 ms~4 s + Latency） |
+| 时间模型 | 持续收发的时隙轮询 | 连接事件 + 深睡（Interval 7.5 ms–4 s + Latency） |
 | 功耗 | mW 级持续，不适合纽扣电池 | µA 级平均，纽扣电池数年 |
 | 配对/安全 | PIN（ legacy）→ SSP（Secure Simple Pairing，ECDH P-256） | SMP：Legacy Pairing → LE Secure Connections（同为 ECDH P-256） |
 | 数据模型 | RFCOMM 串口流 / L2CAP 信道 / SDP 服务发现 | ATT 属性表 + GATT 服务/特征 |
@@ -1074,7 +1074,7 @@ BLE 的安全模型是向经典蓝牙 SSP"抄作业"后按低功耗重写的，�
 | 编码 | 所属 | 典型码率 | 评语 |
 |---|---|---|---|
 | SBC | A2DP 强制 | 328 kbps（高音质档） | 兼容性之王，效率一般 |
-| AAC/aptX/LDAC | A2DP 可选扩展 | 256~990 kbps | 厂商授权与专利生态 |
+| AAC/aptX/LDAC | A2DP 可选扩展 | 256–990 kbps | 厂商授权与专利生态 |
 | LC3 | LE Audio 强制 | 160 kbps 起（48 kHz） | 同音质更省电；广播音频唯一标准 |
 
 经典蓝牙 HID 逐渐退出 BLE HOGP 的原因小结：连接建立慢（秒级 vs 毫秒级）、功耗高一个数量级、需要 page/inquiry 全套流程、双模芯片中 BR/EDR 射频成本高——对"纽扣电池遥控器、便携键盘"这类新设计已无理由再选经典 HID。
@@ -1087,7 +1087,7 @@ BLE 的安全模型是向经典蓝牙 SSP"抄作业"后按低功耗重写的，�
 |---|---|
 | 与手机/电脑低功耗交换小数据、传感器、穿戴 | BLE |
 | 键鼠等 HID，要跨平台连手机 | BLE（HOGP） |
-| 键鼠等 HID，只要连 PC 且要 1k~8k Hz 回报率 | 2.4G 私有 dongle（见 [../00-无线概览与USB交汇](60-usb-wireless-intersection.md)） |
+| 键鼠等 HID，只要连 PC 且要 1k–8k Hz 回报率 | 2.4G 私有 dongle（见 [../00-无线概览与USB交汇](60-usb-wireless-intersection.md)） |
 | 立体声音乐、通话，需最大兼容性 | 经典蓝牙（A2DP+HFP），可加 LE Audio 双栈 |
 | 虚拟串口连老仪器/产测工具 | 经典 SPP（BLE 没有标准等价物） |
 | 一对多广播音频（公共空间） | LE Audio Auracast（经典蓝牙无此能力） |

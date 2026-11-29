@@ -72,7 +72,7 @@ mindmap
 
 ### 2.2 长 Item（Long Item）
 
-前缀固定 `0xFE`（bTag=0xF, bType=11, bSize=10），随后 1 字节说明：高半字节 `bLongItemTag`、低半字节 `bDataSize`，其后跟 0~255 字节数据。长 Item 是规范预留的扩展通道，HID 1.11 未定义任何具体长 Item，实际描述符中不应出现。
+前缀固定 `0xFE`（bTag=0xF, bType=11, bSize=10），随后 1 字节说明：高半字节 `bLongItemTag`、低半字节 `bDataSize`，其后跟 0–255 字节数据。长 Item 是规范预留的扩展通道，HID 1.11 未定义任何具体长 Item，实际描述符中不应出现。
 
 ## 3. 三类 Item 总表
 
@@ -96,7 +96,7 @@ Input/Output/Feature 的 1 字节数据是**位图标志**：
 | bit3 | No Wrap | Wrap | 数值回绕 |
 | bit4 | Linear | Non Linear | 物理映射是否线性 |
 | bit5 | Preferred State | No Preferred State | 是否有默认回落状态 |
-| bit6 | No Null Position | Null State | Null State=存在"无意义"取值（如帽开关 8~15） |
+| bit6 | No Null Position | Null State | Null State=存在"无意义"取值（如帽开关 8–15） |
 | bit7 | Non Volatile | Volatile | 仅 Output/Feature 有意义：主机是否可主动改写 |
 | bit8 | Bit Field | Buffered Bytes | 按位打包 vs 按字节缓冲 |
 
@@ -114,7 +114,7 @@ Input/Output/Feature 的 1 字节数据是**位图标志**：
 | Unit Exponent | 0x5 | `55 <e>` | 物理单位指数 |
 | Unit | 0x6 | `65 <u>` | 物理单位编码 |
 | Report Size | 0x7 | `75 <n>` | 每个字段的位数 |
-| Report ID | 0x8 | `85 <id>` | 为随后的报告定义 1~255 的编号 |
+| Report ID | 0x8 | `85 <id>` | 为随后的报告定义 1–255 的编号 |
 | Report Count | 0x9 | `95 <n>` | 相同 Size 字段的个数 |
 | Push | 0xA | `A4`（无数据） | 压栈保存全部 Global 状态 |
 | Pop | 0xB | `B4`（无数据） | 出栈恢复 |
@@ -181,7 +181,7 @@ Local 标签: { Usage, Usage Min/Max 累积列表 }
 
 ## 6. Report ID 规则
 
-- `85 <id>` 给"随后定义的报告"赋予 1~255 的编号；**Report ID 0 不可用**（0 表示"无 Report ID"的保留语义）。
+- `85 <id>` 给"随后定义的报告"赋予 1–255 的编号；**Report ID 0 不可用**（0 表示"无 Report ID"的保留语义）。
 - 使用 Report ID 后，**该报告在线上传输时第一个字节恒为 Report ID**，数据紧随其后；主机按 ID 分发到不同解析分支。
 - 同一接口内 Input/Output/Feature **共用同一套 ID 编号空间**，每个 ID 唯一。
 - 一旦接口中任何报告使用了 Report ID，则**所有报告都必须带 ID**（不存在"部分带"的混合状态）。
@@ -233,7 +233,7 @@ C0           End Collection                    ; 顶层集合结束
 |---|---|---|---|---|---|---|---|---|
 | 0 | 右GUI | 右Alt | 右Shift | 右Ctrl | 左GUI | 左Alt | 左Shift | 左Ctrl |
 | 1 | 保留（恒 0） | | | | | | | |
-| 2~7 | 键码数组（0=无按键，值域 0x00~0x65） | | | | | | | |
+| 2–7 | 键码数组（0=无按键，值域 0x00–0x65） | | | | | | | |
 
 ## 相关节点
 

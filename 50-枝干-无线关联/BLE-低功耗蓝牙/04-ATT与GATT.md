@@ -17,7 +17,7 @@ doc-path: 50-枝干-无线关联/BLE-低功耗蓝牙/04-ATT与GATT.md
 
 | 元素 | 大小 | 说明 |
 |---|---|---|
-| Handle | 2 B（0x0001~0xFFFF） | 表内索引，服务器内唯一、递增排列 |
+| Handle | 2 B（0x0001–0xFFFF） | 表内索引，服务器内唯一、递增排列 |
 | Type | UUID 16 bit 或 128 bit | 属性类型；16-bit UUID 由 SIG 分配，128-bit 厂商自定义 |
 | Value | ≤ MTU-1 | 任意字节 |
 | Permissions | — | 访问权限：可读/可写/加密后可读/认证后可读等（与本表元数据无关，不占用空口字节） |
@@ -124,11 +124,11 @@ CCCD（Client Characteristic Configuration Descriptor，UUID **0x2902**）：2 �
 | 0x1800 | GAP 服务 | Device Name 0x2A00、Appearance 0x2A01、PPCP 0x2A04 |
 | 0x1801 | GATT 服务 | **Service Changed 0x2A05**、Database Hash 0x2B2A（5.1） |
 | 0x180A | Device Information | Manufacturer 0x2A29、Model 0x2A24、Firmware Rev 0x2A26、**PnP ID 0x2A50** |
-| 0x180F | Battery Service | Battery Level 0x2A19（0~100%，Notify） |
+| 0x180F | Battery Service | Battery Level 0x2A19（0–100%，Notify） |
 | 0x1812 | HID 服务 | HOGP 核心，见 [07-HOGP-HIDoverGATT](07-HOGP-HIDoverGATT.md) |
 | 0x1813 | Scan Parameters | Scan Interval Window 0x2A10（客户端建议扫描节奏） |
 
-> **全量编号**：本节为速查（高频 6 服务）；完整标准 UUID 表（声明 0x28xx / 服务 0x18xx / 特征 0x2Axx~0x2Bxx / 描述符 0x29xx，SIG 官方 Assigned Numbers 数据机生成 615 项）见 [16-标准UUID全表](16-标准UUID全表.md)。字段结构与语义以缓存规范 GATT_Specification_Supplement.pdf（2026-02-05 版）为准——注意现行 GSS 正文已不含 UUID 编号，编号以 Assigned Numbers 为单一事实源。
+> **全量编号**：本节为速查（高频 6 服务）；完整标准 UUID 表（声明 0x28xx / 服务 0x18xx / 特征 0x2Axx–0x2Bxx / 描述符 0x29xx，SIG 官方 Assigned Numbers 数据机生成 615 项）见 [16-标准UUID全表](16-标准UUID全表.md)。字段结构与语义以缓存规范 GATT_Specification_Supplement.pdf（2026-02-05 版）为准——注意现行 GSS 正文已不含 UUID 编号，编号以 Assigned Numbers 为单一事实源。
 
 ## 五、服务发现完整流程（抓包级）
 

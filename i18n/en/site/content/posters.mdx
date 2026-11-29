@@ -1,0 +1,31 @@
+---
+title: USB Overall Architecture Diagram (Posters and Wallpapers)
+description: "See all of USB in one diagram: A4 / A3 / A2 / A1 posters increase information granularity with the paper size, plus phone and desktop high-resolution wallpapers (light / dark). SVG is the master format, and a printable PDF can be downloaded."
+topic: guide
+tableOfContents: false
+---
+import PosterGallery from '../../components/PosterGallery.astro';
+
+One diagram puts the trunk of USB together: the layered model of host and device, the physical topology, the speed evolution, Type-C and power, transfers and packets, descriptors and enumeration, device classes, and the driver stack of each platform. The larger the paper, the finer the content. A4 is the overview, and A1 goes down to fields and timing. Every fact on the diagram comes from an article in this knowledge base (the § at the bottom of a card marks the source), and the article in turn traces back to a USB-IF / Bluetooth SIG official specification.
+
+<PosterGallery />
+
+## What each size contains
+
+| Size | Granularity | Added on top of the previous size |
+|---|---|---|
+| A4 | L1 overview | Layered model (function layer / device layer / bus-interface layer), layered star topology, speeds and versions, Type-C, USB PD power range, the four transfers, device classes, host software stack |
+| A3 | L2 protocol elements | Packets and transactions, device states and the enumeration main path, descriptor hierarchy, USB 3.x SuperSpeed, USB4 tunneling, the PD explicit contract and BC 1.2, the device-side firmware stack, user-space frameworks, encodings |
+| A2 | L3 formats and software stacks | Token / Data packet fields, the PD message header, LTSSM, the 11 standard requests, HID / MSC / UVC / UAC / CDC class structure, the three major driver stacks of Windows / Linux / macOS, power management, frames and bInterval |
+| A1 | L4 engineering detail | Rp / Rd resistor table and CC timing, PD timers and counters, the full maximum-packet-size table, PID encoding and CRC polynomials, Setup packet fields, SuperSpeed link-layer packets, the BLE protocol stack and the HOGP bridge, tools and debug layers, enumeration-failure quick reference |
+
+## Printing advice
+
+- **Home / office printing**: use the PDF without bleed, and choose “actual size (100%)” when printing. A4 and A3 keep a 10 mm safety margin on all sides.
+- **Print shop / press**: use the PDF “with 3 mm bleed”. The finished size does not change, and the background extends past the cut line.
+- Smallest type size: A4 about 7 pt, A3 about 6 pt, A2 about 7 pt, A1 about 9 pt. The font is a subset of Noto Sans CJK SC (SIL OFL 1.1 license), embedded in both the PDF and the SVG.
+- Text in the SVG is real text that can be selected and searched. When a converted-to-curves edition is needed, generate it with `build.sh --extra` in the repository’s `posters/` directory.
+
+## Generate it yourself
+
+The source is in the repository’s `posters/` directory. `usb-architecture.yaml` is the only data model; every card, every block, and every entry carries an `lvl` tag (1–4). `gen.py` picks the column count and type size for the target size, then lays out and writes SVG. `build.sh` then exports PDF (headless Chrome), PNG wallpapers, and the site preview images from that same SVG. To change the content, edit only the YAML, and every size stays consistent automatically.

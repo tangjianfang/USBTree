@@ -22,7 +22,7 @@ export const collections = {
         labs: z.array(link).default([]),
         concepts: z.array(link).default([]),    // 实验室页 → 概念页
         tbv: z.number().default(0),             // 待核实计数
-        tbvAnchor: z.boolean().default(false),  // 是否有「待确认项」章节
+        tbvAnchor: z.string().optional(),  // 「待确认项 / to be verified」章节的标题锚点
         verified: z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.string()).optional(),        // tech-doc「最后核对」
         docType: z.string().optional(),
         wide: z.boolean().default(false),

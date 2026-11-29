@@ -221,7 +221,7 @@ DP 专用字段（同在 32 字节头内）：
 | 字段 | 宽度 | 取值/含义 |
 |---|---|---|
 | Data Length | — | Data Payload 有效字节数指示（编码粒度与位宽见规范原文；DP 载荷最大 1024 B） |
-| Sequence Number | 5 bit | 取值 0~31，DP 的序号，供 TP ACK 应答与重传判定 |
+| Sequence Number | 5 bit | 取值 0–31，DP 的序号，供 TP ACK 应答与重传判定 |
 | Retry Bit | 1 bit | 重发位置 1：接收方已收过同序号 DP 时静默丢弃并补 ACK，作用类似 2.0 的 DATA0/DATA1 触发位 |
 
 > 字段在 4 个 DW 间的精确排布（含跨 DW 拆分与保留位）见规范原文第 8 章；抓包分析时建议直接依赖分析仪解码而非手工按位拼头。
@@ -277,7 +277,7 @@ sequenceDiagram
 - 头部 CRC-16 失败的 TP/DP 同样按未收到处理。
 
 **链路层 Replay（Gen2 新增）**：
-- Gen2 (128b/132b) 要求更高吞吐、更少停顿，链路层把已发送的包缓存在 **Replay Buffer**，以 **LGOOD_n / LBAD_n** 有序集做批量确认：n 为 4 bit 链路序号（0~15）；收到 LBAD_n → 发送方从检查点把缓存包**整体重放**，链路层错误不再逐包上抛协议层；
+- Gen2 (128b/132b) 要求更高吞吐、更少停顿，链路层把已发送的包缓存在 **Replay Buffer**，以 **LGOOD_n / LBAD_n** 有序集做批量确认：n 为 4 bit 链路序号（0–15）；收到 LBAD_n → 发送方从检查点把缓存包**整体重放**，链路层错误不再逐包上抛协议层；
 - Gen1 则依赖上述协议层逐包重传。两代的目标 BER 均为 10⁻¹²，Gen2 用 Replay 把错误恢复从"微秒级往返"压缩到链路内消化。
 
 ### 6. 有序集 (Ordered Sets) 总表
@@ -429,7 +429,7 @@ stateDiagram-v2
 
 CRC 实现（§7.2.1.1.2）：CRC-16 多项式 **100Bh**、初值 FFFFh、余数取反、接收端恒定残差 **F6AAh**——与 USB 2.0 的 CRC-16 不同。CRC-5（LCW 用）多项式 00101b、初值 11111b、残差 01100b。
 
-### 2. 16 字节逐字段排布（DW0~DW3）
+### 2. 16 字节逐字段排布（DW0–DW3）
 
 以 TP 为例（USB 3.2 spec 图 8-2、表 8-13；位序以规范表为准）：
 
@@ -437,7 +437,7 @@ CRC 实现（§7.2.1.1.2）：CRC-16 多项式 **100Bh**、初值 FFFFh、余数
 |---|---|---|---|
 | 0 | 4:0 | Type | 表 8-1，5 bit，见 §3 |
 | 0 | 24:5 | Route String / Reserved（20 b） | 下行包由 hub 路由；设备上行时置 0（§8.9：每级 hub 4 位端口号，Hub Depth×4 为偏移） |
-| 0 | 31:25 | Device Address（7 b） | 1~127，0 为默认地址（§8.8） |
+| 0 | 31:25 | Device Address（7 b） | 1–127，0 为默认地址（§8.8） |
 | 1 | 3:0 | SubType | TP 子类型，见 §3 |
 | 1 | 5:4 | Rsvd | 0 |
 | 1 | 6 | rty（仅 ACK） | 重发数据包请求 |
@@ -460,12 +460,12 @@ Link Control Word（§7.2.1.1.3、表 8-2，偏移记作 3:bit）：
 
 | 位段（SS） | 位段（SSP） | 字段 | 说明 |
 |---|---|---|---|
-| 3:16~3:18 | 3:16~3:19 | Header Sequence Number | 0~7（SS）/0~15（SSP） |
-| 3:19~3:21 | 3:20~3:21 | Reserved | 0 |
-| 3:22~3:24 | 3:22~3:24 | Hub Depth | 仅 Deferred 包有效，0~4 |
+| 3:16–3:18 | 3:16–3:19 | Header Sequence Number | 0–7（SS）/0–15（SSP） |
+| 3:19–3:21 | 3:20–3:21 | Reserved | 0 |
+| 3:22–3:24 | 3:22–3:24 | Hub Depth | 仅 Deferred 包有效，0–4 |
 | 3:25 | 3:25 | DL（Delayed） | 包被延迟/重发，一路置位不清除 |
 | 3:26 | 3:26 | DF（Deferred） | 仅 hub 可置：目标下行口在 U1/U2 |
-| 3:27~3:31 | 3:27~3:31 | CRC-5 | 保护前 11 位 |
+| 3:27–3:31 | 3:27–3:31 | CRC-5 | 保护前 11 位 |
 
 ### 3. Type 字段与 TP 子类型全表
 
@@ -494,7 +494,7 @@ TP SubType（表 8-12，4 bit）：
 | 0110b | DEV_NOTIFICATION | 设备通知：Function Wake、LTM（延迟容忍消息）、Bus Interval Adjustment、Sublink Speed（§8.5.6） |
 | 0111b | PING | 主机探测链路/设备在场（§8.5.7） |
 | 1000b | PING_RESPONSE | 对 PING 的应答（§8.5.8） |
-| 1001b~1111b | Reserved | — |
+| 1001b–1111b | Reserved | — |
 
 ### 4. LMP 子类型表与端口配置流
 
@@ -510,9 +510,9 @@ LMP SubType（表 8-3，4 bit，偏移 0:5）：
 | 0101b | Port Configuration | 端口配置（速度/通道协商的结果下发，§8.4.6） |
 | 0110b | Port Configuration Response | 配置应答（§8.4.7） |
 | 0111b | Precision Time Management | PTM/LDM（链路延迟测量）相关（§8.4.8） |
-| 1000b~1111b | Reserved | — |
+| 1000b–1111b | Reserved | — |
 
-**进入 U0 的握手次序**（§7.2.4.2.1 前置条件 4、§8.4.5~8.4.7）：
+**进入 U0 的握手次序**（§7.2.4.2.1 前置条件 4、§8.4.5–8.4.7）：
 
 ```mermaid
 flowchart LR
@@ -578,15 +578,15 @@ Gen 2 的控制块全集（§6.3.2.2）：**TS1、TS2、TSEQ、SYNC、SKP、SDS*
 
 | Class:Type | 命令 | 语义（表 7-5） |
 |---|---|---|
-| 00 | LGOOD_n（n=序号） | 确认收到对应序号的 Header Packet（SS：n=0~7；SSP：0~15） |
-| 00 | LCRD_x / LCRD1_x / LCRD2_x | Rx Header Buffer 信用（x=A~G；Type1/Type2 两类流量各一组） |
+| 00 | LGOOD_n（n=序号） | 确认收到对应序号的 Header Packet（SS：n=0–7；SSP：0–15） |
+| 00 | LCRD_x / LCRD1_x / LCRD2_x | Rx Header Buffer 信用（x=A–G；Type1/Type2 两类流量各一组） |
 | 00 | LBAD | 收到坏序号 HP，要求重发 |
 | 00 | LRTY | 请求对端重发（重发 HP 不改 CRC-16） |
 | 01 | LGO_U1 / LGO_U2 / LGO_U3 | 请求进入低功耗链路态 |
 | 01 | LAU / LXU / LPMA | 接受/拒绝低功耗请求 / 电源管理确认 |
 | 10 | LUP / LDN | 端口在 U0 在场宣告（up/down） |
 
-Gen 2x2 每类信用从 A~D 扩到 **A~G**（多 3 个，§7.2.2.2）。流量分类：Type 1 = 周期 DP、TP、ITP、LMP；Type 2 = 异步 DP。
+Gen 2x2 每类信用从 A–D 扩到 **A–G**（多 3 个，§7.2.2.2）。流量分类：Type 1 = 周期 DP、TP、ITP、LMP；Type 2 = 异步 DP。
 
 ### 8. 信用管理与 Replay 重传定时
 
@@ -603,7 +603,7 @@ Gen 2x2 每类信用从 A~D 扩到 **A~G**（多 3 个，§7.2.2.2）。流量�
 | PM_LC_TIMER / PM_ENTRY_TIMER | 4/8 µs、8/16 µs（x1/x2） | 低功耗入口 |
 | Ux_EXIT_TIMER / U1_MIN_RESIDENCY_TIMER | 6,000 µs / 3 µs | 低功耗出口/驻留 |
 
-定时器容差 0~+50%（§7.5）。完整 LTSSM 状态超时表见 [../90-附录/03-时序参数全表.md](90-quick-reference.md)。
+定时器容差 0–+50%（§7.5）。完整 LTSSM 状态超时表见 [../90-附录/03-时序参数全表.md](90-quick-reference.md)。
 
 ### 9. DFP / UFP 传输方向术语
 

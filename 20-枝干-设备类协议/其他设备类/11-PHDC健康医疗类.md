@@ -69,9 +69,9 @@ flowchart TB
 | High.Best | < 2 s | Best | 配置/查询 | 批量 |
 | VeryHigh.Best | < 20 s | Best | 存储转发的大块历史数据 | 批量 |
 
-原始数据率范围约 50 bit/s ~ 1.2 Mbit/s、模拟采样周期 1~50 ms（Table 4）——所以 USB 批量/中断完全够用，不需要等时传输。
+原始数据率范围约 50 bit/s ≈ 1.2 Mbit/s、模拟采样周期 1–50 ms（Table 4）——所以 USB 批量/中断完全够用，不需要等时传输。
 
-## 4. 描述符链（核实自规范 §5.2、§8 Table 15~17）
+## 4. 描述符链（核实自规范 §5.2、§8 Table 15–17）
 
 类专属描述符类型码：**CLASSFUNCTION=0x20、QOS=0x21、METADATA=0x22**。
 
@@ -79,7 +79,7 @@ flowchart TB
 |---|---|---|
 | PHDC Class Function（0x20） | 跟在其所属接口描述符后 | `bPHDCDataCode`：**0x01=PHDC_VENDOR**（厂商自定义格式）、**0x02=PHDC_11073_20601**（ISO/IEEE 11073-20601 优化交换协议）；`bmCapability` bit0 = 是否实现 Meta-Data Message Preamble 特性 |
 | Function Extension（0x20 系） | Class Function 之后、端点之前 | 按数据/消息标准分别定义；11073 场景即下述 11073 PHD Function Extension |
-| PHDC QoS（0x21） | **每个端点描述符之后各跟一个** | `bQoSEncodingVersion`=01h；`bmLatencyReliability` 位图 bit0~bit5 对应上表六仓：批量端点可按支持的组合置多位置 1，**中断端点只能置 bit0**（规范 §5.2.3 + Table 9） |
+| PHDC QoS（0x21） | **每个端点描述符之后各跟一个** | `bQoSEncodingVersion`=01h；`bmLatencyReliability` 位图 bit0–bit5 对应上表六仓：批量端点可按支持的组合置多位置 1，**中断端点只能置 bit0**（规范 §5.2.3 + Table 9） |
 | PHDC Meta-Data（0x22） | 可选，跟在 QoS 描述符后 | 枚举期一次性下发"静态元数据"，内容由厂商定义（规范不规定格式） |
 | 11073 PHD Function Extension | 实现 11073 扩展的设备必备 | `bNumDevSpecs` + `wDevSpecializations[]`（**小端 16 位**设备 specialization 码，取自 ISO/IEEE 11073-10101 术语 MDC_PART_INFRA 的设备 specialization 段；不支持任何 specialization 则填 0）——主机据此识别"这是血压计还是体重秤" |
 

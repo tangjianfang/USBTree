@@ -1,53 +1,74 @@
 ---
 // 工具库索引：服务端渲染全部卡片（无 JS 也能浏览），客户端脚本做搜索与多维筛选，状态同步到 URL 查询串。
 import data from '../generated/tools-hub.json';
+import { LABEL_EN } from '../../scripts/tools-labels-en.mjs';
+import { isEnPath, withLocale } from '../learn/locale';
 const d = data as any;
 const { stats, facets, labels, tools } = d;
-const L = (k: string, v: string) => labels[k]?.[v] ?? v;
+const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
+const href = (url: string) => withLocale(en, url);
+const L = (k: string, v: string) => (en ? (LABEL_EN as any)[k]?.[v] : undefined) ?? labels[k]?.[v] ?? v;
+const ui = en ? {
+  stats: 'Tool catalog', entries: 'Entries', software: 'Software', hardware: 'Hardware', verified: 'Verified',
+  checked: `Last checked: ${stats.verified} · ${stats.pending} to be verified`,
+  search: 'Search tools', placeholder: 'Search name, vendor, protocol, such as PD or HID',
+  category: 'Category', all: 'All', more: 'More filters', moreHint: 'Job · protocol · platform · price · group',
+  ok: 'Verified only', results: 'results', clear: 'Clear filters',
+  tbv: 'To be verified', reserved: 'Reserved', versionTitle: 'Version at last check',
+  empty: 'No tools match.', recommend: 'Recommend one',
+} : {
+  stats: '工具库统计', entries: '工具条目', software: '软件', hardware: '硬件', verified: '已核对',
+  checked: `最近核对：${stats.verified} · ${stats.pending} 条待核实`,
+  search: '搜索工具', placeholder: '搜索名称、厂商、协议，如 PD、HID',
+  category: '分类', all: '全部', more: '更多筛选', moreHint: '用途 · 协议 · 平台 · 价格 · 分组',
+  ok: '只看已核对', results: '个结果', clear: '清除筛选',
+  tbv: '待核实', reserved: '预留位', versionTitle: '核对时的最新版本',
+  empty: '没有符合条件的工具。换个关键词，或者', recommend: '推荐一个',
+};
 const selects = [
-  { k: 'use_cases', label: '用途' },
-  { k: 'protocols', label: '协议' },
-  { k: 'platforms', label: '平台' },
-  { k: 'price', label: '价格' },
-  { k: 'group', label: '分组' },
+  { k: 'use_cases', label: en ? 'Job' : '用途' },
+  { k: 'protocols', label: en ? 'Protocol' : '协议' },
+  { k: 'platforms', label: en ? 'Platform' : '平台' },
+  { k: 'price', label: en ? 'Price' : '价格' },
+  { k: 'group', label: en ? 'Group' : '分组' },
 ];
 ---
 <div class="th-hub" data-tools-hub>
-  <ul class="th-stats" aria-label="工具库统计">
-    <li><b>{stats.total}</b><span>工具条目</span></li>
-    <li><b>{stats.category.sw}</b><span>软件</span></li>
-    <li><b>{stats.category.hw}</b><span>硬件</span></li>
-    <li><b>{stats.total - stats.pending}</b><span>已核对</span></li>
+  <ul class="th-stats" aria-label={ui.stats}>
+    <li><b>{stats.total}</b><span>{ui.entries}</span></li>
+    <li><b>{stats.category.sw}</b><span>{ui.software}</span></li>
+    <li><b>{stats.category.hw}</b><span>{ui.hardware}</span></li>
+    <li><b>{stats.total - stats.pending}</b><span>{ui.verified}</span></li>
   </ul>
-  <p class="th-verified">最近核对：{stats.verified} · {stats.pending} 条待核实</p>
+  <p class="th-verified">{ui.checked}</p>
 
   <div class="th-controls" role="search">
     <label class="th-search">
-      <span class="sr-only">搜索工具</span>
+      <span class="sr-only">{ui.search}</span>
       <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.42 1.4-5.39-5.38A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
-      <input type="search" name="q" placeholder="搜索名称、厂商、协议，如 PD、HID" autocomplete="off" />
+      <input type="search" name="q" placeholder={ui.placeholder} autocomplete="off" />
     </label>
-    <div class="th-row" role="group" aria-label="分类">
-      <button type="button" class="th-f" data-k="category" data-v="" aria-pressed="true">全部</button>
-      {facets.category.map((f: any) => <button type="button" class="th-f" data-k="category" data-v={f.v} aria-pressed="false">{f.label}<small>{f.n}</small></button>)}
+    <div class="th-row" role="group" aria-label={ui.category}>
+      <button type="button" class="th-f" data-k="category" data-v="" aria-pressed="true">{ui.all}</button>
+      {facets.category.map((f: any) => <button type="button" class="th-f" data-k="category" data-v={f.v} aria-pressed="false">{L('category', f.v)}<small>{f.n}</small></button>)}
       <span class="th-sep" aria-hidden="true"></span>
-      {facets.type.map((f: any) => <button type="button" class={`th-f th-ft-${f.v}`} data-k="type" data-v={f.v} aria-pressed="false">{f.label}<small>{f.n}</small></button>)}
+      {facets.type.map((f: any) => <button type="button" class={`th-f th-ft-${f.v}`} data-k="type" data-v={f.v} aria-pressed="false">{L('type', f.v)}<small>{f.n}</small></button>)}
     </div>
     <details class="th-more" data-more>
-    <summary>更多筛选<span>用途 · 协议 · 平台 · 价格 · 分组</span><b data-more-n hidden></b></summary>
+    <summary>{ui.more}<span>{ui.moreHint}</span><b data-more-n hidden></b></summary>
     <div class="th-selects">
       {selects.map((s) => (
         <label><span>{s.label}</span>
           <select data-k={s.k}>
-            <option value="">全部{s.label}</option>
-            {facets[s.k].map((f: any) => <option value={f.v}>{f.label}（{f.n}）</option>)}
+            <option value="">{en ? `All ${s.label.toLowerCase()}` : `全部${s.label}`}</option>
+            {facets[s.k].map((f: any) => <option value={f.v}>{L(s.k, f.v)}（{f.n}）</option>)}
           </select>
         </label>
       ))}
-      <label class="th-check"><input type="checkbox" data-k="ok" /> <span>只看已核对</span></label>
+      <label class="th-check"><input type="checkbox" data-k="ok" /> <span>{ui.ok}</span></label>
     </div>
     </details>
-    <p class="th-count" aria-live="polite"><span data-count>{tools.length}</span> 个结果 <button type="button" class="th-reset" data-reset hidden>清除筛选</button></p>
+    <p class="th-count" aria-live="polite"><span data-count>{tools.length}</span> {ui.results} <button type="button" class="th-reset" data-reset hidden>{ui.clear}</button></p>
   </div>
 
   <ul class="th-grid">
@@ -55,23 +76,23 @@ const selects = [
       <li class="th-card" data-id={t.id} data-category={t.category} data-type={t.type} data-group={t.group} data-price={t.price}
         data-platforms={t.platforms.join(' ')} data-protocols={t.protocols.join(' ')} data-use_cases={t.use_cases.join(' ')} data-ok={t.status === 'ok' ? '1' : '0'}
         data-text={`${t.name} ${t.vendor} ${t.desc} ${t.id} ${t.protocols.map((p: string) => L('protocols', p)).join(' ')}`.toLowerCase()}>
-        <a href={t.url}>
+        <a href={href(t.url)}>
           <span class="th-card-top">
             <span class={`th-b th-t-${t.type}`}>{L('type', t.type)}</span>
             <span class="th-b">{L('category', t.category)}</span>
             {t.lifecycle !== 'active' && <span class="th-b th-life">{L('lifecycle', t.lifecycle)}</span>}
-            {t.status !== 'ok' && <span class="th-b th-tbv" title="有信息待核实">待核实</span>}
+            {t.status !== 'ok' && <span class="th-b th-tbv" title={ui.tbv}>{ui.tbv}</span>}
           </span>
           <span class="th-card-name">{t.name}</span>
           <span class="th-card-vendor">{t.vendor} · {L('group', t.group)}</span>
           <span class="th-card-desc">{t.desc}</span>
           <span class="th-card-chips">{t.protocols.slice(0, 5).map((p: string) => <span>{L('protocols', p)}</span>)}{t.protocols.length > 5 && <span>+{t.protocols.length - 5}</span>}</span>
-          <span class="th-card-foot"><span>{L('price', t.price).replace(/（.*）/, '')}</span>{t.placeholder ? <span class="th-ver">预留位</span> : t.version.startsWith('—') ? <span class="th-ver">{L('lifecycle', t.lifecycle)}</span> : <span class="th-ver" title="核对时的最新版本">{t.version}</span>}</span>
+          <span class="th-card-foot"><span>{L('price', t.price).replace(/（.*）/, '')}</span>{t.placeholder ? <span class="th-ver">{ui.reserved}</span> : t.version.startsWith('—') ? <span class="th-ver">{L('lifecycle', t.lifecycle)}</span> : <span class="th-ver" title={ui.versionTitle}>{t.version}</span>}</span>
         </a>
       </li>
     ))}
   </ul>
-  <p class="th-empty" data-empty hidden>没有符合条件的工具。换个关键词，或者<a href="/tools-hub/submit/">推荐一个</a>。</p>
+  <p class="th-empty" data-empty hidden>{ui.empty}{en ? ' ' : ''}<a href={href('/tools-hub/submit/')}>{ui.recommend}</a>{en ? '.' : '。'}</p>
 </div>
 
 <script>

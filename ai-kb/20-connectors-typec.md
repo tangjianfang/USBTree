@@ -138,7 +138,7 @@ USB 3.0 (SuperSpeed) 在 4 针之外新增 **2 对全双工 SuperSpeed 差分对
 | --- | --- | --- |
 | 定位 | 早期便携设备（MP3、相机） | 手机/平板标准，OTG 2.0 载体 |
 | 高度 | 较高 | 更薄，适配超薄机身 |
-| 寿命 | ~5 000 次 | ~10 000 次 |
+| 寿命 | ≈5 000 次 | ≈10 000 次 |
 | 结构弱点 | 插座焊盘小、受力易脱焊 | 加宽固定脚，受力改善 |
 | 遗留影响 | 基本淘汰 | 存量巨大；其 ID 引脚与 Type-C 的 CC 角色机制一脉相承 |
 
@@ -150,7 +150,7 @@ USB 3.0 (SuperSpeed) 在 4 针之外新增 **2 对全双工 SuperSpeed 差分对
 | --- | --- | --- |
 | USB 1.x/2.0 | 单元负载 (Unit Load) 100 mA，配置后最高 5×100 mA | 500 mA @5 V（2.5 W） |
 | USB 3.0 | 单元负载提升到 150 mA | 900 mA @5 V（4.5 W） |
-| BC 1.2（见同级 03 叶） | SDP/CDP/DCP 端口分类 | 额定电流 CDP 1.5~5.0 A、DCP 0.5~5.0 A（BC 1.2 Table 5-2） |
+| BC 1.2（见同级 03 叶） | SDP/CDP/DCP 端口分类 | 额定电流 CDP 1.5–5.0 A、DCP 0.5–5.0 A（BC 1.2 Table 5-2） |
 | Type-C（Rp 广播） | 默认 / 1.5 A / 3.0 A 三档 | 最高 3 A @5 V（15 W） |
 | USB PD 2.0/3.0 | CC 上 BMC 协商电压电流 | 最高 20 V/5 A = 100 W |
 | USB PD 3.1 | 扩展功率范围 (EPR) | 最高 48 V/5 A = 240 W |
@@ -269,7 +269,7 @@ Type-C 用**上拉/下拉电阻组合**在供电协商发生前完成"谁供电�
 | 双角色端口 | DRP (Dual-Role Port) | 上电后以周期在 DFP/UFP 之间交替尝试，直到对端确定角色；手机/笔记本普遍采用 |
 | 供电线缆 | Powered Cable | 带 E-marker、由 VCONN 供电的线缆芯片，不是数据端点 |
 
-DRP 切换周期与占空比规范给出范围（tDRP 约 50~100 ms 量级，具体见 Type-C 规范），两个 DRP 相连时靠随机抖动避免死锁。
+DRP 切换周期与占空比规范给出范围（tDRP 约 50–100 ms 量级，具体见 Type-C 规范），两个 DRP 相连时靠随机抖动避免死锁。
 
 ### 六、连接状态机概述
 
@@ -288,7 +288,7 @@ stateDiagram-v2
     Attached_SRC --> PoweredCableAttached_SRC: 先见 Ra 后见 Rd（E-marker 线）
 ```
 
-关键去抖参数：tCCDebounce 约 100~200 ms（连接确认），具体见规范。E-marker 线的连接多一个 VCONN 分配子状态。
+关键去抖参数：tCCDebounce 约 100–200 ms（连接确认），具体见规范。E-marker 线的连接多一个 VCONN 分配子状态。
 
 ### 七、电流确定时序
 
@@ -299,7 +299,7 @@ sequenceDiagram
     participant D as Sink（取电方）
     S->>C: CC1/CC2 挂 Rp 上拉
     C->>S: 方向侧 CC 经线缆连通 Rd
-    S->>S: 检测 Rd 分压 → 去抖（~100-200 ms）
+    S->>S: 检测 Rd 分压 → 去抖（≈100-200 ms）
     S->>D: VBUS 上电 5 V
     Note over D: Sink 读 CC 电压反推 Rp 档位<br/>（默认 / 1.5 A / 3.0 A）
     D->>D: 按档位决定可吸取电流
@@ -374,11 +374,11 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 | Rd | Rd | Debug 配件模式（§B，见第十节） | N/A |
 | Ra | Ra | 液体腐蚀缓解模式（§A；即原"音频配件模式"） | N/A |
 
-### 三、Rp / Rd / Ra 终端电阻全表（Table 4-27 ~ 4-31）
+### 三、Rp / Rd / Ra 终端电阻全表（Table 4-27–4-31）
 
 **Table 4-27 Source CC 端接（Rp）**——Rp 档位即"USB Type-C 电流宣告"：
 
-| 宣告档 | 电流源（1.7~5.5 V） | 上拉电阻至 4.75~5.5 V | 上拉电阻至 3.3 V±5% |
+| 宣告档 | 电流源（1.7–5.5 V） | 上拉电阻至 4.75–5.5 V | 上拉电阻至 3.3 V±5% |
 | --- | --- | --- | --- |
 | Default USB Power | 80 µA ±20% | 56 kΩ ±20%（注 1：线缆插头内 56 kΩ±5%） | 36 kΩ ±20% |
 | 1.5 A @ 5 V | 180 µA ±8% | 22 kΩ ±5% | 12 kΩ ±5% |
@@ -396,14 +396,14 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 
 | 参数 | 数值 | 出处 |
 | --- | --- | --- |
-| Ra（有源线缆 VCONN 负载） | **800 Ω ~ 1.2 kΩ** | Table 4-29 |
+| Ra（有源线缆 VCONN 负载） | **800 Ω ≈ 1.2 kΩ** | Table 4-29 |
 | zOPEN（未连接判定） | 对地阻抗 ≥ **126 kΩ**（仅在 vCC-Clamp 以下有效） | Table 4-30 |
 | zSBUTermination（SBU 开路态） | ≥ **950 kΩ** | Table 4-31 |
 | vCC-Clamp（CC 钳位电压） | ≥ **2.9 V** | Table 4-40 |
 
-### 四、CC 电压窗口与阈值（Table 4-35 ~ 4-39）
+### 四、CC 电压窗口与阈值（Table 4-35–4-39）
 
-**Table 4-35 Sink CC 电压（Rd±20%，钳位±20%）**：vRd-connected **0.249 ~ 2.181 V**；断连检测阈值 ≤0.248 V。
+**Table 4-35 Sink CC 电压（Rd±20%，钳位±20%）**：vRd-connected **0.249–2.181 V**；断连检测阈值 ≤0.248 V。
 
 **Table 4-36 Sink CC 电压与电流档解析（Rd±10%）**——vRd-USB 即旧名 vRd-Def（Default 档）：
 
@@ -417,9 +417,9 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 | 1.5↔3.0 档间阈值 | 1.165 | 1.368 |
 | 断连阈值 | — | 0.276 |
 
-**Table 4-37 Source CC 电压（电流源 Rp）**：连接阈值 vCCCur-Rd-USB 0.261~1.32 V、-1.5 0.676~1.32 V、-3.0 0.88~2.181 V；Ra 窗口 vCCCur-Ra 0~0.115/0.233/0.428 V（USB/1.5/3.0）；Rd↔Ra 判定阈值 0.116~0.260 / 0.234~0.675 / 0.429~0.879 V。断连阈值 = 对应连接阈值 + vOffset（示例取 0.25 V）。
+**Table 4-37 Source CC 电压（电流源 Rp）**：连接阈值 vCCCur-Rd-USB 0.261–1.32 V、-1.5 0.676–1.32 V、-3.0 0.88–2.181 V；Ra 窗口 vCCCur-Ra 0–0.115/0.233/0.428 V（USB/1.5/3.0）；Rd↔Ra 判定阈值 0.116–0.260 / 0.234–0.675 / 0.429–0.879 V。断连阈值 = 对应连接阈值 + vOffset（示例取 0.25 V）。
 
-**Table 4-38/4-39 上拉电阻 Rp（@5 V / @3.3 V）**：结构同上，如 @5 V 时 vCCRes-Rd-USB 0.272~1.32 V、vCCRes-Ra-USB 0~0.143 V，判定阈值 0.144~0.271 V；@3.3 V 时 vCCRes-Rd-3.0 上限降至 2.003 V。完整列值见规范 §4.11.3.2.4/4.11.3.2.5。
+**Table 4-38/4-39 上拉电阻 Rp（@5 V / @3.3 V）**：结构同上，如 @5 V 时 vCCRes-Rd-USB 0.272–1.32 V、vCCRes-Ra-USB 0–0.143 V，判定阈值 0.144–0.271 V；@3.3 V 时 vCCRes-Rd-3.0 上限降至 2.003 V。完整列值见规范 §4.11.3.2.4/4.11.3.2.5。
 
 ### 五、去抖与超时定时器全表
 
@@ -428,7 +428,7 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 | 参数 | 最小 | 最大 | 含义 |
 | --- | --- | --- | --- |
 | tCCDebounce | 100 ms | 200 ms | 判定"已连接"的去抖窗 |
->  对抗抽查（evolve #19）：tCCDebounce 100~200 ms 与 Type-C R2.5 原文 Table 4-34 比对一致（注：R2.5 原表列排布经 OCR 提取有错位，本表取跨版本稳定值）。
+>  对抗抽查（evolve #19）：tCCDebounce 100–200 ms 与 Type-C R2.5 原文 Table 4-34 比对一致（注：R2.5 原表列排布经 OCR 提取有错位，本表取跨版本稳定值）。
 
 | tPDDebounce | 10 ms | 20 ms | 判定"已断开"的去抖窗（掩盖 CC 上 PD BMC 通信） |
 | tTryCCDebounce | 10 ms | 20 ms | Try 流程中的再连接判定 |
@@ -469,7 +469,7 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 | tVCONNOFF | 0 ms | 35 ms | 断开或被要求后停供 VCONN |
 | tSinkAdj | tRpValueChange(min) | 60 ms | Sink 调整电流至新宣告档 |
 
-**Table 4-3 VBUS Sink 特性**：tSinkDisconnect ≤40 ms（Attached.SNK→Unattached.SNK）；vSinkDisconnect 窗口 **0.8 V（min）~ 3.67 V（max，5 V 合约）**，PPS ≤5 V 合约为 PPS_APDO_Min_Voltage×0.95；vSinkDisconnectPD=90% vSinkPD_min（>5 V 合约）；VBUS 电容 ≤10 µF。
+**Table 4-3 VBUS Sink 特性**：tSinkDisconnect ≤40 ms（Attached.SNK→Unattached.SNK）；vSinkDisconnect 窗口 **0.8 V（min）≈ 3.67 V（max，5 V 合约）**，PPS ≤5 V 合约为 PPS_APDO_Min_Voltage×0.95；vSinkDisconnectPD=90% vSinkPD_min（>5 V 合约）；VBUS 电容 ≤10 µF。
 
 ### 六、Source 状态机（Figure 4-12 + §4.5.2.2）
 
@@ -495,7 +495,7 @@ stateDiagram-v2
     ER --> Unattached_SRC: tErrorRecovery 到时
 ```
 
-状态要求速览（§4.5.2.2.7~4.5.2.2.11）：
+状态要求速览（§4.5.2.2.7–4.5.2.2.11）：
 
 | 状态 | 进入要求 | 关键迁出条件 |
 | --- | --- | --- |
@@ -540,9 +540,9 @@ stateDiagram-v2
 | Attached.SNK | 入口判定方向；仅对 Rp 所在 CC 保留 Rd；不默认供 VCONN | VBUS<vSinkDisconnect 且非 PR_Swap/硬复位中→Unattached.SNK（≤tSinkDisconnect）；也可监视 CC<vRd-USB 持续 tPDDebounce 判断开；PR_Swap 收 PS_RDY→直接转 Attached.SRC |
 | Powered.Accessory | 源 VCONN 于未用 CC（tVCONNON-PA 内）；作 PD Source/DFP；不驱动 VBUS | SRC.Open→Unattached.SNK；非 VPA/VPD→Try.SNK；Alt Mode 超时（tAMETimeout）→Unsupported.Accessory |
 
-### 八、DRP 与 Try 机制（Figure 4-15 ~ 4-17）
+### 八、DRP 与 Try 机制（Figure 4-15–4-17）
 
-- **简单 DRP（Figure 4-15）**：Unattached.SRC/SNK 间以 tDRP 周期翻转（dcSRC.DRP 占空比 30~70%）；两边各自走 AttachWait→Attached 回路；PR_Swap 完成时 Attached.SRC→Attached.SNK（收到 PS_RDY）或 Attached.SNK→Attached.SRC（Accept 后），保持数据角色与 VCONN 供给方不变。
+- **简单 DRP（Figure 4-15）**：Unattached.SRC/SNK 间以 tDRP 周期翻转（dcSRC.DRP 占空比 30–70%）；两边各自走 AttachWait→Attached 回路；PR_Swap 完成时 Attached.SRC→Attached.SNK（收到 PS_RDY）或 Attached.SNK→Attached.SRC（Accept 后），保持数据角色与 VCONN 供给方不变。
 - **Try.SRC（Figure 4-16，强偏好 Source）**：AttachWait.SNK 本该进 Attached.SNK 时改进 Try.SRC（Rp 双脚）；tTryCCDebounce 内检出单脚 Rd→Attached.SRC，否则 tDRPTry/tTryTimeout→TryWait.SNK（Rd 双脚等 VBUS→Attached.SNK）。
 - **Try.SNK（Figure 4-17，强偏好 Sink）**：AttachWait.SRC 改进 Try.SNK（Rd 双脚）；先等 tDRPTry 再监视；单脚 Rp tTryCCDebounce+VBUS→Attached.SNK，否则 tDRPTryWait 内无 Rp→TryWait.SRC。
 - 两个 DRP 对连结果不定（可能任一方进 AttachWait.SRC/SNK）；Try.SRC/Try.SNK 只能在初始连接使用一次，且同端口同时只启用其一（§4.5.1.4.1）。推荐配置见规范 Table 4-12。
