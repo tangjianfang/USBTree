@@ -1,0 +1,86 @@
+questions:
+  - id: fwb-001
+    q: What is the specified D+ pull-up of a full-speed (FS) USB device?
+    options: ["1.5 kΩ ±5% to 3.3 V", "15 kΩ to ground", "22 Ω in series", "10 kΩ to 5 V"]
+    explain: "A full-speed device connects 1.5 kΩ ±5% from D+ to 3.3 V (USB 2.0 §7.1.5.1). The host discovers the attach from that pull-up. The 15 kΩ pull-downs are on the host or hub port."
+  - id: fwb-002
+    q: What is the tolerance on the full-speed data rate of 12 Mb/s?
+    options: ["±0.25% (2500 ppm)", "±1.5%", "±500 ppm", "±5%"]
+    explain: "FS is ±0.25%, LS is ±1.5%, and HS is ±500 ppm (USB 2.0 §7.1.11). That is why most FS controllers need an accurate 48 MHz clock."
+  - id: fwb-003
+    q: Order the software layers of USB device firmware from the bottom up.
+    items: ["Board support / HAL", "Controller driver", "Device core", "Class driver", "Application"]
+    explain: "Board support / HAL, then the controller driver (DCD), then the device core (chapter 9 standard requests), then the class driver, then the application."
+  - id: fwb-004
+    q: The RP2040 USB controller requires clk_usb to run at 48 MHz.
+    explain: "RP2040 Datasheet §4.1.2.1: \"requires clk_usb to be running at 48 MHz\"."
+  - id: fwb-005
+    q: What does the specification require of a device that receives a SETUP packet?
+    options: ["It must accept it, and must not return NAK or STALL", "It may return NAK when busy", "An unrecognized request returns STALL immediately", "Firmware decides"]
+    explain: "USB 2.0 §8.4.6.4: a function must not return STALL or NAK to SETUP. An unrecognized request is stalled in the data or status stage."
+  - id: fwb-006
+    q: How soon after the request is received must the status stage of SET_ADDRESS complete?
+    options: ["50 ms", "500 ms", "5 s", "10 ms"]
+    explain: "§9.2.6.3: the status stage completes within 50 ms, and then there are 2 ms of SetAddress recovery time."
+  - id: fwb-007
+    q: After the bus reset ends, the specification gives the device ___ ms of reset recovery time (TRSTRCY).
+    explain: "USB 2.0 §9.2.6.2: 10 ms of recovery after reset ends, and after that the device must be able to accept data at any time."
+  - id: fwb-008
+    q: What completion-time ceiling does the specification set for any one control request?
+    options: ["5 seconds", "500 ms", "50 ms", "1 second"]
+    explain: "§9.2.6.1: any request has a ceiling of 5 seconds. A class request that writes flash has to be split into blocks, and NAK is used to stretch the time."
+  - id: fwb-009
+    q: In a control read, the data is shorter than wLength and is an exact multiple of wMaxPacketSize. What should the device do?
+    options: ["Append a zero-length packet (ZLP)", "Return STALL", "Do nothing", "Resend the last packet"]
+    explain: "§8.5.3.2: end the data stage with a short packet. When the length is an exact multiple, append a ZLP, or the host keeps waiting for more data."
+  - id: fwb-010
+    q: On a Synopsys DWC2 controller, in what order does TinyUSB handle SET_ADDRESS?
+    options: ["Write the address field DCFG.DAD first, then send the zero-length status packet", "Send the status packet first, and write the address in the completion callback", "The hardware handles it", "Write the address when the bus reset arrives"]
+    explain: "DWC2 switches to the new address only after the status stage completes, so the address may be written first. On RP2040 and stm32_fsdev the write takes effect immediately, so it must wait until the status stage has completed."
+  - id: fwb-011
+    q: A protocol STALL on EP0 clears itself when the next SETUP arrives.
+    explain: "§8.5.3.4: a protocol stall clears automatically on the next SETUP. EP0 returns to normal, and CLEAR_FEATURE is not required."
+  - id: fwb-012
+    q: Configuration descriptor bMaxPower = 0x32 means what maximum current draw?
+    options: ["100 mA", "50 mA", "32 mA", "500 mA"]
+    explain: "bMaxPower is in units of 2 mA. 0x32 = 50 × 2 mA = 100 mA (USB 2.0 Table 9-10)."
+  - id: fwb-013
+    q: Which values may a full-speed device use for bMaxPacketSize0?
+    options: ["8", "16", "32", "64", "128"]
+    explain: "USB 2.0 §5.5.3: a full-speed EP0 packet size can only be 8, 16, 32, or 64. High speed must be 64, and low speed is 8."
+  - id: fwb-014
+    q: The example Boot keyboard configuration set has wTotalLength = 34. Which descriptors make it up?
+    options: ["Configuration 9 + interface 9 + HID 9 + endpoint 7", "Device 18 + configuration 9 + endpoint 7", "Configuration 9 + interface 9 + endpoint 7 + endpoint 7 + 2", "Configuration 9 + interface 9 + a 16-byte report descriptor"]
+    explain: "34 = 9 + 9 + 9 + 7. The report descriptor is not in the configuration set. GET_DESCRIPTOR(REPORT) reads it on its own."
+  - id: fwb-015
+    q: Which stack is the Espressif ESP-IDF USB device stack based on?
+    options: ["TinyUSB", "USBX", "LUFA", "Zephyr device_next"]
+    explain: "The official documentation says \"built around the TinyUSB stack,\" and the classes match TinyUSB."
+  - id: fwb-016
+    q: Which of these device stacks is LGPL-3.0, so a closed-source product has to watch the license obligations?
+    options: ["libopencm3", "TinyUSB", "Zephyr device_next", "The NXP MCUXpresso SDK USB stack"]
+    explain: "TinyUSB is MIT, Zephyr is Apache-2.0, NXP is BSD-3-Clause, and libopencm3 is LGPL-3.0."
+  - id: fwb-017
+    q: Under the Suspend Current Limit Changes ECN, what is the suspend-current limit?
+    options: ["2.5 mA", "500 µA", "100 mA", "2.5 µA"]
+    explain: "The ECN makes it a single 2.5 mA (ICUSB devices excepted). It no longer distinguishes high and low power, or whether remote wakeup is allowed, and it is averaged over 1 second."
+  - id: fwb-018
+    q: How long must the upstream bus stay continuously idle before the device starts to suspend?
+    options: ["3.0 ms", "10 ms", "1 ms", "20 ms"]
+    explain: "§7.1.7.6: idle for more than 3.0 ms starts suspend, and within 10 ms of going idle the device must be drawing only suspend current."
+  - id: fwb-019
+    q: How big is each block in a UF2 file?
+    options: ["512 bytes", "256 bytes", "476 bytes", "4096 bytes"]
+    explain: "A UF2 file is independent 512-byte blocks. Each block carries a target address. The data area is at most 476 bytes, and 256 bytes is the usual size."
+  - id: fwb-020
+    q: In DFU 1.1, the device disconnects and reconnects by itself after DFU_DETACH. Which bit of bmAttributes says so?
+    options: ["bitWillDetach (bit 3)", "bitCanDnload", "bitManifestationTolerant", "bitCanUpload"]
+    explain: "When bitWillDetach = 1 the device produces the disconnect-connect itself. Otherwise it waits, for up to wDetachTimeout, for the host to issue a bus reset."
+  - id: fwb-021
+    q: "Per the TinyUSB porting guide, the host sends SETUP and the device does not ACK. What is the most likely cause?"
+    options: ["The USB peripheral did not start correctly", "wTotalLength in a descriptor is wrong", "The main loop never calls tud_task()", "An endpoint buffer was not resubmitted"]
+    explain: "The guide says: \"If the host sends a SETUP packet and its not ACKed then your USB peripheral probably isn't started correctly.\" If SETUP is ACKed but no data comes back, then look at interrupt queuing or tud_task()."
+  - id: fwb-022
+    q: "In the Linux log \"device descriptor read/64, error -71\", what does -71 mean?"
+    options: ["EPROTO, a protocol error", "ETIMEDOUT, a timeout", "EPIPE, an endpoint STALL", "ENODEV, the device was removed"]
+    explain: "-71 is EPROTO (CRC, bit stuffing, no handshake, and similar). Check the clock and signal integrity first. -110 is a timeout, and -32 is STALL."

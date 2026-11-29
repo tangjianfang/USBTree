@@ -1,0 +1,138 @@
+questions:
+  - id: host-001
+    q: Which host-controller interface covers every speed (LS/FS/HS/SS/SSP)?
+    options: ["xHCI", "EHCI", "OHCI", "UHCI"]
+    explain: "UHCI and OHCI handle only LS/FS. EHCI handles only HS (FS/LS is handed to a companion controller). xHCI covers every speed."
+  - id: host-002
+    q: How many bytes is an xHCI TRB?
+    options: ["16", "8", "32", "64"]
+    explain: "A TRB (Transfer Request Block) is a fixed 16-byte command or data unit. It is the instruction atom of xHCI."
+  - id: host-003
+    q: Put the software and hardware steps of one xHCI endpoint transfer in order.
+    items: ["Software appends a TRB to that endpoint's Transfer Ring", "Software writes that endpoint's Doorbell", "The controller fetches the TRB and runs the transfer", "The controller writes a transfer-completion event on the Event Ring"]
+    explain: "Software places the order (a TRB plus a Doorbell write), the hardware runs it, and the result comes back on the Event Ring."
+  - id: host-004
+    q: In xHCI, which ring is the one global ring that carries controller-level commands (enable a slot, address a device, configure an endpoint)?
+    options: ["Command Ring", "Transfer Ring", "Event Ring", "Link Ring"]
+    explain: "There is one Transfer Ring per endpoint. The Command Ring is the single global one. The Event Ring is how the controller reports results back to software."
+  - id: host-005
+    q: What is the device node behind Linux user-space libusb?
+    options: ["/dev/bus/usb/<bus>/<dev> (usbfs)", "/dev/hidraw0", "/dev/ttyACM0", "/sys/kernel/debug/usb/usbmon"]
+    explain: "usbfs gives each device a node, and that is libusb's backend. usbmon is the capture interface."
+  - id: host-006
+    q: A CDC composite device with no IAD often fails to bind on Windows (code 10). That is usually a device-firmware problem.
+    explain: "usbccgp.sys splits a composite device by IAD or by interface. A missing IAD is a firmware problem, not an operating-system problem."
+  - id: host-007
+    q: What is the native or commonly used tool for capturing USB on Windows?
+    options: ["USBPcap", "usbmon", "PacketLogger", "XHC20"]
+    explain: "Capture is USBPcap on Windows and usbmon on Linux. macOS has no native capture (XHC20 requires SIP to be off), and Android has none either."
+  - id: win-001
+    q: What is the current mainstream way to reach a custom USB device on Windows?
+    options: ["WinUSB (user mode)", "Write a KMDF kernel driver", "Pretend to be HID", "Use libusb0.sys"]
+    explain: "A custom device goes through WinUSB (user mode). KMDF is for when you actually need something in the kernel. With an MS OS descriptor, the bind can happen with no INF."
+  - id: win-002
+    q: A finished product needs a uniform install and power policy, but throughput is modest. Which driver model do you pick first?
+    options: ["A UMDF 2.x user-mode driver", "A KMDF kernel driver", "WinUSB directly", "WDM"]
+    explain: "UMDF 2.x runs in WUDFHost.exe, and a crash stays out of the kernel. A KMDF crash is a blue screen, and it costs the most to develop."
+  - id: win-003
+    q: Put the full libusb 1.0 life cycle in order.
+    items: ["init", "Enumerate devices and read descriptors", "open", "claim_interface", "transfer", "release", "close", "exit"]
+    explain: "init, then enumerate, then read descriptors, then open, then claim_interface, then transfer, then release, then close, then exit."
+  - id: win-004
+    q: In the native USB 3.0 stack from Windows 8 on, which layer is the controller extension that does not depend on the HCI?
+    options: ["UCX (ucx01000.sys)", "usbccgp.sys", "winusb.sys", "usbport.sys"]
+    explain: "usbxhci.sys + UCX + usbhub3.sys. A vendor controller driver only has to attach to UCX."
+  - id: win-005
+    q: A standard-class device (HID, CDC-ACM, MSC, or UVC) needs a vendor-written driver on Windows.
+    explain: "Before writing a driver, ask whether you can avoid it. Standard classes, and WinUSB devices that carry an MS OS descriptor, need no driver."
+  - id: lnx-001
+    q: What is the basic unit of host-side I/O on Linux?
+    options: ["A URB (USB Request Block)", "An IRP", "A TRB", "An skb"]
+    explain: "A URB is handed to a HCD through usbcore. An IRP is the Windows concept, and a TRB is the unit at the xHCI hardware layer."
+  - id: lnx-002
+    q: What is the default autosuspend delay for a new device on Linux?
+    options: ["2 seconds", "10 seconds", "200 ms", "Never suspend"]
+    explain: "usbcore.autosuspend= defaults to 2 seconds."
+  - id: lnx-003
+    q: USB/IP uses TCP port ____.
+    explain: "The USB/IP server exports the device, and the client imports it over TCP 3240. The device driver runs on the client."
+  - id: lnx-004
+    q: What is the usbmon interface name that captures every bus?
+    options: ["0u", "1u", "all", "usbmon0"]
+    explain: "The debugfs path is /sys/kernel/debug/usb/usbmon/. 0u captures every bus."
+  - id: lnx-005
+    q: How do you enable a ConfigFS gadget?
+    options: ["Write a controller name into UDC under the gadget directory", "modprobe g_ether", "echo 1 > enable", "Reboot the kernel"]
+    explain: "Writing a controller name from /sys/class/udc/* into UDC enables it. Writing an empty string unbinds it."
+  - id: lnx-006
+    q: Raw Gadget (/dev/raw-gadget) is suitable for a production product.
+    explain: "The official statement is that Raw Gadget is for debugging only and must not be used in production. Production uses GadgetFS."
+  - id: lnx-007
+    q: Which kernel module loops host-side requests back to a gadget driver on the same machine?
+    options: ["dummy_hcd", "vhci_hcd", "usbip-host", "xhci_hcd"]
+    explain: "CONFIG_USB_DUMMY_HCD. Module parameters are is_super_speed, is_high_speed (HS by default), and num."
+  - id: fw-001
+    q: What does an STM32 OTG_HS port need in order to run real high speed?
+    options: ["An external ULPI PHY", "The built-in PHY is enough", "An external 12 MHz crystal", "Switch to OTG_FS"]
+    explain: "The PHY built into OTG_HS can only do FS. Real high speed needs an external ULPI PHY (a chip of the USB3300 class, for example)."
+  - id: fw-002
+    q: In the official TinyUSB examples, which file holds every descriptor and the descriptor callbacks?
+    options: ["usb_descriptors.c", "tusb_config.h", "main.c", "tusb.c"]
+    explain: "tusb_config.h trims the stack and sets buffer sizes. usb_descriptors.c holds the descriptors and their callbacks. main.c holds application logic and the class callbacks."
+  - id: fw-003
+    q: What is the ESP-IDF device stack on ESP32-S2/S3 based on?
+    options: ["TinyUSB", "USBX", "LUFA", "libusb"]
+    explain: "ESP32-S2/S3 has a built-in OTG peripheral of Synopsys design, and the ESP-IDF device stack is based on TinyUSB."
+  - id: fw-004
+    q: When the device's 1.5 kΩ pull-up on D+ or D- is connected is usually under firmware control.
+    explain: "For many MCU devices, enabling the USB peripheral is what connects the pull-up. Firmware enables it only after initialization finishes, and only then does the host see a device attach."
+  - id: web-001
+    q: In what environment can a browser device API such as WebUSB or WebHID be used?
+    options: ["A secure context, https:// or http://localhost", "Any http page", "Only inside an extension", "Only inside Electron"]
+    explain: "The interfaces are marked [SecureContext]. They work only under https:// or http://localhost."
+  - id: web-002
+    q: What happens if a page calls navigator.hid.requestDevice() as it loads?
+    options: ["It is rejected with SecurityError (a user gesture is required)", "The picker opens", "It reconnects the previous device automatically", "It returns an empty array"]
+    explain: "requestDevice() requires transient activation. It can be called only from a handler for a click or a similar event."
+  - id: web-003
+    q: Which browsers support WebHID (as of the check recorded in the article)?
+    options: ["Chrome / Edge (Chromium on the desktop)", "Opera", "Firefox", "Safari"]
+    explain: "Firefox's position is negative, and Safari / WebKit oppose it. A web peripheral tool aimed at end users is, in effect, Chromium-only."
+  - id: web-004
+    q: Why can a page not read an ordinary keyboard through WebHID?
+    options: ["The WebHID blocklist blocks top-level collections such as Keyboard on Generic Desktop", "A keyboard is not an HID device", "It needs administrator rights", "A keyboard can only use WebUSB"]
+    explain: "The blocklist covers the whole FIDO page, plus the top-level collections Mouse (0x02), Keyboard (0x06), Keypad (0x07), and System Control (0x80)."
+  - id: web-005
+    q: On the USB bus, what does WebHID sendFeatureReport become?
+    options: ["A SET_REPORT(Feature) class request", "An interrupt OUT transfer", "A bulk OUT transfer", "SET_IDLE"]
+    explain: "Feature reports travel on the control pipe. sendFeatureReport becomes SET_REPORT(Feature), and receiveFeatureReport becomes GET_REPORT(Feature)."
+  - id: web-006
+    q: Web Serial port.open({baudRate}) becomes which CDC request, through the OS serial driver?
+    options: ["SET_LINE_CODING", "SET_CONTROL_LINE_STATE", "SEND_BREAK", "SERIAL_STATE"]
+    explain: "The baud rate and related parameters become SET_LINE_CODING. setSignals({dataTerminalReady}) becomes SET_CONTROL_LINE_STATE."
+  - id: web-007
+    q: WebUSB can access an HID interface directly.
+    explain: "HID is a protected class for WebUSB. The usual WebUSB target is a vendor-class interface, 0xFF."
+  - id: web-008
+    q: Web Bluetooth's GATT blocklist blocks the whole service 0x1812. Why?
+    options: ["So a page cannot become a keylogger (HID Service)", "0x1812 is the Battery Service", "To save power", "0x1812 does not exist"]
+    explain: "0x1812 is the HID Service. 0xFFFD (FIDO) and others are blocked as well."
+  - id: nat-001
+    q: What does the Node.js package node-hid wrap?
+    options: ["hidapi", "libusb", "WinUSB", "IOKit, called directly"]
+    explain: "usb (node-usb) bundles libusb. node-hid bundles hidapi. serialport wraps each platform's serial API."
+  - id: nat-002
+    q: What must a closed-source commercial program watch if it links libusb statically?
+    options: ["libusb is LGPL, so you must provide a way to relink, and dynamic linking is the usual choice", "There is no restriction", "The whole program must be open source", "USB-IF has to be paid"]
+    explain: "Statically linking LGPL libusb requires a way to relink. hidapi can be taken under a BSD license instead, which avoids that."
+  - id: nat-003
+    q: Which of these are on the libusb asynchronous API call chain?
+    options: ["libusb_alloc_transfer", "libusb_submit_transfer", "libusb_handle_events", "libusb_bulk_transfer"]
+    explain: "libusb_bulk_transfer belongs to the synchronous API. The asynchronous chain is alloc, then fill, then submit, then handle_events."
+  - id: nat-004
+    q: For a device configuration channel (changing DPI, for example), what firmware design is recommended?
+    options: ["A separate HID top-level collection on a vendor Usage Page", "A feature report inside the Mouse collection", "A vendor-class 0xFF bulk endpoint", "A CDC serial port"]
+    explain: "Prefer a separate top-level collection on a vendor Usage Page. The host then uses an HID report-level API, and a page can reach it with WebHID too."
+  - id: nat-005
+    q: iOS provides a general USB access API, so any peripheral can be reached the way it can on Android.
+    explain: "iOS has no general USB access API. A peripheral has to go through an Apple program such as MFi."
