@@ -1,0 +1,933 @@
+# English display copy for /en/tools-hub/. The Chinese records in the sibling YAML
+# files stay the source of truth; this file only adds fields the English pages show.
+# A leading underscore keeps check_tools.py and loadTools() from treating it as a catalog.
+# Exact tokens 待核实 / 待补充 are mapped to “to be verified” / “to be filled in” at render time.
+
+usb3cv:
+  license: USB-IF free tool
+  desc: USB-IF's Command Verifier for SuperSpeed and later devices. It runs Chapter 9, hub, HID, UVC, and MSC compliance tests, which certification requires.
+  pros:
+    - Official certification tool
+    - Covers Chapter 9 and several device classes
+  cons:
+    - Needs a dedicated xHCI test stack and replaces the system driver
+    - Windows only
+
+usb20cv:
+  license: USB-IF free tool
+  version: to be verified
+  desc: Command Verifier for USB 2.0 devices. It runs Chapter 9 and class compliance tests at high, full, and low speed.
+  pros:
+    - Official certification tool
+  cons:
+    - Depends on a host stack built for the test
+  verify_notes:
+    - The version could not be confirmed from the official page
+  note: The USB-IF compliance-tools page says USB3CV is also used to test USB 2.0 devices. The latest version of the standalone USB20CV is to be verified.
+
+xhsett:
+  license: USB-IF free tool
+  desc: xHCI high-speed electrical test tool. It puts a device or host into Test Mode so an oscilloscope can capture the eye diagram and the electrical tests.
+  pros:
+    - The mode-control tool electrical testing depends on
+  cons:
+    - Needs a matching oscilloscope and test fixture
+
+mutt:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Hardware design is public
+  desc: Microsoft's USB test-hardware family (SuperMUTT, Type-C ConnEx, and others). Used with the HLK for connect/disconnect, stress, and host-controller driver tests.
+  pros:
+    - Lines up with the HLK and Windows test flow
+    - Can automate connect and disconnect
+  cons:
+    - Aimed mainly at host and system vendors
+    - Limited places to buy it
+
+windows-hlk:
+  version: Ships with the OS / SDK
+  license: Free
+  desc: Windows hardware-compatibility certification framework. USB devices, host controllers, Type-C, and USB4 each have their own tests.
+  pros:
+    - Required for the Windows logo
+  cons:
+    - Heavy to set up; needs a controller and a test machine
+
+keysight-d9020usbc:
+  name: D9020USBC USB 3.2 compliance-test software
+  license: Commercial license
+  desc: Transmitter electrical-compliance software that runs on a Keysight oscilloscope. It configures the USB 3.2 tests from the CTS and writes the report.
+  pros:
+    - Automated from the CTS
+    - The report can go straight into a certification package
+  cons:
+    - Needs a high-end oscilloscope
+    - Expensive
+
+nrf-sniffer:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Free software plus a low-cost development board
+  desc: Flash an nRF52 board or dongle and use it as a BLE over-the-air sniffer. A Wireshark plugin captures advertising and connections.
+  pros:
+    - Very low cost
+    - Advertising and connection parameters are visible on the air
+  cons:
+    - Follows one channel, so connections are easy to lose
+    - An encrypted link needs a known key
+
+beagle-usb12:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Passive analyzer for low-speed and full-speed USB 1.1. An entry-level bus capture for keyboards, mice, HID, and other low-speed peripherals.
+  pros:
+    - Entry-level price
+    - Software on three platforms
+  cons:
+    - No high-speed support
+
+beagle-usb480:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Passive USB 2.0 high-speed analyzer with hardware filtering and live class decode. Common for HID, audio, and mass-storage debugging.
+  pros:
+    - Good value for USB 2.0 bus-level capture
+    - Shows Chirp and speed negotiation
+  cons:
+    - No USB 3.x
+
+beagle-usb5000-v2:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Analyzer that captures USB 3.x at 5 Gbps and USB 2.0 at the same time. The Ultimate edition adds trigger and storage. LTSSM and the link layer are visible.
+  pros:
+    - Captures SuperSpeed and high-speed together
+    - Less expensive than comparable flagship units
+  cons:
+    - Does not cover 10 Gbps or 20 Gbps
+
+lecroy-voyager-m4x:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Flagship analyzer and trainer for USB4, Thunderbolt, USB 3.2, and PD. An Exerciser option injects traffic and runs compliance tests.
+  pros:
+    - Covers USB4 and Thunderbolt
+    - Analysis and injection in one unit; common in certification labs
+  cons:
+    - Very expensive; quote required
+
+lecroy-mercury-t2c:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Portable USB 2.0 and Type-C/PD analyzer. It captures USB 2.0 traffic and PD messages together, which suits charging and dock problems.
+  pros:
+    - USB 2.0 and PD in one view
+    - Small
+  cons:
+    - No SuperSpeed
+
+lecroy-advisor-t3:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Desktop analyzer for USB 3.2, USB 2.0, and PD, with an optional Type-C connector. A middle point between price and features.
+  pros:
+    - Covers USB 3.2 and PD
+    - Same software as Voyager
+  cons:
+    - Above 10 Gbps needs a higher model
+
+ellisys-ex200:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Ellisys USB 2.0 protocol analyzer. Chirp, suspend, and resume are visible, and PD or electrical analysis can be added.
+  pros:
+    - Low-level events are easy to see
+    - Optional power and PD
+  cons:
+    - USB 2.0 only
+
+ellisys-ex350:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Ellisys analyzer for USB 3.x and 2.0 plus Type-C/PD. High-speed data and CC/VBUS are on one screen.
+  pros:
+    - Data and power in one view
+    - Clear displays
+  cons:
+    - Expensive; quote required
+
+cynthion:
+  version: r1.4.0
+  license: Open-source hardware (CERN-OHL-P 2.0 / BSD-3)
+  desc: Open-source USB 2.0 high-speed analysis and research platform (FPGA). Packetry does passive capture; Facedancer and LUNA can emulate a device.
+  pros:
+    - Open hardware at a low price
+    - Capture, emulation, and research in one board
+  cons:
+    - USB 2.0 only
+    - Triggers are simpler than on commercial units
+
+openvizsla:
+  name: OpenVizsla
+  vendor: OpenVizsla project
+  version: hardware_v3.4
+  license: Open-source hardware (license to be verified)
+  desc: An earlier open-source USB 2.0 high-speed passive analyzer and toolchain. Updates have been rare; new work mostly uses Cynthion.
+  pros:
+    - Open-hardware reference design
+  cons:
+    - Unmaintained and hard to buy
+  verify_notes:
+    - License to be verified
+  note: The last push to the repository was in 2023. Cynthion is the usual replacement now.
+
+usb-sniffer-ataradov:
+  version: Rolling updates (no formal release)
+  desc: Low-cost open-source USB 2.0 high-speed passive sniffer (FPGA plus a USB 3 bridge). The output opens in Wireshark.
+  pros:
+    - Cheap bill of materials; you can build it
+    - Analyzed directly in Wireshark
+  cons:
+    - You solder it yourself or buy a small-batch board
+
+saleae-logic-pro:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: General-purpose logic analyzer. It decodes USB low-speed and full-speed and the PD CC line, which suits MCU and PD-controller waveforms.
+  pros:
+    - Digital and analog channels
+    - Pleasant software
+  cons:
+    - Cannot capture high-speed USB
+
+ellisys-btr1:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Ellisys Bluetooth air and HCI analyzer. It captures BLE and classic Bluetooth on the air together with HCI, UART, and other wired interfaces.
+  pros:
+    - Wideband capture across the band, so connections are not dropped
+    - Air and HCI side by side
+  cons:
+    - Expensive
+
+frontline-x240:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Wideband Bluetooth analyzer. It captures BLE and classic Bluetooth on the air together, and Frontline software decodes profiles such as HOGP and audio.
+  pros:
+    - Wideband capture, several connections at once
+  cons:
+    - Expensive; quote required
+
+rpi-pico:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware (open documentation)
+  desc: RP2040 / RP2350 board with a built-in full-speed USB device and host controller. The SDK includes TinyUSB, and PIO can bit-bang another USB port.
+  pros:
+    - Very cheap, with a lot of documentation
+    - TinyUSB examples work out of the box
+  cons:
+    - Full-speed only, 12 Mbps
+
+nrf52840-dongle:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Small dongle with full-speed USB and BLE 5. Useful as a USB-BLE bridge, a BLE sniffer, or an HID-dongle prototype.
+  pros:
+    - USB and BLE on one chip
+    - Can run the nRF Sniffer
+  cons:
+    - No on-board debugger
+
+esp32-s3-devkitc:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: ESP32-S3 board with full-speed USB OTG and BLE. ESP-IDF includes TinyUSB, which suits a USB-and-BLE peripheral prototype.
+  pros:
+    - USB OTG, BLE, and Wi-Fi
+    - A mature ESP-IDF ecosystem
+  cons:
+    - USB is full-speed only
+
+greatfet-one:
+  license: Open-source hardware
+  desc: A programmable hardware toolkit. With Facedancer it emulates a USB device and is used for host-side USB security research.
+  pros:
+    - Open source, with add-on Neighbor boards
+  cons:
+    - Emulation speed is limited; Cynthion is the better board for USB research
+
+teensy-41:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: i.MX RT1062 board with a 480 Mbps high-speed USB device port and a USB host port. A common Arduino-ecosystem choice for high-speed HID and audio devices.
+  pros:
+    - High-speed USB and a fast MCU
+    - A large Teensyduino library set (keyboard, mouse, MIDI, audio)
+  cons:
+    - Chip supply depends on the market
+
+stm32-nucleo-h7:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: STM32H7 Nucleo board with a full-speed USB OTG port and an on-board ST-LINK. Device firmware can use STM32Cube USBX or TinyUSB.
+  pros:
+    - On-board debugger
+    - ST's ecosystem and examples
+  cons:
+    - The on-board port is full-speed; high-speed needs an external ULPI PHY
+
+tp-pd-analyzer:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: PD protocol analyzer that sits in a Type-C link. It captures PD messages on CC and shows VBUS voltage and current.
+  pros:
+    - Clear PD message decode
+    - Same Data Center software as the other Total Phase tools
+  cons:
+    - Does not analyze SuperSpeed data
+  note: The product page is marked end of life (checked 2026-11-29). For new work, look at Mercury T2C, Advisor T3, or an Ellisys unit.
+
+twinkie:
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Open-source hardware
+  desc: Open-source Type-C PD sniffer from the ChromiumOS team. It sits on the Type-C cable, captures PD on CC, and measures VBUS.
+  pros:
+    - Open design, low cost
+    - Works with sigrok
+  cons:
+    - Does not analyze USB data
+    - You buy it from a third party
+
+twinkie-v2:
+  name: Twinkie v2 (community variants such as Twonkie)
+  vendor: Community
+  license: Open-source hardware (license to be verified)
+  desc: Community redesign of Twinkie that is easier to fabricate yourself.
+  pros:
+    - Easy to build
+  cons:
+    - Community-maintained, with limited documentation
+  verify_notes:
+    - License to be verified
+
+power-z-km003c:
+  vendor: ChargerLAB
+  version: "— (hardware; see the models on sale on the official page)"
+  license: Commercial hardware
+  desc: Precision Type-C voltage and current meter. It decodes PD and proprietary fast-charge protocols, reads an e-marker, and can request a contract. The computer software records curves and PD messages.
+  pros:
+    - Low price, many functions
+    - Recognizes a wide set of fast-charge protocols
+  cons:
+    - PD capture is not as deep as a dedicated analyzer
+
+usb-labs-usbsim:
+  name: usbsim · protocol logic simulator
+  vendor: Jianfang (usb-labs)
+  desc: USB, PD, and BLE protocol simulator in Python only. Packet encode and decode with a real CRC, an EP0 state machine, standard enumeration, and PD negotiation, so the protocol can be read packet by packet without hardware.
+  pros:
+    - Lines up with the USBTree protocol chapters
+    - Can export a JSONL capture
+  cons:
+    - Logic-level simulation, with no electrical behavior and no real timing
+
+usb-labs-usbtest:
+  name: usbtest · production-test framework
+  vendor: Jianfang (usb-labs)
+  desc: "YAML-plan USB production-test framework: plan, backend, verdict, JSON report, and exit code, and it can talk to an MES. --mock runs in CI with no hardware."
+  pros:
+    - Eight protocol backends
+    - Report format matches DevStudio
+  cons:
+    - Some backends are not yet checked on real hardware (see STATUS.md)
+
+usb-labs-devstudio:
+  vendor: Jianfang (usb-labs)
+  desc: Native Win32 and C++20 host application. Descriptor compiler, virtual-device debugger, protocol-trace DSL, test bench, and production bench, plus a macOS USBTestStudio.
+  pros:
+    - Turns the knowledge base into a daily tool
+    - Shares plans and reports with usbtest
+  cons:
+    - The device-access layer is not yet checked against real hardware
+
+usbpcapgui:
+  vendor: Jianfang
+  version: In development (no formal release)
+  desc: A modern Windows capture UI on top of USBPcap (web GUI and a C++ core). Live decode, conditional triggers, and PCAP/CSV export are planned.
+  pros:
+    - A modern interface
+    - The architecture can grow to storage and serial protocols
+  cons:
+    - Most of the planned features are not built yet
+
+phantom-bt:
+  vendor: Jianfang
+  version: In development (no formal release)
+  desc: A Windows software-only test bench that emulates a USB HID device, a USB Bluetooth adapter, and a BLE HID peripheral. The application under test sees them through the WinRT API, and the run can be scripted.
+  pros:
+    - BLE HID regression with no real hardware
+    - Built on usbip-win2, so it does not need a new kernel driver
+  cons:
+    - Non-commercial license
+    - Depends on the external usbip-win2 driver
+
+phantom-audio:
+  vendor: Jianfang
+  version: In development (no formal release)
+  desc: A Windows software-only virtual UAC1/UAC2 sound-card bench. Arbitrary VID/PID and descriptors, volume-key events, and fault injection such as STALL and unplug, with CLI, GUI, and CI control.
+  pros:
+    - Binds the system's own usbaudio driver, close to a real device
+    - Built-in fault injection and checks in both directions
+  cons:
+    - Non-commercial license
+
+vhid:
+  vendor: Jianfang
+  version: In development (no formal release)
+  license: to be verified
+  desc: Windows virtual-HID toolkit. A user-mode mock transport (in-process or a named pipe) and a VHF KMDF driver share the descriptor code. A real device's descriptors can be captured and replayed.
+  pros:
+    - Unit tests run in user mode, and switching to the driver is transparent
+    - One step clones a real device's descriptors
+  cons:
+    - The driver needs a signed deployment
+  verify_notes:
+    - License to be verified
+
+node-usb-detection-napi:
+  vendor: Jianfang
+  version: In development (no formal release)
+  desc: A rewrite of the unmaintained usb-detection package on N-API, so USB hot-plug detection works on current Electron. Windows only for now.
+  pros:
+    - Works on current Electron
+  cons:
+    - Windows only; upstream recommends moving to node-usb
+
+self-placeholder-1:
+  name: "(to be filled in) in-house host tool"
+  vendor: Jianfang
+  license: to be filled in
+  desc: Reserved slot for a public in-house HID or USB host application, or a log tool. Fill in the submission template before publishing it.
+  pros:
+    - to be filled in
+  cons:
+    - to be filled in
+  verify_notes:
+    - Reserved slot, to be filled in
+
+self-placeholder-2:
+  name: "(to be filled in) in-house hardware fixture"
+  vendor: Jianfang
+  license: to be filled in
+  desc: Reserved slot for in-house hardware such as a production fixture or a Type-C test board. Publish it after the schematic and BOM links are filled in.
+  pros:
+    - to be filled in
+  cons:
+    - to be filled in
+  verify_notes:
+    - Reserved slot, to be filled in
+
+usbrply:
+  desc: Turns a Wireshark or USBPcap capture into a replayable Python (libusb) or JSON script, for reversing a vendor protocol.
+  pros:
+    - Turns a capture into runnable code quickly
+    - Suited to protocol reversing
+  cons:
+    - The generated script usually needs a manual cleanup
+
+sigrok:
+  vendor: sigrok project
+  desc: Open-source logic-analyzer suite. Decoders cover USB low-speed and full-speed signals, packets, and requests, plus USB PD, and it drives many inexpensive analyzers.
+  pros:
+    - Many hardware choices, at a very low cost
+    - Decoders can be extended in Python
+  cons:
+    - Suited to low-speed, full-speed, and the slow PD CC signal
+
+hid-tools:
+  version: to be verified
+  desc: Tools for the Linux HID subsystem. hid-recorder records hidraw reports, hid-decode parses a report descriptor, and uhid replays them. The kernel HID tests use the same set.
+  pros:
+    - Record and replay is complete enough for regression tests
+    - Used by the kernel HID maintainers
+  cons:
+    - Linux only
+  verify_notes:
+    - official_url could not be fetched automatically (500)
+    - repo_url could not be fetched automatically (500)
+    - The version could not be confirmed from the official page
+  note: gitlab.freedesktop.org challenges anonymous access with a bot check. The version is to be verified.
+
+hidrdd:
+  license: to be verified
+  desc: HID report-descriptor decompiler. It decodes a hex descriptor item by item and writes the matching C struct definitions.
+  pros:
+    - Broad Usage-table coverage
+    - Writes C structs directly
+  cons:
+    - Written in REXX, so it needs that interpreter
+  verify_notes:
+    - License to be verified
+
+waratah:
+  desc: Microsoft's open-source HID report-descriptor compiler. A high-level TOML description becomes descriptor bytes and a C header, which avoids hand-written Item mistakes.
+  pros:
+    - Declarative and easier to read
+    - Generates the C struct
+  cons:
+    - You have to learn its TOML syntax
+
+hid-descriptor-tool:
+  version: dt.exe (development has stopped)
+  license: USB-IF free tool
+  desc: USB-IF's older HID report-descriptor editor and checker (dt.exe). Development has stopped, and the official recommendation is Waratah.
+  pros:
+    - An official tool
+    - Can check descriptor syntax
+  cons:
+    - Old, with a dated interface
+    - Windows only
+  note: The USB-IF page says dt.exe is no longer developed and points to Microsoft Waratah.
+
+lecroy-protocol-suite:
+  name: USB Protocol Suite (analysis software)
+  version: "Protocol Suite ≥ v10.50 (Compliance Suite 8.51)"
+  license: Licensed with the hardware (viewer is free)
+  desc: Software for Teledyne LeCroy USB analyzers. Offline, it opens a .usb trace for viewing and export, and it is a common format for USB-IF test reports.
+  pros:
+    - Offline viewing is free
+    - Deep decode, with reports and export
+  cons:
+    - The full feature set needs the hardware
+    - Windows only
+
+ellisys-analyzer-sw:
+  name: Ellisys USB Analyzer software
+  version: to be verified
+  license: Licensed with the hardware (viewer is free)
+  desc: Software for Ellisys analyzers. Offline, it opens a trace and shows overview, instance, timing, and PD or power views.
+  pros:
+    - Can be viewed offline
+    - The views are clearly layered
+  cons:
+    - A full capture needs the matching hardware
+  verify_notes:
+    - The version could not be confirmed from the official page
+  note: The Ellisys download page returns 403 to an automated fetch. The software version is to be verified; the link points at the vendor home page.
+
+tp-data-center:
+  license: Free with Beagle hardware
+  desc: Capture and analysis software for Total Phase Beagle and PD analyzers. It runs on three platforms and supports live class decode and export.
+  pros:
+    - Windows, Linux, and macOS
+    - Software updates are free
+  cons:
+    - Capture requires Total Phase hardware
+
+saleae-logic2:
+  version: to be verified
+  license: Free software (with Saleae hardware)
+  desc: Software for Saleae logic analyzers. It includes USB low-speed and full-speed decode, and extensions can analyze protocols such as PD on CC.
+  pros:
+    - A modern interface and a large extension list
+    - Three platforms
+  cons:
+    - High-speed USB cannot be decoded
+    - Needs Saleae hardware
+  verify_notes:
+    - The version could not be confirmed from the official page
+
+usb-etw:
+  name: USB ETW tracing
+  version: Built into Windows
+  license: Built into Windows
+  desc: ETW events built into the Windows USB driver stack (usbport, usbhub, USBXHCI, UCX, and others). Collect them with logman, netsh trace, or WPR to locate enumeration failures and driver errors.
+  pros:
+    - No extra driver or hardware
+    - Shows internal stack state and error codes
+    - Suitable for collecting a trace from a machine you cannot sit at
+  cons:
+    - Does not show real timing on the wire
+    - Hard to parse; usually needs WPA or a custom script
+
+wpa:
+  version: Ships with the OS / SDK
+  license: Free (Windows ADK component)
+  desc: Microsoft's ETW trace viewer. USB, power, and interrupt or DPC events sit on one timeline, which helps with latency and report-rate jitter.
+  pros:
+    - Pairs with WPR, and the timeline view is strong
+    - Can relate USB events to CPU and DPC
+  cons:
+    - Limited USB-specific decode
+    - A steep learning curve
+
+usbmon:
+  vendor: Linux kernel
+  version: Built into the Linux kernel
+  license: GPL-2.0 (kernel)
+  desc: The Linux kernel's URB-level capture interface. With Wireshark or tcpdump it records USB traffic as the host sees it.
+  pros:
+    - No extra cost; it is in the kernel
+    - Works directly with Wireshark
+  cons:
+    - URBs only. No SOF, NAK, or bit-level errors
+
+wireshark:
+  desc: General protocol analyzer. Built-in dissectors cover USB URB, USBPcap, usbmon, the USB link layer (usbll), and HID, MSC, UVC, and Bluetooth HCI. It is the usual tool for software capture.
+  pros:
+    - Free, cross-platform, and full of dissectors
+    - A strong display-filter language
+    - Opens pcap exports from many analyzers
+  cons:
+    - Software capture does not show bus-level detail
+    - Some class protocols are only partly decoded
+
+usbpcap:
+  license: BSD-2-Clause / GPL-2.0 (driver license to be verified)
+  desc: USB filter-driver capture tool for Windows. The Wireshark Windows installer can include it, and it writes URBs as pcap.
+  pros:
+    - Integrated with Wireshark
+    - Capture can be limited to one root hub
+  cons:
+    - Misses early enumeration failures and bus errors
+    - Updates are infrequent
+  verify_notes:
+    - License to be verified
+
+packetry:
+  desc: Open-source USB 2.0 bus-analysis software for Cynthion. Live capture is shown as transactions and then transfers, and it can export pcap.
+  pros:
+    - A real bus-level view, including SOF and NAK
+    - Open source and cross-platform
+    - Shows high traffic live
+  cons:
+    - Needs Cynthion hardware
+    - USB 2.0 only
+
+hhd-dms:
+  version: to be verified
+  license: Commercial license
+  desc: Commercial Windows capture and analysis tool. It covers USB, serial, and network, with protocol decode and session replay.
+  pros:
+    - A friendly interface and several decode views
+    - Serial and network in the same product
+  cons:
+    - Paid subscription
+    - Still host-side software capture
+  verify_notes:
+    - The version could not be confirmed from the official page
+
+bushound:
+  version: to be verified
+  license: Commercial license
+  desc: Long-standing Windows bus analyzer. It captures USB, SCSI, ATA, and similar commands and data, and it can send commands by hand.
+  pros:
+    - Can send SCSI and USB commands directly
+    - Often used for mass-storage problems
+  cons:
+    - Paid
+    - The interface and the decode look dated
+  verify_notes:
+    - The version could not be confirmed from the official page
+
+btmon:
+  vendor: BlueZ project
+  desc: HCI capture and decode tool from Linux BlueZ. It shows HCI commands and events and the ATT, SMP, and L2CAP layers live, and it writes btsnoop for Wireshark.
+  pros:
+    - Free, with a deep decode
+    - The usual tool for a BLE HOGP pairing problem
+  cons:
+    - HCI only, not the air interface
+  note: bluez.org returned 500 on 2026-11-29. The GitHub mirror is the stand-in for now.
+
+tinyusb:
+  vendor: TinyUSB project
+  desc: Open-source USB device and host stack for MCUs. No dynamic memory, thread-safe, and it supports dozens of MCU families. It is the default stack in the Raspberry Pi Pico SDK and in ESP-IDF.
+  pros:
+    - The widest MCU coverage
+    - A full set of class drivers
+    - MIT license, which is friendly to commercial use
+  cons:
+    - High-speed isochronous and complex composite devices need careful tuning
+
+zephyr-usb:
+  name: Zephyr USB stack
+  desc: USB device stack built into Zephyr RTOS (the newer device_next) plus host support. Classes are configured with devicetree and Kconfig.
+  pros:
+    - One tree with the RTOS and the BLE stack
+    - A Linux Foundation project, maintained for the long term
+  cons:
+    - The old and new stacks both exist, so moving between them costs time
+
+usbx:
+  desc: Formerly Azure RTOS USBX, a commercial-grade USB host, device, and OTG stack. The Eclipse Foundation now publishes it under MIT, and STM32Cube and others integrate it widely.
+  pros:
+    - Commercial-grade quality and a certification history
+    - A rich set of host-side classes
+  cons:
+    - Coupled fairly tightly to ThreadX
+
+lufa:
+  license: MIT (attribution clause to be verified)
+  desc: The classic open-source USB framework for AVR USB MCUs. Arduino USB firmware and many keyboard firmwares were built on it.
+  pros:
+    - Many examples and thorough documentation
+    - A good way to learn a USB device implementation
+  cons:
+    - AVR only, and updates have slowed
+  verify_notes:
+    - License to be verified
+  note: fourwalledcubicle.com returned 500 on 2026-11-29. The GitHub repository is the stand-in for now. The last formal release was in 2017.
+
+linux-gadget:
+  name: Linux USB Gadget (configfs)
+  vendor: Linux kernel
+  version: Built into the Linux kernel
+  license: GPL-2.0 (kernel)
+  desc: Kernel framework that lets a Linux device (a Raspberry Pi, an i.MX board, or anything with a UDC) act as a USB device. configfs composes functions such as HID, ACM, ECM, UVC, and UAC.
+  pros:
+    - Functions combine freely
+    - A good way to prototype a complex composite device
+  cons:
+    - Needs hardware with a UDC
+
+luna:
+  desc: USB gateware framework in Amaranth HDL. It implements USB device and analysis functions on an FPGA, and it is the core of Cynthion.
+  pros:
+    - USB hardware logic written in Python
+    - A practical way to study the USB physical and link layers
+  cons:
+    - Needs an FPGA and some HDL background
+
+usbview:
+  version: Ships with the Windows SDK / WDK debugging tools
+  license: MS-PL (sample source)
+  desc: Microsoft's USB topology and descriptor viewer. It walks host controller, hub, and port, and it decodes standard descriptors.
+  pros:
+    - Official, installed with the Debugging Tools
+    - Source is public, so it can be rebuilt and changed
+    - Shows port connection state and speed
+  cons:
+    - An old interface, with no search
+    - Read-only. It cannot send requests or capture
+
+usbtreeview:
+  license: Freeware (closed source)
+  desc: A Windows device-tree tool that extends USBView with the driver stack, power state, hub-port capabilities, and raw descriptor bytes.
+  pros:
+    - Far more detail than USBView
+    - A single file, with nothing to install
+    - Updated often, and it follows new Windows versions
+  cons:
+    - Windows only
+    - Closed source, so it cannot be embedded in an automated flow
+
+pnputil:
+  version: Built into Windows
+  license: Built into Windows
+  desc: Windows' own command-line tool for drivers and devices. It lists devices, removes or reinstalls driver packages, and restarts a device, which suits a troubleshooting script.
+  pros:
+    - Built in, and it can be scripted
+    - Can clean up leftover drivers in bulk
+  cons:
+    - Stops at the PnP layer. Descriptors are not visible
+
+lsusb:
+  vendor: Linux community
+  desc: The standard Linux tool for USB devices and descriptors. -v prints a full descriptor decode, and -t prints the topology.
+  pros:
+    - Preinstalled on almost every distribution
+    - Broad class-descriptor decode
+  cons:
+    - No runtime traffic
+
+ioregistryexplorer:
+  version: to be verified
+  license: Free (Additional Tools for Xcode)
+  desc: The macOS I/O Registry browser. It shows USB device nodes, properties, and driver matching. The ioreg command is the command-line stand-in.
+  pros:
+    - An official tool, with a full picture
+    - Shows driver matching and power properties
+  cons:
+    - The download requires an Apple developer sign-in
+    - It does not decode descriptors in depth
+  verify_notes:
+    - The version could not be confirmed from the official page
+  note: The download page requires an Apple developer sign-in. The version follows Additional Tools for Xcode and is to be verified.
+
+usbipd-win:
+  desc: Shares a local USB device from Windows over USB/IP. The usual use is to attach the device to WSL2 or a Hyper-V virtual machine for Linux development.
+  pros:
+    - The approach the WSL2 documentation recommends
+    - A short command line
+  cons:
+    - Isochronous and high-bandwidth devices are a poor fit
+
+usbip-linux:
+  name: USB/IP (Linux kernel)
+  vendor: Linux kernel
+  version: Built into the Linux kernel
+  license: GPL-2.0 (kernel)
+  desc: The kernel implementation and protocol that mounts a USB device over TCP/IP. Many virtual-USB designs sit on top of it.
+  pros:
+    - In the kernel, with a public protocol description
+    - Useful for a remote lab
+  cons:
+    - A weak fit when latency matters
+
+raw-gadget:
+  vendor: Linux kernel / xairy
+  version: Rolling updates (no formal release)
+  desc: A low-level gadget interface from the kernel. User space sends and receives every control request and endpoint transfer. With dummy_hcd, one machine can emulate any USB device.
+  pros:
+    - Full control of device behavior
+    - Runs in a virtual machine or in CI
+  cons:
+    - You implement the whole protocol yourself
+
+syzkaller-usb:
+  name: syzkaller (USB fuzzing)
+  version: Rolling updates (no formal release)
+  desc: Coverage-guided kernel fuzzer. The USB target uses Raw Gadget and dummy_hcd to inject malformed descriptors and data from the device side, and it has found many kernel USB bugs.
+  pros:
+    - The most effective kernel USB fuzzing setup in wide use
+  cons:
+    - Hard to set up and to keep running
+
+facedancer:
+  desc: A framework for writing USB device behavior in Python. It runs on hardware such as Cynthion and GreatFET, and it can emulate a device, sit in the middle, or fuzz the host.
+  pros:
+    - Devices written in Python, so iteration is fast
+    - Can act as a person-in-the-middle proxy
+  cons:
+    - Needs supported hardware
+    - High-speed performance is limited
+
+qemu-usb:
+  name: QEMU USB emulation
+  vendor: QEMU project
+  desc: QEMU emulates UHCI, EHCI, and xHCI controllers and common USB devices. It can also pass through a host device or attach usbredir, which suits driver development and regression.
+  pros:
+    - Scriptable, and it can snapshot
+    - Passthrough and emulation
+  cons:
+    - Emulated timing differs from real hardware
+
+windows-ude:
+  version: Ships with the WDK
+  license: WDK component
+  desc: Microsoft's USB host-controller and device-emulation driver framework. A virtual device written with it is enumerated as a real USB device.
+  pros:
+    - The system's own class drivers bind to it
+    - An official framework
+  cons:
+    - Needs kernel-driver development and signing
+
+windows-vhf:
+  version: Ships with the WDK
+  license: WDK component
+  desc: Windows framework for a virtual HID source driver. The system sees a HID device when there is no real hardware.
+  pros:
+    - Simpler than a full HID miniport driver
+  cons:
+    - Still a kernel-mode driver
+
+usbredir:
+  vendor: SPICE project
+  desc: Protocol and library that redirects USB device traffic to a virtual machine over the network. QEMU and SPICE remote-desktop USB forwarding use it.
+  pros:
+    - Built into QEMU
+  cons:
+    - Mainly for virtualization
+
+zadig:
+  desc: One-click installer for a WinUSB, libusbK, or libusb-win32 driver on a USB device. The usual companion when developing with libusb on Windows.
+  pros:
+    - A window, and the driver swap takes seconds
+    - The underlying libwdi can be embedded in your own installer
+  cons:
+    - Replacing a system device's driver by mistake disables that device
+
+libusb:
+  vendor: libusb project
+  desc: Cross-platform user-space USB access library in C. Synchronous and asynchronous transfers and hot-plug. The base under many bindings, including pyusb, node-usb, and rusb.
+  pros:
+    - The cross-platform default
+    - Mature documentation and community
+  cons:
+    - On Windows a WinUSB-class driver has to be installed first
+    - Cannot open a HID or MSC device the system already owns
+
+hidapi:
+  vendor: libusb project
+  license: BSD-3, GPL-3, or the original HIDAPI license (pick one)
+  desc: Cross-platform C library for HID devices. It uses each operating system's own HID interface, so the driver does not have to be replaced. The usual choice for a HID host application.
+  pros:
+    - No driver to install
+    - A very small API
+  cons:
+    - HID only
+    - Feature-report behavior differs a little by platform
+
+pyusb:
+  vendor: PyUSB project
+  desc: USB access library for Python. The backend can be libusb1, libusb0, or OpenUSB. A fit for test scripts and quick prototypes.
+  pros:
+    - Test scripts in Python are fast to write
+    - The API stays close to USB concepts
+  cons:
+    - Performance and asynchronous support are ordinary
+
+node-usb:
+  vendor: node-usb project
+  desc: libusb binding for Node.js. It also offers an API that matches browser WebUSB, plus hot-plug events. Common in Electron host applications.
+  pros:
+    - A WebUSB-compatible API
+    - Prebuilt binaries, so install is simple
+  cons:
+    - The native module has to be rebuilt for the Electron version
+
+node-hid:
+  vendor: node-hid project
+  license: BSD-3-Clause (detected in the repo) / MIT-X11 (marked on npm)
+  desc: Node.js HID library on hidapi. Synchronous and asynchronous APIs. Widely used by peripheral configuration tools.
+  pros:
+    - Common in peripheral-configurator projects
+    - An asynchronous interface
+  cons:
+    - A native module, so packaging has to mind the ABI
+
+nusb:
+  desc: USB host library in Rust, with no libusb. It calls each system's own interface and is async from the start.
+  pros:
+    - No C dependency, so cross-compiling is simpler
+    - A good fit for async
+  cons:
+    - Relatively young, and the API is still moving
+
+rusb:
+  desc: A safe Rust wrapper around libusb. A fit when you already know libusb and want a host program in the Rust ecosystem.
+  pros:
+    - Mature, and it sits on libusb
+  cons:
+    - Depends on the libusb C library
+
+winusb:
+  version: Built into Windows
+  license: Built into Windows
+  desc: Windows' built-in generic USB driver and user-space API. With an MS OS 2.0 descriptor set it binds with no INF, which is the usual path for a vendor-specific device.
+  pros:
+    - Built in, so there is no driver to sign
+    - Plug and play with an MS OS descriptor set
+  cons:
+    - Windows only
+    - Isochronous transfers need Windows 8.1 or later
+
+dfu-util:
+  vendor: dfu-util project
+  desc: Command-line firmware download tool for USB DFU 1.0 and 1.1 and the ST DfuSe extension. Common in embedded development and on a production flashing line.
+  pros:
+    - Covers standard DFU
+    - Easy to script
+  cons:
+    - Limited support for vendor-private extensions

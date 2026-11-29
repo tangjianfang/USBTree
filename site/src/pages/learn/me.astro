@@ -7,14 +7,14 @@ const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en
 const lp = (href: string) => withLocale(lang === 'en', href);
 const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={TT('page.me')} titleKey="page.me" description="学习热力图、练习与测试历史；把本机学习记录导出为 JSON，或在另一台设备导入合并。">
+<LearnPage title={TT('page.me')} titleKey="page.me" description={TT('meta.me')}>
   <section class="dash-stats">
     <div class="st"><b data-k="mastery">0%</b><I k="stat.mastery" /></div>
     <div class="st"><b data-k="read">0</b><I k="stat.read" /></div>
     <div class="st"><b data-k="seen">0</b><I k="stat.seen" /></div>
     <div class="st"><b data-k="mods-done">0</b><I k="stat.modsDone" /></div>
   </section>
-  <section class="l-block"><h2 class="l-h2"><I k="me.heat" /></h2><div id="heat" class="heat" role="img" aria-label="近 12 周" data-i18n-attr="aria-label:me.heat"></div></section>
+  <section class="l-block"><h2 class="l-h2"><I k="me.heat" /></h2><div id="heat" class="heat" role="img" aria-label={TT('me.heat')} data-i18n-attr="aria-label:me.heat"></div></section>
   <section class="l-block"><h2 class="l-h2"><I k="me.hist" /></h2><ul id="hist" class="recent"></ul></section>
   <section class="l-block card-hi"><h2 class="l-h2"><I k="me.io" /></h2>
     <p class="note"><I k="me.ioNote" /> <code>usbtree.learn.v1</code></p>

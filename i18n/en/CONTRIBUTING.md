@@ -14,7 +14,7 @@ Welcome to adding branches and leaves to USBTree. The repository's role and four
 
 ## Hard gates (a PR must meet them)
 
-1. `bash tools/validate.sh` **passes 15/15** — including frontmatter title ≡ H1, graph edge-endpoint existence, orphan-page reachability, and statistics;
+1. `bash tools/validate.sh` **passes 16/16** — including frontmatter title ≡ H1, graph edge-endpoint existence, orphan-page reachability, and statistics;
 2. Do not introduce TODOs or placeholders; for an uncertain number write "see the specification text", and **never invent**;
 3. Prefer extracting specification numbers from the original with `bash tools/spec_extract.sh <cached file> [search term]` and cite the section;
 4. Do not redistribute official specification binaries (license constraint; see the scope note in [LICENSE](LICENSE));
@@ -34,7 +34,7 @@ Welcome to adding branches and leaves to USBTree. The repository's role and four
 ## Local verification
 
 ```bash
-bash tools/validate.sh        # 15 checks: links / fences / graph references / frontmatter / edge endpoints / title≡H1 / export freshness / unique H1 / naming block / orphan pages / statistics / learning-center question bank / tool-library data / narration audio / homepage version marker
+bash tools/validate.sh        # 16 checks: links / fences / graph references / frontmatter / edge endpoints / title≡H1 / export freshness / unique H1 / naming block / orphan pages / statistics / learning-center question bank / tool-library data / narration audio / homepage version marker / visible Chinese in English mode
 bash tools/gen_graph.sh       # regenerate export.mmd after the graph data changes
 python3 tools/gen_tts.py --all # narration audio: regenerate after the articles or voices in tools/tts.yaml change (cd site && npm run build first)
 bash tools/spec_extract.sh "80-参考资料/usb-core/USB4-Specification-v2-2025-11.zip" "tunnel"   # specification lookup

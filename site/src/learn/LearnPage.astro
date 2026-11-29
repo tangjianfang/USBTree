@@ -9,7 +9,7 @@ import './learn.css';
 interface Props { title: string; titleKey?: string; description?: string; search?: boolean; locale?: 'zh' | 'en' }
 const { title, titleKey, description, search = false } = Astro.props;
 const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en' ? 'en' : 'zh';
-const slim = { ...learn, modules: learn.modules.map((m: any) => ({ ...m, lessons: m.lessons.map((l: any) => ({ url: l.url, title: l.title })) })) };
+const slim = { ...learn, modules: learn.modules.map((m: any) => ({ ...m, lessons: m.lessons.map((l: any) => ({ url: l.url, title: l.title, titleEn: l.titleEn })) })) };
 ---
 <StarlightPage frontmatter={{ title, description, topic: 'learn', tableOfContents: false, pagefind: search, pagination: false } as any}>
   <script is:inline type="application/json" id="learn-data" set:html={JSON.stringify(slim)} />

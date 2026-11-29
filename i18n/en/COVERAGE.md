@@ -1,6 +1,6 @@
 # COVERAGE · Knowledge Coverage Scorecard
 
-<!-- usbtree-stats: articles=167 lines=29901 entities=104 edges=102 specs=71 checks=15 -->
+<!-- usbtree-stats: articles=167 lines=29901 entities=104 edges=102 specs=71 checks=16 -->
 
 > Scoring date: 2026-09-05 (after round three · EP-1/2/3; earlier rounds are in docs/evolve-log.md) · Scoring method is at the end. Goal: body coverage ≥95%, approaching 99% after counting "one step away via a cached specification".
 

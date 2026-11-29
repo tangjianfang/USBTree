@@ -23,6 +23,14 @@ strings:
   page.mistakes: { zh: 错题本, en: Mistake book }
   page.cards: { zh: 记忆卡, en: Flashcards }
   page.me: { zh: 我的记录, en: My records }
+  meta.dashboard: { zh: "USBTree 学习中心：{paths} 条学习路径、{modules} 个模块、{questions} 道题与 {cards} 张记忆卡；练习、模拟测试、错题本与间隔复习，进度只存在本机。", en: "USBTree Learn: {paths} learning paths, {modules} modules, {questions} questions, and {cards} flashcards. Practice, mock tests, the mistake book, and spaced review. Progress stays on this device." }
+  meta.map: { zh: "USBTree 课程体系：{cats} 个分类 × 4 个阶段（入门 / 基础 / 进阶 / 专家）× {modules} 个模块，覆盖 {lessons} 篇文章，标出前置关系。", en: "USBTree curriculum: {cats} categories × 4 stages (beginner / foundation / intermediate / expert) × {modules} modules, covering {lessons} articles, with prerequisites marked." }
+  meta.cards: { zh: "{n} 张关键数字与编码记忆卡（PID、请求码、类代码、时序、Type-C/PD、BLE），翻面自评后按遗忘曲线排期复习。", en: "{n} flashcards of key numbers and codes (PIDs, request codes, class codes, timing, Type-C/PD, BLE). Flip and self-rate them, then review on the forgetting curve." }
+  meta.me: { zh: 学习热力图、练习与测试历史；把本机学习记录导出为 JSON，或在另一台设备导入合并。, en: "A learning heatmap and the history of practice and tests. Export this device's records as JSON, or import and merge them on another device." }
+  meta.mistakes: { zh: 答错的题自动收进错题本，连续答对 3 次自动移出；可按模块重练或手动移出。, en: "Missed questions go into the mistake book and leave after 3 correct answers in a row. Redo a module, or remove an item by hand." }
+  meta.practice: { zh: 按模块、路径或分类练习，答完立即看解析与出处；答错自动进错题本，并按遗忘曲线安排复习。, en: "Practice by module, path, or category. Explanations and sources appear as soon as you answer. Misses enter the mistake book and are scheduled on the forgetting curve." }
+  meta.review: { zh: 间隔复习：按艾宾浩斯阶梯（1→2→4→7→15→30→60 天）与 SM-2 难度因子排期，题目与记忆卡到期后在这里出现。, en: "Spaced review on the Ebbinghaus ladder (1→2→4→7→15→30→60 days) and the SM-2 ease factor. Questions and flashcards show up here when they are due." }
+  meta.test: { zh: 限时模拟测试：作答过程不给反馈，交卷后给出总分、分章节与分模块成绩以及全部错题解析。, en: "A timed mock test. No feedback while you answer. After you submit: the total, scores by chapter and module, and an explanation for every miss." }
   lang.switch: { zh: 界面语言, en: Interface language }
   lang.note: { zh: 题目与文章随页面语言, en: Questions and articles follow the page language }
   # 看板

@@ -1,5 +1,5 @@
 // English labels for the tools hub. Keys match site/src/data/tools/_schema.yaml.
-// Tool descriptions, pros, and cons stay in the authored Chinese YAML.
+// Per-tool English prose lives in site/src/data/tools/_en.yaml. These labels are the shared facet names.
 export const LABEL_EN = {
   category: { sw: 'Software', hw: 'Hardware' },
   type: { official: 'Official', 'open-source': 'Open source', commercial: 'Commercial', freeware: 'Freeware', 'self-developed': 'In-house' },

@@ -1,0 +1,60 @@
+# Visible Chinese that English mode is allowed to keep.
+# tools/check_en_locale.py fails when this list drifts: a new leak is not covered,
+# and a line that no longer leaks has to be removed. Do not add a line to hide chrome.
+#
+# article: repo path (file or directory) that is not an English site article.
+# A directory covers files under it. A site page that prepare publishes still needs i18n/en.
+article: ai-kb/
+article: tech-doc/llms-full.md
+article: posters/README.md
+
+# captions: dist path under site/dist/en whose <details> transcript is the Chinese narration.
+# Header, sidebar, and the rest of that page are still scanned.
+captions: videos/index.html
+
+# graph: entity id whose visible name stays Chinese. A name is translated only from an exact
+# glossary stem in 90-附录/01-术语表.md, or from the English article title when that article
+# is the entity's only document. Shared articles are not renamed.
+graph: alt-mode
+graph: att
+graph: ble-sniffer
+graph: bt-classic-hid
+graph: cdc-ecm
+graph: cdc-ncm
+graph: class-msc
+graph: class-phdc
+graph: class-usbtmc
+graph: classic-a2dp
+graph: classic-hfp
+graph: credit-flow-control
+graph: data-toggle
+graph: dp-protocol
+graph: e-marker
+graph: epr
+graph: facedancer
+graph: gatt
+graph: ieee-11073
+graph: ms-os-descriptors
+graph: mtp
+graph: pcie
+graph: pps
+graph: ptp
+graph: rndis
+graph: scpi
+graph: stall-halt
+graph: typec
+graph: typec-cc
+graph: typec-drp
+graph: uac2
+graph: uac3
+graph: ucsi
+graph: usb-etw
+graph: usb3-header-packet
+graph: usb3-ltssm
+graph: usb4-routing
+graph: usb4-tunneling
+graph: usbmon
+graph: usbpcap
+graph: vendor-class
+graph: web-bluetooth
+graph: web-serial

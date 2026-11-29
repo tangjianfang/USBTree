@@ -8,7 +8,7 @@ const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en
 const lp = (href: string) => withLocale(lang === 'en', href);
 const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={TT('page.test')} titleKey="page.test" description="限时模拟测试：作答过程不给反馈，交卷后给出总分、分章节与分模块成绩以及全部错题解析。">
+<LearnPage title={TT('page.test')} titleKey="page.test" description={TT('meta.test')}>
   <div id="setup" class="setup card-hi">
     <Scope allKey="set.allTest" />
     <fieldset class="seg"><legend><I k="set.countTime" /></legend>

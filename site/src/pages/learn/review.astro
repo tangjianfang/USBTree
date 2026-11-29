@@ -7,7 +7,7 @@ const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en
 const lp = (href: string) => withLocale(lang === 'en', href);
 const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={TT('page.review')} titleKey="page.review" description="间隔复习：按艾宾浩斯阶梯（1→2→4→7→15→30→60 天）与 SM-2 难度因子排期，题目与记忆卡到期后在这里出现。">
+<LearnPage title={TT('page.review')} titleKey="page.review" description={TT('meta.review')}>
   <div id="setup" class="setup card-hi">
     <div class="dash-stats three"><div class="st"><b id="dq">0</b><I k="rev.q" /></div><div class="st"><b id="dc">0</b><I k="rev.c" /></div><div class="st"><b id="dn">—</b><I k="rev.next" /></div></div>
     <p class="note"><I k="rev.note" /></p>

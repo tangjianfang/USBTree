@@ -7,12 +7,12 @@ import learn from '../../generated/learn.json';
 const L: any = learn;
 const M = new Map(L.modules.map((m: any) => [m.id, m]));
 const stages = Object.entries(L.stages).map(([k, v]: any) => ({ n: +k, ...v }));
-import { siteLang, withLocale } from '../../learn/locale';
+import { siteLang, withLocale, pickTitle } from '../../learn/locale';
 const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en' ? 'en' as const : 'zh' as const;
 const lp = (href: string) => withLocale(lang === 'en', href);
 const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={TT('page.map')} titleKey="page.map" description={`USBTree 课程体系：${L.categories.length} 个分类 × 4 个阶段（入门 / 基础 / 进阶 / 专家）× ${L.totals.modules} 个模块，覆盖 ${L.totals.lessons} 篇文章，标出前置关系。`} search>
+<LearnPage title={TT('page.map')} titleKey="page.map" description={TT('meta.map', { cats: L.categories.length, modules: L.totals.modules, lessons: L.totals.lessons })} search>
   <p class="muted"><I k="map.intro" /></p>
   <ul class="stage-legend">{stages.map((s) => <li><span class={`lvl lvl-${s.n}`}>{`L${s.n} `}<I k={`stage.${s.n}`} /></span><small><I k={`stage.${s.n}.desc`} /></small></li>)}</ul>
   {L.categories.map((c: any) => (
@@ -29,7 +29,7 @@ const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
                 <span class="nd-t">{lang === 'en' && m.titleEn ? m.titleEn : m.title}</span>
                 <span class="nd-bar" aria-hidden="true"><i></i></span>
                 <span class="nd-meta"><span class="nd-stars">☆☆☆</span><span class="nd-pct">0%</span></span>
-                {m.prereqs.length > 0 && <span class="nd-pre">← {m.prereqs.map((p: string) => (M.get(p) as any).title).join('、')}</span>}
+                {m.prereqs.length > 0 && <span class="nd-pre">← {m.prereqs.map((p: string) => pickTitle(lang === 'en', M.get(p) as any)).join(lang === 'en' ? ', ' : '、')}</span>}
               </a>
             ))}
           </div>);

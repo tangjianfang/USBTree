@@ -12,7 +12,7 @@ const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en
 const lp = (href: string) => withLocale(lang === 'en', href);
 const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={TT('page.dashboard')} titleKey="page.dashboard" description={`USBTree 学习中心：${L.tracks.length} 条学习路径、${L.totals.modules} 个模块、${L.totals.questions} 道题与 ${L.totals.cards} 张记忆卡；练习、模拟测试、错题本与间隔复习，进度只存在本机。`} search>
+<LearnPage title={TT('page.dashboard')} titleKey="page.dashboard" description={TT('meta.dashboard', { paths: L.tracks.length, modules: L.totals.modules, questions: L.totals.questions, cards: L.totals.cards })} search>
   <BuildStamp />
   <section class="dash-stats" aria-label={TT('page.dashboard')}>
     <div class="st"><b data-k="mastery">0%</b><I k="stat.mastery" /></div>

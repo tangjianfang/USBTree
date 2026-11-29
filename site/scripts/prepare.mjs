@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { buildToolsHub } from './tools-hub.mjs';
 import { writeBuildInfo } from './build-info.mjs';
-import { DIR_LABEL_EN, TOPIC_EN, LEVEL_EN, VIDEO_GROUP_EN, VIDEO_EN, PATH_EN, LAB_EN, NAV_EN } from './i18n-copy.mjs';
+import { DIR_LABEL_EN, TOPIC_EN, LEVEL_EN, VIDEO_GROUP_EN, VIDEO_EN, PATH_EN, LAB_EN, NAV_EN, SHEET_EN } from './i18n-copy.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '..');
@@ -368,6 +368,9 @@ const writeDoc = (slug, fm, body, ext = 'md') => {
   const clean = Object.fromEntries(Object.entries(fm).filter(([, v]) => v !== undefined && v !== null && !(Array.isArray(v) && !v.length)));
   // Astro 把 frontmatter slug 当作内容 id。中英两份若写成同一个 slug 会互相覆盖，
   // 根路径会渲出英文正文。英文 id 必须带 en/ 前缀，Starlight 才把它当成 /en/ 路由。
+  if (LANG === 'en' && !clean.description) {
+    clean.description = 'USB and BLE knowledge tree: protocol core, device classes, Type-C/PD, USB 3/USB4, BLE, platform driver stacks, and virtual USB. Facts are traced to the official specifications where possible.';
+  }
   if (LANG === 'en') {
     const raw = clean.slug !== undefined ? String(clean.slug) : String(slug || '');
     const base = raw.replace(/^\/+|\/+$/g, '');
@@ -500,7 +503,7 @@ for (const [dir, url] of dirIndex) {
   }
   const lab = labsCfg.labs.filter((l) => l.concepts.some((c) => c.startsWith(dir + '/')));
   if (lab.length) body += `## ${tr('配套实验', 'Related labs')}\n\n${lab.map((l) => `- [${LANG === 'en' && labEn(l.id) ? labEn(l.id) : l.title}](/labs/${l.id}/)`).join('\n')}\n`;
-  writeDoc(dir, { title: dirLabel(dir), description: intro || `${dirLabel(dir)}：${total} 篇文档总览`, slug: dir, topic: topicOf(dir + '/x.md'),
+  writeDoc(dir, { title: dirLabel(dir), description: intro || (LANG === 'en' ? `${dirLabel(dir)}: overview of ${total} pages` : `${dirLabel(dir)}：${total} 篇文档总览`), slug: dir, topic: topicOf(dir + '/x.md'),
     tableOfContents: false, section: dir.includes('/') ? dirLabel(path.posix.dirname(dir)) : undefined }, body);
 }
 
@@ -604,8 +607,9 @@ for (const s of sheetsCfg.sheets) {
     const text = transformBody(sec.text, b.file, ctx);
     body += `## ${sec.heading}\n\n${text.trim()}\n\n<p class="cheat-src">${tr('出处：', 'Source: ')}<a href="${meta[b.file].url}">${esc(meta[b.file].title)}</a></p>\n\n`;
   }
-  writeDoc(`reference/cheatsheets/${s.id}`, { title: s.title, description: s.description, slug: `reference/cheatsheets/${s.id}`, topic: 'reference', wide: true, level: 2 }, body);
-  sheetList.push({ id: s.id, title: s.title, desc: s.description, url: `/reference/cheatsheets/${s.id}/` });
+  const sheetCopy = LANG === 'en' && SHEET_EN[s.id] ? SHEET_EN[s.id] : s;
+  writeDoc(`reference/cheatsheets/${s.id}`, { title: sheetCopy.title, description: sheetCopy.description, slug: `reference/cheatsheets/${s.id}`, topic: 'reference', wide: true, level: 2 }, body);
+  sheetList.push({ id: s.id, title: sheetCopy.title, desc: sheetCopy.description, url: `/reference/cheatsheets/${s.id}/` });
 }
 const videosByOrder = [...VIDEOS].sort((a, b) => (a.order || 999) - (b.order || 999) || String(a.id).localeCompare(String(b.id))).map((v) => videoCopy(v));
 const videoGroupMeta = Object.fromEntries(videoGroupsCfg.map((g) => [g.id, LANG === 'en' && VIDEO_GROUP_EN[g.id] ? { ...g, ...VIDEO_GROUP_EN[g.id] } : g]));
@@ -636,7 +640,7 @@ const videoGroupMeta = Object.fromEntries(videoGroupsCfg.map((g) => [g.id, LANG 
     for (const v of list) {
       const vtt = fs.readFileSync(path.join(VIDEO_PUB, `${v.id}.vtt`), 'utf8');
       const lines = vtt.split(/\r?\n/).filter((l) => l && !/^(WEBVTT|NOTE|\d+$|\d\d:\d\d)/.test(l));
-      const pagesLinks = (v.pages || []).filter((r) => meta[r]).map((r) => `<a href="${meta[r].url}">${escA(meta[r].title)}</a>`).join('、');
+      const pagesLinks = (v.pages || []).filter((r) => meta[r]).map((r) => `<a href="${meta[r].url}">${escA(meta[r].title)}</a>`).join(tr('、', ', '));
       const scene = `${GH}/blob/main/videos/scenes/${v.scene}`;
       const script = v.script ? `${GH}/blob/main/videos/${v.script}` : '';
       body += `<section class="ut-video-item"><h3 id="${v.id}">${escA(v.title)}</h3>\n` +
@@ -644,7 +648,7 @@ const videoGroupMeta = Object.fromEntries(videoGroupsCfg.map((g) => [g.id, LANG 
         `${videoFigure(v, { heading: false })}\n` +
         `<p class="ut-video-rel"><b>${tr('配套文章', 'Related articles')}</b> ${pagesLinks || '—'}</p>\n` +
         `<p class="ut-video-rel"><b>${tr('动画源码', 'Animation source')}</b> <a href="${scene}">videos/scenes/${escA(v.scene)}</a>${script ? ` · <a href="${script}">${tr('旁白稿', 'narration script')}</a>` : ''}</p>\n` +
-        `<p class="ut-video-spec">${tr('规范出处：', 'Spec sources: ')}${(v.specs || []).map(escA).join(tr('；', '; '))}</p>\n` +
+        `<p class="ut-video-spec">${tr('规范出处：', 'Spec sources: ')}${(v.specs || []).map((s) => escA(LANG === 'en' ? s.replaceAll('附录', 'Appendix').replaceAll('表', 'Table') : s)).join(tr('；', '; '))}</p>\n` +
         `<details><summary>${tr('字幕全文（中文旁白）', 'Full captions (Chinese narration)')}</summary><ol>${lines.map((l) => `<li>${escA(l)}</li>`).join('')}</ol></details></section>\n`;
     }
     body += `</section>\n`;
@@ -655,29 +659,69 @@ const videoGroupMeta = Object.fromEntries(videoGroupsCfg.map((g) => [g.id, LANG 
   );
   if (VIDEOS.length) writeDoc('videos', { title: tr('代码视频讲解', 'Code videos'), description: tr(`${VIDEOS.length} 个代码动画，按主题与学习顺序编排：${listed}${more}。`, `${VIDEOS.length} code animations, grouped by topic and learning order: ${listed}${more}.`), slug: 'videos', topic: 'guide', tableOfContents: false }, body);
 }
-writeDoc('reference/cheatsheets', { title: '速查卡', description: '开发时随手查：协议字段、请求码、类代码、PD 定时器、BLE 操作码。', slug: 'reference/cheatsheets', topic: 'reference', tableOfContents: false },
-  `开发时随手查的表格合集。每张卡都从正文按章节原样摘取，与正文保持同步。\n\n<div class="doc-grid">\n${sheetList.map((s) => `<a class="doc-card" href="${s.url}"><span class="doc-card-title">${esc(s.title)}</span><span class="doc-card-desc">${esc(s.desc)}</span></a>`).join('\n')}\n<a class="doc-card" href="${meta['90-附录/02-速查表大全.md'].url}"><span class="doc-card-title">开发者速查表大全（完整版）</span><span class="doc-card-desc">所有速查表在一页，适合打印或 Ctrl+F。</span></a>\n<a class="doc-card" href="${meta['90-附录/03-时序参数全表.md'].url}"><span class="doc-card-title">时序参数全表</span><span class="doc-card-desc">USB 2.0 / Type-C / PD / BLE 的时序参数与出处。</span></a>\n</div>\n`);
+writeDoc('reference/cheatsheets', {
+  title: tr('速查卡', 'Cheat sheets'),
+  description: tr('开发时随手查：协议字段、请求码、类代码、PD 定时器、BLE 操作码。', 'Look up protocol fields, request codes, class codes, PD timers, and BLE opcodes.'),
+  slug: 'reference/cheatsheets', topic: 'reference', tableOfContents: false,
+}, tr(
+  `开发时随手查的表格合集。每张卡都从正文按章节原样摘取，与正文保持同步。\n\n`,
+  `Tables to keep open while you work. Each card is copied from the source pages and stays in sync with them.\n\n`,
+) + `<div class="doc-grid">\n${sheetList.map((s) => `<a class="doc-card" href="${s.url}"><span class="doc-card-title">${esc(s.title)}</span><span class="doc-card-desc">${esc(s.desc)}</span></a>`).join('\n')}\n<a class="doc-card" href="${meta['90-附录/02-速查表大全.md'].url}"><span class="doc-card-title">${tr('开发者速查表大全（完整版）', 'Full developer cheat sheet')}</span><span class="doc-card-desc">${tr('所有速查表在一页，适合打印或 Ctrl+F。', 'Every table on one page, for printing or Ctrl+F.')}</span></a>\n<a class="doc-card" href="${meta['90-附录/03-时序参数全表.md'].url}"><span class="doc-card-title">${tr('时序参数全表', 'Timing-parameter table')}</span><span class="doc-card-desc">${tr('USB 2.0 / Type-C / PD / BLE 的时序参数与出处。', 'Timing parameters for USB 2.0, Type-C, PD, and BLE, with sources.')}</span></a>\n</div>\n`);
 
 // ───────────────────────────── 规范索引 ─────────────────────────────
 {
   const groups = {};
   for (const s of SPEC_LIST) (groups[s.file.split('/')[0]] ||= []).push(s);
-  const GL = { 'usb-core': 'USB 核心 / Type-C / PD', 'host-controllers': '主机控制器', 'device-classes': '设备类', bluetooth: '蓝牙', 'bluetooth-profiles': '蓝牙 Profile' };
+  const GL = LANG === 'en'
+    ? { 'usb-core': 'USB core / Type-C / PD', 'host-controllers': 'Host controllers', 'device-classes': 'Device classes', bluetooth: 'Bluetooth', 'bluetooth-profiles': 'Bluetooth profiles' }
+    : { 'usb-core': 'USB 核心 / Type-C / PD', 'host-controllers': '主机控制器', 'device-classes': '设备类', bluetooth: '蓝牙', 'bluetooth-profiles': '蓝牙 Profile' };
   const pub = (u) => (OFFICIAL.find(([re]) => re.test(u)) || [null, new URL(u).hostname])[1];
-  let body = `USBTree 引用的官方规范清单，链接都指向发布方的官方下载地址（与 [tools/spec_fetch.sh](repo:tools/spec_fetch.sh) 同源，共 ${SPEC_LIST.length} 条）。规范原文受 USB-IF / Bluetooth SIG 许可约束，本站不转载 PDF。\n\n`;
-  body += `:::tip[怎么用]\n正文里的规范引用会自动改写成这里的官方链接；标“需登录”的条目没有公开直链，要在发布方网站登录后手动下载。\n:::\n\n`;
+  let body = tr(
+    `USBTree 引用的官方规范清单，链接都指向发布方的官方下载地址（与 [tools/spec_fetch.sh](repo:tools/spec_fetch.sh) 同源，共 ${SPEC_LIST.length} 条）。规范原文受 USB-IF / Bluetooth SIG 许可约束，本站不转载 PDF。\n\n`,
+    `Official specifications cited by USBTree. Every link is the publisher's own download (the same list as [tools/spec_fetch.sh](repo:tools/spec_fetch.sh), ${SPEC_LIST.length} entries). The texts stay under the USB-IF / Bluetooth SIG licenses; this site does not republish the PDFs.\n\n`,
+  );
+  body += tr(
+    `:::tip[怎么用]\n正文里的规范引用会自动改写成这里的官方链接；标“需登录”的条目没有公开直链，要在发布方网站登录后手动下载。\n:::\n\n`,
+    `:::tip[How to use this]\nSpec citations in the articles are rewritten to these official links. Entries marked “sign-in required” have no public direct link; download them from the publisher after signing in.\n:::\n\n`,
+  );
   for (const [g, list] of Object.entries(groups)) {
-    body += `## ${GL[g] || g}\n\n| 规范 | 发布方 | 获取 |\n|---|---|---|\n`;
-    for (const s of list) body += `| ${specLabelFromFile(s.file)} | ${pub(s.url)} | ${s.manual ? `[官方页面（需登录）](${s.url})` : `[官方下载](${s.url})`} |\n`;
+    body += `## ${GL[g] || g}\n\n| ${tr('规范', 'Specification')} | ${tr('发布方', 'Publisher')} | ${tr('获取', 'Get it')} |\n|---|---|---|\n`;
+    for (const s of list) body += `| ${specLabelFromFile(s.file)} | ${pub(s.url)} | ${s.manual ? `[${tr('官方页面（需登录）', 'Official page (sign-in required)')}](${s.url})` : `[${tr('官方下载', 'Official download')}](${s.url})`} |\n`;
     body += '\n';
   }
-  body += `## 平台官方文档\n\n平台驱动栈相关结论引用的是各厂商官方在线文档（不是标准组织规范），见各篇“规范出处”：\n\n- Microsoft Learn — Windows USB 驱动（WinUSB、KMDF、UCX）\n- docs.kernel.org — Linux USB / Gadget / Raw Gadget / USB/IP\n- developer.apple.com — IOKit、DriverKit、USBDriverKit、HIDDriverKit\n- source.android.com / developer.android.com — USB Host、AOA、Gadget HAL\n`;
-  writeDoc('reference/specs', { title: '规范索引', description: `USBTree 引用的 ${SPEC_LIST.length} 份官方规范与下载地址。`, slug: 'reference/specs', topic: 'reference' }, body);
+  body += tr(
+    `## 平台官方文档\n\n平台驱动栈相关结论引用的是各厂商官方在线文档（不是标准组织规范），见各篇“规范出处”：\n\n- Microsoft Learn — Windows USB 驱动（WinUSB、KMDF、UCX）\n- docs.kernel.org — Linux USB / Gadget / Raw Gadget / USB/IP\n- developer.apple.com — IOKit、DriverKit、USBDriverKit、HIDDriverKit\n- source.android.com / developer.android.com — USB Host、AOA、Gadget HAL\n`,
+    `## Platform documentation\n\nConclusions about a platform's driver stack cite that vendor's own online docs (not a standards-body specification). See “Spec sources” on each page:\n\n- Microsoft Learn — Windows USB drivers (WinUSB, KMDF, UCX)\n- docs.kernel.org — Linux USB / Gadget / Raw Gadget / USB/IP\n- developer.apple.com — IOKit, DriverKit, USBDriverKit, HIDDriverKit\n- source.android.com / developer.android.com — USB Host, AOA, Gadget HAL\n`,
+  );
+  writeDoc('reference/specs', {
+    title: tr('规范索引', 'Specification index'),
+    description: tr(`USBTree 引用的 ${SPEC_LIST.length} 份官方规范与下载地址。`, `${SPEC_LIST.length} official specifications cited by USBTree, with download links.`),
+    slug: 'reference/specs', topic: 'reference',
+  }, body);
 }
 
 // ───────────────────────────── 图谱数据 ─────────────────────────────
+// 英文节点名只取已经写在术语表或唯一对应文章标题里的叫法，对不上的保留中文。
+const glossEn = (() => {
+  const map = new Map();
+  for (const line of read('90-附录/01-术语表.md').split('\n')) {
+    const m = line.match(/^-\s+(.+?)[（(](.+?)[）)]/);
+    if (m) map.set(m[1].trim(), m[2].trim());
+  }
+  return map;
+})();
+const docOwners = new Map();
+for (const e of ent) if (e.docs) docOwners.set(e.docs, (docOwners.get(e.docs) || 0) + 1);
+const entityName = (e) => {
+  if (LANG !== 'en' || !/[\u4e00-\u9fff]/.test(e.name || '')) return e.name;
+  const stem = String(e.name).replace(/（.*?）/g, '').replace(/\(.*?\)/g, '').trim();
+  if (glossEn.has(stem)) return glossEn.get(stem);
+  if (glossEn.has(e.name)) return glossEn.get(e.name);
+  if (e.docs && docOwners.get(e.docs) === 1 && meta[e.docs]) return meta[e.docs].title;
+  return e.name;
+};
 const graph = {
-  nodes: ent.map((e) => ({ id: e.id, name: e.name, type: e.type, code: e.code || null, doc: e.docs && meta[e.docs] ? { title: meta[e.docs].title, url: prefixHref(meta[e.docs].url) } : null })),
+  nodes: ent.map((e) => ({ id: e.id, name: entityName(e), type: e.type, code: e.code || null, doc: e.docs && meta[e.docs] ? { title: meta[e.docs].title, url: prefixHref(meta[e.docs].url) } : null })),
   edges: relsAll.map((r) => ({ id: r.id, from: r.from, to: r.to, type: r.type, note: r.note || null, evidence: r.evidence && meta[r.evidence] ? { title: meta[r.evidence].title, url: prefixHref(meta[r.evidence].url) } : null })),
 };
 fs.writeFileSync(path.join(GEN, LANG === 'en' ? 'graph.en.json' : 'graph.json'), JSON.stringify(graph));
@@ -692,12 +736,16 @@ const filesIn = (dir) => [...pages.keys()].filter((r) => path.posix.dirname(r) =
 const group = (label, dir, collapsed = false) => ({ label, collapsed, items: [{ label: '分枝概览', link: dirIndex.get(dir) }, ...filesIn(dir).map(item)] });
 const subGroups = (dir, collapsed) => [...dirIndex.keys()].filter((d) => path.posix.dirname(d) === dir).sort().map((d) => group(dirLabel(d), d, collapsed));
 const techDoc = (re) => [...pages.keys()].filter((r) => r.startsWith('tech-doc/') && re.test(r)).sort().map(item);
+const DIR_ZH_EN = Object.fromEntries(Object.entries(DIR_LABEL).filter(([k]) => DIR_LABEL_EN[k]).map(([k, zh]) => [zh, DIR_LABEL_EN[k]]));
 function navLabel(label) {
   if (LANG !== 'en' || typeof label !== 'string') return label;
   if (NAV_EN[label]) return NAV_EN[label];
+  if (DIR_ZH_EN[label]) return DIR_ZH_EN[label];
+  if (DIR_LABEL_EN[label]) return DIR_LABEL_EN[label];
   let m = label.match(/^实战案例（(\d+)）$/); if (m) return `Case studies (${m[1]})`;
   m = label.match(/^代码视频讲解（(\d+)）$/); if (m) return `Code videos (${m[1]})`;
-  m = label.match(/^(.+)（建设中）$/); if (m) return `${NAV_EN[m[1]] || m[1]} (in progress)`;
+  m = label.match(/^分枝概览（(\d+) 篇）$/); if (m) return `Branch overview (${m[1]} articles)`;
+  m = label.match(/^(.+)（建设中）$/); if (m) return `${NAV_EN[m[1]] || DIR_ZH_EN[m[1]] || DIR_LABEL_EN[m[1]] || m[1]} (in progress)`;
   return label;
 }
 function locNode(node) {

@@ -42,6 +42,8 @@ jobs:
         run: npm run build
       - name: 检查内链（0 断链）
         run: python3 scripts/check_links.py dist
+      - name: 检查英文站可见中文
+        run: pip install pyyaml && python3 ../tools/check_en_locale.py
       - uses: actions/upload-artifact@v4
         with:
           name: site
