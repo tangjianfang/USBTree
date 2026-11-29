@@ -12,5 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: 安装命名区块校验依赖（PyYAML）
         run: python3 -m pip install --disable-pip-version-check pyyaml
+      - name: 安装 ffprobe（音频课第 17 项核对网页 MP3）
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: 全库一致性校验（链接/围栏/图谱/frontmatter/标题/孤页/统计）
         run: bash tools/validate.sh
