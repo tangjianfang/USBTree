@@ -19,3 +19,25 @@
   Cache-Control: public, max-age=86400
 /videos/*.vtt
   Cache-Control: public, max-age=86400
+# 首页和学习看板每次向源站核对，避免手机把旧 HTML 当成当前部署。
+# /version.json 不进缓存：页面拿它对比眼前这份是不是最新构建。
+# 不要把这组规则套到 /_astro/*、/audio/*、/videos/*（上面的视频缓存保持不动）。
+/
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/learn
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/learn/
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/learn/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/version.json
+  Cache-Control: no-store
+  CDN-Cache-Control: no-store
+  X-Robots-Tag: noindex

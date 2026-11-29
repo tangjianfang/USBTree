@@ -171,6 +171,19 @@ nav.sidebar a[aria-current='page'] { font-weight: 600; }
 .landing { max-width: 76rem; margin: 0 auto; }
 .landing a { text-decoration: none; }
 .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .06em; color: var(--sl-color-text-accent); margin: 0 0 .5rem; }
+.build-stamp { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .15rem; margin: 0 0 .85rem; font-size: .8rem; line-height: 1.45; color: var(--sl-color-gray-3); font-variant-numeric: tabular-nums; }
+.build-stamp .bs-item { white-space: nowrap; }
+.build-stamp .bs-item + .bs-item::before,
+.build-stamp .bs-fresh:not([hidden])::before { content: '·'; margin: 0 .45rem 0 .15rem; color: var(--sl-color-gray-5); font-weight: 400; }
+.build-stamp time, .build-stamp .bs-sha { color: var(--sl-color-white); font-weight: 700; }
+.build-stamp .bs-fresh[data-state='current'] { color: var(--sl-color-accent); font-weight: 700; }
+.build-stamp .bs-fresh[data-state='stale'] { color: #b45309; font-weight: 700; }
+:root[data-theme='dark'] .build-stamp .bs-fresh[data-state='stale'] { color: #fbbf24; }
+.build-stamp .bs-refresh { min-height: 44px; margin: 0 0 0 .35rem; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--sl-color-hairline); background: var(--sl-color-bg); color: var(--sl-color-white); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.build-stamp .bs-refresh:hover { border-color: var(--sl-color-accent); color: var(--sl-color-text-accent); }
+.build-stamp .bs-refresh:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
+.build-stamp [hidden] { display: none !important; }
+.learn .build-stamp { margin: .15rem 0 .85rem; }
 .hero2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; padding: 2.5rem 0 2rem; }
 .hero2 h1 { font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem); line-height: 1.2; margin: 0; letter-spacing: -.02em; color: var(--sl-color-white); font-weight: 800; }
 .hero2 .lede { font-size: 1.05rem; line-height: 1.8; color: var(--sl-color-gray-2); margin: 1.1rem 0 0; max-width: 40rem; }

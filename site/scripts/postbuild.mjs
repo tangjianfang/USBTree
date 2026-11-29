@@ -25,4 +25,15 @@ const purge = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true }
 } };
 purge(DIST);
 const html = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? html(path.join(d, e.name)) : e.name.endsWith('.html') ? 1 : 0), 0);
-console.log(`postbuild: 原样文件 ${n} 个；HTML ${html(DIST)} 个`);
+const baked = JSON.parse(fs.readFileSync(path.join(SITE, 'src/generated/build.json'), 'utf8'));
+const versionPath = path.join(DIST, 'version.json');
+if (!fs.existsSync(versionPath)) {
+  console.error('postbuild: dist/version.json 缺失（public/version.json 未打进产物）');
+  process.exit(1);
+}
+const published = JSON.parse(fs.readFileSync(versionPath, 'utf8'));
+if (published.sha !== baked.sha || published.time !== baked.time) {
+  console.error(`postbuild: version.json ${published.sha} ${published.time} 与页面构建标记 ${baked.sha} ${baked.time} 不一致`);
+  process.exit(1);
+}
+console.log(`postbuild: 原样文件 ${n} 个；HTML ${html(DIST)} 个；版本 ${published.sha} ${published.time}`);

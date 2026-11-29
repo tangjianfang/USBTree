@@ -69,6 +69,12 @@ site/
 
 播放时按 `currentTime` 二分查找当前句，给这句包上的 `<span class="ra-s">` 加高亮，并在它离开可视区时滚动过去（手动滚动后 4 秒内不抢滚动，可关「跟随」）。点任意一句跳到该句；语速 0.75/1/1.25/1.5；支持锁屏和耳机线控（Media Session）。分块规则（`BLOCK / SKIP / STOP` 三个选择器）在 `gen_tts.py` 与 `ReadAloud.astro` 各有一份，改一边必须改另一边。文章改过而没重新生成时，validate 第 14 项会提醒；页面照样能播，对不上原文的句子退回整段高亮。
 
+## 首页版本标记
+
+首页（`/`）和学习看板（`/learn/`）在页首显示**这次构建**的 git 短提交号，以及该提交的提交时间（`Asia/Shanghai`，到分钟）。`scripts/build-info.mjs` 在构建时用 `git rev-parse --short=7` 和 `git log -1 --format=%cI` 写进页面，并写成 `/version.json`（不入库）。页面加载后再以 `fetch('/version.json?t=…', { cache: 'no-store' })` 取一次：提交号一致显示「已是最新」/ “Up to date”，不一致显示「可能不是最新」/ “May not be the latest”和「刷新」/ Refresh（刷新会换一个查询参数，避开手机对 `/` 的缓存）。请求失败时时间和版本仍在，状态为「未能核对」/ “Couldn't check”。学习看板跟随界面语言；首页固定中文。
+
+`public/_headers` 给 `/`、`/learn/` 和 `/version.json` 设了短缓存（页面 `max-age=0, must-revalidate`，版本文件 `no-store`）。`/_astro/`、`/audio/`、`/videos/` 不在这组规则里，视频仍是 `max-age=86400`。
+
 ## 部署
 
 `.github/workflows/site.yml`：PR 上构建 + 检查；`main` 上若配置了 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID` 就部署到 Pages 项目 `usbtree`。手动部署：
