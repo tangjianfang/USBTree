@@ -8,24 +8,30 @@
   },
   "10-树干-USB核心/08-枚举流程与标准请求.md": {
     "slug": "usb-enumeration",
-    "duration": 188.951,
+    "duration": 187.747,
     "sentences": 32,
-    "bytes": 945000,
-    "voice": "zh-CN-Xiaochen:DragonHDLatestNeural"
+    "bytes": 939000,
+    "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+    "lang": "zh",
+    "audio": "/audio/usb-enumeration/audio.mp3"
   },
   "20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md": {
     "slug": "hid-report-descriptor",
-    "duration": 407.472,
+    "duration": 403.234,
     "sentences": 64,
-    "bytes": 2037720,
-    "voice": "zh-CN-Xiaochen:DragonHDLatestNeural"
+    "bytes": 2016480,
+    "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+    "lang": "zh",
+    "audio": "/audio/hid-report-descriptor/audio.mp3"
   },
   "30-枝干-接口与供电/02-USBType-C详解.md": {
     "slug": "usb-type-c",
-    "duration": 405.48,
+    "duration": 401.932,
     "sentences": 65,
-    "bytes": 2027760,
-    "voice": "zh-CN-Xiaochen:DragonHDLatestNeural"
+    "bytes": 2010000,
+    "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+    "lang": "zh",
+    "audio": "/audio/usb-type-c/audio.mp3"
   },
   "60-枝干-主机侧与实现/固件开发入门/01-USB设备固件整体架构.md": {
     "slug": "firmware-architecture",
