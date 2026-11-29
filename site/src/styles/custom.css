@@ -292,3 +292,21 @@ nav.sidebar a[aria-current='page'] { font-weight: 600; }
 pre.mermaid.mermaid-error { white-space: pre-wrap; color: var(--sl-color-red-high, #b91c1c); font-size: .85rem; }
 /* 脑图/流程图里的 <br/> 多行标签居中 */
 .mz-wrap .mermaid .nodeLabel, .mz-wrap .mermaid .label { text-align: center; }
+
+/* 学习中心：主题切换分组 + 目录难度圆点（data-lv 由 scripts/prepare-learn.mjs 写入） */
+.topic-switch .ts-group { display: grid; grid-template-columns: 4.2rem 1fr; gap: .25rem; align-items: start; }
+.topic-switch .ts-group ul { margin: 0; }
+.topic-switch .ts-group ul::after { display: none; }
+.topic-switch .ts-label { margin: 0; padding-top: .38rem; font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: var(--sl-color-gray-3); }
+.topic-switch .ts-group + .ts-group { margin-top: .3rem; padding-top: .3rem; border-top: 1px dashed var(--sl-color-hairline-light); }
+.topic-switch a.ts-learn:not(.current) { color: var(--sl-color-accent-high); border-color: color-mix(in srgb, var(--sl-color-accent) 35%, transparent); }
+.topic-switch .ts-legend { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; margin: .5rem 0 .9rem; padding-bottom: .6rem; border-bottom: 1px solid var(--sl-color-hairline-light); font-size: .68rem; color: var(--sl-color-gray-3); }
+.ts-legend i, nav.sidebar a[data-lv]::after { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; flex: none; }
+.ts-legend i { margin-left: .3rem; }
+.ts-legend .d1, nav.sidebar a[data-lv='1']::after { background: var(--ut-l1); }
+.ts-legend .d2, nav.sidebar a[data-lv='2']::after { background: var(--ut-l2); }
+.ts-legend .d3, nav.sidebar a[data-lv='3']::after { background: var(--ut-l3); }
+.ts-legend .d4, nav.sidebar a[data-lv='4']::after { background: var(--ut-l4); }
+nav.sidebar a[data-lv] { display: flex; align-items: center; gap: .35rem; }
+nav.sidebar a[data-lv]::after { content: ''; margin-left: auto; opacity: .85; }
+@media (min-width: 50rem) { .topic-switch .ts-group { grid-template-columns: 1fr; gap: .1rem; } .topic-switch .ts-label { padding-top: 0; } }

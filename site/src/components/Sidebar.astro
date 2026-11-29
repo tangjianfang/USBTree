@@ -1,21 +1,39 @@
 ---
-// 侧栏：顶部是紧凑的主题切换（两列网格），下面是当前主题的目录树。
+// 侧栏：顶部是按「学习 / 协议 / 开发 / 调试 / 参考」分组的主题切换（两列网格），下面是当前主题的目录树。
+// 目录项右侧的彩色圆点是文章难度（L1 入门 … L4 专家，data-lv 由 scripts/prepare-learn.mjs 写入）。
 import Default from '@astrojs/starlight/components/Sidebar.astro';
 import { Icon } from '@astrojs/starlight/components';
 import gen from '../generated/topics.json';
 const route = (Astro.locals as any).starlightSidebarTopics;
 const icons = Object.fromEntries(gen.topics.map((t: any) => [t.link, t.icon]));
+const ids = Object.fromEntries(gen.topics.map((t: any) => [t.link, t.id]));
+const GROUPS: [string, string[]][] = [
+  ['学习', ['learn', 'guide']],
+  ['协议知识', ['core', 'classes', 'power', 'ble']],
+  ['开发实现', ['platform', 'frameworks']],
+  ['调试 · 前沿', ['debug', 'tools', 'ai']],
+];
 const topics = route?.isPageWithTopic ? route.topics : [];
+const known = new Set(GROUPS.flatMap(([, g]) => g));
+const groups = [...GROUPS, ['参考', []] as [string, string[]]].map(([label, g]) => ({
+  label, items: topics.filter((t: any) => (g.length ? g.includes(ids[t.link]) : !known.has(ids[t.link]))),
+})).filter((g) => g.items.length);
 ---
 {topics.length > 0 && (
   <nav class="topic-switch" aria-label="主题">
-    <ul>
-      {topics.map((t: any) => (
-        <li><a href={t.link} class:list={[{ current: t.isCurrent }]} aria-current={t.isCurrent ? 'true' : undefined}>
-          {icons[t.link] && <Icon name={icons[t.link]} size="1rem" />}<span>{t.label}</span>
-        </a></li>
-      ))}
-    </ul>
+    {groups.map((g) => (
+      <div class="ts-group">
+        <p class="ts-label">{g.label}</p>
+        <ul>
+          {g.items.map((t: any) => (
+            <li><a href={t.link} class:list={[{ current: t.isCurrent, 'ts-learn': ids[t.link] === 'learn' }]} aria-current={t.isCurrent ? 'true' : undefined}>
+              {icons[t.link] && <Icon name={icons[t.link]} size="1rem" />}<span>{t.label}</span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <p class="ts-legend" aria-hidden="true">难度 <i class="d1"></i>入门 <i class="d2"></i>基础 <i class="d3"></i>进阶 <i class="d4"></i>专家</p>
   </nav>
 )}
 <Default><slot /></Default>
