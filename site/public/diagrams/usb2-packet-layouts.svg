@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 468" role="img" aria-labelledby="pktTitle pktDesc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 488" role="img" aria-labelledby="pktTitle pktDesc">
   <title id="pktTitle">USB 2.0 packet field order</title>
   <desc id="pktDesc">Token, data, and handshake packets. Field boxes are in on-wire order. Widths are not proportional to bit length.</desc>
-  <rect width="920" height="468" rx="12" fill="#f8fafc"/>
+  <rect width="920" height="488" rx="12" fill="#f8fafc"/>
   <text x="24" y="36" fill="#0f172a" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700">USB 2.0 包字段顺序 / Packet field order</text>
   <text x="24" y="58" fill="#475569" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13">从左到右是线上顺序。格子宽度不按位数比例。</text>
 
@@ -37,8 +37,8 @@
       <text x="132" y="26" text-anchor="middle" fill="#1e3a8a" font-weight="700">PID</text>
       <text x="132" y="44" text-anchor="middle" fill="#1e3a8a" font-size="11">DATA0/1</text>
       <rect x="186" width="300" height="56" rx="6" fill="#f3e8ff" stroke="#9333ea"/>
-      <text x="336" y="26" text-anchor="middle" fill="#581c87" font-weight="700">PAYLOAD</text>
-      <text x="336" y="44" text-anchor="middle" fill="#581c87" font-size="11">0–1023 byte</text>
+      <text x="336" y="24" text-anchor="middle" fill="#581c87" font-weight="700">PAYLOAD</text>
+      <text x="336" y="42" text-anchor="middle" fill="#581c87" font-size="11">LS ≤8 · FS ≤1023 · HS ≤1024</text>
       <rect x="494" width="110" height="56" rx="6" fill="#cffafe" stroke="#0891b2"/>
       <text x="549" y="26" text-anchor="middle" fill="#164e63" font-weight="700">CRC16</text>
       <text x="549" y="44" text-anchor="middle" fill="#164e63" font-size="11">2 byte</text>
@@ -69,5 +69,6 @@
     <rect x="380" y="380" width="14" height="14" rx="3" fill="#f3f4f6" stroke="#6b7280"/>
     <text x="400" y="392" fill="#334155">SYNC / EOP</text>
     <text x="24" y="432" fill="#475569">SOF 令牌没有 ADDR 与 ENDP，那 11 位改放帧号。握手包没有 CRC，靠 8 位 PID 自校验。高速 SYNC 是 32 位。</text>
+    <text x="24" y="454" fill="#475569">数据包载荷上限：低速 8 字节，全速 1023 字节，高速 1024 字节（USB 2.0 §8.4.4）。</text>
   </g>
 </svg>

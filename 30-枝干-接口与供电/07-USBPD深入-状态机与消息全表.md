@@ -184,18 +184,18 @@ sequenceDiagram
 | --- | --- |
 | 载体 | APDO (PPS)：3.3 V 起连续可调，**20 mV 电压步进**、50 mA 电流步进，上限随档位 5.9/11/16/21 V |
 | 请求 | 每次都发普通 Request（RDO 指向 PPS APDO），可实时微调电压/电流（恒压/恒流闭环，直充常用） |
-| 保活 | Sink 必须**周期性重发 Request** 维持 PPS（规范 PD Timers 表中的 PPS 相关超时窗口，见规范原文） |
+| 保活 | Sink 必须在 **tPPSRequest 最大 10 s** 内重发 Request。Source 侧 **tPPSTimeout** 为最小 12.0 s、典型 13.5 s、最大 15.0 s，超时未收到新 Request 即退出 PPS。出处 PD R3.3 Table 7.10，见[时序参数全表](../90-附录/03-时序参数全表.md) §4 |
 | 回退 | Source 超时未收到新 Request，或收到异常请求，即**退出 PPS 回落 SPR 固定档契约**；Get_PPS_Status 可查询状态 |
 
 ```mermaid
 flowchart TB
     REQ["Sink 发 Request<br/>RDO 指向 PPS APDO"]
     ACC["Accept 之后 PS_RDY<br/>按步进更新电压"]
-    Q1(["保活窗口内<br/>又收到 Request？"])
+    Q1(["tPPSTimeout 前<br/>又收到 Request？"])
     KEEP["维持 PPS 契约"]
     BACK["退出 PPS<br/>回落 SPR 固定档"]
     REQ --> ACC --> Q1
-    Q1 -->|"周期性重发"| KEEP
+    Q1 -->|"收到新 Request"| KEEP
     KEEP --> Q1
     Q1 -->|"超时或异常请求"| BACK
     classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
@@ -206,7 +206,7 @@ flowchart TB
     class BACK error
 ```
 
-步进是上表的 20 mV 与 50 mA。保活窗口的毫秒数本文没有摘出具体值，**待核实**（以 PD 定时器表原文为准，不要把 tSenderResponse 套过来）。
+步进是上表的 20 mV 与 50 mA。保活时限取自 PD R3.3 Table 7.10：Sink 重发 Request 的 tPPSRequest 最大 10 s；Source 侧 tPPSTimeout 最小 12.0 s、典型 13.5 s、最大 15.0 s。不要用 tSenderResponse 代替这两个定时器。
 
 ## 十一、EPR 模式（PD 3.1）
 
