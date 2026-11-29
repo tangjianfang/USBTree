@@ -1,23 +1,23 @@
 {
   "10-树干-USB核心/06-四种传输类型.md": {
     "slug": "usb-transfer-types",
-    "duration": 350.244,
-    "sentences": 49,
-    "bytes": 1751520,
+    "duration": 402.475,
+    "sentences": 58,
+    "bytes": 2012640,
     "voice": "zh-CN-Xiaochen:DragonHDLatestNeural"
   },
   "10-树干-USB核心/08-枚举流程与标准请求.md": {
     "slug": "usb-enumeration",
-    "duration": 157.641,
-    "sentences": 26,
-    "bytes": 788520,
+    "duration": 188.951,
+    "sentences": 32,
+    "bytes": 945000,
     "voice": "zh-CN-Xiaochen:DragonHDLatestNeural"
   },
   "20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md": {
     "slug": "hid-report-descriptor",
-    "duration": 379.632,
-    "sentences": 60,
-    "bytes": 1898400,
+    "duration": 407.472,
+    "sentences": 64,
+    "bytes": 2037720,
     "voice": "zh-CN-Xiaochen:DragonHDLatestNeural"
   },
   "30-枝干-接口与供电/02-USBType-C详解.md": {
