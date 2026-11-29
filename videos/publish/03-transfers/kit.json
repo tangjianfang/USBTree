@@ -1,0 +1,59 @@
+{
+ "id": "03-transfers",
+ "title": "四种传输类型与帧调度",
+ "order": 3,
+ "group": "core",
+ "hook": "控制、批量、中断、同步，谁先占帧",
+ "source": {
+  "path": "site/public/videos/03-transfers.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 98.0,
+  "audio": "aac",
+  "channels": 1
+ },
+ "layout": {
+  "pic": [
+   48,
+   447,
+   900,
+   450
+  ],
+  "sub_y": 933,
+  "crop_h": 960
+ },
+ "covers": {
+  "cover-9x16.jpg": {
+   "width": 1080,
+   "height": 1920,
+   "bytes": 112759
+  },
+  "cover-3x4.jpg": {
+   "width": 1080,
+   "height": 1440,
+   "bytes": 106542
+  }
+ },
+ "copy": {
+  "douyin": "四种传输类型与帧调度\n\n控制、批量、中断、同步四种传输的特点与最大包长；全速 1 ms 帧与高速 125 µs 微帧里谁先占位，bInterval 如何换算轮询周期，周期性传输的 90% / 80% 上限。\n\n这是学习顺序第 3 集，共 6 集。\n\n规范出处：USB 2.0 §5.4–§5.8；USB 2.0 §5.5.4 / §5.6.4 / §5.7.4；USB 2.0 §9.6.6 表 9-13\n\n配套文章：\n四种传输类型\nhttps://usbtree.gumuhub.com/10-树干-USB核心/06-四种传输类型/\n总线带宽与调度计算\nhttps://usbtree.gumuhub.com/10-树干-USB核心/13-总线带宽与调度计算/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#03-transfers\n\n#USB #USB协议 #中断传输 #同步传输 #嵌入式 #USBTree",
+  "channels_short": "四种传输与帧调度",
+  "channels": "四种传输类型与帧调度\n\n控制、批量、中断、同步四种传输的特点与最大包长；全速 1 ms 帧与高速 125 µs 微帧里谁先占位，bInterval 如何换算轮询周期，周期性传输的 90% / 80% 上限。\n\n这是学习顺序第 3 集，共 6 集。\n\n规范出处：USB 2.0 §5.4–§5.8；USB 2.0 §5.5.4 / §5.6.4 / §5.7.4；USB 2.0 §9.6.6 表 9-13\n\n配套文章：\n四种传输类型\nhttps://usbtree.gumuhub.com/10-树干-USB核心/06-四种传输类型/\n总线带宽与调度计算\nhttps://usbtree.gumuhub.com/10-树干-USB核心/13-总线带宽与调度计算/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#03-transfers\n\n#USB #USB协议 #中断传输 #同步传输 #嵌入式 #USBTree",
+  "xhs_title": "四种传输类型与帧调度",
+  "xhs": "四种传输类型与帧调度\n\n控制、批量、中断、同步四种传输的特点与最大包长；全速 1 ms 帧与高速 125 µs 微帧里谁先占位，bInterval 如何换算轮询周期，周期性传输的 90% / 80% 上限。\n\n这是学习顺序第 3 集，共 6 集。\n\n规范出处：USB 2.0 §5.4–§5.8；USB 2.0 §5.5.4 / §5.6.4 / §5.7.4；USB 2.0 §9.6.6 表 9-13\n\n配套文章：\n四种传输类型\nhttps://usbtree.gumuhub.com/10-树干-USB核心/06-四种传输类型/\n总线带宽与调度计算\nhttps://usbtree.gumuhub.com/10-树干-USB核心/13-总线带宽与调度计算/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#03-transfers\n\n#USB #USB协议 #中断传输 #同步传输 #嵌入式 #USBTree",
+  "bili_title": "四种传输类型与帧调度｜USBTree 代码视频",
+  "bili": "四种传输类型与帧调度\n\n控制、批量、中断、同步四种传输的特点与最大包长；全速 1 ms 帧与高速 125 µs 微帧里谁先占位，bInterval 如何换算轮询周期，周期性传输的 90% / 80% 上限。\n\n这是学习顺序第 3 集，共 6 集。\n\n规范出处：USB 2.0 §5.4–§5.8；USB 2.0 §5.5.4 / §5.6.4 / §5.7.4；USB 2.0 §9.6.6 表 9-13\n\n配套文章：\n四种传输类型\nhttps://usbtree.gumuhub.com/10-树干-USB核心/06-四种传输类型/\n总线带宽与调度计算\nhttps://usbtree.gumuhub.com/10-树干-USB核心/13-总线带宽与调度计算/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#03-transfers\n\n标签：USB，USB协议，中断传输，同步传输，嵌入式，USBTree",
+  "bili_tags": "USB，USB协议，中断传输，同步传输，嵌入式，USBTree",
+  "yt_title": "四种传输类型与帧调度｜USBTree",
+  "yt": "四种传输类型与帧调度\n\n控制、批量、中断、同步四种传输的特点与最大包长；全速 1 ms 帧与高速 125 µs 微帧里谁先占位，bInterval 如何换算轮询周期，周期性传输的 90% / 80% 上限。\n\n这是学习顺序第 3 集，共 6 集。\n\n规范出处：USB 2.0 §5.4–§5.8；USB 2.0 §5.5.4 / §5.6.4 / §5.7.4；USB 2.0 §9.6.6 表 9-13\n\n配套文章：\n四种传输类型\nhttps://usbtree.gumuhub.com/10-树干-USB核心/06-四种传输类型/\n总线带宽与调度计算\nhttps://usbtree.gumuhub.com/10-树干-USB核心/13-总线带宽与调度计算/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#03-transfers\n\n#USB #USB协议 #中断传输 #同步传输 #嵌入式 #USBTree #Shorts"
+ },
+ "vertical": {
+  "path": "videos/publish/03-transfers/vertical.mp4",
+  "width": 1080,
+  "height": 1920,
+  "duration": 98.0,
+  "audio": "aac",
+  "channels": 1,
+  "sample_rate": "48000",
+  "bytes": 2825406
+ }
+}

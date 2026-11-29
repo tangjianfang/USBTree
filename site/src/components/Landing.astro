@@ -32,6 +32,21 @@ const tools = [
   { t: '规范索引', d: `${stats.specs} 份官方规范，全部指向 USB-IF / Bluetooth SIG 等官方下载`, href: '/reference/specs/', i: 'document' },
   { t: '术语表', d: '中英对照的 USB / 蓝牙术语，一页查完', href: '/90-附录/01-术语表/', i: 'open-book' },
 ];
+const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] = [];
+{
+  const by = new Map<string, { id: string; title: string; blurb: string; items: any[] }>();
+  for (const v of videos) {
+    const id = v.group || 'other';
+    if (!by.has(id)) {
+      const g = { id, title: v.groupTitle || '其他', blurb: v.groupBlurb || '', items: [] as any[] };
+      by.set(id, g);
+      videoGroups.push(g);
+    }
+    by.get(id)!.items.push(v);
+  }
+  for (const g of videoGroups) g.items.sort((a, b) => (a.order || 0) - (b.order || 0));
+  videoGroups.sort((a, b) => (a.items[0]?.groupOrder ?? 999) - (b.items[0]?.groupOrder ?? 999));
+}
 ---
 <div class="landing">
   <section class="hero2">
@@ -80,16 +95,32 @@ const tools = [
 
   {videos.length > 0 && (
   <section class="l-sec">
-    <div class="l-head"><h2>代码视频讲解</h2><a href="/videos/">全部 {videos.length} 个视频与字幕全文 →</a></div>
-    <p class="l-sub">用 Manim 代码画出来的动画：枚举、事务、调度、HID、Type-C/PD、NRZI，数值都按规范核对。点开才加载，不自动播放。</p>
-    <ul class="vid-grid">
-      {videos.map((v: any) => (
-        <li><a class="vid-card" href={`/videos/#${v.id}`}>
-          <img src={`/videos/${v.id}.thumb.jpg`} alt={`${v.title} 视频封面`} width="640" height="360" loading="lazy" decoding="async" />
-          <span class="vid-t">{v.title}</span><span class="vid-d">▶ {v.duration}</span>
-        </a></li>
-      ))}
-    </ul>
+    <div class="l-head"><h2>代码视频讲解</h2><a href="/videos/">全部 {videos.length} 集 · 字幕全文 →</a></div>
+    <p class="l-sub">按主题分组，建议按学习顺序看。数值按规范核对；点开才加载，不自动播放。</p>
+    {videoGroups.map((g) => (
+      <div class="vid-group">
+        <h3>{g.title}</h3>
+        {g.blurb && <p class="vid-blurb">{g.blurb}</p>}
+        <ul class="vid-grid">
+          {g.items.map((v: any) => (
+            <li class="vid-card">
+              <a class="vid-main" href={`/videos/#${v.id}`}>
+                <span class="vid-shot">
+                  <img src={`/videos/${v.id}.thumb.jpg`} alt={`${v.title} 视频封面`} width="640" height="360" loading="lazy" decoding="async" />
+                  {v.order ? <span class="vid-ord">{String(v.order).padStart(2, '0')}</span> : null}
+                </span>
+                <span class="vid-t">{v.title}</span>
+                <span class="vid-d">▶ {v.duration}</span>
+              </a>
+              <span class="vid-rel">
+                {v.articleUrl && <a href={v.articleUrl}>配套：{v.articleTitle}</a>}
+                {v.sceneUrl && <a href={v.sceneUrl}>动画源码</a>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </section>
   )}
 

@@ -1,0 +1,59 @@
+{
+ "id": "04-hid-report",
+ "title": "HID 报告描述符解析",
+ "order": 5,
+ "group": "class",
+ "hook": "逐字节拆开启动鼠标描述符",
+ "source": {
+  "path": "site/public/videos/04-hid-report.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 108.6,
+  "audio": "aac",
+  "channels": 1
+ },
+ "layout": {
+  "pic": [
+   48,
+   447,
+   900,
+   450
+  ],
+  "sub_y": 933,
+  "crop_h": 960
+ },
+ "covers": {
+  "cover-9x16.jpg": {
+   "width": 1080,
+   "height": 1920,
+   "bytes": 121171
+  },
+  "cover-3x4.jpg": {
+   "width": 1080,
+   "height": 1440,
+   "bytes": 118190
+  }
+ },
+ "copy": {
+  "douyin": "HID 报告描述符解析\n\n用 HID 1.11 附录 E.10 的启动鼠标描述符，逐个字节拆出前缀（bTag/bType/bSize），演示解析器状态如何变化、3 字节输入报告如何排布，并解读一条真实报告。\n\n这是学习顺序第 5 集，共 6 集。\n\n规范出处：HID 1.11 §6.2.2.2–§6.2.2.8；HID 1.11 附录 B.2 / E.10；HID Usage Tables 1.7 §4.2\n\n配套文章：\n报告描述符与 Item 编码\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码/\n鼠标详解\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/06-鼠标详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#04-hid-report\n\n#USB #HID #报告描述符 #嵌入式 #键鼠 #USBTree",
+  "channels_short": "HID报告描述符",
+  "channels": "HID 报告描述符解析\n\n用 HID 1.11 附录 E.10 的启动鼠标描述符，逐个字节拆出前缀（bTag/bType/bSize），演示解析器状态如何变化、3 字节输入报告如何排布，并解读一条真实报告。\n\n这是学习顺序第 5 集，共 6 集。\n\n规范出处：HID 1.11 §6.2.2.2–§6.2.2.8；HID 1.11 附录 B.2 / E.10；HID Usage Tables 1.7 §4.2\n\n配套文章：\n报告描述符与 Item 编码\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码/\n鼠标详解\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/06-鼠标详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#04-hid-report\n\n#USB #HID #报告描述符 #嵌入式 #键鼠 #USBTree",
+  "xhs_title": "HID 报告描述符解析",
+  "xhs": "HID 报告描述符解析\n\n用 HID 1.11 附录 E.10 的启动鼠标描述符，逐个字节拆出前缀（bTag/bType/bSize），演示解析器状态如何变化、3 字节输入报告如何排布，并解读一条真实报告。\n\n这是学习顺序第 5 集，共 6 集。\n\n规范出处：HID 1.11 §6.2.2.2–§6.2.2.8；HID 1.11 附录 B.2 / E.10；HID Usage Tables 1.7 §4.2\n\n配套文章：\n报告描述符与 Item 编码\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码/\n鼠标详解\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/06-鼠标详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#04-hid-report\n\n#USB #HID #报告描述符 #嵌入式 #键鼠 #USBTree",
+  "bili_title": "HID 报告描述符解析｜USBTree 代码视频",
+  "bili": "HID 报告描述符解析\n\n用 HID 1.11 附录 E.10 的启动鼠标描述符，逐个字节拆出前缀（bTag/bType/bSize），演示解析器状态如何变化、3 字节输入报告如何排布，并解读一条真实报告。\n\n这是学习顺序第 5 集，共 6 集。\n\n规范出处：HID 1.11 §6.2.2.2–§6.2.2.8；HID 1.11 附录 B.2 / E.10；HID Usage Tables 1.7 §4.2\n\n配套文章：\n报告描述符与 Item 编码\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码/\n鼠标详解\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/06-鼠标详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#04-hid-report\n\n标签：USB，HID，报告描述符，嵌入式，键鼠，USBTree",
+  "bili_tags": "USB，HID，报告描述符，嵌入式，键鼠，USBTree",
+  "yt_title": "HID 报告描述符解析｜USBTree",
+  "yt": "HID 报告描述符解析\n\n用 HID 1.11 附录 E.10 的启动鼠标描述符，逐个字节拆出前缀（bTag/bType/bSize），演示解析器状态如何变化、3 字节输入报告如何排布，并解读一条真实报告。\n\n这是学习顺序第 5 集，共 6 集。\n\n规范出处：HID 1.11 §6.2.2.2–§6.2.2.8；HID 1.11 附录 B.2 / E.10；HID Usage Tables 1.7 §4.2\n\n配套文章：\n报告描述符与 Item 编码\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码/\n鼠标详解\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/HID-人机接口设备/06-鼠标详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#04-hid-report\n\n#USB #HID #报告描述符 #嵌入式 #键鼠 #USBTree #Shorts"
+ },
+ "vertical": {
+  "path": "videos/publish/04-hid-report/vertical.mp4",
+  "width": 1080,
+  "height": 1920,
+  "duration": 108.6,
+  "audio": "aac",
+  "channels": 1,
+  "sample_rate": "48000",
+  "bytes": 3054584
+ }
+}

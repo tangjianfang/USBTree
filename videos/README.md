@@ -17,14 +17,17 @@
 
 ```
 videos/
-├── videos.yaml        视频清单：id、场景类、封面时间、嵌入页面、摘要、规范出处（render.sh 与站点共用）
+├── videos.yaml        视频清单：id、分组、学习顺序、场景类、封面时间、嵌入页面、摘要、规范出处（render.sh、publish.sh 与站点共用）
 ├── usbstyle.py        共享样式：配色（与站点深色主题一致）、字体、字幕条、章节标签、片头片尾、时序图 / 状态条组件
 ├── scenes/            每个主题一个场景文件
 ├── scripts/           每个视频的旁白 / 字幕稿与规范核对表
-├── render.sh          旁白合成 + 渲染 + 混音 + 压缩 + 封面 + 字幕 → site/public/videos/
+├── render.sh          旁白合成 + 渲染 + 混音 + 压缩 + 封面 + 字幕 → site/public/videos/，并生成发布包
+├── publish.sh         只从已有 16:9 母版生成短视频发布包（不重渲染、不重新配音）
 ├── cues2vtt.py        场景运行时记录的字幕时间轴 → WebVTT；汇总 manifest.json
 ├── tools/voiceover.py 字幕 → 朗读稿 → 逐句 TTS → 时长表；按最终时间轴混音、loudnorm、AAC
+├── tools/publish_kit.py  竖版画面、封面、各平台文案
 ├── voice/timing/      每个视频的旁白时长表（入库，场景据此放慢画面）
+├── publish/<id>/      短视频发布包（入库）：vertical.mp4、两张封面、文案.md
 ├── requirements.txt
 └── out/               中间产物（gitignore）
 ```
@@ -39,9 +42,10 @@ sudo apt-get install -y ffmpeg fonts-noto-cjk libcairo2-dev libpango1.0-dev pkg-
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r videos/requirements.txt
 
-videos/render.sh                         # 全部（1920×1080 · 30 fps · H.264 CRF 30）
+videos/render.sh                         # 全部（1920×1080 · 30 fps · H.264 CRF 30），并写发布包
 videos/render.sh 05-typec-pd             # 只渲染一个
-QUALITY=draft videos/render.sh 02-packets  # 480p 草稿，输出到 videos/out/，不覆盖站点文件
+QUALITY=draft videos/render.sh 02-packets  # 480p 草稿，输出到 videos/out/，不覆盖站点文件，也不做发布包
+PUBLISH=0 videos/render.sh 01-enumeration  # 正式渲染，但跳过短视频发布包
 WEBM=1 videos/render.sh                  # 额外生成 VP9 WebM（默认不生成，站点只用 MP4）
 NARRATION=0 videos/render.sh             # 无声版（按阅读速度的原时间轴）
 ```
@@ -68,14 +72,52 @@ voice:
 - 调读法：`python3 videos/tools/voiceover.py say "字幕原文"` 打印朗读稿；整句改写放在脚本的 `EXACT` 表。
 - azure 引擎：需要一个 Speech 资源（`az cognitiveservices account create --kind SpeechServices --sku F0 …`，F0 每月 50 万字符免费，6 个视频一次约 0.5 万计费字符）。密钥写到 `~/.azure-speech/env`（`AZURE_SPEECH_KEY=…`、`AZURE_SPEECH_REGION=…`，`chmod 600`，**不要入库**），或用同名环境变量。没有密钥的贡献者把 `engine` 改成 `edge-tts` 即可，但时长会变，画面时间轴随之重排。
 - 合成缓存在 `out/voice/`（gitignore）；同一句话、同一声音不会重复请求。
-- 发布：渲染后正常提交 `site/public/videos/` 的改动，站点按 [site/README.md](../site/README.md) 构建 / 部署即可。
+- 发布到站点：渲染后提交 `site/public/videos/` 的改动，站点按 [site/README.md](../site/README.md) 构建 / 部署。竖版不要放进 `site/public/`。
 
 ## 新增一个视频
 
+站点首页和 `/videos/` 只读取「清单里有、并且 `site/public/videos/<id>.mp4` 已经存在」的条目。加一集就是改清单再渲染，不用改页面模板。
+
 1. 在 `scenes/` 新建 `sNN_xxx.py`，继承 `usbstyle.USBScene`，设好 `TITLE` / `SLUG`；用 `intro()`、`chapter()`、`say()`、`outro([...出处])` 组织画面。
-2. 在 `videos.yaml` 加一条：`pages` 写要嵌入的知识树正文（仓库相对路径），`specs` 写规范章节。
-3. `QUALITY=draft videos/render.sh <id>` 看草稿（含旁白），用 ffmpeg 抽帧检查重叠、裁切、缺字（豆腐块）；没问题再正式渲染。
+2. 在 `videos.yaml` 的 `videos:` 加一条。`pages` 写要嵌入的知识树正文（仓库相对路径），`specs` 写规范章节，`group` 用已有分组或在 `groups:` 里加一组，`order` 填下一个学习顺序，`short`（≤16 字）、`hook`（封面一句）、`tags`（话题，不要带 `#`）给短视频发布包用。
+3. `QUALITY=draft videos/render.sh <id>` 看草稿（含旁白），用 ffmpeg 抽帧检查重叠、裁切、缺字（豆腐块）；没问题再正式渲染。正式渲染结束会调用 `publish.sh`。
 4. 在 `scripts/` 写旁白稿和“规范核对表”，每个数字都要能对到规范原文的章节 / 表号；查不到的标 **待核实**。
+
+## 短视频发布包
+
+母版是 16:9，字幕烧在画面底部。短视频平台要 9:16。不要把横版黑边一垫就传，也不要在竖版上再叠一层字幕。
+
+```bash
+videos/publish.sh                    # 清单里每一个已有母版
+videos/publish.sh 01-enumeration     # 只做一集
+```
+
+依赖 ffmpeg、Pillow（`python3-pil` 或 `pip install pillow`）和中文字体（`fonts-noto-cjk`）。不需要 Manim，也不需要 Azure 密钥：它只读 `site/public/videos/<id>.mp4` 和同名 `.vtt`。
+
+每一集写到 `videos/publish/<id>/`（入库，不进 `site/public/`，避免 Pages 体积翻倍）：
+
+| 文件 | 用途 |
+|---|---|
+| `vertical.mp4` | 1080×1920，H.264 + AAC。底部字幕条已裁掉，按 WebVTT 在画面下方重写一行更大的字幕，落在平台按钮和底部文案上面 |
+| `cover-9x16.jpg` | 抖音、视频号、B站、YouTube Shorts 的封面 |
+| `cover-3x4.jpg` | 小红书常用的 3:4 封面 |
+| `文案.md` | 各平台可直接粘贴的标题、正文、话题，链到配套文章和 `https://usbtree.gumuhub.com/videos/#<id>` |
+| `kit.json` | 时长、分辨率、体积和同一份文案 |
+
+文案只复述该集摘要和 `videos.yaml` 里的规范出处，不写互动引导。字数超过平台常见上限时命令会失败，不会截成半句。片尾「规范出处」在竖版字幕里收成「规范出处见画面」，章节仍留在画面上。
+
+上传时用竖版 MP4，按平台选封面，打开 `文案.md` 复制对应代码块。不要再打开平台自动字幕。
+
+## 计划中的主题
+
+下面这些还没有成片。站点不展示，也不要做成「即将上线」的空卡片。做成片时按上面的「新增一个视频」走。
+
+| 主题 | 可能对上的正文 |
+|---|---|
+| LTSSM | USB 3.x 链路训练 |
+| UVC | 视频类 |
+| BLE HOGP | HID over GATT |
+| xHCI | 主机控制器 |
 
 ## 许可
 

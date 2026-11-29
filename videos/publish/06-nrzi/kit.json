@@ -1,0 +1,59 @@
+{
+ "id": "06-nrzi",
+ "title": "NRZI 编码与位填充",
+ "order": 1,
+ "group": "signal",
+ "hook": "连续 6 个 1，就要插一个 0",
+ "source": {
+  "path": "site/public/videos/06-nrzi.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 94.2,
+  "audio": "aac",
+  "channels": 1
+ },
+ "layout": {
+  "pic": [
+   48,
+   447,
+   900,
+   450
+  ],
+  "sub_y": 933,
+  "crop_h": 960
+ },
+ "covers": {
+  "cover-9x16.jpg": {
+   "width": 1080,
+   "height": 1920,
+   "bytes": 88003
+  },
+  "cover-3x4.jpg": {
+   "width": 1080,
+   "height": 1440,
+   "bytes": 83447
+  }
+ },
+ "copy": {
+  "douyin": "NRZI 编码与位填充\n\n逐位画出 SYNC、ACK PID 与 EOP 的 NRZI 波形，演示连续 6 个 1 后插 0 的位填充、接收方如何删除，以及高速 EOP 故意违反位填充的做法。\n\n这是学习顺序第 1 集，共 6 集。\n\n规范出处：USB 2.0 §7.1.8–§7.1.10；USB 2.0 §7.1.13.2；USB 2.0 §8.3.1 表 8-1\n\n配套文章：\n信号编码与比特流\nhttps://usbtree.gumuhub.com/10-树干-USB核心/04-信号编码与比特流/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#06-nrzi\n\n#USB #NRZI #位填充 #USB协议 #嵌入式 #USBTree",
+  "channels_short": "NRZI与位填充",
+  "channels": "NRZI 编码与位填充\n\n逐位画出 SYNC、ACK PID 与 EOP 的 NRZI 波形，演示连续 6 个 1 后插 0 的位填充、接收方如何删除，以及高速 EOP 故意违反位填充的做法。\n\n这是学习顺序第 1 集，共 6 集。\n\n规范出处：USB 2.0 §7.1.8–§7.1.10；USB 2.0 §7.1.13.2；USB 2.0 §8.3.1 表 8-1\n\n配套文章：\n信号编码与比特流\nhttps://usbtree.gumuhub.com/10-树干-USB核心/04-信号编码与比特流/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#06-nrzi\n\n#USB #NRZI #位填充 #USB协议 #嵌入式 #USBTree",
+  "xhs_title": "NRZI 编码与位填充",
+  "xhs": "NRZI 编码与位填充\n\n逐位画出 SYNC、ACK PID 与 EOP 的 NRZI 波形，演示连续 6 个 1 后插 0 的位填充、接收方如何删除，以及高速 EOP 故意违反位填充的做法。\n\n这是学习顺序第 1 集，共 6 集。\n\n规范出处：USB 2.0 §7.1.8–§7.1.10；USB 2.0 §7.1.13.2；USB 2.0 §8.3.1 表 8-1\n\n配套文章：\n信号编码与比特流\nhttps://usbtree.gumuhub.com/10-树干-USB核心/04-信号编码与比特流/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#06-nrzi\n\n#USB #NRZI #位填充 #USB协议 #嵌入式 #USBTree",
+  "bili_title": "NRZI 编码与位填充｜USBTree 代码视频",
+  "bili": "NRZI 编码与位填充\n\n逐位画出 SYNC、ACK PID 与 EOP 的 NRZI 波形，演示连续 6 个 1 后插 0 的位填充、接收方如何删除，以及高速 EOP 故意违反位填充的做法。\n\n这是学习顺序第 1 集，共 6 集。\n\n规范出处：USB 2.0 §7.1.8–§7.1.10；USB 2.0 §7.1.13.2；USB 2.0 §8.3.1 表 8-1\n\n配套文章：\n信号编码与比特流\nhttps://usbtree.gumuhub.com/10-树干-USB核心/04-信号编码与比特流/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#06-nrzi\n\n标签：USB，NRZI，位填充，USB协议，嵌入式，USBTree",
+  "bili_tags": "USB，NRZI，位填充，USB协议，嵌入式，USBTree",
+  "yt_title": "NRZI 编码与位填充｜USBTree",
+  "yt": "NRZI 编码与位填充\n\n逐位画出 SYNC、ACK PID 与 EOP 的 NRZI 波形，演示连续 6 个 1 后插 0 的位填充、接收方如何删除，以及高速 EOP 故意违反位填充的做法。\n\n这是学习顺序第 1 集，共 6 集。\n\n规范出处：USB 2.0 §7.1.8–§7.1.10；USB 2.0 §7.1.13.2；USB 2.0 §8.3.1 表 8-1\n\n配套文章：\n信号编码与比特流\nhttps://usbtree.gumuhub.com/10-树干-USB核心/04-信号编码与比特流/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#06-nrzi\n\n#USB #NRZI #位填充 #USB协议 #嵌入式 #USBTree #Shorts"
+ },
+ "vertical": {
+  "path": "videos/publish/06-nrzi/vertical.mp4",
+  "width": 1080,
+  "height": 1920,
+  "duration": 94.2,
+  "audio": "aac",
+  "channels": 1,
+  "sample_rate": "48000",
+  "bytes": 2490118
+ }
+}

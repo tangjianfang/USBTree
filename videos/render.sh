@@ -13,6 +13,7 @@
 #   3. 正式渲染：场景读时长表，每条字幕停留到旁白念完（usbstyle.USBScene.hold）
 #   4. tools/voiceover.py mix：按最终字幕时间轴摆放旁白，loudnorm 到 -16 LUFS，AAC 48 kHz 128 kbps
 #   5. 与画面合成 MP4，导出封面、缩略图、WebVTT
+#   6. tools/publish_kit.py：竖版发布包 → videos/publish/<id>/（PUBLISH=0 可跳过）
 #
 # 依赖：Python 3.10+、pip install -r videos/requirements.txt（manim、edge-tts）、ffmpeg、
 #       字体 Noto Sans CJK SC（fonts-noto-cjk）与 JetBrains Mono（缺失时自动回退到其它等宽字体）。
@@ -80,6 +81,9 @@ for row in "${ROWS[@]}"; do
   ffmpeg -v error -y -ss "$POSTER" -i "$SRC" -frames:v 1 -vf scale=640:-2 -q:v 4 "$DEST/$ID.thumb.jpg"   # 首页卡片缩略图
   # 字幕：场景运行时记录的时间轴 → WebVTT（站点「字幕全文」用；画面已烧录字幕，不再挂 <track>）
   python3 "$HERE/cues2vtt.py" "$OUT/$ID.cues.json" "$DEST/$ID.vtt"
+  if [ "${PUBLISH:-1}" = 1 ]; then
+    "$PY" "$HERE/tools/publish_kit.py" "$ID"
+  fi
   ls -lh "$DEST/$ID".* | awk '{print "  " $5 "\t" $9}'
 done
 [ "$QUALITY" = draft ] || python3 "$HERE/cues2vtt.py" --manifest "$OUT" "$DEST/manifest.json"
