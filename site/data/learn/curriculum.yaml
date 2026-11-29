@@ -206,6 +206,56 @@ modules:
     goal: MCU USB 外设能力差异、TinyUSB 工程结构与回调
     lessons: [60-枝干-主机侧与实现/03-设备端固件栈.md, 60-枝干-主机侧与实现/05-实战-TinyUSB设备固件.md]
     prereqs: [core-enum]
+  # ── 固件开发入门（60/固件开发入门/）──
+  - id: fwb-arch
+    category: implement
+    stage: 1
+    title: 设备固件架构与工具链
+    goal: 说清 MCU 里时钟、上拉、PHY、SIE、端点缓冲各管什么，固件分哪五层，桌上需要哪些工具
+    lessons: [60-枝干-主机侧与实现/固件开发入门/00-固件开发入门索引.md, 60-枝干-主机侧与实现/固件开发入门/01-USB设备固件整体架构.md, 60-枝干-主机侧与实现/固件开发入门/10-固件开发工具链.md]
+    prereqs: [core-map]
+  - id: fwb-enum
+    category: implement
+    stage: 2
+    title: 枚举与 EP0 的固件视角
+    goal: 上电到 Configured 每步固件做什么、各有多少时间；SETUP/数据/状态三阶段与 NAK/STALL/ZLP 规则
+    lessons: [60-枝干-主机侧与实现/固件开发入门/02-上电到枚举完成的固件视角.md, 60-枝干-主机侧与实现/固件开发入门/03-EP0控制传输与端点状态机.md]
+    prereqs: [fwb-arch, core-enum]
+  - id: fwb-desc
+    category: implement
+    stage: 2
+    title: 描述符设计与编写
+    goal: 从需求推出描述符树，逐字节写对配置集合并会自检
+    lessons: [60-枝干-主机侧与实现/固件开发入门/04-描述符设计与编写.md]
+    prereqs: [fwb-enum, core-desc]
+  - id: fwb-stack
+    category: implement
+    stage: 2
+    title: 协议栈选型与第一个固件
+    goal: 按芯片、RTOS、许可证选设备端协议栈；用 RP2040 + TinyUSB 跑通 HID 键盘并验证
+    lessons: [60-枝干-主机侧与实现/固件开发入门/05-协议栈选型对比.md, 60-枝干-主机侧与实现/固件开发入门/06-第一个固件-RP2040-HID键盘.md]
+    prereqs: [fwb-arch]
+  - id: fwb-boot
+    category: implement
+    stage: 2
+    title: 引导加载与 DFU / UF2 升级
+    goal: Flash 分区与进入升级模式的方式；DFU 1.1 与 UF2 的流程与取舍
+    lessons: [60-枝干-主机侧与实现/固件开发入门/08-引导加载与DFU-UF2升级.md]
+    prereqs: [fwb-stack]
+  - id: fwb-power
+    category: implement
+    stage: 3
+    title: 固件低功耗与远程唤醒
+    goal: 挂起电流与时序、远程唤醒的三道开关与固件实现
+    lessons: [60-枝干-主机侧与实现/固件开发入门/07-低功耗-挂起与远程唤醒.md]
+    prereqs: [fwb-enum]
+  - id: fwb-debug
+    category: implement
+    stage: 3
+    title: 固件调试排障
+    goal: 按不识别/描述符错误/反复重枚举/传输卡住四棵决策树定位问题
+    lessons: [60-枝干-主机侧与实现/固件开发入门/09-固件调试排障决策树.md]
+    prereqs: [fwb-enum, fwb-desc]
   - id: fw-web
     category: implement
     stage: 2
@@ -289,3 +339,8 @@ tracks:
     icon: magnifier
     desc: 先懂包和时序，再按观测分层选工具，用案例练排障，最后进入合规测试与 AI 辅助分析。
     modules: [core-phy, core-packet, core-desc, core-enum, core-hub-power, dbg-tools, dbg-enum, hs-usb3, dbg-cases, core-timing, dbg-compliance, ai-usb]
+  - id: firmware
+    title: 设备固件入门
+    icon: laptop
+    desc: 第一次写 USB 设备固件：从 MCU 硬件与五层架构讲起，经枚举、EP0、描述符、协议栈选型跑通第一个 RP2040 键盘，再到低功耗、升级与排障。
+    modules: [core-map, fwb-arch, core-desc, core-enum, fwb-enum, fwb-desc, fwb-stack, fwb-boot, fwb-power, fwb-debug, plat-fw, dbg-enum]

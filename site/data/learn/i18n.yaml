@@ -215,6 +215,7 @@ tracks:
   typec: { title: Type-C / PD power, desc: "From CC detection and BC 1.2 to PD contracts and timers, then USB3/USB4 high speed and PD failure cases." }
   ble: { title: BLE wireless peripherals, desc: "Link layer and advertising, GATT and pairing, HID over GATT (HOGP), finishing with Web Bluetooth and cases." }
   driver: { title: Drivers & platforms, desc: "Host controllers, Windows/Linux driver stacks, virtual USB and device firmware, plus common classes such as CDC/MSC/UVC/UAC." }
+  firmware: { title: Device firmware basics, desc: "Your first USB device firmware: MCU hardware and the five-layer architecture, enumeration, EP0, descriptors and stack choice, a first RP2040 keyboard, then low power, firmware upgrade and debugging." }
   debug: { title: Debugging & testing, desc: "Packets and timing first, then pick tools by observation layer, practise with real cases, and finish with compliance testing and AI-assisted analysis." }
 categories:
   foundation: { label: Protocol basics, desc: "Generations, physical layer, packets and transactions, the four transfer types, descriptors, enumeration, hubs and power management" }
