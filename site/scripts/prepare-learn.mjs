@@ -113,6 +113,11 @@ const learnTopic = {
       { label: '记忆卡', link: '/learn/cards/' },
     ] },
     { label: '我的记录 · 导入导出', link: '/learn/me/' },
+    { label: '配套资源', collapsed: true, items: [
+      { label: '代码视频讲解', link: '/videos/' },
+      { label: 'USB 整体架构图（海报 · 壁纸）', link: '/posters/' },
+      { label: '开发工具库', link: '/tools-hub/' },
+    ] },
     { label: '模块详情', collapsed: true, items: cur.categories.map((c) => ({
       label: c.label, collapsed: true,
       items: modules.filter((m) => m.category === c.id).map((m) => ({ label: m.title, link: `/learn/module/${m.id}/`, attrs: { 'data-lv': String(m.stage) } })),

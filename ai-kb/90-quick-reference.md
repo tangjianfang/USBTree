@@ -271,7 +271,7 @@ generated: 2026-11-29
 | USB 10Gbps | USB 3.2 Gen 2 | USB 3.1 / USB 3.1 Gen 2（SuperSpeed+） |
 | USB 20Gbps | USB 3.2 Gen 2×2 | USB 3.2 |
 | USB 40Gbps | USB4 Gen 3×2 | USB4 |
-| USB 80Gbps | USB4 v2（非对称） | USB4 2.0 |
+| USB 80Gbps | USB4 v2（Gen 4） | USB4 2.0 |
 
 ### 13) USB3 Header Packet 字段迷你表（DW0/DW1）
 
@@ -311,40 +311,7 @@ generated: 2026-11-29
 | nCapsCount | 50 | Source Capabilities 重发上限 |
 | tTypeCSendSourceCap | 100~200 ms | 上电后首广播窗口 |
 
-<!-- NAMING:BEGIN
-| USB 480Mbps | USB 2.0 | USB 2.0 Hi-Speed、USB 2.0 High Speed | 0 Gbps |
-| USB 5Gbps | USB 3.2 Gen 1 | USB 3.0、USB 3.1 Gen 1、SuperSpeed USB | 5 Gbps |
-| USB 10Gbps | USB 3.2 Gen 2 | USB 3.1、USB 3.1 Gen 2、SuperSpeed USB 10Gbps、SuperSpeed+ | 10 Gbps |
-| USB 20Gbps | USB 3.2 Gen 2×2 | USB 3.2（双通道） | 20 Gbps |
-| USB 40Gbps | USB4 Gen 3×2 | USB4 | 40 Gbps |
-| USB 80Gbps | USB4 v2（Gen 4） | USB4 2.0 | 80 Gbps |
-NAMING:END -->
-| 现行标识（USB-IF） | 规范名 | 旧称（已弃用传播名） | 标称速率 |
-|---|---|---|---|
-| USB 480Mbps | USB 2.0 | USB 2.0 Hi-Speed、USB 2.0 High Speed | 0 Gbps |
-| USB 5Gbps | USB 3.2 Gen 1 | USB 3.0、USB 3.1 Gen 1、SuperSpeed USB | 5 Gbps |
-| USB 10Gbps | USB 3.2 Gen 2 | USB 3.1、USB 3.1 Gen 2、SuperSpeed USB 10Gbps、SuperSpeed+ | 10 Gbps |
-| USB 20Gbps | USB 3.2 Gen 2×2 | USB 3.2（双通道） | 20 Gbps |
-| USB 40Gbps | USB4 Gen 3×2 | USB4 | 40 Gbps |
-| USB 80Gbps | USB4 v2（Gen 4） | USB4 2.0 | 80 Gbps |
-
-| 现行标识（USB-IF） | 规范名 | 旧称（已弃用传播名） | 标称速率 |
-|---|---|---|---|
-| USB 480Mbps | USB 2.0 | USB 2.0 Hi-Speed、USB 2.0 High Speed | 0 Gbps |
-| USB 5Gbps | USB 3.2 Gen 1 | USB 3.0、USB 3.1 Gen 1、SuperSpeed USB | 5 Gbps |
-| USB 10Gbps | USB 3.2 Gen 2 | USB 3.1、USB 3.1 Gen 2、SuperSpeed USB 10Gbps、SuperSpeed+ | 10 Gbps |
-| USB 20Gbps | USB 3.2 Gen 2×2 | USB 3.2（双通道） | 20 Gbps |
-| USB 40Gbps | USB4 Gen 3×2 | USB4 | 40 Gbps |
-| USB 80Gbps | USB4 v2（Gen 4） | USB4 2.0 | 80 Gbps |
-
-| 现行标识（USB-IF） | 规范名 | 旧称（已弃用传播名） | 标称速率 |
-|---|---|---|---|
-| USB 480Mbps | USB 2.0 | USB 2.0 Hi-Speed、USB 2.0 High Speed | 0 Gbps |
-| USB 5Gbps | USB 3.2 Gen 1 | USB 3.0、USB 3.1 Gen 1、SuperSpeed USB | 5 Gbps |
-| USB 10Gbps | USB 3.2 Gen 2 | USB 3.1、USB 3.1 Gen 2、SuperSpeed USB 10Gbps、SuperSpeed+ | 10 Gbps |
-| USB 20Gbps | USB 3.2 Gen 2×2 | USB 3.2（双通道） | 20 Gbps |
-| USB 40Gbps | USB4 Gen 3×2 | USB4 | 40 Gbps |
-| USB 80Gbps | USB4 v2（Gen 4） | USB4 2.0 | 80 Gbps |
+## 16) 速度命名单一事实源表（graph/naming.yaml 生成）
 
 <!-- NAMING:BEGIN -->
 | 现行标识（USB-IF） | 规范名 | 旧称（已弃用传播名） | 标称速率 |

@@ -108,7 +108,7 @@ cdc_hid_kbd/
 | 配置描述符 | 9 | wTotalLength=100，bNumInterfaces=3 |
 | IAD | 8 | 声明"接口 0~1 属于 CDC 功能" |
 | CDC 控制接口 | 9 | 类 0x02，含 4 个功能描述符：Header(5)+Call Mgmt(5)+ACM(4)+Union(5) |
-| 通知端点 | 7 | 0x81 中断 IN，bInterval=1ms（实际按 2^(n-1) 换算） |
+| 通知端点 | 7 | 0x81 中断 IN，bInterval=1（全速中断端点单位为帧 = 1 ms，取值 1~255，直接即轮询周期；只有高速中断/等时端点才按 2^(bInterval−1) 换算，USB 2.0 Table 9-13） |
 | CDC 数据接口 | 9 | 类 0x0A，两个批量端点 |
 | 批量端点 ×2 | 14 | 0x02 OUT / 0x82 IN，64 字节 |
 | HID 接口 | 9 | 类 0x03，Boot 键盘 |

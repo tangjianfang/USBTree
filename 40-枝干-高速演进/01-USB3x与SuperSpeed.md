@@ -30,7 +30,7 @@ flowchart TB
     class SSDEV,HSDEV device
 ```
 
-- 每个 3.x 端口物理上有 **4 组差分线**：SSTX±/SSRX±（SuperSpeed，全双工）+ D+/D−（USB 2.0，半双工）；
+- 每个 3.x 单通道端口（Standard-A/B、Micro-B 等）物理上有 **3 组差分对**：SSTX±、SSRX±（SuperSpeed 两条单向差分对，全双工；USB 3.2 §6.2.2 "two unidirectional differential pairs"）+ D+/D−（USB 2.0，半双工）；Type-C 为双通道，SS 最多 4 对（TX1/RX1/TX2/RX2）；
 - 两条总线**电气独立、协议独立**：SS 事务从不走 D+/D−，2.0 事务从不走 SS 对；
 - 设备接哪条总线由自身能力与连接路径决定（详见 [03-各版本对比速查.md](03-各版本对比速查.md) 的澄清小节）；
 - 3.x 集线器内部实际上是"一个 2.0 hub + 一个 3.x hub"背靠背的两套逻辑（见第六节）。

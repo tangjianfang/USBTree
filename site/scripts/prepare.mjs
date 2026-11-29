@@ -571,7 +571,7 @@ const resItems = (id) => { const r = RES[id]; return r.dir
         : [{ label: dirLabel(r.dir), items: [L('分枝概览', `/${r.dir}/`), ...fs_.map(item)] }, ...subGroups(r.dir, false)]; })()
   : [L(`${r.label}（建设中）`, `/${r.placeholder}/`)]; };
 const items = {
-  guide: [L('学习路线', '/guide/learning-paths/'), ...(VIDEOS.length ? [L(`代码视频讲解（${VIDEOS.length}）`, '/videos/')] : []), L('研究路线：虚拟 USB · 驱动 · 固件', '/guide/research/'), L('知识树总图', '/00-知识树总图/'), L('关于 USBTree', '/about/'), L('如何阅读本站', '/guide/how-to-read/'),
+  guide: [L('学习路线', '/guide/learning-paths/'), ...(VIDEOS.length ? [L(`代码视频讲解（${VIDEOS.length}）`, '/videos/')] : []), L('USB 整体架构图（海报 · 壁纸）', '/posters/'), L('研究路线：虚拟 USB · 驱动 · 固件', '/guide/research/'), L('知识树总图', '/00-知识树总图/'), L('关于 USBTree', '/about/'), L('如何阅读本站', '/guide/how-to-read/'),
     { label: '项目记录', collapsed: true, items: [L('覆盖度清单', '/COVERAGE/'), L('贡献指南', '/CONTRIBUTING/'), ...filesIn('docs').map(item)] }],
   core: [group('USB 2.0 核心（树干）', '10-树干-USB核心'), group('USB 3.x / USB4', '40-枝干-高速演进')],
   classes: [{ label: '总览', items: [L('分枝概览', '/20-枝干-设备类协议/'), ...filesIn('20-枝干-设备类协议').map(item)] }, ...subGroups('20-枝干-设备类协议', true)],

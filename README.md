@@ -2,15 +2,15 @@
 
 [![validate](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml/badge.svg)](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![内容](https://img.shields.io/badge/%E5%86%85%E5%AE%B9-166%20%E7%AF%87%C2%B728796%E8%A1%8C-blue)
-<!-- usbtree-stats: articles=166 lines=28796 entities=104 edges=102 specs=71 checks=12 -->
+![内容](https://img.shields.io/badge/%E5%86%85%E5%AE%B9-167%20%E7%AF%87%C2%B729540%E8%A1%8C-blue)
+<!-- usbtree-stats: articles=167 lines=29540 entities=104 edges=102 specs=71 checks=13 -->
 
 > **知识树 × 关系图谱 × 可执行技能 × 官方规范缓存**
 >
 > 🌐 在线阅读（可搜索、手机友好）：<https://usbtree.gumuhub.com> · 构建方式见 [site/README.md](site/README.md)
 >
 > English TL;DR — A Chinese knowledge system for USB & Bluetooth LE: a hierarchical
-> knowledge tree (166 in-depth articles from the USB core to HID/CDC/MSC/UAC/UVC,
+> knowledge tree (167 in-depth articles from the USB core to HID/CDC/MSC/UAC/UVC,
 > Type-C/PD, USB4 and BLE), a typed knowledge graph (104 entities / 102 relations),
 > executable agent skills, and an index of 71 cached official specifications.
 > Content is MIT-licensed; third-party specification binaries are not
