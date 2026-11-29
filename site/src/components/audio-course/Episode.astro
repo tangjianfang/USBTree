@@ -23,8 +23,23 @@ const payload = {
 };
 const pageTitle = en ? `Episode ${idx + 1}` : ep.title;
 const pageDesc = en
-  ? `Chinese audio lesson: ${ep.title}. Controls on this page are in English.`
+  ? 'Chinese audio lesson. Controls, downloads, and status labels on this page are in English.'
   : ep.title;
+const zhPage = `/audio-courses/${course.id}/${ep.id}/`;
+let sectionNo = 0;
+const chapterLabels = ep.chapters.map((ch) => {
+  if (ch.kind === 'open') return 'Opening';
+  if (ch.kind === 'learn') return 'What you will learn';
+  if (ch.kind === 'recap') return 'Recap';
+  if (ch.kind === 'next') return 'Next episode';
+  sectionNo += 1;
+  return `Section ${sectionNo}`;
+});
+const specCounts = {
+  checked: ep.spec.filter((r) => r.status === '已核对').length,
+  tree: ep.spec.filter((r) => r.status === '知识树').length,
+  unverified: ep.spec.filter((r) => r.status === '待核实').length,
+};
 const mins = (sec: number) => Math.max(1, Math.round(sec / 60));
 ---
 <Shell title={pageTitle} description={pageDesc}>
@@ -36,7 +51,7 @@ const mins = (sec: number) => Math.max(1, Math.round(sec / 60));
   <header class="ac-hero">
     <img class="ac-ep-cover" src={ep.cover} alt={t.episodeCoverAlt} width="1400" height="1400" />
     <div>
-      {en && <h2 lang="zh-CN">{ep.title}</h2>}
+      {en && <p class="ac-dl"><a href={zhPage}>{copy.en.openChinese}</a></p>}
       <p class="ac-meta">{ready ? `${mins(ep.durationSec || 0)} ${t.minutes}` : `${t.pending} · ${t.estimated} ${mins(ep.estimateSec)} ${t.minutes}`}</p>
     </div>
   </header>
@@ -70,19 +85,23 @@ const mins = (sec: number) => Math.max(1, Math.round(sec / 60));
   <section aria-labelledby="ac-ch">
     <h2 id="ac-ch">{t.chapters}</h2>
     <ol class="ac-chapters">
-      {ep.chapters.map((ch) => (
-        <li><button type="button" data-cue={ch.cue} data-start={ch.start ?? ''}>{ch.title}</button></li>
+      {ep.chapters.map((ch, i) => (
+        <li><button type="button" data-cue={ch.cue} data-start={ch.start ?? ''} lang={en ? 'en' : 'zh-CN'}>{en ? chapterLabels[i] : ch.title}</button></li>
       ))}
     </ol>
   </section>
 
   <section aria-labelledby="ac-sub">
     <h2 id="ac-sub">{t.subtitles}</h2>
-    <ol class="ac-cues" lang="zh-CN">
-      {ep.cues.map((c, i) => (
-        <li><button type="button" id={`c-${i}`} data-cue={i} data-start={c.start ?? ''} data-end={c.end ?? ''}>{c.subtitle}</button></li>
-      ))}
-    </ol>
+    {en ? (
+      <p class="ac-note" lang="en">{copy.en.scriptNote} <a href={zhPage}>{copy.en.openChinese}</a></p>
+    ) : (
+      <ol class="ac-cues" lang="zh-CN">
+        {ep.cues.map((c, i) => (
+          <li><button type="button" id={`c-${i}`} data-cue={i} data-start={c.start ?? ''} data-end={c.end ?? ''}>{c.subtitle}</button></li>
+        ))}
+      </ol>
+    )}
   </section>
 
   <section aria-labelledby="ac-dl">
@@ -98,13 +117,16 @@ const mins = (sec: number) => Math.max(1, Math.round(sec / 60));
     {course.textPack && <p class="ac-dl"><a class="ac-textpack" href={course.textPack}>{t.downloadAlbum}</a></p>}
   </section>
 
-  <section aria-labelledby="ac-notes" lang="zh-CN">
+  <section aria-labelledby="ac-notes" lang={en ? 'en' : 'zh-CN'}>
     <h2 id="ac-notes">{t.shownotes}</h2>
-    <div class="ac-intro" set:html={ep.shownotesHtml} />
+    {en ? <p class="ac-note">{copy.en.scriptNote} <a href={zhPage}>{copy.en.openChinese}</a></p> : <div class="ac-intro" set:html={ep.shownotesHtml} />}
   </section>
 
   <section aria-labelledby="ac-spec">
     <h2 id="ac-spec">{t.sources}</h2>
+    {en ? (
+      <p class="ac-note" lang="en">{specCounts.checked} {t.checked}. {specCounts.tree} {t.fromTree}. {specCounts.unverified} {t.unverified}. <a href={zhPage}>{copy.en.openChinese}</a></p>
+    ) : (
     <div class="ac-spec-wrap">
     <table class="ac-spec">
       <thead>
@@ -120,6 +142,7 @@ const mins = (sec: number) => Math.max(1, Math.round(sec / 60));
       </tbody>
     </table>
     </div>
+    )}
   </section>
 
   <script type="application/json" id="ac-data" is:inline set:html={JSON.stringify(payload).replace(/</g, '\\u003c')}></script>

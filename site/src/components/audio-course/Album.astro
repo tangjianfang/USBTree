@@ -25,11 +25,12 @@ const pageDesc = en
     <img src={course.cover} alt={t.coverAlt} width="1400" height="1400" />
     <div>
       <p class="ac-kicker">USBTree</p>
-      <h2 lang="zh-CN">{course.titleMark}</h2>
-      <p class="ac-intro" lang="zh-CN">{course.intro}</p>
+      {en ? <h2>{copy.en.albumTitle}</h2> : <h2 lang="zh-CN">{course.titleMark}</h2>}
+      <p class="ac-intro" lang={en ? 'en' : 'zh-CN'}>{en ? copy.en.albumBlurb : course.intro}</p>
     </div>
   </header>
-  <p class="ac-note" lang="zh-CN">{course.aiDisclosure}</p>
+  <p class="ac-note" lang={en ? 'en' : 'zh-CN'}>{en ? copy.en.aiEn : course.aiDisclosure}</p>
+  {en && <p class="ac-dl"><a href={`/audio-courses/${course.id}/`}>{copy.en.openChinese}</a></p>}
   <section aria-labelledby="ac-episodes">
     <h2 id="ac-episodes">{t.episodes}</h2>
     <ol class="ac-list">
@@ -37,7 +38,7 @@ const pageDesc = en
         <li>
           <a class="ac-row" href={u(`/audio-courses/${course.id}/${ep.id}/`)}>
             <span class="ac-num">{String(i + 1).padStart(2, '0')}</span>
-            <span class="ac-ep-title" lang="zh-CN">{ep.title}{ep.status !== 'ready' && <span class="ac-pending">{t.pending}</span>}</span>
+            <span class="ac-ep-title" lang={en ? 'en' : 'zh-CN'}>{en ? `Episode ${i + 1}` : ep.title}{ep.status !== 'ready' && <span class="ac-pending">{t.pending}</span>}</span>
             <span class="ac-meta">{ep.durationSec ? `${mins(ep.durationSec)} ${t.minutes}` : `${t.estimated} ${mins(ep.estimateSec)} ${t.minutes}`}</span>
           </a>
         </li>

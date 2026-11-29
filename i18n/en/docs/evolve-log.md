@@ -1,6 +1,6 @@
 # Evolve Log · USBTree
 
-- verify: `bash tools/validate.sh` (links/fences/graph/frontmatter/edge endpoints/titles/export/unique H1/named blocks/orphan pages/statistics/learning-center question bank/tool-library data/read-aloud audio/homepage version marker; baseline 16/16 green)
+- verify: `bash tools/validate.sh` (links/fences/graph/frontmatter/edge endpoints/titles/export/unique H1/named blocks/orphan pages/statistics/learning-center question bank/tool-library data/read-aloud audio/homepage version marker; baseline 17/17 green)
 - pointer: #79 (next round)
 - rounds done: 78
 - checkpoint: endgame (2026-09-10) — run3 stopped at #78 (last commit 2026-09-08 00:37; after sleep killed the process, nothing further was dispatched); the #79 half-finished piece (msc block-count 16-bit field) was closed by ROADMAP T1 (usb-labs 71a770a, test_msc 39/39); 78 rounds in total, EP-4 S1–S5 plus the close-out all landed on disk, and real-device acceptance was handed to ROADMAP T5

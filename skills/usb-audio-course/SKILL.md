@@ -121,7 +121,7 @@ python3 tools/audio-course/course.py validate usb-beginner
 
 检查口播、核对表、标题长度、人工智能声明、封面尺寸、字幕长度、播放器数据和稿子的哈希是否一致。已有 MP3 时再对 ffprobe 时长和最后一条字幕，并拒绝平均音量过低的占位文件。没有音频、且没有假字幕，是合法的「待生成」状态。
 
-`tools/validate.sh` 目前不调用这一项。不要为了挂上去就改 `validate.sh`；那份脚本同时还有别的改动在进行。全库链接和围栏检查仍然要过。
+`tools/validate.sh` 的第 17 项会跑这一检查。第 16 项仍是英文站可见中文扫描，不要改它的编号，也不要放宽它。
 
 ## 10. 网站播放器
 
@@ -132,8 +132,8 @@ cd site && npm run build
 python3 scripts/check_links.py dist
 ```
 
-播放器在 `/audio-courses/` 和 `/audio-courses/usb-beginner/`。英文站是 `/en/audio-courses/…`，控件是英文，课程正文仍是中文，并写明「这门课是中文」。配音未生成时不渲染 `<audio>`，页面写「配音待生成」。
+播放器在 `/audio-courses/` 和 `/audio-courses/usb-beginner/`。英文站是 `/en/audio-courses/…`。那边的控件、下载和状态都是英文，不把中文口播、节目备注或核对表印在页面上，只链回中文页。配音未生成时不渲染 `<audio>`。
 
-`site/src/learn/locale.ts` 的 `withLocale` 按扩展名跳过 mp3、wav、srt、lrc，避免英文站把这些文件改写成 `/en/audio-courses/…`。HTML 页面本身仍要加 `/en` 前缀。`site/scripts/prepare.mjs` 里的 `prefixHref` 这次没有改；等另一处进行中的改动落地后，那里也应排除同样的扩展名。
+`site/src/learn/locale.ts` 的 `withLocale`，以及 `site/scripts/prepare.mjs` 的 `prefixHref`，都按扩展名跳过 mp3、wav、srt、lrc，避免英文站把这些文件改写成 `/en/audio-courses/…`。HTML 页面本身仍要加 `/en` 前缀。
 
 不要自动上传。`export` 和 `synth` 都不会登录任何平台。

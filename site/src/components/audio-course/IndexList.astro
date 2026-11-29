@@ -16,7 +16,7 @@ const u = (href: string) => withLocale(en, href);
       <li>
         <a class="ac-card" href={u(`/audio-courses/${c.id}/`)}>
           <img src={c.cover} alt={en ? t.coverAlt : `${c.titleMark} ${t.coverAlt}`} width="1400" height="1400" />
-          <strong lang="zh-CN">{c.titleMark}</strong>
+          {en ? <strong>{copy.en.albumTitle}</strong> : <strong lang="zh-CN">{c.titleMark}</strong>}
           {en && <span class="ac-meta">{t.chineseCourse}</span>}
           <span class="ac-meta">{c.episodes.length} {en ? 'episodes' : '集'}</span>
         </a>
