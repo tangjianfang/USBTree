@@ -50,7 +50,8 @@ const ui = en ? {
 )}
 <script>
   // 分块规则与 tools/gen_tts.py 的 BLOCK / SKIP / STOP 保持一致（改一边必须改另一边）。
-  // 样板行（知识树位置/返回/上一叶下一叶/标签）与「相关节点」「参考来源」等导航小节由 gen_tts.py 的 BOILER_RE / NAV_HEADINGS 过滤，
+  // 样板行（知识树位置 / Knowledge-tree location / 返回 / Previous leaf / 标签）与「相关节点」「参考来源」
+  // 及其英文标题（Related nodes、Sources、References）由 gen_tts.py 的 BOILER_RE / NAV_HEADINGS 过滤，
   // 不进 timing.json；这里只包裹 timing.json 列出的句子，所以这些行在网页上不会被高亮、也不可点读。
   const CONTENT = '.sl-markdown-content';
   const BLOCK = 'h2,h3,h4,h5,h6,p,li,dt,dd';

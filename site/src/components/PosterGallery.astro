@@ -3,63 +3,72 @@
 // 数据来自 site/public/posters/manifest.json（posters/build.sh 生成）。
 import fs from 'node:fs';
 import path from 'node:path';
+import { isEnPath } from '../learn/locale';
+const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
 const manPath = path.join(process.cwd(), 'public/posters/manifest.json');
 const man = fs.existsSync(manPath) ? JSON.parse(fs.readFileSync(manPath, 'utf8')) : { posters: [], wallpapers: [] };
-const LV: Record<number, string> = { 1: 'L1 概览', 2: 'L2 协议要素', 3: 'L3 格式与软件栈', 4: 'L4 工程细节' };
+const LV: Record<number, string> = en
+  ? { 1: 'L1 overview', 2: 'L2 protocol elements', 3: 'L3 formats and software stacks', 4: 'L4 engineering detail' }
+  : { 1: 'L1 概览', 2: 'L2 协议要素', 3: 'L3 格式与软件栈', 4: 'L4 工程细节' };
 const kb = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`);
 const posters = [...man.posters].sort((a: any, b: any) => a.lvl - b.lvl);
 const groups: Record<string, any[]> = {};
 for (const w of man.wallpapers) (groups[`${w.w}×${w.h}`] ||= []).push(w);
-const wallLabel = (w: number, h: number) => (h > w ? (w === 1179 ? 'iPhone 15 Pro / 16 等' : 'iPhone 12–14 等') : ({ 1920: '1080p', 2560: '1440p / 2K', 3840: '4K UHD', 5120: '5K' } as any)[w] || '');
+const wallLabel = (w: number, h: number) => (h > w
+  ? (w === 1179 ? (en ? 'iPhone 15 Pro / 16 and similar' : 'iPhone 15 Pro / 16 等') : (en ? 'iPhone 12–14 and similar' : 'iPhone 12–14 等'))
+  : ({ 1920: '1080p', 2560: '1440p / 2K', 3840: '4K UHD', 5120: '5K' } as any)[w] || '');
+const ui = en
+  ? { tabs: 'Choose a paper size', stage: 'Architecture diagram: scroll or pinch to zoom, drag to pan', diagram: 'USB architecture diagram', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Fit', full: 'Full screen', hint: 'Scroll / pinch to zoom · drag to pan · double-click to zoom in', preview: (paper: string, lv: string) => `${paper} poster preview (${lv})`, meta: (p: any) => `${p.w_mm} × ${p.h_mm} mm landscape · ${p.cols} columns · body ${p.body_pt} pt, smallest type ${p.min_pt} pt`, bleed: 'PDF with 3 mm bleed', walls: 'High-resolution wallpapers', wallsLead: 'Pick the granularity by resolution: a phone portrait holds the layered model, the topology, and the device classes; 1080p is L1, 1440p / 4K is L2, and 5K is L3. Each size has a light and a dark PNG, one pixel per screen pixel.', download: (res: string, dark: boolean) => `Download ${res} ${dark ? 'dark' : 'light'}`, wallAlt: (res: string, dark: boolean) => `${res} ${dark ? 'dark' : 'light'} wallpaper`, tone: (dark: boolean) => (dark ? 'Dark' : 'Light') }
+  : { tabs: '选择纸张尺寸', stage: '架构图查看器：滚轮或双指缩放，拖动平移', diagram: 'USB 整体架构图', zoomIn: '放大', zoomOut: '缩小', fit: '适应窗口', full: '全屏', hint: '滚轮 / 双指缩放 · 拖动平移 · 双击放大', preview: (paper: string, lv: string) => `${paper} 海报预览（${lv}）`, meta: (p: any) => `${p.w_mm} × ${p.h_mm} mm 横版 · ${p.cols} 栏 · 正文 ${p.body_pt} pt，最小字 ${p.min_pt} pt`, bleed: 'PDF 含 3 mm 出血', walls: '高清壁纸', wallsLead: '按分辨率选颗粒度：手机竖屏只放分层模型、拓扑与设备类；1080p 是 L1，1440p / 4K 是 L2，5K 是 L3。每个尺寸都有浅色和深色两版，PNG 像素与屏幕一一对应。', download: (res: string, dark: boolean) => `下载 ${res} ${dark ? '深色' : '浅色'}`, wallAlt: (res: string, dark: boolean) => `${res} ${dark ? '深色' : '浅色'}壁纸`, tone: (dark: boolean) => (dark ? '深色' : '浅色') };
 ---
 <div class="pg">
-  <div class="pg-tabs" role="tablist" aria-label="选择纸张尺寸">
+  <div class="pg-tabs" role="tablist" aria-label={ui.tabs}>
     {posters.map((p: any, i: number) => (
       <button type="button" role="tab" class="pg-tab" aria-selected={i === 0 ? 'true' : 'false'} data-svg={`/posters/${p.svg}`} data-id={p.id}>
         <b>{p.paper}</b><span>{LV[p.lvl]}</span>
       </button>
     ))}
   </div>
-  <div class="pg-stage" tabindex="0" aria-label="架构图查看器：滚轮或双指缩放，拖动平移">
-    <img class="pg-img" alt="USB 整体架构图" src={posters.length ? `/posters/${posters[0].svg}` : ''} draggable="false" decoding="async" />
+  <div class="pg-stage" tabindex="0" aria-label={ui.stage}>
+    <img class="pg-img" alt={ui.diagram} src={posters.length ? `/posters/${posters[0].svg}` : ''} draggable="false" decoding="async" />
     <div class="pg-tools">
-      <button type="button" data-z="in" aria-label="放大">＋</button>
-      <button type="button" data-z="out" aria-label="缩小">－</button>
-      <button type="button" data-z="fit" aria-label="适应窗口">适应</button>
-      <button type="button" data-z="full" aria-label="全屏">⤢</button>
+      <button type="button" data-z="in" aria-label={ui.zoomIn}>＋</button>
+      <button type="button" data-z="out" aria-label={ui.zoomOut}>－</button>
+      <button type="button" data-z="fit" aria-label={ui.fit}>{en ? 'Fit' : '适应'}</button>
+      <button type="button" data-z="full" aria-label={ui.full}>⤢</button>
     </div>
-    <p class="pg-hint">滚轮 / 双指缩放 · 拖动平移 · 双击放大</p>
+    <p class="pg-hint">{ui.hint}</p>
   </div>
   <ul class="pg-cards">
     {posters.map((p: any) => (
       <li class="pg-card" id={p.paper.toLowerCase()}>
-        <img src={`/posters/${p.preview}`} alt={`${p.paper} 海报预览（${LV[p.lvl]}）`} width="1600" height={Math.round(1600 * p.h_mm / p.w_mm)} loading="lazy" decoding="async" />
+        <img src={`/posters/${p.preview}`} alt={ui.preview(p.paper, LV[p.lvl])} width="1600" height={Math.round(1600 * p.h_mm / p.w_mm)} loading="lazy" decoding="async" />
         <div class="pg-meta">
           <b>{p.paper} · {LV[p.lvl]}</b>
-          <span>{p.w_mm} × {p.h_mm} mm 横版 · {p.cols} 栏 · 正文 {p.body_pt} pt，最小字 {p.min_pt} pt</span>
+          <span>{ui.meta(p)}</span>
           <span class="pg-dl">
-            <a href={`/posters/${p.svg}`} download>SVG（{kb(p.bytes.svg)}）</a>
-            <a href={`/posters/${p.pdf}`} download>PDF（{kb(p.bytes.pdf)}）</a>
-            <a href={`/posters/${p.pdf_bleed}`} download>PDF 含 3 mm 出血</a>
+            <a href={`/posters/${p.svg}`} download>SVG ({kb(p.bytes.svg)})</a>
+            <a href={`/posters/${p.pdf}`} download>PDF ({kb(p.bytes.pdf)})</a>
+            <a href={`/posters/${p.pdf_bleed}`} download>{ui.bleed}</a>
           </span>
         </div>
       </li>
     ))}
   </ul>
-  <h2 id="wallpapers">高清壁纸</h2>
-  <p>按分辨率选颗粒度：手机竖屏只放分层模型、拓扑与设备类；1080p 是 L1，1440p / 4K 是 L2，5K 是 L3。每个尺寸都有浅色和深色两版，PNG 像素与屏幕一一对应。</p>
+  <h2 id="wallpapers">{ui.walls}</h2>
+  <p>{ui.wallsLead}</p>
   <ul class="pg-walls">
     {Object.entries(groups).map(([res, ws]) => (
       <li class="pg-wall">
         <div class={`pg-wthumbs ${ws[0].h > ws[0].w ? 'is-phone' : ''}`}>
           {ws.map((w: any) => (
-            <a href={`/posters/${w.png}`} download title={`下载 ${res} ${w.theme === 'dark' ? '深色' : '浅色'}`}>
-              <img src={`/posters/${w.thumb}`} alt={`${res} ${w.theme === 'dark' ? '深色' : '浅色'}壁纸`} loading="lazy" decoding="async" width={ws[0].h > ws[0].w ? 296 : 640} height={ws[0].h > ws[0].w ? 640 : 360} />
+            <a href={`/posters/${w.png}`} download title={ui.download(res, w.theme === 'dark')}>
+              <img src={`/posters/${w.thumb}`} alt={ui.wallAlt(res, w.theme === 'dark')} loading="lazy" decoding="async" width={ws[0].h > ws[0].w ? 296 : 640} height={ws[0].h > ws[0].w ? 640 : 360} />
             </a>
           ))}
         </div>
         <b>{res}</b><span>{wallLabel(ws[0].w, ws[0].h)} · {LV[ws[0].lvl]}</span>
-        <span class="pg-dl">{ws.map((w: any) => <a href={`/posters/${w.png}`} download>{w.theme === 'dark' ? '深色' : '浅色'} PNG（{kb(w.bytes)}）</a>)}</span>
+        <span class="pg-dl">{ws.map((w: any) => <a href={`/posters/${w.png}`} download>{ui.tone(w.theme === 'dark')} PNG ({kb(w.bytes)})</a>)}</span>
       </li>
     ))}
   </ul>

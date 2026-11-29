@@ -8,7 +8,7 @@ const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en
 const lp = (href: string) => withLocale(lang === 'en', href);
 const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={TT('page.practice')} titleKey="page.practice" description="按模块、路径或分类练习，答完立即看解析与出处；答错自动进错题本，并按遗忘曲线安排复习。">
+<LearnPage title={TT('page.practice')} titleKey="page.practice" description={TT('meta.practice')}>
   <div id="setup" class="setup card-hi">
     <Scope />
     <fieldset class="seg"><legend><I k="set.count" /></legend>

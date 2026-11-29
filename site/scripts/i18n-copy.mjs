@@ -19,6 +19,7 @@ export const DIR_LABEL_EN = {
   '其他设备类': 'Other classes',
   'BLE-低功耗蓝牙': 'BLE',
   '固件开发入门': 'Firmware introduction',
+  '工具与分析仪': 'Tools and analyzers',
 };
 
 export const TOPIC_EN = {
@@ -116,6 +117,9 @@ export const NAV_EN = {
   'ai-kb 主题知识库': 'ai-kb topic library',
   '可执行技能：抓包分析': 'Skill: capture analysis',
   '可执行技能：枚举排障': 'Skill: enumeration troubleshooting',
+  '可执行技能（skills）': 'Executable skills',
+  '各平台 USB 栈': 'USB stacks by platform',
+  '虚拟 USB': 'Virtual USB',
   'usbsim 协议仿真器': 'usbsim protocol simulator',
   '规范可追溯知识库': 'Spec-traceable knowledge base',
   '实验室总览': 'Lab overview',
@@ -137,6 +141,37 @@ export const NAV_EN = {
   '配套实验': 'Related labs',
   '有配套实验': 'has a lab',
   '其他': 'Other',
+};
+
+export const SHEET_EN = {
+  'usb2-protocol': {
+    title: 'USB 2.0 protocol cheat sheet',
+    description: 'Descriptor type codes, the 11 standard requests, the bmRequestType bit fields, PID encoding, max packet size by transfer, and the bInterval conversion.',
+  },
+  descriptors: {
+    title: 'Standard descriptor fields',
+    description: 'Byte offsets, fields, and values for the device, configuration, interface, and endpoint descriptors.',
+  },
+  enumeration: {
+    title: 'Enumeration and standard requests',
+    description: 'The 8-byte Setup packet, the eleven standard requests, the full enumeration sequence, and the usual failure at each step.',
+  },
+  'classes-hid': {
+    title: 'Class codes and HID',
+    description: 'The bDeviceClass / bInterfaceClass table, HID key codes (Usage ID), and HID class requests.',
+  },
+  'power-pd': {
+    title: 'Power and PD',
+    description: 'PD fixed-voltage profiles and power, the core PD timers, and timing parameters.',
+  },
+  ble: {
+    title: 'Bluetooth LE cheat sheet',
+    description: 'Common ranges of GATT UUIDs, ATT opcodes, and LLCP opcodes.',
+  },
+  'speed-usb3': {
+    title: 'Speed names and USB 3.x',
+    description: 'USB-IF marketing name, spec name, and rate, plus USB 3.x Header Packet fields.',
+  },
 };
 
 export const LAB_EN = {

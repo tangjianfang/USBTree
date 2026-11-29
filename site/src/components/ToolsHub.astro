@@ -61,7 +61,7 @@ const selects = [
         <label><span>{s.label}</span>
           <select data-k={s.k}>
             <option value="">{en ? `All ${s.label.toLowerCase()}` : `全部${s.label}`}</option>
-            {facets[s.k].map((f: any) => <option value={f.v}>{L(s.k, f.v)}（{f.n}）</option>)}
+            {facets[s.k].map((f: any) => <option value={f.v}>{L(s.k, f.v)}{en ? ` (${f.n})` : `（${f.n}）`}</option>)}
           </select>
         </label>
       ))}
@@ -75,7 +75,7 @@ const selects = [
     {tools.map((t: any) => (
       <li class="th-card" data-id={t.id} data-category={t.category} data-type={t.type} data-group={t.group} data-price={t.price}
         data-platforms={t.platforms.join(' ')} data-protocols={t.protocols.join(' ')} data-use_cases={t.use_cases.join(' ')} data-ok={t.status === 'ok' ? '1' : '0'}
-        data-text={`${t.name} ${t.vendor} ${t.desc} ${t.id} ${t.protocols.map((p: string) => L('protocols', p)).join(' ')}`.toLowerCase()}>
+        data-text={`${en ? t.nameEn : t.name} ${en ? t.vendorEn : t.vendor} ${en ? t.descEn : t.desc} ${t.id} ${t.protocols.map((p: string) => L('protocols', p)).join(' ')}`.toLowerCase()}>
         <a href={href(t.url)}>
           <span class="th-card-top">
             <span class={`th-b th-t-${t.type}`}>{L('type', t.type)}</span>
@@ -83,11 +83,11 @@ const selects = [
             {t.lifecycle !== 'active' && <span class="th-b th-life">{L('lifecycle', t.lifecycle)}</span>}
             {t.status !== 'ok' && <span class="th-b th-tbv" title={ui.tbv}>{ui.tbv}</span>}
           </span>
-          <span class="th-card-name">{t.name}</span>
-          <span class="th-card-vendor">{t.vendor} · {L('group', t.group)}</span>
-          <span class="th-card-desc">{t.desc}</span>
+          <span class="th-card-name">{en ? t.nameEn : t.name}</span>
+          <span class="th-card-vendor">{en ? t.vendorEn : t.vendor} · {L('group', t.group)}</span>
+          <span class="th-card-desc">{en ? t.descEn : t.desc}</span>
           <span class="th-card-chips">{t.protocols.slice(0, 5).map((p: string) => <span>{L('protocols', p)}</span>)}{t.protocols.length > 5 && <span>+{t.protocols.length - 5}</span>}</span>
-          <span class="th-card-foot"><span>{L('price', t.price).replace(/（.*）/, '')}</span>{t.placeholder ? <span class="th-ver">{ui.reserved}</span> : t.version.startsWith('—') ? <span class="th-ver">{L('lifecycle', t.lifecycle)}</span> : <span class="th-ver" title={ui.versionTitle}>{t.version}</span>}</span>
+          <span class="th-card-foot"><span>{L('price', t.price).replace(/（.*）/, '')}</span>{t.placeholder ? <span class="th-ver">{ui.reserved}</span> : t.version.startsWith('—') ? <span class="th-ver">{L('lifecycle', t.lifecycle)}</span> : <span class="th-ver" title={ui.versionTitle}>{en ? (t.versionEn || t.version) : t.version}</span>}</span>
         </a>
       </li>
     ))}

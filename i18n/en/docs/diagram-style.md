@@ -100,5 +100,5 @@ classDef faded opacity:0.6,stroke-dasharray:4 3
 ```bash
 python3 tools/check_diagrams.py            # style + a real parse; pass only when there are 0 errors
 cd site && npm run build                   # 0 broken links
-bash tools/validate.sh                     # 15/15
+bash tools/validate.sh                     # 16/16
 ```

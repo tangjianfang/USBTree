@@ -67,9 +67,16 @@ LEAD_IN = 0.15
 
 # 不朗读的样板：知识树位置 / 返回 / 上一叶下一叶 / 标签 行，以及「相关节点」这类纯导航小节。
 # 网页端只高亮 timing.json 里列出的句子，所以这里跳过的句子在网页上自然不会被包裹或高亮（两端一致）。
-BOILER_RE = re.compile(r"^\s*(?:[🌳🌿📍]\s*)?知识树位置|^\s*(?:⬆️?\s*)?(?:返回|父节点)\s*[:：]|"
-                       r"^\s*(?:上一叶|下一叶|上一篇|下一篇|同级|标签|Tags?)\s*[:：]")
-NAV_HEADINGS = {"相关节点", "相关阅读", "延伸阅读", "相关文档", "导航", "参考来源", "参考资料", "参考链接", "参考文献"}
+BOILER_RE = re.compile(
+    r"^\s*(?:[🌳🌿📍]\s*)?(?:知识树位置|Knowledge[- ]tree location|Place in the knowledge tree)|"
+    r"^\s*(?:⬆️?\s*)?(?:返回|父节点|Back|Parent)\s*[:：]|"
+    r"^\s*(?:上一叶|下一叶|上一篇|下一篇|同级|相邻叶子|标签|Tags?|Previous leaf|Next leaf|Sister leaves|Adjacent leaf)\s*[:：]"
+)
+NAV_HEADINGS = {
+    "相关节点", "相关阅读", "延伸阅读", "相关文档", "导航", "参考来源", "参考资料", "参考链接", "参考文献",
+    "Related nodes", "Related reading", "Further reading", "Related documents", "Navigation",
+    "Sources", "References", "Reference links", "See also",
+}
 
 
 # ── 配置与密钥 ─────────────────────────────────────────────────────────

@@ -1,10 +1,17 @@
-<dialog class="mz-dialog" aria-label="放大查看图表">
+---
+import { isEnPath } from '../learn/locale';
+const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
+const ui = en
+  ? { dialog: 'Zoom the diagram', hint: 'Scroll or pinch to zoom · drag to pan · double-click to reset', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Reset', close: 'Close' }
+  : { dialog: '放大查看图表', hint: '滚轮/双指缩放 · 拖动平移 · 双击复位', zoomIn: '放大', zoomOut: '缩小', reset: '复位', close: '关闭' };
+---
+<dialog class="mz-dialog" aria-label={ui.dialog}>
   <div class="mz-bar">
-    <span class="mz-hint">滚轮/双指缩放 · 拖动平移 · 双击复位</span>
-    <button type="button" data-act="in" aria-label="放大">＋</button>
-    <button type="button" data-act="out" aria-label="缩小">－</button>
-    <button type="button" data-act="reset" aria-label="复位">⟲</button>
-    <button type="button" data-act="close" aria-label="关闭">✕</button>
+    <span class="mz-hint">{ui.hint}</span>
+    <button type="button" data-act="in" aria-label={ui.zoomIn}>＋</button>
+    <button type="button" data-act="out" aria-label={ui.zoomOut}>－</button>
+    <button type="button" data-act="reset" aria-label={ui.reset}>⟲</button>
+    <button type="button" data-act="close" aria-label={ui.close}>✕</button>
   </div>
   <div class="mz-stage"></div>
 </dialog>

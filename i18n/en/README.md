@@ -3,7 +3,7 @@
 [![validate](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml/badge.svg)](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Content](https://img.shields.io/badge/%E5%86%85%E5%AE%B9-167%20%E7%AF%87%C2%B729901%E8%A1%8C-blue)
-<!-- usbtree-stats: articles=167 lines=29901 entities=104 edges=102 specs=71 checks=15 -->
+<!-- usbtree-stats: articles=167 lines=29901 entities=104 edges=102 specs=71 checks=16 -->
 
 > **Knowledge tree × relation graph × executable skills × official specification cache**
 >
@@ -127,7 +127,7 @@ USBTree/
 - **A derived library for AI retrieval**: `ai-kb/` collects the body into topic files with frontmatter (purpose and how to rebuild: [ai-kb/README.md](ai-kb/README.md)). It is generated and is not counted in the article totals above. After changing the trunk or a branch, run `python3 tools/ai-kb/build_kb.py` from the repository root.
 - **USB in the AI era**: [78-AI时代的USB/](78-AI时代的USB/00-索引.md) explains how to let an Agent use this knowledge base and USB hardware safely — RAG citation discipline, a minimal read-only MCP tool (usbmon/tshark), a human-confirmation guardrail for flash-class operations, and how to stand up a local-model assistant.
 - **A specification-traceable knowledge base**: `tech-doc/` is organized from official specifications and platform documents with the [tech-doc skill](https://github.com/tangjianfang/tech-doc), and ships an HTML reading edition under the same names (how it divides work with the body and `ai-kb/`, and how to rebuild it, is in [tech-doc/README.md](tech-doc/README.md)). It is not counted in the article totals above.
-- **Consistency guarantee**: `bash tools/validate.sh` (15 checks in all: links / fences / graph references / frontmatter / edge endpoints / titles / export / unique H1 / naming blocks / orphan pages / statistics / learning-center question bank / tool-library data / narration audio / home-page version marker). `bash tools/gen_graph.sh` regenerates the panorama after the relation tables change. Numbers follow `python3 tools/gen_stats.py`. `ai-kb/` and `tech-doc/` do not take part in content-page checks or article counts.
+- **Consistency guarantee**: `bash tools/validate.sh` (16 checks in all: links / fences / graph references / frontmatter / edge endpoints / titles / export / unique H1 / naming blocks / orphan pages / statistics / learning-center question bank / tool-library data / narration audio / home-page version marker / visible Chinese in English mode). `bash tools/gen_graph.sh` regenerates the panorama after the relation tables change. Numbers follow `python3 tools/gen_stats.py`. `ai-kb/` and `tech-doc/` do not take part in content-page checks or article counts.
 
 ## 🧾 Statement
 
