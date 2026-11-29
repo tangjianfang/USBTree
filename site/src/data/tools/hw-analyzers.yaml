@@ -1,0 +1,501 @@
+# USBTree 工具库 · 硬件 · 协议分析仪与嗅探器
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: nrf-sniffer
+  name: nRF Sniffer for Bluetooth LE
+  vendor: Nordic Semiconductor
+  category: hw
+  group: analyzer
+  type: official
+  platforms:
+  - windows
+  - linux
+  - macos
+  - hardware
+  license: 免费软件 + 低价开发板
+  price: low
+  protocols:
+  - ble
+  - hid
+  use_cases:
+  - capture
+  official_url: https://www.nordicsemi.com/Products/Development-tools/nRF-Sniffer-for-Bluetooth-LE
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 用 nRF52 开发板或 Dongle 刷入固件后作为 BLE 空口嗅探器，配合 Wireshark 插件抓广播与连接。
+  pros:
+  - 成本极低
+  - 空口级可见广播与连接参数
+  cons:
+  - 单信道跟随，容易丢连接
+  - 加密链路需已知密钥
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/16-案例-BLE-HOGP配对与ReportMap.md
+  - 20-枝干-设备类协议/HID-人机接口设备/10-HID跨传输I2C与BLE.md
+- id: beagle-usb12
+  name: Beagle USB 12
+  vendor: Total Phase
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  - linux
+  - macos
+  license: 商业硬件
+  price: low
+  protocols:
+  - usb2
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.totalphase.com/products/beagle-usb12/
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 低速/全速 USB 1.1 被动分析仪，适合键鼠、HID 与低速外设的入门级总线抓包。
+  pros:
+  - 价格入门
+  - 软件三平台
+  cons:
+  - 不支持高速
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/05-分析仪对比与选型指南.md
+- id: beagle-usb480
+  name: Beagle USB 480
+  vendor: Total Phase
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  - linux
+  - macos
+  license: 商业硬件
+  price: mid
+  protocols:
+  - usb2
+  - hid
+  - uac
+  - uvc
+  - msc
+  - cdc
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.totalphase.com/products/beagle-usb480/
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 高速 USB 2.0 被动分析仪，硬件过滤与实时类解码，HID/音频/存储类排障常用。
+  pros:
+  - 性价比高的 USB 2.0 总线级抓包
+  - 可看 Chirp 与速度协商
+  cons:
+  - 不支持 USB 3.x
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/11-案例-高速握手失败回落全速.md
+  - 70-枝干-调试测试与安全/工具与分析仪/12-案例-8000Hz鼠标回报率与抖动.md
+- id: beagle-usb5000-v2
+  name: Beagle USB 5000 v2
+  vendor: Total Phase
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  - linux
+  - macos
+  license: 商业硬件
+  price: high
+  protocols:
+  - usb3
+  - usb2
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.totalphase.com/products/beagle-usb5000-v2-ultimate/
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: USB 3.x 5 Gbps 与 USB 2.0 同时抓包的分析仪（Ultimate 版带更多触发与存储能力），可看 LTSSM 与链路层。
+  pros:
+  - 同时抓 SS 与 HS
+  - 价格低于同类旗舰
+  cons:
+  - 不覆盖 10/20 Gbps
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/14-案例-USB3链路训练与Recovery循环.md
+  - 70-枝干-调试测试与安全/工具与分析仪/05-分析仪对比与选型指南.md
+- id: lecroy-voyager-m4x
+  name: Voyager M4x
+  vendor: Teledyne LeCroy
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  license: 商业硬件
+  price: quote
+  protocols:
+  - usb2
+  - usb3
+  - usb4
+  - typec
+  - pd
+  - tbt
+  use_cases:
+  - capture
+  - analyze
+  - compliance
+  official_url: https://www.teledynelecroy.com/protocolanalyzer/usb-voyager-m4x
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 旗舰级 USB4/Thunderbolt/USB 3.2/PD 协议分析与训练器平台，可扩展 Exerciser 做协议注入与合规测试。
+  pros:
+  - 覆盖 USB4 与雷电
+  - 分析+注入一体，认证实验室常用
+  cons:
+  - 价格极高，需询价
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/14-案例-USB3链路训练与Recovery循环.md
+  - 70-枝干-调试测试与安全/工具与分析仪/05-分析仪对比与选型指南.md
+- id: lecroy-mercury-t2c
+  name: Mercury T2C / T2P
+  vendor: Teledyne LeCroy
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  license: 商业硬件
+  price: mid
+  protocols:
+  - usb2
+  - typec
+  - pd
+  use_cases:
+  - capture
+  - analyze
+  - power
+  official_url: https://www.teledynelecroy.com/protocolanalyzer/usb/usb-mercury-t2c-t2p
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 便携 USB 2.0 + Type-C/PD 分析仪，同时抓 USB 2.0 流量与 PD 消息，适合充电与扩展坞排障。
+  pros:
+  - USB 2.0 与 PD 关联分析
+  - 体积小
+  cons:
+  - 不支持 SuperSpeed
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/03-PD与Type-C分析仪及电气测试仪器.md
+  - 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md
+- id: lecroy-advisor-t3
+  name: USB Advisor T3
+  vendor: Teledyne LeCroy
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  license: 商业硬件
+  price: high
+  protocols:
+  - usb2
+  - usb3
+  - typec
+  - pd
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.teledynelecroy.com/protocolanalyzer/usb-advisor-t3
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 面向开发桌面的 USB 3.2 / USB 2.0 / PD 分析仪，可选 Type-C 接口，平衡价格与功能。
+  pros:
+  - 覆盖 USB 3.2 与 PD
+  - 与 Voyager 同一软件
+  cons:
+  - 10 Gbps 以上需更高型号
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/14-案例-USB3链路训练与Recovery循环.md
+- id: ellisys-ex200
+  name: USB Explorer 200
+  vendor: Ellisys
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  license: 商业硬件
+  price: mid
+  protocols:
+  - usb2
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.ellisys.com/products/usbex200/
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Ellisys 的 USB 2.0 协议分析仪，含 Chirp、挂起/恢复等底层事件，并可扩展 PD 与电气分析选项。
+  pros:
+  - 底层事件可见度高
+  - 可选电源/PD 选项
+  cons:
+  - 仅 USB 2.0
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/11-案例-高速握手失败回落全速.md
+- id: ellisys-ex350
+  name: USB Explorer 350
+  vendor: Ellisys
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  license: 商业硬件
+  price: quote
+  protocols:
+  - usb2
+  - usb3
+  - typec
+  - pd
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.ellisys.com/products/usbex350/
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Ellisys 的 USB 3.x/2.0 + Type-C/PD 一体化分析仪，可同时观察高速数据与 CC/VBUS。
+  pros:
+  - 数据与供电同窗分析
+  - 视图直观
+  cons:
+  - 价格高，需询价
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/02-商用USB协议分析仪详解.md
+  - 70-枝干-调试测试与安全/工具与分析仪/14-案例-USB3链路训练与Recovery循环.md
+  - 70-枝干-调试测试与安全/工具与分析仪/15-案例-PD契约协商失败.md
+- id: cynthion
+  name: Cynthion
+  vendor: Great Scott Gadgets
+  category: hw
+  group: analyzer
+  type: open-source
+  platforms:
+  - hardware
+  - windows
+  - linux
+  - macos
+  license: 开源硬件（CERN-OHL-P 2.0 / BSD-3）
+  price: low
+  protocols:
+  - usb2
+  use_cases:
+  - capture
+  - emulate
+  - fuzz
+  official_url: https://greatscottgadgets.com/cynthion/
+  repo_url: https://github.com/greatscottgadgets/cynthion-hardware
+  version: r1.4.0
+  version_date: '2024-08-27'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 开源 USB 2.0 高速分析与研究平台（FPGA），配合 Packetry 做被动抓包，也可用 Facedancer/LUNA 做设备仿真。
+  pros:
+  - 开源硬件，价格低
+  - 抓包、仿真、研究一机多用
+  cons:
+  - 仅 USB 2.0
+  - 高级触发不如商用
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/04-开源与低成本分析工具.md
+  - 70-枝干-调试测试与安全/工具与分析仪/11-案例-高速握手失败回落全速.md
+  - 70-枝干-调试测试与安全/工具与分析仪/12-案例-8000Hz鼠标回报率与抖动.md
+- id: openvizsla
+  name: OpenVizsla
+  vendor: OpenVizsla 项目
+  category: hw
+  group: analyzer
+  type: open-source
+  platforms:
+  - hardware
+  - linux
+  license: 开源硬件（许可待核实）
+  price: low
+  protocols:
+  - usb2
+  use_cases:
+  - capture
+  official_url: https://github.com/openvizsla/ov_ftdi
+  repo_url: https://github.com/openvizsla/ov_ftdi
+  version: hardware_v3.4
+  version_date: '2024-01-16'
+  lifecycle: unmaintained
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 许可证待核实
+  desc: 较早的开源 USB 2.0 高速被动分析仪硬件与工具链，近年更新很少，新项目多改用 Cynthion。
+  pros:
+  - 开源硬件参考设计
+  cons:
+  - 停止维护，购买困难
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/04-开源与低成本分析工具.md
+  note: 仓库最近一次推送为 2023 年，现多用 Cynthion 替代。
+- id: usb-sniffer-ataradov
+  name: usb-sniffer（ataradov）
+  vendor: Alex Taradov
+  category: hw
+  group: analyzer
+  type: open-source
+  platforms:
+  - hardware
+  - windows
+  - linux
+  license: BSD-3-Clause
+  price: low
+  protocols:
+  - usb2
+  use_cases:
+  - capture
+  official_url: https://github.com/ataradov/usb-sniffer
+  repo_url: https://github.com/ataradov/usb-sniffer
+  version: 滚动更新（无正式发布）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 低成本开源 USB 2.0 高速被动嗅探器（FPGA + USB 3 桥），输出可在 Wireshark 中查看。
+  pros:
+  - BOM 便宜，可自行制作
+  - Wireshark 直接分析
+  cons:
+  - 需自行焊接或采购小批量板
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/04-开源与低成本分析工具.md
+- id: saleae-logic-pro
+  name: Saleae Logic Pro 16
+  vendor: Saleae
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  - linux
+  - macos
+  license: 商业硬件
+  price: mid
+  protocols:
+  - usb2
+  - pd
+  use_cases:
+  - electrical
+  - analyze
+  official_url: https://www.saleae.com/products/saleae-logic-pro-16
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 通用逻辑分析仪，可解码 USB LS/FS 与 PD CC 信号，适合调 MCU 与 PD 控制器的底层波形。
+  pros:
+  - 数字+模拟通道
+  - 软件体验好
+  cons:
+  - 不能抓高速 USB
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/04-开源与低成本分析工具.md
+- id: ellisys-btr1
+  name: Bluetooth Tracker（BTR1）
+  vendor: Ellisys
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  license: 商业硬件
+  price: quote
+  protocols:
+  - ble
+  - bt
+  - hid
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.ellisys.com/products/btr1/
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Ellisys 的蓝牙空口与 HCI 协议分析仪，可同时抓 BLE/经典蓝牙空口与 HCI、UART 等有线接口。
+  pros:
+  - 全频段宽带抓包，不丢连接
+  - 空口与 HCI 关联
+  cons:
+  - 价格高
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/16-案例-BLE-HOGP配对与ReportMap.md
+  - 20-枝干-设备类协议/HID-人机接口设备/10-HID跨传输I2C与BLE.md
+- id: frontline-x240
+  name: Frontline X240
+  vendor: Teledyne LeCroy
+  category: hw
+  group: analyzer
+  type: commercial
+  platforms:
+  - hardware
+  - windows
+  license: 商业硬件
+  price: quote
+  protocols:
+  - ble
+  - bt
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://www.teledynelecroy.com/protocolanalyzer/frontline-x240
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 宽带蓝牙协议分析仪，同时抓 BLE 与经典蓝牙空口，配 Frontline 软件做 HOGP、音频等 Profile 解码。
+  pros:
+  - 宽带抓包，多连接并行
+  cons:
+  - 价格高，需询价
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/16-案例-BLE-HOGP配对与ReportMap.md

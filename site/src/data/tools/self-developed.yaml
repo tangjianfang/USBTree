@@ -1,0 +1,333 @@
+# USBTree 工具库 · 自研工具（建芳）
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: usb-labs-usbsim
+  name: usbsim · 协议逻辑仿真器
+  vendor: 建芳（usb-labs）
+  category: sw
+  group: self
+  type: self-developed
+  platforms:
+  - windows
+  - linux
+  - macos
+  license: MIT
+  price: free
+  protocols:
+  - usb2
+  - hid
+  - msc
+  - pd
+  - ble
+  use_cases:
+  - emulate
+  - analyze
+  official_url: https://usbtree.gumuhub.com/labs/usbsim/
+  repo_url: https://github.com/tangjianfang/usb-labs/tree/main/simulator
+  version: usb-labs@c990292
+  version_date: '2026-09-12'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 纯 Python 的 USB/PD/BLE 协议仿真器：包级编解码与 CRC 实算、EP0 状态机、标准枚举与 PD 协商，没有硬件也能逐包看懂协议。
+  pros:
+  - 与 USBTree 协议章节一一对应
+  - 可导出 JSONL 抓包流
+  cons:
+  - 逻辑级仿真，不含电气与真实时序
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/08-测试仿真与虚拟化工具.md
+  site_page: /labs/usbsim/
+- id: usb-labs-usbtest
+  name: usbtest · 产测框架
+  vendor: 建芳（usb-labs）
+  category: sw
+  group: self
+  type: self-developed
+  platforms:
+  - windows
+  - linux
+  license: MIT
+  price: free
+  protocols:
+  - hid
+  - cdc
+  - msc
+  - uvc
+  - uac
+  - pd
+  - ble
+  use_cases:
+  - compliance
+  - host-dev
+  official_url: https://usbtree.gumuhub.com/labs/usbtest/
+  repo_url: https://github.com/tangjianfang/usb-labs/tree/main/tools/usbtest
+  version: usb-labs@c990292
+  version_date: '2026-09-12'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: YAML 计划驱动的 USB 产线测试框架：计划→后端→判定→JSON 报告与退出码，可接 MES；--mock 模式能在无硬件 CI 里跑通。
+  pros:
+  - 8 个协议后端
+  - 报告格式与 DevStudio 一致
+  cons:
+  - 部分后端尚未真机验证（见 STATUS.md）
+  related:
+  - 70-枝干-调试测试与安全/05-合规测试实操.md
+  - 70-枝干-调试测试与安全/02-枚举失败排查手册.md
+  - 70-枝干-调试测试与安全/工具与分析仪/10-案例-枚举失败与bMaxPacketSize0.md
+  site_page: /labs/usbtest/
+- id: usb-labs-devstudio
+  name: USB DevStudio
+  vendor: 建芳（usb-labs）
+  category: sw
+  group: self
+  type: self-developed
+  platforms:
+  - windows
+  - macos
+  license: MIT
+  price: free
+  protocols:
+  - usb2
+  - hid
+  - cdc
+  - msc
+  use_cases:
+  - enumerate
+  - descriptor
+  - host-dev
+  - analyze
+  official_url: https://usbtree.gumuhub.com/labs/devstudio/
+  repo_url: https://github.com/tangjianfang/usb-labs/tree/main/apps/win/USBTestStudio
+  version: usb-labs@c990292
+  version_date: '2026-09-12'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Win32 + C++20 原生上位机：描述符编译器、虚拟设备调试器、协议追踪 DSL、测试台与产线台，另附 macOS 版 USBTestStudio。
+  pros:
+  - 把知识库落成日常工具
+  - 与 usbtest 计划/报告互通
+  cons:
+  - 设备访问层尚未真机联调
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/07-设备信息与枚举查看工具.md
+  - 60-枝干-主机侧与实现/08-WindowsUSB驱动开发.md
+  site_page: /labs/devstudio/
+- id: usbpcapgui
+  name: USBPcapGUI
+  vendor: 建芳
+  category: sw
+  group: self
+  type: self-developed
+  platforms:
+  - windows
+  license: Apache-2.0
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - msc
+  use_cases:
+  - capture
+  - analyze
+  official_url: https://github.com/tangjianfang/USBPcapGUI
+  repo_url: https://github.com/tangjianfang/USBPcapGUI
+  version: 开发中（无正式发布）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 基于 USBPcap 的现代 Windows 抓包分析界面（Web GUI + C++ 核心），规划了实时解码、条件触发与 PCAP/CSV 导出。
+  pros:
+  - 现代化界面
+  - 架构上可扩展存储/串口协议
+  cons:
+  - 多数功能仍在规划中
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/06-软件抓包工具实操.md
+- id: phantom-bt
+  name: Phantom-BT
+  vendor: 建芳
+  category: sw
+  group: self
+  type: self-developed
+  platforms:
+  - windows
+  license: PolyForm Noncommercial 1.0.0
+  price: free
+  protocols:
+  - hid
+  - ble
+  - bt
+  - usb2
+  use_cases:
+  - emulate
+  official_url: https://github.com/tangjianfang/phantom-bt
+  repo_url: https://github.com/tangjianfang/phantom-bt
+  version: 开发中（无正式发布）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Windows 纯软件仿真 USB HID、USB 蓝牙适配器与 BLE HID 外设的测试台，让被测应用经 WinRT API 看到并可脚本化回归。
+  pros:
+  - 无需真实硬件即可回归 BLE HID
+  - 基于 usbip-win2，无需自写内核驱动
+  cons:
+  - 非商业许可
+  - 依赖外部 usbip-win2 驱动
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/08-测试仿真与虚拟化工具.md
+  - 20-枝干-设备类协议/HID-人机接口设备/10-HID跨传输I2C与BLE.md
+  - 70-枝干-调试测试与安全/工具与分析仪/16-案例-BLE-HOGP配对与ReportMap.md
+- id: phantom-audio
+  name: phantom-audio
+  vendor: 建芳
+  category: sw
+  group: self
+  type: self-developed
+  platforms:
+  - windows
+  license: PolyForm Noncommercial 1.0.0
+  price: free
+  protocols:
+  - uac
+  - hid
+  - usb2
+  use_cases:
+  - emulate
+  - fuzz
+  official_url: https://github.com/tangjianfang/phantom-audio
+  repo_url: https://github.com/tangjianfang/phantom-audio
+  version: 开发中（无正式发布）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Windows 纯软件虚拟 UAC1/UAC2 声卡测试台：任意 VID/PID 与描述符、音量键事件、STALL/拔线等故障注入，配 CLI/GUI/CI 三种控制方式。
+  pros:
+  - 系统原生 usbaudio 驱动绑定，贴近真机
+  - 内置故障注入与双向断言
+  cons:
+  - 非商业许可
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/08-测试仿真与虚拟化工具.md
+  - 70-枝干-调试测试与安全/工具与分析仪/17-案例-同步音频欠载.md
+- id: vhid
+  name: VHID
+  vendor: 建芳
+  category: sw
+  group: self
+  type: self-developed
+  platforms:
+  - windows
+  license: 待核实
+  price: free
+  protocols:
+  - hid
+  use_cases:
+  - emulate
+  - host-dev
+  official_url: https://github.com/tangjianfang/VHID
+  repo_url: https://github.com/tangjianfang/VHID
+  version: 开发中（无正式发布）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 许可证待核实
+  desc: Windows 虚拟 HID 工具包：用户态 Mock 传输（进程内/命名管道）与基于 VHF 的 KMDF 驱动共用描述符代码，可抓取真机描述符并回放。
+  pros:
+  - 用户态即可单测，切换驱动透明
+  - 真机描述符一键克隆
+  cons:
+  - 驱动层需签名部署
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/08-测试仿真与虚拟化工具.md
+  - 60-枝干-主机侧与实现/08-WindowsUSB驱动开发.md
+  - 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md
+- id: node-usb-detection-napi
+  name: node-usb-detection-napi
+  vendor: 建芳
+  category: sw
+  group: self
+  type: self-developed
+  platforms:
+  - windows
+  license: MIT
+  price: free
+  protocols:
+  - usb2
+  use_cases:
+  - host-dev
+  official_url: https://github.com/tangjianfang/node-usb-detection-napi
+  repo_url: https://github.com/tangjianfang/node-usb-detection-napi
+  version: 开发中（无正式发布）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 把已停止维护的 usb-detection 改写为 N-API，解决新版 Electron 下 USB 热插拔检测的兼容问题（目前仅 Windows）。
+  pros:
+  - 新版 Electron 可用
+  cons:
+  - 仅 Windows；上游建议迁移到 node-usb
+  related:
+  - 65-枝干-框架与API/06-Nodejs生态-node-usb-node-hid-serialport.md
+- id: self-placeholder-1
+  name: （待补充）自研上位机工具
+  vendor: 建芳
+  category: sw
+  group: self
+  type: self-developed
+  platforms:
+  - windows
+  license: 待补充
+  price: free
+  protocols:
+  - hid
+  use_cases:
+  - host-dev
+  official_url: https://usbtree.gumuhub.com/tools-hub/submit/
+  version: —
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 预留位，待补充
+  desc: 预留位：可公开的自研 HID/USB 上位机或日志工具，按「提交工具」模板补全后发布。
+  pros:
+  - 待补充
+  cons:
+  - 待补充
+  related: []
+  placeholder: true
+- id: self-placeholder-2
+  name: （待补充）自研硬件治具
+  vendor: 建芳
+  category: hw
+  group: self
+  type: self-developed
+  platforms:
+  - hardware
+  license: 待补充
+  price: free
+  protocols:
+  - usb2
+  use_cases:
+  - compliance
+  official_url: https://usbtree.gumuhub.com/tools-hub/submit/
+  version: —
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 预留位，待补充
+  desc: 预留位：产测治具、Type-C 测试板等自研硬件，补全原理图/BOM 链接后发布。
+  pros:
+  - 待补充
+  cons:
+  - 待补充
+  related: []
+  placeholder: true

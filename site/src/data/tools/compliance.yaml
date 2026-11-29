@@ -1,0 +1,198 @@
+# USBTree 工具库 · 合规与认证测试
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: usb3cv
+  name: USB3CV
+  vendor: USB-IF
+  category: sw
+  group: compliance
+  type: official
+  platforms:
+  - windows
+  license: USB-IF 免费工具
+  price: free
+  protocols:
+  - usb3
+  - usb2
+  - hid
+  - uvc
+  - msc
+  use_cases:
+  - compliance
+  official_url: https://www.usb.org/document-library/usb3cv
+  version: 3.5.0.0
+  version_date: '2026-10-13'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: USB-IF 官方的 SuperSpeed 及以上设备 Command Verifier，执行第 9 章、Hub、HID、UVC、MSC 等一致性测试，认证必测项。
+  pros:
+  - 认证官方工具
+  - 覆盖 Ch9 与多个设备类
+  cons:
+  - 需专用 xHCI 测试栈，会替换系统驱动
+  - 只支持 Windows
+  related:
+  - 70-枝干-调试测试与安全/03-USB-IF合规认证.md
+  - 70-枝干-调试测试与安全/05-合规测试实操.md
+- id: usb20cv
+  name: USB20CV
+  vendor: USB-IF
+  category: sw
+  group: compliance
+  type: official
+  platforms:
+  - windows
+  license: USB-IF 免费工具
+  price: free
+  protocols:
+  - usb2
+  - hid
+  - msc
+  use_cases:
+  - compliance
+  official_url: https://www.usb.org/compliancetools
+  version: 待核实
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: 待核实
+  verify_notes:
+  - 版本号未能从官方页面确认
+  desc: USB 2.0 设备的 Command Verifier，用于高速/全速/低速设备的第 9 章与类一致性测试。
+  pros:
+  - 认证官方工具
+  cons:
+  - 依赖测试专用主机栈
+  related:
+  - 70-枝干-调试测试与安全/03-USB-IF合规认证.md
+  - 70-枝干-调试测试与安全/05-合规测试实操.md
+  - 70-枝干-调试测试与安全/工具与分析仪/10-案例-枚举失败与bMaxPacketSize0.md
+  note: USB-IF 合规工具页说明 USB3CV 也用于测试 USB 2.0 设备；独立 USB20CV 的最新版本号待核实。
+- id: xhsett
+  name: xHSETT
+  vendor: USB-IF
+  category: sw
+  group: compliance
+  type: official
+  platforms:
+  - windows
+  license: USB-IF 免费工具
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  use_cases:
+  - compliance
+  - electrical
+  official_url: https://www.usb.org/document-library/xhsett
+  version: 3.0.1.0
+  version_date: '2026-11-17'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 基于 xHCI 的高速电气测试工具，用于让设备/主机进入 Test Mode 配合示波器做眼图与电气测试。
+  pros:
+  - 电气测试必备的模式控制工具
+  cons:
+  - 需要配套示波器与测试夹具
+  related:
+  - 70-枝干-调试测试与安全/05-合规测试实操.md
+  - 70-枝干-调试测试与安全/工具与分析仪/19-案例-线缆信号完整性与CRC错误.md
+- id: mutt
+  name: MUTT（Microsoft USB Test Tool）
+  vendor: Microsoft
+  category: hw
+  group: compliance
+  type: official
+  platforms:
+  - windows
+  - hardware
+  license: 硬件设计公开
+  price: quote
+  protocols:
+  - usb2
+  - usb3
+  - typec
+  use_cases:
+  - compliance
+  - emulate
+  official_url: https://learn.microsoft.com/windows-hardware/drivers/usbcon/microsoft-usb-test-tool--mutt--devices
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 微软定义的 USB 测试硬件系列（如 SuperMUTT、Type-C ConnEx），配合 HLK 做插拔、压力与主控驱动测试。
+  pros:
+  - 与 HLK/Windows 测试流程对齐
+  - 可自动化插拔
+  cons:
+  - 主要面向主控与系统厂商
+  - 采购渠道有限
+  related:
+  - 70-枝干-调试测试与安全/05-合规测试实操.md
+  - 60-枝干-主机侧与实现/08-WindowsUSB驱动开发.md
+- id: windows-hlk
+  name: Windows Hardware Lab Kit（HLK）
+  vendor: Microsoft
+  category: sw
+  group: compliance
+  type: official
+  platforms:
+  - windows
+  license: 免费
+  price: free
+  protocols:
+  - usb2
+  - usb3
+  - usb4
+  - typec
+  - hid
+  use_cases:
+  - compliance
+  official_url: https://learn.microsoft.com/windows-hardware/test/hlk/
+  version: 随系统/SDK 发布
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Windows 硬件兼容性认证测试框架，USB 设备、主控、Type-C 与 USB4 都有对应测试项。
+  pros:
+  - Windows 徽标认证必经之路
+  cons:
+  - 部署重，需要控制器与测试机
+  related:
+  - 70-枝干-调试测试与安全/05-合规测试实操.md
+  - 70-枝干-调试测试与安全/03-USB-IF合规认证.md
+- id: keysight-d9020usbc
+  name: D9020USBC USB 3.2 一致性测试软件
+  vendor: Keysight
+  category: sw
+  group: compliance
+  type: commercial
+  platforms:
+  - windows
+  license: 商业许可
+  price: high
+  protocols:
+  - usb3
+  - typec
+  use_cases:
+  - compliance
+  - electrical
+  official_url: https://www.keysight.com/us/en/lib/software-detail/instrument-firmware-software/d9020usbc-usb-32-compliance-test-software-and-30day-trial-license-2524182.html
+  version: 4.0.2.0
+  version_date: '2026-05-08'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: Keysight 示波器上运行的 USB 3.2 发射端电气一致性自动化测试软件，按 CTS 自动配置与出报告。
+  pros:
+  - 按 CTS 自动化
+  - 报告可直接用于认证
+  cons:
+  - 需要高端示波器
+  - 价格高
+  related:
+  - 70-枝干-调试测试与安全/05-合规测试实操.md
+  - 70-枝干-调试测试与安全/工具与分析仪/19-案例-线缆信号完整性与CRC错误.md

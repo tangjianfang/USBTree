@@ -127,7 +127,7 @@ USBTree/
 - **给 AI 检索的派生文库**：`ai-kb/` 把正文收成带 frontmatter 的主题文件（用途与重建方式见 [ai-kb/README.md](ai-kb/README.md)）。它是生成物，不计入上面的篇数；改完树干/枝干后在仓库根目录运行 `python3 tools/ai-kb/build_kb.py`。
 - **AI 时代的 USB**：[78-AI时代的USB/](78-AI时代的USB/00-索引.md) 讲怎么让 Agent 安全地用这套知识库与 USB 硬件——RAG 引用纪律、只读 MCP 工具（usbmon/tshark）最小实现、刷写类操作的人工确认护栏，以及本地模型助手的搭法。
 - **规范可追溯知识库**：`tech-doc/` 用 [tech-doc 技能](https://github.com/tangjianfang/tech-doc) 从官方规范与平台文档整理，并带同名 HTML 阅读版（与正文、`ai-kb/` 的分工和重建方式见 [tech-doc/README.md](tech-doc/README.md)）。不计入上面的篇数。
-- **一致性保障**：`bash tools/validate.sh`（共 12 项检查：链接/围栏/图谱引用/frontmatter/边端点/标题/导出/H1 唯一/命名区块/孤页/统计/学习中心题库）；`bash tools/gen_graph.sh` 在改动关系表后重新生成全景图。数字以 `python3 tools/gen_stats.py` 为准。`ai-kb/` 与 `tech-doc/` 不参与内容页检查与篇数统计。
+- **一致性保障**：`bash tools/validate.sh`（共 13 项检查：链接/围栏/图谱引用/frontmatter/边端点/标题/导出/H1 唯一/命名区块/孤页/统计/学习中心题库/工具库数据）；`bash tools/gen_graph.sh` 在改动关系表后重新生成全景图。数字以 `python3 tools/gen_stats.py` 为准。`ai-kb/` 与 `tech-doc/` 不参与内容页检查与篇数统计。
 
 ## 🧾 声明
 

@@ -16,6 +16,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { buildToolsHub } from './tools-hub.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '..');
@@ -88,6 +89,7 @@ const TOPICS = [
   { id: 'platform', label: '平台与驱动', icon: 'laptop', link: '/60-枝干-主机侧与实现/' },
   { id: 'debug', label: '调试与安全', icon: 'magnifier', link: '/70-枝干-调试测试与安全/' },
   resTopic('tools'),
+  { id: 'hub', label: '工具库', icon: 'setting', link: '/tools-hub/' },
   resTopic('frameworks'),
   resTopic('ai'),
   { id: 'spec', label: '规范精读', icon: 'approve-check-circle', link: '/tech-doc/' },
@@ -549,6 +551,9 @@ const graph = {
 };
 fs.writeFileSync(path.join(GEN, 'graph.json'), JSON.stringify(graph));
 
+// ───────────────────────────── 工具库（site/src/data/tools/*.yaml → /tools-hub/） ─────────────────────────────
+const toolsHub = buildToolsHub({ SITE, GEN, writeDoc, meta, warn });
+
 // ───────────────────────────── 侧栏 topics ─────────────────────────────
 const sideLabel = (t) => t.replace(/（[^）]*）$/, '').replace(/\s*\([^)]*\)$/, '');
 const item = (rel) => ({ label: sideLabel(meta[rel].title), link: meta[rel].url, ...(meta[rel].level === 4 ? { badge: { text: '规范级', variant: 'note' } } : {}) });
@@ -594,6 +599,7 @@ const KNOWN_DIR = /^(10|20|30|40|50|60|80|90)-|^70-枝干-/;
 for (const d of CONTENT_DIRS.filter((d) => !RESERVED.some((r) => r.dir === d) && !KNOWN_DIR.test(d))) {
   items.reference.splice(1, 0, { label: dirLabel(d), collapsed: true, items: [L('分枝概览', `/${d}/`), ...filesIn(d).map(item)] }, ...subGroups(d, true));
 }
+if (toolsHub) items.hub = toolsHub.sidebar;
 fs.writeFileSync(path.join(GEN, 'topics.json'), JSON.stringify({ topics: TOPICS.map((t) => ({ ...t, id: t.id, items: items[t.id] })), exclude: ['/'] }, null, 1));
 
 // ───────────────────────────── 站点统计（首页） ─────────────────────────────
@@ -602,7 +608,7 @@ const recent = [...pages.keys()].filter((r) => lastMod[r] && !r.startsWith('docs
   .map((r) => ({ title: meta[r].title, url: meta[r].url, date: lastMod[r].slice(0, 10), section: path.posix.dirname(r) === '.' ? '项目' : dirLabel(path.posix.dirname(r)) }));
 fs.writeFileSync(path.join(GEN, 'site-data.json'), JSON.stringify({
   stats: { pages: contentRels.length, techdoc: [...pages.keys()].filter((r) => /^tech-doc\/\d\d-/.test(r)).length, entities: ent.length, relations: relsAll.length,
-    specs: SPEC_LIST.length, labs: labsCfg.labs.length, cheatsheets: sheetList.length },
+    specs: SPEC_LIST.length, labs: labsCfg.labs.length, cheatsheets: sheetList.length, tools: toolsHub?.stats.total || 0 },
   stages, recent, cheatsheets: sheetList, labsCommit: labsCfg.commit,
   videos: VIDEOS.map((v) => ({ id: v.id, title: v.title, duration: mmss(v.duration), summary: v.summary })),
   topics: TOPICS.map((t) => ({ ...t, count: [...pages.keys()].filter((r) => meta[r].topic === t.id).length })),

@@ -1,0 +1,203 @@
+# USBTree 工具库 · 硬件 · 开发板
+# 字段定义见 _schema.yaml；校验：python3 tools/check_tools.py（tools/validate.sh 第 12 项）。
+# 描述为本站自写摘要，详细参数以 official_url 官方页面为准。verified = 最近一次人工/脚本核对日期。
+
+tools:
+- id: rpi-pico
+  name: Raspberry Pi Pico / Pico 2
+  vendor: Raspberry Pi
+  category: hw
+  group: board
+  type: official
+  platforms:
+  - hardware
+  - embedded
+  license: 商业硬件（开放资料）
+  price: low
+  protocols:
+  - usb2
+  - hid
+  - cdc
+  - msc
+  - uac
+  use_cases:
+  - firmware
+  official_url: https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: RP2040/RP2350 开发板，内置全速 USB 设备/主机控制器，SDK 自带 TinyUSB，PIO 还能软件实现额外 USB 端口。
+  pros:
+  - 价格极低，资料丰富
+  - TinyUSB 示例开箱即用
+  cons:
+  - 仅全速 12 Mbps
+  related:
+  - 60-枝干-主机侧与实现/05-实战-TinyUSB设备固件.md
+  - 60-枝干-主机侧与实现/03-设备端固件栈.md
+- id: nrf52840-dongle
+  name: nRF52840 Dongle
+  vendor: Nordic Semiconductor
+  category: hw
+  group: board
+  type: official
+  platforms:
+  - hardware
+  - embedded
+  license: 商业硬件
+  price: low
+  protocols:
+  - usb2
+  - ble
+  - hid
+  - cdc
+  use_cases:
+  - firmware
+  - capture
+  official_url: https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 带 USB 全速与 BLE 5 的小型开发 Dongle，可做 USB-BLE 桥、BLE 嗅探或 HID Dongle 原型。
+  pros:
+  - USB 与 BLE 一颗芯片
+  - 可作 nRF Sniffer
+  cons:
+  - 无板载调试器
+  related:
+  - 70-枝干-调试测试与安全/工具与分析仪/16-案例-BLE-HOGP配对与ReportMap.md
+  - 20-枝干-设备类协议/HID-人机接口设备/10-HID跨传输I2C与BLE.md
+- id: esp32-s3-devkitc
+  name: ESP32-S3-DevKitC-1
+  vendor: Espressif
+  category: hw
+  group: board
+  type: official
+  platforms:
+  - hardware
+  - embedded
+  license: 商业硬件
+  price: low
+  protocols:
+  - usb2
+  - ble
+  - hid
+  - cdc
+  - msc
+  - uac
+  use_cases:
+  - firmware
+  official_url: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: ESP32-S3 开发板，带全速 USB OTG 与 BLE，ESP-IDF 集成 TinyUSB，适合做 USB+BLE 双模外设原型。
+  pros:
+  - USB OTG + BLE + Wi-Fi
+  - ESP-IDF 生态成熟
+  cons:
+  - USB 仅全速
+  related:
+  - 60-枝干-主机侧与实现/05-实战-TinyUSB设备固件.md
+- id: greatfet-one
+  name: GreatFET One
+  vendor: Great Scott Gadgets
+  category: hw
+  group: board
+  type: open-source
+  platforms:
+  - hardware
+  - linux
+  - macos
+  - windows
+  license: 开源硬件
+  price: low
+  protocols:
+  - usb2
+  use_cases:
+  - emulate
+  - fuzz
+  official_url: https://greatscottgadgets.com/greatfet/one/
+  repo_url: https://github.com/greatscottgadgets/greatfet
+  version: v2026.0.0
+  version_date: '2026-05-22'
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: 可编程的硬件“瑞士军刀”，配合 Facedancer 可仿真 USB 设备与做 USB 主机侧安全研究。
+  pros:
+  - 开源、可扩展 Neighbor 板
+  cons:
+  - 仿真速率受限，USB 研究更推荐 Cynthion
+  related:
+  - 70-枝干-调试测试与安全/04-USB安全与BadUSB.md
+  - 70-枝干-调试测试与安全/工具与分析仪/08-测试仿真与虚拟化工具.md
+- id: teensy-41
+  name: Teensy 4.1
+  vendor: PJRC
+  category: hw
+  group: board
+  type: commercial
+  platforms:
+  - hardware
+  - embedded
+  license: 商业硬件
+  price: low
+  protocols:
+  - usb2
+  - hid
+  - cdc
+  - uac
+  - msc
+  use_cases:
+  - firmware
+  official_url: https://www.pjrc.com/store/teensy41.html
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: i.MX RT1062 开发板，带 480 Mbps 高速 USB 设备口与 USB 主机口，Arduino 生态里做高速 HID/音频设备常用。
+  pros:
+  - 高速 USB，性能强
+  - Teensyduino 库丰富（键鼠/MIDI/音频）
+  cons:
+  - 芯片供货受市场影响
+  related:
+  - 60-枝干-主机侧与实现/03-设备端固件栈.md
+  - 70-枝干-调试测试与安全/工具与分析仪/12-案例-8000Hz鼠标回报率与抖动.md
+- id: stm32-nucleo-h7
+  name: STM32 NUCLEO-H753ZI
+  vendor: STMicroelectronics
+  category: hw
+  group: board
+  type: official
+  platforms:
+  - hardware
+  - embedded
+  license: 商业硬件
+  price: low
+  protocols:
+  - usb2
+  - hid
+  - cdc
+  - msc
+  - uac
+  use_cases:
+  - firmware
+  official_url: https://www.st.com/en/evaluation-tools/nucleo-h753zi.html
+  version: —（硬件，见官网在售型号）
+  lifecycle: active
+  verified: '2026-11-29'
+  verify_status: ok
+  desc: STM32H7 Nucleo 开发板，带 USB OTG 全速接口与板载 ST-LINK，可用 STM32Cube USBX/TinyUSB 开发设备固件。
+  pros:
+  - 板载调试器
+  - ST 官方生态与例程
+  cons:
+  - 板载为全速口，高速需外接 ULPI PHY
+  related:
+  - 60-枝干-主机侧与实现/03-设备端固件栈.md
+  - 65-枝干-框架与API/11-框架横向对比与选型指南.md

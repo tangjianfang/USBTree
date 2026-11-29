@@ -1,0 +1,87 @@
+# USBTree 工具库 · 数据结构（单一事实源）
+# 每个 *.yaml（下划线开头的除外）顶层是 tools: [ ... ]，每条目字段如下。
+# 校验脚本 tools/check_tools.py 与站点生成脚本 site/scripts/tools-hub.mjs 都读取本文件的枚举与中文标签。
+#
+# 必填：id name vendor category group type platforms license price protocols use_cases
+#       official_url version verified verify_status desc pros cons
+# 可选：repo_url version_date lifecycle verify_notes related site_page note placeholder
+#
+# id            全库唯一，小写字母/数字/连字符，作为详情页地址 /tools-hub/<id>/
+# official_url  官方页面（必填，https）；repo_url 源码仓库（开源/自研建议填）
+# version       核对当日能从官方页面确认的最新版本；确认不了写「待核实」并把 verify_status 设为 待核实
+# verified      最近一次核对日期 YYYY-MM-DD（链接可访问、版本号与官方一致）
+# verify_status ok | 待核实（待核实时 verify_notes 写明原因）
+# desc          本站自写的一两句中文摘要，不要复制厂商文案；参数细节请链接官方页面
+# related       知识库相关文章（仓库相对路径，必须真实存在）；site_page 站内页面（如 /labs/usbsim/）
+
+category:
+  sw: 软件
+  hw: 硬件
+type:
+  official: 官方
+  open-source: 开源
+  commercial: 商用
+  freeware: 免费闭源
+  self-developed: 自研
+group:
+  diag: 系统诊断与枚举查看
+  capture: 抓包
+  analyze: 协议与描述符分析
+  compliance: 合规与认证
+  host: 主机侧开发库
+  firmware: 设备端协议栈与固件
+  emulate: 仿真、虚拟化与模糊测试
+  analyzer: 协议分析仪与嗅探器
+  power: Type-C / PD 与供电
+  board: 开发板
+  self: 自研工具
+platforms:
+  windows: Windows
+  linux: Linux
+  macos: macOS
+  android: Android
+  web: 浏览器
+  embedded: MCU / 嵌入式
+  hardware: 独立硬件
+price:
+  free: 免费
+  low: 低（约 < 5000 元）
+  mid: 中（约 5000 元 – 5 万元）
+  high: 高（约 > 5 万元）
+  quote: 询价
+protocols:
+  usb2: USB 2.0
+  usb3: USB 3.x
+  usb4: USB4
+  tbt: Thunderbolt
+  typec: Type-C
+  pd: USB PD
+  hid: HID
+  uvc: UVC
+  uac: UAC
+  msc: MSC
+  cdc: CDC
+  dfu: DFU
+  ble: BLE
+  bt: 经典蓝牙
+use_cases:
+  enumerate: 枚举/设备信息
+  descriptor: 描述符
+  capture: 抓包
+  analyze: 协议分析
+  compliance: 合规测试
+  electrical: 电气/信号
+  power: 供电测量
+  fuzz: 模糊测试
+  emulate: 设备仿真
+  firmware: 固件开发
+  host-dev: 上位机开发
+lifecycle:
+  active: 在售/维护中
+  slow: 更新缓慢
+  unmaintained: 基本停止维护
+  deprecated: 官方已弃用
+  eol: 已停产
+verify_status:
+  ok: 已核对
+  待核实: 待核实
