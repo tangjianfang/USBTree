@@ -20,18 +20,22 @@ CDC（Communications Device Class，通信设备类）规范族回答一个问�
 CDC 设备的标准形态是**两个接口**组成一个功能：
 
 ```mermaid
-graph LR
-    subgraph 通信接口 Communication Class Interface
-        E0[端点0: 类请求<br/>SET_LINE_CODING 等]
-        EPIN[中断 IN 端点<br/>通知 Notification]
+flowchart LR
+    subgraph SG1["通信接口 Communication<br/>Class Interface"]
+        E0["端点0: 类请求<br/>SET_LINE_CODING 等"]
+        EPIN["中断 IN 端点<br/>通知 Notification"]
     end
-    subgraph 数据接口 Data Class Interface
-        BOUT[批量 OUT]
-        BIN[批量 IN]
+    subgraph SG5["数据接口 Data Class Interface"]
+        BOUT["批量 OUT"]
+        BIN["批量 IN"]
     end
-    E0 --- |控制面| BOUT
-    EPIN --- |事件面| BOUT
-    BOUT === |数据面| BIN
+    E0 --- |"控制面"| BOUT
+    EPIN --- |"事件面"| BOUT
+    BOUT === |"数据面"| BIN
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class E0,EPIN device
+    class BOUT,BIN state
 ```
 
 | 接口 | bInterfaceClass | 端点构成 | 职责 |

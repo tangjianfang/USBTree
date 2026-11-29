@@ -36,24 +36,28 @@ doc-path: 65-枝干-框架与API/09-多语言绑定-Python-Rust-Go-dotNET-Androi
 
 ```mermaid
 flowchart LR
-  subgraph Bind[绑定库]
-    PY[pyusb] --> LU
-    GO[gousb] --> LU
-    RU[rusb] --> LU
-    LD[LibUsbDotNet] --> LU
+  subgraph Bind["绑定库"]
+    PY["pyusb"] --> LU
+    GO["gousb"] --> LU
+    RU["rusb"] --> LU
+    LD["LibUsbDotNet"] --> LU
     PH["Python hidapi / hid"] --> HA
-    RH[hidapi-rs] --> HA
+    RH["hidapi-rs"] --> HA
   end
-  subgraph Native[纯本语言实现]
+  subgraph Native["纯本语言实现"]
     NU["nusb (Rust)"]
     HS["HidSharp (C#)"]
     AU["android.hardware.usb (Java)"]
   end
-  LU[libusb] --> OS
-  HA[hidapi] --> OS
+  LU["libusb"] --> OS
+  HA["hidapi"] --> OS
   NU --> OS
   HS --> OS
-  AU --> OS["OS: WinUSB/HID.dll · IOKit · usbfs/hidraw"]
+  AU --> OS["OS: WinUSB/HID.dll<br/>IOKit · usbfs/hidraw"]
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    class NU,HS,AU host
+    class PY,LU,GO,RU,LD,PH,HA,RH,OS os
 ```
 
 - **绑定库**继承底层 C 库的全部特性与限制：例如 pyusb、gousb、rusb 在 Windows 上同样需要设备绑定 WinUSB。

@@ -47,7 +47,11 @@ flowchart TB
         P2 --> D2["11073-20601 Manager（关联/解析）"]
         D2 --> A2["健康应用 / 云上传"]
     end
-    E1 <-->|USB 批量+中断| E2
+    E1 <-->|"USB 批量+中断"| E2
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class E2,P2,D2,A2 host
+    class A1,D1,P1,E1 device
 ```
 
 一台设备有**多个健康功能**（如血压+心率）时的两种组织方式（§5.1.3，必须二选一）：① **多接口**——每个功能一个 0x0F 接口，各自带端点；② **组合设备**——单接口承载多功能，由数据/消息层在同一信道内区分（11073 场景即靠 specialization 编码列表声明）。
@@ -112,13 +116,17 @@ flowchart TB
 ### 4.2 主机如何确定一条流的真实 QoS（规范 Figure 10 的文字化）
 
 ```mermaid
-flowchart TD
-    A[读 Class Function 描述符] --> B{bmCapability: 实现前导特性?}
-    B -- 否 --> C[读端点 QoS 描述符:<br/>bmLatencyReliability 仅 1 位 = 该端点全部数据的 QoS]
-    B -- 是 --> D[读端点 QoS 描述符:<br/>可能多位 = 该端点可承载的仓集合]
-    D --> E{前导特性已被 SET_FEATURE 开启?}
-    E -- 否 --> F[QoS 不可判定<br/>（规范明文的唯一死角）]
-    E -- 是 --> G[逐传输读前导位图:<br/>一次 1 位 = 本组 bNumTransfers 个传输的 QoS]
+flowchart TB
+    A["读 Class Function 描述符"] --> B(["bmCapability: 实现前导特性?"])
+    B -->|"否"| C["读端点 QoS 描述符:<br/>bmLatencyReliability 仅 1<br/>位 = 该端点全部数据的 QoS"]
+    B -->|"是"| D["读端点 QoS 描述符:<br/>可能多位 = 该端点可承载的仓集合"]
+    D --> E(["前导特性已被 SET_FEATURE 开启?"])
+    E -->|"否"| F["QoS 不可判定<br/>（规范明文的唯一死角）"]
+    E -->|"是"| G["逐传输读前导位图:<br/>一次 1 位 = 本组<br/>bNumTransfers 个传输的 QoS"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class A,C,D,F,G state
+    class B,E decision
 ```
 
 ## 5. 消息模型：元数据前导 + 两个类请求
@@ -146,6 +154,7 @@ flowchart TD
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机（Manager 侧）
     participant D as 体重秤（Agent 侧, 0x30DF）
     Note over H,D: 枚举: 0x0F 接口 → Class Function(bPHDCDataCode=02h)<br/>→ 11073 扩展(bNumDevSpecs=1, wDevSpec=0x30DF)<br/>→ 批量端点 + QoS 描述符
@@ -153,8 +162,8 @@ sequenceDiagram
     D-->>H: 位图 bit4=1（批量 IN 有数据）
     H->>D: SET_FEATURE(FEATURE_PHDC_METADATA)
     D-->>H: ACK（前导特性开启）
-    D-->>H: 批量 IN: Preamble{"PhdcQoSSignature", bNumTransfers=1, VeryHigh.Best}
-    D-->>H: 批量 IN: 11073 APDU（关联请求→MDS 对象→体重测量上报）
+    D-->>H: 批量 IN: Preamble{"PhdcQoSSignature",<br/>bNumTransfers=1, VeryHigh.Best}
+    D-->>H: 批量 IN: 11073 APDU<br/>（关联请求→MDS 对象→体重测量上报）
     Note over H,D: 20s 内送达即可——存秤历史数据正是 VeryHigh.Best 仓
 ```
 

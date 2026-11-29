@@ -105,6 +105,8 @@ flowchart LR
     RD["报告描述符"] --> T1["TLC1: GDX/Mouse"] --> W1["Windows: 鼠标设备"]
     RD --> T2["TLC2: Keyboard"] --> W2["Windows: 键盘设备"]
     RD --> T3["TLC3: Consumer"] --> W3["Windows: 消费控制设备"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class RD,T1,W1,T2,W2,T3,W3 state
 ```
 
 - 一个 TLC ⇒ 一个 HID 设备实例：Windows 的 HID 类驱动为每个 TLC 生成独立的设备栈（PDO/FDO），所以"键鼠一体接收器"在一个 USB 接口里可以表现为系统里的两个设备。

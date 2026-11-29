@@ -10,6 +10,29 @@ doc-path: 20-枝干-设备类协议/HID-人机接口设备/12-HID规范级附录
 > ⬆️ 父节点: [00-HID概述与定位.md](00-HID概述与定位.md)
 > 📖 本文是 [04-传输与类特定请求.md](04-传输与类特定请求.md)、[02-报告描述符与Item编码.md](02-报告描述符与Item编码.md)、[03-Usage体系与集合.md](03-Usage体系与集合.md) 的数值级附录：所有表格直接提取自 **Device Class Definition for HID 1.11** 与 **HID Usage Tables 1.3**（缓存于 [../../80-参考资料/README.md](../../80-参考资料/README.md)），只给编号与值，叙述见各详解篇。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  %% size: large — 按本文全部二级标题展开
+  root(("HID 规范级附录：<br/>请求、Usage 与<br/>Item 编码速查"))
+    类特定请求全表
+    bCountryCode 全表
+    Usage Page 完整表
+    Generic Desktop<br/>页 完整 Usage 表
+    Keyboard/<br/>Keypad 页 键值表
+    LED 页 全表
+    Button 页
+    Consumer 页 常用段全表
+    Digitizers 页 全表
+    Collection 类型全表
+    Item 编码完整表
+      Main
+      Global
+      Local
+```
+
 ## 1. 类特定请求全表（HID 1.11 §7.2）
 
 bRequest 有效值（§7.2 主表）：`0x01 GET_REPORT`（所有设备必备）、`0x02 GET_IDLE`、`0x03 GET_PROTOCOL`（Boot 设备必备）、`0x04~0x08 保留`、`0x09 SET_REPORT`、`0x0A SET_IDLE`、`0x0B SET_PROTOCOL`（Boot 设备必备）。

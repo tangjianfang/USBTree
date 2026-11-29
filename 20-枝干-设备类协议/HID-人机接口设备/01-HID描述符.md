@@ -24,13 +24,15 @@ doc-path: 20-枝干-设备类协议/HID-人机接口设备/01-HID描述符.md
 | 端点描述符 Endpoint | `0x05` | 随配置连读 | USB 标准 |
 
 ```mermaid
-flowchart TD
+flowchart TB
     A["配置描述符 (9B)"] --> B["接口描述符 (9B)<br/>bInterfaceClass=0x03"]
     B --> C["HID 类描述符 (9B, 0x21)"]
     B --> E["中断 IN 端点描述符 (7B)"]
-    B -.可选.-> E2["中断 OUT 端点描述符 (7B)"]
-    C -.单独请求 GET_DESCRIPTOR 0x2200.-> R["报告描述符 (0x22)"]
-    C -.可选.-> P["物理描述符 (0x23)"]
+    B -.->|"可选"| E2["中断 OUT 端点描述符 (7B)"]
+    C -.->|"单独请求 GET_DESCRIPTOR 0x2200"| R["报告描述符 (0x22)"]
+    C -.->|"可选"| P["物理描述符 (0x23)"]
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class A,B,C,E,E2,R,P device
 ```
 
 ## 2. HID 类描述符逐字段
@@ -86,6 +88,7 @@ HID 类描述符固定挂在接口描述符之后，最常见形态为 9 字节�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机
     participant D as 设备
     H->>D: GET_DESCRIPTOR(Config)

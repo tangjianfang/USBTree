@@ -10,6 +10,27 @@ doc-path: 20-枝干-设备类协议/Video-UVC/01-UVC规范级-控制与格式全
 > ⬆️ 父节点: [00-UVC详解.md](00-UVC详解.md)
 > 📖 全部数值提取自 **UVC 1.5 Class specification**（附录 A 代码表、§2.4.2 状态中断、§4 控制请求）与 **UVC 1.5 各 Payload 白皮书**（Uncompressed/MJPEG/H.264/Frame-Based），缓存见 [../../80-参考资料/README.md](../../80-参考资料/README.md)。设备模型与枚举叙述见详解篇，本文只放编号。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  %% size: large — 按本文全部二级标题展开
+  root(("UVC 规范级附录：<br/>控制选择子<br/>请求码与格式全表"))
+    类代码<br/>子类与描述符子类型
+    类特定请求码
+    VC 接口控制选择子
+    Camera Terminal<br/>控制选择子全表
+    Processing Unit<br/>控制选择子全表
+    Encoding Unit<br/>控制选择子全表
+    Selector / Extension<br/>Unit 控制框架
+    VS 接口控制选择子全表
+    状态中断包结构
+    VS_STREAM_ERROR_CODE<br/>值表
+    未压缩格式 GUID 常用表
+    格式/帧描述符差异对比
+```
+
 ## 1. 类代码、子类与描述符子类型（UVC 1.5 附录 A.1~A.7）
 > 🔍 对抗抽查（evolve #20）：VS_PROBE_CONTROL=0x01、VS_COMMIT_CONTROL=0x02（Table A-16）与 UVC 1.5 原文比对一致。
 

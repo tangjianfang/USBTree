@@ -35,22 +35,26 @@ doc-path: 50-枝干-无线关联/BLE-低功耗蓝牙/08-经典蓝牙与BLE对比
 ```mermaid
 flowchart TB
     subgraph 经典["BR/EDR 经典蓝牙"]
-        AP1[应用] --> P1[Profiles: A2DP/HFP/HID/SPP]
+        AP1["应用"] --> P1["Profiles: A2DP/HFP/HID/SPP"]
         P1 --> R1["RFCOMM（串口仿真）"]
         P1 --> A1["AVDTP（音频流）"]
-        R1 --> L1[L2CAP]
+        R1 --> L1["L2CAP"]
         A1 --> L1
-        L1 --> HC1[Host Controller Interface]
-        HC1 --> LL1[基带 + 链路管理器 LM]
+        L1 --> HC1["Host Controller Interface"]
+        HC1 --> LL1["基带 + 链路管理器 LM"]
     end
     subgraph 低功耗["BLE"]
-        AP2[应用] --> G2[GATT / GAP]
-        G2 --> A2[ATT]
-        A2 --> L2[L2CAP 固定信道]
-        S2[SMP] --> L2
-        L2 --> HC2[HCI]
-        HC2 --> LL2[Link Layer]
+        AP2["应用"] --> G2["GATT / GAP"]
+        G2 --> A2["ATT"]
+        A2 --> L2["L2CAP 固定信道"]
+        S2["SMP"] --> L2
+        L2 --> HC2["HCI"]
+        HC2 --> LL2["Link Layer"]
     end
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class AP1,P1,R1,A1,L1,HC1,LL1 host
+    class AP2,G2,A2,L2,S2,HC2,LL2 state
 ```
 
 两边在 L2CAP 之下没有共享代码路径；连"连接"这个概念的含义都不同（时隙主从 vs 连接事件）。唯一真正"翻译"两界的是 HCI 之上的主机栈。
@@ -76,9 +80,11 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    E[双模 TWS 耳机] -- A2DP+HFP 经典蓝牙 --> P[手机：音乐/通话]
-    E -- GATT: 电池/配置/LE Audio 控制 --> P
-    E -. Auracast/LE Audio 演进 .-> F[未来：全面 LE 化]
+    E["双模 TWS 耳机"] -->|"A2DP+HFP 经典蓝牙"| P["手机：音乐/通话"]
+    E -->|"GATT: 电池/配置/LE Audio 控制"| P
+    E -.->|"Auracast/LE Audio 演进"| F["未来：全面 LE 化"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class E,P,F state
 ```
 
 - 耳机：音频走经典 A2DP/HFP（现状最稳），GATT 侧放电量、佩戴检测、配置项；新旗舰开始以 LE Audio 为主路径。

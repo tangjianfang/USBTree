@@ -10,6 +10,36 @@ doc-path: 50-枝干-无线关联/00-无线概览与USB交汇.md
 
 ---
 
+<!-- overview -->
+**本分区一览（脑图）**
+
+```mermaid
+mindmap
+  %% size: large — 无线分区一览
+  root(("无线关联"))
+    BLE 协议栈
+      体系架构与 HCI
+      链路层与物理层
+      广播与连接
+      ATT 与 GATT
+      GAP · SMP 配对
+    与 USB 的交汇
+      HOGP：HID over GATT
+      Wireless USB<br/>与 MA-USB 历史
+    经典蓝牙与音频
+      经典蓝牙 vs BLE
+      经典 Profile
+      A2DP 与 AVDTP
+      LE Audio 与 LC3
+    进阶能力
+      Mesh 网络
+      测向与信道探测
+    参数全表
+      LLCP 控制过程
+      RF 物理层参数
+      标准 UUID
+```
+
 ## 一、必须先说清楚的一件事
 
 **BLE（低功耗蓝牙，Bluetooth Low Energy）本身不依赖 USB。**它有自己的射频（RF, Radio Frequency）、链路层（LL, Link Layer）与主机协议栈（L2CAP/ATT/GATT），从协议学上看是一个独立王国。把它收进"USB 知识树"，是因为两者在现实产品中存在**三个不可回避的交汇点**：
@@ -27,26 +57,32 @@ doc-path: 50-枝干-无线关联/00-无线概览与USB交汇.md
 ```mermaid
 flowchart TB
     subgraph 有线世界
-        USB[USB 总线<br/>树干]
-        HIDUSB[USB-HID 类]
+        USB["USB 总线<br/>树干"]
+        HIDUSB["USB-HID 类"]
         USB --> HIDUSB
     end
     subgraph 无线世界
-        BT[蓝牙 BR/EDR 经典蓝牙]
-        BLE[蓝牙低功耗 BLE]
-        PRIV[2.4G 私有协议<br/>Unifying / HyperSpeed 等]
-        WIFI[Wi-Fi 802.11]
+        BT["蓝牙 BR/EDR 经典蓝牙"]
+        BLE["蓝牙低功耗 BLE"]
+        PRIV["2.4G 私有协议<br/>Unifying / HyperSpeed 等"]
+        WIFI["Wi-Fi 802.11"]
     end
     subgraph 交汇点
         A["(a) HCI over USB<br/>Wireless Controller 类 0xE0"]
         B["(b) HID 报告描述符跨传输<br/>HOGP = HID over GATT"]
         C["(c) dongle 翻译器<br/>私有协议 ↔ USB-HID"]
     end
-    USB -- 枚举出蓝牙控制器 --> A --> BT
+    USB -->|"枚举出蓝牙控制器"| A --> BT
     A --> BLE
-    HIDUSB -.同一份描述符.-> B --> BLE
-    USB -- 枚举出 HID 复合设备 --> C --> PRIV
-    WIFI -.历史枯枝: WUSB / MA-USB.-> USB
+    HIDUSB -.->|"同一份描述符"| B --> BLE
+    USB -->|"枚举出 HID 复合设备"| C --> PRIV
+    WIFI -.->|"历史枯枝: WUSB / MA-USB"| USB
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,B,C os
+    class USB,HIDUSB hw
+    class BT,BLE,PRIV,WIFI state
 ```
 
 ## 三、交汇点 (a)：蓝牙适配器 = HCI over USB
@@ -76,9 +112,11 @@ HID（人机接口设备，Human Interface Device）最优雅的设计之一是*
 
 ```mermaid
 flowchart LR
-    K[键盘/鼠标<br/>私有 2.4G 射频 SoC] -- 厂商私有协议<br/>（非蓝牙） --> D[USB dongle 接收器<br/>nRF24 级别芯片]
-    D -- 枚举为 USB-HID 复合设备 --> OS[操作系统<br/>只看到标准键鼠]
-    D -- "厂商扩展协议（如罗技 HID++）" --> K
+    K["键盘/鼠标<br/>私有 2.4G 射频 SoC"] -->|"厂商私有协议<br/>（非蓝牙）"| D["USB dongle 接收器<br/>nRF24 级别芯片"]
+    D -->|"枚举为 USB-HID 复合设备"| OS["操作系统<br/>只看到标准键鼠"]
+    D -->|"厂商扩展协议（如罗技 HID++）"| K
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    class K,D,OS hw
 ```
 
 要点：
@@ -111,16 +149,20 @@ flowchart LR
 ## 九、选型决策树
 
 ```mermaid
-flowchart TD
-    S[外设需要连接 PC/手机] --> Q1{需要跨平台/连接手机?}
-    Q1 -- 是 --> Q2{需要音频或高速?}
-    Q2 -- 音频流 --> CL[经典蓝牙 A2DP/HFP<br/>或 LE Audio]
-    Q2 -- 低速数据/HID --> BLEC[BLE（HOGP 若为键鼠）]
-    Q1 -- 否/仅 PC --> Q3{对延迟/回报率极敏感?}
-    Q3 -- 是（游戏外设） --> PRIV[2.4G 私有 dongle]
-    Q3 -- 否 --> Q4{需要超大带宽?}
-    Q4 -- 是 --> WIRED[USB 直连（有线）]
-    Q4 -- 否 --> PRIV2[2.4G dongle 或 BLE 视功耗]
+flowchart TB
+    S["外设需要连接 PC/手机"] --> Q1(["需要跨平台/连接手机?"])
+    Q1 -->|"是"| Q2(["需要音频或高速?"])
+    Q2 -->|"音频流"| CL["经典蓝牙 A2DP/HFP<br/>或 LE Audio"]
+    Q2 -->|"低速数据/HID"| BLEC["BLE（HOGP 若为键鼠）"]
+    Q1 -->|"否/仅 PC"| Q3(["对延迟/回报率极敏感?"])
+    Q3 -->|"是（游戏外设）"| PRIV["2.4G 私有 dongle"]
+    Q3 -->|"否"| Q4(["需要超大带宽?"])
+    Q4 -->|"是"| WIRED["USB 直连（有线）"]
+    Q4 -->|"否"| PRIV2["2.4G dongle 或 BLE 视功耗"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class S,CL,BLEC,PRIV,WIRED,PRIV2 state
+    class Q1,Q2,Q3,Q4 decision
 ```
 
 | 维度 | USB 直连 | 经典蓝牙 BR/EDR | BLE | 2.4G 私有 dongle |

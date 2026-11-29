@@ -158,6 +158,7 @@ stateDiagram-v2
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant S as Source
     participant K as Sink
     Note over S,K: Type-C attach 完成, CC 已从 Rp/Rd 切入 PD
@@ -210,6 +211,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant Old as 现 Source
     participant New as 现 Sink(接受后变 Source)
     New->>Old: PR_Swap

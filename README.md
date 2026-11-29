@@ -2,8 +2,8 @@
 
 [![validate](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml/badge.svg)](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![内容](https://img.shields.io/badge/%E5%86%85%E5%AE%B9-155%20%E7%AF%87%C2%B725944%E8%A1%8C-blue)
-<!-- usbtree-stats: articles=155 lines=25944 entities=104 edges=102 specs=71 checks=11 -->
+![内容](https://img.shields.io/badge/%E5%86%85%E5%AE%B9-155%20%E7%AF%87%C2%B727142%E8%A1%8C-blue)
+<!-- usbtree-stats: articles=155 lines=27142 entities=104 edges=102 specs=71 checks=11 -->
 
 > **知识树 × 关系图谱 × 可执行技能 × 官方规范缓存**
 >

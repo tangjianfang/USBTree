@@ -68,6 +68,7 @@ DP 专用字段（同在 32 字节头内）：
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant T as 发送方(Tx)
     participant R as 接收方(Rx)
     Note over T,R: 链路建立后 R 广播初始信用

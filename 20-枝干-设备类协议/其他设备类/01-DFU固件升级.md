@@ -173,6 +173,7 @@ DFU 1.1 规范（表 4.2）定义了 0x00~0x0F 共 16 个错误码（下表描�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机
     participant D as 设备(DFU模式)
     H->>D: DNLOAD(wValue=0, wLength=1024) + 块0数据
@@ -183,12 +184,12 @@ sequenceDiagram
     D-->>H: bStatus=OK, bState=dfuDNLOAD-IDLE
     Note over H,D: 块0完成，继续下一块
     H->>D: DNLOAD(wValue=1, wLength=1024) + 块1数据
-    H->>D: GETSTATUS → (dfuDNBUSY/dfuDNLOAD-SYNC → dfuDNLOAD-IDLE)
+    H->>D: GETSTATUS → (dfuDNBUSY/<br/>dfuDNLOAD-SYNC → dfuDNLOAD-IDLE)
     Note over H,D: ...循环至最后一块...
     H->>D: DNLOAD(wValue=最后块+1, wLength=0)
     Note over H,D: wLength=0 宣告下载结束 → dfuMANIFEST-SYNC
     H->>D: GETSTATUS
-    D-->>H: bState=dfuMANIFEST → dfuMANIFEST-WAIT-RESET 或 dfuIDLE
+    D-->>H: bState=dfuMANIFEST →<br/>dfuMANIFEST-WAIT-RESET 或 dfuIDLE
     H->>D: 复位设备 → 新固件枚举
 ```
 

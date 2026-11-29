@@ -9,6 +9,24 @@ doc-path: 20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md
 > 🌿 知识树位置: 树干 → 枝干[设备类] → 分枝[CDC] → 叶
 > ⬆️ 父节点: [00-CDC概述](00-CDC概述.md)
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("虚拟串口 ACM"))
+    ACM 的定位
+    完整描述符组合
+    类请求详解
+      SET/GET_LINE_CODING
+      SET_CONTROL_LINE_STATE
+      SEND_BREAK
+    通知：SERIAL_STATE
+    数据流与吞吐
+    主机侧驱动
+    固件实现清单
+```
+
 ## 1. ACM 的定位
 
 ACM（Abstract Control Management，抽象控制模型）是 CDC 中最常用的子类：**把 USB 批量端点伪装成一条 RS-232 串口线路**。操作系统枚举后出现虚拟 COM 口/ttyACM*，应用照旧用串口 API 读写——但底层没有 UART，只有 USB。这是嵌入式设备调试口、Arduino、GPS 模组、LoRa 模组的标准形态。

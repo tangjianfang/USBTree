@@ -37,6 +37,7 @@ Bulk-Only Transport (BOT) 把"一条命令"变成批量端点上的三段：
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机
     participant D as U盘
     H->>D: ① CBW (Command Block Wrapper, 31B, 批量OUT)

@@ -28,14 +28,24 @@ API 面（规范 IDL 摘要）：`navigator.serial.requestPort({filters, allowed
 
 ```mermaid
 flowchart TB
-  JS["JS: port.open({baudRate:115200})<br/>port.setSignals({dataTerminalReady:true})"] --> DS[Device Service · SerialIoHandler]
+  JS["JS: port.open({baudRate:115200})<br/>port.setSignals<br/>({dataTerminalReady:true})"] --> DS["Device Service · SerialIoHandler"]
   DS --> W["Windows: CreateFile(\\\\.\\COMx)<br/>SetCommState / EscapeCommFunction"]
-  DS --> P["macOS/Linux: open(/dev/cu.* 或 /dev/ttyACM*)<br/>termios tcsetattr / ioctl TIOCMSET"]
+  DS --> P["macOS/Linux: open<br/>(/dev/cu.* 或 /dev/ttyACM*)<br/>termios tcsetattr / ioctl TIOCMSET"]
   W --> DRV["usbser.sys / 桥芯片厂商驱动"]
   P --> DRV2["cdc_acm / AppleUSBCDC / 桥芯片驱动"]
   DRV --> REQ["CDC 类请求<br/>SET_LINE_CODING 0x20<br/>SET_CONTROL_LINE_STATE 0x22"]
   DRV2 --> REQ
-  REQ --> FW[设备固件 CDC-ACM]
+  REQ --> FW["设备固件 CDC-ACM"]
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef driver fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class JS host
+    class DS,W,P os
+    class DRV,DRV2 driver
+    class REQ hw
+    class FW device
 ```
 
 `open()` 里的波特率等参数，经 OS 串口驱动变成 CDC 的 `SET_LINE_CODING`；`setSignals({dataTerminalReady})` 变成 `SET_CONTROL_LINE_STATE`（请求编码见 [CDC-ACM](../20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md)）。固件常把 DTR 置位当作"主机已打开串口"的信号，TinyUSB 的 `webusb_serial` 示例也模拟了这一点。
@@ -92,14 +102,22 @@ while (true) {
 
 ```mermaid
 flowchart TB
-  JS["JS: navigator.bluetooth.requestDevice({filters:[{services:[uuid]}]})"] --> BP[浏览器进程 · 蓝牙选择器 + GATT 黑名单]
+  JS["JS:<br/>navigator.bluetooth.requestDevice<br/>({filters:[{services:[uuid]}]})"] --> BP["浏览器进程<br/>蓝牙选择器 + GATT 黑名单"]
   BP --> AD["device/bluetooth 适配层"]
-  AD --> WIN["Windows: WinRT<br/>Windows.Devices.Bluetooth.GenericAttributeProfile"]
+  AD --> WIN["Windows: WinRT<br/>Windows.Devices.Bluetooth<br/>.GenericAttributeProfile"]
   AD --> MAC["macOS: CoreBluetooth"]
   AD --> LNX["Linux/ChromeOS: BlueZ (D-Bus)"]
   AD --> AND["Android: BluetoothGatt"]
-  WIN & MAC & LNX & AND --> HCI["HCI → 控制器（常见是 USB 蓝牙适配器 · HCI over USB）"]
+  WIN & MAC & LNX & AND --> HCI["HCI → 控制器（常见是 USB 蓝牙适配器<br/>HCI over USB）"]
   HCI --> PER["BLE 外设 GATT Server"]
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class JS host
+    class BP,AD,WIN,MAC,LNX,AND os
+    class HCI hw
+    class PER device
 ```
 
 USB 与 BLE 在这里交汇：PC 上的蓝牙控制器多数就是一个 USB 蓝牙控制器类设备（0xE0/0x01/0x01），见 [蓝牙控制器类 HCI over USB](../20-枝干-设备类协议/其他设备类/05-蓝牙控制器类-HCIoverUSB.md)。

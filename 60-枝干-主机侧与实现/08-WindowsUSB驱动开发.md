@@ -14,14 +14,18 @@ doc-path: 60-枝干-主机侧与实现/08-WindowsUSB驱动开发.md
 ## 一、驱动选型决策树
 
 ```mermaid
-flowchart TD
-    A[自定义 USB 设备要写主机软件] --> B{能用标准类吗?<br/>HID / CDC-ACM / MSC / UVC}
-    B -- 能 --> C[免驱动<br/>OS 内置类驱动直接绑定]
-    B -- 不能 --> D{单接口 + 简单 IO?<br/>吞吐/延迟要求一般}
-    D -- 是 --> E[WinUSB 用户态<br/>C#/.NET 或 C++ WinUsb_Xxx]
-    D -- 否 --> F{能接受用户态驱动吗?<br/>低延迟 / 特殊电源策略}
-    F -- 能 --> G[UMDF 2.x 用户态驱动<br/>与 KMDF 同一编程模型]
-    F -- 需要内核级 --> H[KMDF 内核驱动<br/>控制既有栈时再加过滤]
+flowchart TB
+    A["自定义 USB 设备要写主机软件"] --> B(["能用标准类吗?<br/>HID / CDC-ACM / MSC / UVC"])
+    B -->|"能"| C["免驱动<br/>OS 内置类驱动直接绑定"]
+    B -->|"不能"| D(["单接口 + 简单 IO?<br/>吞吐/延迟要求一般"])
+    D -->|"是"| E["WinUSB 用户态<br/>C#/.NET 或 C++ WinUsb_Xxx"]
+    D -->|"否"| F(["能接受用户态驱动吗?<br/>低延迟 / 特殊电源策略"])
+    F -->|"能"| G["UMDF 2.x 用户态驱动<br/>与 KMDF 同一编程模型"]
+    F -->|"需要内核级"| H["KMDF 内核驱动<br/>控制既有栈时再加过滤"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class A,C,E,G,H state
+    class B,D,F decision
 ```
 
 各路线能力边界：
@@ -60,13 +64,15 @@ KMDF 把 USB 设备抽象成三个目标对象，驱动不碰 URB 而是对这�
 回调链与初始化次序：
 
 ```mermaid
-flowchart LR
-    A[DriverEntry<br/>WdfDriverCreate] --> B[EvtDriverDeviceAdd<br/>SetExclusive/接口GUID/队列]
-    B --> C[WdfDeviceCreate] --> D[EvtDevicePrepareHardware<br/>建USB目标/选配置/配连续读取器]
-    D --> E[EvtDeviceD0Entry<br/>WdfIoTargetStart]
-    E --> F[运行: 读取器回调 + EvtIoRead 转发]
-    F --> G[EvtDeviceD0Exit<br/>WdfIoTargetStop]
-    G --> H[EvtDeviceReleaseHardware<br/>释放硬件资源]
+flowchart TB
+    A["DriverEntry<br/>WdfDriverCreate"] --> B["EvtDriverDeviceAdd<br/>SetExclusive/接口GUID/队列"]
+    B --> C["WdfDeviceCreate"] --> D["EvtDevicePrepareHardware<br/>建USB目标/选配置/配连续读取器"]
+    D --> E["EvtDeviceD0Entry<br/>WdfIoTargetStart"]
+    E --> F["运行: 读取器回调 + EvtIoRead 转发"]
+    F --> G["EvtDeviceD0Exit<br/>WdfIoTargetStop"]
+    G --> H["EvtDeviceReleaseHardware<br/>释放硬件资源"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,B,C,D,E,F,G,H state
 ```
 
 ### 2.1 连续读取器（Continuous Reader）骨架

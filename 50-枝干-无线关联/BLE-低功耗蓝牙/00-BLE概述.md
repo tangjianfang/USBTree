@@ -32,14 +32,16 @@ doc-path: 50-枝干-无线关联/BLE-低功耗蓝牙/00-BLE概述.md
 | 6.0 | 2024 | **Channel Sounding（信道探测，安全测距）**、广播编码选择等 | 精确测距，对标 UWB |
 
 ```mermaid
-flowchart LR
+flowchart TB
     BR["1.x/2.x/3.0<br/>BR/EDR 经典蓝牙"] -->|"4.0 (2010)<br/>并行新增"| BLE["BLE<br/>低功耗分支"]
     BLE --> V42["4.2<br/>DLE + SC"]
     V42 --> V50["5.0<br/>2M/Coded/扩展广播"]
     V50 --> V52["5.2<br/>LE Audio/EATT"]
     V52 --> V54["5.4<br/>PAwR/EAD"]
     V54 --> V60["6.0<br/>Channel Sounding"]
-    BR -.并行共存.-> LEA["LE Audio<br/>逐步替代 A2DP"]
+    BR -.->|"并行共存"| LEA["LE Audio<br/>逐步替代 A2DP"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class BR,BLE,V42,V50,V52,V54,V60,LEA state
 ```
 
 规范获取：蓝牙技术联盟（Bluetooth SIG，Special Interest Group）官网发布《Bluetooth Core Specification》（当前以 Core 5.4 / 6.0 为准，全卷免费注册下载）；Core Spec 只定义协议，Profile/Service 规范（如 HOGP、BAS）单独发布。本子树以 Core 5.4 术语为准（Central/Peripheral 替代旧称 Master/Slave）。

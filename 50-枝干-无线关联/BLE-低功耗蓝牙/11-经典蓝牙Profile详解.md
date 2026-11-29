@@ -37,7 +37,7 @@ flowchart TB
         SDP["SDP"]
     end
     subgraph L2C["L2CAP（PSM 复用）"]
-        PSM["0x0003 RFCOMM · 0x0001 SDP · 0x0019 AVDTP · 0x0017 AVCTP · 0x001B AVRCP浏览 · 0x000F BNEP · 0x0011/0x0013 HID"]
+        PSM["0x0003 RFCOMM · 0x0001 SDP<br/>0x0019 AVDTP · 0x0017 AVCTP<br/>0x001B AVRCP浏览 · 0x000F BNEP<br/>0x0011/0x0013 HID"]
     end
     SPP --> RFC
     OPPF --> OBEX --> RFC
@@ -46,13 +46,19 @@ flowchart TB
     HFP --> RFC
     HID --> HIDP
     PAN --> BNEP
-    OBEX -.->|也走 L2CAP| PSM
+    OBEX -.->|"也走 L2CAP"| PSM
     RFC --> PSM
     SDP --> PSM
     AVDTP --> PSM
     AVCTP --> PSM
     HIDP --> PSM
     BNEP --> PSM
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+    class SPP,OPPF,A2DPP,AVRCP,HFP,HID,PAN host
+    class OBEX,AVDTP,AVCTP,HIDP,BNEP,RFC,SDP state
+    class PSM note
 ```
 
 ## 二、SDP：服务发现协议
@@ -107,10 +113,11 @@ SPP 定义"蓝牙串口线"：两个角色 **Device A（发起方）/ Device B�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant A as Device A（客户端）
     participant B as Device B（服务端）
     A->>B: Inquiry / 已知设备直连
-    A->>B: L2CAP 连接 PSM 0x0001 → SDP ServiceSearchAttribute
+    A->>B: L2CAP 连接 PSM 0x0001 →<br/>SDP ServiceSearchAttribute
     B-->>A: 服务记录（RFCOMM Server Channel=5）
     A->>B: L2CAP 连接 PSM 0x0003 → RFCOMM 建链
     A->>B: PN（参数协商）→ SABM DLCI=11 → UA
@@ -125,7 +132,7 @@ sequenceDiagram
 A2DP（Advanced Audio Distribution Profile）定义**单声道/立体声高质量音频**单向流：**Source（源，手机）→ Sink（汇，耳机）**。传输协议 AVDTP（Audio/Video Distribution Transport Protocol，L2CAP PSM **0x0019**）分两个角色面：
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph SRC["Source（手机）"]
         APP1["音频应用"] --> SEP1["SEP<br/>（Stream EndPoint 流端点）"]
         SEP1 --> SIG1["AVDTP 信令面<br/>（协商/开关流）"]
@@ -137,6 +144,10 @@ flowchart LR
     end
     SIG1 <-->|"信令（L2CAP 信道 1）"| SIG2
     MED1 -->|"传输（L2CAP 信道 2）"| MED2
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class APP1,SEP1,SIG1,MED1 hw
+    class MED2,SPK,SIG2 state
 ```
 
 ### 5.1 SEP 与流建立过程
@@ -226,6 +237,10 @@ flowchart LR
     end
     AT1 <-->|"RFCOMM：业务层连接 SLC"| AT2
     COD1 <-->|"eSCO 同步语音链路"| COD2
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class AT1,COD1 host
+    class AT2,COD2 device
 ```
 
 - **SLC（Service Level Connection）建立**：RFCOMM 建链后 AT+BRSF（交换双方特性位图）→ AT+CIND（呼叫指示状态）→ AT+CMER（订阅事件）→（三方通话时 AT+CHLD=?）→ SLC 就绪。

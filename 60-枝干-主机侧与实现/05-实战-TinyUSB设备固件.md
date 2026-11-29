@@ -11,6 +11,21 @@ doc-path: 60-枝干-主机侧与实现/05-实战-TinyUSB设备固件.md
 
 本文从零到跑通一个 TinyUSB（Tiny USB Stack）复合设备：**HID 键盘 + CDC-ACM 虚拟串口**。主叙述平台选用 **RP2040（Raspberry Pi Pico，Pico SDK 集成 TinyUSB）**，移植到 STM32 / ESP32-S3 的差异点单独标注。全部代码成体系，可直接照抄建立工程。固件栈版本 TinyUSB 0.17.0（Pico SDK 2.x 内置；更新版本 API 以官方仓库 github.com/hathach/tinyusb 为准）。描述符原理见 [../10-树干-USB核心/07-描述符详解.md](../10-树干-USB核心/07-描述符详解.md)；键盘报告见 [../20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md](../20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md)；CDC 见 [../20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md](../20-枝干-设备类协议/CDC-通信设备类/01-虚拟串口ACM.md)。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("实战：TinyUSB<br/>复合设备固件"))
+    目标与工程结构
+    tusb_config.h：栈配置
+    usb_descriptors.c：<br/>描述符组装与回调
+    main.c：应用层
+    构建与烧录
+    RTOS 骨架
+    常见问题
+```
+
 ## 一、目标与工程结构
 
 最终效果：板子插上 USB 后，主机同时出现一个键盘（按板上按键自动敲出 `hello`）和一个虚拟串口（回环透传）。工程结构：

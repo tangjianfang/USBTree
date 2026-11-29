@@ -28,6 +28,7 @@ Type-C 有 4 条高速差分通道。**Alt Mode (Alternate Mode, 替代模式)**
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant DFP as Source/DFP
     participant MK as 线缆 E-marker（SOP'）
     participant UFP as Sink/UFP

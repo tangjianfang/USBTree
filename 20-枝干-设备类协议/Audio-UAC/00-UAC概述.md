@@ -20,14 +20,16 @@ USB 音频类（USB Audio Class, UAC）把两件事标准化：**音频数据怎
 UAC 不用固定结构描述设备，而是画一张**信号流图**：每个实体 (Entity) 有唯一 ID，彼此用 ID 引用连接：
 
 ```mermaid
-graph LR
-    MIC[麦克风] --> IT[Input Terminal<br/>ID=1, 类型=0x0201]
-    IT --> FU[Feature Unit<br/>ID=2: 静音/音量]
-    FU --> OT[Output Terminal<br/>ID=3, 类型=0x0101 USB流]
-    OT -->|同步端点| HOST((主机))
-    HOST -->|同步端点| OT2[Input Terminal<br/>USB流]
-    OT2 --> FU2[Feature Unit 音量]
-    FU2 --> OT3[Output Terminal 扬声器]
+flowchart TB
+    MIC["麦克风"] --> IT["Input Terminal<br/>ID=1, 类型=0x0201"]
+    IT --> FU["Feature Unit<br/>ID=2: 静音/音量"]
+    FU --> OT["Output Terminal<br/>ID=3, 类型=0x0101 USB流"]
+    OT -->|"同步端点"| HOST(("主机"))
+    HOST -->|"同步端点"| OT2["Input Terminal<br/>USB流"]
+    OT2 --> FU2["Feature Unit 音量"]
+    FU2 --> OT3["Output Terminal 扬声器"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class MIC,IT,FU,OT,HOST,OT2,FU2,OT3 state
 ```
 
 | 实体 | 子类型 | 职责 |

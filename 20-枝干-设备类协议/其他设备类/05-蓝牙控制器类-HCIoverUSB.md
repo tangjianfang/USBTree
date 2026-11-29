@@ -28,18 +28,24 @@ HCI over USB 的规范出处是蓝牙核心规范（Bluetooth Core Specification
 ```mermaid
 flowchart TB
     subgraph PC["主机（Host）"]
-        APP[应用: 音频/输入/文件传输] --> HOST[蓝牙主机栈<br/>L2CAP / SMP / ATT / SDP / RFCOMM]
-        BTD[类驱动: Linux btusb / Windows bthusb.sys]
+        APP["应用: 音频/输入/文件传输"] --> HOST["蓝牙主机栈<br/>L2CAP / SMP / ATT / SDP / RFCOMM"]
+        BTD["类驱动: Linux btusb /<br/>Windows bthusb.sys"]
         HOST --> BTD
     end
     subgraph DONGLE["USB 蓝牙适配器（Controller）"]
-        CTRL[蓝牙 Controller<br/>链路层 Link Layer + 射频]
+        CTRL["蓝牙 Controller<br/>链路层 Link Layer + 射频"]
     end
     BTD -->|"HCI 命令(控制端点)"| CTRL
     CTRL -->|"HCI 事件(中断 IN)"| BTD
     BTD -->|"ACL 数据(批量)"| CTRL
     CTRL -->|"SCO 语音(等时)"| BTD
-    CTRL -.->|无线链路| EAR[耳机/手机/键鼠]
+    CTRL -.->|"无线链路"| EAR["耳机/手机/键鼠"]
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class APP,HOST,BTD host
+    class CTRL hw
+    class EAR device
 ```
 
 HCI 是蓝牙规范划定的 Host 与 Controller 边界：命令、事件、ACL 数据、SCO 数据四类 HCI 包分别映射到不同的 USB 管道。
@@ -110,6 +116,7 @@ HCI 包的内部格式（命令头 3 字节 = Opcode 2 字节 + 参数长度 1 �
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机(btusb)
     participant C as 控制器(dongle)
     Note over H,C: EP0 控制传输

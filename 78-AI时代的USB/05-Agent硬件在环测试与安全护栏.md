@@ -36,17 +36,21 @@ uhubctl -l 1-1 -p 2 -a cycle   # 对集线器 1-1 的 2 号端口断电再上电
 ## 三、一个夜间回归闭环
 
 ```mermaid
-flowchart TD
+flowchart TB
     START["夜间任务开始"] --> P["uhubctl 端口断电→上电"]
-    P --> E{"30 s 内在 sysfs<br/>看到目标 VID:PID？"}
-    E -->|否| CAP["capture_usb 抓下一次插拔<br/>附 dmesg"]
-    E -->|是| F["功能测试<br/>(HID 报告率 / 回环 / 读写)"]
-    F --> R{"通过？"}
-    R -->|否| CAP
-    R -->|是| N["记录结果，进入下一轮"]
+    P --> E(["30 s 内在 sysfs<br/>看到目标 VID:PID？"])
+    E -->|"否"| CAP["capture_usb 抓下一次插拔<br/>附 dmesg"]
+    E -->|"是"| F["功能测试<br/>(HID 报告率 / 回环 / 读写)"]
+    F --> R(["通过？"])
+    R -->|"否"| CAP
+    R -->|"是"| N["记录结果，进入下一轮"]
     CAP --> AI["AI 生成初步分析<br/>(假设 + 证据帧号)"]
     AI --> HUMAN["早上人工复核"]
     N --> P
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class START,P,CAP,F,N,AI,HUMAN state
+    class E,R decision
 ```
 
 **【经验】** 让 Agent 只做"观察 + 可逆操作 + 写报告"，把一切会改变设备状态的动作留到早上由人确认，这样夜里出任何问题最多是"一份错误的报告"。

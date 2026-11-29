@@ -105,16 +105,20 @@ LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据�
 ## 二、过程通用规则
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["主机下发 HCI 命令"] --> B["LL 发起过程<br/>启动 T_PRT 定时器"]
     B --> C["REQ PDU"]
     C --> D["RSP PDU"]
-    D --> E{"需要 Instant?"}
-    E -- 是 --> F["等到 connEventCount<br/>== Instant 生效"]
-    E -- 否 --> G["立即生效"]
+    D --> E(["需要 Instant?"])
+    E -->|"是"| F["等到 connEventCount<br/>== Instant 生效"]
+    E -->|"否"| G["立即生效"]
     F --> H["过程完成<br/>停 T_PRT"]
     G --> H
-    D -- "被拒绝" --> I["LL_REJECT_EXT_IND<br/>错误码上报 Host"]
+    D -->|"被拒绝"| I["LL_REJECT_EXT_IND<br/>错误码上报 Host"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class A,B,C,D,F,G,H,I state
+    class E decision
 ```
 
 - **一次一个**：每设备每连接同时只能发起一个 LL 控制过程（ACL Termination 除外）；但可以在"响应对端过程"的同时发起自己的过程。
@@ -136,6 +140,7 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant C as Central LL
     participant P as Peripheral LL
     Note over C: LL 生成 SKD_C(64bit)/IV_C(32bit) 随机数<br/>停发普通数据包

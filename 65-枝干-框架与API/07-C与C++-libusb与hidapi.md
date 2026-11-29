@@ -24,15 +24,19 @@ doc-path: 65-枝干-框架与API/07-C与C++-libusb与hidapi.md
 ### 二、架构与实现原理
 
 ```mermaid
-flowchart TB
-  APP["应用: libusb_submit_transfer()"] --> CORE["libusb core<br/>context · 设备列表 · transfer 状态机 · 事件处理"]
-  CORE --> LNX["linux_usbfs.c<br/>/dev/bus/usb · USBDEVFS_SUBMITURB<br/>热插拔: linux_udev.c / linux_netlink.c"]
+flowchart LR
+  APP["应用: libusb_submit_transfer()"] --> CORE["libusb core<br/>context · 设备列表<br/>transfer 状态机 · 事件处理"]
+  CORE --> LNX["linux_usbfs.c<br/>/dev/bus/usb · USBDEVFS_SUBMITURB<br/>热插拔: linux_udev.c /<br/>linux_netlink.c"]
   CORE --> DAR["darwin_usb.c<br/>IOKit 用户态 USB 接口"]
   CORE --> WIN["windows_winusb.c<br/>SetupAPI 枚举 + 子后端:<br/>WinUSB · libusbK/libusb0 · HID(受限)"]
   CORE --> DK["windows_usbdk.c<br/>UsbDk 过滤驱动"]
   CORE --> WH["windows_hotplug.c<br/>(1.0.30 起)"]
   CORE --> EM["emscripten_webusb.c<br/>(1.0.27 起, 浏览器 WebUSB)"]
   CORE --> BSD["openbsd/netbsd/haiku/sunos"]
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    class APP host
+    class CORE,LNX,DAR,WIN,DK,WH,EM,BSD os
 ```
 
 要点：
@@ -86,6 +90,10 @@ flowchart LR
   API --> M["mac/hid.c<br/>IOHIDManager · IOHIDDeviceSetReport"]
   API --> H["linux/hid.c (hidraw)<br/>/dev/hidrawN · HIDIOC* ioctl"]
   API --> L["libusb/hid.c<br/>自己解析 HID 描述符<br/>直接收发中断端点/控制请求"]
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    class API host
+    class W,M,H,L os
 ```
 
 Linux 上有两个后端：**hidraw** 走内核 HID 栈（支持蓝牙、不会抢内核驱动），**libusb** 后端绕过内核 HID 驱动直接操作 USB（需要 detach `usbhid`，不支持蓝牙）。链接时二选一：`libhidapi-hidraw` 或 `libhidapi-libusb`。

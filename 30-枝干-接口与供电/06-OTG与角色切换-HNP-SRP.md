@@ -51,9 +51,11 @@ Micro-AB 插座可同时接受 Micro-A 与 Micro-B 插头，靠第 5 脚 **ID** 
 
 ```mermaid
 flowchart LR
-    ID[ID 引脚电平] -->|低于 VIDL 约0.8V| A[识别为 A 设备: 默认主机 + 开 VBUS]
-    ID -->|高于 VIDL 悬空| B[识别为 B 设备: 默认外设 + 等 VBUS]
-    ID -->|无插头 持续高| N[无连接: A/AB 座可发起探测 ADP]
+    ID["ID 引脚电平"] -->|"低于 VIDL 约0.8V"| A["识别为 A 设备: 默认主机 + 开 VBUS"]
+    ID -->|"高于 VIDL 悬空"| B["识别为 B 设备: 默认外设 + 等 VBUS"]
+    ID -->|"无插头 持续高"| N["无连接: A/AB 座可发起探测 ADP"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class ID,A,B,N state
 ```
 
 ## 四、SRP：B 设备请求供电会话
@@ -70,6 +72,7 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant B as B设备(默认外设)
     participant A as A设备(默认主机/供电方)
     Note over A,B: 会话结束态: VBUS 已关闭放电, 数据线 SE0
@@ -107,19 +110,20 @@ HNP 让"B 外设临时成为主机"（例如手机读 U 盘后反过来被 PC �
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant A as A设备(当前主机)
     participant B as B设备(当前外设, 已收 b_hnp_enable)
-    A->>B: SET_FEATURE(a_hnp_support) → SET_FEATURE(b_hnp_enable)
+    A->>B: SET_FEATURE(a_hnp_support)<br/>→ SET_FEATURE(b_hnp_enable)
     A->>A: 挂起总线 (VBUS 保持)
     B->>B: 想成为主机: 关闭自己的 D+ 上拉
     Note over A,B: 总线 SE0 (A 的下拉仍在场)，VBUS 在 → 不是拔出而是 HNP 请求
-    A->>A: 检测到挂起态持续 SE0 → 接受交换: 打开自己的 D+ 上拉 (A 变外设, 呈 J 态)
-    B->>B: 检测 D+ 为高 (J) → A 已就外设位，B 切主机 (上拉改下拉)
+    A->>A: 检测到挂起态持续 SE0 → 接受交换:<br/>打开自己的 D+ 上拉 (A 变外设, 呈 J 态)
+    B->>B: 检测 D+ 为高 (J) → A<br/>已就外设位，B 切主机 (上拉改下拉)
     B->>A: USB 复位 (SE0 ≥ 10 ms) 后枚举 A
     Note over A,B: B=主机, A=外设，VBUS 仍由 A 供电
     B->>B: 用毕 → B 挂起总线
     A->>A: 想回主机: 关闭自己的 D+ 上拉 → 总线 SE0
-    B->>B: 检测挂起态 SE0 (VBUS 在) → 打开自己的 D+ 上拉 (变回外设 J 态)
+    B->>B: 检测挂起态 SE0 (VBUS 在) →<br/>打开自己的 D+ 上拉 (变回外设 J 态)
     A->>A: 检测 D+ 为高 → 恢复主机: 发复位/重开 SOF
 ```
 

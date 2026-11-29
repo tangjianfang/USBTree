@@ -46,14 +46,18 @@ USB 规范是典型的"数字密集型"文档：字段偏移、位域、定时�
 **【事实】** 本库 `ai-kb/` 的每个主题文件 frontmatter 含 `level`、`keywords`、`sources`（仓库路径与 GitHub URL）、`spec_refs`、`related`、`usbtree_commit`（见 [ai-kb/README.md](../ai-kb/README.md)），这正是一个现成的"带元数据切块"样例：`spec_refs` 给引用，`usbtree_commit` 给版本可追溯性。
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q["问题：HS 中断端点 bInterval 上限？"] --> R1["检索 L1 Key Facts"]
-    R1 -->|命中且带 spec_refs| A["起草答案 + 引用"]
-    R1 -->|未命中| R0["检索 L0 规范原文块<br/>(spec/rev/section/table)"]
+    R1 -->|"命中且带 spec_refs"| A["起草答案 + 引用"]
+    R1 -->|"未命中"| R0["检索 L0 规范原文块<br/>(spec/rev/section/table)"]
     R0 --> A
-    A --> V{"核对器：每个数字<br/>都能在召回块里找到原文？"}
-    V -->|是| OUT["输出：答案 + §/表号"]
-    V -->|否| NO["标记『规范未覆盖/待核实』<br/>不许补全"]
+    A --> V(["核对器：每个数字<br/>都能在召回块里找到原文？"])
+    V -->|"是"| OUT["输出：答案 + §/表号"]
+    V -->|"否"| NO["标记『规范未覆盖/待核实』<br/>不许补全"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class Q,R1,A,R0,OUT,NO state
+    class V decision
 ```
 
 ## 四、引用纪律：五条硬规则

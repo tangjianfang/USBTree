@@ -11,6 +11,26 @@ doc-path: 60-枝干-主机侧与实现/07-实战-LinuxGadget与usbip.md
 
 Linux 有两条"让 USB 工作起来"的路：一是把带 UDC（USB Device Controller，USB 设备控制器）的板子变成真 USB 设备（configfs gadget）；二是用 usbip 把 USB 设备通过网络搬到另一台机器（USB over IP）。本文给两条路的完整可执行脚本与踩坑清单。原理背景见 [02-操作系统USB支持](02-操作系统USB支持.md) 与 [04-libusb与用户态访问](04-libusb与用户态访问.md)。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("实战：Linux USB<br/>Gadget 与 usbip"))
+    configfs gadget：<br/>把开发板变成 USB 设备
+      完整脚本：HID 键盘<br/>+ CDC 串口复合 gadget
+      主机侧验证
+      其他功能一句话
+      旧式 g_hid/g_serial<br/>模块与 configfs 的关系
+    usbip：把 USB<br/>设备搬过网线
+      服务端
+      客户端 A：Linux
+      客户端 B：Windows
+      延迟与安全注意
+    与 QEMU<br/>usb-host 透传对比
+    常见坑速查
+```
+
 ## 一、configfs gadget：把开发板变成 USB 设备
 
 内核要求（主流发行版内核已带）：`CONFIG_USB_CONFIGFS` + 各功能模块 `CONFIG_USB_CONFIGFS_F_HID`、`CONFIG_USB_F_ACM`（CDC-ACM）等；UDC 驱动随芯片（树莓派 Zero/4 用 `dwc2`，需在 `config.txt` 加 `dtoverlay=dwc2`；其他板以各自文档为准）。

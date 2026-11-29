@@ -9,6 +9,26 @@ doc-path: 20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与
 > 🌿 知识树位置: 树干 → 枝干[设备类] → 分枝[HID] → 叶[报告描述符]
 > ⬆️ 父节点: [00-HID概述与定位.md](00-HID概述与定位.md)
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("报告描述符与<br/>Item 编码"))
+    自描述字节流
+    Item 的两种形态
+      短 Item
+      长 Item
+    三类 Item 总表
+      Main 类
+      Global 类
+      Local 类
+    Global 持久<br/>vs Local 即弃
+    报告字段的位填充与对齐
+    Report ID 规则
+    实例：8 字节 Boot<br/>键盘报告的描述符
+```
+
 ## 1. 自描述字节流
 
 报告描述符(Report Descriptor)不是"字段表"，而是一段**紧缩的字节码**：由若干 Item（项）顺序排列组成，主机 HID 解析器按顺序"执行"这些 Item，构建出报告的位级布局。它介于"数据结构声明"与"小型编程语言"之间——类比：报告描述符之于 HID 数据，相当于 DTD/Schema 之于 XML。

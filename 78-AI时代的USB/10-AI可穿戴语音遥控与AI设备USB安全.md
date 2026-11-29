@@ -10,6 +10,19 @@ doc-path: 78-AI时代的USB/10-AI可穿戴语音遥控与AI设备USB安全.md
 
 AI 戒指、AI 眼镜、AI 胸针、带语音键的遥控器——这些设备平时走 BLE，充电、调试、升级走 USB-C。它们离 USB/HID 老本行很近，也把 USB 的老安全问题带进了新场景。
 
+<!-- overview -->
+**本文结构概览（脑图）**
+
+```mermaid
+mindmap
+  root(("AI 可穿戴<br/>语音遥控与 AI<br/>设备的 USB 安全"))
+    AI 可穿戴与语音<br/>遥控的协议拼图
+    BadUSB 在 AI<br/>时代没有过时
+    主机侧的授权机制
+    USB Type-C<br/>Authentication
+    AI 设备 USB 安全清单
+```
+
 ## 一、AI 可穿戴与语音遥控的协议拼图
 
 **【事实】** HOGP（HID over GATT Profile）让 BLE 设备复用 USB HID 的报告描述符与 Usage 体系，主机侧的 HID 驱动几乎不用区分传输方式（见 [HOGP](../50-枝干-无线关联/BLE-低功耗蓝牙/07-HOGP-HIDoverGATT.md)、[HID 跨传输：I2C 与 BLE](../20-枝干-设备类协议/HID-人机接口设备/10-HID跨传输I2C与BLE.md)）。HUT 的 Consumer 页（0x0C）定义了 Voice Command（0xCF）等用于语音入口的 Usage（见 [HID 规范级附录](../20-枝干-设备类协议/HID-人机接口设备/12-HID规范级附录.md)）。

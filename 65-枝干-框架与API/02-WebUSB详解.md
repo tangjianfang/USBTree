@@ -35,17 +35,26 @@ WebUSB 把"打开设备 → 选配置 → 认领接口 → 收发端点"这一�
 
 ```mermaid
 flowchart TB
-  JS["JS: device.transferIn(1, 64)"] --> BL["Blink USBDevice<br/>(状态检查: opened / claimed / 受保护类)"]
-  BL -- Mojo device.mojom.UsbDevice --> DS["Device Service · UsbService"]
-  DS --> W["Windows 后端<br/>SetupAPI 枚举 + WinUSB<br/>WinUsb_ReadPipe / WinUsb_ControlTransfer"]
+    %% size: large — 整体架构全貌，拆开会丢失层间对照
+  JS["JS: device.transferIn(1, 64)"] --> BL["Blink USBDevice<br/>(状态检查: opened /<br/>claimed / 受保护类)"]
+  BL -->|"Mojo device.mojom.UsbDevice"| DS["Device Service · UsbService"]
+  DS --> W["Windows 后端<br/>SetupAPI 枚举 + WinUSB<br/>WinUsb_ReadPipe /<br/>WinUsb_ControlTransfer"]
   DS --> M["macOS 后端<br/>IOKit 用户态 USB 接口"]
   DS --> L["Linux/ChromeOS 后端<br/>usbfs: /dev/bus/usb/BBB/DDD<br/>ioctl USBDEVFS_SUBMITURB"]
   DS --> A["Android 后端<br/>UsbManager / UsbDeviceConnection"]
-  W --> HC[xHCI 主机控制器]
+  W --> HC["xHCI 主机控制器"]
   M --> HC
   L --> HC
   A --> HC
-  HC --> DEV[设备厂商类接口 0xFF]
+  HC --> DEV["设备厂商类接口 0xFF"]
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class JS host
+    class BL,DS,W,M,L,A os
+    class HC hw
+    class DEV device
 ```
 
 要点：

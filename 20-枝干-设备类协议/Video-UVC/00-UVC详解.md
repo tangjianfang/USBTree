@@ -20,11 +20,13 @@ USB Video Class（UVC）让"摄像头"变成免驱外设：只要符合 UVC，Wi
 VC 接口内用实体描述符画图（与 UAC 同哲学）：
 
 ```mermaid
-graph LR
-    SENSOR[传感器] --> CAM[Camera Terminal<br/>ID=1 类型=0x0201<br/>曝光/变焦/对焦]
-    CAM --> PU[Processing Unit<br/>ID=2<br/>亮度/对比度/白平衡]
-    PU --> OT[Output Terminal<br/>ID=3 类型=0x0101<br/>USB流]
-    OT --> VS[VS 接口<br/>同步/批量端点]
+flowchart LR
+    SENSOR["传感器"] --> CAM["Camera Terminal<br/>ID=1 类型=0x0201<br/>曝光/变焦/对焦"]
+    CAM --> PU["Processing Unit<br/>ID=2<br/>亮度/对比度/白平衡"]
+    PU --> OT["Output Terminal<br/>ID=3 类型=0x0101<br/>USB流"]
+    OT --> VS["VS 接口<br/>同步/批量端点"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class SENSOR,CAM,PU,OT,VS state
 ```
 
 | 实体 | 常用控制 | 例子 |
@@ -58,10 +60,11 @@ VS 接口永远有 **Alt0 = 零端点（零带宽）**；每个工作挡位（�
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant H as 主机
     participant D as 摄像头
     H->>D: SET_INTERFACE(VS, Alt0)  ← 停流
-    H->>D: PROBE 协商 (GET_INFO→GET_MIN/MAX→SET_CUR→GET_CUR)
+    H->>D: PROBE 协商 (GET_INFO→GET_MIN/<br/>MAX→SET_CUR→GET_CUR)
     H->>D: COMMIT (SET_CUR → VS_COMMIT_CONTROL)
     H->>D: SET_INTERFACE(VS, Alt1)  ← 真实带宽预留
     D-->>H: 同步/批量端点开始吐帧

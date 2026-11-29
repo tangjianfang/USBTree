@@ -69,15 +69,19 @@ Billboard Capability 描述符（挂在 BOS 下）核心字段：
 操作系统读取 Billboard 后的表现（以 Windows 为例，按微软 USB4 系统要求文档）：发现 Billboard 设备即弹出"**设备功能可能受限**"类通知（设置页可看到每个模式的状态），macOS/Linux 亦有对应解析逻辑。因此它是**调试 Type-C 投屏失败的第一入口**：
 
 ```mermaid
-flowchart LR
-    A[插入 Type-C 扩展坞] --> B{替代模式协商成功?}
-    B -- 是 --> C[进入 DP/TBT 模式正常投屏]
-    B -- 失败 --> D[设备容器重新枚举]
-    D --> E[暴露 Billboard 设备 0x11]
-    E --> F[OS 读 BOS 中 Billboard Capability]
-    F --> G{bmConfigured 各模式 2 位状态}
-    G -- 10b --> H[提示功能受限 + 帮助页]
-    G -- 01b --> I[提示未尝试模式]
+flowchart TB
+    A["插入 Type-C 扩展坞"] --> B(["替代模式协商成功?"])
+    B -->|"是"| C["进入 DP/TBT 模式正常投屏"]
+    B -->|"失败"| D["设备容器重新枚举"]
+    D --> E["暴露 Billboard 设备 0x11"]
+    E --> F["OS 读 BOS 中 Billboard Capability"]
+    F --> G(["bmConfigured 各模式 2 位状态"])
+    G -->|"10b"| H["提示功能受限 + 帮助页"]
+    G -->|"01b"| I["提示未尝试模式"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class A,C,D,E,F,H,I state
+    class B,G decision
 ```
 
 实操：失败场景下在设备管理器/`lsusb` 里看到的"新设备"往往就是 Billboard（设备级 0x11），用 `usbdev`/`lsusb -v` 展开 BOS 即可看到"线缆/设备支持哪些 Alt Mode、哪一项失败"。不少 USB3/USB4 扩展坞主控（如 TI、Realtek、Cypress/Infineon 方案）在失败时自动切换 Billboard 形象。驱动无需用户安装——各系统内置。
@@ -166,17 +170,21 @@ CDC（0x02）下除 ACM/ECM/NCM 等通信子类外，还有面向无线终端的
 | 0xE0 | Wireless Controller | 无线电控制器（蓝牙只是其中之一） | 蓝牙内置；其余淘汰 | 蓝牙控制器、（历史）Wireless USB 适配器 |
 
 ```mermaid
-flowchart TD
-    Q[枚举到陌生类代码] --> A{0x11 Billboard?}
-    A -- 是 --> B[读 BOS 能力: Alt Mode 失败原因, 投屏排障]
-    Q --> C{0x0F PHDC?}
-    C -- 是 --> D[健康设备, 找 IEEE 11073 解析]
-    Q --> E{0x3C I3C?}
-    E -- 是 --> F[总线隧道, 找开发板/分析仪工具链]
-    Q --> G{0xDC 诊断?}
-    G -- 是 --> H[一致性测试/DbC 调试目标, 勿装通用驱动]
-    Q --> I{0x10 / 0x05 / 0x0D / 0x12?}
-    I -- 是 --> J[长尾老类或测试附件, 查本文与规范原文]
+flowchart LR
+    Q["枚举到陌生类代码"] --> A(["0x11 Billboard?"])
+    A -->|"是"| B["读 BOS 能力: Alt Mode<br/>失败原因, 投屏排障"]
+    Q --> C(["0x0F PHDC?"])
+    C -->|"是"| D["健康设备, 找 IEEE 11073 解析"]
+    Q --> E(["0x3C I3C?"])
+    E -->|"是"| F["总线隧道, 找开发板/分析仪工具链"]
+    Q --> G(["0xDC 诊断?"])
+    G -->|"是"| H["一致性测试/DbC 调试目标,<br/>勿装通用驱动"]
+    Q --> I(["0x10 / 0x05 / 0x0D / 0x12?"])
+    I -->|"是"| J["长尾老类或测试附件, 查本文与规范原文"]
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    class Q,B,D,F,H,J state
+    class A,C,E,G,I decision
 ```
 
 ## 相关节点
