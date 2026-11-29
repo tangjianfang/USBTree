@@ -1,0 +1,25 @@
+---
+// 构建标记：更新时间（Asia/Shanghai）+ git 短 SHA。文案在这里，学习看板按界面语言切换。
+import build from '../generated/build.json';
+const COPY = {
+  zh: {
+    updated: '更新时间', version: '版本', checking: '正在核对…', current: '已是最新',
+    stale: '可能不是最新（最新 {sha}）', unknown: '未能核对', refresh: '刷新',
+  },
+  en: {
+    updated: 'Updated', version: 'Version', checking: 'Checking…', current: 'Up to date',
+    stale: 'May not be the latest (latest {sha})', unknown: "Couldn't check", refresh: 'Refresh',
+  },
+};
+const { sha, time, iso } = build as { sha: string; time: string; iso: string };
+---
+<div class="build-stamp" data-build-stamp data-sha={sha} data-copy={JSON.stringify(COPY)} data-pagefind-ignore="all">
+  <span class="bs-item"><span data-bs="updated">{COPY.zh.updated}</span> <time datetime={iso}>{time}</time></span>
+  <span class="bs-item"><span data-bs="version">{COPY.zh.version}</span> <span class="bs-sha">{sha}</span></span>
+  <span class="bs-fresh" data-build-fresh data-state="idle" hidden aria-live="polite"></span>
+  <button type="button" class="bs-refresh" data-build-refresh hidden>{COPY.zh.refresh}</button>
+</div>
+<script>
+  import { bootBuildStamps } from './build-stamp';
+  bootBuildStamps();
+</script>

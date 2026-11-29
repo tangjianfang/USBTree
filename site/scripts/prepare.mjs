@@ -17,6 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { buildToolsHub } from './tools-hub.mjs';
+import { writeBuildInfo } from './build-info.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '..');
@@ -615,6 +616,8 @@ fs.writeFileSync(path.join(GEN, 'site-data.json'), JSON.stringify({
   topics: TOPICS.map((t) => ({ ...t, count: [...pages.keys()].filter((r) => meta[r].topic === t.id).length })),
 }, null, 1));
 
+const buildInfo = writeBuildInfo(ROOT, GEN, path.join(SITE, 'public'));
 if (warn.length) { console.warn(`prepare: ${warn.length} 条提示`); for (const w of warn) console.warn('  · ' + w); }
 console.log(`prepare: ${pages.size} 篇正文 → ${OUT}`);
+console.log(`prepare: 构建标记 ${buildInfo.sha} ${buildInfo.time}`);
 if (process.argv.includes('--strict') && warn.some((w) => /断链|不存在|未找到/.test(w))) process.exit(1);

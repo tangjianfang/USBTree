@@ -1,5 +1,6 @@
 ---
 import LearnPage from '../../learn/LearnPage.astro';
+import BuildStamp from '../../components/BuildStamp.astro';
 import PathTree from '../../learn/PathTree.astro';
 import I from '../../learn/I.astro';
 import { T } from '../../learn/T';
@@ -8,6 +9,7 @@ import learn from '../../generated/learn.json';
 const L: any = learn;
 ---
 <LearnPage title={T('page.dashboard')} titleKey="page.dashboard" description={`USBTree 学习中心：${L.tracks.length} 条学习路径、${L.totals.modules} 个模块、${L.totals.questions} 道题与 ${L.totals.cards} 张记忆卡；练习、模拟测试、错题本与间隔复习，进度只存在本机。`} search>
+  <BuildStamp />
   <section class="dash-stats" aria-label={T('page.dashboard')}>
     <div class="st"><b data-k="mastery">0%</b><I k="stat.mastery" /></div>
     <div class="st"><b><span data-k="streak">0</span> <I k="stat.days" /></b><I k="stat.streak" /></div>
