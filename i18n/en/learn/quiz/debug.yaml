@@ -1,0 +1,117 @@
+questions:
+  - id: tool-001
+    q: What do software captures such as usbmon and USBPcap actually show?
+    options: ["URB level events (submit / complete), not raw on-wire packets", "Every token, data, and handshake packet on the bus", "The electrical waveform", "PD messages"]
+    explain: "NAK and retries are usually folded together by the driver. Wire-level detail (NAK, Chirp, SOF, and so on) needs a hardware analyzer."
+  - id: tool-002
+    q: What is the discipline for observing a USB problem?
+    options: ["Software first, hardware second", "Buy the most expensive analyzer first", "Swap the cable first and stop there", "Read logs only, and do not capture"]
+    explain: "Observation is layered in three steps that cost more and reveal more as you go up. Most enumeration and driver problems can be located with a software capture."
+  - id: tool-003
+    q: Which of these can a software capture (usbmon / USBPcap) **not** see?
+    options: ["The electrical layer", "The real NAK and retry detail", "Physical faults on the bus", "Descriptor contents"]
+    explain: "The software layer can see the host-side transaction sequence, descriptors, URB status, and data payload. It cannot see the electrical layer, or the NAK and retries that the driver has aggregated."
+  - id: tool-004
+    q: "In Wireshark, `usb.src == 1.5.1` means the source is bus 1, device ___, endpoint 1."
+    explain: "The address form is bus.device.endpoint. The host side is shown as host."
+  - id: tool-005
+    q: macOS has a native system-wide USB capture interface, and it needs no system setting.
+    explain: "In the cross-platform table, the macOS capture column is \"no native interface.\" Per the Wireshark Wiki, capture on the XHC20 interface has required SIP to be off since Catalina, which is basically impractical on a production machine."
+  - id: denum-001
+    q: The device is plugged in and nothing happens (no chime, no new device). What should you check first?
+    options: ["Whether the cable is a 2-conductor charge-only cable", "The driver version", "Descriptor strings", "The report descriptor"]
+    explain: "The first branch of symptom A: a charge-only cable has no D+/D- pair. Swap in a cable you know has data conductors, and check continuity with a meter."
+  - id: denum-002
+    q: You add or remove a descriptor by hand and forget to update bLength. What happens?
+    options: ["The host parses the following bytes at the wrong offsets, and every later descriptor is scrambled", "Only the string display is affected", "The device falls back to full speed", "Nothing"]
+    explain: "When bLength does not match the descriptor, the host loses its place. Every later descriptor is scrambled, and the host often rejects the whole configuration."
+  - id: denum-003
+    q: A high-speed device falling back to full speed is an error, and the device will not work.
+    explain: "Falling back to full speed is not an error. The function still works. Only bandwidth-sensitive cases (a camera, or USB-drive speed) expose it."
+  - id: denum-004
+    q: What is the usual symptom when an OTG_HS port's external ULPI PHY is missing its 60 MHz clock?
+    options: ["A silent fallback to full speed", "The device does not enumerate at all", "Code 43", "A blue screen"]
+    explain: "An HS PHY with no power or no clock falls back to full speed with no error. Check the PHY supply, the clock, and whether the ULPI registers read back."
+  - id: denum-005
+    q: What did BadUSB (2014, Black Hat) demonstrate?
+    options: ["A USB-drive controller's firmware can be reprogrammed, and the host, which only looks at descriptors, cannot tell", "A USB cable leaks electromagnetic signals", "USB 3.0 encryption can be broken", "Type-C burns devices"]
+    explain: "The protocol does not verify device firmware. Enumeration answers only \"what are you,\" and never \"are you really running the firmware you claim.\""
+  - id: denum-006
+    q: What is the countermeasure against HID injection (a device pretending to be a keyboard)?
+    options: ["A device allowlist, and limits on how many HIDs and which types", "Use a faster USB drive", "Turn USB 3.0 off", "Disable Bluetooth"]
+    explain: "HID injection pretends to be a keyboard or mouse and types without authentication (Rubber Ducky, Bash Bunny). The countermeasure is a device allowlist and limits on HID count and type."
+  - id: case-001
+    q: How must the endpoint be set for a mouse to reach an 8000 Hz report rate?
+    options: ["High speed, plus an interrupt endpoint with bInterval=1 (125 µs)", "Full speed, plus bInterval=1", "Full speed, plus an isochronous endpoint", "High speed, plus bInterval=8"]
+    explain: "The HS interrupt period is 2^(bInterval−1)×125 µs. bInterval=1 gives 125 µs, which is 8000 times per second. The full-speed ceiling is 1000 Hz."
+  - id: case-002
+    q: How does the host decide that the data stage of a control transfer is finished?
+    options: ["It receives a short packet shorter than bMaxPacketSize0 (or the transfer reaches wLength)", "It receives STALL", "It receives SOF", "It receives NYET"]
+    explain: "If the declared bMaxPacketSize0 does not match the real EP0 FIFO, the host treats a truncated packet as a short packet and ends the transfer early, so the descriptor is only partly read."
+  - id: case-003
+    q: A capture shows PD negotiation repeating Hard Reset, with VBUS periodically dropping to 0 V and returning to 5 V. What is a Hard Reset, essentially?
+    options: ["The fallback when the protocol is stuck: VBUS drops to vSafe0V and then returns to 5 V", "A normal change of voltage step", "A Type-C orientation flip", "BC 1.2 detection"]
+    explain: "A Hard Reset can make the device restart its charging session. If every round returns to the same stuck point (for example the Sink's Request is sent too late), you get a Hard Reset loop. In a PD analyzer, compare message timestamps to see which step timed out."
+  - id: case-004
+    q: How long must the bus have been idle before a device may start a remote wakeup (TWTRSM)?
+    options: ["5 ms", "3 ms", "1 ms", "20 ms"]
+    explain: "Wakeup is allowed only after a full 5 ms of suspend. The device-driven wakeup K lasts 1–15 ms (TDRSMUP)."
+  - id: case-005
+    q: Can a software capture see the duration of Resume K and the LPM token?
+    options: ["No. It takes a USB 2.0 hardware analyzer", "Yes. usbmon records all of it", "Yes, but only with debugfs enabled", "Only Windows can"]
+    explain: "The host-controller hardware or the PHY finishes these events on its own. They never produce a URB."
+  - id: case-006
+    q: A high-speed interrupt device returns NAK on some microframes because the data is not ready. What does that look like?
+    options: ["The polling interval stretches from 125 µs to 250 µs, which shows up as jitter", "The device drops off the bus", "It falls back to full speed", "The host sends STALL"]
+    explain: "NAK is not an error. The host comes back on the next period. A microframe with no data ready stretches the actual interval."
+  - id: comp-001
+    q: Cable and connector certification requires a VIF in order to obtain what?
+    options: ["A TID", "A VID", "A PID", "A Logo certificate number"]
+    explain: "Cable and connector certification covers electrical, mechanical, and eMarker data, and it requires a VIF in order to obtain a TID."
+  - id: comp-002
+    q: What certification path do small teams that do not want to pay the annual fee commonly take?
+    options: ["Certify the product first as an Adopter (the Adopters Agreement is free)", "Become a full member first", "Apply the Logo directly", "Do WHQL only"]
+    explain: "The Adopters Agreement is free. An adopter can take the compliance tests and be listed on the Integrator's List. Upgrade to membership when you need to influence the specification."
+  - id: comp-003
+    q: Which analysis program does USB-IF use to judge a captured waveform automatically for mask, amplitude, and jitter?
+    options: ["USBET", "USB20CV", "Wireshark", "HSETT"]
+    explain: "USBET distinguishes near-end and far-end setups and judges the eye diagram and related checks automatically."
+  - id: comp-004
+    q: A \"compatible with Windows\" logo goes through WHQL, and a USB Logo goes through USB-IF. The two are often planned as one submission.
+    explain: "The two certification systems are separate, but in practice they are often planned together."
+  - id: comp-005
+    q: For a high-speed eye diagram, which test mode does the host put the DUT into so it sends a repeating test packet?
+    options: ["Test_Packet (04H)", "Test_J (01H)", "Test_SE0_NAK (03H)", "Test_Force_Enable (05H)"]
+    explain: "HSET triggers Test_Packet, the DUT is isolated (bus power stays on), the oscilloscope captures, and USBET judges the eye, jitter, and edges."
+  - id: comp-006
+    q: What is the oscilloscope-bandwidth floor for a high-speed eye diagram or edge measurement?
+    options: ["≥2.5 GHz, 50 Ω input", "≥100 MHz", "≥500 MHz, 1 MΩ input", "≥20 GHz"]
+    explain: "2.5 GHz is the floor for a high-speed eye measurement. SS, SSP, and USB4 need more bandwidth and a dedicated receiver."
+  - id: ai-001
+    q: When you build RAG over the specifications, which layer of retrievable material is the final authority?
+    options: ["L0, the specification text itself (with section, table, and page numbers)", "Blog posts", "The model's own knowledge", "Forum answers"]
+    explain: "Name the authority before you talk about retrieval. The specification text is the final authority, and retrieval falls back layer by layer."
+  - id: ai-002
+    q: Why do fields such as bMaxPacketSize0 and bInterval make a large model hallucinate?
+    options: ["The same field name means different things across versions (a byte count versus an exponent)", "They have no documentation", "They are vendor-private fields", "They exist only in USB4"]
+    explain: "bMaxPacketSize0 is a byte count in USB 2.0 and an exponent at SuperSpeed. bInterval is a millisecond count for a full-speed interrupt endpoint and a power of 2 at high speed."
+  - id: ai-003
+    q: After an AI writes a HID report descriptor, what is the right way to check it?
+    options: ["Run the bytes back through an independent parser that did not generate them (for example hidrd-convert) and compare", "Ask the same model to explain the bytes it wrote", "Flash it and try", "Only check that the formatting looks tidy"]
+    explain: "Asking the same model to explain the bytes it wrote is letting the candidate grade their own paper."
+  - id: ai-004
+    q: What is the recommended way to have a model analyze a capture?
+    options: ["Export a fixed set of fields to CSV with tshark, and filter and truncate it locally first", "Upload the whole pcapng", "Send the model a screenshot", "Paste every hex byte into the chat"]
+    explain: "A pcapng is binary, large, and mostly repeated polling. Export a table, filter it, and only then hand it to the model."
+  - id: ai-005
+    q: Agent hardware-in-the-loop testing is graded by how reversible an action is. Which level may run automatically?
+    options: ["L0, read-only (list devices, read the descriptor cache, capture, read logs)", "Flash firmware", "Cut power", "Modify an eFuse"]
+    explain: "A software mistake can be undone with git revert. A device flashed wrong has to come off the board. Read-only actions may run automatically, and they still need truncated output and a path allowlist."
+  - id: ai-006
+    q: About what is the maximum payload bandwidth of a USB 2.0 high-speed, high-bandwidth isochronous endpoint?
+    options: ["196.608 Mbit/s", "480 Mbit/s", "8.184 Mbit/s", "1 Gbit/s"]
+    explain: "3 × 1024 B × 8000 microframes × 8 = 196.608 Mbit/s. Full-speed isochronous at 1023 B per frame is 8.184 Mbit/s."
+  - id: ai-007
+    q: How many bits per pixel is YUY2 (4:2:2)?
+    options: ["16", "12", "24", "8"]
+    explain: "Uncompressed data rate = width × height × bits per pixel × frame rate. YUY2 is 16 bits, and NV12 is 12 bits."

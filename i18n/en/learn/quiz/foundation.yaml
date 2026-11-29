@@ -1,0 +1,268 @@
+questions:
+  - id: map-001
+    q: What is the nominal rate of USB 2.0 Hi-Speed?
+    options: ["480 Mbit/s", "12 Mbit/s", "1.5 Mbit/s", "5 Gbit/s"]
+    explain: "USB 2.0 (2000-04) introduced HS (High Speed) at a nominal 480 Mbit/s. 12 Mbit/s is full speed (FS), 1.5 Mbit/s is low speed (LS), and 5 Gbit/s is USB 3.0 SuperSpeed."
+  - id: map-002
+    q: With a 7-bit device address, and address 0 reserved as the default address, how many devices (including hubs) can one USB bus hold at most?
+    options: ["127", "128", "255", "63"]
+    explain: "A 7-bit address has 128 values. 0 is reserved for a device that has been reset but not yet given an address, so the maximum is 127 devices (a hub counts as a device)."
+  - id: map-003
+    q: Including the root hub, how many tiers can a USB topology have at most?
+    options: ["7", "5", "6", "127"]
+    explain: "At most 7 tiers including the root hub. At most 5 non-root hubs may be chained on the path from host to device. That limit is a propagation-delay constraint."
+  - id: map-004
+    q: Which specification name matches the current USB-IF label "USB 10Gbps"?
+    options: ["USB 3.2 Gen 2", "USB 3.2 Gen 1", "USB 3.2 Gen 2×2", "USB4 Gen 3×2"]
+    explain: "USB 5Gbps = USB 3.2 Gen 1; USB 10Gbps = USB 3.2 Gen 2 (formerly USB 3.1 / SuperSpeed+); USB 20Gbps = Gen 2×2; USB 40Gbps = USB4 Gen 3×2."
+  - id: map-005
+    q: At the protocol layer a USB hub is also a device, and its class code is 0x09.
+    explain: "A hub is enumerated just like any other device, with class code 0x09, so \"device\" is a broad term."
+  - id: map-006
+    q: Order these USB connector forms (including the version milestones) by release date.
+    items: ["Micro-B / Micro-AB (5 pins, OTG 2.0)", "USB 3.0 (Type-A/B widened to 9 pins)", "Type-C (24 pins, reversible)"]
+    explain: "Micro-B/Micro-AB in 2007, the widened USB 3.0 connector in 2008, and Type-C in 2014."
+  - id: map-007
+    q: "About what is the effective data rate of USB 3.0 (Gen 1, 5 Gbit/s), and why?"
+    options: ["4 Gbit/s, because of 8b/10b encoding", "5 Gbit/s, with no encoding overhead", "4.85 Gbit/s, because of 128b/132b", "2.5 Gbit/s, because it is half duplex"]
+    explain: "Gen 1 uses 8b/10b encoding. Every 10 bits carry 8 bits of data, so the effective rate is about 4 Gbit/s (80%)."
+  - id: phy-001
+    q: The downstream port sees D+ pulled high by the device's 1.5 kΩ pull-up. What was just attached?
+    options: ["A full-speed (FS) device", "A low-speed (LS) device", "A high-speed (HS) device", "A charge-only device"]
+    explain: "D+ and D- on a downstream port each have a 15 kΩ pull-down. An FS device puts a 1.5 kΩ pull-up on D+; an LS device pulls up D-. An HS device connects as FS first, then speeds up through the Chirp handshake."
+  - id: phy-002
+    q: What pull-down resistor is on D+ and on D- at a host or hub downstream port?
+    options: ["15 kΩ", "1.5 kΩ", "5.1 kΩ", "56 kΩ"]
+    explain: "Each data line at a downstream port has a 15 kΩ pull-down. The device announces its speed with a 1.5 kΩ pull-up. 5.1 kΩ is Type-C Rd. 56 kΩ is the Type-C Rp for default current (tied to 3.3 V)."
+  - id: phy-003
+    q: In USB 2.0 NRZI encoding, what does a data bit of 0 do?
+    options: ["The level toggles (J↔K)", "The level holds", "Send SE0", "Insert a 1"]
+    explain: "NRZI: 0 toggles, 1 holds. A long run of 1s has no transition, which is why bit stuffing is required."
+  - id: phy-004
+    q: "Bit-stuffing rule: after every run of ___ consecutive 1s, a 0 is forced in."
+    explain: "After every 6 consecutive 1s a 0 is inserted no matter what the next bit is. That guarantees a transition at least every 7 bits, so the receiver can keep its clock locked."
+  - id: phy-005
+    q: What is an FS packet's EOP made of?
+    options: ["2 bits of SE0 + 1 bit of J", "1 bit of SE0 + 1 bit of J", "8 bits of SE0", "2 bits of K + 1 bit of J"]
+    explain: "An FS EOP is 2 bits of SE0 plus 1 bit of J. Low speed is 1 bit of SE0 + 1 bit of J (measured in LS bit times). HS uses an 8-bit EOP."
+  - id: phy-006
+    q: "How long is SYNC for FS/LS, and for HS?"
+    options: ["8 bits / 32 bits", "8 bits / 16 bits", "16 bits / 32 bits", "4 bits / 8 bits"]
+    explain: "USB 2.0 §8.2: SYNC is 8 bits at FS/LS and 32 bits at HS."
+  - id: phy-007
+    q: USB 3.0 SSTX/SSRX and D+/D- share one pair and differ only in rate.
+    explain: "USB 3.0 SSTX/SSRX is physically separate from D+/D-. They share a connector but not the same pair, so a 3.x port carries both a USB 2.0 signal set and a SuperSpeed signal set."
+  - id: pkt-001
+    q: What is the 4-bit PID of a SETUP token?
+    options: ["1101", "1001", "0001", "0101"]
+    explain: "Token group: OUT is 0001, IN is 1001, SOF is 0101, and SETUP is 1101."
+  - id: pkt-002
+    q: The on-wire PID byte of an IN token (high 4 bits are the complement check) is 0x__ (two hex digits).
+    explain: "IN's PID is 1001. The high 4 bits are its complement, 0110, which combines to 0x69. Likewise OUT is 0xE1 and SETUP is 0x2D."
+  - id: pkt-003
+    q: Which of these PID values are handshake packets?
+    options: ["ACK", "NAK", "STALL", "NYET", "DATA1", "PING"]
+    explain: "The handshake group is ACK, NAK, STALL, and the HS-only NYET. DATA1 is a data packet. PING is in the special group (an HS bulk OUT flow-control probe)."
+  - id: pkt-004
+    q: What does a NAK from the device mean?
+    options: ["Busy, or no data yet. Not an error; try again shortly", "The request is illegal and the host must intervene", "A data CRC error", "Received, but wait before the next packet"]
+    explain: "NAK is normal flow control and is not counted as an error. STALL means the endpoint is halted or the request is illegal. NYET is the HS handshake for \"received, but wait before the next packet.\""
+  - id: pkt-005
+    q: Which fields does the CRC5 in a token packet cover?
+    options: ["ADDR + ENDP", "PID + ADDR + ENDP", "The whole packet", "ENDP only"]
+    explain: "CRC5 covers only ADDR (7 bits) + ENDP (4 bits), polynomial x⁵+x²+1. The PID is protected by its own complement check."
+  - id: pkt-006
+    q: What is the main job of the DATA0/DATA1 alternating toggle?
+    options: ["Deduplication: the receiver uses it to recognize a retransmission of old data", "Tell IN from OUT", "Raise bandwidth", "Mark the last packet"]
+    explain: "After a data packet is retransmitted, the receiver uses the toggle to tell new data from a replay of old data, and so drops the duplicate."
+  - id: pkt-007
+    q: A handshake packet has no CRC field.
+    explain: "A handshake packet is only SYNC + PID + EOP. The 8-bit PID already carries its own complement check, and that is enough."
+  - id: pkt-008
+    q: Put the packets of one SETUP transaction in order.
+    items: ["SETUP token", "DATA0 (8-byte request)", "ACK"]
+    explain: "A SETUP transaction is fixed as SETUP → DATA0 (an 8-byte request) → ACK. The device must acknowledge the SETUP."
+  - id: pkt-009
+    q: What problem does the PING transaction solve for HS bulk OUT?
+    options: ["Probe first, then send the large packet, so a whole packet that would be NAK'd does not waste bandwidth", "Measure round-trip time", "Wake a suspended device", "Synchronize the frame number"]
+    explain: "The host sends PING. The device returns ACK (there is room, and only then does the OUT follow) or NAK (still busy). NYET is the handshake of an OUT data transaction, not the reply to PING. Asking first avoids occupying bandwidth with a large packet that would be refused."
+  - id: xfer-001
+    q: Which transfer type has reserved bandwidth and a latency guarantee, but **no retransmission**?
+    options: ["Isochronous", "Interrupt", "Bulk", "Control"]
+    explain: "Isochronous transfer reserves bandwidth every frame or microframe, tolerates lost packets, and does not retransmit. It suits cameras and audio."
+  - id: xfer-002
+    q: Which transfer do USB flash drives, serial ports, and network adapters usually use?
+    options: ["Bulk", "Isochronous", "Interrupt", "Control"]
+    explain: "Bulk has no bandwidth guarantee (it sends when the bus is free), but it retransmits and is error-free."
+  - id: xfer-003
+    q: An HS interrupt endpoint has bInterval=4. What is the polling period?
+    options: ["1 ms", "4 ms", "500 µs", "2 ms"]
+    explain: "The HS period is 2^(bInterval−1) × 125 µs = 8 × 125 µs = 1 ms."
+  - id: xfer-004
+    q: What is the highest polling rate an FS interrupt endpoint can reach?
+    options: ["1000 Hz", "8000 Hz", "125 Hz", "500 Hz"]
+    explain: "FS interrupt bInterval is counted in 1 ms frames. bInterval=1 means 1 ms = 1000 Hz. 8000 Hz needs high speed plus bInterval=1."
+  - id: xfer-005
+    q: "Maximum packet size of a bulk endpoint: FS and HS?"
+    options: ["64 / 512 bytes", "64 / 1024 bytes", "512 / 1024 bytes", "8 / 64 bytes"]
+    explain: "A bulk endpoint is 64 bytes at FS and 512 at HS. Low speed has no bulk. SuperSpeed is 1024."
+  - id: xfer-006
+    q: In one high-speed microframe, all periodic transfers (isochronous + interrupt) together must not exceed how much?
+    options: ["80%", "90%", "50%", "100%"]
+    explain: "The HS periodic budget is at most 80% of each microframe, and FS is 90% of each frame (USB 2.0 §5.6.4 and §5.7.4). The rest is left for control and bulk."
+  - id: xfer-007
+    q: The word \"interrupt\" in interrupt transfer means the device may interrupt the host and send data on its own.
+    explain: "The interrupt in the name means the host guarantees to poll that endpoint at an interval no longer than bInterval. It is still host polling."
+  - id: xfer-008
+    q: What is the maximum packet size per frame of an FS isochronous endpoint?
+    options: ["1023 bytes", "1024 bytes", "512 bytes", "64 bytes"]
+    explain: "FS isochronous is ≤1023. HS/SS isochronous is ≤1024."
+  - id: xfer-009
+    q: Which statements about interrupt transfer are correct?
+    options: ["Bandwidth is guaranteed (one transaction per interval)", "It retransmits, so delivery is guaranteed", "A legal bInterval for a low-speed device is 10–255", "At high speed, bInterval is a count of milliseconds"]
+    explain: "Interrupt transfer guarantees bandwidth and latency, and it retries errors the same way bulk does. A legal LS interrupt bInterval is 10–255 frames. At HS, bInterval is a power of 2 (×125 µs), not a millisecond count."
+  - id: desc-001
+    q: Configuration descriptor bMaxPower=0xFA means what maximum power draw?
+    options: ["500 mA", "250 mA", "0xFA mA", "1000 mA"]
+    explain: "bMaxPower is in units of 2 mA. 0xFA = 250, so 500 mA. This field is often multiplied wrong, and it is a common compliance miss."
+  - id: desc-002
+    q: What does endpoint descriptor bEndpointAddress=0x81 mean?
+    options: ["Endpoint 1, direction IN", "Endpoint 1, direction OUT", "Endpoint 81", "Endpoint 0, direction IN"]
+    explain: "bit7 is the direction (IN=0x80), and bit3–0 is the endpoint number. 0x81 = EP1 IN."
+  - id: desc-003
+    q: Endpoint descriptor bmAttributes bit1–0 = 11 means which transfer?
+    options: ["Interrupt", "Bulk", "Isochronous", "Control"]
+    explain: "00 is control, 01 is isochronous, 10 is bulk, and 11 is interrupt."
+  - id: desc-004
+    q: The bDescriptorType of an interface association descriptor (IAD) is 0x__.
+    explain: "The IAD type code is 0x0B. It bundles several interfaces into one function, and composite CDC, UVC, and UAC2 devices require it."
+  - id: desc-005
+    q: What does wTotalLength in the configuration descriptor mean?
+    options: ["The total length of the configuration plus every interface, every endpoint, and the class-specific descriptors", "The configuration descriptor's own length (9)", "The total length of every string descriptor", "The device descriptor plus the configuration descriptor"]
+    explain: "The host first reads 9 bytes to learn wTotalLength, then reads the whole set in one transfer."
+  - id: desc-006
+    q: What does string-descriptor index 0 return?
+    options: ["The LANGID table (usually 0x0409, US English)", "The vendor string", "The serial number", "The product string"]
+    explain: "Strings are encoded as UTF-16LE. Index 0 is the language ID table. The host then rereads the other strings with the matching LANGID."
+  - id: desc-007
+    q: When a composite device uses an IAD, what class / subclass / protocol goes in the device descriptor?
+    options: ["0xEF / 0x02 / 0x01", "0x00 / 0x00 / 0x00", "0xFF / 0xFF / 0xFF", "0x09 / 0x00 / 0x00"]
+    explain: "Miscellaneous class 0xEF, subclass 0x02, protocol 0x01 is the convention for a composite device with an IAD."
+  - id: desc-008
+    q: Bit 7 of configuration-descriptor bmAttributes must be 1.
+    explain: "bit7=1 is a historically reserved bit that must be set. bit6 means self-powered. bit5 means remote wakeup is supported."
+  - id: desc-009
+    q: When is a BOS descriptor (0x0F) required?
+    options: ["bcdUSB ≥ 0x0201, or a 3.x device", "Every HID device", "Hubs only", "Self-powered devices only"]
+    explain: "A BOS contains the device-capability descriptor chain (USB 2.0 Extension/LPM, SuperSpeed, Container ID, Platform Capability, and others)."
+  - id: desc-010
+    q: What does bDeviceClass=0x00 in the device descriptor mean?
+    options: ["The class is declared at interface level", "Vendor-specific", "An invalid device", "A hub"]
+    explain: "0x00 is the common case: the class is declared in the interface descriptor. 0x09 is a hub, 0xEF is Misc (composite / IAD), and 0xFF is vendor-specific."
+  - id: enum-001
+    q: How many bytes of Setup data carry a standard, class, or vendor request?
+    options: ["8 bytes", "16 bytes", "64 bytes", "18 bytes"]
+    explain: "The Setup packet is always 8 bytes: bmRequestType, bRequest, wValue, wIndex, and wLength. The Setup stage is always DATA0."
+  - id: enum-002
+    q: "What request is the Setup data `80 06 00 01 00 00 40 00`?"
+    options: ["GET_DESCRIPTOR(DEVICE), reading 64 bytes", "SET_ADDRESS(1)", "GET_DESCRIPTOR(CONFIGURATION), reading 64 bytes", "SET_CONFIGURATION(1)"]
+    explain: "0x80 means IN, standard, device. 0x06 is GET_DESCRIPTOR. The high byte of wValue, 0x01, is DEVICE. wLength = 0x0040 = 64."
+  - id: enum-003
+    q: When does the new address from SET_ADDRESS take effect?
+    options: ["After the status stage completes", "When the SETUP packet is received", "After the data stage completes", "After the next reset"]
+    explain: "The device must switch to the new address only after the status stage completes. Switching early or late breaks enumeration."
+  - id: enum-004
+    q: The bRequest value of GET_DESCRIPTOR is 0x__.
+    explain: "Standard request numbers: GET_STATUS is 0x00, CLEAR_FEATURE is 0x01, SET_FEATURE is 0x03, SET_ADDRESS is 0x05, GET_DESCRIPTOR is 0x06, SET_CONFIGURATION is 0x09, and so on."
+  - id: enum-005
+    q: What does bmRequestType=0x21 mean?
+    options: ["Host to device, class, interface", "Device to host, class, interface", "Host to device, standard, device", "Device to host, vendor, device"]
+    explain: "D7=0 means OUT. D6..5=01 means class. D4..0=00001 means interface. HID SET_REPORT uses 0x21, and GET_REPORT uses 0xA1."
+  - id: enum-006
+    q: Put the key steps of a typical enumeration in order.
+    items: ["After reset, respond at address 0", "GET_DESCRIPTOR(DEVICE) reads the first packet and returns bMaxPacketSize0", "SET_ADDRESS assigns an address", "Read the full device descriptor and the configuration descriptors", "SET_CONFIGURATION enters the Configured state"]
+    explain: "Reset, then at address 0 read the first packet of the device descriptor, then SET_ADDRESS, then read the full descriptors at the new address, then SET_CONFIGURATION."
+  - id: enum-007
+    q: Under USB 2.0 §9.2.6, what is the time limit for the device to return the first data packet of a standard request that has a data stage?
+    options: ["500 ms", "50 ms", "5 s", "10 ms"]
+    explain: "The first data packet must be returned within 500 ms. The status stage is ≤50 ms. The upper bound on handling any command is 5 s."
+  - id: enum-008
+    q: What must an Enhanced SuperSpeed device write in bMaxPacketSize0?
+    options: ["09H (a power of 2, that is 512 bytes)", "40H (64 bytes)", "00H", "FFH"]
+    explain: "USB 3.2 §9.6.1: a SuperSpeed device must write 09H in bMaxPacketSize0, read as a power of 2, which is 512 bytes. The same field name means different things across versions."
+  - id: enum-009
+    q: The host's first GET_DESCRIPTOR(DEVICE) may set wLength to only 64 (or even 8), and the device should return a truncated reply.
+    explain: "The device returns only as many bytes as wLength allows. Device firmware has to implement that."
+  - id: enum-010
+    q: After reset, what is the latest the device must be ready to respond at address 0?
+    options: ["10 ms", "100 ms", "2 ms", "1 s"]
+    explain: "The device must be ready to respond at address 0 within 10 ms after reset (the reset-recovery interval)."
+  - id: enum-011
+    q: What does wValue=0 for SET_CONFIGURATION mean?
+    options: ["Return to the unconfigured state", "Select configuration 1", "An illegal request", "Read the current configuration"]
+    explain: "Configuration value 0 means not configured (the device returns to the Address state)."
+  - id: hub-001
+    q: What does a transaction translator (TT) do?
+    options: ["In a USB 2.0 HS hub, it turns a high-speed transaction into an FS/LS transaction (a split transaction)", "Turn USB3 into USB2", "Supply the downstream ports", "Detect Type-C orientation"]
+    explain: "The TT belongs only to a USB 2.0 high-speed hub. Split transactions let FS/LS devices avoid slowing the HS bus."
+  - id: hub-002
+    q: What is the suspend-current limit for a bus-powered device?
+    options: ["2.5 mA", "500 µA", "100 mA", "10 mA"]
+    explain: "The suspend-current limit is 2.5 mA (including the remote-wakeup circuit). The budget has to include MCU sleep current, pull-up current, and the divider network."
+  - id: hub-003
+    q: Which conditions must be met before a device may start a remote wakeup?
+    options: ["bmAttributes bit5 in the configuration descriptor declares remote-wakeup capability", "The host authorizes it with SET_FEATURE(DEVICE_REMOTE_WAKEUP)", "Suspend has lasted a full 5 ms", "The device must be self-powered"]
+    explain: "Remote wakeup has three conditions: the capability is declared, the host has authorized it, and suspend has lasted 5 ms. A bus-powered device may remote-wakeup as well."
+  - id: hub-004
+    q: How long must the bus stay continuously idle before the device enters suspend?
+    options: ["3 ms", "1 ms", "10 ms", "20 ms"]
+    explain: "More than 3 ms of bus idle starts the move into suspend (USB 2.0 §7.1.7.6). Suspend is fully in effect within 10 ms."
+  - id: hub-005
+    q: Compared with L2 suspend, what is the main advantage of the L1 Sleep that LPM enters?
+    options: ["Entry and exit take tens of microseconds, far faster than millisecond-scale L2", "The current is lower", "The host does not take part", "Enumeration can be skipped"]
+    explain: "LPM uses an extended-token transaction to enter L1. Entry and exit take tens of microseconds, so a low-power transition becomes a microsecond-scale action instead of a second-scale event."
+  - id: hub-006
+    q: What does a hub do when it detects babble (the bus is still active after the EOP)?
+    options: ["Disable that port", "Resend the previous packet", "Reset the whole host controller", "Ignore it"]
+    explain: "When a hub detects babble it disables that port, so one bad device cannot take down the whole tree."
+  - id: hub-007
+    q: Hub-port change bits (such as C_PORT_CONNECTION) use a write-1-to-clear model.
+    explain: "The host clears C_PORT_CONNECTION, C_PORT_RESET, C_PORT_OVER_CURRENT, and the other change bits with CLEAR_FEATURE."
+  - id: hub-008
+    q: After how many failed retransmissions does the host side usually report an error up to software?
+    options: ["3 times", "1 time", "10 times", "Retry with no limit"]
+    explain: "Usually 3 failed retransmissions are reported upward (the device is lost, or the port is reset), so a bad device does not sit on the bus spinning forever."
+  - id: tim-001
+    q: During the HS handshake, what is the range of the device Chirp K duration (TUCH)?
+    options: ["1.0–7.0 ms", "40–60 µs", "10–20 ms", "100–500 µs"]
+    explain: "Device Chirp K is 1–7 ms. Each hub K/J chirp is 40–60 µs (TDCHBIT)."
+  - id: tim-002
+    q: What is TDCHBIT, the width of each chirp in the hub's alternating Chirp K/J sequence?
+    options: ["40–60 µs", "40–60 ms", "1–7 ms", "2.5 µs"]
+    explain: "The unit is µs, not ms. The full table specifically calls out this common slip."
+  - id: tim-003
+    q: What is the minimum root-port reset width, TDRSTR?
+    options: ["50 ms", "10 ms", "2.5 µs", "100 ms"]
+    explain: "Hub downstream reset TDRST is ≥10 ms. Root-port reset TDRSTR is ≥50 ms (it may be split into segments)."
+  - id: tim-004
+    q: What is the minimum duration of host downstream resume signaling, TDRSMDN?
+    options: ["20 ms", "3 ms", "1 ms", "10 ms"]
+    explain: "RESUME from the host or from remote wakeup is held for ≥20 ms, and the first SOF must go out within 3 ms after resume."
+  - id: tim-005
+    q: Which field of SET_FEATURE(TEST_MODE) holds the TestMode test selector?
+    options: ["The high byte of wIndex", "The low byte of wIndex", "The low byte of wValue", "wLength"]
+    explain: "The high byte of wIndex holds the selector (Test_J=01H, Test_K=02H, Test_SE0_NAK=03H, Test_Packet=04H, Test_Force_Enable=05H). The low byte must be 0."
+  - id: tim-006
+    q: The test-selector value for Test_Packet is __H.
+    explain: "Test_Packet=04H. It is used for the high-speed eye diagram."
+  - id: tim-007
+    q: How many bit times wide is the FS/LS transaction-timeout window (no response seen)?
+    options: ["16–18", "736–816", "88", "3"]
+    explain: "FS/LS is 16–18 bit times. At HS, a timeout must not be declared before 736 HS bit times, and it must be declared by 816."
+  - id: tim-008
+    q: Once a device enters test mode from its upstream port, only removing power will exit it.
+    explain: "A device that entered test mode on its upstream port exits only when power is removed. A hub downstream port exits only when the hub is reset."
+  - id: tim-009
+    q: What is the specified value of the frame interval TFRAME?
+    options: ["1.000 ms ± 500 ns", "1.000 ms ± 5 µs", "125 µs ± 62.5 ns", "1.024 ms"]
+    explain: "USB 2.0 §7.1.12: a frame is 1.000 ms ±500 ns, and a microframe is 125.0 µs ±62.5 ns."

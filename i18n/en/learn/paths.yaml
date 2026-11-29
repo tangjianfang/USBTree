@@ -1,0 +1,33 @@
+s1:
+  title: "Beginner: what USB is"
+  goal: "Build the big picture: generations, the layered model, connector forms, and speed names."
+s2:
+  title: "Protocol core: packets, transfers, descriptors, and enumeration"
+  goal: Read an enumeration capture field by field, and work out bInterval and bandwidth.
+s3:
+  title: "Device classes: HID / CDC / MSC / UVC / UAC"
+  goal: Write a report descriptor, and know which transfer each class uses and which class requests it has.
+s4:
+  title: "Connectors, power, and high speed: Type-C / PD / USB3 / USB4"
+  goal: Explain CC detection, PD negotiation timing, the LTSSM, and USB4 tunneling.
+s5:
+  title: "Bluetooth BLE: from the link layer to HOGP"
+  goal: Understand advertising and connections, ATT/GATT, and SMP pairing, and how HID runs on GATT.
+s6:
+  title: The host side and each platform's driver stack
+  goal: Compare the USB stacks and driver models of Windows, Linux, macOS, iOS, and Android.
+s7:
+  title: "Research: virtual USB, drivers, and firmware"
+  goal: Build devices entirely in software with Gadget, Raw Gadget, USB/IP, and a simulator, and connect the firmware-to-driver path.
+s9:
+  title: "Tools and analyzers: from capture principles to ten case studies"
+  goal: Pick the right observation layer (software capture, a protocol analyzer, or PD and an oscilloscope) and use the case patterns to locate enumeration, link, PD, and audio problems.
+s10:
+  title: "Frameworks and API: the browser, Node.js, and native stacks"
+  goal: Write a host tool with WebUSB, WebHID, Web Serial, node-usb, node-hid, libusb, hidapi, and the native API of the OS, and choose among them for the job.
+s11:
+  title: "USB in the AI era: let AI help with USB engineering"
+  goal: Use RAG and MCP so AI can safely read specifications, review descriptors, and read captures, and understand the bandwidth and power constraints USB places on AI hardware.
+s8:
+  title: Specification reading and reference
+  goal: Trace every conclusion back to a specification section or table number, and use the cheat sheets as tools.

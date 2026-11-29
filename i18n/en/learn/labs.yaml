@@ -1,0 +1,11 @@
+lab1-hid-composite: Lab1 · HID composite device
+lab2-cdc-dfu: Lab2 · CDC virtual serial + DFU
+lab3-msc: Lab3 · MSC mass storage
+lab4-uvc-uac: Lab4 · UVC camera + UAC microphone
+lab5-pd-charger: Lab5 · USB PD power (Sink/Source)
+lab6-ble-hid-dongle: Lab6 · BLE dual-mode keyboard and mouse
+lab7-dock-altmode: Lab7 · Type-C / USB4 dock (overview)
+usbsim: usbsim · protocol simulator
+usbtest: usbtest · production-test framework
+devstudio: USB DevStudio · native host application
+captures: Capture teaching samples

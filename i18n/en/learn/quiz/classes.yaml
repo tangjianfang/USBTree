@@ -1,0 +1,174 @@
+questions:
+  - id: cls-001
+    q: Which class is bInterfaceClass=0x03?
+    options: ["HID", "Mass Storage", "Audio", "CDC-Control"]
+    explain: "0x01 is Audio, 0x02 is CDC-Control, 0x03 is HID, 0x08 is Mass Storage, and 0x0E is Video."
+  - id: cls-002
+    q: What is the interface class code of a UVC camera?
+    options: ["0x0E", "0x0A", "0x06", "0x10"]
+    explain: "Video is class 0x0E. 0x0A is CDC-Data, 0x06 is Image (PTP), and 0x10 is Audio/Video."
+  - id: cls-003
+    q: Which class code does a Bluetooth adapter (HCI over USB) use?
+    options: ["0xE0 Wireless Controller", "0xFF Vendor Specific", "0x02 CDC", "0xEF Miscellaneous"]
+    explain: "0xE0 is Wireless Controller. A Bluetooth wireless adapter uses subclass 0x01 / protocol 0x01."
+  - id: cls-004
+    q: Which of these class codes are matched correctly?
+    options: ["0x08 Mass Storage", "0x09 Hub", "0x0B Smart Card", "0x07 Video"]
+    explain: "0x07 is Printer. Video is 0x0E."
+  - id: cls-005
+    q: Which interface class code do DFU and USBTMC share?
+    options: ["0xFE Application Specific", "0xFF Vendor Specific", "0xDC Diagnostic", "0xEF Miscellaneous"]
+    explain: "0xFE is Application Specific: DFU is subclass 0x01, and USBTMC is subclass 0x03."
+  - id: hid-001
+    q: How must the report descriptor be fetched?
+    options: ["With its own GET_DESCRIPTOR(0x22)", "Read along with the configuration descriptor", "With GET_REPORT", "With SET_IDLE"]
+    explain: "The HID class descriptor (0x21) is read with the configuration. The report descriptor (0x22) requires its own GET_DESCRIPTOR request."
+  - id: hid-002
+    q: What is the encoding formula for a HID short Item prefix byte?
+    options: ["bTag<<4 | bType<<2 | bSize", "bType<<4 | bTag<<2 | bSize", "bSize<<6 | bTag", "bTag | bType | bSize, added directly"]
+    explain: "Prefix = bTag<<4 | bType<<2 | bSize. For example Usage Page has bTag=0, bType=01, and 1 byte of data, so the prefix is 0x05."
+  - id: hid-003
+    q: Which kind of Item is bType=01?
+    options: ["Global", "Main", "Local", "Reserved"]
+    explain: "bType: 00=Main, 01=Global, 10=Local."
+  - id: hid-004
+    q: "`26 FF FF` is parsed as what Logical Maximum?"
+    options: ["-1", "65535", "255", "4095"]
+    explain: "Item data is interpreted as a signed number. The 2-byte value 0xFFFF sign-extends to -1. This is a classic failure. 65535 needs 4 bytes of data (prefix 0x27)."
+  - id: hid-005
+    q: "Item `05 01` means Usage Page (Generic ______). (one English word)"
+    explain: "05 is the Usage Page prefix, and 01 is the Generic Desktop page."
+  - id: hid-006
+    q: What is the bRequest of HID SET_REPORT?
+    options: ["0x09", "0x01", "0x0A", "0x0B"]
+    explain: "GET_REPORT is 0x01, GET_IDLE is 0x02, GET_PROTOCOL is 0x03, SET_REPORT is 0x09, SET_IDLE is 0x0A, and SET_PROTOCOL is 0x0B."
+  - id: hid-007
+    q: Which pipe carries a Feature report?
+    options: ["Control pipe EP0", "The interrupt IN endpoint", "The interrupt OUT endpoint", "A bulk endpoint"]
+    explain: "A Feature report is configuration-style data. It can be read and written only by control transfers, SET_REPORT and GET_REPORT (Feature)."
+  - id: hid-008
+    q: What does bInterfaceSubClass=0x01 mean on a HID interface?
+    options: ["Boot protocol is supported", "Keyboard", "Mouse", "Vendor-specific"]
+    explain: "Subclass 0x01 means Boot protocol is supported. Protocol 0x01 is a Boot keyboard and 0x02 is a Boot mouse, and those protocol values matter only when the subclass is 1."
+  - id: hid-009
+    q: What does HID descriptor bcdHID=0x0111 mean?
+    options: ["HID 1.11", "HID 0.111", "USB 1.1", "HID 11.1"]
+    explain: "bcdHID is the class-specification version in BCD. 0x0111 = HID 1.11."
+  - id: hid-010
+    q: What does the full Usage 0x00010030 refer to?
+    options: ["The X axis on the Generic Desktop page", "The A key on the Keyboard page", "Volume on the Consumer page", "Button 48 on the Button page"]
+    explain: "A Usage is 32 bits, page in the high half and ID in the low half: 0x0001 is Generic Desktop and 0x0030 is X."
+  - id: hid-011
+    q: GET_PROTOCOL returning 0 means the Report protocol.
+    explain: "0 means Boot, and 1 means Report."
+  - id: hid-012
+    q: "What does Main Item `81 02` declare?"
+    options: ["An Input data field, device to host", "An Output field", "A Feature field", "The start of a Collection"]
+    explain: "The Input prefix is 0x80+ a bitmap. `81 02` is Input (Data, Var, Abs)."
+  - id: hida-001
+    q: How many bytes long is a Boot keyboard Input report, fixed?
+    options: ["8", "6", "3", "64"]
+    explain: "Byte 0 is the modifier keys, byte 1 is reserved, and bytes 2–7 are 6 key codes (6KRO)."
+  - id: hida-002
+    q: In the Boot keyboard modifier byte, which key is bit1?
+    options: ["Left Shift", "Left Ctrl", "Left Alt", "Right Shift"]
+    explain: "bit0 is Left Ctrl, bit1 is Left Shift, bit2 is Left Alt, bit3 is Left GUI, and bit4–7 are the matching keys on the right."
+  - id: hida-003
+    q: On the keyboard page, the Usage ID of Enter is 0x__.
+    explain: "A–Z are 0x04–0x1D, Enter is 0x28, Esc is 0x29, Backspace is 0x2A, Tab is 0x2B, and Space is 0x2C."
+  - id: hida-004
+    q: What report layout does NKRO (n-key rollover) commonly use?
+    options: ["1 byte of Report ID + 32 bytes (256 bits) of key bitmap", "An 8-byte Boot report", "An array of 6 key codes", "One report per key"]
+    explain: "Each key is one bit, so any number of keys can be down together without colliding. The hardware needs an isolating diode in series with each key."
+  - id: hida-005
+    q: What is the baseline length of a Boot mouse Input report?
+    options: ["3 bytes", "8 bytes", "4 bytes", "6 bytes"]
+    explain: "1 byte of buttons, plus 1 byte each of relative X and Y (−127–127)."
+  - id: hida-006
+    q: On the Consumer page (0x0C), what is the Usage for the media key Volume Up?
+    options: ["0xE9", "0xEA", "0xCD", "0x30"]
+    explain: "0xE9 is Volume Increment, 0xEA is Volume Decrement, and 0xCD is Play/Pause."
+  - id: hida-007
+    q: A keyboard LED Usage ID (LED page 0x08) and the Boot-report bit mask are two different numberings.
+    explain: "The text specifically warns to keep the LED-page Usage ID separate from the Boot-report bit mask."
+  - id: hida-008
+    q: In a 6KRO array, what happens when a 7th key is pressed in the same scan?
+    options: ["It is dropped or overwritten", "The report switches to NKRO automatically", "Two reports are sent", "The endpoint returns STALL"]
+    explain: "6KRO has only 6 key-code slots. A 7th key pressed in the same scan is dropped or overwritten."
+  - id: cdc-001
+    q: What are the request code and the data length of CDC-ACM SET_LINE_CODING?
+    options: ["0x20, 7 bytes", "0x22, 0 bytes", "0x21, 7 bytes", "0x20, 4 bytes"]
+    explain: "SET_LINE_CODING / GET_LINE_CODING are 0x20 / 0x21. The 7-byte structure is dwDTERate (4) + stop bits + parity + data bits."
+  - id: cdc-002
+    q: What does bit0 of wValue mean in SET_CONTROL_LINE_STATE (0x22)?
+    options: ["DTR", "RTS", "Break", "CTS"]
+    explain: "bit0 is DTR and bit1 is RTS. A driver toggles DTR when it opens or closes the port, so firmware can tell whether the host has disconnected."
+  - id: cdc-003
+    q: Which CDC network subclass is the official successor that puts several frames in one packet?
+    options: ["NCM", "ECM", "RNDIS", "ACM"]
+    explain: "ECM sends one frame per transaction and is weak on throughput. NCM uses an NTB to put several frames in one packet. RNDIS is Microsoft's proprietary scheme."
+  - id: msc-001
+    q: What is the standard interface signature (class / subclass / protocol) of a USB flash drive?
+    options: ["0x08 / 0x06 / 0x50", "0x08 / 0x01 / 0x00", "0x06 / 0x08 / 0x50", "0x08 / 0x02 / 0x01"]
+    explain: "0x08 is Mass Storage, 0x06 is the SCSI transparent command set, and 0x50 is Bulk-Only Transport."
+  - id: msc-002
+    q: Put the three stages of one BOT command on the bulk endpoints in order.
+    items: ["CBW (31 bytes, bulk OUT)", "Data stage (IN or OUT; it may be absent)", "CSW (13 bytes, bulk IN)"]
+    explain: "BOT turns one SCSI command into three stages, CBW, then data, then CSW. dCSWTag in the CSW must match the CBW."
+  - id: msc-003
+    q: "CBW signature dCBWSignature=0x43425355 reads, little-endian, as \"____\"."
+    explain: "The CBW signature reads as USBC. The CSW signature 0x53425355 reads as USBS."
+  - id: msc-004
+    q: What does CSW bCSWStatus=0x02 mean?
+    options: ["A phase error; reset recovery is required", "The command succeeded", "The command failed; REQUEST SENSE is required", "The device is busy"]
+    explain: "0x00 is success. 0x01 is failure (check REQUEST SENSE). 0x02 is a phase error, which is serious and must go through reset recovery."
+  - id: msc-005
+    q: What is the bRequest of GET_MAX_LUN, and what does a single-LUN device return?
+    options: ["0xFE, and it returns 0", "0xFF, and it returns 1", "0xFE, and it returns 1", "0x01, and it returns 0"]
+    explain: "GET_MAX_LUN uses bmRequestType=0xA1 and bRequest=0xFE. It returns the highest LUN number, so a single-LUN device returns 0. 0xFF is Bulk-Only Mass Storage Reset."
+  - id: msc-006
+    q: What is the opcode of SCSI INQUIRY?
+    options: ["0x12", "0x25", "0x28", "0x00"]
+    explain: "INQUIRY is 0x12 (36 bytes of standard data). READ CAPACITY(10) is 0x25."
+  - id: av-001
+    q: What is the subclass code of a UVC video-streaming (VS) interface?
+    options: ["0x02", "0x01", "0x03", "0x0E"]
+    explain: "The class is 0x0E. Subclass 0x01 is video control (VC), and 0x02 is video streaming (VS)."
+  - id: av-002
+    q: What is the order of parameter negotiation before UVC starts streaming?
+    items: ["PROBE negotiation (GET_INFO, then GET_MIN/MAX, then SET_CUR, then GET_CUR)", "COMMIT (SET_CUR to VS_COMMIT_CONTROL)", "SET_INTERFACE to the Alt Setting whose bandwidth fits"]
+    explain: "Probe and Commit are the two stages UVC is known for. Once the values are settled, COMMIT takes effect, then the Alt Setting changes and isochronous transfer starts."
+  - id: av-003
+    q: Which bit in the UVC payload header toggles to mark the start of a new frame?
+    options: ["FID", "EOF", "PTS", "ERR"]
+    explain: "FID toggles to mark the start of a new frame. Dropped-frame detection follows the FID sequence."
+  - id: av-004
+    q: When playback stops, why does a UAC host switch the audio-streaming interface to Alt0?
+    options: ["To release the isochronous bandwidth", "To lower the sample rate", "To switch to bulk transfer", "To enter suspend"]
+    explain: "Alt0 has no isochronous endpoint, so the reserved bandwidth is released. Playback starts by switching to Alt1."
+  - id: av-005
+    q: What numeric format does the feedback endpoint of a full-speed asynchronous playback device use?
+    options: ["10.14 fixed point (3 bytes)", "16.16 fixed point (4 bytes)", "Floating point", "Integer Hz"]
+    explain: "Full speed uses 10.14 (3 bytes, USB 2.0 §5.12.4.2). High speed uses 16.16."
+  - id: av-006
+    q: Which of these is one fundamental change from UAC1 to UAC2?
+    options: ["The clock becomes a first-class entity (Clock Source / Selector / Multiplier)", "It switches to bulk transfer", "Alt Settings are removed", "It supports full speed only"]
+    explain: "UAC2 promotes sample-rate control from an endpoint attribute to an attribute of a clock entity, and it is aimed at high-speed bandwidth."
+  - id: av-007
+    q: "UAC1 sample-rate field tSamFreq is 3 bytes, little-endian. `80 BB 00` = ______ Hz."
+    explain: "0x00BB80 = 48000."
+  - id: oth-001
+    q: What is bInterfaceProtocol of a DFU interface in Runtime mode and in DFU mode?
+    options: ["0x01 / 0x02", "0x02 / 0x01", "0x00 / 0x01", "0xFE / 0x01"]
+    explain: "The class is 0xFE and the subclass is 0x01. Protocol 0x01 is Runtime (application firmware) and 0x02 is DFU (the bootloader)."
+  - id: oth-002
+    q: Put a typical DFU update in order.
+    items: ["Runtime mode receives DFU_DETACH", "The device detaches from the bus and resets into the bootloader", "It enumerates again in DFU mode", "The host runs the download and manifestation"]
+    explain: "Runtime, then DFU_DETACH, then detach and reset, then enumerate again in DFU mode (the PID often changes, for example STM32's 0xDF11), then download the firmware."
+  - id: oth-003
+    q: What is bcdDFUVersion in the DFU 1.1 specification?
+    options: ["0x0110", "0x0101", "0x0011", "0x1100"]
+    explain: "It is a BCD version. The 1.1 specification is 0x0110."
+  - id: oth-004
+    q: An MS OS descriptor lets Windows bind winusb.sys automatically from a declaration in the firmware, so the vendor ships no driver.
+    explain: "The device declares in firmware \"please bind winusb.sys for me,\" and the application talks to it through the WinUSB API."
