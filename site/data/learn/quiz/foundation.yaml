@@ -203,9 +203,9 @@ questions:
     q: HS 批量 OUT 的 PING 事务解决什么问题？
     options: [先探路再发大包，避免发出被 NAK 的整包浪费带宽, 测量往返时延, 唤醒挂起设备, 同步帧号]
     answer: 0
-    explain: PING → ACK/NYET，先问设备能否接收，避免白白占用带宽发一个会被 NAK 的 512 字节 OUT。
+    explain: 主机发 PING，设备回 ACK（有空间，随后才发 OUT）或 NAK（仍忙）。NYET 是 OUT 数据事务的握手，不是 PING 的应答。先问再发大包，避免白白占用带宽。
     src: 10-树干-USB核心/05-包格式与事务.md
-    ev: PING 事务（HS 批量 OUT 优化）
+    ev: PING 事务（HS 批量 OUT 优化，USB 2.0 §8.5.1）
   # core-transfer
   - id: xfer-001
     m: core-transfer
@@ -282,11 +282,11 @@ questions:
     m: core-transfer
     type: multi
     q: 以下关于中断传输的说法哪些正确？
-    options: [有带宽保证（每 interval 一个事务）, 有重传，保证送达, 低速设备 bInterval 合法值 10~255, 高速 bInterval 直接表示毫秒数]
+    options: [有带宽保证（每 interval 一个事务）, 有重传，保证送达, 低速设备 bInterval 合法值 10–255, 高速 bInterval 直接表示毫秒数]
     answer: [0, 1, 2]
-    explain: 中断传输有带宽与时延保证、错误重试与批量相同；LS 中断合法 10~255 帧；HS 的 bInterval 是 2 的指数（×125 µs），不是毫秒数。
+    explain: 中断传输有带宽与时延保证、错误重试与批量相同；LS 中断合法 10–255 帧；HS 的 bInterval 是 2 的指数（×125 µs），不是毫秒数。
     src: 10-树干-USB核心/06-四种传输类型.md
-    ev: '| LS 中断 | 帧数，单位 1 ms；合法 10~255（最快约 100 Hz） |'
+    ev: '| LS 中断 | 帧数，单位 1 ms；合法 10–255（最快约 100 Hz） |'
   # core-desc
   - id: desc-001
     m: core-desc
@@ -309,12 +309,12 @@ questions:
   - id: desc-003
     m: core-desc
     type: single
-    q: 端点描述符 bmAttributes 的 bit1~0 = 11 表示哪种传输？
+    q: 端点描述符 bmAttributes 的 bit1–0 = 11 表示哪种传输？
     options: [中断, 批量, 同步, 控制]
     answer: 0
     explain: 00 控制 / 01 同步 / 10 批量 / 11 中断。
     src: 10-树干-USB核心/07-描述符详解.md
-    ev: bit1~0：00 控制 / 01 同步 / 10 批量 / 11 中断
+    ev: bit1–0：00 控制 / 01 同步 / 10 批量 / 11 中断
   - id: desc-004
     m: core-desc
     type: fill

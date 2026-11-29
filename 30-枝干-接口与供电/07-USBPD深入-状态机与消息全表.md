@@ -187,6 +187,27 @@ sequenceDiagram
 | 保活 | Sink 必须**周期性重发 Request** 维持 PPS（规范 PD Timers 表中的 PPS 相关超时窗口，见规范原文） |
 | 回退 | Source 超时未收到新 Request，或收到异常请求，即**退出 PPS 回落 SPR 固定档契约**；Get_PPS_Status 可查询状态 |
 
+```mermaid
+flowchart TB
+    REQ["Sink 发 Request<br/>RDO 指向 PPS APDO"]
+    ACC["Accept 之后 PS_RDY<br/>按步进更新电压"]
+    Q1(["保活窗口内<br/>又收到 Request？"])
+    KEEP["维持 PPS 契约"]
+    BACK["退出 PPS<br/>回落 SPR 固定档"]
+    REQ --> ACC --> Q1
+    Q1 -->|"周期性重发"| KEEP
+    KEEP --> Q1
+    Q1 -->|"超时或异常请求"| BACK
+    classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#ffffff,stroke:#334155,color:#0f172a,stroke-width:1.5px
+    classDef error fill:#fff1f2,stroke:#e11d48,color:#881337,stroke-dasharray:4 3
+    class REQ,ACC,KEEP state
+    class Q1 decision
+    class BACK error
+```
+
+步进是上表的 20 mV 与 50 mA。保活窗口的毫秒数本文没有摘出具体值，**待核实**（以 PD 定时器表原文为准，不要把 tSenderResponse 套过来）。
+
 ## 十一、EPR 模式（PD 3.1）
 
 | 功率档 | 电压/电流 | 功率 |

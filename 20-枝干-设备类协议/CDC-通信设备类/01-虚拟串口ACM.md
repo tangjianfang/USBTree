@@ -35,17 +35,26 @@ ACM（Abstract Control Management，抽象控制模型）是 CDC 中最常用的
 
 一个 ACM 功能 = 通信接口 + 数据接口，描述符布局：
 
+```mermaid
+flowchart TB
+    IAD["IAD 0x0B<br/>两个接口捆成一个功能"]
+    IF0["接口 0 通信<br/>类 0x02，子类 ACM"]
+    CS["功能描述符<br/>Header、ACM、Union、CallMgmt"]
+    NTF["中断 IN<br/>通知端点"]
+    IF1["接口 1 数据<br/>类 0x0A"]
+    BK["批量 IN 与批量 OUT<br/>全速 64 B，高速 512 B"]
+    IAD --> IF0
+    IF0 --> CS
+    IF0 --> NTF
+    IAD --> IF1
+    IF1 --> BK
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+    class IAD,IF0,IF1,NTF,BK device
+    class CS note
 ```
-IAD (0x0B: FirstInterface=0, Count=2, Class=0x02/0x02/0x01)
-├── 接口0 (通信): bInterfaceClass=0x02, SubClass=0x02(ACM), Protocol=0x01(AT)
-│   ├── CS_INTERFACE Header      (0x24/0x00, bcdCDC=0x0110)
-│   ├── CS_INTERFACE ACM         (0x24/0x02, bmCapabilities=0x02)
-│   ├── CS_INTERFACE Union       (0x24/0x06, Master=0, Slave=1)
-│   ├── CS_INTERFACE CallMgmt    (0x24/0x01, bmCapabilities=0x00, DataIf=1)
-│   └── 端点: 中断 IN (wMaxPacketSize=8~16, bInterval=2ms~255ms)
-└── 接口1 (数据): bInterfaceClass=0x0A, SubClass=0x00, Protocol=0x00
-    └── 端点: 批量 IN + 批量 OUT (FS 64B / HS 512B)
-```
+
+功能描述符的子类型仍是 Header 0x00、Call Management 0x01、ACM 0x02、Union 0x06，bcdCDC 常见 0x0110。中断 IN 的包长常见 8–16 字节，bInterval 从 2 ms 到 255 ms，建议不要低于 2 ms。
 
 逐项要点：
 
@@ -92,8 +101,13 @@ wValue = break 持续毫秒数（0xFFFF 特殊含义见规范）。用于线路 
 
 ## 5. 数据流与吞吐
 
-```
-应用 write() → 驱动缓冲 → 批量 OUT → 设备端点缓冲 → 固件业务
+```mermaid
+flowchart LR
+    APP["应用 write"] --> DRV["驱动缓冲"] --> BULK["批量 OUT"] --> FW["固件业务"]
+    classDef os fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class APP,DRV os
+    class BULK,FW device
 ```
 
 - 零长度包 (ZLP) 语义：当传输长度恰为 wMaxPacketSize 整数倍时，框架用 ZLP 标记"这次请求结束"——固件必须正确处理，否则短包粘包（[固件栈](../../60-枝干-主机侧与实现/03-设备端固件栈.md)）；
