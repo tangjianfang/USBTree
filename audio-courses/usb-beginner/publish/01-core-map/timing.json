@@ -1,0 +1,1024 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "你把键盘插上，过几秒就能打字。",
+      "spoken": "你把键盘插上，过几秒就能打字。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这几秒里，电脑在问：你是谁，你能做什么。",
+      "spoken": "这几秒里，电脑在问：你是谁，你能做什么。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一套课就从这句问话讲起。",
+      "spoken": "这一套课就从这句问话讲起。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "专辑名字叫 USB 基础入门，一共六集。",
+      "spoken": "专辑名字叫 USB 基础入门，一共六集。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集只画地图，不背表。",
+      "spoken": "这一集只画地图，不背表。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "先记住一件事：总线上，主机先开口。",
+      "spoken": "先记住一件事：总线上，主机先开口。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "再分清速率名字，别被版本号带着走。",
+      "spoken": "再分清速率名字，别被版本号带着走。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "然后看三种角色，和最多能挂多少设备。",
+      "spoken": "然后看三种角色，和最多能挂多少设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "最后把主机和设备分成上下对齐的三层。",
+      "spoken": "最后把主机和设备分成上下对齐的三层。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "听完你应该能指着一根线，说出它现在在哪一层。",
+      "spoken": "听完你应该能指着一根线，说出它现在在哪一层。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 是一条由主机轮询的总线。",
+      "spoken": "USB 是一条由主机轮询的总线。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备不能自己抢着发数据。",
+      "spoken": "设备不能自己抢着发数据。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "每一次事务，都是主机先发令牌。",
+      "spoken": "每一次事务，都是主机先发令牌。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "键盘看起来像是它在打断电脑。",
+      "spoken": "键盘看起来像是它在打断电脑。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "其实是电脑在按约定的节拍来问它。",
+      "spoken": "其实是电脑在按约定的节拍来问它。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备唯一比较主动的时刻，是挂起之后的远程唤醒。",
+      "spoken": "设备唯一比较主动的时刻，是挂起之后的远程唤醒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "后面讲到 NAK、中断传输和 PING，都还是这条规矩。",
+      "spoken": "后面讲到 NAK、中断传输和 PING，都还是这条规矩。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "所以排错时先问：主机有没有来问。",
+      "spoken": "所以排错时先问：主机有没有来问。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "上世纪九十年代，机箱背后有一排口。",
+      "spoken": "上世纪九十年代，机箱背后有一排口。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "串口、并口、PS/2，还有游戏口。",
+      "spoken": "串口、并口、PS、2，还有游戏口。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 想用一种插头把它们收掉。",
+      "spoken": "USB 想用一种插头把它们收掉。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "热插拔，插上就能用，线还能供电。",
+      "spoken": "热插拔，插上就能用，线还能供电。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "多个设备可以经过集线器接在一起。",
+      "spoken": "多个设备可以经过集线器接在一起。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "今天它还多了两件事。",
+      "spoken": "今天它还多了两件事。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "一件是 Type-C 和 PD 把功率做大。",
+      "spoken": "一件是 Type-C 和 PD 把功率做大。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "另一件是用交替模式或隧道去承载别的协议。",
+      "spoken": "另一件是用交替模式或隧道去承载别的协议。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "显示和 PCIe 可以走这条线，但那是后面的课。",
+      "spoken": "显示和 PCIe 可以走这条线，但那是后面的课。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集只要记住：数据和供电是两条线的事，别混成一个版本号。",
+      "spoken": "这一集只要记住：数据和供电是两条线的事，别混成一个版本号。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "低速大约 1.5 兆比特每秒，全速大约 12。",
+      "spoken": "低速大约 1.5 兆比特每秒，全速大约 12。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这两个档在 USB 1.1 就已经普及了。",
+      "spoken": "这两个档在 USB 1.1 就已经普及了。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 2.0 加上高速，标称 480 兆比特每秒。",
+      "spoken": "USB 2.0 加上高速，标称 480 兆比特每秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速用的仍是 NRZI 和位填充，不是 8b/10b。",
+      "spoken": "高速用的仍是 NRZI 和位填充，不是 8b、10b。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "8b/10b 从 SuperSpeed 那一代才开始。",
+      "spoken": "8b、10b 从 Super Speed 那一代才开始。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 3.0 的线路速率是 5 吉比特每秒。",
+      "spoken": "USB 3.0 的线路速率是 5 吉比特每秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "编码之后，有效大约 4 吉比特每秒。",
+      "spoken": "编码之后，有效大约 4 吉比特每秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "再往后，10、20、40、80 都出现过。",
+      "spoken": "再往后，10、20、40、80 都出现过。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "包装上的 USB 3.2，可能是 5、10 或 20 里的一种。",
+      "spoken": "包装上的 USB 3.2，可能是 5、10 或 20 里的一种。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "口诀就一句：看速率，别只看版本号。",
+      "spoken": "口诀就一句：看速率，别只看版本号。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "营销名后来改成 USB 5Gbps、10Gbps 这种说法。",
+      "spoken": "营销名后来改成 USB 5 G b p s、10 G b p s 这种说法。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "旧文章里的 Gen 1、Gen 2，得对回速率再读。",
+      "spoken": "旧文章里的 Gen 1、Gen 2，得对回速率再读。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "知识库有一张新旧名字对照，放在节目备注里，口播不念整张表。",
+      "spoken": "知识库有一张新旧名字对照，放在节目备注里，口播不念整张表。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "插头的外形换过四代。",
+      "spoken": "插头的外形换过四代。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "外形从 Type-A、Type-B，到 Mini、Micro，再到 Type-C。",
+      "spoken": "外形从 Type-A、Type-B，到 Mini、Micro，再到 Type-C。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A 口在主机或集线器那边，B 口在设备那边。",
+      "spoken": "A 口在主机或集线器那边，B 口在设备那边。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Mini 和 Micro 多了一根 ID 脚，用来区分 OTG 角色。",
+      "spoken": "Mini 和 Micro 多了一根 ID 脚，用来区分 OTG 角色。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Type-C 可以正反插，针脚多很多。",
+      "spoken": "Type-C 可以正反插，针脚多很多。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "可是 USB 2.0 的数据，仍然是一对 D 正和 D 负。",
+      "spoken": "可是 USB 2.0 的数据，仍然是一对 D 正和 D 负。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "超速那一对线是另外加上去的，不和这一对共用。",
+      "spoken": "超速那一对线是另外加上去的，不和这一对共用。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "所以一根只能充电的线，电脑会完全没反应。",
+      "spoken": "所以一根只能充电的线，电脑会完全没反应。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集先记住外形和数据线是两回事。",
+      "spoken": "这一集先记住外形和数据线是两回事。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "电阻、电平和编码，下一集再拆。",
+      "spoken": "电阻、电平和编码，下一集再拆。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "一条 USB 总线上，主机只有一个。",
+      "spoken": "一条 USB 总线上，主机只有一个。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机分配地址，发起事务，也管带宽和电源。",
+      "spoken": "主机分配地址，发起事务，也管带宽和电源。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备负责功能：回答请求，交上数据。",
+      "spoken": "设备负责功能：回答请求，交上数据。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器是扩展器，一个上行口，多个下行口。",
+      "spoken": "集线器是扩展器，一个上行口，多个下行口。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器在协议里自己也是一台设备。",
+      "spoken": "集线器在协议里自己也是一台设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "类代码是十六进制 09。",
+      "spoken": "类代码是十六进制 09。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "物理上，这是一棵以主机为根的星型树。",
+      "spoken": "物理上，这是一棵以主机为根的星型树。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "逻辑上，主机把每台设备当成点对点。",
+      "spoken": "逻辑上，主机把每台设备当成点对点。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "功能软件看不见中间的集线器。",
+      "spoken": "功能软件看不见中间的集线器。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "地址有 7 位。0 留给还没分配地址的设备。",
+      "spoken": "地址有 7 位。0 留给还没分配地址的设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "所以最多 127 个可寻址设备，集线器也算进去。",
+      "spoken": "所以最多 127 个可寻址设备，集线器也算进去。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "层数含根集线器最多 7 层。",
+      "spoken": "层数含根集线器最多 7 层。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机和设备之间，最多再串 5 个非根集线器。",
+      "spoken": "主机和设备之间，最多再串 5 个非根集线器。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这是传播延迟的限制，不是随便写的产品规格。",
+      "spoken": "这是传播延迟的限制，不是随便写的产品规格。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 3 后来用路由字符串，高速包不再对所有下行口广播。",
+      "spoken": "USB 3 后来用路由字符串，高速包不再对所有下行口广播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那是后话。2.0 这一课，先记住树和 127。",
+      "spoken": "那是后话。2.0 这一课，先记住树和 127。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机和设备各有三层，上下对齐。",
+      "spoken": "主机和设备各有三层，上下对齐。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "真正在线上跑的，只有最底下的物理层。",
+      "spoken": "真正在线上跑的，只有最底下的物理层。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "上面两层是逻辑上的对等，不是另外两根线。",
+      "spoken": "上面两层是逻辑上的对等，不是另外两根线。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "最上面是功能层。",
+      "spoken": "最上面是功能层。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机这边是类驱动和应用程序。",
+      "spoken": "主机这边是类驱动和应用程序。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备这边是某个接口加上它的端点。",
+      "spoken": "设备这边是某个接口加上它的端点。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "中间是设备层。",
+      "spoken": "中间是设备层。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机这边做枚举、标准请求、地址和配置。",
+      "spoken": "主机这边做枚举、标准请求、地址和配置。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备这边是端点 0、描述符和默认管道。",
+      "spoken": "设备这边是端点 0、描述符和默认管道。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "最下面是总线接口层。",
+      "spoken": "最下面是总线接口层。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机这边是主机控制器和根集线器。",
+      "spoken": "主机这边是主机控制器和根集线器。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备这边是串行接口引擎，加上物理收发器。",
+      "spoken": "设备这边是串行接口引擎，加上物理收发器。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "串行接口引擎把 NRZI、位填充、同步和包结束、CRC、地址和 PID 都做掉。",
+      "spoken": "串行接口引擎把 NRZI、位填充、同步和包结束、CRC、地址和 PID 都做掉。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "固件通常只在校验通过的包之后才看见数据。",
+      "spoken": "固件通常只在校验通过的包之后才看见数据。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "所以时钟和位填充的问题，固件日志里往往是空的。",
+      "spoken": "所以时钟和位填充的问题，固件日志里往往是空的。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "排错时别只盯着打印。线、时钟和引擎都在更下面。",
+      "spoken": "排错时别只盯着打印。线、时钟和引擎都在更下面。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "端点是设备上的缓冲区。",
+      "spoken": "端点是设备上的缓冲区。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "编号 4 位，从 0 到 15，再加一个方向。",
+      "spoken": "编号 4 位，从 0 到 15，再加一个方向。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "IN 是设备到主机，OUT 是主机到设备。",
+      "spoken": "IN 是设备到主机，OUT 是主机到设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "方向按主机的视角命名，不是按插头的形状。",
+      "spoken": "方向按主机的视角命名，不是按插头的形状。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "端点 0 每台设备都有，双向，走控制传输。",
+      "spoken": "端点 0 每台设备都有，双向，走控制传输。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它也叫默认控制管道。",
+      "spoken": "它也叫默认控制管道。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "管道是主机软件对这条端点的看法。",
+      "spoken": "管道是主机软件对这条端点的看法。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "端点 0 是消息管道，格式是固定的。",
+      "spoken": "端点 0 是消息管道，格式是固定的。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "中断、批量和同步是流管道，格式由类自己定。",
+      "spoken": "中断、批量和同步是流管道，格式由类自己定。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "端点必须先在描述符里声明，主机才给它排时间。",
+      "spoken": "端点必须先在描述符里声明，主机才给它排时间。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备状态可以看成一条路。",
+      "spoken": "设备状态可以看成一条路。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "插上，见到总线电源，是接入然后上电。",
+      "spoken": "插上，见到总线电源，是接入然后上电。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "复位之后用默认地址 0，这是默认态。",
+      "spoken": "复位之后用默认地址 0，这是默认态。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SET_ADDRESS 成功，进入已编址。",
+      "spoken": "SET ADDRESS 成功，进入已编址。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "新地址要等这个请求的状态阶段完成才生效。",
+      "spoken": "新地址要等这个请求的状态阶段完成才生效。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "提前切换地址，是固件里很常见的枚举中断。",
+      "spoken": "提前切换地址，是固件里很常见的枚举中断。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SET_CONFIGURATION 成功，才进入已配置。",
+      "spoken": "SET CONFIGURATION 成功，才进入已配置。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "功能端点从这里才开始工作。",
+      "spoken": "功能端点从这里才开始工作。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高功耗也要等到这时，才能超过一个单位负载。",
+      "spoken": "高功耗也要等到这时，才能超过一个单位负载。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 2.0 的单位负载是 100 毫安，配置后的高功耗上限是 500 毫安。",
+      "spoken": "USB 2.0 的单位负载是 100 毫安，配置后的高功耗上限是 500 毫安。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "挂起是另一条轴。工作中的状态都可能被挂起。",
+      "spoken": "挂起是另一条轴。工作中的状态都可能被挂起。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "总线空闲大约 3 毫秒，设备就要准备进入低功耗。",
+      "spoken": "总线空闲大约 3 毫秒，设备就要准备进入低功耗。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "具体的波形下一集再讲。这里先记住：配置和挂起不是一回事。",
+      "spoken": "具体的波形下一集再讲。这里先记住：配置和挂起不是一回事。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "同一根线里，速率和能供多少电，是两本账。",
+      "spoken": "同一根线里，速率和能供多少电，是两本账。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 2.0 时代，一个单位负载是 100 毫安。",
+      "spoken": "USB 2.0 时代，一个单位负载是 100 毫安。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "还没配置完成的设备，最多拿一个单位负载。",
+      "spoken": "还没配置完成的设备，最多拿一个单位负载。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "配置成高功耗之后，上限是 500 毫安，也就是 2.5 瓦。",
+      "spoken": "配置成高功耗之后，上限是 500 毫安，也就是 2.5 瓦。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "低功耗设备则一直停在 100 毫安以内。",
+      "spoken": "低功耗设备则一直停在 100 毫安以内。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 3 把单位负载改成 150 毫安，配置后可以到 900 毫安。",
+      "spoken": "USB 3 把单位负载改成 150 毫安，配置后可以到 900 毫安。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那是 4.5 瓦，仍然是 5 伏这一档里的事。",
+      "spoken": "那是 4.5 瓦，仍然是 5 伏这一档里的事。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "充电规范 BC 1.2 允许设备取更大的电流。",
+      "spoken": "充电规范 BC 1.2 允许设备取更大的电流。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "知识库写的是设备可取的充电电流不超过 1.5 安。",
+      "spoken": "知识库写的是设备可取的充电电流不超过 1.5 安。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "端口本身的额定还要看它是哪一种充电口，表在备注里。",
+      "spoken": "端口本身的额定还要看它是哪一种充电口，表在备注里。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Type-C 用电阻声明电流，常见的一档是 5 伏 3 安，15 瓦。",
+      "spoken": "Type-C 用电阻声明电流，常见的一档是 5 伏 3 安，15 瓦。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB PD 在 CC 线上做数字协商，2.0 和 3.0 时代到 100 瓦。",
+      "spoken": "USB PD 在 CC 线上做数字协商，2.0 和 3.0 时代到 100 瓦。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "PD 3.1 的扩展功率范围写到 240 瓦，48 伏乘 5 安。",
+      "spoken": "PD 3.1 的扩展功率范围写到 240 瓦，48 伏乘 5 安。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这些瓦数都来自知识库的供电表，不是本集现编的。",
+      "spoken": "这些瓦数都来自知识库的供电表，不是本集现编的。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "听的时候只要分开两句话。",
+      "spoken": "听的时候只要分开两句话。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "第一句：480 兆比特每秒，说的是数据。",
+      "spoken": "第一句：480 兆比特每秒，说的是数据。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "第二句：100 瓦或 240 瓦，说的是另外一套协商。",
+      "spoken": "第二句：100 瓦或 240 瓦，说的是另外一套协商。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "一根标着 240 瓦的线，不代表它的数据就是 USB4。",
+      "spoken": "一根标着 240 瓦的线，不代表它的数据就是 USB4。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "反过来，超速的盘，也不自动等于可以拉很高的功率。",
+      "spoken": "反过来，超速的盘，也不自动等于可以拉很高的功率。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "后面如果做 Type-C 和 PD 的课，会把 CC、Rp 和 PDO 拆开。",
+      "spoken": "后面如果做 Type-C 和 PD 的课，会把 CC、Rp 和 PDO 拆开。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集不要背那些缩写。知道它们不属于“版本号”就够了。",
+      "spoken": "这一集不要背那些缩写。知道它们不属于“版本号”就够了。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "键盘插上的那几秒，可以用今天这张地图走一遍。",
+      "spoken": "键盘插上的那几秒，可以用今天这张地图走一遍。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "最底下，主机看到一对数据线被拉高，知道有东西进来了。",
+      "spoken": "最底下，主机看到一对数据线被拉高，知道有东西进来了。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "拉高的是哪一根，决定它先被当成全速还是低速。",
+      "spoken": "拉高的是哪一根，决定它先被当成全速还是低速。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一步还没有数据包，只是电阻在说话。",
+      "spoken": "这一步还没有数据包，只是电阻在说话。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "然后主机复位这条口，设备回到地址 0。",
+      "spoken": "然后主机复位这条口，设备回到地址 0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "地址 0 不是你的键盘专属，它是所有新设备的临时门牌。",
+      "spoken": "地址 0 不是你的键盘专属，它是所有新设备的临时门牌。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机用端点 0 把设备描述符读回来，才知道包有多大。",
+      "spoken": "主机用端点 0 把设备描述符读回来，才知道包有多大。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "描述符是下一集之后才拆的文本，这里先把它当成自我介绍。",
+      "spoken": "描述符是下一集之后才拆的文本，这里先把它当成自我介绍。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "接着主机分配一个 1 到 127 里的地址。",
+      "spoken": "接着主机分配一个 1 到 127 里的地址。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一步走完，默认态结束，设备进入已编址。",
+      "spoken": "这一步走完，默认态结束，设备进入已编址。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "再读配置，主机看见接口和端点，才知道该派哪一类驱动。",
+      "spoken": "再读配置，主机看见接口和端点，才知道该派哪一类驱动。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "键盘多半会在接口上声明自己是人机接口设备。",
+      "spoken": "键盘多半会在接口上声明自己是人机接口设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "类代码的细节留给描述符那一集，今天不要背。",
+      "spoken": "类代码的细节留给描述符那一集，今天不要背。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "最后主机选定一份配置，功能端点这才允许开始干活。",
+      "spoken": "最后主机选定一份配置，功能端点这才允许开始干活。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "在这之前，键盘不该按高功耗去拉电流。",
+      "spoken": "在这之前，键盘不该按高功耗去拉电流。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "配置完成之后，主机按中断端点的节拍来问按键。",
+      "spoken": "配置完成之后，主机按中断端点的节拍来问按键。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "你感觉到的“打断”，就是这个轮询。",
+      "spoken": "你感觉到的“打断”，就是这个轮询。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果固件日志是空的，而电脑完全没反应，先别改协议栈。",
+      "spoken": "如果固件日志是空的，而电脑完全没反应，先别改协议栈。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "先看有没有 VBUS，上拉有没有接上，线里有没有那对数据线。",
+      "spoken": "先看有没有 V BUS，上拉有没有接上，线里有没有那对数据线。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那是总线接口层的事，串行接口引擎还没把包交给固件。",
+      "spoken": "那是总线接口层的事，串行接口引擎还没把包交给固件。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果电脑认成了未知设备，多半已经过了物理层。",
+      "spoken": "如果电脑认成了未知设备，多半已经过了物理层。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "问题会落在描述符、地址切换，或者类代码。",
+      "spoken": "问题会落在描述符、地址切换，或者类代码。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那些是第四集和第六集的内容。",
+      "spoken": "那些是第四集和第六集的内容。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果键能用，只是偶尔顿一下，再去想带宽和传输类型。",
+      "spoken": "如果键能用，只是偶尔顿一下，再去想带宽和传输类型。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那是第五集。今天只要能把现象放回三层里。",
+      "spoken": "那是第五集。今天只要能把现象放回三层里。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "知识树也是这个读法：枝干上的问题，最后都会掉回树干。",
+      "spoken": "知识树也是这个读法：枝干上的问题，最后都会掉回树干。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "树干就是这六集要走完的核心：地图、线、包、描述符、传输、枚举。",
+      "spoken": "树干就是这六集要走完的核心：地图、线、包、描述符、传输、枚举。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "总图上的篇数会随仓库更新，口播不念那个数字。",
+      "spoken": "总图上的篇数会随仓库更新，口播不念那个数字。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机先开口，设备回答。",
+      "spoken": "主机先开口，设备回答。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "低速、全速、高速、超速，先看速率再看名字。",
+      "spoken": "低速、全速、高速、超速，先看速率再看名字。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 2.0 的线上编码不是 8b/10b。",
+      "spoken": "USB 2.0 的线上编码不是 8b、10b。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "一台主机，最多 127 个地址，层数有上限。",
+      "spoken": "一台主机，最多 127 个地址，层数有上限。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "三层对齐。固件看不见的问题，多半在最下面。",
+      "spoken": "三层对齐。固件看不见的问题，多半在最下面。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "端点 0 是默认控制管道。方向按主机来叫。",
+      "spoken": "端点 0 是默认控制管道。方向按主机来叫。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "配置完成之前，不要按高功耗去设计。",
+      "spoken": "配置完成之前，不要按高功耗去设计。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这集的章节号都写在节目备注里，上传时可以贴进声音简介。",
+      "spoken": "这集的章节号都写在节目备注里，上传时可以贴进声音简介。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下一集看四根线。",
+      "spoken": "下一集看四根线。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "谁把 D 正或 D 负拉高，主机就用这个判断全速还是低速。",
+      "spoken": "谁把 D 正或 D 负拉高，主机就用这个判断全速还是低速。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "然后是 NRZI、位填充，以及包头的同步和包尾。",
+      "spoken": "然后是 NRZI、位填充，以及包头的同步和包尾。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果你只记住一句：没有那对数据线，枚举不会开始。",
+      "spoken": "如果你只记住一句：没有那对数据线，枚举不会开始。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

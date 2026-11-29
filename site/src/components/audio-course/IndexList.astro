@@ -1,0 +1,26 @@
+---
+import Shell from './Shell.astro';
+import catalog from '../../data/audio-courses/catalog.json';
+import { copy, type AudioLang } from '../../data/audio-courses/ui';
+import { withLocale } from '../../learn/locale';
+interface Props { locale?: AudioLang }
+const lang: AudioLang = Astro.props.locale === 'en' ? 'en' : 'zh';
+const t = copy[lang];
+const en = lang === 'en';
+const u = (href: string) => withLocale(en, href);
+---
+<Shell title={t.courses} description={en ? 'Chinese audio courses from the USBTree knowledge base.' : '由 USBTree 知识库改写的中文口语课。'}>
+  {en && <p class="ac-note" lang="en">{t.langNote}</p>}
+  <ul class="ac-card-grid">
+    {catalog.courses.map((c) => (
+      <li>
+        <a class="ac-card" href={u(`/audio-courses/${c.id}/`)}>
+          <img src={c.cover} alt={en ? t.coverAlt : `${c.titleMark} ${t.coverAlt}`} width="1400" height="1400" />
+          <strong lang="zh-CN">{c.titleMark}</strong>
+          {en && <span class="ac-meta">{t.chineseCourse}</span>}
+          <span class="ac-meta">{c.episodes.length} {en ? 'episodes' : '集'}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Shell>

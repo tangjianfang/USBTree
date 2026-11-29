@@ -23,7 +23,7 @@ export function withLocale(en: boolean, href: string): string {
   const cut = [hashAt, queryAt].filter((n) => n >= 0).sort((a, b) => a - b)[0] ?? href.length;
   const pathOnly = href.slice(0, cut);
   if (ASSET.test(pathOnly)) return href;
-  if (/\.(mp4|webm|png|jpe?g|svg|gif|webp|vtt|pdf|zip|ya?ml|json|txt|mmd|md|html|pcapng?)$/i.test(pathOnly)) return href;
+  if (/\.(mp4|webm|mp3|wav|png|jpe?g|svg|gif|webp|vtt|srt|lrc|pdf|zip|ya?ml|json|txt|mmd|md|html|pcapng?)$/i.test(pathOnly)) return href;
   return '/en' + href;
 }
 

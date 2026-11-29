@@ -1,0 +1,53 @@
+---
+import Shell from './Shell.astro';
+import catalog from '../../data/audio-courses/catalog.json';
+import { copy, type AudioLang } from '../../data/audio-courses/ui';
+import { withLocale } from '../../learn/locale';
+interface Props { courseId: string; locale?: AudioLang }
+const lang: AudioLang = Astro.props.locale === 'en' ? 'en' : 'zh';
+const t = copy[lang];
+const en = lang === 'en';
+const u = (href: string) => withLocale(en, href);
+const course = catalog.courses.find((c) => c.id === Astro.props.courseId);
+if (!course) throw new Error('missing course');
+const mins = (sec: number) => Math.max(1, Math.round(sec / 60));
+const pageTitle = en ? 'USB beginner audio course' : course.titleMark;
+const pageDesc = en
+  ? 'A Chinese spoken introduction to USB. Player controls on this page are in English.'
+  : course.intro.slice(0, 140);
+---
+<Shell title={pageTitle} description={pageDesc}>
+  <nav class="ac-crumb" aria-label={t.courses}>
+    <a href={u('/audio-courses/')}>{t.all}</a>
+  </nav>
+  {en && <p class="ac-note" lang="en">{t.langNote}</p>}
+  <header class="ac-hero">
+    <img src={course.cover} alt={t.coverAlt} width="1400" height="1400" />
+    <div>
+      <p class="ac-kicker">USBTree</p>
+      <h2 lang="zh-CN">{course.titleMark}</h2>
+      <p class="ac-intro" lang="zh-CN">{course.intro}</p>
+    </div>
+  </header>
+  <p class="ac-note" lang="zh-CN">{course.aiDisclosure}</p>
+  <section aria-labelledby="ac-episodes">
+    <h2 id="ac-episodes">{t.episodes}</h2>
+    <ol class="ac-list">
+      {course.episodes.map((ep, i) => (
+        <li>
+          <a class="ac-row" href={u(`/audio-courses/${course.id}/${ep.id}/`)}>
+            <span class="ac-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ac-ep-title" lang="zh-CN">{ep.title}{ep.status !== 'ready' && <span class="ac-pending">{t.pending}</span>}</span>
+            <span class="ac-meta">{ep.durationSec ? `${mins(ep.durationSec)} ${t.minutes}` : `${t.estimated} ${mins(ep.estimateSec)} ${t.minutes}`}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+  {course.textPack && (
+    <p class="ac-dl">
+      <a href={course.textPack}>{t.downloadAlbum}</a>
+      <span class="ac-meta">{t.textPackNote}</span>
+    </p>
+  )}
+</Shell>

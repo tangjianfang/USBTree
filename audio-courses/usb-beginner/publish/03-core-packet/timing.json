@@ -1,0 +1,790 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "上一集的比特，到了这一集要收成包。",
+      "spoken": "上一集的比特，到了这一集要收成包。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "抓包软件里每一行，几乎都是令牌、数据或者握手。",
+      "spoken": "抓包软件里每一行，几乎都是令牌、数据或者握手。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "把这三类看懂，后面的传输和枚举就有了句子。",
+      "spoken": "把这三类看懂，后面的传输和枚举就有了句子。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "包、事务、传输，这三个词不要混用。",
+      "spoken": "包、事务、传输，这三个词不要混用。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "PID 怎么用 4 位类型加上 4 位反码保护自己。",
+      "spoken": "PID 怎么用 4 位类型加上 4 位反码保护自己。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "三种包里各自有什么字段，载荷最长是多少。",
+      "spoken": "三种包里各自有什么字段，载荷最长是多少。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "IN、OUT 和 SETUP 各自由谁回答。",
+      "spoken": "IN、OUT 和 SETUP 各自由谁回答。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "DATA0 和 DATA1 如何在 ACK 丢失时避免交两遍。",
+      "spoken": "DATA0 和 DATA1 如何在 ACK 丢失时避免交两遍。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "以及一句容易说反的话：PING 不回答 NYET。",
+      "spoken": "以及一句容易说反的话：PING 不回答 NYET。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "包是线上一次不可拆开的发送。",
+      "spoken": "包是线上一次不可拆开的发送。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "事务是完成一次搬运的一组包，通常是令牌，然后也许有数据，然后握手。",
+      "spoken": "事务是完成一次搬运的一组包，通常是令牌，然后也许有数据，然后握手。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "传输是应用眼里的一次逻辑数据，里面可以有很多事务。",
+      "spoken": "传输是应用眼里的一次逻辑数据，里面可以有很多事务。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "一次控制传输有三个阶段，那是第五集的事。",
+      "spoken": "一次控制传输有三个阶段，那是第五集的事。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "拷一个大文件，是很多次批量事务拼成的一次传输。",
+      "spoken": "拷一个大文件，是很多次批量事务拼成的一次传输。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "记法可以很短：传输由事务组成，事务由两到三个包组成。",
+      "spoken": "记法可以很短：传输由事务组成，事务由两到三个包组成。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "抓包时先读包，排错时再问这几个包是不是同一笔事务。",
+      "spoken": "抓包时先读包，排错时再问这几个包是不是同一笔事务。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "每个包在同步域之后，是 8 位的 PID。",
+      "spoken": "每个包在同步域之后，是 8 位的 PID。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "低 4 位是类型，高 4 位是低 4 位的按位取反。",
+      "spoken": "低 4 位是类型，高 4 位是低 4 位的按位取反。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "对不上，整个包丢掉。这 8 位自己就是一次小校验。",
+      "spoken": "对不上，整个包丢掉。这 8 位自己就是一次小校验。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "所以握手包可以没有 CRC。8 位对得上，就够了。",
+      "spoken": "所以握手包可以没有 CRC。8 位对得上，就够了。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "常用的分成四组：令牌、数据、握手，还有特殊。",
+      "spoken": "常用的分成四组：令牌、数据、握手，还有特殊。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "令牌里，OUT 的低 4 位是 0001，IN 是 1001。",
+      "spoken": "令牌里，OUT 的低 4 位是零零零一，IN 是一零零一。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SOF 是 0101，SETUP 是 1101。",
+      "spoken": "SOF 是零一零一，SETUP 是一一零一。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数据里，DATA0 是 0011，DATA1 是 1011。",
+      "spoken": "DATA0 是零零一一，DATA1 是一零一一。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速还有 DATA2 和 MDATA，留给高带宽同步，今天知道名字即可。",
+      "spoken": "高速还有 DATA2 和 MDATA，留给高带宽同步，今天知道名字即可。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "握手里，ACK 是 0010，NAK 是 1010，STALL 是 1110。",
+      "spoken": "ACK 是零零一零，NAK 是一零一零，STALL 是一一一零。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速还有 NYET，低 4 位是 0110。",
+      "spoken": "高速还有 NYET，低 4 位是零一一零。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "特殊组里和这一集有关的是 PING，低 4 位是 0100。",
+      "spoken": "特殊组里和这一集有关的是 PING，低 4 位是零一零零。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "低位先发送。把反码拼回完整字节，是抓包工具的事。",
+      "spoken": "低位先发送。把反码拼回完整字节，是抓包工具的事。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "口播不背那一个合成出来的十六进制字节，避免和低 4 位搞混。",
+      "spoken": "口播不背那一个合成出来的十六进制字节，避免和低 4 位搞混。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "完整编码表在知识库正文和节目备注里，可以暂停去对。",
+      "spoken": "完整编码表在知识库正文和节目备注里，可以暂停去对。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "令牌包告诉总线：我要和谁、哪个端点、干什么。",
+      "spoken": "令牌包告诉总线：我要和谁、哪个端点、干什么。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "字段是 PID，然后 7 位地址，4 位端点号，再加 5 位 CRC。",
+      "spoken": "字段是 PID，然后 7 位地址，4 位端点号，再加 5 位 CRC。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "地址 0 仍然是枚举期间的默认地址。",
+      "spoken": "地址 0 仍然是枚举期间的默认地址。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "CRC5 只覆盖地址和端点，不覆盖 PID。",
+      "spoken": "CRC5 只覆盖地址和端点，不覆盖 PID。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "生成多项式是 x 的 5 次方，加上 x 的 2 次方，再加 1。",
+      "spoken": "生成多项式是 x 的 5 次方，加上 x 的 2 次方，再加 1。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "IN 表示主机要收。OUT 表示主机要发。",
+      "spoken": "IN 表示主机要收。OUT 表示主机要发。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SETUP 只发给端点 0，它是控制传输的第一拍。",
+      "spoken": "SETUP 只发给端点 0，它是控制传输的第一拍。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SOF 把地址字段换成 11 位帧号，用来报时，不搬应用数据。",
+      "spoken": "SOF 把地址字段换成 11 位帧号，用来报时，不搬应用数据。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数据包是 PID，然后载荷，然后 16 位 CRC，然后包结束。",
+      "spoken": "数据包是 PID，然后载荷，然后 16 位 CRC，然后包结束。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "载荷可以是 0 字节。空包是合法的，状态阶段会用到。",
+      "spoken": "载荷可以是 0 字节。空包是合法的，状态阶段会用到。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "载荷最长和速度有关，这句按规范第 8.4.4 节来念。",
+      "spoken": "载荷最长和速度有关，这句按规范第 8.4.4 节来念。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "低速最多 8 字节。全速最多 1023 字节。高速最多 1024 字节。",
+      "spoken": "低速最多 8 字节。全速最多 1023 字节。高速最多 1024 字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "不要记成三种速度都是 1024，低速更不是 1023。",
+      "spoken": "不要记成三种速度都是 1024，低速更不是 1023。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "CRC16 覆盖全部载荷。",
+      "spoken": "CRC16 覆盖全部载荷。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它的多项式是 x 的 16 次方，加 15 次方，加 2 次方，再加 1。",
+      "spoken": "它的多项式是 x 的 16 次方，加 15 次方，加 2 次方，再加 1。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "DATA0 和 DATA1 用来去重，不是两种“更可靠的数据”。",
+      "spoken": "DATA0 和 DATA1 用来去重，不是两种“更可靠的数据”。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "DATA2 和 MDATA 只在高速、高带宽的同步里，表示一微帧里的多包。",
+      "spoken": "DATA2 和 MDATA 只在高速、高带宽的同步里，表示一微帧里的多包。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "握手包只有同步域、PID 和包结束，没有地址，也没有 CRC。",
+      "spoken": "握手包只有同步域、PID 和包结束，没有地址，也没有 CRC。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "ACK 是收下了，校验通过。谁接收，谁来回 ACK。",
+      "spoken": "ACK 是收下了，校验通过。谁接收，谁来回 ACK。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NAK 是忙，或者暂时没有数据。它不是错误。",
+      "spoken": "NAK 是忙，或者暂时没有数据。它不是错误。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NAK 只由设备发出。主机不该用 NAK 去拒绝设备。",
+      "spoken": "NAK 只由设备发出。主机不该用 NAK 去拒绝设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "STALL 是端点停了，或者这个请求不合法，需要主机来处理。",
+      "spoken": "STALL 是端点停了，或者这个请求不合法，需要主机来处理。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "处理的办法，多半是清除挂起，或者发下一个 SETUP。",
+      "spoken": "处理的办法，多半是清除挂起，或者发下一个 SETUP。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NYET 的意思要整句听完。",
+      "spoken": "NYET 的意思要整句听完。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它说：这一包我收下了，但是下一包 OUT 之前，请先发 PING。",
+      "spoken": "它说：这一包我收下了，但是下一包 OUT 之前，请先发 PING。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NYET 出现在高速批量 OUT 的数据事务上，不是一种通用的“拒绝”。",
+      "spoken": "NYET 出现在高速批量 OUT 的数据事务上，不是一种通用的“拒绝”。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "IN 事务：主机先发 IN，带上地址和端点。",
+      "spoken": "IN 事务：主机先发 IN，带上地址和端点。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备有数据，就回一个数据包，主机再回 ACK。",
+      "spoken": "设备有数据，就回一个数据包，主机再回 ACK。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备暂时没有，就回 NAK。主机稍后重试，这不计入那种错误计数。",
+      "spoken": "设备暂时没有，就回 NAK。主机稍后重试，这不计入那种错误计数。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "OUT 事务方向相反。主机发 OUT，再发数据。",
+      "spoken": "OUT 事务方向相反。主机发 OUT，再发数据。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备收下就 ACK。设备忙，就 NAK，并且把这包丢掉。",
+      "spoken": "设备收下就 ACK。设备忙，就 NAK，并且把这包丢掉。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机稍后把同一包再发一次。",
+      "spoken": "主机稍后把同一包再发一次。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SETUP 事务是 SETUP，再加一个 DATA0。",
+      "spoken": "SETUP 事务是 SETUP，再加一个 DATA0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这包载荷固定 8 字节，然后设备 ACK。",
+      "spoken": "这包载荷固定 8 字节，然后设备 ACK。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这 8 字节就是下一门枚举课的 Setup 包。今天先记住它必须是 DATA0。",
+      "spoken": "这 8 字节就是下一门枚举课的 Setup 包。今天先记住它必须是 DATA0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备必须接受这个 SETUP。不能回 NAK，也不能回 STALL。",
+      "spoken": "设备必须接受这个 SETUP。不能回 NAK，也不能回 STALL。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "知识库正文在这里曾经打过一个问号。",
+      "spoken": "知识库正文在这里曾经打过一个问号。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "同一棵树里，视频旁白已经按 USB 2.0 第 8.4.6.4 节核对过。",
+      "spoken": "同一棵树里，视频旁白已经按 USB 2.0 第 8.4.6.4 节核对过。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那一节的意思是：功能不得用 STALL 或 NAK 来回答 SETUP 令牌。",
+      "spoken": "那一节的意思是：功能不得用 STALL 或 NAK 来回答 SETUP 令牌。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "后面的数据阶段或状态阶段，才可以用 STALL 拒绝一个不认识的请求。",
+      "spoken": "后面的数据阶段或状态阶段，才可以用 STALL 拒绝一个不认识的请求。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "不要把这两段混成“控制传输全程不能 STALL”。",
+      "spoken": "不要把这两段混成“控制传输全程不能 STALL”。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速批量 OUT 有一个优化，避免大包白跑。",
+      "spoken": "高速批量 OUT 有一个优化，避免大包白跑。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机可以先发 PING，问端点还有没有空间。",
+      "spoken": "主机可以先发 PING，问端点还有没有空间。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备有空间，回 ACK。主机这才发送真正的 OUT 和数据。",
+      "spoken": "设备有空间，回 ACK。主机这才发送真正的 OUT 和数据。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备仍然忙，回 NAK。主机继续问，先不要发大包。",
+      "spoken": "设备仍然忙，回 NAK。主机继续问，先不要发大包。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "PING 的回答就是这两种：ACK 或者 NAK。",
+      "spoken": "PING 的回答就是这两种：ACK 或者 NAK。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NYET 不是 PING 的回答。",
+      "spoken": "NYET 不是 PING 的回答。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NYET 是 OUT 数据事务上的握手：这包已经收下，下一包再先问。",
+      "spoken": "NYET 是 OUT 数据事务上的握手：这包已经收下，下一包再先问。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "出处是 USB 2.0 第 8.5.1 节，知识库在包格式和四种传输里都写了同一句。",
+      "spoken": "出处是 USB 2.0 第 8.5.1 节，知识库在包格式和四种传输里都写了同一句。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "抓包里如果 PING 后面跟着 NYET，先怀疑是不是看串了行，而不是先改设备。",
+      "spoken": "抓包里如果 PING 后面跟着 NYET，先怀疑是不是看串了行，而不是先改设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "全速和低速的帧是 1 毫秒，帧头是一个 SOF。",
+      "spoken": "全速和低速的帧是 1 毫秒，帧头是一个 SOF。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速把 1 毫秒拆成 8 个微帧，每个微帧 125 微秒，每个微帧也有 SOF。",
+      "spoken": "高速把 1 毫秒拆成 8 个微帧，每个微帧 125 微秒，每个微帧也有 SOF。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "周期性的传输先占这些格子，剩下的时间才给批量。",
+      "spoken": "周期性的传输先占这些格子，剩下的时间才给批量。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "批量没有保留份额，但是总线空的时候它会尽量吃。",
+      "spoken": "批量没有保留份额，但是总线空的时候它会尽量吃。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "每个端点的每个方向，各自记一个翻转位。",
+      "spoken": "每个端点的每个方向，各自记一个翻转位。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "成功收发一次，就在 DATA0 和 DATA1 之间换。",
+      "spoken": "成功收发一次，就在 DATA0 和 DATA1 之间换。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "正常的时候，双方一起换，下一包用另一个 PID。",
+      "spoken": "正常的时候，双方一起换，下一包用另一个 PID。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果 ACK 在线上坏了，发送方以为失败，就不翻转。",
+      "spoken": "如果 ACK 在线上坏了，发送方以为失败，就不翻转。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "接收方如果已经收下并翻转，会发现重发的 PID 和自己期望的不一样。",
+      "spoken": "接收方如果已经收下并翻转，会发现重发的 PID 和自己期望的不一样。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它把载荷丢掉，但是仍然回 ACK。",
+      "spoken": "它把载荷丢掉，但是仍然回 ACK。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这样发送方会前进，同一份数据不会交给上层两次。",
+      "spoken": "这样发送方会前进，同一份数据不会交给上层两次。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "控制传输不从“数据阶段的 DATA0”起步。",
+      "spoken": "控制传输不从“数据阶段的 DATA0”起步。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它的数据阶段以 DATA1 开始，状态阶段固定用 DATA1。",
+      "spoken": "它的数据阶段以 DATA1 开始，状态阶段固定用 DATA1。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "清除端点挂起的时候，翻转位回到 DATA0。",
+      "spoken": "清除端点挂起的时候，翻转位回到 DATA0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "驱动清完 STALL，却不和设备重新对齐，后面会一整串重传。",
+      "spoken": "驱动清完 STALL，却不和设备重新对齐，后面会一整串重传。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这个现象先记住。细节在错误处理那篇，今天不展开。",
+      "spoken": "这个现象先记住。细节在错误处理那篇，今天不展开。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "假设分析仪上先出现一行 SOF。那是帧的心跳，不是给你的键盘的。",
+      "spoken": "假设分析仪上先出现一行 SOF。那是帧的心跳，不是给你的键盘的。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "帧号在增加。全速大约每毫秒加一，高速则每个微帧都有。",
+      "spoken": "帧号在增加。全速大约每毫秒加一，高速则每个微帧都有。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下一行如果是 OUT，带地址和端点，主机正在把数据推向设备。",
+      "spoken": "下一行如果是 OUT，带地址和端点，主机正在把数据推向设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "紧跟着的应该是一个数据包，PID 是 DATA0 或 DATA1。",
+      "spoken": "紧跟着的应该是一个数据包，PID 是 DATA0 或 DATA1。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "再下一行是设备的握手。ACK、NAK、STALL，或者高速下的 NYET。",
+      "spoken": "再下一行是设备的握手。ACK、NAK、STALL，或者高速下的 NYET。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果握手是 NAK，数据没有被收下，主机稍后原样再来。",
+      "spoken": "如果握手是 NAK，数据没有被收下，主机稍后原样再来。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果是 ACK，双方的翻转位都应该往前走。",
+      "spoken": "如果是 ACK，双方的翻转位都应该往前走。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "再看一笔 IN。主机只发令牌，数据行应该来自设备。",
+      "spoken": "再看一笔 IN。主机只发令牌，数据行应该来自设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备回答 NAK，表示现在没有新报告。这不是故障。",
+      "spoken": "设备回答 NAK，表示现在没有新报告。这不是故障。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "鼠标不动的时候，你应该大量看到这种 NAK，而不是满屏错误。",
+      "spoken": "鼠标不动的时候，你应该大量看到这种 NAK，而不是满屏错误。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "再看地址 0 上的 SETUP。载荷 8 字节，PID 必须是 DATA0。",
+      "spoken": "再看地址 0 上的 SETUP。载荷 8 字节，PID 必须是 DATA0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这行后面若没有设备的 ACK，枚举会马上停住。",
+      "spoken": "这行后面若没有设备的 ACK，枚举会马上停住。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "不要在这一行上去找 NYET。SETUP 不走那套批量流控。",
+      "spoken": "不要在这一行上去找 NYET。SETUP 不走那套批量流控。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速批量 OUT 才看 NYET，而且 NYET 出现在数据事务的握手位置。",
+      "spoken": "高速批量 OUT 才看 NYET，而且 NYET 出现在数据事务的握手位置。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "若你在 PING 的下一行看见 ACK，表示可以发大包了。",
+      "spoken": "若你在 PING 的下一行看见 ACK，表示可以发大包了。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "若是 NAK，就继续问。不要把 NYET 填进这个位置。",
+      "spoken": "若是 NAK，就继续问。不要把 NYET 填进这个位置。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "分裂事务会在集线器后面多出开始和完成两段。",
+      "spoken": "分裂事务会在集线器后面多出开始和完成两段。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "知识库只在包格式的末尾点了名字。这一集的抓包故事先不讲它们。",
+      "spoken": "知识库只在包格式的末尾点了名字。这一集的抓包故事先不讲它们。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "看到不认识的 PID，先回到四组表里对低 4 位。",
+      "spoken": "看到不认识的 PID，先回到四组表里对低 4 位。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "对不上反码，就当这包没出现过。接收端也是这么做的。",
+      "spoken": "对不上反码，就当这包没出现过。接收端也是这么做的。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "包是一次发送，事务是一轮问答，传输是应用的一次逻辑数据。",
+      "spoken": "包是一次发送，事务是一轮问答，传输是应用的一次逻辑数据。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "PID 低 4 位是类型，高 4 位是反码。",
+      "spoken": "PID 低 4 位是类型，高 4 位是反码。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "低速载荷最多 8 字节，全速最多 1023，高速最多 1024。",
+      "spoken": "低速载荷最多 8 字节，全速最多 1023，高速最多 1024。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SETUP 必须被 ACK，不能 NAK，也不能 STALL。",
+      "spoken": "SETUP 必须被 ACK，不能 NAK，也不能 STALL。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "PING 的回答是 ACK 或 NAK。NYET 是 OUT 数据事务的握手。",
+      "spoken": "PING 的回答是 ACK 或 NAK。NYET 是 OUT 数据事务的握手。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "ACK 丢了就重发。接收方丢弃重复载荷，但仍然 ACK。",
+      "spoken": "ACK 丢了就重发。接收方丢弃重复载荷，但仍然 ACK。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "帧是 1 毫秒。高速还有 125 微秒的微帧。",
+      "spoken": "帧是 1 毫秒。高速还有 125 微秒的微帧。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下一集读设备的自我介绍，也就是描述符。",
+      "spoken": "下一集读设备的自我介绍，也就是描述符。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备描述符里，端点 0 的最大包在 USB 2.0 是字节数。",
+      "spoken": "设备描述符里，端点 0 的最大包在 USB 2.0 是字节数。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它不是一个指数。下一集解释为什么。",
+      "spoken": "它不是一个指数。下一集解释为什么。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "还有 wMaxPacketSize 的高位，它同时管高速的同步和中断。",
+      "spoken": "还有 w Max Packet Size 的高位，它同时管高速的同步和中断。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

@@ -45,6 +45,9 @@ const C = en ? {
   pathsMore: 'Learn: 7 paths, progress, and practice →',
   pages: 'pages',
   labsN: 'labs',
+  audio: 'Audio course',
+  audioMore: 'Open the album →',
+  audioSub: 'A six-episode spoken introduction in Chinese, with subtitles. The player on the English page keeps these controls in English. Voiceover files appear after synthesis; the script is already there.',
   videos: 'Code videos',
   videosMore: 'All',
   videosTail: 'episodes · full captions →',
@@ -89,6 +92,9 @@ const C = en ? {
   pathsMore: '学习中心：7 条路径 · 进度 · 练习 →',
   pages: '篇',
   labsN: '个实验',
+  audio: '音频课',
+  audioMore: '打开专辑 →',
+  audioSub: '六集口语课《USB 基础入门》，带字幕。配音还没合成时可以先读口播稿和规范核对表，页面上会标明「配音待生成」，不放静音文件。',
   videos: '代码视频讲解',
   videosMore: '全部',
   videosTail: '集 · 字幕全文 →',
@@ -217,6 +223,11 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
     ))}
   </section>
   )}
+
+  <section class="l-sec">
+    <div class="l-head"><h2>{C.audio}</h2><a href={u('/audio-courses/usb-beginner/')}>{C.audioMore}</a></div>
+    <p class="l-sub">{C.audioSub}</p>
+  </section>
 
   <section class="l-sec">
     <div class="l-head"><h2>{C.topics}</h2></div>

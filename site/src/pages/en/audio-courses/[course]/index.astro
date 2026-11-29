@@ -1,0 +1,10 @@
+---
+import Album from '../../../../components/audio-course/Album.astro';
+import catalog from '../../../../data/audio-courses/catalog.json';
+
+export function getStaticPaths() {
+  return catalog.courses.map((c) => ({ params: { course: c.id } }));
+}
+const { course } = Astro.params;
+---
+<Album courseId={course!} locale="en" />
