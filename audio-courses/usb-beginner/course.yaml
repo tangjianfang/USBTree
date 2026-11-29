@@ -27,7 +27,7 @@ voice:
   # 合成器改用 fallback，并写 synth-format.json。不换声音，不升付费 SKU，不改 Azure 资源。
   output_format: riff-48khz-16bit-mono-pcm
   fallback_format: riff-24khz-16bit-mono-pcm
-  format_status: preferred-not-yet-tried
+  format_status: riff-48khz-16bit-mono-pcm
   word_boundary: false
 gaps:
   lead_in: 0.40
