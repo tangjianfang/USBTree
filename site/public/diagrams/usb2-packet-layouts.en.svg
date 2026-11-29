@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 512" role="img" aria-labelledby="pktTitle pktDesc">
+  <title id="pktTitle">USB 2.0 packet field order</title>
+  <desc id="pktDesc">Token, data, and handshake packets. Field boxes are in on-wire order. Widths are not proportional to bit length. Data payload limits are low-speed 8 bytes, full-speed 1023 bytes, and high-speed 1024 bytes (USB 2.0 section 8.4.4).</desc>
+  <rect width="920" height="512" rx="12" fill="#f8fafc"/>
+  <text x="24" y="36" fill="#0f172a" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700">USB 2.0 packet field order</text>
+  <text x="24" y="58" fill="#475569" font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13">Left to right is on-wire order. Box width is not proportional to bit length.</text>
+
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="13">
+    <text x="24" y="112" fill="#334155" font-weight="700">Token</text>
+    <text x="24" y="130" fill="#64748b">token</text>
+    <g transform="translate(96,84)">
+      <rect width="78" height="56" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+      <text x="39" y="26" text-anchor="middle" fill="#374151" font-weight="700">SYNC</text>
+      <text x="39" y="44" text-anchor="middle" fill="#6b7280" font-size="11">FS 8 bit</text>
+      <rect x="86" width="92" height="56" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+      <text x="132" y="26" text-anchor="middle" fill="#1e3a8a" font-weight="700">PID</text>
+      <text x="132" y="44" text-anchor="middle" fill="#1e3a8a" font-size="11">8 bit</text>
+      <rect x="186" width="120" height="56" rx="6" fill="#f3e8ff" stroke="#9333ea"/>
+      <text x="246" y="26" text-anchor="middle" fill="#581c87" font-weight="700">ADDR</text>
+      <text x="246" y="44" text-anchor="middle" fill="#581c87" font-size="11">7 bit</text>
+      <rect x="314" width="100" height="56" rx="6" fill="#f3e8ff" stroke="#9333ea"/>
+      <text x="364" y="26" text-anchor="middle" fill="#581c87" font-weight="700">ENDP</text>
+      <text x="364" y="44" text-anchor="middle" fill="#581c87" font-size="11">4 bit</text>
+      <rect x="422" width="96" height="56" rx="6" fill="#cffafe" stroke="#0891b2"/>
+      <text x="470" y="26" text-anchor="middle" fill="#164e63" font-weight="700">CRC5</text>
+      <text x="470" y="44" text-anchor="middle" fill="#164e63" font-size="11">5 bit</text>
+      <rect x="526" width="78" height="56" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+      <text x="565" y="34" text-anchor="middle" fill="#374151" font-weight="700">EOP</text>
+    </g>
+
+    <text x="24" y="212" fill="#334155" font-weight="700">Data</text>
+    <text x="24" y="230" fill="#64748b">data</text>
+    <g transform="translate(96,184)">
+      <rect width="78" height="56" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+      <text x="39" y="34" text-anchor="middle" fill="#374151" font-weight="700">SYNC</text>
+      <rect x="86" width="92" height="56" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+      <text x="132" y="26" text-anchor="middle" fill="#1e3a8a" font-weight="700">PID</text>
+      <text x="132" y="44" text-anchor="middle" fill="#1e3a8a" font-size="11">DATA0/1</text>
+      <rect x="186" width="300" height="56" rx="6" fill="#f3e8ff" stroke="#9333ea"/>
+      <text x="336" y="24" text-anchor="middle" fill="#581c87" font-weight="700">PAYLOAD</text>
+      <text x="336" y="42" text-anchor="middle" fill="#581c87" font-size="11">LS ≤8 · FS ≤1023 · HS ≤1024</text>
+      <rect x="494" width="110" height="56" rx="6" fill="#cffafe" stroke="#0891b2"/>
+      <text x="549" y="26" text-anchor="middle" fill="#164e63" font-weight="700">CRC16</text>
+      <text x="549" y="44" text-anchor="middle" fill="#164e63" font-size="11">2 byte</text>
+      <rect x="612" width="78" height="56" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+      <text x="651" y="34" text-anchor="middle" fill="#374151" font-weight="700">EOP</text>
+    </g>
+
+    <text x="24" y="312" fill="#334155" font-weight="700">Handshake</text>
+    <text x="24" y="330" fill="#64748b">handshake</text>
+    <g transform="translate(96,284)">
+      <rect width="78" height="56" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+      <text x="39" y="34" text-anchor="middle" fill="#374151" font-weight="700">SYNC</text>
+      <rect x="86" width="140" height="56" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+      <text x="156" y="26" text-anchor="middle" fill="#1e3a8a" font-weight="700">PID</text>
+      <text x="156" y="44" text-anchor="middle" fill="#1e3a8a" font-size="11">ACK NAK STALL NYET</text>
+      <rect x="234" width="78" height="56" rx="6" fill="#f3f4f6" stroke="#6b7280"/>
+      <text x="273" y="34" text-anchor="middle" fill="#374151" font-weight="700">EOP</text>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12">
+    <rect x="24" y="380" width="14" height="14" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="44" y="392" fill="#334155">PID</text>
+    <rect x="90" y="380" width="14" height="14" rx="3" fill="#f3e8ff" stroke="#9333ea"/>
+    <text x="110" y="392" fill="#334155">Address / endpoint / payload</text>
+    <rect x="310" y="380" width="14" height="14" rx="3" fill="#cffafe" stroke="#0891b2"/>
+    <text x="330" y="392" fill="#334155">CRC</text>
+    <rect x="380" y="380" width="14" height="14" rx="3" fill="#f3f4f6" stroke="#6b7280"/>
+    <text x="400" y="392" fill="#334155">SYNC / EOP</text>
+    <text x="24" y="428" fill="#475569">SOF token has no ADDR or ENDP; those 11 bits hold the frame number. Handshake packets have no CRC; the 8-bit PID checks itself.</text>
+    <text x="24" y="450" fill="#475569">High-speed SYNC is 32 bits.</text>
+    <text x="24" y="476" fill="#475569">Data payload limit: low-speed 8 bytes, full-speed 1023 bytes, high-speed 1024 bytes (USB 2.0 §8.4.4).</text>
+  </g>
+</svg>

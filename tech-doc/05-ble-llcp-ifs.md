@@ -7,7 +7,7 @@
 BLE 连接建立后，两端链路层用 **LL Control PDU** 协商特性、版本、参数、加密与帧间隔。本文以 Core 7.0 Vol 6 Part B 为准。
 
 - LL Control PDU = 1 字节 `Opcode` + 可变长 `CtrData`（Vol 6 Part B §2.4.2）。
-- Core 7.0 定义 Opcode `0x00`~`0x4A`；`0xF0`~`0xFB` 留给规范开发用途（Table 2.22）。
+- Core 7.0 定义 Opcode `0x00`–`0x4A`；`0xF0`–`0xFB` 留给规范开发用途（Table 2.22）。
 - 收到不支持或保留的 Opcode，必须回 `LL_UNKNOWN_RSP`，`UnknownType` = 收到的 Opcode（§2.4.2）。
 - 每个过程受 **TPRT = 40 s** 超时约束；Connection Update 与 Channel Map Update 例外（§5.2）。
 - 帧间隔默认 **150 µs**；可用 Frame Space Update 过程按连接、按 PHY 调整，`T_IFS_150` 除外（§4.1.1）。
@@ -51,7 +51,7 @@ sequenceDiagram
 
 ## Operations
 
-下表选列常用 Opcode；完整 0x00~0x4A 见 Core 7.0 Table 2.22。
+下表选列常用 Opcode；完整 0x00–0x4A 见 Core 7.0 Table 2.22。
 
 | Operation | Direction | Request | Response | Errors | Since |
 |---|---|---|---|---|---|
@@ -93,9 +93,9 @@ sequenceDiagram
 | Core 4.2 | 增加数据长度扩展 `LL_LENGTH_REQ/RSP`（推断，原因同上） | No |
 | Core 5.0 | 增加 PHY 更新 `LL_PHY_*`（推断，原因同上） | No |
 | Core 6.0 | 已缓存的 6.0 表止于 0x3C，含 `LL_FRAME_SPACE_REQ/RSP` | No |
-| Core 7.0 | 2026-11 发布；表扩展到 0x4A（0x3D~0x4A 在 6.0 中没有） | No |
+| Core 7.0 | 2026-11 发布；表扩展到 0x4A（0x3D–0x4A 在 6.0 中没有） | No |
 
-0x3D~0x4A 可能在 6.1~6.3 之间分批引入；这几版原文未缓存，具体归属未确认。
+0x3D–0x4A 可能在 6.1–6.3 之间分批引入；这几版原文未缓存，具体归属未确认。
 
 ## Examples
 
@@ -113,5 +113,5 @@ LL_LENGTH_REQ -> (no response) ... TPRT reaches 40 s -> Standby, reason 0x22 LL 
 
 ## 待确认项
 
-- [ ] Core 4.0~5.x 与 6.1~6.3 原文未在本次下载范围内；“Since”列中 4.1/4.2/5.0 为推断，0x3D 以后各条的引入版本未确认。
+- [ ] Core 4.0–5.x 与 6.1–6.3 原文未在本次下载范围内；“Since”列中 4.1/4.2/5.0 为推断，0x3D 以后各条的引入版本未确认。
 - [ ] `TPRT_TIMEOUT` 是本文为结构化起的名字；规范描述为“procedure response timeout”。

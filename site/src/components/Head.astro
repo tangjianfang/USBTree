@@ -1,6 +1,8 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
+import LocalePersist from './LocalePersist.astro';
 const wide = (Astro.locals as any).starlightRoute?.entry?.data?.wide;
 ---
 <Default />
+<LocalePersist />
 {wide && <style is:global>html:root { --sl-content-width: 72rem; }</style>}

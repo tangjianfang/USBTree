@@ -37,6 +37,24 @@
 /learn/index.html
   Cache-Control: public, max-age=0, must-revalidate
   CDN-Cache-Control: max-age=0
+/en
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/en/
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/en/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/en/learn
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/en/learn/
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
+/en/learn/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: max-age=0
 /version.json
   Cache-Control: no-store
   CDN-Cache-Control: no-store

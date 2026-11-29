@@ -24,7 +24,7 @@ strings:
   page.cards: { zh: 记忆卡, en: Flashcards }
   page.me: { zh: 我的记录, en: My records }
   lang.switch: { zh: 界面语言, en: Interface language }
-  lang.note: { zh: 题目与文章为中文, en: Questions and articles are in Chinese }
+  lang.note: { zh: 题目与文章随页面语言, en: Questions and articles follow the page language }
   # 看板
   stat.mastery: { zh: 总掌握度, en: Overall mastery }
   stat.streak: { zh: 🔥 连续学习, en: 🔥 Day streak }
@@ -80,7 +80,7 @@ strings:
   # 路径树与状态
   pn.sub: { zh: "{l} 课 · {q} 题", en: "{l} lessons · {q} questions" }
   pn.cards: { zh: " · {c} 卡", en: " · {c} cards" }
-  pn.min: { zh: " · 约 {m} 分钟", en: " · ~{m} min" }
+  pn.min: { zh: " · 约 {m} 分钟", en: " · ≈{m} min" }
   pn.pre: { zh: "前置：", en: "Prereqs: " }
   pn.practice: { zh: "练本模块 {n} 题", en: "Practice {n} questions" }
   pn.cardsBtn: { zh: "记忆卡 {n}", en: "Flashcards {n}" }
@@ -102,7 +102,7 @@ strings:
   mod.formula: { zh: 掌握度 = 40% × 已读课比例 + 60% × 本模块题目与记忆卡得分（最近一次答对记 0.6，连对 2 次及以上记 1）。, en: "Mastery = 40% × lessons read + 60% × score on this module's questions and cards (last answer correct = 0.6, 2+ correct in a row = 1)." }
   mod.practice: { zh: "练本模块（{n} 题）", en: "Practice this module ({n})" }
   mod.lessons: { zh: "课程（{n} 篇）", en: "Lessons ({n})" }
-  mod.minutes: { zh: "约 {m} 分钟", en: "~{m} min" }
+  mod.minutes: { zh: "约 {m} 分钟", en: "≈{m} min" }
   mod.read: { zh: ✓ 已读, en: ✓ Read }
   mod.master: { zh: ★ 掌握, en: ★ Mastered }
   mod.prereqs: { zh: 前置模块, en: Prerequisites }

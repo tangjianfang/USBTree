@@ -56,8 +56,8 @@ sequenceDiagram
 | 0 | dCBWSignature | 0x43425355（小端读作 "USBC"） |
 | 4 | dCBWTag | 命令序号，CSW 原样带回——配对凭据 |
 | 8 | dCBWDataTransferLength | 数据阶段期望长度（0 = 无数据阶段） |
-| 12 | bmCBWFlags | bit7=方向（1=数据 IN，即设备→主机）；bit6~0 保留=0 |
-| 13 | bCBWLUN | bit3~0：目标逻辑单元号（多分区读卡器 >0） |
+| 12 | bmCBWFlags | bit7=方向（1=数据 IN，即设备→主机）；bit6–0 保留=0 |
+| 13 | bCBWLUN | bit3–0：目标逻辑单元号（多分区读卡器 >0） |
 | 14 | bCBWCBLength | bit4–0：命令块有效长度（1–16） |
 | 15 | CBWCB[16] | 命令块本身（SCSI CDB，大端字段） |
 
@@ -108,7 +108,7 @@ USB Attached SCSI Protocol (UASP) 用**流 (Stream)** 重写传输层，与 BOT 
 | 并发命令 | 一次一条（串行） | 多命令并发（Stream ID 区分，类 SCSI 队列深度） |
 | 状态通道 | 复用批量 IN (CSW) | 独立中断 IN 端点 |
 | 端点 | 批量 IN + OUT | 批量 IN + OUT + 中断 IN |
-| HS 实测 | 30~38 MB/s 封顶 | 40 MB/s+（SS 更显著） |
+| HS 实测 | 30–38 MB/s 封顶 | 40 MB/s+（SS 更显著） |
 | 接口签名 | 0x08/0x06/0x50 | 0x08/0x06/0x62 |
 
 BOT 的性能天花板来自"一条命令未完成不能发下一条"——UAS 解除了这个限制（NCQ 式排队）。注意 UAS 依赖 HS 批量端点的 **Streams 能力**（xHCI 原生支持，EHCI 时代无 UAS）。

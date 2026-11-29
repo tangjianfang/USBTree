@@ -100,7 +100,7 @@ IAD
 | 自适应 Adaptive | 主机数据流 | 设备锁**数据到达速率**恢复时钟 | 中 |
 | **异步 Asynchronous** | **设备**（本地晶振/DAC） | 设备自有高精度时钟，用**反馈端点**告诉主机"我真实消耗速率"，主机微调发送量 | **最佳**（USB 时钟域与音频时钟域隔离） |
 
-反馈端点机制：异步**播放**（主机→设备）设备的同步 OUT 端点旁挂一个同步 IN 端点，周期性上报采样频率比率（格式由**总线速度**决定而非 UAC 版本：全速 FS 为 3 字节 **10.14** 定点、单位"样本/1 ms 帧"；高速 HS 为 4 字节 **16.16** 定点、单位"样本/125 µs 微帧"，见 USB 2.0 §5.12.4.2），FS 下 48 kHz 为 48×2¹⁴ = **0x0C0000**，HS 下为 6×2¹⁶ = **0x00060000**（实测围绕该值 ±100 ppm 微调）。主机据此每毫秒增减 1~2 个采样帧——**这就是"异步 USB 解码器"宣传的协议基础**。
+反馈端点机制：异步**播放**（主机→设备）设备的同步 OUT 端点旁挂一个同步 IN 端点，周期性上报采样频率比率（格式由**总线速度**决定而非 UAC 版本：全速 FS 为 3 字节 **10.14** 定点、单位"样本/1 ms 帧"；高速 HS 为 4 字节 **16.16** 定点、单位"样本/125 µs 微帧"，见 USB 2.0 §5.12.4.2），FS 下 48 kHz 为 48×2¹⁴ = **0x0C0000**，HS 下为 6×2¹⁶ = **0x00060000**（实测围绕该值 ±100 ppm 微调）。主机据此每毫秒增减 1–2 个采样帧——**这就是"异步 USB 解码器"宣传的协议基础**。
 
 ### 5. 控制面：类请求的统一格式
 
@@ -226,7 +226,7 @@ UAC2 的两个根本变化：
 | | UAC 1.0 | UAC 2.0 |
 |---|---|---|
 | 读/写当前值 | GET_CUR=**0x81** / SET_CUR=0x01（evolve #37 按 Table A-9 勘误） | CUR：0x01(SET)/0x01(GET, bit7 区分? — 2.0 中请求码 CUR=0x01, RANGE=0x02，方向由 bmRequestType 区分) |
-| 范围查询 | GET_MIN/GET_MAX/GET_RES (0x84~0x86) | **RANGE (0x02)** 一次返回 [Min,Max,Res] 列表 |
+| 范围查询 | GET_MIN/GET_MAX/GET_RES (0x84–0x86) | **RANGE (0x02)** 一次返回 [Min,Max,Res] 列表 |
 | 采样率挂在哪 | 同步端点 (SAMPLING_FREQ_CONTROL) | **Clock Source 实体** (CS_SAM_FREQ_CONTROL=0x01) |
 | 寻址 | wValue/wIndex 简单 | wValue=(控制选择子<<8)\|通道号, wIndex=(实体ID<<8)\|接口——**一切控制都经实体 ID** |
 | 控制位图 | 8 位 | 16 位（支持更多控制类型） |
@@ -245,7 +245,7 @@ UAC2 的 GET_INFO 返回能力位（bit0=可读，bit1=可写），驱动先问�
 | 指标 | UAC1 (FS) | UAC2 (HS) |
 |---|---|---|
 | 典型上限 | 16bit/48kHz 立体声舒适 | 24bit/192kHz × 8 通道可行 |
-| 多设备同总线 | 2~3 个即挤占 | 数十个无压力 |
+| 多设备同总线 | 2–3 个即挤占 | 数十个无压力 |
 | DSD/DoP、专业多轨 | 不可行 | DAC 旗舰标配 |
 
 #### 1.5 驱动支持现状
@@ -327,7 +327,7 @@ UAC3 的动机：手机/平板 OTG 生态里 USB 音频的**待机功耗**。核
 | 0x02 | **VOLUME** | | 0x08 | DELAY |
 | 0x03 | BASS | | 0x09 | BASS_BOOST |
 | 0x04 | MID | | 0x0A | LOUDNESS |
-| 0x05 | TREBLE | | 0x0B+ | 保留（UAC1 无 0x0B~0x0D） |
+| 0x05 | TREBLE | | 0x0B+ | 保留（UAC1 无 0x0B–0x0D） |
 
 FU 描述符中每通道 1 字节位图：D0=MUTE 支持、D1=VOLUME、…（即 bmaControls 的第 n 位对应控制号 n）；通道 0 为主控（master），后接每逻辑通道各一字节（§3.5.5 / Table 4-7）。
 
@@ -361,7 +361,7 @@ FU 描述符中每通道 1 字节位图：D0=MUTE 支持、D1=VOLUME、…（即
 
 **外部终端（0x06xx，Table 2-6）**：0x0600 Undefined、0x0601 Analog connector、0x0602 Digital audio interface、0x0603 Line connector、0x0604 Legacy audio connector、0x0605 S/PDIF interface、0x0606 1394 DA stream、0x0607 1394 DV stream soundtrack。
 
-**内嵌功能终端（0x07xx，Table 2-7）**：0x0700 Undefined、0x0701 Level Calibration Noise Source (O)、0x0702 Equalization Noise (O)、0x0703 CD player (I)、0x0704~0x07xx Turntable、Tape、Tuner、Satellite 等内嵌源（Termt10 §2.7 余段）。
+**内嵌功能终端（0x07xx，Table 2-7）**：0x0700 Undefined、0x0701 Level Calibration Noise Source (O)、0x0702 Equalization Noise (O)、0x0703 CD player (I)、0x0704–0x07xx Turntable、Tape、Tuner、Satellite 等内嵌源（Termt10 §2.7 余段）。
 
 ### 5. UAC1 预置格式类型表（Frmts10 §A.1，wFormatTag）
 
@@ -436,7 +436,7 @@ FORMAT_TYPE 码（AS 格式描述符 bFormatType，Frmts10 §A.2）：0x00 未�
 
 **Selector（A.17.6）**：0x00 UNDEFINED、0x01 SU_SELECTOR、0x02 SU_LATENCY。
 
-**Feature Unit（A.17.7，0x00~0x10）**：
+**Feature Unit（A.17.7，0x00–0x10）**：
 
 | 控制号 | 名称 | | 控制号 | 名称 |
 |---|---|---|---|---|
@@ -450,14 +450,14 @@ FORMAT_TYPE 码（AS 格式描述符 bFormatType，Frmts10 §A.2）：0x00 未�
 | 0x07 | FU_AUTOMATIC_GAIN | | 0x10 | FU_LATENCY（只读） |
 | 0x08 | FU_DELAY | | — | — |
 
-**Effect Unit（A.17.8，按效果类型分表）**：参数 EQ (PE)：ENABLE 0x01、CENTERFREQ 0x02、QFACTOR 0x03、GAIN 0x04 (+UNDERFLOW/OVERFLOW/LATENCY 0x05~0x07)；混响 (RV)：TYPE 0x02、LEVEL 0x03、TIME 0x04、FEEDBACK 0x05、PREDELAY 0x06、DENSITY 0x07、HIFREQ_ROLLOFF 0x08 (0x09~0x0B 状态)；调制延迟 (MD)：BALANCE 0x02、RATE 0x03、DEPTH 0x04、TIME 0x05；动态范围压缩 (DR)：COMPRESSION_RATE 0x02、MAXAMPL 0x03、THRESHOLD 0x04、ATTACK 0x05、RELEASE 0x06。效果类型码见 A.11（PARAM_EQ_SECTION 0x01、REVERBERATION 0x02、MOD_DELAY 0x03、DYN_RANGE_COMP 0x04）。
+**Effect Unit（A.17.8，按效果类型分表）**：参数 EQ (PE)：ENABLE 0x01、CENTERFREQ 0x02、QFACTOR 0x03、GAIN 0x04 (+UNDERFLOW/OVERFLOW/LATENCY 0x05–0x07)；混响 (RV)：TYPE 0x02、LEVEL 0x03、TIME 0x04、FEEDBACK 0x05、PREDELAY 0x06、DENSITY 0x07、HIFREQ_ROLLOFF 0x08 (0x09–0x0B 状态)；调制延迟 (MD)：BALANCE 0x02、RATE 0x03、DEPTH 0x04、TIME 0x05；动态范围压缩 (DR)：COMPRESSION_RATE 0x02、MAXAMPL 0x03、THRESHOLD 0x04、ATTACK 0x05、RELEASE 0x06。效果类型码见 A.11（PARAM_EQ_SECTION 0x01、REVERBERATION 0x02、MOD_DELAY 0x03、DYN_RANGE_COMP 0x04）。
 
 **Processing Unit（A.17.9）**：Up/Down-mix (UD)、Dolby Prologic (DP)、Stereo Extender (ST) 三类，均 ENABLE/MODE_SELECT + 状态位（UNDERFLOW/OVERFLOW/LATENCY），值表见 A.17.9 原文。
 
 **Extension Unit（A.17.10）**：仅 0x00 UNDEFINED，其余厂商自定义。
 **AudioStreaming 接口（A.17.11）**：0x00 UNDEFINED、0x01 AS_VALID_ALT_CONTROL、0x02 AS_ACT_ALT_CONTROL（只读：当前 alternate setting）。
 
-### 9b. UAC2 其他类型码（A.11~A.13、A.15、A.16）
+### 9b. UAC2 其他类型码（A.11–A.13、A.15、A.16）
 
 **Effect Unit 效果类型 wEffectType（A.11）**：0x00 EFFECT_UNDEFINED、0x01 PARAM_EQ_SECTION_EFFECT、0x02 REVERBERATION_EFFECT、0x03 MOD_DELAY_EFFECT、0x04 DYN_RANGE_COMP_EFFECT（Effect Unit 描述符 wEffectType 字段决定用 A.17.8 的哪张选择子表）。
 

@@ -31,7 +31,7 @@ mindmap
     格式/帧描述符差异对比
 ```
 
-## 1. 类代码、子类与描述符子类型（UVC 1.5 附录 A.1~A.7）
+## 1. 类代码、子类与描述符子类型（UVC 1.5 附录 A.1–A.7）
 > 🔍 对抗抽查（evolve #20）：VS_PROBE_CONTROL=0x01、VS_COMMIT_CONTROL=0x02（Table A-16）与 UVC 1.5 原文比对一致。
 
 
@@ -82,7 +82,7 @@ mindmap
 - SET 只支持 CUR 属性；GET 可取 CUR/MIN/MAX/RES/LEN/INFO/DEF。
 - bmRequestType：控制接口 `0x21/0xA1`；VS 接口 `0x21/0xA1`；VS 数据端点 `0x22/0xA2`。
 
-**GET_INFO 能力位（Table 4-3）**：D0=支持 GET、D1=支持 SET（能力位）；D2=因自动模式禁用、D5=与 Commit 状态不兼容而禁用（状态位）；D3=Autoupdate 控件、D4=异步控件（能力位）；D6~D7 保留。支持 D2/D5 的设备必须具备状态中断能力（D3=1）。
+**GET_INFO 能力位（Table 4-3）**：D0=支持 GET、D1=支持 SET（能力位）；D2=因自动模式禁用、D5=与 Commit 状态不兼容而禁用（状态位）；D3=Autoupdate 控件、D4=异步控件（能力位）；D6–D7 保留。支持 D2/D5 的设备必须具备状态中断能力（D3=1）。
 
 ## 3. VC 接口控制选择子（A.9.1）
 
@@ -106,7 +106,7 @@ mindmap
 | CT_EXPOSURE_TIME_ABSOLUTE_CONTROL | 0x04 | 同上（单位 100 µs） |
 | CT_EXPOSURE_TIME_RELATIVE_CONTROL | 0x05 | 同上 |
 | CT_FOCUS_ABSOLUTE_CONTROL | 0x06 | 同上 |
-| CT_FOCUS_RELATIVE_CONTROL | 0x07 | 同上（+ GET_SPEED 类扩展，D0~D2 方向位） |
+| CT_FOCUS_RELATIVE_CONTROL | 0x07 | 同上（+ GET_SPEED 类扩展，D0–D2 方向位） |
 | CT_FOCUS_AUTO_CONTROL | 0x08 | 同上（0/1 开关） |
 | CT_IRIS_ABSOLUTE_CONTROL | 0x09 | 同上（f 数 ×100） |
 | CT_IRIS_RELATIVE_CONTROL | 0x0A | 同上 |
@@ -123,7 +123,7 @@ mindmap
 
 > 请求集"同上"为 §4.2.2.1 各控制通用框架：SET_CUR + GET_CUR/MIN/MAX/RES/DEF/INFO；个别控制有附加字段（如相对控制的 SPEED），以 §4.2.2.1 原文为准。
 
-## 5. Processing Unit 控制选择子全表（A.9.5，PU_* 0x00~0x13）
+## 5. Processing Unit 控制选择子全表（A.9.5，PU_* 0x00–0x13）
 
 | 选择子 | 值 | 选择子 | 值 |
 |---|---|---|---|
@@ -140,7 +140,7 @@ mindmap
 | PU_WHITE_BALANCE_TEMPERATURE_CONTROL | 0x0A | — | — |
 | PU_WHITE_BALANCE_TEMPERATURE_AUTO_CONTROL | 0x0B | — | — |
 
-请求框架同 §4：无符号量（亮度等）可带 MIN/MAX/RES/DEF；POWER_LINE_FREQUENCY 取 0=禁用/1=50Hz/2=60Hz；ANALOG_VIDEO_STANDARD 取 0~6（None/NTSC/PAL/SECAM/NTSC-M/PAL-M/PAL-N 组合，§4.2.2.2）。
+请求框架同 §4：无符号量（亮度等）可带 MIN/MAX/RES/DEF；POWER_LINE_FREQUENCY 取 0=禁用/1=50Hz/2=60Hz；ANALOG_VIDEO_STANDARD 取 0–6（None/NTSC/PAL/SECAM/NTSC-M/PAL-M/PAL-N 组合，§4.2.2.2）。
 
 ## 6. Encoding Unit 控制选择子全表（A.9.6，EU_*，H.264 编码器用）
 
@@ -152,7 +152,7 @@ mindmap
 | EU_VIDEO_RESOLUTION_CONTROL | 0x03 | EU_QUANTIZATION_PARAMS_CONTROL | 0x0A |
 | EU_MIN_FRAME_INTERVAL_CONTROL | 0x04 | EU_SYNC_REF_FRAME_CONTROL | 0x0B |
 | EU_SLICE_MODE_CONTROL | 0x05 | EU_LTR_BUFFER_CONTROL / EU_LTR_PICTURE_CONTROL / EU_LTR_VALIDATION_CONTROL | 0x0C / 0x0D / 0x0E |
-| EU_RATE_CONTROL_MODE_CONTROL | 0x06 | EU_LEVEL_IDC_LIMIT_CONTROL 0x0F、EU_SEI_PAYLOADTYPE_CONTROL 0x10、EU_QP_RANGE_CONTROL 0x11、EU_PRIORITY_CONTROL 0x12、EU_START_OR_STOP_LAYER_CONTROL 0x13、EU_ERROR_RESILIENCY_CONTROL 0x14 | 0x0F~0x14 |
+| EU_RATE_CONTROL_MODE_CONTROL | 0x06 | EU_LEVEL_IDC_LIMIT_CONTROL 0x0F、EU_SEI_PAYLOADTYPE_CONTROL 0x10、EU_QP_RANGE_CONTROL 0x11、EU_PRIORITY_CONTROL 0x12、EU_START_OR_STOP_LAYER_CONTROL 0x13、EU_ERROR_RESILIENCY_CONTROL 0x14 | 0x0F–0x14 |
 
 EU 控制多为编码器配置型（SET_CUR + GET_*）；`EU_SELECT_LAYER`/`EU_START_OR_STOP_LAYER` 是 SVC 分层流控键（§4.2.2.4）。
 
@@ -191,16 +191,16 @@ EU 控制多为编码器配置型（SET_CUR + GET_*）；`EU_SELECT_LAYER`/`EU_S
 
 | 偏移 | 字段 | 值 |
 |---|---|---|
-| 2 | bEvent | 0x00=Control Change；0x01~0xFF 保留 |
+| 2 | bEvent | 0x00=Control Change；0x01–0xFF 保留 |
 | 3 | bSelector | 触发中断的 Control Selector |
-| 4 | bAttribute | 0x00=值变更(GET_CUR)、0x01=信息变更(GET_INFO)、0x02=失败变更(错误码)、0x03=MIN 变更、0x04=MAX 变更、0x05~0xFF 保留 |
+| 4 | bAttribute | 0x00=值变更(GET_CUR)、0x01=信息变更(GET_INFO)、0x02=失败变更(错误码)、0x03=MIN 变更、0x04=MAX 变更、0x05–0xFF 保留 |
 | 5 | bValue[n] | 变更后的属性值（长度同该控制 GET 请求） |
 
 **Originator = VS 接口时（Table 2-3）：**
 
 | 偏移 | 字段 | 值 |
 |---|---|---|
-| 2 | bEvent | 0x00=Button Press（拍照硬按键）；0x01~0xFF=Stream Error |
+| 2 | bEvent | 0x00=Button Press（拍照硬按键）；0x01–0xFF=Stream Error |
 | 3 | bValue[n] | Button：n=1，0x00=释放 / 0x01=按下。Stream Error：n=1，bValue=bStreamErrorCode（见 §10） |
 
 要点：异步控件（Async）或 Autoupdate 控件完成 SET_CUR 后 ≤10 ms 内必须发 Control Change 中断；硬件快门按钮经 VS 中断上报（§2.4.2.3）。
@@ -240,7 +240,7 @@ EU 控制多为编码器配置型（SET_CUR + GET_*）；`EU_SELECT_LAYER`/`EU_S
 | 格式标识 | guidFormat（16B GUID，§11 表） | 无 GUID（隐含 JPEG）；描述符含 bmFlags（D0=FixedSizeSamples） | guidFormat（16B GUID，厂商/标准 FourCC 均可） | 无 GUID；bLength 固定 **52** |
 | 特有字段 | bBitsPerPixel；可选 VS_COLORFORMAT(0x0D) 声明色彩空间 | bmFlags、bDefaultFrameIndex | bBitsPerPixel、bDefaultFrameIndex | bMaxCodecConfigDelay、bmSupportedSliceModes、bmSupportedSyncFrameTypes、bScalingListFlag、bSkipPictureFlag、bSupportedMaxMBpersc、bmSupportedSliceSizes…（编码器能力声明） |
 | 公共字段 | bFormatIndex、bNumFrameDescriptors、bAspectRatioX/Y、bmInterlaceFlags、bCopyProtect、bVariableSize(H.264 无；Frame-Based 有) 同左 同左 | 同左 | 同左 | 同左（另含 bNumClockFreq/bClockFrequency 段与 bNumFrameDurationTypes 变长帧率表） |
-| 帧描述符 | VS_FRAME_*：dwFrameInterval 表（100ns），D0~D3 位型索引 | 同左 | 同左 | 同左 + simulcast 需独立 FORMAT_H264_SIMULCAST 组 |
+| 帧描述符 | VS_FRAME_*：dwFrameInterval 表（100ns），D0–D3 位型索引 | 同左 | 同左 | 同左 + simulcast 需独立 FORMAT_H264_SIMULCAST 组 |
 | 典型载荷头 | 12B 头：EoH/ERR/FID/IPSR/Presentation 位 + dwPresentationTime + dwSourceClock | 同 Uncompressed 头 + Q 位（Q=0 绝对/1 相对 JPEG 质量）+ bQuality | 同 Uncompressed 头 | 同 Frame-Based 头语义，SOF/EOF + PTS/SCR |
 | 白皮书章节 | Uncompressed 1.5 §3 | MJPEG 1.5 §3 | Frame-Based 1.5 §3 | H.264 1.5 §3 |
 

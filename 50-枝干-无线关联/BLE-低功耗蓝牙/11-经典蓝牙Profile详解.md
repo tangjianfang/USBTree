@@ -92,7 +92,7 @@ PDU 头：PDU ID（1）+ Transaction ID（2）+ Parameter Length（2）+ 参数�
 
 ## 三、RFCOMM：串口仿真
 
-RFCOMM 基于 ETSI TS 07.10（GSM 串口复用标准）裁剪，跑在 L2CAP PSM **0x0003** 上，向上提供多达 60 条虚拟串口（Server Channel 0~30，两个方向）。
+RFCOMM 基于 ETSI TS 07.10（GSM 串口复用标准）裁剪，跑在 L2CAP PSM **0x0003** 上，向上提供多达 60 条虚拟串口（Server Channel 0–30，两个方向）。
 
 ### 3.1 帧结构与 DLCI
 
@@ -100,7 +100,7 @@ RFCOMM 基于 ETSI TS 07.10（GSM 串口复用标准）裁剪，跑在 L2CAP PSM
 |---|---|
 | Address | EA(1) + CR(1) + **DLCI（6 bit）**；DLCI = 2 × ServerChannel + 方向位，标识一条数据链路连接（DLC, Data Link Connection） |
 | Control | UIH（0xEF，带校验不重传，数据帧主流）、SABM（建链请求 0x2F/0x3F）、UA（应答 0x63/0x73）、DISC |
-| Length | 1~2 字节，EA 位指示是否续字节 |
+| Length | 1–2 字节，EA 位指示是否续字节 |
 | Data | 有效载荷（受 MFS 限制） |
 | Credits | 信用流控（Credit-based Flow Control，RFCOMM 特有扩展）：每个 UIH 帧头带 1 字节信用数，收发互赠 |
 | FCS | 帧校验（UIH 仅覆盖 Address+Control） |
@@ -168,10 +168,10 @@ flowchart TB
 
 | 编码 | 地位 | 说明 |
 |---|---|---|
-| SBC | **必选** | 子带编码，44.1 kHz Joint Stereo 高质量档 ~328 kbps；bitpool 越大质量越高 |
+| SBC | **必选** | 子带编码，44.1 kHz Joint Stereo 高质量档 ≈328 kbps；bitpool 越大质量越高 |
 | MPEG-1,2 Audio / MPEG-2,4 AAC | SIG 可选 | AAC 常见于苹果生态 |
 | aptX / aptX HD / aptX Adaptive | 厂商扩展（高通，Vendor Specific + Company ID） | 低延迟与自适应码率（公开资料：Adaptive 数十至数百 kbps 动态） |
-| LDAC | 厂商扩展（索尼） | 三档 ~330/660/990 kbps，Hi-Res 认证路线 |
+| LDAC | 厂商扩展（索尼） | 三档 ≈330/660/990 kbps，Hi-Res 认证路线 |
 | LHDC | 厂商扩展（SAVITECH 等联盟） | 高码率低延迟路线 |
 
 协商规则：Source 汇总两边 GET_CAPABILITIES 的交集，选一个双方都支持的编码写进 SET_CONFIGURATION；厂商编码走 Vendor Specific A2DP Codec（媒体载荷格式由厂商定义）。音频流媒体包带简单 RTP 式头部（版本/序号/时间戳）。
@@ -189,14 +189,14 @@ AVRCP（Audio/Video Remote Control Profile）跑在 AVCTP（PSM **0x0017**）上
 | 1.4 | **浏览信道（Browsing，独立 L2CAP，PSM 0x001B）**、多播放器选择、**绝对音量（Absolute Volume）** |
 | 1.5/1.6 | 多播放器/浏览目录细节完善（UID Counter、Cover Art 引用等），1.6 为当前主流实现版本 |
 
-- **绝对音量**：手机侧 CT 发 `SetAbsoluteVolume`（0~127），耳机侧 TG 用 `VOLUME_CHANGED` 通知回推——解决"耳机旋钮与手机音量条各自为政"的经典痛点。
+- **绝对音量**：手机侧 CT 发 `SetAbsoluteVolume`（0–127），耳机侧 TG 用 `VOLUME_CHANGED` 通知回推——解决"耳机旋钮与手机音量条各自为政"的经典痛点。
 - **与 A2DP 协作**：暂停/播放经 AVRCP 翻译成 A2DP 的 SUSPEND/START；播放进度靠 AVRCP 通知驱动。二者角色配对：A2DP Source ↔ AVRCP Controller（CT），A2DP Sink ↔ AVRCP Target（TG）。
 
 ## 七、HFP：免提
 
-> 📎 规范原文已缓存（evolve #14）：[HFP-1.10.pdf](../../80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4~5 章）。
+> 📎 规范原文已缓存（evolve #14）：[HFP-1.10.pdf](../../80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4–5 章）。
 
-> 📎 规范原文已缓存（evolve #14）：[HFP-1.10.pdf](../../80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4~5 章）。
+> 📎 规范原文已缓存（evolve #14）：[HFP-1.10.pdf](../../80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4–5 章）。
 
 **常用 AT 命令速查**（evolve #23 自 HFP-1.10 原文提取，数值/行为均可溯源）：
 
@@ -206,17 +206,17 @@ AVRCP（Audio/Video Remote Control Profile）跑在 AVCTP（PSM **0x0017**）上
 | AT+BAC=<codec...> | HF→AG | 声明可用编解码（mSBC 等），触发 Codec Negotiation |
 | AT+CIND=? / AT+CIND? | HF→AG | 查询指示器定义/当前状态（call、callsetup、service…） |
 | AT+CMER | HF→AG | 订阅指示器变化上报 |
-| AT+CHLD=? / AT+CHLD=<n> | HF→AG | 三方呼叫能力查询与保持/挂断操作（n=0~4） |
+| AT+CHLD=? / AT+CHLD=<n> | HF→AG | 三方呼叫能力查询与保持/挂断操作（n=0–4） |
 | AT+BIEV=<ind>,<val> | HF→AG | HF Indicator 状态上报（电量 2、语音识别文本 4 等） |
 | AT+BVRA=<0/1> | 双向 | 语音识别开关（AG 侧唤起语音助手） |
 | AT+NREC=<0/1> | HF→AG | 回声消除/降噪开关 |
 | AT+CCLK? / AT+CNUM | HF→AG | 取网络时间 / 本机号码 |
-**eSCO 语音参数速查**（evolve #56 自 HFP-1.10 Tables 6.11~6.14 提取）：
+**eSCO 语音参数速查**（evolve #56 自 HFP-1.10 Tables 6.11–6.14 提取）：
 
 | 场景 | 分组 | 包类型 | Voice_Setting | Max_Latency | Retransmission_Effort |
 |---|---|---|---|---|---|
 | SCO/CVSD 基础 | — | HV1 | CVSD | 4 ms | 0x00/0xFF |
-| eSCO CVSD | S1~S4 | EV3 / 2-EV3 | CVSD | 7 / 7 / 10 / 12 ms | 0x01 / 0x01 / 0x01 / 0x02 |
+| eSCO CVSD | S1–S4 | EV3 / 2-EV3 | CVSD | 7 / 7 / 10 / 12 ms | 0x01 / 0x01 / 0x01 / 0x02 |
 | **mSBC 宽带语音（T1/T2 必选）** | T1 | EV3 | Transparent Data | 不重传语义 | — |
 | | T2 | 2-EV3 | Transparent Data | — | — |
 

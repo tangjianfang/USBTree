@@ -50,7 +50,7 @@ USB4 DROM
 
 | 偏移 | 内容 | 说明 |
 |---|---|---|
-| 0~8 | Reserved + 基本标识区 | 保留字段置 0 |
+| 0–8 | Reserved + 基本标识区 | 保留字段置 0 |
 | 9 | CRC32 | 覆盖 DROM 内容的完整性校验 |
 | 13 | Version（bcd） | DROM 格式版本 |
 | … | Length | DROM 总长（CM 据此界定读取范围） |

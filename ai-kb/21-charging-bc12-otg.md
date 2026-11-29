@@ -42,8 +42,8 @@ generated: 2026-11-29
 | 端口类型 | 全称 | 数据 | 额定电流（BC 1.2 Table 5-2） | 识别特征 |
 | --- | --- | --- | --- | --- |
 | SDP | Standard Downstream Port（标准下行口） | 有（传统 USB） | 500 mA（USB 2.0 配置后；3.0 口为 900 mA） | 行为等同普通 USB 口，需枚举 |
-| CDP | Charging Downstream Port（充电下行口） | 有 | ICDP 1.5~5.0 A | D+/D− **不短接**；未连接外设时若在 D+ 上检测到 VDAT_REF~VLGC 之间的电压，就在 D− 上输出 VDM_SRC（§1.4.4），据此与 DCP 区分 |
-| DCP | Dedicated Charging Port（专用充电口） | 无 | IDCP 0.5~5.0 A | **D+ 与 D− 短接**（RDCP_DAT 不超过 200 Ω，§1.4.7），墙上充电器典型形态 |
+| CDP | Charging Downstream Port（充电下行口） | 有 | ICDP 1.5–5.0 A | D+/D− **不短接**；未连接外设时若在 D+ 上检测到 VDAT_REF–VLGC 之间的电压，就在 D− 上输出 VDM_SRC（§1.4.4），据此与 DCP 区分 |
+| DCP | Dedicated Charging Port（专用充电口） | 无 | IDCP 0.5–5.0 A | **D+ 与 D− 短接**（RDCP_DAT 不超过 200 Ω，§1.4.7），墙上充电器典型形态 |
 
 设计动机：墙上充电器没有主机，若沿用 SDP 规则（必须枚举才能取 500 mA），手机永远只能慢充。DCP 用"D+/D− 短接"这一物理特征让设备**无需枚举**即可判定"可安全取 1.5 A"。
 
@@ -56,7 +56,7 @@ sequenceDiagram
     participant P as 外设/手机
     participant S as 端口（充电器或主机）
     P->>S: 1. 数据触点检测 DCD：D+ 上开 IDP_SRC，等 D+ 在 VLGC_LOW 保持 TDCD_DBNC
-    Note over P,S: 超时 TDCD_TIMEOUT 300~900 ms（Table 5-5，§3.2.3）；超时直接进入主检测
+    Note over P,S: 超时 TDCD_TIMEOUT 300–900 ms（Table 5-5，§3.2.3）；超时直接进入主检测
     P->>S: 2. 主检测 Primary：确认 D+/D− 是否短接
     alt D− 跟随（短接）
         P->>P: 判定 DCP（或 CDP 候选）→ 可取 IDEV_CHG ≤1.5 A（Table 5-2）
@@ -118,7 +118,7 @@ QC 走另一条路：**用 D+/D− 电平组合命令充电器改变输出电压
 
 #### 4.3 QC 3.0
 
-在 2.0 基础上改为**连续调压**：3.6 V~20 V、**200 mV 步进**，设备通过 INCREMENT/DECREMENT 电平脉冲逐级升降电压，可寻最优效率点。QC 3.0 兼容 2.0 档位。
+在 2.0 基础上改为**连续调压**：3.6 V–20 V、**200 mV 步进**，设备通过 INCREMENT/DECREMENT 电平脉冲逐级升降电压，可寻最优效率点。QC 3.0 兼容 2.0 档位。
 
 ### 五、其他专有快充（一句话档案）
 
@@ -136,11 +136,11 @@ QC 走另一条路：**用 D+/D− 电平组合命令充电器改变输出电压
 | --- | --- | --- | --- | --- |
 | BC 1.2 SDP | 枚举+总线规则 | 5 V 固定 | 2.5 W（500 mA） | 是 |
 | BC 1.2 CDP | D± 握手 | 5 V 固定 | ICDP 至少 1.5 A，上限 5.0 A（Table 5-2） | 是 |
-| BC 1.2 DCP | D± 短接特征 | 5 V 固定 | IDCP 0.5~5.0 A（Table 5-2） | 否 |
+| BC 1.2 DCP | D± 短接特征 | 5 V 固定 | IDCP 0.5–5.0 A（Table 5-2） | 否 |
 | Apple 分压 | D± 固定电平 | 5 V 固定 | 12 W（2.4 A） | 否 |
-| QC 2.0 | D± 电平命令 | 5/9/12 V（Class B 加 20 V） | 18~60 W（按档） | 否 |
-| QC 3.0 | D± 电平脉冲 | 3.6~20 V 连续，200 mV 步进 | 同上 | 否 |
-| AFC / FCP | D±（类 QC） | 9 V 档为主 | 15~18 W | 否 |
+| QC 2.0 | D± 电平命令 | 5/9/12 V（Class B 加 20 V） | 18–60 W（按档） | 否 |
+| QC 3.0 | D± 电平脉冲 | 3.6–20 V 连续，200 mV 步进 | 同上 | 否 |
+| AFC / FCP | D±（类 QC） | 9 V 档为主 | 15–18 W | 否 |
 | SCP | 专有信令+专用线 | 低压大电流直充 | 22.5 W 起步 | 否 |
 | USB PD 2.0/3.0 | CC（BMC） | Fixed + PPS 连续 | 100 W | 是（完整 USB 3.x） |
 | USB PD 3.1 | CC（BMC） | + EPR 28/36/48 V | 240 W | 是 |
@@ -235,9 +235,9 @@ flowchart LR
 
 | 阶段 | 动作 | 参数 |
 | --- | --- | --- |
-| ① 数据线脉冲 (Data Line Pulsing) | B 打开自己的数据线上拉：全速设备拉 **D+**，低速设备拉 **D-**，持续 **5~10 ms** | 脉宽区间为规范规定（一致性测试 E22 即测此区间） |
+| ① 数据线脉冲 (Data Line Pulsing) | B 打开自己的数据线上拉：全速设备拉 **D+**，低速设备拉 **D-**，持续 **5–10 ms** | 脉宽区间为规范规定（一致性测试 E22 即测此区间） |
 | ② VBUS 脉冲 (VBUS Pulsing) | B 用微弱电流源给 VBUS 充电，**至少充到约 2.1 V**（A 侧检测阈值，规范记作 VA_SRP_DET 一类参数），但不允许充到 VBUS 有效值以上（避免被误判为已有供电） | 弱充电，拉不动重负载 |
-| 前提 | B 发起前须确认会话确已结束：**VBUS 低于会话结束阈值**（约 0.8~2 V 区间的实现值）且数据线保持 SE0 一段时间（规范 b_se0_srp 条件） | 具体定时器名与取值见规范原文 |
+| 前提 | B 发起前须确认会话确已结束：**VBUS 低于会话结束阈值**（约 0.8–2 V 区间的实现值）且数据线保持 SE0 一段时间（规范 b_se0_srp 条件） | 具体定时器名与取值见规范原文 |
 | 核心定时器（evolve #26 自 OTG 2.0 v1.1a 定时表提取） | TA_AIDL_BDIS=200 ms（A-Idle→B-Detach，超时 A 可结束会话）；TA_BDIS_ACON≤100 ms（A 检出 SE0 后转主控）；TB_ASE0_BRST≥155 ms；TA_WAIT_BCON≥1.1 s；TA_BCON_SDB_WIN 典型 1.75 s | 取值单位 ms，出处 OTG 2.0 §5.3.1/§5.2.1 |
 | 失败处理 | A 无响应时 B 放弃，须**等 VBUS 完全放电**到会话结束阈值以下才能重试 | 防止残余电压导致 A 误判 |
 
@@ -247,7 +247,7 @@ sequenceDiagram
     participant A as A设备(默认主机/供电方)
     Note over A,B: 会话结束态: VBUS 已关闭放电, 数据线 SE0
     B->>B: 等待 VBUS 低于会话结束阈值 且 SE0 满足
-    B->>A: ① 数据线脉冲: D+ 上拉 5~10 ms (低速设备用 D-)
+    B->>A: ① 数据线脉冲: D+ 上拉 5–10 ms (低速设备用 D-)
     B->>A: ② VBUS 脉冲: 弱充电至 ≥ 约 2.1 V
     A->>A: 检测到任一脉冲, 决定接受会话
     A->>B: ③ 施加 VBUS (a_wait_vrise, 最低 8 mA 供电能力)
@@ -375,7 +375,7 @@ stateDiagram-v2
 | B 设备请求供电 | SRP 两段脉冲 | 插入检测 + PD Request | Type-C 下插入即被 Rp/Rd 检测，SRP 消亡 |
 | 主机角色让渡 | HNP（挂起+SE0+上拉移交） | PD **DR_Swap**（数据角色交换） | 都不需重新插拔 |
 | ——（OTG 无此能力） | — | PD **PR_Swap**（电源角色交换） | OTG 时代 VBUS 永远归 A；PD 才能换 |
-| A/B 双方协商偏好 | 应用层约定 | DRP 轮换 (tDRP，约 50~100 ms) + **Try.SRC/Try.SNK** | "谁说了算"的现代解法 |
+| A/B 双方协商偏好 | 应用层约定 | DRP 轮换 (tDRP，约 50–100 ms) + **Try.SRC/Try.SNK** | "谁说了算"的现代解法 |
 | 探测接入 | ADP / SRP | CC 线连接检测（Type-C 规范原生能力） | Type-C 恒有 CC 检测，问题天然简化 |
 
 OTG 的剩余价值：

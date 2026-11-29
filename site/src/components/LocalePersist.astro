@@ -1,0 +1,50 @@
+---
+// 语言偏好：URL 是当前语言。第一次打开按浏览器语言选择；之后记住上次的选择。
+// Starlight 的语言菜单是 <select>，在捕获阶段记下选项，避免和它自己的跳转打架。
+---
+<script is:inline>
+(function () {
+  var KEY = 'usbtree.lang';
+  var LEARN = 'usbtree.learn.lang';
+  function langOf(path) {
+    return path === '/en' || path.indexOf('/en/') === 0 ? 'en' : 'zh';
+  }
+  function bare(path) {
+    if (path === '/en' || path === '/en/') return '/';
+    return path.indexOf('/en/') === 0 ? path.slice(3) : path;
+  }
+  function to(target) {
+    var b = bare(location.pathname);
+    if (!b.startsWith('/')) b = '/' + b;
+    var next = target === 'en' ? (b === '/' ? '/en/' : '/en' + b) : b;
+    return next + location.search + location.hash;
+  }
+  function save(v) {
+    try { localStorage.setItem(KEY, v); localStorage.setItem(LEARN, v); } catch (e) {}
+  }
+  var current = langOf(location.pathname);
+  var saved = null;
+  try { saved = localStorage.getItem(KEY) || localStorage.getItem(LEARN); } catch (e) {}
+  if (saved !== 'en' && saved !== 'zh') {
+    var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+    var pref = nav.indexOf('en') === 0 ? 'en' : 'zh';
+    save(pref);
+    if (pref !== current) { location.replace(to(pref)); return; }
+  } else if (saved !== current) {
+    location.replace(to(saved));
+    return;
+  }
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest('starlight-lang-select')) return;
+    var value = String(t.value || '');
+    save(langOf(value));
+  }, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.lang-tg [data-lang]') : null;
+    if (!b) return;
+    var v = b.getAttribute('data-lang');
+    if (v === 'en' || v === 'zh') save(v);
+  }, true);
+})();
+</script>

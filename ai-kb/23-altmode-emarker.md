@@ -80,7 +80,7 @@ DisplayPort Alt Mode 是最普及的 Alt Mode。VESA 定义了多种 **Pin Assig
 | E | 4 通道（映射面向适配器） | 无 | Type-C→DP/HDMI 适配器（转传统 DP 排布） |
 | F | DP Alt Mode v2.0 新增 | 按规范 | 配合 DP 2.0 UHBR 高速率 |
 
-> 精确的 ML0~ML3 与 TX/RX 对、AUX/HPD 的逐引脚映射见 VESA《DP Alt Mode on USB Type-C》规范。工程上记住主线即可：**C/E = 4 通道纯显示；D = 2 通道显示 + USB 3.x 并行**。
+> 精确的 ML0–ML3 与 TX/RX 对、AUX/HPD 的逐引脚映射见 VESA《DP Alt Mode on USB Type-C》规范。工程上记住主线即可：**C/E = 4 通道纯显示；D = 2 通道显示 + USB 3.x 并行**。
 
 - **2 通道（D）能力**：DP 1.4 下约可支撑 4K@60（视压缩/DSC 而定）；若显示器带宽不足，检查是否落在 2 通道模式；
 - **MST (Multi-Stream Transport)**：DP Alt Mode 支持多流传输，可经显示器/坞站菊花链扩展多屏（各屏共享总带宽）；
@@ -132,7 +132,7 @@ Discover Identity 响应包含：厂商/型号、**电流档位（3 A 或 5 A）
 | 类型 | 结构 | 代价/限制 |
 | --- | --- | --- |
 | 被动线 (Passive) | 纯铜线对直连 | 高速档长度受限（40 Gbps 无源铜线一般 ≤0.8 m 量级，具体见规范/认证） |
-| 有源线 (Active) | 内置 Redriver/Retimer 芯片 | 可到 2~3 m，需 VCONN 供电 |
+| 有源线 (Active) | 内置 Redriver/Retimer 芯片 | 可到 2–3 m，需 VCONN 供电 |
 | 光纤线（光雷电线等） | 电-光转换 | 数十米，单向供电/方向性限制，多用于长距显示/部署场景 |
 
 > 有源与光纤线要注意**方向标记**：部分产品区分 Source 端/Sink 端（插反不工作或半速），插头上有标记；这也是它们与普通被动线在使用上最大的差别。

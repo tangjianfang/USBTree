@@ -65,10 +65,10 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 |---|---|---|
 | 01h | Read-Write Error Recovery Page | 读/写重试次数、ECC 修正阈值等恢复参数 |
 | 05h | Flexible Disk Page | 软盘几何：磁道数、转速、每扇区字节数、每道扇区数 |
-| 1Bh | Removable Block Access Capabilities | 可移除能力：Page Format(位4)、报告写保护 D0~D1 等；软盘设备应支持 |
+| 1Bh | Removable Block Access Capabilities | 可移除能力：Page Format(位4)、报告写保护 D0–D1 等；软盘设备应支持 |
 | 1Ch | Timer and Protect Page | 超时与软件写保护（SWPP 位） |
 
-介质类型代码（MODE 头 Medium Type，UFI §4.5.3 摘要）：软盘按 2DD/2HD/容量组合编码（如 00h~1Ch 段为 720K/1.44M 等）；U 盘固件一般填 00h。
+介质类型代码（MODE 头 Medium Type，UFI §4.5.3 摘要）：软盘按 2DD/2HD/容量组合编码（如 00h–1Ch 段为 720K/1.44M 等）；U 盘固件一般填 00h。
 
 ## 2. CDB 逐字段（UFI 12 字节 CDB，多字节大端）
 
@@ -78,12 +78,12 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 |---|---|---|
 | 0 | Operation Code (28h/2Ah) | — |
 | 1 | LUN(高3位) \| DPO(位4) \| FUA(位3) \| 保留 | DPO/FUA/RelAdr 在 UFI 中应置 0 |
-| 2~5 | Logical Block Address (MSB~LSB) | 起始 LBA，32 位大端 |
+| 2–5 | Logical Block Address (MSB–LSB) | 起始 LBA，32 位大端 |
 | 6 | 保留 | — |
-| 7~8 | Transfer Length (MSB,LSB) | 块数；0=不传输，不算错误 |
-| 9~11 | 保留 | — |
+| 7–8 | Transfer Length (MSB,LSB) | 块数；0=不传输，不算错误 |
+| 9–11 | 保留 | — |
 
-（READ(12)/WRITE(12)：字节 6~9 为 32 位 Transfer Length，字节 10~11 保留。）
+（READ(12)/WRITE(12)：字节 6–9 为 32 位 Transfer Length，字节 10–11 保留。）
 
 **INQUIRY 12h（UFI Table 7 / SPC）：**
 
@@ -92,7 +92,7 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | 0 | Operation Code (12h) | — |
 | 1 | LUN \| EVPD(位0) | EVPD=1 时 Byte2 为页码（0x80=序列号）；标准 INQUIRY 用 EVPD=0 |
 | 2 | Page Code | EVPD=0 时保留 |
-| 3~4 | Allocation Length | 主机通常请求 36h |
+| 3–4 | Allocation Length | 主机通常请求 36h |
 | 5 | Control | — |
 
 返回的标准数据 36B 布局见 [01-SCSI命令与UFI.md](01-SCSI命令与UFI.md)（外设类型 0x00 直连块 / 0x04 软盘 / RMB 位7=1 可移除）。
@@ -103,9 +103,9 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 |---|---|---|
 | 0 | Operation Code (03h) | — |
 | 1 | LUN \| 保留 | — |
-| 2~3 | 保留 | — |
+| 2–3 | 保留 | — |
 | 4 | Allocation Length | 通常 18 |
-| 5~11 | 保留 | — |
+| 5–11 | 保留 | — |
 
 规范要求：上一命令的 Sense 数据必须用本命令取回，否则会被下一条命令覆盖；REQUEST SENSE 本身不清 Sense，UNIT ATTENTION 类条件在取回后清除（UFI §4.11）。
 
@@ -116,7 +116,7 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | TEST UNIT READY 00h | 仅 Byte0=操作码，Byte1 高 3 位 LUN，其余保留；无数据阶段 |
 | PREVENT/ALLOW 1Eh | Byte4：00h 允许取走 / 01h 禁止 / 10h 保留 / 11h 持续禁止 |
 | START-STOP UNIT 1Bh | Byte1 位0 IMMED（UFI 忽略）；Byte7 位1 LoEj、位0 Start：Start=1 启用介质访问，LoEj=1 且 Start=0 弹出介质 |
-| READ CAPACITY 25h | Byte1 高 3 位 LUN；Byte8=RelAdr 应为 0。返回 8B：Bytes0~3=最后逻辑块地址（LBA，MSB 在前），Bytes4~7=块长度（字节） |
+| READ CAPACITY 25h | Byte1 高 3 位 LUN；Byte8=RelAdr 应为 0。返回 8B：Bytes0–3=最后逻辑块地址（LBA，MSB 在前），Bytes4–7=块长度（字节） |
 | VERIFY 2Fh | Byte1 含 BYTCHK（位2）：0=只校验介质（无数据），1=主机送出待比对数据 |
 
 **READ FORMAT CAPACITIES 23h（可移动介质特色，UFI §4.10）**：返回 Capacity List：头 4B（容量表长度）+ 当前介质容量描述符 8B（块数(3B)+描述符代码(1B：01h 未格式化/02h 已格式化/03h 无介质)+块长(3B)）+ N 个可格式化容量描述符（同 8B 结构）。
@@ -129,12 +129,12 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | 1 | 保留 | （分段服务为 71h 时表示延迟错误） |
 | 2 | Sense Key（低 4 位） | 见 §4 |
 | 3 | 保留 | — |
-| 4~7 | Information (MSB~LSB) | 通常为出错 LBA，Valid=1 时有效 |
+| 4–7 | Information (MSB–LSB) | 通常为出错 LBA，Valid=1 时有效 |
 | 8 | Additional Sense Length | 固定填 10h（后续还有 10 字节） |
-| 9~10 | 保留 | — |
+| 9–10 | 保留 | — |
 | 11 | ASC | 附加感知码（必填） |
 | 12 | ASCQ | 附加感知码限定符（必填） |
-| 13~17 | 保留 | — |
+| 13–17 | 保留 | — |
 
 ## 4. Sense Key 全表（UFI Table 50）
 
@@ -152,9 +152,9 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | 9h | Vendor Specific | 厂商自定义 |
 | Ah | 保留 | — |
 | Bh | ABORTED COMMAND | 命令被中止，重试可能恢复 |
-| Ch~Fh | 保留 | — |
+| Ch–Fh | 保留 | — |
 
-## 5. Sense Key / ASC / ASCQ 组合全表（UFI Tables 51~53，40 条）
+## 5. Sense Key / ASC / ASCQ 组合全表（UFI Tables 51–53，40 条）
 
 > 🔍 对抗抽查（evolve #16）：随机 5 组（02/3A00、06/2800、07/2700、2Bh SEEK、Sense Key 7）与缓存 UFI 原文 grep 比对一致。
 
@@ -178,7 +178,7 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | 03 | 12 | 00 | ID 字段地址标记未找到 | | 05 | 1A | 00 | 参数表长度错误 |
 | 03 | 13 | 00 | 数据字段地址标记未找到 | | 05 | 20 | 00 | **非法命令操作码** |
 | 03 | 14 | 00 | 未找到记录实体 | | 05 | 21 | 00 | **LBA 越界** |
-| 04 | 40 | NN | 部件 NN 诊断失败(80h~FFh) | | 05 | 24 | 00 | **CDB 字段非法** |
+| 04 | 40 | NN | 部件 NN 诊断失败(80h–FFh) | | 05 | 24 | 00 | **CDB 字段非法** |
 | 0B | 4E | 00 | 尝试重叠命令 | | — | — | — | 完整表见 SPC-3/SBC-2 |
 
 BOT 主机栈最常用组合的速记（与上文表格对应）：`02/3A00` 无介质、`02/0401` 变就绪、`05/2000` 非法命令、`05/2400` 非法 CDB 字段、`05/2100` LBA 越界、`06/2800` 介质变化、`06/2900` 上电复位、`07/2700` 写保护、`03/1100` 不可恢复读错。SBC 场景另有 `02/0402` LU 初始化中、`00/0000` 直接 GOOD 等通用值（完整 ASC/ASCQ 表在 SPC-3 附录，未缓存于此库）。
@@ -189,7 +189,7 @@ BOT 主机栈最常用组合的速记（与上文表格对应）：`02/3A00` 无
 
 ## 6. UASP 命令 IU 概貌（UASP-1.0 白皮书 + T10 [UAS]）
 
-管道模型（白皮书 §5.3，Figure 2~9）：**Command 管道**（Bulk-OUT，主机发 CIU）＋ **Status 管道**（Bulk-IN，设备回 RIU/SIU）＋ **Data-IN/OUT 管道**（Bulk，可配 Streams，SID 关联命令）。高速模式用 xHCI/EHCI 模拟 [USB3] Streams 协议子集。
+管道模型（白皮书 §5.3，Figure 2–9）：**Command 管道**（Bulk-OUT，主机发 CIU）＋ **Status 管道**（Bulk-IN，设备回 RIU/SIU）＋ **Data-IN/OUT 管道**（Bulk，可配 Streams，SID 关联命令）。高速模式用 xHCI/EHCI 模拟 [USB3] Streams 协议子集。
 
 | IU | 标识值 | 方向/管道 | 作用 |
 |---|---|---|---|
@@ -209,8 +209,8 @@ BOT 主机栈最常用组合的速记（与上文表格对应）：`02/3A00` 无
 |---|---|---|
 | 0 | IU ID（0x03） | 标识本 IU 类型 |
 | 1 | 保留 | — |
-| 2~3 | Tag (LE) | 回带 COMMAND IU 的命令 Tag |
-| 4~5 | Status Qualifier | 状态限定符 |
+| 2–3 | Tag (LE) | 回带 COMMAND IU 的命令 Tag |
+| 4–5 | Status Qualifier | 状态限定符 |
 | 6 | bStatus | SCSI 状态：00h GOOD、02h CHECK CONDITION、08h BUSY、28h TASK SET FULL（SAM 标准值） |
 | 7 | Sense Length | 后随 Sense 数据长度 |
 | 8~ | Sense Data | 18B 标准 Sense（§3 布局） |

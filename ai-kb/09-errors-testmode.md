@@ -78,7 +78,7 @@ generated: 2026-11-29
 
 ### 5. 超时与 Babble
 
-- **超时**：FS/LS 发送方在 816 位时间（约 0.68~8.2 ms 视速率）内未收到握手即判失败；HS 用更严的时序；主机收到 NAK 不算超时（NAK 是正常流控）；
+- **超时**：FS/LS 发送方在 816 位时间（约 0.68–8.2 ms 视速率）内未收到握手即判失败；HS 用更严的时序；主机收到 NAK 不算超时（NAK 是正常流控）；
 - **Babble**：包尾 EOP 之后总线仍有活动（设备发疯了）→ 集线器检测并**禁用该端口**——防止一个坏设备瘫痪整棵树；这是集线器"中继器"职责的一部分（[集线器](02-architecture-topology.md)）。
 
 ### 6. 同步传输的容错哲学
@@ -170,7 +170,7 @@ flowchart LR
 | bRequest | 0x03 | SET_FEATURE |
 | wValue | 0x0015 | 端口特性选择器 PORT_TEST = 21（区别于设备级 TEST_MODE=2） |
 | wIndex 低字节 | 端口号 | 1 起编的下行端口号 |
-| wIndex 高字节 | 测试选择器 | 与设备级同一套取值（01H~05H，含 Test_Force_Enable） |
+| wIndex 高字节 | 测试选择器 | 与设备级同一套取值（01H–05H，含 Test_Force_Enable） |
 
 两类入口的行为差异总结：设备上行口进入测试模式后"断电才退"；集线器下行口则是"复位集线器才退"，且 Test_Force_Enable 只对下行口有意义（它就是为测 Hub 断开检测阈值设计的）。
 
@@ -247,7 +247,7 @@ USB 3.x 没有 SET_FEATURE(TEST_MODE)——链路训练由 LTSSM（见 [04-USB3x
 
 - **入口**：Polling 阶段，设备收到测试仪/夹具发出的**合规入口 LFPS 图样**（一组频率/时长与正常 Polling 不同的突发序列）后，LTSSM 转入 Compliance 状态；
 - **行为**：链路持续发送合规测试图样（Compliance Pattern, CP），供测试仪做眼图、抖动、回损等测量；Gen2 下还涉及接收端均衡（CTLE 等）参数的训练与验证；
-- **Compliance Pattern 概览**：规范定义 CP0～CP16 一族图样，CP0 为加扰数据图样（Gen1 眼图/抖动基础图样），CP1 起覆盖回环 BER 与 Gen2 各专用场景（逐图样的编码与用途见规范原文）；
+- **Compliance Pattern 概览**：规范定义 CP0–CP16 一族图样，CP0 为加扰数据图样（Gen1 眼图/抖动基础图样），CP1 起覆盖回环 BER 与 Gen2 各专用场景（逐图样的编码与用途见规范原文）；
 - 与 2.0 的一致性设计：同样是"可控已知信号 + 测量判定"，只是入口从软件请求换成了 LFPS 握手。
 
 #### 6.2 Loopback 模式

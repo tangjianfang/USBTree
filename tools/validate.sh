@@ -7,6 +7,7 @@
 # 用法: bash tools/validate.sh   （退出码 0 = 全部通过）
 # ai-kb/ 与 tech-doc/ 是派生产物，不参与内容页检查与篇数统计（见 check_orphans.py、gen_stats.py）。
 # site/ 是静态站点工程（Astro Starlight，正文在构建时从仓库生成，含 node_modules），不参与任何检查。
+# i18n/en/ 是英文译文，相对链接按中文源文件的位置来写（prepare 再改写成站内地址），不按译文目录做文件存在性检查。
 # ai-kb/ 沿用原规则，不参与链接与围栏检查。tech-doc/ 的 Markdown 参与这两项；
 # 其 HTML 阅读版在第 1 项里检查站内链接（.html → .html）。
 set -uo pipefail
@@ -37,7 +38,7 @@ while IFS= read -r f; do
       esac
     fi
   done < <(grep -oE '\]\([^)#][^)]*\)' "$f" 2>/dev/null | sed -E 's/^\]\(//; s/\)$//')
-done < <(find . -name '*.md' -type f -not -path './ai-kb/*' -not -path './site/*')
+done < <(find . -name '*.md' -type f -not -path './ai-kb/*' -not -path './site/*' -not -path './i18n/*')
 # tech-doc HTML：跳过 http/锚点；相对链接必须存在，且不得指向 .md（阅读版链到 .html）。
 if [ -d ./tech-doc ]; then
   while IFS= read -r f; do

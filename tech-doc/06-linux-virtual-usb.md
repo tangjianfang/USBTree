@@ -74,7 +74,7 @@ sequenceDiagram
 | usbip_header_basic | `devid` | 4 字节 | 是 | 请求方为 `(busnum << 16) \| devnum`；服务端填 0 |
 | usbip_header_basic | `direction` | 4 字节 | 是 | 0 OUT，1 IN；只客户端使用，服务端填 0 |
 | usbip_header_basic | `ep` | 4 字节 | 是 | 端点号；服务端与 UNLINK 填 0 |
-| ConfigFS 路径 | `usb_gadget/g1`、`strings/0x409`、`configs/c.1/MaxPower`、`functions/ncm.usb0` | 目录与属性文件 | 是 | gadget_configfs 第 1~4 节 |
+| ConfigFS 路径 | `usb_gadget/g1`、`strings/0x409`、`configs/c.1/MaxPower`、`functions/ncm.usb0` | 目录与属性文件 | 是 | gadget_configfs 第 1–4 节 |
 | Raw Gadget | `USB_RAW_IOCTL_EPS_INFO` | ioctl | 否 | 收到 `USB_RAW_EVENT_CONNECT` 后查询 UDC 端点 |
 
 ## Errors

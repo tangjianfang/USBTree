@@ -6,7 +6,7 @@
 
 USB PD 在 Type-C 的 CC 线上交换消息，协商电压、电流与角色。本文取 usb.org 现行版 **PD R3.3 V1.0**（2026-10-16）。
 
-- 消息 = 16 位消息头 + 0~7 个 32 位数据对象；扩展消息另带扩展头（PD R3.3 Table 6.2、§6.5.1）。
+- 消息 = 16 位消息头 + 0–7 个 32 位数据对象；扩展消息另带扩展头（PD R3.3 Table 6.2、§6.5.1）。
 - 功率范围：SPR 最高 100 W；EPR 最高 240 W，EPR Mode 最高电压 48 V（PD R3.3 §2 术语表）。
 - 可靠传输：每条消息由对端回 `GoodCRC`，其 MessageID 与原消息一致（§6.3.1）。
 - R3.3 重组章节，目标是与上一版技术等价（R3.3 包内 Reorganization Guide）。
@@ -26,7 +26,7 @@ sequenceDiagram
     box rgba(255,237,213,0.45) Sink
         participant K as Sink Policy Engine
     end
-    S->>K: Source_Capabilities（1~7 个 PDO）
+    S->>K: Source_Capabilities（1–7 个 PDO）
     K->>S: Request（选定一个 PDO）
     alt 可满足
         S-->>K: ✅ Accept
@@ -57,7 +57,7 @@ sequenceDiagram
 | `Get_Source_Cap` (控制 00111b) | Sink → Source | — | `Source_Capabilities` | `Not_Supported` | PD 2.0 |
 | `Soft_Reset` (控制 01101b) | 双向 | — | `Accept` | `Hard_Reset` | PD 2.0 |
 | `Get_Revision` (控制 11000b) | 双向 | — | `Revision` (数据 01100b) | `Not_Supported` | PD 3.3 |
-| `Source_Capabilities` (数据 00001b) | Source → Sink | 1~7 个 PDO | `Request` | `Soft_Reset` | PD 2.0 |
+| `Source_Capabilities` (数据 00001b) | Source → Sink | 1–7 个 PDO | `Request` | `Soft_Reset` | PD 2.0 |
 | `Request` (数据 00010b) | Sink → Source | 1 个 RDO | `Accept` / `Reject` / `Wait` | `Soft_Reset` | PD 2.0 |
 | `EPR_Request` (数据 01001b) | Sink → Source | RDO + PDO 副本 | `Accept` / `Reject` | `Soft_Reset` | PD 3.1 |
 | `Vendor_Defined` (数据 01111b) | 双向 | VDM 头 + VDO | 依命令 | `Not_Supported` | PD 2.0 |
@@ -80,7 +80,7 @@ sequenceDiagram
 
 | Code | Meaning | Caller action |
 |---|---|---|
-| `Retry` | 发送后 tReceive（0.9~1.1 ms）内未收到 GoodCRC（Table 7.10） | 按协议层规则重发同一 MessageID |
+| `Retry` | 发送后 tReceive（0.9–1.1 ms）内未收到 GoodCRC（Table 7.10） | 按协议层规则重发同一 MessageID |
 | `Not_Supported` | 收到保留或不支持的消息类型（Table 6.4 / 6.5） | 放弃该请求，不要重发 |
 | `Soft_Reset` | 协议错误，复位协议层与 MessageID（§6.3.13） | 等 `Accept` 后重新协商 |
 | `Hard_Reset` | 软复位失败或电源异常；VBUS 回到 USB 默认（§7.1.3，术语表） | 重新附着并从 Source_Capabilities 开始 |

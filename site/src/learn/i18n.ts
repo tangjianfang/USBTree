@@ -1,18 +1,34 @@
-// 学习中心界面语言（中 / EN）。文案单一来源：site/data/learn/i18n.yaml → learn.json.i18n。
-// 只切换看板外壳（标题、路径名、按钮、统计标签）；题目与文章保持中文。偏好存 localStorage，默认中文。
+// 学习中心界面语言跟页面 URL：/en/learn 为英文，/learn 为中文。两套偏好键一起写，和全站开关一致。
 export const LANGS = ['zh', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 const KEY = 'usbtree.learn.lang';
+const SITE_KEY = 'usbtree.lang';
 let dict: Record<string, Record<string, string>> | null = null;
 const D = () => (dict ??= JSON.parse(document.getElementById('learn-data')?.textContent || '{}').i18n || {});
 
-export function lang(): Lang { try { const v = localStorage.getItem(KEY); return (LANGS as readonly string[]).includes(v!) ? (v as Lang) : 'zh'; } catch { return 'zh'; } }
+export function lang(): Lang {
+  const p = location.pathname;
+  if (p === '/en' || p.startsWith('/en/')) return 'en';
+  if (p.startsWith('/learn')) return 'zh';
+  try { const v = localStorage.getItem(KEY); return v === 'en' ? 'en' : 'zh'; } catch { return 'zh'; }
+}
 export function t(k: string, v?: Record<string, unknown>) {
   const e = D()[k]; let s = e ? e[lang()] ?? e.zh : k;
   for (const [a, b] of Object.entries(v || {})) s = s.split(`{${a}}`).join(typeof b === 'string' && b.startsWith('@') ? t(b.slice(1)) : String(b)); // @键 = 嵌套引用
   return s;
 }
-export function setLang(l: Lang) { try { localStorage.setItem(KEY, l); } catch {} apply(); window.dispatchEvent(new CustomEvent('learn:lang')); }
+function swap(l: Lang) {
+  const p = location.pathname;
+  const bare = p === '/en' || p === '/en/' ? '/' : p.startsWith('/en/') ? p.slice(3) : p;
+  const next = l === 'en' ? (bare === '/' ? '/en/' : '/en' + bare) : bare;
+  if (next !== p) location.assign(next + location.search + location.hash);
+}
+export function setLang(l: Lang) {
+  try { localStorage.setItem(KEY, l); localStorage.setItem(SITE_KEY, l); } catch {}
+  swap(l);
+  apply();
+  window.dispatchEvent(new CustomEvent('learn:lang'));
+}
 
 // 侧栏「学习中心」目录：按链接 / 中文原文找到对应键
 function sidebarKeys() {
@@ -41,8 +57,14 @@ export function apply(root: ParentNode = document) {
     const sb = document.querySelector('#starlight__sidebar nav.sidebar, nav.sidebar');
     if (sb) {
       const { byHref, byZh } = sidebarKeys();
-      sb.querySelectorAll<HTMLElement>('a[href^="/learn/"] > span, summary .group-label > span, summary span.large').forEach((sp) => {
-        if (!sp.dataset.i18n) { const a = sp.closest('a'); const k = a ? byHref[a.getAttribute('href')!] : byZh[sp.textContent!.trim()]; if (!k) return; sp.dataset.i18n = k; }
+      sb.querySelectorAll<HTMLElement>('a[href^="/learn/"] > span, a[href^="/en/learn/"] > span, summary .group-label > span, summary span.large').forEach((sp) => {
+        if (!sp.dataset.i18n) {
+          const a = sp.closest('a');
+          const href = a ? a.getAttribute('href')!.replace(/^\/en(?=\/)/, '') : '';
+          const k = a ? byHref[href] : byZh[sp.textContent!.trim()];
+          if (!k) return;
+          sp.dataset.i18n = k;
+        }
         sp.textContent = t(sp.dataset.i18n!);
       });
     }

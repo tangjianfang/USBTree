@@ -48,9 +48,9 @@ Boot 键盘（`bInterfaceSubClass=1, bInterfaceProtocol=1`）在 Boot 协议下�
 
 | 偏移 | 内容 | 说明 |
 |---|---|---|
-| 0 | 修饰键位图 | 8 位对应 Usage 0xE0~0xE7，见下表 |
+| 0 | 修饰键位图 | 8 位对应 Usage 0xE0–0xE7，见下表 |
 | 1 | 保留 | 恒 0（OEM 保留字节） |
-| 2~7 | 6 个键码 | 6KRO（6-Key Rollover）数组，0=无按键 |
+| 2–7 | 6 个键码 | 6KRO（6-Key Rollover）数组，0=无按键 |
 
 修饰键位图（值域 0/1，Usage 0xE0 起按位对应）：
 
@@ -83,19 +83,19 @@ Boot 协议报告**不含 Report ID 字节**，即使报告描述符中使用了
 
 | Usage ID | 键 | Usage ID | 键 |
 |---|---|---|---|
-| `0x04`~`0x1D` | a/A ~ z/Z | `0x28` | Return (Enter) |
-| `0x1E`~`0x26` | 1! ~ 9( | `0x29` | Escape |
+| `0x04`–`0x1D` | a/A–z/Z | `0x28` | Return (Enter) |
+| `0x1E`–`0x26` | 1! ≈ 9( | `0x29` | Escape |
 | `0x27` | 0) | `0x2A` | Backspace |
 | `0x2B` | Tab | `0x39` | Caps Lock |
 | `0x2C` | Spacebar | `0x53` | Keypad NumLock and Clear |
-| `0x2D`~`0x31` | -_=…\ | `0x56` | Keypad - |
-| `0x33`~`0x38` | ;'`,./ | `0x57` | Keypad + |
-| `0x3A`~`0x45` | F1 ~ F12 | `0x58` | Keypad Enter |
-| `0x46` | PrintScreen | `0x59`~`0x63` | Keypad 1~0 与 . |
+| `0x2D`–`0x31` | -_=…\ | `0x56` | Keypad - |
+| `0x33`–`0x38` | ;'`,./ | `0x57` | Keypad + |
+| `0x3A`–`0x45` | F1–F12 | `0x58` | Keypad Enter |
+| `0x46` | PrintScreen | `0x59`–`0x63` | Keypad 1–0 与 . |
 | `0x47` | Scroll Lock | `0x64` | Non-US Backslash |
 | `0x48` | Pause | `0x65` | Application (菜单键) |
-| `0x49`~`0x4E` | Insert/Home/PgUp/Del/End/PgDn | `0x68`~`0x73` | F13 ~ F24 |
-| `0x4F`~`0x52` | →←↓↑ | `0xE0`~`0xE7` | 修饰键 |
+| `0x49`–`0x4E` | Insert/Home/PgUp/Del/End/PgDn | `0x68`–`0x73` | F13–F24 |
+| `0x4F`–`0x52` | →←↓↑ | `0xE0`–`0xE7` | 修饰键 |
 
 注意两处易错：`0x53` 是**小键盘 NumLock**（不是 Keypad Period，小数点在 `0x63`）；F13 从 `0x68` 开始（`0x57/0x58` 是小键盘 +/Enter）。完整表以《HID Usage Tables》Keyboard/Keypad 页为准。
 
@@ -110,7 +110,7 @@ Boot 协议报告**不含 Report ID 字节**，即使报告描述符中使用了
 | Scroll Lock | `0x03` | `0x04` | bit2 |
 | Compose | `0x04` | `0x08` | bit3 |
 | Kana | `0x05` | `0x10` | bit4 |
-| （填充） | — | — | bit5~7 |
+| （填充） | — | — | bit5–7 |
 
 主机在 Caps Lock 状态变化时以 `SET_REPORT(Output)` 下发 1 字节（有中断 OUT 端点则走端点）；LED 状态是**绝对状态**而非翻转指令——设备不得自行取反。
 
@@ -202,9 +202,9 @@ Boot 鼠标（`bInterfaceSubClass=1, bInterfaceProtocol=2`）的 Input 报告固
 
 | 偏移 | 内容 | 值域 |
 |---|---|---|
-| 0 | 按钮位图：bit0=左键, bit1=右键, bit2=中键，bit3~7 填充 | 0/1 |
-| 1 | X 相对位移 | −127~127（计数） |
-| 2 | Y 相对位移 | −127~127 |
+| 0 | 按钮位图：bit0=左键, bit1=右键, bit2=中键，bit3–7 填充 | 0/1 |
+| 1 | X 相对位移 | −127–127（计数） |
+| 2 | Y 相对位移 | −127–127 |
 
 示例：按住左键向右移动 10、向上移动 4：
 
@@ -220,7 +220,7 @@ Boot 鼠标（`bInterfaceSubClass=1, bInterfaceProtocol=2`）的 Input 报告固
 
 | 扩展 | Usage | 典型描述 |
 |---|---|---|
-| 垂直滚轮 | GDX/Wheel `0x38` | Logical −127~127，8 位，Relative；一格=+1 |
+| 垂直滚轮 | GDX/Wheel `0x38` | Logical −127–127，8 位，Relative；一格=+1 |
 | 水平滚轮 | Consumer/AC Pan `0x238` | 同上 8 位，Relative（见 [07-消费控制与多媒体.md](12-hid-devices.md)） |
 | 高精度位移 | X/Y 仍 `0x30/0x31` | Report Size 16，±32767 计数，避免大 DPI 拆帧 |
 | 更多按键 | Button 页 `0x01..0x08` | 侧键×2 + DPI 切换键等 |
@@ -240,7 +240,7 @@ Input Item 的 **bit2（Absolute/Relative）** 决定主机处理方式：
 | 相对 | `Data,Var,Rel`（`81 06`） | 鼠标、轨迹球 | 增量累加到光标 |
 | 绝对 | `Data,Var,Abs`（`81 02`） | 绝对坐标鼠标/触摸板/数位板 | 值直接映射到屏幕坐标域 |
 
-绝对模式鼠标把整个 Logical Min~Max 映射到虚拟屏幕/板面：例如触摸板 `Logical Max` 对应板面最右缘，配合 Physical Min/Max(米制) 声明物理尺寸；主机将其折算到显示区域。Precision Touchpad 即绝对模式 + Digitizer 语义（见 [09-触摸屏触摸板与数字化仪.md](12-hid-devices.md)）。
+绝对模式鼠标把整个 Logical Min–Max 映射到虚拟屏幕/板面：例如触摸板 `Logical Max` 对应板面最右缘，配合 Physical Min/Max(米制) 声明物理尺寸；主机将其折算到显示区域。Precision Touchpad 即绝对模式 + Digitizer 语义（见 [09-触摸屏触摸板与数字化仪.md](12-hid-devices.md)）。
 
 ### 4. 双协议鼠标报告描述符（逐行注释）
 
@@ -297,7 +297,7 @@ C0       End Collection                   ; Physical
 C0       End Collection                   ; Application
 ```
 
-> 写法说明：AC Pan 的标准编码是 Consumer 页 Usage ID `0x238`。1 字节数据的 Local Usage 前缀（`09`）只能表达 0~255 的 ID，因此必须用 2 字节数据形式的 Local Usage（前缀 `0x0A`，数据小端 `38 02`）给出完整 16 位 ID。
+> 写法说明：AC Pan 的标准编码是 Consumer 页 Usage ID `0x238`。1 字节数据的 Local Usage 前缀（`09`）只能表达 0–255 的 ID，因此必须用 2 字节数据形式的 Local Usage（前缀 `0x0A`，数据小端 `38 02`）给出完整 16 位 ID。
 
 对应报告布局（6 字节）：`[0] 按钮位图 [1] X [2] Y [3] Wheel [4] AC Pan [5] bit0..1=侧键2、bit2..7=填充`。
 
@@ -430,7 +430,7 @@ C0           End Collection
 | 维度 | 位图 Variable | 数组 Array |
 |---|---|---|
 | 并发按键 | 任意多（每位独立） | 受报告字节数限制 |
-| 报告大小 | 键多时位图迅速变宽 | 键多时更紧凑（每键 1~2 字节） |
+| 报告大小 | 键多时位图迅速变宽 | 键多时更紧凑（每键 1–2 字节） |
 | 释放语义 | 全 0 报告 | 值移除 |
 | Usage 稀疏时 | 位图有大量空洞浪费位 | 按需填值，无浪费 |
 | 典型场景 | 固定媒体键区 | 数百个遥控键码 |
@@ -529,18 +529,18 @@ OS 对两者都走通用 HID 游戏设备路径（Windows 下产生游戏控制�
 
 | Usage | 名称 | 典型配置 |
 |---|---|---|
-| `0x30` X / `0x31` Y | 左摇杆 | Logical −127~127，8 位，Absolute |
+| `0x30` X / `0x31` Y | 左摇杆 | Logical −127–127，8 位，Absolute |
 | `0x33` Rx / `0x34` Ry | 右摇杆 | 同上 |
 | `0x32` Z | 单摇杆设备（或油门） | 同上 |
 | `0x35` Rz | 方向盘类旋转轴 | 同上 |
-| `0x36` Slider | 滑块/油门杆 | 0~255 或 −127~127 |
+| `0x36` Slider | 滑块/油门杆 | 0–255 或 −127–127 |
 | `0x37` Dial | 旋盘 | 同上 |
 
 摇杆中位物理回弹 → 描述符常加 `Preferred State(0)`（bit5=0）+ `No Null Position`；绝对值语义恒为 `Absolute`。
 
 #### 2.2 帽开关（Hat Switch）两种编码
 
-**方式一：4 位数值编码（主流）**——Usage `Hat Switch (0x39)`，4 位，Logical 0~7，Input 加 **Null State** 位（bit6），8~15 表示"居中/无方向"：
+**方式一：4 位数值编码（主流）**——Usage `Hat Switch (0x39)`，4 位，Logical 0–7，Input 加 **Null State** 位（bit6），8–15 表示"居中/无方向"：
 
 ```text
 09 39      Usage (Hat Switch)
@@ -559,9 +559,9 @@ OS 对两者都走通用 HID 游戏设备路径（Windows 下产生游戏控制�
 | 1 | 右上(NE) | 5 | 左下(SW) |
 | 2 | 右(E) | 6 | 左(W) |
 | 3 | 右下(SE) | 7 | 左上(NW) |
-| 8~15 | 中性（Null State，无方向） | | |
+| 8–15 | 中性（Null State，无方向） | | |
 
-**方式二：命名数组(Named Array)**——Logical 1~8，Usage Min/Max 逐一对应 Usage Tables 中"帽方向"命名 Usage，报告值即方向名；居中用 Logical 值域外的 0 表达。具体方向 Usage 的编号请查阅《HID Usage Tables》Generic Desktop 页。
+**方式二：命名数组(Named Array)**——Logical 1–8，Usage Min/Max 逐一对应 Usage Tables 中"帽方向"命名 Usage，报告值即方向名；居中用 Logical 值域外的 0 表达。具体方向 Usage 的编号请查阅《HID Usage Tables》Generic Desktop 页。
 
 ### 3. 按钮阵列
 
@@ -702,7 +702,7 @@ C0         End Collection                ; Application(Game Pad)
 
 ### 2. 绝对坐标报告
 
-触控字段恒为 `Input(Data,Var,Abs)`；坐标域用 Logical Min/Max 声明（如 0~4095），物理尺寸用 Physical Min/Max + Unit 声明，主机据此换算屏幕位置——与相对模式鼠标（[06-鼠标详解.md](12-hid-devices.md)）形成对照。
+触控字段恒为 `Input(Data,Var,Abs)`；坐标域用 Logical Min/Max 声明（如 0–4095），物理尺寸用 Physical Min/Max + Unit 声明，主机据此换算屏幕位置——与相对模式鼠标（[06-鼠标详解.md](12-hid-devices.md)）形成对照。
 
 笔/手指集合的典型结构：
 
@@ -793,7 +793,7 @@ stateDiagram-v2
 
 ### 5. 数位板压感
 
-数位笔集合 = `Stylus(0x20)` 内含 Tip Switch、Barrel Switch、Eraser、In Range、X/Y、**Tip Pressure（Digitizer 页 0x30）**。压感通常 10~16 位（如 0~8191），绝对值，Tip=1 时有效。压感分辨率与报告率（常见 133~266Hz 的 bInterval 折算）共同决定"压感曲线"的手感。进阶参数（倾斜、扭转等）的 Usage 编码请查阅《HID Usage Tables》。
+数位笔集合 = `Stylus(0x20)` 内含 Tip Switch、Barrel Switch、Eraser、In Range、X/Y、**Tip Pressure（Digitizer 页 0x30）**。压感通常 10–16 位（如 0–8191），绝对值，Tip=1 时有效。压感分辨率与报告率（常见 133–266Hz 的 bInterval 折算）共同决定"压感曲线"的手感。进阶参数（倾斜、扭转等）的 Usage 编码请查阅《HID Usage Tables》。
 
 ### 6. 触屏 PTP 触摸板与鼠标模拟的关系
 
@@ -902,7 +902,7 @@ sequenceDiagram
     participant D as I2C-HID 触摸板
     Note over D: ACPI _DSM 给出 HID 描述符地址
     H->>D: 读 HID 描述符
-    D-->>H: 寄存器映射 (0x20~0x24) + bcdVersion
+    D-->>H: 寄存器映射 (0x20–0x24) + bcdVersion
     H->>D: 命令: RESET
     D-->>H: 中断脚: 就绪
     H->>D: 读 0x0020 → 报告描述符
@@ -1162,7 +1162,7 @@ C0           End Collection
 | 6 | 使用 Report ID 0 | 主机解析拒绝/行为未定义 | ID 从 1 开始；0 仅在 wValue 中表示"全体报告" |
 | 7 | 部分报告带 ID、部分不带 | 主机分发失败 | 用 ID 则接口内所有报告（含 Output/Feature）都带 |
 | 8 | Global 状态跨 TLC 串味（忘重设 Usage Page/Logical） | 第二个 TLC 字段落错页/错值域 | 每个 TLC 开头显式重设全套 Global；或用 Push/Pop |
-| 9 | Array 的 Usage Min/Max 与 Logical 值域不覆盖 | 某些按键主机不认识 | Array 值域必须落在 Usage 区间内（如 0~0x65） |
+| 9 | Array 的 Usage Min/Max 与 Logical 值域不覆盖 | 某些按键主机不认识 | Array 值域必须落在 Usage 区间内（如 0–0x65） |
 | 10 | 报告长度超端点 wMaxPacketSize | 报告被截断或端点 STALL | 描述符定稿后核算最大报告字节数 |
 
 ### 5. 调试工具箱

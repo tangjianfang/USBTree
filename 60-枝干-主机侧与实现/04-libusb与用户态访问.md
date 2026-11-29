@@ -140,7 +140,7 @@ void submit_read(libusb_device_handle *h, libusb_context *ctx) {
 }
 ```
 
-吞吐经验：同时 submit 多个传输（常见 8~64 个）× 大缓冲，比单传输循环快一个数量级。
+吞吐经验：同时 submit 多个传输（常见 8–64 个）× 大缓冲，比单传输循环快一个数量级。
 
 ### 热插拔（hotplug）
 
@@ -238,7 +238,7 @@ Windows 侧等价物：UsbTreeView（见 [02-操作系统USB支持](02-操作系
 
 | 坑 | 现象 | 处置 |
 |---|---|---|
-| 超时设 0 | `*_transfer` 永久阻塞 | 明确给 1000~5000ms；异步用 transfer 自身超时 |
+| 超时设 0 | `*_transfer` 永久阻塞 | 明确给 1000–5000ms；异步用 transfer 自身超时 |
 | 接口不可 claim | `LIBUSB_ERROR_BUSY` | 内核驱动占用：auto-detach / `new_id` 换驱动 / 卸载模块 |
 | Linux usbfs 内存上限 | 大吞吐提交报 `LIBUSB_ERROR_NO_MEM` | 调大 `usbfs_memory_mb`（sysfs 或内核参数） |
 | Windows 驱动不匹配 | `LIBUSB_ERROR_NOT_SUPPORTED` | 用 Zadig 给该 VID/PID 安装 WinUSB/libusbK |

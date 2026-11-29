@@ -32,7 +32,7 @@ flowchart LR
 | 1 | 1 | IO Capability | 见 1.2 表 |
 | 2 | 1 | OOB data flag | 0x00 无 / 0x01 有（NFC 等，4.x；5.x 扩展） |
 | 3 | 1 | AuthReq | 见下 |
-| 4 | 1 | MaxEncKeySize | 7~16 字节 |
+| 4 | 1 | MaxEncKeySize | 7–16 字节 |
 | 5 | 1 | Initiator Key Distribution | 位图（加密后发起方想收的密钥） |
 | 6 | 1 | Responder Key Distribution | 位图（加密后响应方想收的密钥） |
 

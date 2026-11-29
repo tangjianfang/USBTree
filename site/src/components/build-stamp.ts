@@ -12,6 +12,8 @@ type Copy = {
 };
 
 function langOf(el: HTMLElement): Lang {
+  const page = el.dataset.locale;
+  if (page === 'en' || page === 'zh') return page;
   if (!el.closest('.learn')) return 'zh';
   try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'zh'; } catch { return 'zh'; }
 }

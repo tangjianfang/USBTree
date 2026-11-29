@@ -62,15 +62,15 @@ USB Power Delivery (PD) 是运行在 **CC 线**上的供电协商协议：Source
 
 ### 三、消息帧结构
 
-每条 PD 消息 = **16 位 Header** + 0~7 个 **32 位数据对象**。
+每条 PD 消息 = **16 位 Header** + 0–7 个 **32 位数据对象**。
 
 #### 3.1 Header 位段表
 
 | 位 | 字段 | 说明 |
 | --- | --- | --- |
 | 15 | Extended | 1 = 扩展消息（可跨多块，PD 3.0 分块传输） |
-| 14:12 | Number of Data Objects | 后续 32 位对象个数（0~7） |
-| 11:9 | Message ID | 消息序号（0~7 循环），配合 GoodCRC 去重/确认 |
+| 14:12 | Number of Data Objects | 后续 32 位对象个数（0–7） |
+| 11:9 | Message ID | 消息序号（0–7 循环），配合 GoodCRC 去重/确认 |
 | 8 | Port Power Role / Cable Plug | SOP 消息：电源角色（0=Sink,1=Source）；SOP'/SOP''：线缆插头端标识 |
 | 7:6 | Specification Revision | 00=Rev1, 01=Rev2（PD2.0）, 10=Rev3（PD3.0） |
 | 5 | Port Data Role | 0=UFP, 1=DFP |
@@ -99,9 +99,9 @@ Source_Capabilities 中的每个 32 位对象是一个 PDO (Power Data Object)�
 | Fixed Supply | 固定电压 + 最大电流 | 5 V 必为第 1 个；常用 9/15/20 V 档 |
 | Battery | 电压范围 + 最大功率 | 按功率请求，电池供电系统 |
 | Variable Supply（非电池） | Vmin/Vmax + 电流 | 电压可漂移的适配器 |
-| APDO: PPS (Augmented) | 3.3~21 V 内连续、**20 mV 步进**、电流 50 mA 步进、可随时再协商 | 直充/恒压恒流闭环，游戏手机快充主力 |
+| APDO: PPS (Augmented) | 3.3–21 V 内连续、**20 mV 步进**、电流 50 mA 步进、可随时再协商 | 直充/恒压恒流闭环，游戏手机快充主力 |
 | APDO: EPR | 28/36/48 V 固定档 | PD 3.1，需 5 A E-marker 线，进入 EPR 模式须专门流程 |
-| APDO: AVS | 连续可调电压（100 mV 步进量级） | SPR 档 15~20 V，EPR 档更高，档位细节见规范 |
+| APDO: AVS | 连续可调电压（100 mV 步进量级） | SPR 档 15–20 V，EPR 档更高，档位细节见规范 |
 
 #### 功率档位速查
 
@@ -125,7 +125,7 @@ Request 消息中的 32 位对象是 RDO (Request Data Object)，核心字段：
 | 23 | USB Comm Capable | 具备 USB 数据通信能力 |
 | 27 | GiveBack | 支持降档到最小工作电流（PD 3.0 起弱化为历史位） |
 | 26 | Capability Mismatch（能力不匹配位） | 1 = Source 无一档完全满足 Sink 需求，仅按最接近档位供电（evolve 勘误：曾误写为 B27，内核 `RDO_CAP_MISMATCH`=26） |
-| 31:28 | Object Position（对象位置） | 1~7：指向 Source_Capabilities 中被请求的那个 PDO（内核 `RDO_OBJ_POS_SHIFT`=28；evolve 勘误——曾误写为"EPR Mode"，进入 EPR 走 EPR_Mode Entry 消息序列，见 [08 篇](22-usb-pd.md)） |
+| 31:28 | Object Position（对象位置） | 1–7：指向 Source_Capabilities 中被请求的那个 PDO（内核 `RDO_OBJ_POS_SHIFT`=28；evolve 勘误——曾误写为"EPR Mode"，进入 EPR 走 EPR_Mode Entry 消息序列，见 [08 篇](22-usb-pd.md)） |
 
 **能力不匹配位**是诊断"能充但不满速"的关键证据；Object Position 指出请求的是第几个 PDO；**240 W 不是普通 Request 一步可达**——需先经 EPR Mode Entry 消息序列进入 EPR 模式（见 [08 篇](22-usb-pd.md)）。
 
@@ -217,7 +217,7 @@ flowchart TB
 | 项目 | 参数 |
 | --- | --- |
 | 传输媒介 | 连接方向一致的一根 **CC 线**（半双工，同一时刻只有一个发送方） |
-| 调制 | **BMC** (Biphase Mark Coding，双相标记编码)，速率约 **200~300 kbps**（标称 300 kbps） |
+| 调制 | **BMC** (Biphase Mark Coding，双相标记编码)，速率约 **200–300 kbps**（标称 300 kbps） |
 | 线路编码 | 数据部分经 **4b5b** 编码（每 4 位映射 5 位码字，编码表见规范原文；另有 Sync/RST/EOP 等 K 码），LSB 先发 |
 | 帧前导 | **Preamble**：64 位 0101 交替序列（不参与 4b5b），供接收方锁定时钟 |
 | 校验 | **CRC-32**（多项式与以太网同族 0x04C11DB7） |
@@ -247,16 +247,16 @@ MessageID 计数器、重传状态等均**按 SOP 类型独立维护**；E-marke
 可靠传输三件套：
 
 1. **GoodCRC 自动应答**：接收方对收到的每条消息立即回控制消息 GoodCRC（**回显相同 MessageID**），通常由 PHY/控制器硬件自动完成；
-2. **tReceive 超时**：接收方须在 **tReceive（约 0.9~1.1 ms）** 内收完整帧，否则整帧丢弃；发送方在此窗口内未等到 GoodCRC 即**重发**；
-3. **MessageID 去重重传**：每端口**每 SOP 类型、每方向**维护 3 位计数器 **nMessageIDCounter（0~7 循环）**，每条新消息自增；重发沿用同一 MessageID，重试上限 **nRetryCount**（规范默认值，见 PD Timers 表）；接收方收到重复 MessageID 丢弃但**仍回 GoodCRC**。Hard Reset、Cable Reset、BIST 消息**不**回 GoodCRC，重试计数另有 **nHardResetCount（=2）**。
+2. **tReceive 超时**：接收方须在 **tReceive（约 0.9–1.1 ms）** 内收完整帧，否则整帧丢弃；发送方在此窗口内未等到 GoodCRC 即**重发**；
+3. **MessageID 去重重传**：每端口**每 SOP 类型、每方向**维护 3 位计数器 **nMessageIDCounter（0–7 循环）**，每条新消息自增；重发沿用同一 MessageID，重试上限 **nRetryCount**（规范默认值，见 PD Timers 表）；接收方收到重复 MessageID 丢弃但**仍回 GoodCRC**。Hard Reset、Cable Reset、BIST 消息**不**回 GoodCRC，重试计数另有 **nHardResetCount（=2）**。
 
 ### 四、Header 16 位逐字段表
 
 | 位 | 字段 | 取值/说明 |
 | --- | --- | --- |
 | 15 | Extended | 1 = 扩展消息（结构化扩展头跟在 Header 后，见第八节） |
-| 14:12 | Number of Data Objects | 后续 32 位对象数 0~7（控制消息=0） |
-| 11:9 | MessageID | 0~7 循环，配 GoodCRC 确认/去重 |
+| 14:12 | Number of Data Objects | 后续 32 位对象数 0–7（控制消息=0） |
+| 11:9 | MessageID | 0–7 循环，配 GoodCRC 确认/去重 |
 | 8 | Port Power Role | SOP 消息：0=Sink，1=Source（SOP'/SOP'' 中含义见规范） |
 | 7:6 | Specification Revision | 00=Rev1.0，01=Rev2.0，10=Rev3.x（双方取共同版本） |
 | 5 | Port Data Role | 0=UFP，1=DFP（SOP'/SOP'' 消息中为线缆插头标识） |
@@ -302,7 +302,7 @@ MessageID 计数器、重传状态等均**按 SOP 类型独立维护**；E-marke
 | 0x06 | Alert | 3.0 | 异步事件告警（如外部电源插入等，见规范） |
 | 0x07 | Get_Country_Info | 3.0 | 索要国家/地区相关信息 |
 | 0x08 | Enter_USB | 3.0 | 请求进入指定 USB 版本/速率的数据模式（USB4 协商入口之一） |
-| 0x09~0x0D | （EPR 模式专用消息，见第十一节；编号以规范为准） | 3.1 | EPR_Request / EPR_Mode 等 |
+| 0x09–0x0D | （EPR 模式专用消息，见第十一节；编号以规范为准） | 3.1 | EPR_Request / EPR_Mode 等 |
 | 0x0E | 保留 | — | — |
 | 0x0F | **Vendor_Defined (VDM)** | 1.0 | 厂商扩展：Alt Mode、Discover Identity、线缆查询等（见第十三节） |
 
@@ -328,11 +328,11 @@ stateDiagram-v2
     state "Source PE(简化)" as src {
         [*] --> SRC_Disabled
         SRC_Disabled --> SRC_WaitCap: CC 检测到 Sink(Attached.SRC)
-        SRC_WaitCap --> SRC_SentCap: tTypeCSendSourceCap(100~200ms) 到时
+        SRC_WaitCap --> SRC_SentCap: tTypeCSendSourceCap(100–200ms) 到时
         SRC_SentCap --> SRC_WaitRequest: Source_Cap 已发
         SRC_WaitRequest --> SRC_SentCap: 超时未收到 Request(nCapsCount=50 次内重发)
         SRC_WaitRequest --> SRC_Accept: 收到 Request
-        SRC_Accept --> SRC_PSRDY: 调整电源(tPSTransition 450~550ms)
+        SRC_Accept --> SRC_PSRDY: 调整电源(tPSTransition 450–550ms)
         SRC_PSRDY --> SRC_Ready: Explicit Contract 成立
         SRC_Ready --> SRC_Accept: 新 Request 重协商
         SRC_Ready --> SRC_Disabled: 断开/Hard Reset
@@ -344,7 +344,7 @@ stateDiagram-v2
     state "Sink PE(简化)" as snk {
         [*] --> SNK_WaitCap: 等 Source_Cap
         SNK_WaitCap --> SNK_Evaluate: 收到 Source_Cap
-        SNK_Evaluate --> SNK_SendRequest: 选最优 PDO(tSenderResponse 27~50ms 内)
+        SNK_Evaluate --> SNK_SendRequest: 选最优 PDO(tSenderResponse 27–50ms 内)
         SNK_SendRequest --> SNK_WaitPSRDY: 收到 Accept
         SNK_WaitPSRDY --> SNK_Ready: 收到 PS_RDY
         SNK_WaitPSRDY --> SNK_WaitCap: Reject/Wait 超时/复位
@@ -435,7 +435,7 @@ VDM 首个 32 位对象为 **VDM Header**（结构化 SVDM）：
 | 15 | VDM Type | 0=结构化 SVDM，1=非结构化 UVDM |
 | 14:13 | SVDM Version | 结构化版本（PD 3.0 用 10=2.0） |
 | 12:11 | VDO Version | VDO 版本 |
-| 10:8 | Object Position | 模式索引 1~7 |
+| 10:8 | Object Position | 模式索引 1–7 |
 | 7 | 保留 | — |
 | 6 | ACK | 1=应答 |
 | 5 | IRQ | 1=有后续消息 |
@@ -462,19 +462,19 @@ PD 3.0 引入 **Security_Request / Security_Response** 扩展消息对，配合 
 
 | 定时器/计数器 | 取值 | 用途 |
 | --- | --- | --- |
-| tReceive | 0.9~1.1 ms | 收帧/GoodCRC 等待窗口 |
-| tSenderResponse | 27~50 ms | 收到请求类消息后的应答时限（PD R3.3 Table 7.10；旧版 24~30 ms 已勘误） |
-| tTypeCSendSourceCap | 100~200 ms | Source 重发 Source_Cap 间隔 |
+| tReceive | 0.9–1.1 ms | 收帧/GoodCRC 等待窗口 |
+| tSenderResponse | 27–50 ms | 收到请求类消息后的应答时限（PD R3.3 Table 7.10；旧版 24–30 ms 已勘误） |
+| tTypeCSendSourceCap | 100–200 ms | Source 重发 Source_Cap 间隔 |
 | nCapsCount | 50 | Source_Cap 最大重发次数 |
-| tNoResponseTimer | 4.5~5.5 s | 无应答总超时（之后回退/报错） |
-| tPSTransition | 450~550 ms | 电源状态切换窗口 |
-| tSrcRecover | 660~1000 ms | Source 恢复时间窗 |
+| tNoResponseTimer | 4.5–5.5 s | 无应答总超时（之后回退/报错） |
+| tPSTransition | 450–550 ms | 电源状态切换窗口 |
+| tSrcRecover | 660–1000 ms | Source 恢复时间窗 |
 | nHardResetCount | 2 | Hard Reset 重试上限 |
-| tFirstSourceCap | 约 100~250 ms（见规范） | attach 后首包 Source_Cap 窗口 |
+| tFirstSourceCap | 约 100–250 ms（见规范） | attach 后首包 Source_Cap 窗口 |
 
 PE 实现要点：
 
-1. MessageID 计数器**每 SOP 类型、每方向**独立 0~7 循环；重复 ID 丢包仍回 GoodCRC；
+1. MessageID 计数器**每 SOP 类型、每方向**独立 0–7 循环；重复 ID 丢包仍回 GoodCRC；
 2. 收到 Request 时校验 RDO 对象位置、电流是否超 PDO 上限，违规回 Reject（3.0+ 可回 Not_Supported）；
 3. 状态机必须处理 Wait（对方稍等）与超时重试的边界；Hard Reset 后从 vSafe0V 重新走协商；
 4. SOP' 查询线缆能力在 EPR/高电流场景是前置步骤，勿遗漏；
@@ -495,11 +495,11 @@ PE 实现要点：
 flowchart LR
     H["Header bit15=0<br/>普通消息"] --> N{"Number of<br/>Data Objects"}
     H -->|bit15=1| E["扩展消息<br/>+2字节扩展头"]
-    N -->|"=0"| C["控制消息<br/>类型 0x00~0x18"]
-    N -->|">0"| D["数据消息<br/>类型 0x00~0x0F<br/>载荷 1~7 个 32 位对象"]
+    N -->|"=0"| C["控制消息<br/>类型 0x00–0x18"]
+    N -->|">0"| D["数据消息<br/>类型 0x00–0x0F<br/>载荷 1–7 个 32 位对象"]
     D -->|type=3| B["BIST (BDO)"]
     D -->|type=15| V["Vendor_Defined (VDM)"]
-    E --> X["扩展消息类型 0x01~0x0F<br/>数据 2~260 字节"]
+    E --> X["扩展消息类型 0x01–0x0F<br/>数据 2–260 字节"]
 ```
 
 ### 二、控制消息类型全表（Header 中 NDO=0，类型编号 4:0 位）
@@ -522,7 +522,7 @@ flowchart LR
 | 0x0B | PD_CTRL_VCONN_SWAP | VCONN_Swap | 2.0 | VCONN 供电方交换 |
 | 0x0C | PD_CTRL_WAIT | Wait | 1.0 | "稍等"，发起方可超时重试 |
 | 0x0D | PD_CTRL_SOFT_RESET | Soft_Reset | 1.0 | 复位协议层（MessageID/定时器） |
-| 0x0E~0x0F | — | Reserved | — | 保留 |
+| 0x0E–0x0F | — | Reserved | — | 保留 |
 | 0x10 | PD_CTRL_NOT_SUPP | Not_Supported | 3.0 | 对不支持消息的规范应答 |
 | 0x11 | PD_CTRL_GET_SOURCE_CAP_EXT | Get_Source_Cap_Extended | 3.0 | 触发 Source_Cap_Extended 应答 |
 | 0x12 | PD_CTRL_GET_STATUS | Get_Status | 3.0 | 触发 Status 应答 |
@@ -532,7 +532,7 @@ flowchart LR
 | 0x16 | PD_CTRL_GET_SINK_CAP_EXT | Get_Sink_Cap_Extended | 3.x | 触发 Sink_Cap_Extended 应答 |
 | 0x17 | — | Reserved | — | 内核 pd.h 标注保留 |
 | 0x18 | PD_CTRL_GET_REVISION | Get_Revision | 3.x | 索要 Revision（触发数据消息 Revision） |
-| 0x19~0x1F | — | Reserved | — | 保留 |
+| 0x19–0x1F | — | Reserved | — | 保留 |
 
 ### 三、数据消息类型全表（NDO≥1，类型编号 4:0 位）
 
@@ -546,16 +546,16 @@ flowchart LR
 | 0x03 | PD_DATA_BIST | BIST | 1×BDO | 一致性测试入口（见第十节） |
 | 0x04 | PD_DATA_SINK_CAP | Sink_Capabilities | ≤7×PDO | Sink 能力上报 |
 | 0x05 | PD_DATA_BATT_STATUS | Battery_Status | 1×BSDO | 电池状态（见第三节末） |
-| 0x06 | PD_DATA_ALERT | Alert | 1~2 对象 | 异步事件告警（位定义见 PD 规范） |
+| 0x06 | PD_DATA_ALERT | Alert | 1–2 对象 | 异步事件告警（位定义见 PD 规范） |
 | 0x07 | PD_DATA_GET_COUNTRY_INFO | Get_Country_Info | 1 对象 | 索要国家/地区信息 |
 | 0x08 | PD_DATA_ENTER_USB | Enter_USB | 1×EUDO | 请求进入指定 USB 模式（见第八节） |
 | 0x09 | EPR_Request | EPR 请求（EPR 模式内） | 3.1 | **已按 PD 3.2 规范 Table 6.5 权威核实**（evolve：PD 3.2 V1.2 缓存提取；内核 pd.h 未给宏） |
 | 0x0A | EPR_Mode | 进入/退出 EPR 模式 | 3.1 | 同上（Table 6.5） |
 | 0x0B | Source_Info | 源信息（PDP/工作状态） | 3.0 | 同上（Table 6.5；注意与 Get_Source_Info 控制消息配套） |
 | 0x0C | PD_DATA_REVISION | Revision | 2 对象 | Get_Revision 的应答（版本协商） |
-| 0x0D~0x0E | — | Reserved | — | 保留 |
+| 0x0D–0x0E | — | Reserved | — | 保留 |
 | 0x0F | PD_DATA_VENDOR_DEF | Vendor_Defined | VDM | 厂商扩展：Alt Mode/线缆查询（见第九节） |
-| 0x10~0x1F | — | Reserved | — | 保留 |
+| 0x10–0x1F | — | Reserved | — | 保留 |
 
 ### 四、扩展消息类型全表（Header bit15=1）与扩展头位域
 
@@ -579,16 +579,16 @@ flowchart LR
 | 0x0D | PD_EXT_COUNTRY_INFO | Country_Info | 国家/地区信息应答 |
 | 0x0E | PD_EXT_COUNTRY_CODES | Country_Codes | Get_Country_Codes 应答（国家码列表） |
 | 0x0F | PD_EXT_SINK_CAP_EXT | Sink_Cap_Extended | Sink 能力扩展（内核 `sink_caps_ext_msg`：SKEDB 版本、负载特性、SPR/EPR 的 min/op/max PDP、模式位 SINK_MODE_PPS/VBUS/AC_SUPPLY/BATT/AVS） |
-| 0x10~0x1F | — | Reserved | 保留 |
+| 0x10–0x1F | — | Reserved | 保留 |
 
 **扩展头（16 位）位域**（内核 `PD_EXT_HDR_*`）：
 
 | 位 | 字段 | 说明 |
 | --- | --- | --- |
 | 15 | Chunked | 1=分块传输（PD 3.0） |
-| 14:11 | Chunk Number | 块号 0~15（`PD_EXT_HDR_CHUNK_NUM`） |
+| 14:11 | Chunk Number | 块号 0–15（`PD_EXT_HDR_CHUNK_NUM`） |
 | 10 | Request Chunk | 1=请求重发指定块 |
-| 9:0 | Data Size | 扩展数据总字节数 0~511（规范上限 260） |
+| 9:0 | Data Size | 扩展数据总字节数 0–511（规范上限 260） |
 
 每块数据固定 **26 字节**（内核 `PD_EXT_MAX_CHUNK_DATA`），即 7 个 32 位对象扣除扩展头后单块有效载荷。
 
@@ -600,7 +600,7 @@ flowchart LR
 
 | 位 | 字段（Fixed RDO） | 说明 |
 | --- | --- | --- |
-| 31:28 | Object Position | 所选 PDO 在 Source_Cap 中的序号 1~7（`RDO_OBJ_POS`） |
+| 31:28 | Object Position | 所选 PDO 在 Source_Cap 中的序号 1–7（`RDO_OBJ_POS`） |
 | 27 | GiveBack | 支持降到最小工作电流（`RDO_GIVE_BACK`） |
 | 26 | Capability Mismatch | 无完全匹配 PDO（`RDO_CAP_MISMATCH`） |
 | 25 | USB Comm Capable | USB 通信能力（`RDO_USB_COMM`） |
@@ -635,7 +635,7 @@ EPR 模式下的 Request（EPR_Request）首对象为 **RMDO（Request Message O
 | 25 | Dual-Role Data | 支持 DR_Swap（`PDO_FIXED_DATA_SWAP`） |
 | 24 | Unchunked Extended（Source）/ FRS 当前档高位 | `PDO_FIXED_UNCHUNK_EXT`；Sink 侧 B24:23 为 FR_Swap 电流档（`PDO_FIXED_FRS_CURR`） |
 | 23 | FRS 当前档低位 | 与 B24 合成 2 位 FR_Swap 电流能力 |
-| 22:20 | Peak Current | 峰值电流档 0~3（`PDO_FIXED_PEAK_CURR`） |
+| 22:20 | Peak Current | 峰值电流档 0–3（`PDO_FIXED_PEAK_CURR`） |
 | 19:10 | Voltage | 电压，**50 mV 单位**（`PDO_FIXED_VOLT`） |
 | 9:0 | Maximum Current | 最大电流，**10 mA 单位**（`PDO_FIXED_CURR`） |
 
@@ -670,7 +670,7 @@ EPR 模式下的 Request（EPR_Request）首对象为 **RMDO（Request Message O
 | 子类型 | 位域 | 单位 |
 | --- | --- | --- |
 | EPR AVS（Source/Sink） | B27:26 峰值电流档；B25:17 最大电压；B15:8 最小电压（均 100 mV）；B7:0 PDP | **1 W**（PDP） |
-| SPR AVS（Source） | B27:26 峰值电流档；B19:10 9~15 V 档最大电流；B9:0 15~20 V 档最大电流 | **10 mA**；电压档 9/15/20 V（内核 `SPR_AVS_TIER*`），步进 100 mV |
+| SPR AVS（Source） | B27:26 峰值电流档；B19:10 9–15 V 档最大电流；B9:0 15–20 V 档最大电流 | **10 mA**；电压档 9/15/20 V（内核 `SPR_AVS_TIER*`），步进 100 mV |
 
 PPS 电压范围 3.3 V 起、20 mV 步进及运行循环的叙述见 [07-USBPD深入-状态机与消息全表](22-usb-pd.md) 第十节。
 
@@ -698,7 +698,7 @@ PPS 电压范围 3.3 V 起、20 mV 步进及运行循环的叙述见 [07-USBPD�
 | 15 | VDM Type | 1=结构化 SVDM，0=非结构化 UVDM |
 | 14:13 | SVDM Version | 结构化版本（内核 `VDO_SVDM_VERS`） |
 | 12:11 | 保留（内核注释） | SVDM 规范中为 VDO Version——两处定义不一致，以 PD 规范为准 |
-| 10:8 | Object Position | 模式索引 1~7（Enter/Exit Mode 用） |
+| 10:8 | Object Position | 模式索引 1–7（Enter/Exit Mode 用） |
 | 7:6 | Command Type | 0=INIT 发起，1=ACK，2=NAK，3=BUSY（`CMDT_*`） |
 | 5 | 保留（SVDM） | UVDM 中作为命令类型位 |
 | 4:0 | Command | 1=Discover Identity，2=Discover SVIDs，3=Discover Modes，4=Enter Mode，5=Exit Mode，6=Attention，0x10+ 厂商自定义 |
@@ -720,11 +720,11 @@ PPS 电压范围 3.3 V 起、20 mV 步进及运行循环的叙述见 [07-USBPD�
 | 0 | BDO_MODE_RECV | Receiver Mode：接收载波测试帧不回 GoodCRC |
 | 1 | BDO_MODE_TRANSMIT | Transmit Mode：被测端发送载波 |
 | 2 | BDO_MODE_COUNTERS | Counters Mode：回送错误/丢弃计数 |
-| 3~6 | BDO_MODE_CARRIER0~3 | Carrier Mode 2~5（载波序列） |
+| 3–6 | BDO_MODE_CARRIER0–3 | Carrier Mode 2–5（载波序列） |
 | 7 | BDO_MODE_EYE | Eye Pattern Mode：发标称载波供眼图 |
 | 8 | BDO_MODE_TESTDATA | Test Data Mode |
 
-BIST Carrier Mode 持续 **30~60 ms**（内核 `PD_T_BIST_CONT_MODE` 典型 50 ms）；进入 BIST 后测试帧不参与 MessageID/GoodCRC 规则，用毕以 Hard Reset 或 Soft_Reset 退出。整体测试流程见 ../70-枝干-调试测试与安全/。
+BIST Carrier Mode 持续 **30–60 ms**（内核 `PD_T_BIST_CONT_MODE` 典型 50 ms）；进入 BIST 后测试帧不参与 MessageID/GoodCRC 规则，用毕以 Hard Reset 或 Soft_Reset 退出。整体测试流程见 ../70-枝干-调试测试与安全/。
 
 ### 十一、PD 定时器总表
 
@@ -732,30 +732,30 @@ BIST Carrier Mode 持续 **30~60 ms**（内核 `PD_T_BIST_CONT_MODE` 典型 50 m
 
 | 定时器/计数器 | 内核典型值 | 规范范围 | 用途 |
 | --- | --- | --- | --- |
-| tReceive | — | 0.9~1.1 ms | 收帧/GoodCRC 窗口（见 07 篇） |
-| tSenderResponse | 60（放宽实现） | 27~50 ms（PD R3.3 Table 7.10） | 请求类消息应答时限（内核注释 "relaxed"） |
+| tReceive | — | 0.9–1.1 ms | 收帧/GoodCRC 窗口（见 07 篇） |
+| tSenderResponse | 60（放宽实现） | 27–50 ms（PD R3.3 Table 7.10） | 请求类消息应答时限（内核注释 "relaxed"） |
 | tReceiverResponse | 15 | ≤15 ms | 接收方响应上限 |
-| tTypeCSendSourceCap（PD_T_SEND_SOURCE_CAP） | 150 | 100~200 ms | Source 重发 Source_Cap 间隔 |
-| tFirstSourceCap | — | 约 100~250 ms（见 PD 规范 PD Timers 表） | attach 后首包 Source_Cap 窗口 |
+| tTypeCSendSourceCap（PD_T_SEND_SOURCE_CAP） | 150 | 100–200 ms | Source 重发 Source_Cap 间隔 |
+| tFirstSourceCap | — | 约 100–250 ms（见 PD 规范 PD Timers 表） | attach 后首包 Source_Cap 窗口 |
 | nCapsCount | 50 | 50 | Source_Cap 重发上限（PD_T_NO_RESPONSE÷tTypeCSendSourceCap） |
-| tNoResponse | 5000 | 4.5~5.5 s | 无应答总超时 |
-| tSinkWaitCap | 310 | 310~620 ms | Sink 等 Source_Cap |
-| tPSTransition | 500 | 450~550 ms | 电源切换窗口 |
+| tNoResponse | 5000 | 4.5–5.5 s | 无应答总超时 |
+| tSinkWaitCap | 310 | 310–620 ms | Sink 等 Source_Cap |
+| tPSTransition | 500 | 450–550 ms | 电源切换窗口 |
 | tSrcTransition | 35 | 见 PD 规范 | Source 电压调整子窗 |
 | tPSSourceOff | 920 | 见 PD 规范（内核 920 ms） | PR_Swap 关源时限 |
-| tPSSourceOn（PRS 用 PD_T_PS_SOURCE_ON_PRS） | 480/450 | 390~480 ms | PR_Swap 开源时限 |
-| tSrcRecover | 760（上限 1000） | 660~1000 ms | Hard Reset 后恢复窗 |
+| tPSSourceOn（PRS 用 PD_T_PS_SOURCE_ON_PRS） | 480/450 | 390–480 ms | PR_Swap 开源时限 |
+| tSrcRecover | 760（上限 1000） | 660–1000 ms | Hard Reset 后恢复窗 |
 | tSrcTurnOn | 275 | ≤275 ms | vSafe0V→vSafe5V |
 | tSafe0V | 650 | ≤650 ms | 放电至 vSafe0V |
 | tVCONNSourceOn | 100 | ≤100 ms | 接管 VCONN 供电 |
 | tSinkRequest | 100 | ≥100 ms | 两次 Request 最小间隔 |
 | tPPSRequest | — | 见 PD 规范 PD Timers 表（内核 pd.h 未定义） | PPS 保活重发 Request 周期，超时退出 PPS |
-| tChunkNotSupp | 42 | 40~50 ms | 拒绝分块请求的应答窗 |
+| tChunkNotSupp | 42 | 40–50 ms | 拒绝分块请求的应答窗 |
 | tVCONNStable | 50 | 50 ms | VCONN 稳定等待 |
-| tBISTContMode | 50 | 30~60 ms | BIST 载波模式时长 |
+| tBISTContMode | 50 | 30–60 ms | BIST 载波模式时长 |
 | tErrorRecovery（内核实现值） | 100 | Type-C 层 min 25 ms（见 09 篇） | 内核注释 "minimum 25 is insufficient"，实现取 100 ms |
 | tSrcSwapStdby / tNewSrc | 625/250 | ≤650 / ≤275 ms | FR_Swap 相关窗 |
-| tDRPTry / tDRPTryWait | 100/600 | 75~150 / 400~800 ms | 对应 Type-C tDRPTry/tDRPTryWait |
+| tDRPTry / tDRPTryWait | 100/600 | 75–150 / 400–800 ms | 对应 Type-C tDRPTry/tDRPTryWait |
 | nHardResetCount | 2 | 2 | Hard Reset 重试上限 |
 | tAVSSrcTrans small/large | 50/700 | 见 PD 规范 | AVS 电压调整时限 |
 | PD_I_SNK_STBY / PD_P_SNK_STDBY | 500 mA / 2500 mW | 规范常量 | Standby 电流/功率预算 |

@@ -16,7 +16,7 @@ questions:
     q: 哪些是 BLE 的主广播信道？
     options: ['37', '38', '39', '0', '36']
     answer: [0, 1, 2]
-    explain: 37（2402 MHz）、38（2426 MHz）、39（2480 MHz）避开 Wi-Fi 1/6/11 主信道；0~36 是数据信道。
+    explain: 37（2402 MHz）、38（2426 MHz）、39（2480 MHz）避开 Wi-Fi 1/6/11 主信道；0–36 是数据信道。
     src: 50-枝干-无线关联/BLE-低功耗蓝牙/02-链路层与物理层.md
     ev: '| 广播 | **38** | 2426 MHz |'
   - id: ble-003
@@ -32,11 +32,11 @@ questions:
     m: ble-basic
     type: single
     q: 传统广播间隔 N × 0.625 ms 的取值范围是？
-    options: [20 ms ~ 10.24 s, 7.5 ms ~ 4 s, 100 ms ~ 1 s, 1.25 ms ~ 10 s]
+    options: [20 ms–10.24 s, 7.5 ms–4 s, 100 ms–1 s, 1.25 ms–10 s]
     answer: 0
-    explain: N ∈ [0x20, 0x4000] → 20 ms ~ 10.24 s，每个广播事件还叠加 0~10 ms 随机延迟。
+    explain: N ∈ [0x20, 0x4000] → 20 ms–10.24 s，每个广播事件还叠加 0–10 ms 随机延迟。
     src: 50-枝干-无线关联/BLE-低功耗蓝牙/03-广播与连接.md
-    ev: '**20 ms ~ 10.24 s**'
+    ev: '**20 ms–10.24 s**'
   - id: ble-005
     m: ble-basic
     type: single
@@ -59,9 +59,9 @@ questions:
     m: ble-basic
     type: single
     q: 连接间隔 connInterval 的范围是？
-    options: [7.5 ms ~ 4 s（N × 1.25 ms）, 20 ms ~ 10.24 s, 1 ms ~ 1 s, 150 µs ~ 1 s]
+    options: [7.5 ms–4 s（N × 1.25 ms）, 20 ms–10.24 s, 1 ms–1 s, 150 µs ≈ 1 s]
     answer: 0
-    explain: Range 0x0006~0x0C80，步进 1.25 ms → 7.5 ms ~ 4 s。
+    explain: Range 0x0006–0x0C80，步进 1.25 ms → 7.5 ms–4 s。
     src: 90-附录/03-时序参数全表.md
     ev: '| connInterval | 7.5（N×1.25） | — | 4 s（N=0x0C80） | ms |'
   - id: ble-008
@@ -121,11 +121,11 @@ questions:
     m: ble-gatt
     type: single
     q: ATT Handle 的有效范围是？
-    options: [0x0001 ~ 0xFFFF, 0x0000 ~ 0xFFFF, 0x0001 ~ 0x00FF, 0x0000 ~ 0x7FFF]
+    options: [0x0001–0xFFFF, 0x0000–0xFFFF, 0x0001–0x00FF, 0x0000–0x7FFF]
     answer: 0
-    explain: Handle 2 字节，0x0001~0xFFFF，服务器内唯一、递增排列。
+    explain: Handle 2 字节，0x0001–0xFFFF，服务器内唯一、递增排列。
     src: 50-枝干-无线关联/BLE-低功耗蓝牙/04-ATT与GATT.md
-    ev: '| Handle | 2 B（0x0001~0xFFFF） |'
+    ev: '| Handle | 2 B（0x0001–0xFFFF） |'
   - id: gatt-006
     m: ble-gatt
     type: single
@@ -231,6 +231,6 @@ questions:
     q: 键鼠的电量显示靠哪个服务？
     options: [Battery Service 0x180F, Device Information 0x180A, HID Service 0x1812, Generic Access 0x1800]
     answer: 0
-    explain: Battery Level 0x2A19（0~100%，Notify）。
+    explain: Battery Level 0x2A19（0–100%，Notify）。
     src: 50-枝干-无线关联/BLE-低功耗蓝牙/07-HOGP-HIDoverGATT.md
-    ev: Battery Level 0x2A19（0~100%，Notify；键鼠电量显示靠它）
+    ev: Battery Level 0x2A19（0–100%，Notify；键鼠电量显示靠它）

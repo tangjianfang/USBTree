@@ -98,7 +98,7 @@ sequenceDiagram
 
 | Version | Change | Breaking |
 |---|---|---|
-| USB 2.0 | 定义第 9 章标准请求、描述符类型 1~8 与设备状态机 | No |
+| USB 2.0 | 定义第 9 章标准请求、描述符类型 1–8 与设备状态机 | No |
 | USB 3.2 | 新增 `SET_SEL`、`SET_ISOCH_DELAY`、BOS 与 SuperSpeed 端点伴随描述符；SS 设备 EP0 包长改为指数编码 `09H` | No |
 
 ## Examples

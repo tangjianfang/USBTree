@@ -19,14 +19,18 @@ const readY = (f) => YAML.parse(fs.readFileSync(f, 'utf8'));
 
 // 1) 已生成文档：源文件相对路径 → 站内 URL / 标题 / 难度 / 时长
 const pages = new Map();
-const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+const titleEn = new Map();
+const walk = (d, english = false) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
   const p = path.join(d, e.name);
-  if (e.isDirectory()) walk(p);
-  else if (/\.mdx?$/.test(e.name)) {
+  if (e.isDirectory()) {
+    if (!english && d === DOCS && e.name === 'en') { walk(p, true); continue; }
+    walk(p, english);
+  } else if (/\.mdx?$/.test(e.name)) {
     const m = fs.readFileSync(p, 'utf8').match(/^---\n([\s\S]*?)\n---/);
     if (!m) continue;
     let fm; try { fm = YAML.parse(m[1]); } catch { continue; }
     if (!fm?.source || fm.slug === undefined) continue;
+    if (english) { if (fm.title) titleEn.set(fm.source, fm.title); continue; }
     pages.set(fm.source, { url: fm.slug === '' ? '/' : `/${fm.slug}/`, title: fm.title, level: fm.level ?? null, minutes: fm.readingMinutes ?? null });
   }
 } };
@@ -42,14 +46,21 @@ const modules = cur.modules.map((m) => {
     const pg = pageOf(rel);
     if (!pg) die(`模块 ${m.id} 的课 ${rel} 没有对应的站内页面`);
     (lessonIndex[pg.url] ??= []).push(m.id);
-    return { id: rel, url: pg.url, title: pg.title, level: pg.level, minutes: pg.minutes };
+    return { id: rel, url: pg.url, title: pg.title, titleEn: titleEn.get(rel) || undefined, level: pg.level, minutes: pg.minutes };
   });
   for (const p of m.prereqs ?? []) if (!mods.has(p)) die(`模块 ${m.id} 的前置 ${p} 不存在`);
   return { id: m.id, category: m.category, stage: m.stage, title: m.title, goal: m.goal, prereqs: m.prereqs ?? [], lessons };
 });
 
 // 3) 题库与记忆卡（出处转站内链接）
-const srcLink = (rel) => { const pg = pageOf(rel); return pg ? { url: pg.url, title: pg.title } : { url: `${GH}/${encodeURI(rel)}`, title: rel.split('/').pop().replace(/\.md$/, '') }; };
+const srcLink = (rel) => { const pg = pageOf(rel); return pg ? { url: pg.url, title: pg.title, titleEn: titleEn.get(rel) || undefined } : { url: `${GH}/${encodeURI(rel)}`, title: rel.split('/').pop().replace(/\.md$/, '') }; };
+const enQuiz = new Map();
+const enQuizDir = path.join(ROOT, 'i18n/en/learn/quiz');
+if (fs.existsSync(enQuizDir)) {
+  for (const f of fs.readdirSync(enQuizDir).filter((x) => x.endsWith('.yaml')).sort()) {
+    for (const q of readY(path.join(enQuizDir, f)).questions ?? []) if (q?.id) enQuiz.set(q.id, q);
+  }
+}
 const questions = [];
 for (const f of fs.readdirSync(path.join(DATA, 'quiz')).filter((x) => x.endsWith('.yaml')).sort()) {
   for (const q of readY(path.join(DATA, 'quiz', f)).questions ?? []) {
@@ -59,11 +70,29 @@ for (const f of fs.readdirSync(path.join(DATA, 'quiz')).filter((x) => x.endsWith
     if (q.items) o.items = q.items.map(String);
     if (q.type !== 'order') o.answer = q.answer;
     if (q.see) o.see = srcLink(q.see);
+    const eq = enQuiz.get(q.id);
+    if (eq?.q) o.qEn = String(eq.q);
+    if (eq?.explain) o.explainEn = String(eq.explain);
+    if (eq?.options) o.optionsEn = eq.options.map(String);
+    if (eq?.items) o.itemsEn = eq.items.map(String);
     questions.push(o);
   }
 }
 const cardsDoc = fs.existsSync(path.join(DATA, 'cards.yaml')) ? readY(path.join(DATA, 'cards.yaml')) : { cards: [] };
-const cards = cardsDoc.cards.map((c) => ({ id: c.id, m: c.m, front: String(c.front), back: String(c.back), src: srcLink(c.src) }));
+const enCards = new Map();
+const enCardsFile = path.join(ROOT, 'i18n/en/learn/cards.yaml');
+if (fs.existsSync(enCardsFile)) for (const c of readY(enCardsFile).cards ?? []) if (c?.id) enCards.set(c.id, c);
+const cards = cardsDoc.cards.map((c) => {
+  const ec = enCards.get(c.id);
+  return { id: c.id, m: c.m, front: String(c.front), back: String(c.back), frontEn: ec?.front ? String(ec.front) : undefined, backEn: ec?.back ? String(ec.back) : undefined, src: srcLink(c.src) };
+});
+const enModsFile = path.join(ROOT, 'i18n/en/learn/modules.yaml');
+const enMods = fs.existsSync(enModsFile) ? readY(enModsFile) || {} : {};
+for (const m of modules) {
+  const em = enMods[m.id];
+  if (em?.title) m.titleEn = String(em.title);
+  if (em?.goal) m.goalEn = String(em.goal);
+}
 const ids = new Set();
 for (const x of [...questions, ...cards]) { if (ids.has(x.id)) die(`id 重复：${x.id}`); ids.add(x.id); }
 for (const m of modules) {
@@ -99,29 +128,31 @@ const mark = (items) => items.map((it) => {
   return lv ? { ...it, attrs: { ...(it.attrs || {}), 'data-lv': String(lv) } } : it;
 });
 topics.topics = topics.topics.filter((t) => t.id !== 'learn').map((t) => ({ ...t, items: mark(t.items) }));
+const bi = (zh, en, extra = {}) => ({ label: zh, ...(en && en !== zh ? { translations: { en } } : {}), ...extra });
+const nav = (key, extra = {}) => bi(i18n[key].zh, i18n[key].en, extra);
 const learnTopic = {
-  id: 'learn', label: '学习中心', icon: 'open-book', link: '/learn/',
+  id: 'learn', label: { 'zh-CN': '学习中心', en: 'Learn' }, icon: 'open-book', link: '/learn/',
   items: [
-    { label: '学习看板', link: '/learn/' },
-    { label: '学习路径', collapsed: false, items: cur.tracks.map((t) => ({ label: t.title, link: `/learn/path/${t.id}/` })) },
-    { label: '知识体系（分类 × 阶段）', link: '/learn/map/' },
-    { label: '练习与巩固', collapsed: false, items: [
-      { label: '专项练习', link: '/learn/practice/' },
-      { label: '模拟测试', link: '/learn/test/' },
-      { label: '今日复习', link: '/learn/review/' },
-      { label: '错题本', link: '/learn/mistakes/' },
-      { label: '记忆卡', link: '/learn/cards/' },
-    ] },
-    { label: '我的记录 · 导入导出', link: '/learn/me/' },
-    { label: '配套资源', collapsed: true, items: [
-      { label: '代码视频讲解', link: '/videos/' },
-      { label: 'USB 整体架构图（海报 · 壁纸）', link: '/posters/' },
-      { label: '开发工具库', link: '/tools-hub/' },
-    ] },
-    { label: '模块详情', collapsed: true, items: cur.categories.map((c) => ({
-      label: c.label, collapsed: true,
-      items: modules.filter((m) => m.category === c.id).map((m) => ({ label: m.title, link: `/learn/module/${m.id}/`, attrs: { 'data-lv': String(m.stage) } })),
-    })) },
+    nav('nav.dashboard', { link: '/learn/' }),
+    nav('nav.paths', { collapsed: false, items: cur.tracks.map((t) => bi(t.title, i18n[`track.${t.id}.title`].en, { link: `/learn/path/${t.id}/` })) }),
+    nav('nav.map', { link: '/learn/map/' }),
+    nav('nav.drill', { collapsed: false, items: [
+      nav('nav.practice', { link: '/learn/practice/' }),
+      nav('nav.test', { link: '/learn/test/' }),
+      nav('nav.review', { link: '/learn/review/' }),
+      nav('nav.mistakes', { link: '/learn/mistakes/' }),
+      nav('nav.cards', { link: '/learn/cards/' }),
+    ] }),
+    nav('nav.me', { link: '/learn/me/' }),
+    bi('配套资源', 'Related', { collapsed: true, items: [
+      bi('代码视频讲解', 'Code videos', { link: '/videos/' }),
+      bi('USB 整体架构图（海报 · 壁纸）', 'USB architecture posters', { link: '/posters/' }),
+      bi('开发工具库', 'Tool catalog', { link: '/tools-hub/' }),
+    ] }),
+    nav('nav.modules', { collapsed: true, items: cur.categories.map((c) => ({
+      ...bi(c.label, i18n[`cat.${c.id}`].en, { collapsed: true }),
+      items: modules.filter((m) => m.category === c.id).map((m) => bi(m.title, m.titleEn, { link: `/learn/module/${m.id}/`, attrs: { 'data-lv': String(m.stage) } })),
+    })) }),
   ],
 };
 topics.topics.unshift(learnTopic);

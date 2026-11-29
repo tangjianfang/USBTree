@@ -56,7 +56,7 @@ Billboard Capability 描述符（挂在 BOS 下）核心字段：
 | 3 | iAdditionalInfoURL | 厂商帮助页 URL 字符串索引 |
 | 4 | bNumberOfAlternateOrUSB4Modes | 支持的模式个数 |
 | 5 | bPreferredAlternateOrUSB4Mode | 首选模式索引（支持 USB4 时须为 0；0xFF=无偏好） |
-| 6-7 | VCONN Power | 适配器需要的 VCONN 功率档位（2~0 位：000b=1W 至 110b=6W；bit15=不需要 VCONN 供电） |
+| 6-7 | VCONN Power | 适配器需要的 VCONN 功率档位（2–0 位：000b=1W 至 110b=6W；bit15=不需要 VCONN 供电） |
 | 8-39 | bmConfigured（32 字节位图） | **每个模式 2 位状态**：00b=未指明错误，01b=未尝试/已退出，10b=尝试了但**未成功进入**，11b=配置成功——系统软件据此决定给用户显示什么 |
 | 40-41 | bcdVersion | 描述符版本（1.2.2 规范为 0x0122；0x0000=第一版设备） |
 | 42 | bAdditionalFailureInfo | bit0=因供电不足失败，bit1=无 USB PD 通信 |
@@ -136,7 +136,7 @@ flowchart TB
 | DCh/01h/01h | USB2 Compliance Device | USB 2.0 电气一致性测试的"标准载荷"设备形态（一致性测试仪模拟的就是它） |
 | DCh/02h/01h | Debug Target | xHCI **DbC（Debug Capability）**调试目标：USB3 端口级别的调试直连（如 Intel DCI 方案、内核调试器经 USB3 直连目标机） |
 
-另有 DCh/03h~08h 预留给在 DbC/DvC 上跑的厂商追踪（trace）协议（如 Intel Trace Hub 相关），属于硅厂调试基础设施，普通产品不出现。
+另有 DCh/03h–08h 预留给在 DbC/DvC 上跑的厂商追踪（trace）协议（如 Intel Trace Hub 相关），属于硅厂调试基础设施，普通产品不出现。
 
 ### 9.2 无线控制器类 0xE0 的非蓝牙子类
 
@@ -147,7 +147,7 @@ flowchart TB
 | E0/01/02 | Ultra WideBand Radio Control（UWB 无线电控制） | 随 Certified Wireless USB 消亡 |
 | E0/01/03 | RNDIS（无线承载上的 RNDIS） | 罕见组合 |
 | E0/01/04 | Bluetooth AMP Controller | 蓝牙高速旁路控制器（802.11 AMP），未成气候 |
-| E0/02/01~03 | Wireless USB Wire Adapter（主机/设备线适配器） | Certified Wireless USB 的"无线转 USB"适配器，已淘汰 |
+| E0/02/01–03 | Wireless USB Wire Adapter（主机/设备线适配器） | Certified Wireless USB 的"无线转 USB"适配器，已淘汰 |
 
 ### 9.3 CDC 的无线相关子类
 

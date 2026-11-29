@@ -2,30 +2,48 @@
 // 页面朗读：只在 site/src/data/tts.json（tools/gen_tts.py 生成）里有本页音频时渲染。
 // 音频是预先合成的 MP3（Azure 晓辰 HD），timing.json 给出每句的块序号、块内字符区间和起止秒，
 // 播放时按 currentTime 找到当前句 → 高亮 + 自动滚动；点击任意一句跳到该句。
-import manifest from '../data/tts.json';
+import manifestZh from '../data/tts.json';
+import manifestEn from '../data/tts.en.json';
+import { isEnPath } from '../learn/locale';
 const d = (Astro.locals as any).starlightRoute?.entry?.data ?? {};
+const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
+const manifest = en ? manifestEn : manifestZh;
 const info: any = d.source ? (manifest as any)[d.source] : undefined;
 const mins = info ? Math.max(1, Math.round(info.duration / 60)) : 0;
-const voice = info ? String(info.voice).replace(/^zh-CN-/, '').replace(/:DragonHD.*$/, ' HD').replace(/Neural$/, '') : '';
+const voice = info ? String(info.voice).replace(/^(zh-CN|en-US)-/, '').replace(/:DragonHD.*$/, ' HD').replace(/MultilingualNeural$/, '').replace(/Neural$/, '') : '';
 const VOICE_ZH: Record<string, string> = { 'Xiaochen HD': '晓辰 HD', Xiaochen: '晓辰', Xiaoxiao: '晓晓', Yunyang: '云扬' };
+const voiceLabel = en ? voice : (VOICE_ZH[voice] ?? voice);
+const audio = info?.audio || (info ? `/audio/${info.slug}/${en ? 'en/' : ''}audio.mp3` : '');
+const timing = info ? audio.replace(/audio\.mp3$/, 'timing.json') : '';
+const ui = en ? {
+  start: 'Read aloud', meta: `about ${mins} min · ${voiceLabel} · sentence highlight`,
+  player: 'Read-aloud player', ready: 'Getting ready…', progress: 'Playback position',
+  prev: 'Previous sentence', pause: 'Pause', next: 'Next sentence', rate: 'Speed',
+  follow: 'Scroll to the sentence being read', close: 'Close',
+} : {
+  start: '朗读本文', meta: `约 ${mins} 分钟 · ${voiceLabel} · 逐句高亮`,
+  player: '朗读播放器', ready: '准备中…', progress: '播放进度',
+  prev: '上一句', pause: '暂停', next: '下一句', rate: '语速',
+  follow: '自动滚动到正在朗读的句子', close: '关闭朗读',
+};
 ---
 {info && (
-  <div class="ra" data-pagefind-ignore data-audio={`/audio/${info.slug}/audio.mp3`} data-timing={`/audio/${info.slug}/timing.json`} data-duration={info.duration}>
-    <button type="button" class="ra-start" aria-label="朗读本文">
-      <span class="ra-start-ic" aria-hidden="true">🔊</span>朗读本文
-      <span class="ra-start-meta">约 {mins} 分钟 · {VOICE_ZH[voice] ?? voice} · 逐句高亮</span>
+  <div class="ra" data-pagefind-ignore data-lang={en ? 'en' : 'zh'} data-audio={audio} data-timing={timing} data-duration={info.duration}>
+    <button type="button" class="ra-start" aria-label={ui.start}>
+      <span class="ra-start-ic" aria-hidden="true">🔊</span>{ui.start}
+      <span class="ra-start-meta">{ui.meta}</span>
     </button>
-    <div class="ra-bar" role="region" aria-label="朗读播放器" hidden>
-      <div class="ra-now" aria-live="off"><span class="ra-now-t">准备中…</span></div>
-      <input class="ra-seek" type="range" min="0" max={info.duration} step="0.1" value="0" aria-label="播放进度" />
+    <div class="ra-bar" role="region" aria-label={ui.player} hidden>
+      <div class="ra-now" aria-live="off"><span class="ra-now-t">{ui.ready}</span></div>
+      <input class="ra-seek" type="range" min="0" max={info.duration} step="0.1" value="0" aria-label={ui.progress} />
       <div class="ra-ctl">
-        <button type="button" class="ra-b ra-prev" aria-label="上一句" title="上一句">⏮</button>
-        <button type="button" class="ra-b ra-play" aria-label="暂停" title="播放 / 暂停">❚❚</button>
-        <button type="button" class="ra-b ra-next" aria-label="下一句" title="下一句">⏭</button>
-        <button type="button" class="ra-b ra-rate" aria-label="语速 1 倍" title="语速">1×</button>
+        <button type="button" class="ra-b ra-prev" aria-label={ui.prev} title={ui.prev}>⏮</button>
+        <button type="button" class="ra-b ra-play" aria-label={ui.pause} title={en ? 'Play / pause' : '播放 / 暂停'}>❚❚</button>
+        <button type="button" class="ra-b ra-next" aria-label={ui.next} title={ui.next}>⏭</button>
+        <button type="button" class="ra-b ra-rate" aria-label={en ? 'Speed 1×' : '语速 1 倍'} title={ui.rate}>1×</button>
         <span class="ra-prog"><span class="ra-idx">–</span><span class="ra-time">0:00 / {Math.floor(info.duration / 60)}:{String(Math.round(info.duration % 60)).padStart(2, '0')}</span></span>
-        <button type="button" class="ra-b ra-follow" aria-pressed="true" title="自动滚动到正在朗读的句子">⇣ 跟随</button>
-        <button type="button" class="ra-b ra-close" aria-label="关闭朗读" title="关闭">✕</button>
+        <button type="button" class="ra-b ra-follow" aria-pressed="true" title={ui.follow}>⇣ {en ? 'Follow' : '跟随'}</button>
+        <button type="button" class="ra-b ra-close" aria-label={ui.close} title={en ? 'Close' : '关闭'}>✕</button>
       </div>
     </div>
   </div>
@@ -97,7 +115,8 @@ const VOICE_ZH: Record<string, string> = { 'Xiaochen HD': '晓辰 HD', Xiaochen:
     let S: S[] = [], els: Element[][] = [], cur = -1, ready = false, raf = 0, userScrollAt = 0, pendingSeek = -1;
     let rate = Number(localStorage.getItem('ra:rate')) || 1; if (!RATES.includes(rate)) rate = 1;
     let follows = localStorage.getItem('ra:follow') !== '0';
-    const applyRate = () => { audio.defaultPlaybackRate = rate; audio.playbackRate = rate; rateB.textContent = `${rate}×`; rateB.setAttribute('aria-label', `语速 ${rate} 倍`); };
+    const en = host.dataset.lang === 'en';
+    const applyRate = () => { audio.defaultPlaybackRate = rate; audio.playbackRate = rate; rateB.textContent = `${rate}×`; rateB.setAttribute('aria-label', en ? `Speed ${rate}×` : `语速 ${rate} 倍`); };
     const applyFollow = () => { follow.setAttribute('aria-pressed', String(follows)); };
     applyRate(); applyFollow();
 
@@ -125,8 +144,8 @@ const VOICE_ZH: Record<string, string> = { 'Xiaochen HD': '晓辰 HD', Xiaochen:
       cur = i;
       const list = els[i] ?? [];
       list.forEach((e) => e.classList.add('ra-on'));
-      idxEl.textContent = `第 ${i + 1}/${S.length} 句`;
-      nowT.textContent = S[i].k === 'f' ? '（图）' : S[i].t;
+      idxEl.textContent = en ? `${i + 1}/${S.length}` : `第 ${i + 1}/${S.length} 句`;
+      nowT.textContent = S[i].k === 'f' ? (en ? '(diagram)' : '（图）') : S[i].t;
       if (follows && list[0] && Date.now() - userScrollAt > 4000) {
         const r = list[0].getBoundingClientRect();
         const top = 72, bottom = innerHeight - bar.offsetHeight - 16;
@@ -152,11 +171,11 @@ const VOICE_ZH: Record<string, string> = { 'Xiaochen HD': '晓辰 HD', Xiaochen:
       load();
     }
     audio.addEventListener('loadedmetadata', () => { if (pendingSeek >= 0) { audio.currentTime = pendingSeek; pendingSeek = -1; } });
-    audio.addEventListener('play', () => { applyRate(); play.textContent = '❚❚'; play.setAttribute('aria-label', '暂停'); cancelAnimationFrame(raf); tick(); });
-    audio.addEventListener('pause', () => { play.textContent = '▶'; play.setAttribute('aria-label', '播放'); tick(true); });
-    audio.addEventListener('ended', () => { play.textContent = '↻'; play.setAttribute('aria-label', '从头播放'); });
+    audio.addEventListener('play', () => { applyRate(); play.textContent = '❚❚'; play.setAttribute('aria-label', en ? 'Pause' : '暂停'); cancelAnimationFrame(raf); tick(); });
+    audio.addEventListener('pause', () => { play.textContent = '▶'; play.setAttribute('aria-label', en ? 'Play' : '播放'); tick(true); });
+    audio.addEventListener('ended', () => { play.textContent = '↻'; play.setAttribute('aria-label', en ? 'Play from the start' : '从头播放'); });
     audio.addEventListener('seeked', () => tick(true));
-    audio.addEventListener('waiting', () => { if (!ready) nowT.textContent = '加载中…'; });
+    audio.addEventListener('waiting', () => { if (!ready) nowT.textContent = en ? 'Loading…' : '加载中…'; });
 
     $<HTMLButtonElement>('.ra-start').addEventListener('click', start);
     play.addEventListener('click', () => (audio.paused ? (audio.ended && seekTo(0), start()) : audio.pause()));
@@ -183,7 +202,7 @@ const VOICE_ZH: Record<string, string> = { 'Xiaochen HD': '晓辰 HD', Xiaochen:
     // 锁屏 / 耳机线控（iPhone 控制中心）
     if ('mediaSession' in navigator) {
       const ms = navigator.mediaSession;
-      ms.metadata = new MediaMetadata({ title: document.querySelector('h1#_top')?.textContent ?? document.title, artist: 'USBTree 朗读', album: 'USBTree' });
+      ms.metadata = new MediaMetadata({ title: document.querySelector('h1#_top')?.textContent ?? document.title, artist: en ? 'USBTree read-aloud' : 'USBTree 朗读', album: 'USBTree' });
       ms.setActionHandler('play', () => start());
       ms.setActionHandler('pause', () => audio.pause());
       ms.setActionHandler('previoustrack', () => ready && go(cur - 1));

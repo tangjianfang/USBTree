@@ -10,16 +10,19 @@
 # hook    ：竖版封面底部的一句说明（不是第二路字幕；成片字幕来自 .vtt）
 # tags    ：短视频话题，不要带 #
 #
-# voice   ：中文旁白（tools/voiceover.py）。换声音或引擎只改这里，再跑 videos/render.sh
+# voice   ：旁白（videos/tools/voiceover.py）。换声音或引擎只改这里，再跑 videos/render.sh
 #   engine：azure（Azure AI Speech，需密钥，见 README）| edge-tts（免费、无需密钥，无风格）
-#   name  ：神经语音名，如 zh-CN-XiaoxiaoNeural、zh-CN-YunyangNeural、zh-CN-Xiaochen:DragonHDLatestNeural（仅 azure）
+#   name  ：中文神经语音。现为 zh-CN-Xiaochen:DragonHDLatestNeural（仅 azure）
+#   en    ：英文句子用的标准神经语音（F0 可合成）。不要写成 Dragon HD
+#   中英混排按句切换。本轮不重渲染已有成片。
 #   rate  ：语速，建议 -5% ～ +5%；画面会按旁白时长自动放慢，不需要压缩语速
 voice:
   engine: azure
   name: zh-CN-Xiaochen:DragonHDLatestNeural
+  en: en-US-AvaMultilingualNeural
   rate: "+0%"
   style: ""        # 仅 azure 普通神经语音，如 YunyangNeural 的 narration-professional（HD 语音不用）
-  region: southeastasia   # Dragon HD 语音所在区域；密钥放 ~/.azure-speech/env（不入库）
+  region: southeastasia   # 语音所在区域；密钥放 ~/.azure-speech/env（不入库）
 
 # 站点分组。blurb 写在首页和 /videos/ 的组标题下。调整顺序只改这里。
 groups:

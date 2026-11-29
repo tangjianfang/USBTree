@@ -2,8 +2,12 @@
 import LearnPage from '../../learn/LearnPage.astro';
 import I from '../../learn/I.astro';
 import { T } from '../../learn/T';
+import { siteLang, withLocale } from '../../learn/locale';
+const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en' ? 'en' as const : 'zh' as const;
+const lp = (href: string) => withLocale(lang === 'en', href);
+const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={T('page.me')} titleKey="page.me" description="学习热力图、练习与测试历史；把本机学习记录导出为 JSON，或在另一台设备导入合并。">
+<LearnPage title={TT('page.me')} titleKey="page.me" description="学习热力图、练习与测试历史；把本机学习记录导出为 JSON，或在另一台设备导入合并。">
   <section class="dash-stats">
     <div class="st"><b data-k="mastery">0%</b><I k="stat.mastery" /></div>
     <div class="st"><b data-k="read">0</b><I k="stat.read" /></div>

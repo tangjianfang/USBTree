@@ -2,13 +2,17 @@
 import LearnPage from '../../learn/LearnPage.astro';
 import I from '../../learn/I.astro';
 import { T } from '../../learn/T';
+import { siteLang, withLocale } from '../../learn/locale';
+const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en' ? 'en' as const : 'zh' as const;
+const lp = (href: string) => withLocale(lang === 'en', href);
+const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={T('page.review')} titleKey="page.review" description="间隔复习：按艾宾浩斯阶梯（1→2→4→7→15→30→60 天）与 SM-2 难度因子排期，题目与记忆卡到期后在这里出现。">
+<LearnPage title={TT('page.review')} titleKey="page.review" description="间隔复习：按艾宾浩斯阶梯（1→2→4→7→15→30→60 天）与 SM-2 难度因子排期，题目与记忆卡到期后在这里出现。">
   <div id="setup" class="setup card-hi">
     <div class="dash-stats three"><div class="st"><b id="dq">0</b><I k="rev.q" /></div><div class="st"><b id="dc">0</b><I k="rev.c" /></div><div class="st"><b id="dn">—</b><I k="rev.next" /></div></div>
     <p class="note"><I k="rev.note" /></p>
     <button class="qz-btn primary big" id="go"><I k="rev.start" /></button>
-    <p id="empty" class="muted" hidden><I k="rev.empty" /> <a href="/learn/practice/"><I k="nav.practice" /></a> · <a href="/learn/cards/"><I k="nav.cards" /></a></p>
+    <p id="empty" class="muted" hidden><I k="rev.empty" /> <a href={lp("/learn/practice/")}><I k="nav.practice" /></a> · <a href={lp("/learn/cards/")}><I k="nav.cards" /></a></p>
   </div>
   <div id="stage"></div>
 </LearnPage>
@@ -26,6 +30,6 @@ import { T } from '../../learn/T';
     const go = document.getElementById('go') as HTMLButtonElement;
     if (!items.length) { go.hidden = true; document.getElementById('empty')!.hidden = false; return; }
     const gl = go.querySelector('[data-i18n]') as HTMLElement; gl.dataset.i18n = 'rev.startN'; gl.dataset.i18nVars = JSON.stringify({ n: Math.min(items.length, 30) }); gl.textContent = t('rev.startN', { n: Math.min(items.length, 30) });
-    go.onclick = () => { document.getElementById('setup')!.hidden = true; runQuiz(document.getElementById('stage')!, [...q, ...c].slice(0, 30), { mode: 'review', title: t('page.review'), back: '/learn/review/', again: () => location.reload() }); };
+    go.onclick = () => { document.getElementById('setup')!.hidden = true; runQuiz(document.getElementById('stage')!, [...q, ...c].slice(0, 30), { mode: 'review', title: t('page.review'), back: (location.pathname.startsWith('/en/') ? '/en' : '') + '/learn/review/', again: () => location.reload() }); };
   })();
 </script>

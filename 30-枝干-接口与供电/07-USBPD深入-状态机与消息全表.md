@@ -16,7 +16,7 @@ doc-path: 30-枝干-接口与供电/07-USBPD深入-状态机与消息全表.md
 | 项目 | 参数 |
 | --- | --- |
 | 传输媒介 | 连接方向一致的一根 **CC 线**（半双工，同一时刻只有一个发送方） |
-| 调制 | **BMC** (Biphase Mark Coding，双相标记编码)，速率约 **200~300 kbps**（标称 300 kbps） |
+| 调制 | **BMC** (Biphase Mark Coding，双相标记编码)，速率约 **200–300 kbps**（标称 300 kbps） |
 | 线路编码 | 数据部分经 **4b5b** 编码（每 4 位映射 5 位码字，编码表见规范原文；另有 Sync/RST/EOP 等 K 码），LSB 先发 |
 | 帧前导 | **Preamble**：64 位 0101 交替序列（不参与 4b5b），供接收方锁定时钟 |
 | 校验 | **CRC-32**（多项式与以太网同族 0x04C11DB7） |
@@ -46,16 +46,16 @@ MessageID 计数器、重传状态等均**按 SOP 类型独立维护**；E-marke
 可靠传输三件套：
 
 1. **GoodCRC 自动应答**：接收方对收到的每条消息立即回控制消息 GoodCRC（**回显相同 MessageID**），通常由 PHY/控制器硬件自动完成；
-2. **tReceive 超时**：接收方须在 **tReceive（约 0.9~1.1 ms）** 内收完整帧，否则整帧丢弃；发送方在此窗口内未等到 GoodCRC 即**重发**；
-3. **MessageID 去重重传**：每端口**每 SOP 类型、每方向**维护 3 位计数器 **nMessageIDCounter（0~7 循环）**，每条新消息自增；重发沿用同一 MessageID，重试上限 **nRetryCount**（规范默认值，见 PD Timers 表）；接收方收到重复 MessageID 丢弃但**仍回 GoodCRC**。Hard Reset、Cable Reset、BIST 消息**不**回 GoodCRC，重试计数另有 **nHardResetCount（=2）**。
+2. **tReceive 超时**：接收方须在 **tReceive（约 0.9–1.1 ms）** 内收完整帧，否则整帧丢弃；发送方在此窗口内未等到 GoodCRC 即**重发**；
+3. **MessageID 去重重传**：每端口**每 SOP 类型、每方向**维护 3 位计数器 **nMessageIDCounter（0–7 循环）**，每条新消息自增；重发沿用同一 MessageID，重试上限 **nRetryCount**（规范默认值，见 PD Timers 表）；接收方收到重复 MessageID 丢弃但**仍回 GoodCRC**。Hard Reset、Cable Reset、BIST 消息**不**回 GoodCRC，重试计数另有 **nHardResetCount（=2）**。
 
 ## 四、Header 16 位逐字段表
 
 | 位 | 字段 | 取值/说明 |
 | --- | --- | --- |
 | 15 | Extended | 1 = 扩展消息（结构化扩展头跟在 Header 后，见第八节） |
-| 14:12 | Number of Data Objects | 后续 32 位对象数 0~7（控制消息=0） |
-| 11:9 | MessageID | 0~7 循环，配 GoodCRC 确认/去重 |
+| 14:12 | Number of Data Objects | 后续 32 位对象数 0–7（控制消息=0） |
+| 11:9 | MessageID | 0–7 循环，配 GoodCRC 确认/去重 |
 | 8 | Port Power Role | SOP 消息：0=Sink，1=Source（SOP'/SOP'' 中含义见规范） |
 | 7:6 | Specification Revision | 00=Rev1.0，01=Rev2.0，10=Rev3.x（双方取共同版本） |
 | 5 | Port Data Role | 0=UFP，1=DFP（SOP'/SOP'' 消息中为线缆插头标识） |
@@ -101,7 +101,7 @@ MessageID 计数器、重传状态等均**按 SOP 类型独立维护**；E-marke
 | 0x06 | Alert | 3.0 | 异步事件告警（如外部电源插入等，见规范） |
 | 0x07 | Get_Country_Info | 3.0 | 索要国家/地区相关信息 |
 | 0x08 | Enter_USB | 3.0 | 请求进入指定 USB 版本/速率的数据模式（USB4 协商入口之一） |
-| 0x09~0x0D | （EPR 模式专用消息，见第十一节；编号以规范为准） | 3.1 | EPR_Request / EPR_Mode 等 |
+| 0x09–0x0D | （EPR 模式专用消息，见第十一节；编号以规范为准） | 3.1 | EPR_Request / EPR_Mode 等 |
 | 0x0E | 保留 | — | — |
 | 0x0F | **Vendor_Defined (VDM)** | 1.0 | 厂商扩展：Alt Mode、Discover Identity、线缆查询等（见第十三节） |
 
@@ -127,11 +127,11 @@ stateDiagram-v2
     state "Source PE(简化)" as src {
         [*] --> SRC_Disabled
         SRC_Disabled --> SRC_WaitCap: CC 检测到 Sink(Attached.SRC)
-        SRC_WaitCap --> SRC_SentCap: tTypeCSendSourceCap(100~200ms) 到时
+        SRC_WaitCap --> SRC_SentCap: tTypeCSendSourceCap(100–200ms) 到时
         SRC_SentCap --> SRC_WaitRequest: Source_Cap 已发
         SRC_WaitRequest --> SRC_SentCap: 超时未收到 Request(nCapsCount=50 次内重发)
         SRC_WaitRequest --> SRC_Accept: 收到 Request
-        SRC_Accept --> SRC_PSRDY: 调整电源(tPSTransition 450~550ms)
+        SRC_Accept --> SRC_PSRDY: 调整电源(tPSTransition 450–550ms)
         SRC_PSRDY --> SRC_Ready: Explicit Contract 成立
         SRC_Ready --> SRC_Accept: 新 Request 重协商
         SRC_Ready --> SRC_Disabled: 断开/Hard Reset
@@ -143,7 +143,7 @@ stateDiagram-v2
     state "Sink PE(简化)" as snk {
         [*] --> SNK_WaitCap: 等 Source_Cap
         SNK_WaitCap --> SNK_Evaluate: 收到 Source_Cap
-        SNK_Evaluate --> SNK_SendRequest: 选最优 PDO(tSenderResponse 27~50ms 内)
+        SNK_Evaluate --> SNK_SendRequest: 选最优 PDO(tSenderResponse 27–50ms 内)
         SNK_SendRequest --> SNK_WaitPSRDY: 收到 Accept
         SNK_WaitPSRDY --> SNK_Ready: 收到 PS_RDY
         SNK_WaitPSRDY --> SNK_WaitCap: Reject/Wait 超时/复位
@@ -257,7 +257,7 @@ VDM 首个 32 位对象为 **VDM Header**（结构化 SVDM）：
 | 15 | VDM Type | 0=结构化 SVDM，1=非结构化 UVDM |
 | 14:13 | SVDM Version | 结构化版本（PD 3.0 用 10=2.0） |
 | 12:11 | VDO Version | VDO 版本 |
-| 10:8 | Object Position | 模式索引 1~7 |
+| 10:8 | Object Position | 模式索引 1–7 |
 | 7 | 保留 | — |
 | 6 | ACK | 1=应答 |
 | 5 | IRQ | 1=有后续消息 |
@@ -284,19 +284,19 @@ PD 3.0 引入 **Security_Request / Security_Response** 扩展消息对，配合 
 
 | 定时器/计数器 | 取值 | 用途 |
 | --- | --- | --- |
-| tReceive | 0.9~1.1 ms | 收帧/GoodCRC 等待窗口 |
-| tSenderResponse | 27~50 ms | 收到请求类消息后的应答时限（PD R3.3 Table 7.10；旧版 24~30 ms 已勘误） |
-| tTypeCSendSourceCap | 100~200 ms | Source 重发 Source_Cap 间隔 |
+| tReceive | 0.9–1.1 ms | 收帧/GoodCRC 等待窗口 |
+| tSenderResponse | 27–50 ms | 收到请求类消息后的应答时限（PD R3.3 Table 7.10；旧版 24–30 ms 已勘误） |
+| tTypeCSendSourceCap | 100–200 ms | Source 重发 Source_Cap 间隔 |
 | nCapsCount | 50 | Source_Cap 最大重发次数 |
-| tNoResponseTimer | 4.5~5.5 s | 无应答总超时（之后回退/报错） |
-| tPSTransition | 450~550 ms | 电源状态切换窗口 |
-| tSrcRecover | 660~1000 ms | Source 恢复时间窗 |
+| tNoResponseTimer | 4.5–5.5 s | 无应答总超时（之后回退/报错） |
+| tPSTransition | 450–550 ms | 电源状态切换窗口 |
+| tSrcRecover | 660–1000 ms | Source 恢复时间窗 |
 | nHardResetCount | 2 | Hard Reset 重试上限 |
-| tFirstSourceCap | 约 100~250 ms（见规范） | attach 后首包 Source_Cap 窗口 |
+| tFirstSourceCap | 约 100–250 ms（见规范） | attach 后首包 Source_Cap 窗口 |
 
 PE 实现要点：
 
-1. MessageID 计数器**每 SOP 类型、每方向**独立 0~7 循环；重复 ID 丢包仍回 GoodCRC；
+1. MessageID 计数器**每 SOP 类型、每方向**独立 0–7 循环；重复 ID 丢包仍回 GoodCRC；
 2. 收到 Request 时校验 RDO 对象位置、电流是否超 PDO 上限，违规回 Reject（3.0+ 可回 Not_Supported）；
 3. 状态机必须处理 Wait（对方稍等）与超时重试的边界；Hard Reset 后从 vSafe0V 重新走协商；
 4. SOP' 查询线缆能力在 EPR/高电流场景是前置步骤，勿遗漏；

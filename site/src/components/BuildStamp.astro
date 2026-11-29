@@ -12,12 +12,14 @@ const COPY = {
   },
 };
 const { sha, time, iso } = build as { sha: string; time: string; iso: string };
+const locale = Astro.currentLocale === 'en' || Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/') ? 'en' : 'zh';
+const text = COPY[locale];
 ---
-<div class="build-stamp" data-build-stamp data-sha={sha} data-copy={JSON.stringify(COPY)} data-pagefind-ignore="all">
-  <span class="bs-item"><span data-bs="updated">{COPY.zh.updated}</span> <time datetime={iso}>{time}</time></span>
-  <span class="bs-item"><span data-bs="version">{COPY.zh.version}</span> <span class="bs-sha">{sha}</span></span>
+<div class="build-stamp" data-build-stamp data-locale={locale} data-sha={sha} data-copy={JSON.stringify(COPY)} data-pagefind-ignore="all">
+  <span class="bs-item"><span data-bs="updated">{text.updated}</span> <time datetime={iso}>{time}</time></span>
+  <span class="bs-item"><span data-bs="version">{text.version}</span> <span class="bs-sha">{sha}</span></span>
   <span class="bs-fresh" data-build-fresh data-state="idle" hidden aria-live="polite"></span>
-  <button type="button" class="bs-refresh" data-build-refresh hidden>{COPY.zh.refresh}</button>
+  <button type="button" class="bs-refresh" data-build-refresh hidden>{text.refresh}</button>
 </div>
 <script>
   import { bootBuildStamps } from './build-stamp';

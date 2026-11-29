@@ -57,9 +57,9 @@ questions:
     m: pwr-typec
     type: single
     q: Type-C CC 连接去抖 tCCDebounce 的范围是？
-    options: [100 ~ 200 ms, 10 ~ 20 ms, 50 ~ 100 ms, 550 ~ 650 ms]
+    options: [100–200 ms, 10–20 ms, 50–100 ms, 550–650 ms]
     answer: 0
-    explain: Type-C 2.5 表 4-34：tCCDebounce 100~200 ms；tPDDebounce 10~20 ms；tErrorRecovery 550~650 ms。
+    explain: Type-C 2.5 表 4-34：tCCDebounce 100–200 ms；tPDDebounce 10–20 ms；tErrorRecovery 550–650 ms。
     src: 90-附录/03-时序参数全表.md
     ev: '| tCCDebounce（连接去抖） | 100 | 200 | ms |'
   - id: tc-008
@@ -103,9 +103,9 @@ questions:
     type: tf
     q: CDP 既能充电又能传数据。
     answer: true
-    explain: CDP（Charging Downstream Port）有数据通信，ICDP 1.5~5.0 A。
+    explain: CDP（Charging Downstream Port）有数据通信，ICDP 1.5–5.0 A。
     src: 30-枝干-接口与供电/03-BC1.2与专有快充.md
-    ev: '| CDP | Charging Downstream Port（充电下行口） | 有 | ICDP 1.5~5.0 A |'
+    ev: '| CDP | Charging Downstream Port（充电下行口） | 有 | ICDP 1.5–5.0 A |'
   - id: bc-005
     m: pwr-bc
     type: single
@@ -129,7 +129,7 @@ questions:
     m: pwr-pd
     type: order
     q: 排出一次 PD 显式契约协商的消息顺序。
-    items: [Source_Capabilities（1~7 个 PDO）, Request（选定一个 PDO）, Accept, PS_RDY（电源切换完成）]
+    items: [Source_Capabilities（1–7 个 PDO）, Request（选定一个 PDO）, Accept, PS_RDY（电源切换完成）]
     explain: 每条消息都要收到对方 GoodCRC；Sink 须在 tSenderResponse 内回 Request，PS_RDY 表示新电压就位。
     src: tech-doc/03-usb-pd-messages-timers.md
     ev: 'S-->>K: PS_RDY（电源切换完成）'
@@ -137,27 +137,27 @@ questions:
     m: pwr-pd
     type: single
     q: tSenderResponse（发送方等待响应）在 PD R3.3 Table 7.10 中的范围是？
-    options: [27 ~ 50 ms, 24 ~ 30 ms, 0.9 ~ 1.1 ms, 100 ~ 200 ms]
+    options: [27–50 ms, 24–30 ms, 0.9–1.1 ms, 100–200 ms]
     answer: 0
-    explain: 27~50 ms；旧表写的 24~30 ms 已按规范更正。0.9~1.1 ms 是 tReceive。
+    explain: 27–50 ms；旧表写的 24–30 ms 已按规范更正。0.9–1.1 ms 是 tReceive。
     src: 90-附录/03-时序参数全表.md
     ev: '| tSenderResponse | 27 | — | 50 | ms |'
   - id: pd-004
     m: pwr-pd
     type: single
     q: PD 消息头中 Message ID 的取值范围是？
-    options: [0 ~ 7 循环, 0 ~ 15 循环, 0 ~ 255, 只有 0 和 1]
+    options: [0–7 循环, 0–15 循环, 0–255, 只有 0 和 1]
     answer: 0
-    explain: Message ID 占 bit 11:9，0~7 循环，配合 GoodCRC 去重/确认。
+    explain: Message ID 占 bit 11:9，0–7 循环，配合 GoodCRC 去重/确认。
     src: 30-枝干-接口与供电/04-USBPD协议.md
-    ev: '| 11:9 | Message ID | 消息序号（0~7 循环），配合 GoodCRC 去重/确认 |'
+    ev: '| 11:9 | Message ID | 消息序号（0–7 循环），配合 GoodCRC 去重/确认 |'
   - id: pd-005
     m: pwr-pd
     type: single
     q: Source_Capabilities 最多携带几个 PDO？
     options: ['7', '4', '8', '16']
     answer: 0
-    explain: 消息 = 16 位消息头 + 0~7 个 32 位数据对象。
+    explain: 消息 = 16 位消息头 + 0–7 个 32 位数据对象。
     src: 30-枝干-接口与供电/04-USBPD协议.md
     ev: Source 广播 PDO 列表（最多 7 个）
   - id: pd-006
@@ -253,11 +253,11 @@ questions:
     m: hs-usb3
     type: single
     q: USB 3.x 链路层定时器的公差是？
-    options: [0 ~ +50%, ±10%, ±500 ppm, 0 ~ +10%]
+    options: [0–+50%, ±10%, ±500 ppm, 0–+10%]
     answer: 0
-    explain: USB 3.2 spec §7.5：链路层定时器容差统一为 0~+50%。
+    explain: USB 3.2 spec §7.5：链路层定时器容差统一为 0–+50%。
     src: 90-附录/03-时序参数全表.md
-    ev: 链路层定时器容差统一为 **0~+50%**（§7.5）
+    ev: 链路层定时器容差统一为 **0–+50%**（§7.5）
   - id: u3-007
     m: hs-usb3
     type: single

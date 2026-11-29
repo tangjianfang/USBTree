@@ -2,6 +2,7 @@
 // 借鉴 行知学 专注模式：顶栏只有 关闭 / 进度 / 计时；单选与判断「点选即判」，多选 / 填空 / 排序用确认按钮；
 // 结果页给正确率、用时、星级、分章节成绩与「再练错题」。
 import { t } from './i18n';
+import { isEnPath, withLocale } from './locale';
 import { emit, quality, shuffle, esc, rich, starStr, data, project } from './engine';
 
 type Mode = 'practice' | 'test' | 'review';
@@ -10,6 +11,22 @@ type Res = { id: string; ok: boolean; ms: number; given?: string };
 
 const TYPE_LABEL = (k: string) => t(`qz.${k}`);
 const normFill = (s: string) => s.normalize('NFKC').toLowerCase().replace(/\s+/g, '').replace(/[。．.，,]$/, '');
+
+function localizeItem(q: any) {
+  if (!isEnPath(location.pathname)) return q;
+  const link = (s: any) => s ? { ...s, url: withLocale(true, s.url), title: s.titleEn || s.title } : s;
+  return {
+    ...q,
+    q: q.qEn || q.q,
+    explain: q.explainEn || q.explain,
+    options: q.optionsEn || q.options,
+    items: q.itemsEn || q.items,
+    front: q.frontEn || q.front,
+    back: q.backEn || q.back,
+    src: link(q.src),
+    see: link(q.see),
+  };
+}
 
 function prep(q: any) {
   // 选项打乱并记录映射；判断题固定「正确 / 错误」
@@ -24,16 +41,19 @@ function prep(q: any) {
 }
 
 export function runQuiz(root: HTMLElement, items: any[], o: Opts) {
-  const qs = items.map(prep);
+  const en = isEnPath(location.pathname);
+  const home = en ? '/en/learn/' : '/learn/';
+  const qlang = en ? 'en' : 'zh-CN';
+  const qs = items.map((q) => prep(localizeItem(q)));
   const results: (Res | null)[] = qs.map(() => null);
   const answers: any[] = qs.map(() => null); // 测试模式暂存
   let idx = 0, t0 = Date.now(), qStart = Date.now(), timer = 0;
   const chap = new Map<string, string>(); const mtitle = new Map<string, string>();
   const d = data();
-  for (const m of d.modules) { chap.set(m.id, t(`cat.${m.category}`)); mtitle.set(m.id, m.title); }
+  for (const m of d.modules) { chap.set(m.id, t(`cat.${m.category}`)); mtitle.set(m.id, en && m.titleEn ? m.titleEn : m.title); }
 
   root.innerHTML = `<div class="qz" data-mode="${o.mode}">
-    <div class="qz-top"><a class="qz-close" href="${o.back ?? '/learn/'}" aria-label="${t('qz.exit')}">✕</a>
+    <div class="qz-top"><a class="qz-close" href="${o.back ?? home}" aria-label="${t('qz.exit')}">✕</a>
       <div class="qz-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${qs.length}"><i></i></div>
       <span class="qz-count"></span>${o.seconds ? '<span class="qz-timer" aria-live="off"></span>' : ''}</div>
     <div class="qz-body" aria-live="polite"></div>
@@ -52,15 +72,15 @@ export function runQuiz(root: HTMLElement, items: any[], o: Opts) {
     bar.style.width = `${(idx / qs.length) * 100}%`; cnt.textContent = `${idx + 1} / ${qs.length}`;
     const head = `<p class="qz-meta"><span class="qz-type" data-type="${q.type}">${TYPE_LABEL(q.type)}</span><span>${esc(chap.get(q.m))} · ${esc(mtitle.get(q.m))}</span></p>`;
     if (q.type === 'card') {
-      body.innerHTML = `${head}<div class="fc" tabindex="0" lang="zh-CN"><div class="fc-front">${rich(q.front)}</div><div class="fc-back" hidden>${rich(q.back)}<p class="qz-src">${t('qz.src')}<a href="${q.src.url}">${esc(q.src.title)}</a></p></div></div>`;
+      body.innerHTML = `${head}<div class="fc" tabindex="0" lang="${qlang}"><div class="fc-front">${rich(q.front)}</div><div class="fc-back" hidden>${rich(q.back)}<p class="qz-src">${t('qz.src')}<a href="${q.src.url}">${esc(q.src.title)}</a></p></div></div>`;
       foot.innerHTML = `<button class="qz-btn primary" data-act="flip">${t('qz.flip')}</button>`;
       return;
     }
     let inner = '';
-    if (q.opts) inner = `<div class="qz-opts" lang="zh-CN" role="${q.type === 'multi' ? 'group' : 'radiogroup'}">${q.opts.map((t: string, i: number) => `<button class="qz-opt" data-i="${i}" aria-pressed="false"><b>${q.type === 'tf' ? (i ? '✗' : '✓') : 'ABCDEFG'[i]}</b><span>${rich(t)}</span></button>`).join('')}</div>`;
+    if (q.opts) inner = `<div class="qz-opts" lang="${qlang}" role="${q.type === 'multi' ? 'group' : 'radiogroup'}">${q.opts.map((t: string, i: number) => `<button class="qz-opt" data-i="${i}" aria-pressed="false"><b>${q.type === 'tf' ? (i ? '✗' : '✓') : 'ABCDEFG'[i]}</b><span>${rich(t)}</span></button>`).join('')}</div>`;
     else if (q.type === 'fill') inner = `<input class="qz-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t('qz.input')}" aria-label="${t('qz.input')}">`;
     else if (q.type === 'order') inner = `<ol class="qz-picked" aria-label="${t('qz.yourOrder')}"></ol><div class="qz-pool">${q.pool.map((i: number) => `<button class="qz-chip" data-i="${i}">${rich(q.items[i])}</button>`).join('')}</div><p class="qz-hint">${t('qz.orderHint')}</p>`;
-    body.innerHTML = `${head}<h2 class="qz-q" lang="zh-CN">${rich(q.q).replace(/_{2,}/g, '<span class="blank">＿＿</span>')}</h2>${q.type === 'multi' ? `<p class="qz-hint">${t('qz.multiHint')}</p>` : ''}${inner}`;
+    body.innerHTML = `${head}<h2 class="qz-q" lang="${qlang}">${rich(q.q).replace(/_{2,}/g, '<span class="blank">＿＿</span>')}</h2>${q.type === 'multi' ? `<p class="qz-hint">${t('qz.multiHint')}</p>` : ''}${inner}`;
     const prev = answers[idx];
     if (o.mode === 'test' && prev != null) restore(q, prev);
     const needConfirm = q.type === 'multi' || q.type === 'fill' || q.type === 'order';
@@ -104,7 +124,7 @@ export function runQuiz(root: HTMLElement, items: any[], o: Opts) {
     emit('ans', { id: q.id, ok, ms, q: quality(ok, ms), m: q.m });
     body.querySelectorAll('button, input').forEach((b) => ((b as any).disabled = true));
     if (q.opts) body.querySelectorAll('.qz-opt').forEach((b) => { const i = +(b as HTMLElement).dataset.i!; if (q.correct.includes(i)) b.classList.add('right'); else if (b.getAttribute('aria-pressed') === 'true') b.classList.add('wrong'); });
-    body.insertAdjacentHTML('beforeend', `<div class="qz-fb ${ok ? 'ok' : 'no'}" role="status"><p class="qz-verdict">${ok ? t('qz.right') : t('qz.wrong')}</p>${!ok || !q.opts ? `<p><b>${t('qz.answer')}</b>${rich(answerText(q))}</p>` : ''}<p lang="zh-CN">${rich(q.explain)}</p><p class="qz-src">${t('qz.src')}<a href="${q.src.url}">${esc(q.src.title)}</a>${q.see ? ` · ${t('qz.case')}<a href="${q.see.url}">${esc(q.see.title)}</a>` : ''}</p></div>`);
+    body.insertAdjacentHTML('beforeend', `<div class="qz-fb ${ok ? 'ok' : 'no'}" role="status"><p class="qz-verdict">${ok ? t('qz.right') : t('qz.wrong')}</p>${!ok || !q.opts ? `<p><b>${t('qz.answer')}</b>${rich(answerText(q))}</p>` : ''}<p lang="${qlang}">${rich(q.explain)}</p><p class="qz-src">${t('qz.src')}<a href="${q.src.url}">${esc(q.src.title)}</a>${q.see ? ` · ${t('qz.case')}<a href="${q.see.url}">${esc(q.see.title)}</a>` : ''}</p></div>`);
     foot.innerHTML = `<button class="qz-btn primary" data-act="next">${idx < qs.length - 1 ? t('qz.next') : t('qz.seeResult')}</button>`;
     (foot.querySelector('button') as HTMLElement).focus({ preventScroll: true });
   }
@@ -138,7 +158,7 @@ export function runQuiz(root: HTMLElement, items: any[], o: Opts) {
       ${o.mode === 'test' ? `<h3>${t('res.byChapter')}</h3><ul class="rlist">${rows(byC, (k) => k)}</ul>` : ''}
       <h3>${t(o.mode === 'test' ? 'res.byModuleWeak' : 'res.byModule')}</h3><ul class="rlist">${rows(byM, (k) => mtitle.get(k) ?? k)}</ul>
       ${wrong.length ? `<details class="qz-wrong" ${o.mode === 'test' ? 'open' : ''}><summary>${t('res.wrongList', { n: wrong.length })}</summary>${wrong.map((q) => `<div class="wq"><p class="qz-q">${rich(q.q)}</p><p><b>${t('qz.answer')}</b>${rich(answerText(q))}</p><p>${rich(q.explain)}</p><p class="qz-src">${t('qz.src')}<a href="${q.src.url}">${esc(q.src.title)}</a></p></div>`).join('')}</details>` : ''}
-      <div class="qz-actions">${wrong.length ? `<button class="qz-btn primary" data-act="redo">${t('res.redo', { n: wrong.length })}</button>` : ''}${o.again ? `<button class="qz-btn" data-act="again">${t('res.again')}</button>` : ''}<a class="qz-btn ghost" href="/learn/">${t('qz.back')}</a></div></div>`;
+      <div class="qz-actions">${wrong.length ? `<button class="qz-btn primary" data-act="redo">${t('res.redo', { n: wrong.length })}</button>` : ''}${o.again ? `<button class="qz-btn" data-act="again">${t('res.again')}</button>` : ''}<a class="qz-btn ghost" href="${home}">${t('qz.back')}</a></div></div>`;
     root.querySelector('[data-act="redo"]')?.addEventListener('click', () => runQuiz(root, wrong.map((q) => items.find((x) => x.id === q.id)), { ...o, mode: 'practice', seconds: undefined, title: t('sess.redo') }));
     root.querySelector('[data-act="again"]')?.addEventListener('click', () => o.again!());
     root.scrollIntoView({ block: 'start' });
@@ -182,7 +202,7 @@ export function runQuiz(root: HTMLElement, items: any[], o: Opts) {
     if (k === 'Enter') { const b = foot.querySelector('.qz-btn.primary, .qz-btn') as HTMLButtonElement | null; if (b && !(ev.target as HTMLElement).matches('button')) { ev.preventDefault(); b.click(); } }
     else if (/^[1-7]$/.test(k) && q.opts && !(ev.target as HTMLElement).matches('input')) (body.querySelector(`.qz-opt[data-i="${+k - 1}"]`) as HTMLElement | null)?.click();
   };
-  if (!qs.length) { root.innerHTML = `<div class="lr-empty"><p>${t('qz.empty')}</p><a class="qz-btn primary" href="/learn/">${t('qz.back')}</a></div>`; return; }
+  if (!qs.length) { root.innerHTML = `<div class="lr-empty"><p>${t('qz.empty')}</p><a class="qz-btn primary" href="${home}">${t('qz.back')}</a></div>`; return; }
   show();
 }
 

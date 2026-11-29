@@ -44,7 +44,7 @@ generated: 2026-11-29
 
 | 线 | 名称 | 电气规格 | 功能 |
 |---|---|---|---|
-| 1 | VBUS | 4.75~5.25 V（源端），最坏情形设备端可低至 4.4 V | 总线供电 |
+| 1 | VBUS | 4.75–5.25 V（源端），最坏情形设备端可低至 4.4 V | 总线供电 |
 | 2 | D− | 90 Ω 差分阻抗双绞线，与 D+ 成对 | 差分数据 |
 | 3 | D+ | 同上 | 差分数据 |
 | 4 | GND | — | 参考地 / 回流 |
@@ -105,7 +105,7 @@ graph TD
 | 驱动幅度 | 0 / 3.3 V 单端摆幅（差分） | 同 FS |
 | 差分接收器灵敏度 | |VID| ≥ 200 mV | 同 |
 | 单端阈值 | 0.8 / 2.0 V 之间 | 同 |
-| 上升/下降时间 | 4~20 ns | 75~300 ns |
+| 上升/下降时间 | 4–20 ns | 75–300 ns |
 
 **J/K 状态极性相反**是 LS 的著名坑：
 
@@ -120,7 +120,7 @@ graph TD
 
 - 每方向一对独立差分线（SSTX+/− 主机→设备，SSRX+/− 设备→主机），**全双工**，与 2.0 的半双工轮询根本不同。
 - 8b/10b（Gen1，5 Gbps→有效 4 Gbps）→ 128b/132b（Gen2，10 Gbps，效率 97.7%）。
-- 幅度降到约 800~1200 mV 峰峰值（Gen1），通过均衡 (Equalization) 补偿通道损耗。
+- 幅度降到约 800–1200 mV 峰峰值（Gen1），通过均衡 (Equalization) 补偿通道损耗。
 - 线缆认证分级、主动线缆（红光雷电线/光纤）与 E-marker 详见 [AlternateMode 与 E-marker](23-altmode-emarker.md)。
 - 信号完整性验证手段：眼图 (Eye Diagram)、TDR 阻抗测量——属于[合规认证](51-compliance-security.md)的电气测试项。
 
@@ -199,10 +199,10 @@ HS 设备接入时先被识别为 FS（D+ 上拉），复位信号结束后发�
 sequenceDiagram
     participant H as 主机/集线器
     participant D as HS设备(现以FS上拉)
-    Note over D: 复位结束后, 设备发 Chirp K<br/>(持续 1~7 ms 的 K 电平, TUCH)
-    D->>H: Chirp K (1~7 ms)
+    Note over D: 复位结束后, 设备发 Chirp K<br/>(持续 1–7 ms 的 K 电平, TUCH)
+    D->>H: Chirp K (1–7 ms)
     alt 主机支持 HS
-        H->>D: K/J 交替序列<br/>(每拍 40~60 µs, 持续到复位结束前 100~500 µs)
+        H->>D: K/J 交替序列<br/>(每拍 40–60 µs, 持续到复位结束前 100–500 µs)
         Note over D: 检测到 ≥3 组 KJ → 判定主机支持
         D->>D: 切换到 HS PHY, 撤掉 1.5kΩ 上拉
         Note over H,D: 之后以 480 Mbps 通信, 45Ω 端接
@@ -214,7 +214,7 @@ sequenceDiagram
 
 排查联想：**HS 设备始终以 FS 运行**，多半是 Chirp 握手环节失败（PHY 供电不足、时钟偏差、上拉未按规范撤除）。更多见[排查手册](50-debug-troubleshooting.md)。
 
->  勘误（evolve #3）：本节此前误写设备 Chirp 为"17~20 ms"、主机序列"每段 1~7 ms/共 40~60 ms"——均不正确。规范值：设备 Chirp K（TUCH）**1~7 ms**，主机 KJ 交替每拍（TDCHBIT）**40~60 µs**，见 USB 2.0 spec Table 7-5 与 [时序参数全表](90-quick-reference.md) §1.2。
+>  勘误（evolve #3）：本节此前误写设备 Chirp 为"17–20 ms"、主机序列"每段 1–7 ms/共 40–60 ms"——均不正确。规范值：设备 Chirp K（TUCH）**1–7 ms**，主机 KJ 交替每拍（TDCHBIT）**40–60 µs**，见 USB 2.0 spec Table 7-5 与 [时序参数全表](90-quick-reference.md) §1.2。
 
 ### 6. 时钟与容差
 

@@ -160,7 +160,7 @@ questions:
     q: Boot 键盘的 Input 报告固定多少字节？
     options: ['8', '6', '3', '64']
     answer: 0
-    explain: 字节 0 修饰键、字节 1 保留、字节 2~7 共 6 个键码（6KRO）。
+    explain: 字节 0 修饰键、字节 1 保留、字节 2–7 共 6 个键码（6KRO）。
     src: 20-枝干-设备类协议/HID-人机接口设备/05-键盘详解.md
     ev: Input 报告是**固定 8 字节**
   - id: hida-002
@@ -169,7 +169,7 @@ questions:
     q: Boot 键盘修饰键字节中，bit1 对应哪个键？
     options: [左 Shift, 左 Ctrl, 左 Alt, 右 Shift]
     answer: 0
-    explain: bit0 左Ctrl、bit1 左Shift、bit2 左Alt、bit3 左GUI、bit4~7 对应右侧。
+    explain: bit0 左Ctrl、bit1 左Shift、bit2 左Alt、bit3 左GUI、bit4–7 对应右侧。
     src: 90-附录/02-速查表大全.md
     ev: '| 键 | 左Ctrl | 左Shift | 左Alt | 左GUI | 右Ctrl | 右Shift | 右Alt | 右GUI |'
   - id: hida-003
@@ -177,9 +177,9 @@ questions:
     type: fill
     q: 键盘页中 Enter 键的 Usage ID 是 0x__。
     answer: ['28', '0x28']
-    explain: A~Z 0x04~0x1D、Enter 0x28、Esc 0x29、Backspace 0x2A、Tab 0x2B、Space 0x2C。
+    explain: A–Z 0x04–0x1D、Enter 0x28、Esc 0x29、Backspace 0x2A、Tab 0x2B、Space 0x2C。
     src: 90-附录/02-速查表大全.md
-    ev: '| A~Z | 0x04~0x1D | Enter | 0x28 |'
+    ev: '| A–Z | 0x04–0x1D | Enter | 0x28 |'
   - id: hida-004
     m: cls-hid-adv
     type: single
@@ -195,7 +195,7 @@ questions:
     q: Boot 鼠标 Input 报告的基准长度是？
     options: [3 字节, 8 字节, 4 字节, 6 字节]
     answer: 0
-    explain: 按键 1 字节 + X、Y 相对位移各 1 字节（−127~127）。
+    explain: 按键 1 字节 + X、Y 相对位移各 1 字节（−127–127）。
     src: 20-枝干-设备类协议/HID-人机接口设备/06-鼠标详解.md
     ev: Input 报告固定为 3 字节
   - id: hida-006

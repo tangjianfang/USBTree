@@ -240,7 +240,7 @@ USB-IF 的市场命名在 2019 年彻底重编，"USB 3.0/3.1"的说法已被官
 |---|---|---|
 | USB 1.x/2.0 | 单位负载 (Unit Load) 100 mA，配置后高功耗 500 mA | 2.5 W (5V×0.5A) |
 | USB 3.x | 150 mA 单位负载，配置后 900 mA | 4.5 W |
-| BC 1.2（充电规范） | DCP/CDP 端口 | 设备可取 IDEV_CHG ≤1.5 A（7.5 W）；端口额定 CDP 1.5~5.0 A、DCP 0.5~5.0 A（BC 1.2 Table 5-2） |
+| BC 1.2（充电规范） | DCP/CDP 端口 | 设备可取 IDEV_CHG ≤1.5 A（7.5 W）；端口额定 CDP 1.5–5.0 A、DCP 0.5–5.0 A（BC 1.2 Table 5-2） |
 | Type-C 电阻编码 | Rp 声明电流 | 15 W (5V×3A) |
 | USB PD 2.0/3.0 | CC 线数字协商 | 100 W (20V×5A) |
 | USB PD 3.1 EPR | 扩展功率范围 | 240 W (48V×5A) |
@@ -347,17 +347,17 @@ USB-IF 多次改名，市面包装混乱，对照如下：
 | 场景 | 版本路径 | 典型实测吞吐 |
 | --- | --- | --- |
 | HID 键鼠/串口芯片 | 2.0 FS | KB/s 级（瓶颈在轮询间隔与器件） |
-| UVC 摄像头 1080p30 | HS | 视压缩 ~10-30 MB/s（接近 HS 上限的一半即告警） |
-| 传统 U 盘 | HS / SS 5G | HS ~30-40 MB/s；SS U 盘 ~150-400 MB/s（介质为主瓶颈） |
-| SATA SSD 盒 | SS 5G / 10G | ~400-450 MB/s / ~900 MB/s |
-| NVMe 盒 | 10G / 20G | ~900-1000 MB/s / ~1800-2000 MB/s |
-| 千兆/2.5G 网卡 | SS 5G | ~118 / ~290 MB/s（网卡线速） |
+| UVC 摄像头 1080p30 | HS | 视压缩 ≈10-30 MB/s（接近 HS 上限的一半即告警） |
+| 传统 U 盘 | HS / SS 5G | HS–30-40 MB/s；SS U 盘 ≈150-400 MB/s（介质为主瓶颈） |
+| SATA SSD 盒 | SS 5G / 10G | ≈400-450 MB/s / ≈900 MB/s |
+| NVMe 盒 | 10G / 20G | ≈900-1000 MB/s / ≈1800-2000 MB/s |
+| 千兆/2.5G 网卡 | SS 5G | ≈118 / ≈290 MB/s（网卡线速） |
 | 4K60 UVC + 存储并发 | 10G | 视频占用后存储明显降速（共享通道） |
 | RAID 阵列盒 | USB4 40G | 数 GB/s（受 RAID/介质限制，难以打满 40G） |
 
-读法：**10 Gbps ≈ 1000 MB/s 理论、~900 MB/s 实际**是工程速算锚点；SS 链路协议开销后有效约 4 Gbps（Gen1）→ 9.7 Gbps（Gen2）。
+读法：**10 Gbps ≈ 1000 MB/s 理论、≈900 MB/s 实际**是工程速算锚点；SS 链路协议开销后有效约 4 Gbps（Gen1）→ 9.7 Gbps（Gen2）。
 
-换算速查：5 Gbps→约 500 MB/s；10 Gbps→约 1000 MB/s；20 Gbps→约 2000 MB/s；40 Gbps→约 4000 MB/s；再按 80%~97% 编码效率与实际协议开销打折。存储设备实测若只有线速的 30%~40%，先怀疑介质与桥接芯片，而不是线缆。
+换算速查：5 Gbps→约 500 MB/s；10 Gbps→约 1000 MB/s；20 Gbps→约 2000 MB/s；40 Gbps→约 4000 MB/s；再按 80%≈97% 编码效率与实际协议开销打折。存储设备实测若只有线速的 30%≈40%，先怀疑介质与桥接芯片，而不是线缆。
 
 ### 六、选型建议（按场景）
 
@@ -398,7 +398,7 @@ USB-IF 多次改名，市面包装混乱，对照如下：
 | 术语 | 含义 |
 | --- | --- |
 | Gen 1x1 / 2x1 / 2x2 | 3.2 通道配置：代次 × lane 数 |
-| U0~U3 | 3.x 链路电源状态（01 叶） |
+| U0–U3 | 3.x 链路电源状态（01 叶） |
 | LTSSM | 链路训练状态机（01 叶） |
 | TT / split | 2.0 hub 的高低速事务转换 |
 | Route String | 3.x 包头路由字段（01 叶） |
@@ -512,7 +512,7 @@ graph LR
 
 ### 4. 端点与管道：一切通信的落点
 
-- **端点 (Endpoint)**：设备端的数据收发缓冲区，用 4 位编号（0~15）+ 1 位方向（IN=设备→主机，OUT=主机→设备）标识。**IN/OUT 以主机视角命名**。
+- **端点 (Endpoint)**：设备端的数据收发缓冲区，用 4 位编号（0–15）+ 1 位方向（IN=设备→主机，OUT=主机→设备）标识。**IN/OUT 以主机视角命名**。
 - **端点 0**：每个设备必有，双向，专用于控制传输（枚举与标准请求），也叫**默认控制管道**。
 - **管道 (Pipe)**：主机端软件对"某端点+传输类型+带宽+特性"的逻辑抽象：
   - **消息管道 (Message Pipe)**：仅端点 0，有固定格式（Setup/Data/Status）；
@@ -691,7 +691,7 @@ generated: 2026-11-29
 
 | 线 | 名称 | 电气规格 | 功能 |
 |---|---|---|---|
-| 1 | VBUS | 4.75~5.25 V（源端），最坏情形设备端可低至 4.4 V | 总线供电 |
+| 1 | VBUS | 4.75–5.25 V（源端），最坏情形设备端可低至 4.4 V | 总线供电 |
 | 2 | D− | 90 Ω 差分阻抗双绞线，与 D+ 成对 | 差分数据 |
 | 3 | D+ | 同上 | 差分数据 |
 | 4 | GND | — | 参考地 / 回流 |
@@ -752,7 +752,7 @@ graph TD
 | 驱动幅度 | 0 / 3.3 V 单端摆幅（差分） | 同 FS |
 | 差分接收器灵敏度 | |VID| ≥ 200 mV | 同 |
 | 单端阈值 | 0.8 / 2.0 V 之间 | 同 |
-| 上升/下降时间 | 4~20 ns | 75~300 ns |
+| 上升/下降时间 | 4–20 ns | 75–300 ns |
 
 **J/K 状态极性相反**是 LS 的著名坑：
 
@@ -767,7 +767,7 @@ graph TD
 
 - 每方向一对独立差分线（SSTX+/− 主机→设备，SSRX+/− 设备→主机），**全双工**，与 2.0 的半双工轮询根本不同。
 - 8b/10b（Gen1，5 Gbps→有效 4 Gbps）→ 128b/132b（Gen2，10 Gbps，效率 97.7%）。
-- 幅度降到约 800~1200 mV 峰峰值（Gen1），通过均衡 (Equalization) 补偿通道损耗。
+- 幅度降到约 800–1200 mV 峰峰值（Gen1），通过均衡 (Equalization) 补偿通道损耗。
 - 线缆认证分级、主动线缆（红光雷电线/光纤）与 E-marker 详见 [AlternateMode 与 E-marker](23-altmode-emarker.md)。
 - 信号完整性验证手段：眼图 (Eye Diagram)、TDR 阻抗测量——属于[合规认证](51-compliance-security.md)的电气测试项。
 
@@ -846,10 +846,10 @@ HS 设备接入时先被识别为 FS（D+ 上拉），复位信号结束后发�
 sequenceDiagram
     participant H as 主机/集线器
     participant D as HS设备(现以FS上拉)
-    Note over D: 复位结束后, 设备发 Chirp K<br/>(持续 1~7 ms 的 K 电平, TUCH)
-    D->>H: Chirp K (1~7 ms)
+    Note over D: 复位结束后, 设备发 Chirp K<br/>(持续 1–7 ms 的 K 电平, TUCH)
+    D->>H: Chirp K (1–7 ms)
     alt 主机支持 HS
-        H->>D: K/J 交替序列<br/>(每拍 40~60 µs, 持续到复位结束前 100~500 µs)
+        H->>D: K/J 交替序列<br/>(每拍 40–60 µs, 持续到复位结束前 100–500 µs)
         Note over D: 检测到 ≥3 组 KJ → 判定主机支持
         D->>D: 切换到 HS PHY, 撤掉 1.5kΩ 上拉
         Note over H,D: 之后以 480 Mbps 通信, 45Ω 端接
@@ -861,7 +861,7 @@ sequenceDiagram
 
 排查联想：**HS 设备始终以 FS 运行**，多半是 Chirp 握手环节失败（PHY 供电不足、时钟偏差、上拉未按规范撤除）。更多见[排查手册](50-debug-troubleshooting.md)。
 
->  勘误（evolve #3）：本节此前误写设备 Chirp 为"17~20 ms"、主机序列"每段 1~7 ms/共 40~60 ms"——均不正确。规范值：设备 Chirp K（TUCH）**1~7 ms**，主机 KJ 交替每拍（TDCHBIT）**40~60 µs**，见 USB 2.0 spec Table 7-5 与 [时序参数全表](90-quick-reference.md) §1.2。
+>  勘误（evolve #3）：本节此前误写设备 Chirp 为"17–20 ms"、主机序列"每段 1–7 ms/共 40–60 ms"——均不正确。规范值：设备 Chirp K（TUCH）**1–7 ms**，主机 KJ 交替每拍（TDCHBIT）**40–60 µs**，见 USB 2.0 spec Table 7-5 与 [时序参数全表](90-quick-reference.md) §1.2。
 
 ### 6. 时钟与容差
 
@@ -944,7 +944,7 @@ PID 字节 = PID[3:0] + 反码 ~PID[3:0]（高 4 位），线上 LSB 先发。
 | **事务 (Transaction)** | 完成一次数据搬运的包序列：**令牌 → (数据) → 握手** | 一次批量 OUT = OUT+DATA1+ACK |
 | **传输 (Transfer)** | 逻辑上有意义的一次应用数据流，由多个事务构成 | 一次控制传输（三阶段）、一个 1 MB 文件的批量传输 |
 
-记忆：传输 = 事务×N，事务 = 包×2~3。
+记忆：传输 = 事务×N，事务 = 包×2–3。
 
 ### 2. PID：包的身份牌
 
@@ -1052,8 +1052,8 @@ HSK  : SYNC8+PID8+EOP3 ≈ 19 bit
 | 速率/类型 | 理论上限（数据） | 典型实测 |
 |---|---|---|
 | FS 批量 | ≈ 1.216 MB/s | ≈ 1 MB/s |
-| HS 批量 | 13×512B/微帧 ≈ 53.2 MB/s | 35~45 MB/s |
-| SS 批量 | ≈ 500 MB/s（Gen1 流） | 350~450 MB/s |
+| HS 批量 | 13×512B/微帧 ≈ 53.2 MB/s | 35–45 MB/s |
+| SS 批量 | ≈ 500 MB/s（Gen1 流） | 350–450 MB/s |
 | FS 同步 | 1023 B/ms ≈ 1.023 MB/s | — |
 | HS 同步 | 1024B×3/微帧 ≈ 24.576 MB/s | — |
 
@@ -1107,7 +1107,7 @@ bInterval 语义：
 
 | 速率/类型 | 解释 | 范围 | 最高轮询率 |
 |---|---|---|---|
-| LS 中断 | 帧数（ms），实际主机多按 ≥10 ms 处理 | 10–255 | ~100 Hz |
+| LS 中断 | 帧数（ms），实际主机多按 ≥10 ms 处理 | 10–255 | ≈100 Hz |
 | FS 中断 | 帧数（ms） | 1–255 | **1000 Hz**（bInterval=1） |
 | FS 同步 | 2^(bInterval−1) 帧 | 1–16 | 1000 Hz |
 | HS 中断/同步 | 2^(bInterval−1) 微帧 | 1–16（125 µs – 4.096 s） | **8000 Hz**（bInterval=1） |
@@ -1115,7 +1115,7 @@ bInterval 语义：
 
 - HS 高带宽：wMaxPacketSize bit12:11 = 每微帧附加事务数（0–2，即 1–3 个事务）。
 - 规则：USB 2.0 周期性传输（中断+同步）最多占 FS 帧 90% / HS 微帧 80%。
-- 鼠标回报率：全速中断 bInterval=1 即 1 ms = 1000 Hz（全速上限）；高速 bInterval=1 为 125 µs = 8000 Hz，bInterval=4 为 8×125 µs = 1 ms = 1000 Hz。高带宽（每微帧 2~3 个事务）只增加每微帧字节数，且要求 bInterval=1。
+- 鼠标回报率：全速中断 bInterval=1 即 1 ms = 1000 Hz（全速上限）；高速 bInterval=1 为 125 µs = 8000 Hz，bInterval=4 为 8×125 µs = 1 ms = 1000 Hz。高带宽（每微帧 2–3 个事务）只增加每微帧字节数，且要求 bInterval=1。
 
 ## 原文：06-四种传输类型
 
@@ -1171,22 +1171,22 @@ sequenceDiagram
 
 | 速率/类型 | bInterval 含义 |
 |---|---|
-| LS 中断 | 帧数，单位 1 ms；合法 10~255（最快约 100 Hz） |
-| FS 中断 | 帧数，单位 1 ms；合法 1~255。bInterval=1 即 1 ms = **1000 Hz**，这是全速中断的上限 |
-| FS 同步 | 2^(bInterval−1) 个帧（1 ms）；bInterval 1~16，即 1 ms~32.768 s |
-| HS 中断/同步 | 2^(bInterval−1) × 125 µs；bInterval **1~16**，即 125 µs~**4.096 s** |
-| SS 中断/同步 | 与高速相同：2^(bInterval−1) × 125 µs，bInterval 1~16（125 µs~4.096 s） |
+| LS 中断 | 帧数，单位 1 ms；合法 10–255（最快约 100 Hz） |
+| FS 中断 | 帧数，单位 1 ms；合法 1–255。bInterval=1 即 1 ms = **1000 Hz**，这是全速中断的上限 |
+| FS 同步 | 2^(bInterval−1) 个帧（1 ms）；bInterval 1–16，即 1 ms–32.768 s |
+| HS 中断/同步 | 2^(bInterval−1) × 125 µs；bInterval **1–16**，即 125 µs~**4.096 s** |
+| SS 中断/同步 | 与高速相同：2^(bInterval−1) × 125 µs，bInterval 1–16（125 µs–4.096 s） |
 
 - 错误重试与批量相同（ACK/NAK/重传），**保证送达**；
 - 鼠标回报率就是这条轮询上限（见[鼠标详解](12-hid-devices.md)）：全速中断 bInterval=1 为 1 ms（1000 Hz）；高速 bInterval=1 为 125 µs（8000 Hz），bInterval=4 为 2^(4−1)×125 µs = 1 ms（1000 Hz）。1000 Hz 用全速端点即可，不必是高速 bInterval=1。
 
->  勘误：此前把高速中断写成「1~16 微帧，即 125 µs~256 ms」，并把 1000 Hz 鼠标解释成「HS 指数取 1（125 µs）再加微帧内多次事务」。USB 2.0 spec §9.6.6：全速/高速同步与高速中断的 bInterval 取 1~16，用作 2^(bInterval−1) 的指数；周期见 §5.6.4（同步）与 §5.7.4（中断）。高速单位是 125 µs 微帧，所以上限是 2^15 × 125 µs = **4.096 s**，不是 16 个微帧，也不是 256 ms。USB 3.2 对 Enhanced SuperSpeed 中断/同步端点用同一公式（bInterval 1~16，单位 125 µs）。全速中断的 bInterval 则是毫秒数（1~255），bInterval=1 就是 1000 Hz。微帧内多次事务（高带宽，`wMaxPacketSize` bit12:11）只增加每微帧的字节数，而且高带宽端点必须 bInterval=1（§5.7.4），它不会把 125 µs 变成 1 ms。
+>  勘误：此前把高速中断写成「1–16 微帧，即 125 µs–256 ms」，并把 1000 Hz 鼠标解释成「HS 指数取 1（125 µs）再加微帧内多次事务」。USB 2.0 spec §9.6.6：全速/高速同步与高速中断的 bInterval 取 1–16，用作 2^(bInterval−1) 的指数；周期见 §5.6.4（同步）与 §5.7.4（中断）。高速单位是 125 µs 微帧，所以上限是 2^15 × 125 µs = **4.096 s**，不是 16 个微帧，也不是 256 ms。USB 3.2 对 Enhanced SuperSpeed 中断/同步端点用同一公式（bInterval 1–16，单位 125 µs）。全速中断的 bInterval 则是毫秒数（1–255），bInterval=1 就是 1000 Hz。微帧内多次事务（高带宽，`wMaxPacketSize` bit12:11）只增加每微帧的字节数，而且高带宽端点必须 bInterval=1（§5.7.4），它不会把 125 µs 变成 1 ms。
 
 ### 4. 同步传输 (Isochronous Transfer)
 
 - 目标：**每帧准时交付**（实时流丢不起等不起），代价是放弃重传；
 - 无握手包：接收方不回 ACK/NAK，CRC 错误的数据也交付上层（上层自行插值/丢帧）；
-- 带宽在配置时预留：FS ≤ 1023 B/帧；HS ≤ 1024 B/事务 ×(1~3 事务/微帧)（高带宽，wMaxPacketSize 的 bit12:11 声明事务数）；
+- 带宽在配置时预留：FS ≤ 1023 B/帧；HS ≤ 1024 B/事务 ×(1–3 事务/微帧)（高带宽，wMaxPacketSize 的 bit12:11 声明事务数）；
 - 端点对 (IN+OUT) + 可选反馈端点构成音频时钟闭环（异步音频为什么准，见 [UAC 概述](17-uac.md)）；
 - 视频流同理：UVC 在同步与批量之间做选择（[UVC 详解](16-uvc.md)）。
 
@@ -1233,7 +1233,7 @@ FS 帧（1 ms）同理。设计启示：
 
 规范口径（USB 2.0 spec §11.2.2）：
 
-- 帧间隔标称值 = **12,000 个全速位时间**；集线器帧定时器允许范围 11,958~12,042 位（即 **±42 位**，用于容纳主机与 hub 的时钟量化/抖动）。
+- 帧间隔标称值 = **12,000 个全速位时间**；集线器帧定时器允许范围 11,958–12,042 位（即 **±42 位**，用于容纳主机与 hub 的时钟量化/抖动）。
 - 高速侧同理：125 µs × 480 Mb/s = 60,000 个高速位时间，每 1 ms 帧含 8 个微帧（SOF 每微帧一个）。
 
 > 注意：网上常见"FS 帧有 12,500 个位时间"的说法**不是规范值**——12 Mb/s × 1 ms 只有 12,000 位。正确算法是 12,000 减去 SOF 开销与位填充余量后得到可用预算（见下节）。
@@ -1247,8 +1247,8 @@ FS 帧（1 ms）同理。设计启示：
 | 帧总长 | 12,000 | 12 Mb/s × 1 ms（USB 2.0 spec §11.2.2） |
 | SOF 事务 | ≈ 40 | SYNC 8 + PID 8 + 帧号 11 + CRC5 5 = 32 位，加 EOP（SE0 2 位 + J 1 位）与发送翻转余量 |
 | 帧定时误差 | ≤ 84 | ±42 位（hub 帧定时器公差，同 §11.2.2） |
-| 位填充余量 | ≈ 12~120 | 平均膨胀 <1%（最坏远高于此，取决于数据图案；规范各带宽表均**未计入**位填充，见各表原注） |
-| **可用于事务** | **≈ 11,800~11,900** | 工程预算口径（推导值，非规范值） |
+| 位填充余量 | ≈ 12–120 | 平均膨胀 <1%（最坏远高于此，取决于数据图案；规范各带宽表均**未计入**位填充，见各表原注） |
+| **可用于事务** | **≈ 11,800–11,900** | 工程预算口径（推导值，非规范值） |
 
 高速微帧做同样的账：60,000 位减去 SOF（HS SYNC 为 32 位，SOF 事务 ≈ 32+8+11+5+8(EOP) ≈ 64 位）与位填充，可用 ≈ 59,800 位以上。
 
@@ -1334,7 +1334,7 @@ pie showData title HS 微帧 60,000 位时间的名义划分
 要点：
 
 - FS 同步端点 wMaxPacketSize 最大 **1023 B**，一帧只能塞一笔 1023 B 事务（8,256 bit，剩余 3,744 bit 装不下第二笔），所以每个 FS 同步端点最多 1.023 MB/s；一帧可以给**多个**同步端点各排一笔小事务（表 5-4：1 B 载荷可排 150 笔）。
-- HS 同步端点单笔 ≤1024 B；要更高带宽用**高带宽端点**（high-bandwidth）：每微帧 2~3 笔事务（DATA2/MDATA PID），单端点最高 3,072 B/微帧 = 192 Mb/s（USB 2.0 spec §5.9）。
+- HS 同步端点单笔 ≤1024 B；要更高带宽用**高带宽端点**（high-bandwidth）：每微帧 2–3 笔事务（DATA2/MDATA PID），单端点最高 3,072 B/微帧 = 192 Mb/s（USB 2.0 spec §5.9）。
 - 整个微帧所有同步+中断合计不得超过 **80%**（HS）/ **90%**（FS 帧）的周期预算（§5.6.4、§5.7.4）。
 
 ### 5. 中断预算表
@@ -1359,7 +1359,7 @@ pie showData title HS 微帧 60,000 位时间的名义划分
 | FS 鼠标 4 B | 8 ms | ≈ 1.2% × 1/8 | (13+4)×8 ÷ 12,000 |
 | HS HID 8 B | 125 µs | ≈ 0.84%/微帧 | 504 ÷ 60,000 |
 
-bInterval 规则：FS 端点可要 1~255 ms；LS 只允许 10~255 ms；HS 按 2^(bInterval-1) × 125 µs，bInterval = 1~16（USB 2.0 spec §5.7.4）。
+bInterval 规则：FS 端点可要 1–255 ms；LS 只允许 10–255 ms；HS 按 2^(bInterval-1) × 125 µs，bInterval = 1–16（USB 2.0 spec §5.7.4）。
 
 ### 6. 控制传输的保留份额
 
@@ -1375,20 +1375,20 @@ bInterval 规则：FS 端点可要 1~255 ms；LS 只允许 10~255 ms；HS 按 2^
 
 ### 7. 调度示例：一台 HS hub 下挂 FS 键盘 + HS U 盘 + FS 音箱
 
-**配置**：根集线器 → HS hub；hub 下挂 FS 键盘（中断 IN，8 B/10 ms）、HS U 盘（批量）、FS 音箱（同步 OUT，48 kHz/16 bit/立体声 = 192 B/ms）。FS/LS 设备挂在 HS hub 后，所有 FS 事务都要经 **split 事务**（SSPLIT/CSPLIT，USB 2.0 spec §8.4.2、§11.15~11.21）在高速上游链路上搬运。
+**配置**：根集线器 → HS hub；hub 下挂 FS 键盘（中断 IN，8 B/10 ms）、HS U 盘（批量）、FS 音箱（同步 OUT，48 kHz/16 bit/立体声 = 192 B/ms）。FS/LS 设备挂在 HS hub 后，所有 FS 事务都要经 **split 事务**（SSPLIT/CSPLIT，USB 2.0 spec §8.4.2、§11.15–11.21）在高速上游链路上搬运。
 
-开销估算（推导值，非规范表值）：SPLIT 令牌 = SYNC 32 + PID 8 + HUB_ADDR 7 + SC 1 + PORT 7 + S/E 2 + ET 2 = 59 位，加 EOP 8 位与包间隙 ≈ **150~200 位/次**；音箱每微帧一次 SSPLIT-OUT（带 24 B 数据）+ CSPLIT ≈ 900 位。
+开销估算（推导值，非规范表值）：SPLIT 令牌 = SYNC 32 + PID 8 + HUB_ADDR 7 + SC 1 + PORT 7 + S/E 2 + ET 2 = 59 位，加 EOP 8 位与包间隙 ≈ **150–200 位/次**；音箱每微帧一次 SSPLIT-OUT（带 24 B 数据）+ CSPLIT ≈ 900 位。
 
 一张 1 ms 帧（8 个微帧）的手工时间表（U 盘在非周期窗口吃剩余）：
 
 | 微帧 | SOF | FS 音箱（周期，每微帧） | FS 键盘（周期，10 ms 一次→本帧命中） | 控制保留（非周期） | HS U 盘（批量，吃剩余） |
 |---|---|---|---|---|---|
-| µf0 |  | SSPLIT-OUT 24B + CSPLIT | SSPLIT-IN（µf0）+ CSPLIT-IN 取数（µf2） | 保留 1,200 位 | 4~5 笔 512 B 批量（含 PING/NYET） |
-| µf1 |  | SSPLIT-OUT + CSPLIT | — | 保留 | 4~5 笔 |
-| µf2 |  | SSPLIT-OUT + CSPLIT | CSPLIT-IN：DATA0/1（8 B）或 ERR | 保留 | 4~5 笔 |
-| µf3~µf7 |  | SSPLIT-OUT + CSPLIT ×5 | — | 保留 | 各 4~5 笔 |
+| µf0 |  | SSPLIT-OUT 24B + CSPLIT | SSPLIT-IN（µf0）+ CSPLIT-IN 取数（µf2） | 保留 1,200 位 | 4–5 笔 512 B 批量（含 PING/NYET） |
+| µf1 |  | SSPLIT-OUT + CSPLIT | — | 保留 | 4–5 笔 |
+| µf2 |  | SSPLIT-OUT + CSPLIT | CSPLIT-IN：DATA0/1（8 B）或 ERR | 保留 | 4–5 笔 |
+| µf3~µf7 |  | SSPLIT-OUT + CSPLIT ×5 | — | 保留 | 各 4–5 笔 |
 
-核算：音箱 ≈ 900 × 8 = 7,200 位/帧（≈12%，计入周期预算）；键盘每 10 帧多花约 700 位（可忽略）；周期合计仍远低于 80% 上限；U 盘在每微帧剩余 ~4,000 位内搬 4~5 笔 512 B，实际吞吐 ≈ 16~20 MB/s（对 U 盘而言闪存本身才是瓶颈）。若把音箱换成 1023 B 的 FS 同步端点，仅它一个就要 8,256 位/帧，周期预算立刻紧张——这就是端点 wMaxPacketSize 要在配置阶段被调度器检查的原因（§5.6.3）。
+核算：音箱 ≈ 900 × 8 = 7,200 位/帧（≈12%，计入周期预算）；键盘每 10 帧多花约 700 位（可忽略）；周期合计仍远低于 80% 上限；U 盘在每微帧剩余 ≈4,000 位内搬 4–5 笔 512 B，实际吞吐 ≈ 16–20 MB/s（对 U 盘而言闪存本身才是瓶颈）。若把音箱换成 1023 B 的 FS 同步端点，仅它一个就要 8,256 位/帧，周期预算立刻紧张——这就是端点 wMaxPacketSize 要在配置阶段被调度器检查的原因（§5.6.3）。
 
 ```mermaid
 flowchart LR
@@ -1408,12 +1408,12 @@ flowchart LR
 | 非周期（控制+批量）下限 | 每帧 10% | 每微帧 20% | §5.5.4 |
 | 控制名义保障 | ≈3 笔/帧 | ≈6 笔/微帧 | §5.5.4 |
 | 批量 | 吃剩余 | 吃剩余 | §5.8.4 |
-| 位填充 | 各带宽表均未计入 | 同左 | 表 5-1~5-10 原注 |
+| 位填充 | 各带宽表均未计入 | 同左 | 表 5-1–5-10 原注 |
 
 工程经验（推导建议，非规范条款）：
 
 1. **同步先行、留死账**：同步端点的带宽在配置时一次锁定，按"最坏位填充 + split 开销"预留，不要按平均值排。
-2. **周期预算别贴 80% 上限**：split 事务的实际开销是直连 FS 的 2~4 倍（SSPLIT+CSPLIT 两趟），建议周期总占用设计在 60~70% 以内。
+2. **周期预算别贴 80% 上限**：split 事务的实际开销是直连 FS 的 2–4 倍（SSPLIT+CSPLIT 两趟），建议周期总占用设计在 60–70% 以内。
 3. **控制/批量至少保 20%**：与规范下限一致即可，批量天然吃剩余；但注意 PING/NYET 与 ERR 重试会吃掉非周期窗口。
 4. **校核单端点极限**：FS 批量 1.216 MB/s、HS 批量 53.248 MB/s、HS 同步 57.344 MB/s、高带宽端点 192 Mb/s——需求超过这些数字时只能改拓扑或升级速率（[../40-枝干-高速演进/01-USB3x与SuperSpeed.md](30-usb3-superspeed.md)）。
 
@@ -1535,7 +1535,7 @@ Device Descriptor（18 B）：bLength(1)=0x12, bDescriptorType(1)=0x01, bcdUSB(2
 | 4 | bNumInterfaces | 接口数 |
 | 5 | bConfigurationValue | SET_CONFIGURATION 的参数（多配置设备如"固件升级配置/正常配置"） |
 | 6 | iConfiguration | 字符串索引 |
-| 7 | bmAttributes | bit7=1(必须，历史保留)；bit6=自供电；bit5=支持远程唤醒；bit4~0 保留 |
+| 7 | bmAttributes | bit7=1(必须，历史保留)；bit6=自供电；bit5=支持远程唤醒；bit4–0 保留 |
 | 8 | bMaxPower | **单位 2 mA**：500 mA 写 0xFA=250——常被乘错的字段（[合规](51-compliance-security.md)常见不合规点） |
 
 ### 4. 接口描述符 (0x04, 9 字节) —— 功能的户口本
@@ -1556,9 +1556,9 @@ Device Descriptor（18 B）：bLength(1)=0x12, bDescriptorType(1)=0x01, bcdUSB(2
 
 | 偏移 | 字段 | 要点 |
 |---|---|---|
-| 2 | bEndpointAddress | bit7=方向(IN=0x80)，bit3~0=端点号 |
-| 3 | bmAttributes | bit1~0：00 控制 / 01 同步 / 10 批量 / 11 中断；bit5~3 是同步类型（同步端点专用） |
-| 4 | wMaxPacketSize | bit10~0=包长；**bit12~11 仅 HS 同步端点**：每微帧附加事务数（1/2/3 次） |
+| 2 | bEndpointAddress | bit7=方向(IN=0x80)，bit3–0=端点号 |
+| 3 | bmAttributes | bit1–0：00 控制 / 01 同步 / 10 批量 / 11 中断；bit5–3 是同步类型（同步端点专用） |
+| 4 | wMaxPacketSize | bit10–0=包长；**bit12–11 仅 HS 同步端点**：每微帧附加事务数（1/2/3 次） |
 | 6 | bInterval | 轮询间隔，语义随速率与传输类型变（换算表见[四种传输类型](05-transfer-types-bandwidth.md)） |
 
 ### 6. 其它标准描述符
@@ -1642,7 +1642,7 @@ bmRequestType：D7 方向（0 OUT/1 IN）；D6:5 类型（0 Standard/1 Class/2 V
 
 | 偏移 | 字段 | 分解 |
 |---|---|---|
-| 0 | bmRequestType | D7=方向(1=IN 设备→主机)；D6~5=类型(00 标准/01 类/10 厂商/11 保留)；D4~0=接收者(00000 设备/00001 接口/00010 端点/00011 其他) |
+| 0 | bmRequestType | D7=方向(1=IN 设备→主机)；D6–5=类型(00 标准/01 类/10 厂商/11 保留)；D4–0=接收者(00000 设备/00001 接口/00010 端点/00011 其他) |
 | 1 | bRequest | 请求号（标准请求见下表） |
 | 2 | wValue | 2 字节，含义随请求（如描述符类型<<8 \| 索引） |
 | 4 | wIndex | 2 字节，通常接口号或端点地址 |
@@ -1657,7 +1657,7 @@ bmRequestType：D7 方向（0 OUT/1 IN）；D6:5 类型（0 Standard/1 Class/2 V
 | 0x00 | GET_STATUS | IN | 设备/接口/端点 | 0 | 0 或接口/端点 | 自供电/远程唤醒位；端点=HALT 位 |
 | 0x01 | CLEAR_FEATURE | OUT | 同上 | 特征号 | — | 0=ENDPOINT_HALT，1=DEVICE_REMOTE_WAKEUP，2=TEST_MODE |
 | 0x03 | SET_FEATURE | OUT | 同上 | 同上 | — | 唤醒授权=SET_FEATURE(REMOTE_WAKEUP) |
-| 0x05 | SET_ADDRESS | OUT | 设备 | 地址 1~127 | 0 | **状态阶段完成后生效** |
+| 0x05 | SET_ADDRESS | OUT | 设备 | 地址 1–127 | 0 | **状态阶段完成后生效** |
 | 0x06 | GET_DESCRIPTOR | IN | 设备 | 类型<<8 \| 索引 | LANGID(字符串时) | 0x01 设备/0x02 配置/0x03 字符串/0x06 限定符/0x0F BOS + 类级(如 0x22 报告) |
 | 0x07 | SET_DESCRIPTOR | OUT | 设备 | 同上 | 同上 | 可选，极少用 |
 | 0x08 | GET_CONFIGURATION | IN | 设备 | 0 | 0 | 返回当前配置值 |
@@ -1776,8 +1776,8 @@ USB 2.0 把整条总线当一个整体对待：主机停发 SOF（帧起始包�
 | 挂起判定 | 空闲 ≥ 3 ms | 设备必须在收到最后一个包后 7 ms 内进入挂起（3ms 判定 + 裕量） |
 | 挂起电流上限 | **2.5 mA**（总线供电设备） | 含远程唤醒电路 |
 | 主机恢复信号 | K 态 ≥ 20 ms，随后低速 EOP | 集线器逐级转发 |
-| 恢复后恢复时间 | 设备须在恢复结束后 ~10 ms 内可通信 | 固件时钟恢复要快 |
-| 远程唤醒 | 设备挂起 ≥ 5 ms 后可发 1~15 ms 的 K | 且必须先获授权（见下） |
+| 恢复后恢复时间 | 设备须在恢复结束后 ≈10 ms 内可通信 | 固件时钟恢复要快 |
+| 远程唤醒 | 设备挂起 ≥ 5 ms 后可发 1–15 ms 的 K | 且必须先获授权（见下） |
 
 **远程唤醒授权流程**：主机在挂起前 `SET_FEATURE(DEVICE_REMOTE_WAKEUP)`（[标准请求](07-enumeration-requests.md)表）→ 设备挂起后检测到本地事件（如键盘按键）→ 驱动 K ≥ 若干 ms → 集线器逐级向上中继 → 主机回发完整恢复序列。没拿到授权就发唤醒是固件 bug。
 
@@ -1793,7 +1793,7 @@ USB 2.0 补充规范引入，BOS 描述符声明（USB 2.0 Extension capability�
 - 设备在 L1 中仍可被快速唤醒，电流限值比 2.5 mA 宽（支持更高的 L1 电流档位，需描述符声明）；
 - 意义：SS 集线器时代主机频繁进出低功耗，L1 让"挂起"从秒级事件变成微秒级动作。
 
-### 4. USB 3.x 的链路电源状态 U0~U3
+### 4. USB 3.x 的链路电源状态 U0–U3
 
 3.x 链路是两条独立实体（各方向），低功耗在**链路对之间协商**：
 
@@ -1909,7 +1909,7 @@ generated: 2026-11-29
 
 ### 5. 超时与 Babble
 
-- **超时**：FS/LS 发送方在 816 位时间（约 0.68~8.2 ms 视速率）内未收到握手即判失败；HS 用更严的时序；主机收到 NAK 不算超时（NAK 是正常流控）；
+- **超时**：FS/LS 发送方在 816 位时间（约 0.68–8.2 ms 视速率）内未收到握手即判失败；HS 用更严的时序；主机收到 NAK 不算超时（NAK 是正常流控）；
 - **Babble**：包尾 EOP 之后总线仍有活动（设备发疯了）→ 集线器检测并**禁用该端口**——防止一个坏设备瘫痪整棵树；这是集线器"中继器"职责的一部分（[集线器](02-architecture-topology.md)）。
 
 ### 6. 同步传输的容错哲学
@@ -2001,7 +2001,7 @@ flowchart LR
 | bRequest | 0x03 | SET_FEATURE |
 | wValue | 0x0015 | 端口特性选择器 PORT_TEST = 21（区别于设备级 TEST_MODE=2） |
 | wIndex 低字节 | 端口号 | 1 起编的下行端口号 |
-| wIndex 高字节 | 测试选择器 | 与设备级同一套取值（01H~05H，含 Test_Force_Enable） |
+| wIndex 高字节 | 测试选择器 | 与设备级同一套取值（01H–05H，含 Test_Force_Enable） |
 
 两类入口的行为差异总结：设备上行口进入测试模式后"断电才退"；集线器下行口则是"复位集线器才退"，且 Test_Force_Enable 只对下行口有意义（它就是为测 Hub 断开检测阈值设计的）。
 
@@ -2078,7 +2078,7 @@ USB 3.x 没有 SET_FEATURE(TEST_MODE)——链路训练由 LTSSM（见 [04-USB3x
 
 - **入口**：Polling 阶段，设备收到测试仪/夹具发出的**合规入口 LFPS 图样**（一组频率/时长与正常 Polling 不同的突发序列）后，LTSSM 转入 Compliance 状态；
 - **行为**：链路持续发送合规测试图样（Compliance Pattern, CP），供测试仪做眼图、抖动、回损等测量；Gen2 下还涉及接收端均衡（CTLE 等）参数的训练与验证；
-- **Compliance Pattern 概览**：规范定义 CP0～CP16 一族图样，CP0 为加扰数据图样（Gen1 眼图/抖动基础图样），CP1 起覆盖回环 BER 与 Gen2 各专用场景（逐图样的编码与用途见规范原文）；
+- **Compliance Pattern 概览**：规范定义 CP0–CP16 一族图样，CP0 为加扰数据图样（Gen1 眼图/抖动基础图样），CP1 起覆盖回环 BER 与 Gen2 各专用场景（逐图样的编码与用途见规范原文）；
 - 与 2.0 的一致性设计：同样是"可控已知信号 + 测量判定"，只是入口从软件请求换成了 LFPS 握手。
 
 #### 6.2 Loopback 模式
@@ -2382,7 +2382,7 @@ HID 不是一个文档，而是一个文档族。写 HID 描述符时必须区�
 | 中断 IN 端点 | **必选**（每个 HID 接口恰好 1 个） | 周期上报 Input 报告（按键/移动） |
 | 中断 OUT 端点 | 可选 | 主机向设备推 Output 报告（如键盘 LED）；没有时退化为控制管道上的 `SET_REPORT` |
 
-`bInterval` 与延迟直接挂钩：全速(Full-Speed)下 `bInterval=1ms` 即 1000Hz 轮询，低速率键盘用 10~20ms 也够用。高速(High-Speed)中断端点的 `bInterval` 以微帧(µFrame)为单位按 2^(n−1) 解释。
+`bInterval` 与延迟直接挂钩：全速(Full-Speed)下 `bInterval=1ms` 即 1000Hz 轮询，低速率键盘用 10–20ms 也够用。高速(High-Speed)中断端点的 `bInterval` 以微帧(µFrame)为单位按 2^(n−1) 解释。
 
 ### 6. 在 USB 事务中的样子
 
@@ -2495,7 +2495,7 @@ HID 类描述符固定挂在接口描述符之后，最常见形态为 9 字节�
 | 13 | International (ISO) | 32 | UK |
 | 14 | Italian | **33** | **US** |
 
-完整 0~35 的取值表见 HID 1.11 附录。非键盘设备一律填 0。
+完整 0–35 的取值表见 HID 1.11 附录。非键盘设备一律填 0。
 
 #### 物理描述符(0x23)简介
 
@@ -2542,8 +2542,8 @@ sequenceDiagram
 
 | 速率 | wMaxPacketSize 上限 | bInterval 单位/范围 |
 |---|---|---|
-| 低速 | 8 字节 | ms，10~255 |
-| 全速 | 64 字节 | ms，1~255 |
+| 低速 | 8 字节 | ms，10–255 |
+| 全速 | 64 字节 | ms，1–255 |
 | 高速 | 64 字节 | µFrame，按 2^(n−1) 解释 |
 
 ### 5. 完整示例：USB Boot 键盘的配置描述符
@@ -2569,7 +2569,7 @@ sequenceDiagram
 
 要点核对：
 
-- `wTotalLength`（偏移 2~3，小端 `22 00`）= 9+9+9+7 = **34**。
+- `wTotalLength`（偏移 2–3，小端 `22 00`）= 9+9+9+7 = **34**。
 - 若增加一个中断 OUT 端点，总长变为 41 字节（+7）。
 - `wDescriptorLength = 0x003F` 对应 [05-键盘详解.md](12-hid-devices.md) 中那份 63 字节的 Boot 键盘报告描述符——两份描述符的数值互相咬合。
 - 多接口复合设备（如键盘+鼠标）则为"每接口一套 接口+HID+端点"，配置描述符的 `bNumInterfaces` 相应增加。
@@ -2633,7 +2633,7 @@ sequenceDiagram
 
 #### 2.2 长 Item（Long Item）
 
-前缀固定 `0xFE`（bTag=0xF, bType=11, bSize=10），随后 1 字节说明：高半字节 `bLongItemTag`、低半字节 `bDataSize`，其后跟 0~255 字节数据。长 Item 是规范预留的扩展通道，HID 1.11 未定义任何具体长 Item，实际描述符中不应出现。
+前缀固定 `0xFE`（bTag=0xF, bType=11, bSize=10），随后 1 字节说明：高半字节 `bLongItemTag`、低半字节 `bDataSize`，其后跟 0–255 字节数据。长 Item 是规范预留的扩展通道，HID 1.11 未定义任何具体长 Item，实际描述符中不应出现。
 
 ### 3. 三类 Item 总表
 
@@ -2657,7 +2657,7 @@ Input/Output/Feature 的 1 字节数据是**位图标志**：
 | bit3 | No Wrap | Wrap | 数值回绕 |
 | bit4 | Linear | Non Linear | 物理映射是否线性 |
 | bit5 | Preferred State | No Preferred State | 是否有默认回落状态 |
-| bit6 | No Null Position | Null State | Null State=存在"无意义"取值（如帽开关 8~15） |
+| bit6 | No Null Position | Null State | Null State=存在"无意义"取值（如帽开关 8–15） |
 | bit7 | Non Volatile | Volatile | 仅 Output/Feature 有意义：主机是否可主动改写 |
 | bit8 | Bit Field | Buffered Bytes | 按位打包 vs 按字节缓冲 |
 
@@ -2675,7 +2675,7 @@ Input/Output/Feature 的 1 字节数据是**位图标志**：
 | Unit Exponent | 0x5 | `55 <e>` | 物理单位指数 |
 | Unit | 0x6 | `65 <u>` | 物理单位编码 |
 | Report Size | 0x7 | `75 <n>` | 每个字段的位数 |
-| Report ID | 0x8 | `85 <id>` | 为随后的报告定义 1~255 的编号 |
+| Report ID | 0x8 | `85 <id>` | 为随后的报告定义 1–255 的编号 |
 | Report Count | 0x9 | `95 <n>` | 相同 Size 字段的个数 |
 | Push | 0xA | `A4`（无数据） | 压栈保存全部 Global 状态 |
 | Pop | 0xB | `B4`（无数据） | 出栈恢复 |
@@ -2714,7 +2714,7 @@ Local 标签: { Usage, Usage Min/Max 累积列表 }
 
 ### 6. Report ID 规则
 
-- `85 <id>` 给"随后定义的报告"赋予 1~255 的编号；**Report ID 0 不可用**（0 表示"无 Report ID"的保留语义）。
+- `85 <id>` 给"随后定义的报告"赋予 1–255 的编号；**Report ID 0 不可用**（0 表示"无 Report ID"的保留语义）。
 - 使用 Report ID 后，**该报告在线上传输时第一个字节恒为 Report ID**，数据紧随其后；主机按 ID 分发到不同解析分支。
 - 同一接口内 Input/Output/Feature **共用同一套 ID 编号空间**，每个 ID 唯一。
 - 一旦接口中任何报告使用了 Report ID，则**所有报告都必须带 ID**（不存在"部分带"的混合状态）。
@@ -2766,7 +2766,7 @@ C0           End Collection                    ; 顶层集合结束
 |---|---|---|---|---|---|---|---|---|
 | 0 | 右GUI | 右Alt | 右Shift | 右Ctrl | 左GUI | 左Alt | 左Shift | 左Ctrl |
 | 1 | 保留（恒 0） | | | | | | | |
-| 2~7 | 键码数组（0=无按键，值域 0x00~0x65） | | | | | | | |
+| 2–7 | 键码数组（0=无按键，值域 0x00–0x65） | | | | | | | |
 
 ## 原文：03-Usage体系与集合
 
@@ -2784,9 +2784,9 @@ Usage（用法）是 HID 的"语义词汇表"：报告描述符里的每个字�
 例: 0x00010030 = Generic Desktop 页的 X 轴
 ```
 
-- Usage Page 与 Usage ID 都是 16 位编码空间（0x0000~0xFFFF），合起来是 32 位扩展 Usage（HID 1.11 §5.5 与 §6.2.2.8：高 16 位为 Usage Page、低 16 位为 Usage ID；HUT 1.7 第 3 章 Usage Pages：Usage page values are limited to 16 bits）；
+- Usage Page 与 Usage ID 都是 16 位编码空间（0x0000–0xFFFF），合起来是 32 位扩展 Usage（HID 1.11 §5.5 与 §6.2.2.8：高 16 位为 Usage Page、低 16 位为 Usage ID；HUT 1.7 第 3 章 Usage Pages：Usage page values are limited to 16 bits）；
 - `Usage Page(Generic Desktop)` 后跟 `Usage(X 0x30)`，等价于完整 Usage `0x00010030`；
-- 分配权威是 USB-IF 的《HID Usage Tables》，任何页/ID 都应能在其中查到出处，**禁止私造**——厂商私有功能应使用厂商自定义页（0xFF00~0xFFFF）。
+- 分配权威是 USB-IF 的《HID Usage Tables》，任何页/ID 都应能在其中查到出处，**禁止私造**——厂商私有功能应使用厂商自定义页（0xFF00–0xFFFF）。
 
 ### 2. 常用 Usage Page 一览
 
@@ -2812,7 +2812,7 @@ Usage（用法）是 HID 的"语义词汇表"：报告描述符里的每个字�
 | `0x8D` | Scale | 电子秤 |
 | `0x91` | Camera Control | 相机控制 |
 | `0x92` | Arcade | 街机设备 |
-| `0xFF00`~`0xFFFF` | Vendor Defined | 厂商私有 |
+| `0xFF00`–`0xFFFF` | Vendor Defined | 厂商私有 |
 
 传感器(Sensor)类 Usage（Windows HIDSensor 使用）由微软规范单独定义，具体页码与 ID 请查阅最新《HID Usage Tables》及微软 HID Sensors 文档。另外 0x04(Sport)、0x0B(Telephony)、0x0E(Haptics) 等页也存在，此处不展开。
 
@@ -2877,7 +2877,7 @@ flowchart LR
 
 ### 5. 键盘修饰键 Usage（0xE0–0xE7）
 
-Keyboard/Keypad 页(0x07)的 0xE0~0xE7 是 8 个修饰键，天然构成 1 字节位图（Boot 报告字节 0，见 [05-键盘详解.md](12-hid-devices.md)）：
+Keyboard/Keypad 页(0x07)的 0xE0–0xE7 是 8 个修饰键，天然构成 1 字节位图（Boot 报告字节 0，见 [05-键盘详解.md](12-hid-devices.md)）：
 
 | Usage ID | 修饰键 | 报告位 |
 |---|---|---|
@@ -2893,7 +2893,7 @@ Keyboard/Keypad 页(0x07)的 0xE0~0xE7 是 8 个修饰键，天然构成 1 字�
 ### 6. 使用规则速查
 
 1. `Usage Page` 属于 **Global** 状态：设置后一直有效，直到下次设置；`Usage/Usage Min/Usage Max` 属于 **Local**：贴完一个 Main Item 即清空（见 [02-报告描述符与Item编码.md](11-hid-core.md)）。
-2. 位图字段用 `Usage Minimum~Usage Maximum` 连续区间一次声明（如 LED 0x01~0x05）；离散 Usage 则逐个 `Usage` 列举。
+2. 位图字段用 `Usage Minimum–Usage Maximum` 连续区间一次声明（如 LED 0x01–0x05）；离散 Usage 则逐个 `Usage` 列举。
 3. Array 字段中，**报告值本身就是要选中的 Usage ID**，因此 Usage Min/Max 必须覆盖 Logical Min/Max 的取值范围，否则解析器查表落空。
 4. Usage 超出当前页 16 位 ID 空间的"扩展用法"（Extended Usages）在部分新版 Usage Tables 中存在，遇到时请以最新 Usage Tables 为准。
 
@@ -2920,7 +2920,7 @@ Keyboard/Keypad 页(0x07)的 0xE0~0xE7 是 8 个修饰键，天然构成 1 字�
 1. 确定 TLC（Application Collection 的 Usage）——决定 OS 归类；
 2. 在 Usage Tables 索引中找到对应 Usage Page，确认页码与所需 Usage ID 及其类型标注；
 3. 检查该 Usage 要求的值域/位宽（DV 类常注明建议 Logical 范围）；
-4. 厂商私有功能一律进 0xFF00~0xFFFF 厂商页，不得占用标准编号；
+4. 厂商私有功能一律进 0xFF00–0xFFFF 厂商页，不得占用标准编号；
 5. 记录版本：Usage Tables 有多个版本，编号偶有增补，描述符注释里注明依据的版本，便于回归。
 
 ### 9. Ordinal 页(0x0A)与编号语义
@@ -2995,7 +2995,7 @@ Input 报告默认"变化才上报"，但对某些设备（如 joystick 中位�
 
 | wValue | 协议 | 报告格式 |
 |---|---|---|
-| 0 | Boot 协议 | 固定极简格式（键盘 8 字节 / 鼠标 3~4 字节），见 [05-键盘详解.md](12-hid-devices.md)、[06-鼠标详解.md](12-hid-devices.md) |
+| 0 | Boot 协议 | 固定极简格式（键盘 8 字节 / 鼠标 3–4 字节），见 [05-键盘详解.md](12-hid-devices.md)、[06-鼠标详解.md](12-hid-devices.md) |
 | 1 | Report 协议 | 报告描述符描述的完整格式 |
 
 - 协议状态**逐接口独立**（同一设备的不同接口可处于不同协议）。
@@ -3142,9 +3142,9 @@ Boot 键盘（`bInterfaceSubClass=1, bInterfaceProtocol=1`）在 Boot 协议下�
 
 | 偏移 | 内容 | 说明 |
 |---|---|---|
-| 0 | 修饰键位图 | 8 位对应 Usage 0xE0~0xE7，见下表 |
+| 0 | 修饰键位图 | 8 位对应 Usage 0xE0–0xE7，见下表 |
 | 1 | 保留 | 恒 0（OEM 保留字节） |
-| 2~7 | 6 个键码 | 6KRO（6-Key Rollover）数组，0=无按键 |
+| 2–7 | 6 个键码 | 6KRO（6-Key Rollover）数组，0=无按键 |
 
 修饰键位图（值域 0/1，Usage 0xE0 起按位对应）：
 
@@ -3177,19 +3177,19 @@ Boot 协议报告**不含 Report ID 字节**，即使报告描述符中使用了
 
 | Usage ID | 键 | Usage ID | 键 |
 |---|---|---|---|
-| `0x04`~`0x1D` | a/A ~ z/Z | `0x28` | Return (Enter) |
-| `0x1E`~`0x26` | 1! ~ 9( | `0x29` | Escape |
+| `0x04`–`0x1D` | a/A–z/Z | `0x28` | Return (Enter) |
+| `0x1E`–`0x26` | 1! ≈ 9( | `0x29` | Escape |
 | `0x27` | 0) | `0x2A` | Backspace |
 | `0x2B` | Tab | `0x39` | Caps Lock |
 | `0x2C` | Spacebar | `0x53` | Keypad NumLock and Clear |
-| `0x2D`~`0x31` | -_=…\ | `0x56` | Keypad - |
-| `0x33`~`0x38` | ;'`,./ | `0x57` | Keypad + |
-| `0x3A`~`0x45` | F1 ~ F12 | `0x58` | Keypad Enter |
-| `0x46` | PrintScreen | `0x59`~`0x63` | Keypad 1~0 与 . |
+| `0x2D`–`0x31` | -_=…\ | `0x56` | Keypad - |
+| `0x33`–`0x38` | ;'`,./ | `0x57` | Keypad + |
+| `0x3A`–`0x45` | F1–F12 | `0x58` | Keypad Enter |
+| `0x46` | PrintScreen | `0x59`–`0x63` | Keypad 1–0 与 . |
 | `0x47` | Scroll Lock | `0x64` | Non-US Backslash |
 | `0x48` | Pause | `0x65` | Application (菜单键) |
-| `0x49`~`0x4E` | Insert/Home/PgUp/Del/End/PgDn | `0x68`~`0x73` | F13 ~ F24 |
-| `0x4F`~`0x52` | →←↓↑ | `0xE0`~`0xE7` | 修饰键 |
+| `0x49`–`0x4E` | Insert/Home/PgUp/Del/End/PgDn | `0x68`–`0x73` | F13–F24 |
+| `0x4F`–`0x52` | →←↓↑ | `0xE0`–`0xE7` | 修饰键 |
 
 注意两处易错：`0x53` 是**小键盘 NumLock**（不是 Keypad Period，小数点在 `0x63`）；F13 从 `0x68` 开始（`0x57/0x58` 是小键盘 +/Enter）。完整表以《HID Usage Tables》Keyboard/Keypad 页为准。
 
@@ -3204,7 +3204,7 @@ Boot 协议报告**不含 Report ID 字节**，即使报告描述符中使用了
 | Scroll Lock | `0x03` | `0x04` | bit2 |
 | Compose | `0x04` | `0x08` | bit3 |
 | Kana | `0x05` | `0x10` | bit4 |
-| （填充） | — | — | bit5~7 |
+| （填充） | — | — | bit5–7 |
 
 主机在 Caps Lock 状态变化时以 `SET_REPORT(Output)` 下发 1 字节（有中断 OUT 端点则走端点）；LED 状态是**绝对状态**而非翻转指令——设备不得自行取反。
 
@@ -3296,9 +3296,9 @@ Boot 鼠标（`bInterfaceSubClass=1, bInterfaceProtocol=2`）的 Input 报告固
 
 | 偏移 | 内容 | 值域 |
 |---|---|---|
-| 0 | 按钮位图：bit0=左键, bit1=右键, bit2=中键，bit3~7 填充 | 0/1 |
-| 1 | X 相对位移 | −127~127（计数） |
-| 2 | Y 相对位移 | −127~127 |
+| 0 | 按钮位图：bit0=左键, bit1=右键, bit2=中键，bit3–7 填充 | 0/1 |
+| 1 | X 相对位移 | −127–127（计数） |
+| 2 | Y 相对位移 | −127–127 |
 
 示例：按住左键向右移动 10、向上移动 4：
 
@@ -3314,7 +3314,7 @@ Boot 鼠标（`bInterfaceSubClass=1, bInterfaceProtocol=2`）的 Input 报告固
 
 | 扩展 | Usage | 典型描述 |
 |---|---|---|
-| 垂直滚轮 | GDX/Wheel `0x38` | Logical −127~127，8 位，Relative；一格=+1 |
+| 垂直滚轮 | GDX/Wheel `0x38` | Logical −127–127，8 位，Relative；一格=+1 |
 | 水平滚轮 | Consumer/AC Pan `0x238` | 同上 8 位，Relative（见 [07-消费控制与多媒体.md](12-hid-devices.md)） |
 | 高精度位移 | X/Y 仍 `0x30/0x31` | Report Size 16，±32767 计数，避免大 DPI 拆帧 |
 | 更多按键 | Button 页 `0x01..0x08` | 侧键×2 + DPI 切换键等 |
@@ -3334,7 +3334,7 @@ Input Item 的 **bit2（Absolute/Relative）** 决定主机处理方式：
 | 相对 | `Data,Var,Rel`（`81 06`） | 鼠标、轨迹球 | 增量累加到光标 |
 | 绝对 | `Data,Var,Abs`（`81 02`） | 绝对坐标鼠标/触摸板/数位板 | 值直接映射到屏幕坐标域 |
 
-绝对模式鼠标把整个 Logical Min~Max 映射到虚拟屏幕/板面：例如触摸板 `Logical Max` 对应板面最右缘，配合 Physical Min/Max(米制) 声明物理尺寸；主机将其折算到显示区域。Precision Touchpad 即绝对模式 + Digitizer 语义（见 [09-触摸屏触摸板与数字化仪.md](12-hid-devices.md)）。
+绝对模式鼠标把整个 Logical Min–Max 映射到虚拟屏幕/板面：例如触摸板 `Logical Max` 对应板面最右缘，配合 Physical Min/Max(米制) 声明物理尺寸；主机将其折算到显示区域。Precision Touchpad 即绝对模式 + Digitizer 语义（见 [09-触摸屏触摸板与数字化仪.md](12-hid-devices.md)）。
 
 ### 4. 双协议鼠标报告描述符（逐行注释）
 
@@ -3391,7 +3391,7 @@ C0       End Collection                   ; Physical
 C0       End Collection                   ; Application
 ```
 
-> 写法说明：AC Pan 的标准编码是 Consumer 页 Usage ID `0x238`。1 字节数据的 Local Usage 前缀（`09`）只能表达 0~255 的 ID，因此必须用 2 字节数据形式的 Local Usage（前缀 `0x0A`，数据小端 `38 02`）给出完整 16 位 ID。
+> 写法说明：AC Pan 的标准编码是 Consumer 页 Usage ID `0x238`。1 字节数据的 Local Usage 前缀（`09`）只能表达 0–255 的 ID，因此必须用 2 字节数据形式的 Local Usage（前缀 `0x0A`，数据小端 `38 02`）给出完整 16 位 ID。
 
 对应报告布局（6 字节）：`[0] 按钮位图 [1] X [2] Y [3] Wheel [4] AC Pan [5] bit0..1=侧键2、bit2..7=填充`。
 
@@ -3524,7 +3524,7 @@ C0           End Collection
 | 维度 | 位图 Variable | 数组 Array |
 |---|---|---|
 | 并发按键 | 任意多（每位独立） | 受报告字节数限制 |
-| 报告大小 | 键多时位图迅速变宽 | 键多时更紧凑（每键 1~2 字节） |
+| 报告大小 | 键多时位图迅速变宽 | 键多时更紧凑（每键 1–2 字节） |
 | 释放语义 | 全 0 报告 | 值移除 |
 | Usage 稀疏时 | 位图有大量空洞浪费位 | 按需填值，无浪费 |
 | 典型场景 | 固定媒体键区 | 数百个遥控键码 |
@@ -3623,18 +3623,18 @@ OS 对两者都走通用 HID 游戏设备路径（Windows 下产生游戏控制�
 
 | Usage | 名称 | 典型配置 |
 |---|---|---|
-| `0x30` X / `0x31` Y | 左摇杆 | Logical −127~127，8 位，Absolute |
+| `0x30` X / `0x31` Y | 左摇杆 | Logical −127–127，8 位，Absolute |
 | `0x33` Rx / `0x34` Ry | 右摇杆 | 同上 |
 | `0x32` Z | 单摇杆设备（或油门） | 同上 |
 | `0x35` Rz | 方向盘类旋转轴 | 同上 |
-| `0x36` Slider | 滑块/油门杆 | 0~255 或 −127~127 |
+| `0x36` Slider | 滑块/油门杆 | 0–255 或 −127–127 |
 | `0x37` Dial | 旋盘 | 同上 |
 
 摇杆中位物理回弹 → 描述符常加 `Preferred State(0)`（bit5=0）+ `No Null Position`；绝对值语义恒为 `Absolute`。
 
 #### 2.2 帽开关（Hat Switch）两种编码
 
-**方式一：4 位数值编码（主流）**——Usage `Hat Switch (0x39)`，4 位，Logical 0~7，Input 加 **Null State** 位（bit6），8~15 表示"居中/无方向"：
+**方式一：4 位数值编码（主流）**——Usage `Hat Switch (0x39)`，4 位，Logical 0–7，Input 加 **Null State** 位（bit6），8–15 表示"居中/无方向"：
 
 ```text
 09 39      Usage (Hat Switch)
@@ -3653,9 +3653,9 @@ OS 对两者都走通用 HID 游戏设备路径（Windows 下产生游戏控制�
 | 1 | 右上(NE) | 5 | 左下(SW) |
 | 2 | 右(E) | 6 | 左(W) |
 | 3 | 右下(SE) | 7 | 左上(NW) |
-| 8~15 | 中性（Null State，无方向） | | |
+| 8–15 | 中性（Null State，无方向） | | |
 
-**方式二：命名数组(Named Array)**——Logical 1~8，Usage Min/Max 逐一对应 Usage Tables 中"帽方向"命名 Usage，报告值即方向名；居中用 Logical 值域外的 0 表达。具体方向 Usage 的编号请查阅《HID Usage Tables》Generic Desktop 页。
+**方式二：命名数组(Named Array)**——Logical 1–8，Usage Min/Max 逐一对应 Usage Tables 中"帽方向"命名 Usage，报告值即方向名；居中用 Logical 值域外的 0 表达。具体方向 Usage 的编号请查阅《HID Usage Tables》Generic Desktop 页。
 
 ### 3. 按钮阵列
 
@@ -3796,7 +3796,7 @@ C0         End Collection                ; Application(Game Pad)
 
 ### 2. 绝对坐标报告
 
-触控字段恒为 `Input(Data,Var,Abs)`；坐标域用 Logical Min/Max 声明（如 0~4095），物理尺寸用 Physical Min/Max + Unit 声明，主机据此换算屏幕位置——与相对模式鼠标（[06-鼠标详解.md](12-hid-devices.md)）形成对照。
+触控字段恒为 `Input(Data,Var,Abs)`；坐标域用 Logical Min/Max 声明（如 0–4095），物理尺寸用 Physical Min/Max + Unit 声明，主机据此换算屏幕位置——与相对模式鼠标（[06-鼠标详解.md](12-hid-devices.md)）形成对照。
 
 笔/手指集合的典型结构：
 
@@ -3887,7 +3887,7 @@ stateDiagram-v2
 
 ### 5. 数位板压感
 
-数位笔集合 = `Stylus(0x20)` 内含 Tip Switch、Barrel Switch、Eraser、In Range、X/Y、**Tip Pressure（Digitizer 页 0x30）**。压感通常 10~16 位（如 0~8191），绝对值，Tip=1 时有效。压感分辨率与报告率（常见 133~266Hz 的 bInterval 折算）共同决定"压感曲线"的手感。进阶参数（倾斜、扭转等）的 Usage 编码请查阅《HID Usage Tables》。
+数位笔集合 = `Stylus(0x20)` 内含 Tip Switch、Barrel Switch、Eraser、In Range、X/Y、**Tip Pressure（Digitizer 页 0x30）**。压感通常 10–16 位（如 0–8191），绝对值，Tip=1 时有效。压感分辨率与报告率（常见 133–266Hz 的 bInterval 折算）共同决定"压感曲线"的手感。进阶参数（倾斜、扭转等）的 Usage 编码请查阅《HID Usage Tables》。
 
 ### 6. 触屏 PTP 触摸板与鼠标模拟的关系
 
@@ -3996,7 +3996,7 @@ sequenceDiagram
     participant D as I2C-HID 触摸板
     Note over D: ACPI _DSM 给出 HID 描述符地址
     H->>D: 读 HID 描述符
-    D-->>H: 寄存器映射 (0x20~0x24) + bcdVersion
+    D-->>H: 寄存器映射 (0x20–0x24) + bcdVersion
     H->>D: 命令: RESET
     D-->>H: 中断脚: 就绪
     H->>D: 读 0x0020 → 报告描述符
@@ -4256,7 +4256,7 @@ C0           End Collection
 | 6 | 使用 Report ID 0 | 主机解析拒绝/行为未定义 | ID 从 1 开始；0 仅在 wValue 中表示"全体报告" |
 | 7 | 部分报告带 ID、部分不带 | 主机分发失败 | 用 ID 则接口内所有报告（含 Output/Feature）都带 |
 | 8 | Global 状态跨 TLC 串味（忘重设 Usage Page/Logical） | 第二个 TLC 字段落错页/错值域 | 每个 TLC 开头显式重设全套 Global；或用 Push/Pop |
-| 9 | Array 的 Usage Min/Max 与 Logical 值域不覆盖 | 某些按键主机不认识 | Array 值域必须落在 Usage 区间内（如 0~0x65） |
+| 9 | Array 的 Usage Min/Max 与 Logical 值域不覆盖 | 某些按键主机不认识 | Array 值域必须落在 Usage 区间内（如 0–0x65） |
 | 10 | 报告长度超端点 wMaxPacketSize | 报告被截断或端点 STALL | 描述符定稿后核算最大报告字节数 |
 
 ### 5. 调试工具箱
@@ -4333,7 +4333,7 @@ generated: 2026-11-29
 
 ### 1. 类特定请求全表（HID 1.11 §7.2）
 
-bRequest 有效值（§7.2 主表）：`0x01 GET_REPORT`（所有设备必备）、`0x02 GET_IDLE`、`0x03 GET_PROTOCOL`（Boot 设备必备）、`0x04~0x08 保留`、`0x09 SET_REPORT`、`0x0A SET_IDLE`、`0x0B SET_PROTOCOL`（Boot 设备必备）。
+bRequest 有效值（§7.2 主表）：`0x01 GET_REPORT`（所有设备必备）、`0x02 GET_IDLE`、`0x03 GET_PROTOCOL`（Boot 设备必备）、`0x04–0x08 保留`、`0x09 SET_REPORT`、`0x0A SET_IDLE`、`0x0B SET_PROTOCOL`（Boot 设备必备）。
 
 bmRequestType 只允许两个值：`10100001b (0x81)` = Direction:Device-to-Host / Type:Class / Recipient:Interface；`00100001b (0x21)` = Host-to-Device / Class / Interface。
 
@@ -4348,9 +4348,9 @@ bmRequestType 只允许两个值：`10100001b (0x81)` = Direction:Device-to-Host
 
 要点：
 
-- **Report Type**（wValue 高字节，GET/SET_REPORT 共用）：`01` Input、`02` Output、`03` Feature、`04~FF` 保留（§7.2.1）。
+- **Report Type**（wValue 高字节，GET/SET_REPORT 共用）：`01` Input、`02` Output、`03` Feature、`04–FF` 保留（§7.2.1）。
 - Report ID 未使用时 wValue 低字节填 0。
-- SET_IDLE 的 Duration：高字节 0 = 永久抑制（仅变化时上报）；非 0 时每单位 = 4 ms，范围 0.004~1.020 s，精度 ±(10% + 2 ms)；Report ID=0 时作用于全部输入报告（§7.2.4）。
+- SET_IDLE 的 Duration：高字节 0 = 永久抑制（仅变化时上报）；非 0 时每单位 = 4 ms，范围 0.004–1.020 s，精度 ±(10% + 2 ms)；Report ID=0 时作用于全部输入报告（§7.2.4）。
 - 推荐默认空闲率：键盘 500 ms，鼠标/摇杆无穷（§7.2.4）。
 - 上电默认 Report 协议；主机切换前不得假设当前协议（§7.2.6）。
 - 描述符类请求 `GET_DESCRIPTOR`：bmRequestType `10000001b (0x81)`，wValue 高字节 `0x21`（HID 描述符）/`0x22`（Report）/`0x23`（Physical），wIndex = 接口号（§7.1.1）。
@@ -4376,7 +4376,7 @@ bmRequestType 只允许两个值：`10100001b (0x81)` = Direction:Device-to-Host
 | 14 | 意大利 | 32 | 英国 |
 | 15 | 日本 (片假名) | 33 | 美国 |
 | 16 | 韩国 | 34 | 南斯拉夫 |
-| 17 | 拉丁美洲 | 35~255 | 保留 |
+| 17 | 拉丁美洲 | 35–255 | 保留 |
 
 字段描述符布局见 [01-HID描述符.md](11-hid-core.md)；规范原文：键盘可用它声明键帽语言，其余设备不要求填非 0 值（§6.2.1）。
 
@@ -4384,16 +4384,16 @@ bmRequestType 只允许两个值：`10100001b (0x81)` = Direction:Device-to-Host
 
 | Page ID | 名称 | | Page ID | 名称 |
 |---|---|---|---|---|
-| 0x00 | Undefined | | 0x42~0x58 | 保留 |
+| 0x00 | Undefined | | 0x42–0x58 | 保留 |
 | 0x01 | Generic Desktop（通用桌面） | | 0x59 | Lighting And Illumination |
-| 0x02 | Simulation Controls（仿真） | | 0x5A~0x7F | 保留 |
+| 0x02 | Simulation Controls（仿真） | | 0x5A–0x7F | 保留 |
 | 0x03 | VR Controls | | 0x80 | Monitor |
 | 0x04 | Sport Controls | | 0x81 | Monitor Enumerated |
 | 0x05 | Game Controls | | 0x82 | VESA Virtual Controls |
 | 0x06 | Generic Device Controls | | 0x83 | 保留 |
 | 0x07 | Keyboard/Keypad | | 0x84 | Power |
 | 0x08 | LED | | 0x85 | Battery System |
-| 0x09 | Button | | 0x86~0x8B | 保留 |
+| 0x09 | Button | | 0x86–0x8B | 保留 |
 | 0x0A | Ordinal | | 0x8C | Barcode Scanner |
 | 0x0B | Telephony Device | | 0x8D | Scales |
 | 0x0C | Consumer | | 0x8E | Magnetic Stripe Reader |
@@ -4401,13 +4401,13 @@ bmRequestType 只允许两个值：`10100001b (0x81)` = Direction:Device-to-Host
 | 0x0E | Haptics | | 0x90 | Camera Control |
 | 0x0F | Physical Input Device | | 0x91 | Arcade |
 | 0x10 | Unicode | | 0x92 | Gaming Device |
-| 0x11 | SoC（HUT 1.7 §20；HUT 1.3 时为保留） | | 0x93~0xF1CF | 保留 |
+| 0x11 | SoC（HUT 1.7 §20；HUT 1.3 时为保留） | | 0x93–0xF1CF | 保留 |
 | 0x12 | Eye and Head Trackers | | 0xF1D0 | FIDO Alliance |
-| 0x13 | 保留 | | 0xF1D1~0xFEFF | 保留 |
-| 0x14 | Auxiliary Display | | 0xFF00~0xFFFF | 厂商自定义 |
-| 0x15~0x1F | 保留 | | 0x20 Sensors、0x21~0x3F 保留、0x40 Medical Instrument、0x41 Braille Display | |
+| 0x13 | 保留 | | 0xF1D1–0xFEFF | 保留 |
+| 0x14 | Auxiliary Display | | 0xFF00–0xFFFF | 厂商自定义 |
+| 0x15–0x1F | 保留 | | 0x20 Sensors、0x21–0x3F 保留、0x40 Medical Instrument、0x41 Braille Display | |
 
-约定（HUT §3.1）：Usage ID 0 恒保留；0x01~0x1F 保留给顶层集合；Usage = 页(高 16 位) + ID(低 16 位)，页可用 Usage Page Item 声明以省字节。
+约定（HUT §3.1）：Usage ID 0 恒保留；0x01–0x1F 保留给顶层集合；Usage = 页(高 16 位) + ID(低 16 位)，页可用 Usage Page Item 声明以省字节。
 
 ### 4. Generic Desktop 页 (0x01) 完整 Usage 表（HUT §4，Table 4.1）
 
@@ -4422,57 +4422,57 @@ bmRequestType 只允许两个值：`10100001b (0x81)` = Direction:Device-to-Host
 | 0x06 | Keyboard | CA | | 0x87 | System Menu Help | OSC |
 | 0x07 | Keypad | CA | | 0x88 | System Menu Exit | OSC |
 | 0x08 | Multi-axis Controller | CA | | 0x89 | System Menu Select | OSC |
-| 0x09 | Tablet PC System Controls | CA | | 0x8A~0x8D | System Menu Right/Left/Up/Down | RTC |
+| 0x09 | Tablet PC System Controls | CA | | 0x8A–0x8D | System Menu Right/Left/Up/Down | RTC |
 | 0x0A | Water Cooling Device | CA | | 0x8E | System Cold Restart | OSC |
 | 0x0B | Computer Chassis Device | CA | | 0x8F | System Warm Restart | OSC |
-| 0x0C | Wireless Radio Controls | CA | | 0x90~0x93 | D-pad Up/Down/Right/Left | OOC |
+| 0x0C | Wireless Radio Controls | CA | | 0x90–0x93 | D-pad Up/Down/Right/Left | OOC |
 | 0x0D | Portable Device Control | CA | | 0x94/0x95 | Index/Palm Trigger | MC/DV |
 | 0x0E | System Multi-Axis Controller | CA | | 0x96 | Thumbstick | CP |
 | 0x0F | Spatial Controller | CA | | 0x97/0x98 | System Function Shift(+Lock) | MC/OOC |
 | 0x10 | Assistive Control | CA | | 0x99 | Function Shift Lock Indicator | DV |
 | 0x11 | Device Dock | CA | | 0x9A | System Dismiss Notification | OSC |
 | 0x12 | Dockable Device | CA | | 0x9B | System Do Not Disturb | OOC |
-| 0x13 | Call State Management Control | CA | | 0x9C~0x9F | 保留 | — |
-| 0x14~0x2F | 保留 | — | | 0xA0/0xA1 | System Dock/Undock | OSC |
-| 0x30~0x38 | X,Y,Z,Rx,Ry,Rz,Slider,Dial,Wheel | DV | | 0xA2 | System Setup | OSC |
-| 0x39 | Hat switch | DV | | 0xA3~0xA6 | (Debugger) Break 类 | OSC |
+| 0x13 | Call State Management Control | CA | | 0x9C–0x9F | 保留 | — |
+| 0x14–0x2F | 保留 | — | | 0xA0/0xA1 | System Dock/Undock | OSC |
+| 0x30–0x38 | X,Y,Z,Rx,Ry,Rz,Slider,Dial,Wheel | DV | | 0xA2 | System Setup | OSC |
+| 0x39 | Hat switch | DV | | 0xA3–0xA6 | (Debugger) Break 类 | OSC |
 | 0x3A | Counted Buffer | CL | | 0xA7 | System Speaker Mute | OSC |
 | 0x3B | Byte Count | DV | | 0xA8 | System Hibernate | OSC |
-| 0x3C | Motion Wakeup | OSC/DF | | 0xA9~0xAF | 保留 | — |
-| 0x3D/0x3E | Start/Select | OOC | | 0xB0~0xB7 | System Display Invert/Internal/External/Both/Dual/Toggle Int-Ext/Swap/Toggle LCD Autoscale | OSC |
-| 0x3F | 保留 | — | | 0xB8~0xBF | 保留 | — |
-| 0x40~0x46 | Vx,Vy,Vz,Vbrx,Vbry,Vbrz,Vno | DV | | 0xC0 | Sensor Zone | CL |
+| 0x3C | Motion Wakeup | OSC/DF | | 0xA9–0xAF | 保留 | — |
+| 0x3D/0x3E | Start/Select | OOC | | 0xB0–0xB7 | System Display Invert/Internal/External/Both/Dual/Toggle Int-Ext/Swap/Toggle LCD Autoscale | OSC |
+| 0x3F | 保留 | — | | 0xB8–0xBF | 保留 | — |
+| 0x40–0x46 | Vx,Vy,Vz,Vbrx,Vbry,Vbrz,Vno | DV | | 0xC0 | Sensor Zone | CL |
 | 0x47 | Feature Notification | DV/DF | | 0xC1/0xC2 | RPM / Coolant Level | DV |
 | 0x48 | Resolution Multiplier | DV | | 0xC3 | Coolant Critical Level | SV |
-| 0x49~0x4C | Qx,Qy,Qz,Qw | DV | | 0xC4 | Coolant Pump | US |
-| 0x4D~0x7F | 保留 | — | | 0xC5 | Chassis Enclosure | CL |
-| 0x80 | System Control | CA | | 0xC6~0xC8 | Wireless Radio Button/LED/Slider | OOC |
+| 0x49–0x4C | Qx,Qy,Qz,Qw | DV | | 0xC4 | Coolant Pump | US |
+| 0x4D–0x7F | 保留 | — | | 0xC5 | Chassis Enclosure | CL |
+| 0x80 | System Control | CA | | 0xC6–0xC8 | Wireless Radio Button/LED/Slider | OOC |
 | 0xC9/0xCA | Display Rotation Lock Button/Slider | OOC | | 0xD6 | Dockable Device Object Type | DV |
-| 0xCB | Control Enable | DF | | 0xD7~0xDF | 保留 | — |
-| 0xCC~0xCF | 保留 | — | | 0xE0/0xE2 | Call Active LED / Call Mute LED | OOC |
-| 0xD0~0xD3 | Dock UDID/Vendor ID/Prim Usage Page/Prim Usage ID | DV | | 0xE1 | Call Mute Toggle | OSC |
-| 0xD4/0xD5 | Docking State / Display Occlusion | DF/CL | | 0xE3~0xFFFF | 保留 | — |
+| 0xCB | Control Enable | DF | | 0xD7–0xDF | 保留 | — |
+| 0xCC–0xCF | 保留 | — | | 0xE0/0xE2 | Call Active LED / Call Mute LED | OOC |
+| 0xD0–0xD3 | Dock UDID/Vendor ID/Prim Usage Page/Prim Usage ID | DV | | 0xE1 | Call Mute Toggle | OSC |
+| 0xD4/0xD5 | Docking State / Display Occlusion | DF/CL | | 0xE3–0xFFFF | 保留 | — |
 
 鼠标/键盘常用组合：鼠标 = `Pointer(0x01)` + X/Y(0x30/0x31) + Wheel(0x38)（滚轮分辨率扩展用 0x48 Resolution Multiplier，见 [06-鼠标详解.md](12-hid-devices.md)）。
 
 ### 5. Keyboard/Keypad 页 (0x07) 键值表（HUT §10）
 
-所有键码类型为 Sel；修饰键 (0xE0~0xE7) 为 DV。Boot 键盘至少支持标 Boot 列的键（详见 [05-键盘详解.md](12-hid-devices.md)）。
+所有键码类型为 Sel；修饰键 (0xE0–0xE7) 为 DV。Boot 键盘至少支持标 Boot 列的键（详见 [05-键盘详解.md](12-hid-devices.md)）。
 
 | ID | 键 | | ID | 键 | | ID | 键 |
 |---|---|---|---|---|---|---|---|
-| 0x00 | 保留（无键按下） | | 0x1E~0x27 | 1 2 3 4 5 6 7 8 9 0 | | 0x54 | Keypad / |
+| 0x00 | 保留（无键按下） | | 0x1E–0x27 | 1 2 3 4 5 6 7 8 9 0 | | 0x54 | Keypad / |
 | 0x01 | ErrorRollOver | | 0x28 | Return (ENTER) | | 0x55 | Keypad * |
 | 0x02 | POSTFail | | 0x29 | ESC | | 0x56 | Keypad - |
 | 0x03 | ErrorUndefined | | 0x2A | DELETE（退格） | | 0x57 | Keypad + |
 | 0x04 | a A | | 0x2B | Tab | | 0x58 | Keypad ENTER |
-| 0x05 | b B | | 0x2C | Spacebar | | 0x59~0x62 | Keypad 1~9,0（含 End/方向/Insert 复用） |
+| 0x05 | b B | | 0x2C | Spacebar | | 0x59–0x62 | Keypad 1–9,0（含 End/方向/Insert 复用） |
 | 0x06 | c C | | 0x2D | - _ | | 0x63 | Keypad . |
 | 0x07 | d D | | 0x2E | = + | | 0x64 | Non-US \ \| |
 | 0x08 | e E | | 0x2F | [ { | | 0x65 | Application（菜单键） |
 | 0x09 | f F | | 0x30 | ] } | | 0x66 | Power |
 | 0x0A | g G | | 0x31 | \ \| | | 0x67 | Keypad = |
-| 0x0B | h H | | 0x32 | Non-US # ~ | | 0x68~0x73 | F13~F24（**不是**多媒体键） |
+| 0x0B | h H | | 0x32 | Non-US # ~ | | 0x68–0x73 | F13–F24（**不是**多媒体键） |
 | 0x0C | i I | | 0x33 | ; : | | 0x74 | Execute |
 | 0x0D | j J | | 0x34 | ' " | | 0x75 | Help |
 | 0x0E | k K | | 0x35 | ` ~ | | 0x76 | Menu |
@@ -4480,22 +4480,22 @@ bmRequestType 只允许两个值：`10100001b (0x81)` = Direction:Device-to-Host
 | 0x10 | m M | | 0x37 | . > | | 0x78 | Stop |
 | 0x11 | n N | | 0x38 | / ? | | 0x79 | Again |
 | 0x12 | o O | | 0x39 | Caps Lock | | 0x7A | Undo |
-| 0x13 | p P | | 0x3A~0x45 | F1~F12 | | 0x7B | Cut |
+| 0x13 | p P | | 0x3A–0x45 | F1–F12 | | 0x7B | Cut |
 | 0x14 | q Q | | 0x46 | PrintScreen | | 0x7C | Copy |
 | 0x15 | r R | | 0x47 | Scroll Lock | | 0x7D | Paste |
 | 0x16 | s S | | 0x48 | Pause | | 0x7E | Find |
 | 0x17 | t T | | 0x49 | Insert | | 0x7F | Mute |
 | 0x18 | u U | | 0x4A | Home | | 0x80 | Volume Up |
 | 0x19 | v V | | 0x4B | PageUp | | 0x81 | Volume Down |
-| 0x1A | w W | | 0x4C | Delete Forward | | 0x82~0x84 | Locking Caps/Num/Scroll（锁定式，遗留） |
+| 0x1A | w W | | 0x4C | Delete Forward | | 0x82–0x84 | Locking Caps/Num/Scroll（锁定式，遗留） |
 | 0x1B | x X | | 0x4D | End | | 0x85 | Keypad Comma |
 | 0x1C | y Y | | 0x4E | PageDown | | 0x86 | Keypad Equal Sign |
-| 0x1D | z Z | | 0x4F~0x52 | →←↓↑ | | 0x87~0x8F | International1~9 |
-| 0x53 | Keypad Num Lock | | 0x9A | SysReq/Attention | | 0x90~0x98 | LANG1~LANG9（日韩 IME 等） |
+| 0x1D | z Z | | 0x4F–0x52 | →←↓↑ | | 0x87–0x8F | International1–9 |
+| 0x53 | Keypad Num Lock | | 0x9A | SysReq/Attention | | 0x90–0x98 | LANG1–LANG9（日韩 IME 等） |
 
-其余段：`0x99~0xA4` Alternate Erase/SysReq 附近编辑键（见上表）、`0xA5~0xAF` 保留、`0xB0~0xDF` 键盘专用 Keypad 扩展（00/000、千分位、十六进制 Keypad A~F、Memory Store 等，HUT §10 Table 原文）。
+其余段：`0x99–0xA4` Alternate Erase/SysReq 附近编辑键（见上表）、`0xA5–0xAF` 保留、`0xB0–0xDF` 键盘专用 Keypad 扩展（00/000、千分位、十六进制 Keypad A–F、Memory Store 等，HUT §10 Table 原文）。
 
-**修饰键 0xE0~0xE7**（字节位序 = 报告中第 1 字节 bit0~bit7）：
+**修饰键 0xE0–0xE7**（字节位序 = 报告中第 1 字节 bit0–bit7）：
 
 | ID | 位 | 键 | ID | 位 | 键 |
 |---|---|---|---|---|---|
@@ -4504,7 +4504,7 @@ bmRequestType 只允许两个值：`10100001b (0x81)` = Direction:Device-to-Host
 | 0xE2 | bit2 | Left Alt | 0xE6 | bit6 | Right Alt |
 | 0xE3 | bit3 | Left GUI（Win/⌘） | 0xE7 | bit7 | Right GUI |
 
-> 勘误提示：0x68~0x73 是 **F13~F24** 功能键；"媒体键"（Play/Pause、音量等）在 **Consumer 页 (0x0C)**，见 §8。音量加减在键盘页也有 0x7F~0x81（Mute/Volume Up/Down）与 Consumer 页 0xE2/0xE9/0xEA 两套，固件按产品定位选其一（HUT §10/§15）。
+> 勘误提示：0x68–0x73 是 **F13–F24** 功能键；"媒体键"（Play/Pause、音量等）在 **Consumer 页 (0x0C)**，见 §8。音量加减在键盘页也有 0x7F–0x81（Mute/Volume Up/Down）与 Consumer 页 0xE2/0xE9/0xEA 两套，固件按产品定位选其一（HUT §10/§15）。
 
 ### 6. LED 页 (0x08) 全表（HUT §11）
 
@@ -4525,19 +4525,19 @@ LED 全部为 OOC（单按钮翻转语义：1 亮 0 灭），例外见 §11 各�
 | 0x0A | Tone Enable | | 0x22 | Hold | | 0x3A | Usage Selected Indicator (US) |
 | 0x0B | High Cut Filter | | 0x23 | Microphone | | 0x3B | Usage In Use Indicator (US) |
 | 0x0C | Low Cut Filter | | 0x24 | Coverage | | 0x3C | Usage Multi Mode Indicator (UM) |
-| 0x0D | Equalizer Enable | | 0x25 | Night Mode | | 0x3D~0x41 | Indicator On/Flash/Slow Blink/Fast Blink/Off (Sel) |
-| 0x0E | Sound Field On | | 0x26 | Send Calls | | 0x42~0x46 | Flash/慢闪/快闪 On/Off 时间 (DV) |
+| 0x0D | Equalizer Enable | | 0x25 | Night Mode | | 0x3D–0x41 | Indicator On/Flash/Slow Blink/Fast Blink/Off (Sel) |
+| 0x0E | Sound Field On | | 0x26 | Send Calls | | 0x42–0x46 | Flash/慢闪/快闪 On/Off 时间 (DV) |
 | 0x0F | Surround On | | 0x27 | Conference | | 0x47 | Usage Indicator Color (UM) |
-| 0x10 | Repeat | | 0x28 | Stand-by | | 0x48~0x4A | Indicator Color Red/Green/Amber |
+| 0x10 | Repeat | | 0x28 | Stand-by | | 0x48–0x4A | Indicator Color Red/Green/Amber |
 | 0x11 | Stereo | | 0x29 | Camera On | | 0x4B | Reserved |
 | 0x12 | Sampling Rate Detect | | 0x2A | Camera Off | | 0x4C | Paper Out |
 | 0x13 | Spinning | | 0x2B | On-Line | | 0x4D | Paper Jam |
-| 0x14 | CAV | | 0x2C | Off-Line | | 0x4E~0x4F | Embedded/Magnetic Card Indicator |
+| 0x14 | CAV | | 0x2C | Off-Line | | 0x4E–0x4F | Embedded/Magnetic Card Indicator |
 | 0x15 | CLV | | 0x2D | Busy | | 0x4F+ | Optical Card / …（HUT §11 Table 尾段） |
 | 0x16 | Recording Format Detect(重复段) | | 0x2E | Ready | | 0x47 之后段详见 HUT §11 原表 |
 | 0x17 | Off-Hook 前 | | 0x2F | Paper-Out | | |
 
-> 注：上表前段 (0x00~0x2F) 与后段 (0x30~0x4x) 均提取自 HUT §11；个别行因 PDF 双栏错位，名称↔ID 以规范原表为准。键盘常用仅 0x01~0x05（Num/Caps/Scroll/Compose/Kana），其余为电话/音视频设备指示灯。
+> 注：上表前段 (0x00–0x2F) 与后段 (0x30–0x4x) 均提取自 HUT §11；个别行因 PDF 双栏错位，名称↔ID 以规范原表为准。键盘常用仅 0x01–0x05（Num/Caps/Scroll/Compose/Kana），其余为电话/音视频设备指示灯。
 
 ### 7. Button 页 (0x09)（HUT §12）
 
@@ -4570,29 +4570,29 @@ Consumer 页控制均为"应用级"（作用于具体设备而非系统全局，
 | 0x36 | Function Buttons | NAry | | 0xC6 | Search Mark Forward | OSC |
 | 0x40 | Menu | OSC | | 0xC7 | Search Mark Backwards | OSC |
 | 0x41 | Menu Pick | OSC | | 0xC8 | Counter Reset | OSC |
-| 0x42~0x45 | Menu Up/Down/Left/Right | OSC | | 0xC9 | Show Counter | OSC |
+| 0x42–0x45 | Menu Up/Down/Left/Right | OSC | | 0xC9 | Show Counter | OSC |
 | 0x46 | Menu Escape | OSC | | 0xCA | Tracking Increment | RTC |
 | 0x47/0x48 | Menu Value Increase/Decrease | OSC | | 0xCB | Tracking Decrement | RTC |
 | 0x60 | Data On Screen | OSC | | 0xCC | Stop/Eject | OSC |
 | 0x61/0x62 | Closed Caption (+Select) | OSC | | 0xCD | Play/Pause | OSC |
 | 0x63 | VCR/TV | OSC | | 0xCE | Play/Skip | OSC |
 | 0x64 | Broadcast Mode | OSC | | 0xCF | Voice Command | OSC |
-| 0x65 | Snapshot | OSC | | 0xD0~0xD9 | 游戏录制/摄像头采集开关段 [HUTRR35/66/68] | Sel/OOC |
+| 0x65 | Snapshot | OSC | | 0xD0–0xD9 | 游戏录制/摄像头采集开关段 [HUTRR35/66/68] | Sel/OOC |
 | 0x66 | Still | OOC | | 0xE0 | Volume | LC |
-| 0x67~0x6D | PiP Toggle/Swap、红/绿/蓝/黄菜单键、Aspect | OSC/MC | | 0xE1 | Balance | LC |
-| 0x6E~0x7F | 3D Mode、亮度/背光/键盘背光段 [HUTRR41/42] | OSC/OOC | | 0xE2 | **Mute** | OOC |
-| 0x80~0x8F | Selection/Mode Step/Enter Channel、Media Select Computer/TV/WWW/DVD/Telephone/Guide/Video Phone/Games | OSC/Sel | | 0xE3 | Bass | LC |
-| 0x90~0x9E | Media Select Messages/CD/VCR/Tuner…、Channel Increment/Decrement | Sel/OSC | | 0xE4 | Treble | LC |
-| 0xA0~0xA4 | VCR Plus/Once/Daily/Weekly/Monthly | OSC | | 0xE5 | Bass Boost | OOC |
+| 0x67–0x6D | PiP Toggle/Swap、红/绿/蓝/黄菜单键、Aspect | OSC/MC | | 0xE1 | Balance | LC |
+| 0x6E–0x7F | 3D Mode、亮度/背光/键盘背光段 [HUTRR41/42] | OSC/OOC | | 0xE2 | **Mute** | OOC |
+| 0x80–0x8F | Selection/Mode Step/Enter Channel、Media Select Computer/TV/WWW/DVD/Telephone/Guide/Video Phone/Games | OSC/Sel | | 0xE3 | Bass | LC |
+| 0x90–0x9E | Media Select Messages/CD/VCR/Tuner…、Channel Increment/Decrement | Sel/OSC | | 0xE4 | Treble | LC |
+| 0xA0–0xA4 | VCR Plus/Once/Daily/Weekly/Monthly | OSC | | 0xE5 | Bass Boost | OOC |
 | 0xB0 | Play | OOC | | 0xE6 | Surround Mode | OSC |
 | 0xB1 | Pause | OOC | | 0xE7 | Loudness | OOC |
 | 0xB2 | Record | OOC | | 0xE8 | MPX | OOC |
 | 0xB3 | Fast Forward | OOC | | 0xE9 | **Volume Increment**（音量+） | RTC |
 | 0xB4 | Rewind | OOC | | 0xEA | **Volume Decrement**（音量-） | RTC |
-| 0xB5 | Scan Next Track | OSC | | 0xEB~0xEF | 保留 | — |
-| 0xB6 | Scan Previous Track | OSC | | 0xF0~0xF5 | Speed Select/Playback Speed/Standard/Long/Extended Play/Slow | OSC/NAry/Sel |
+| 0xB5 | Scan Next Track | OSC | | 0xEB–0xEF | 保留 | — |
+| 0xB6 | Scan Previous Track | OSC | | 0xF0–0xF5 | Speed Select/Playback Speed/Standard/Long/Extended Play/Slow | OSC/NAry/Sel |
 
-其他常用段：`0x100~0x10D` 环境控制（风扇/灯光/报警）、`0x150~0x155` Balance/Bass/Treble 增减 (RTC)、`0x160~0x17F` 扬声器声道布局 (CL)、`0x180~0x1C8` AL 应用启动段（AL Calculator 0x192、AL Email Reader 0x18A、AL Internet Browser 0x196 等，Sel）、`0x200+` Generic GUI Application Controls 与 AC 段（AC New 0x206、AC Search 0x221、AC Home 0x223、AC Back 0x224、AC Forward 0x225、AC Refresh 0x227、AC Bookmarks 0x22A，Sel）、`0x2C0~0x2CC` 键盘辅助属性 [HUTRR15]。
+其他常用段：`0x100–0x10D` 环境控制（风扇/灯光/报警）、`0x150–0x155` Balance/Bass/Treble 增减 (RTC)、`0x160–0x17F` 扬声器声道布局 (CL)、`0x180–0x1C8` AL 应用启动段（AL Calculator 0x192、AL Email Reader 0x18A、AL Internet Browser 0x196 等，Sel）、`0x200+` Generic GUI Application Controls 与 AC 段（AC New 0x206、AC Search 0x221、AC Home 0x223、AC Back 0x224、AC Forward 0x225、AC Refresh 0x227、AC Bookmarks 0x22A，Sel）、`0x2C0–0x2CC` 键盘辅助属性 [HUTRR15]。
 
 ### 9. Digitizers 页 (0x0D) 全表（HUT §16）
 
@@ -4615,19 +4615,19 @@ Consumer 页控制均为"应用级"（作用于具体设备而非系统全局，
 | 0x0D | Free Space Wand (CA) | | 0x3C | Invert (MC) |
 | 0x0E | Device Configuration (CA) | | 0x3D / 0x3E | **X Tilt / Y Tilt** (DV) |
 | 0x0F | Capacitive Heat Map Digitizer (CA) | | 0x3F / 0x40 | Azimuth / Altitude (DV) |
-| 0x10~0x1F | 保留 | | 0x41 | **Twist** (DV) |
+| 0x10–0x1F | 保留 | | 0x41 | **Twist** (DV) |
 | 0x20 | Puck (CA) | | 0x42 | **Tip Switch** (MC) |
 | 0x21 | Finger (CA) | | 0x43 | Secondary Tip Switch (MC) |
 | 0x22 | Device settings (CA) | | 0x44 | **Barrel Switch** (MC) |
 | 0x23 | Character Gesture (CA) | | 0x45 | **Eraser** (MC) |
-| 0x24~0x2F | 保留 | | 0x46 | Tablet Pick (MC) |
+| 0x24–0x2F | 保留 | | 0x46 | Tablet Pick (MC) |
 | 0x47 | Touch Valid (MC) | | 0x54 | **Contact Count** (DV) |
 | 0x48 / 0x49 | Width / Height (DV) | | 0x55 | **Contact Count Maximum** (SV) |
-| 0x4A~0x50 | 保留 | | 0x56 | Scan Time (DV) |
+| 0x4A–0x50 | 保留 | | 0x56 | Scan Time (DV) |
 | 0x51 | Contact Identifier (DV) | | 0x57 / 0x58 | Surface Switch / Button Switch (DF) |
 | 0x52 | Device Mode (DV) | | 0x59 | Pad Type (SF) |
 | 0x53 | Device Identifier (DV/SV) | | 0x5A | Secondary Barrel Switch (MC) |
-| 0x5B~0x69 | 笔序列号/偏好颜色/手势字符段（SV/DV/MC/Sel） | | 0x60~0x6D | Latency Mode/手势数据/电容热图段 [HUTRR45/51/54/63] |
+| 0x5B–0x69 | 笔序列号/偏好颜色/手势字符段（SV/DV/MC/Sel） | | 0x60–0x6D | Latency Mode/手势数据/电容热图段 [HUTRR45/51/54/63] |
 
 Windows 多点触控 PIP 所需最小集合（Touch 触发 + Contact Count + 坐标 + 0x47/0x48/0x49）的实战描述符见 [09-触摸屏触摸板与数字化仪.md](12-hid-devices.md)。
 
@@ -4644,14 +4644,14 @@ Collection Item 数据字段（D7=1 为厂商定义）：
 | 0x04 | Named Array | 给数组选择器命名 |
 | 0x05 | Usage Switch | 修饰所含 Usage 语义（如把 LED 页用法转成指示器） |
 | 0x06 | Usage Modifier | 扩展控件的运行模式（如让 LED 支持闪烁/变色） |
-| 0x07~0x7F | 保留 | — |
-| 0x80~0xFF | 厂商定义 | 应用遇到未知厂商集合须忽略其中全部 Main Item |
+| 0x07–0x7F | 保留 | — |
+| 0x80–0xFF | 厂商定义 | 应用遇到未知厂商集合须忽略其中全部 Main Item |
 
 规则：Collection 可嵌套；除顶层 Application 外都是可选的；Collection 不产生数据，但必须关联一个 Usage（§6.2.2.6）。
 
-### 11. Item 编码完整表（HID 1.11 §5.3、§6.2.2.1~6.2.2.9）
+### 11. Item 编码完整表（HID 1.11 §5.3、§6.2.2.1–6.2.2.9）
 
-Short Item 前缀 = `bTag(4bit) | bType(2bit) | bSize(2bit)`：bSize 0/1/2/3 = 数据 0/1/2/4 字节；bType 0=Main、1=Global、2=Local、3=保留。Long Item：前缀固定 `0xFE`（bSize=2 表示"长项标记"，bType=3/11b），后跟 bDataSize(数据字节数) 与 bLongItemTag；HID 1.11 未定义任何 Long tag，`0xF0~0xFF` 段为厂商定义（§6.2.2.3）。
+Short Item 前缀 = `bTag(4bit) | bType(2bit) | bSize(2bit)`：bSize 0/1/2/3 = 数据 0/1/2/4 字节；bType 0=Main、1=Global、2=Local、3=保留。Long Item：前缀固定 `0xFE`（bSize=2 表示"长项标记"，bType=3/11b），后跟 bDataSize(数据字节数) 与 bLongItemTag；HID 1.11 未定义任何 Long tag，`0xF0–0xFF` 段为厂商定义（§6.2.2.3）。
 
 #### Main（bType=00，数据字段/分组）
 
@@ -4662,7 +4662,7 @@ Short Item 前缀 = `bTag(4bit) | bType(2bit) | bSize(2bit)`：bSize 0/1/2/3 = �
 | Feature | 1011 00 nn | 0xB0 | 特征字段；位定义同 Output |
 | Collection | 1010 00 nn | 0xA1 | 数据=集合类型（见 §10） |
 | End Collection | 1100 00 nn | 0xC0 | 关闭集合 |
-| 保留 | 1101~1111 00 nn | — | — |
+| 保留 | 1101–1111 00 nn | — | — |
 
 #### Global（bType=01，改写全局状态表，对后续所有 Main 生效）
 
@@ -4673,7 +4673,7 @@ Short Item 前缀 = `bTag(4bit) | bType(2bit) | bSize(2bit)`：bSize 0/1/2/3 = �
 | Logical Maximum | 0010 01 nn = 0x24 | Report Count | 1001 01 nn = 0x94 |
 | Physical Minimum | 0011 01 nn = 0x34 | Push | 1010 01 nn = 0xA4 |
 | Physical Maximum | 0100 01 nn = 0x44 | Pop | 1011 01 nn = 0xB4 |
-| Unit Exponent | 0101 01 nn = 0x54 | 保留 | 1100 01~1111 01 nn |
+| Unit Exponent | 0101 01 nn = 0x54 | 保留 | 1100 01–1111 01 nn |
 | Unit | 0110 01 nn = 0x64 | — | — |
 
 注：Physical Min/Max 未定义时回退为 Logical 值；Unit/Exponent 编码表（Nibble 半字节语义、0=None/1=cm 等）见 [02-报告描述符与Item编码.md](11-hid-core.md) 与 §6.2.2.7。
@@ -4687,7 +4687,7 @@ Short Item 前缀 = `bTag(4bit) | bType(2bit) | bSize(2bit)`：bSize 0/1/2/3 = �
 | Usage Maximum | 0010 10 nn = 0x28 | String Minimum | 1000 10 nn = 0x88 |
 | Designator Index | 0011 10 nn = 0x38 | String Maximum | 1001 10 nn = 0x98 |
 | Designator Minimum | 0100 10 nn = 0x48 | Delimiter | 1010 10 nn = 0xA8 |
-| Designator Maximum | 0101 10 nn = 0x58 | 保留 | 1011 10~1111 10 nn |
+| Designator Maximum | 0101 10 nn = 0x58 | 保留 | 1011 10–1111 10 nn |
 
 Local item 在遇到 Main item 后自动清空，无全局副作用；Delimiter 为同一控件定义别名组（§6.2.2.8）。
 
@@ -4871,7 +4871,7 @@ IAD (0x0B: FirstInterface=0, Count=2, Class=0x02/0x02/0x01)
 | 0 | dwDTERate | 4 字节 LE，波特率数值（如 115200） |
 | 4 | bCharFormat | 停止位：0=1 位，1=1.5 位，2=2 位 |
 | 5 | bParityType | 校验：0=无，1=奇，2=偶，3=标志，4=空格 |
-| 6 | bDataBits | 数据位 5~8/16 |
+| 6 | bDataBits | 数据位 5–8/16 |
 
 关键语义：**这是"抽象"参数**——设备应当记住它（应用层可能据此适配），但对 USB 传输本身毫无影响（USB 永远全速跑批量端点）。固件实现要点：`GET_LINE_CODING 必须可回读`，只实现 SET 的设备会被部分驱动拒绝。
 
@@ -4903,7 +4903,7 @@ wValue = break 持续毫秒数（0xFFFF 特殊含义见规范）。用于线路 
 ```
 
 - 零长度包 (ZLP) 语义：当传输长度恰为 wMaxPacketSize 整数倍时，框架用 ZLP 标记"这次请求结束"——固件必须正确处理，否则短包粘包（[固件栈](43-device-firmware.md)）；
-- 实测吞吐：FS 下 300~700 KB/s，HS 下 5~40 MB/s（取决于主机驱动与固件缓冲策略）；
+- 实测吞吐：FS 下 300–700 KB/s，HS 下 5–40 MB/s（取决于主机驱动与固件缓冲策略）；
 - 流控缺失提醒：ACM 没有硬件流控语义（RTS/CTS 是抽象的），高速数据流靠批量 NAK 天然反压——设备端缓冲满了让端点 NAK 即可，这是批量传输的礼物（[传输类型](05-transfer-types-bandwidth.md)）。
 
 ### 6. 主机侧驱动
@@ -4946,7 +4946,7 @@ wValue = break 持续毫秒数（0xFFFF 特殊含义见规范）。用于线路 
 - 控制面：通信接口带 **Ethernet Networking 功能描述符**（0x0F：48 位 MAC 地址、bmEthernetStatistics、wMaxSegmentSize=1514、段过滤器能力位）；
 - 类请求：SET_ETHERNET_PACKET_FILTER (0x0E，wValue=过滤位图：广播/组播/单播/全收)；
 - 通知：NETWORK_CONNECTION (0x00，链路 up/down)、CONNECTION_SPEED_CHANGE (0x2A，wValue=上行速率，wIndex=下行速率，单位 bps)；
-- 性能天花板：**一帧一事务 + 每帧 52 字节协议开销**（令牌+握手+ACK 链），FS 上约 0.5~0.8 MB/s，HS 上约 20~30 MB/s 就难再高——千兆时代不可用，于是有了 NCM。
+- 性能天花板：**一帧一事务 + 每帧 52 字节协议开销**（令牌+握手+ACK 链），FS 上约 0.5–0.8 MB/s，HS 上约 20–30 MB/s 就难再高——千兆时代不可用，于是有了 NCM。
 
 ### 3. NCM：聚合传输（现代标准）
 
@@ -4982,7 +4982,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 |---|---|---|---|---|
 | 标准化 | USB-IF | USB-IF | 微软私有 | USB-IF |
 | 聚合 | 无（1 帧/事务） | NTB 多帧 | 无 | 帧束（bundle） |
-| HS 实测吞吐 | ~20 MB/s | 40+ MB/s | ~30 MB/s | ~35 MB/s |
+| HS 实测吞吐 | ≈20 MB/s | 40+ MB/s | ≈30 MB/s | ≈35 MB/s |
 | 驱动覆盖 | 全平台内置 | Win8+/Linux/macOS | 全平台(存量) | Linux 为主 |
 | 现状 | 教学/兼容 | **推荐** | 遗留维护 | 少见 |
 
@@ -5003,7 +5003,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 
 接口类：通信控制接口 `bInterfaceClass=0x02 (COMM)`；数据接口 `0x0A (Data Interface Class)`（其子类未用填 0）。
 
-**通信接口子类全表（CDC 1.2 Table 4，0x00~0x0F）：**
+**通信接口子类全表（CDC 1.2 Table 4，0x00–0x0F）：**
 
 | 代码 | 子类/模型 | 出处 | | 代码 | 子类/模型 | 出处 |
 |---|---|---|---|---|---|---|
@@ -5014,15 +5014,15 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 04h | Multi-Channel Control Model | ISDN1.2 | | 0Ch | Ethernet Emulation Model (EEM) | EEM1.0 |
 | 05h | CAPI Control Model | ISDN1.2 | | 0Dh | Network Control Model (NCM) | NCM1.0 |
 | 06h | Ethernet Networking Control Model (ECM) | ECM1.2 | | 0Eh | Mobile Broadband Interface Model (MBIM)* | MBIM1.0 |
-| 07h | ATM Networking Control Model | ATM1.2 | | 0Fh~7Fh 保留 / 80h~FEh 厂商 | | |
+| 07h | ATM Networking Control Model | ATM1.2 | | 0Fh–7Fh 保留 / 80h–FEh 厂商 | | |
 
 \* 0Eh/MBIM 不在 CDC 1.2 表内，取自 MBIM 1.0 规范（zip 未缓存该文档），谨慎引用。
 
-**通信接口协议编码（CDC 1.2 Table 5）：** `00h` 无类协议、`01h` AT 命令 (ITU-T V.250)、`02h` PCCA-101 AT、`03h` PCCA-101 & Annex O、`04h` GSM 07.07 AT、`05h` 3GPP 27.007 AT、`06h` C-S0017-0 (CDMA TIA AT)、`07h` USB EEM、`08h~FDh` 由 Command Set Functional Descriptor 声明的外部协议、`FEh` 保留、`FFh` 厂商自定义。
+**通信接口协议编码（CDC 1.2 Table 5）：** `00h` 无类协议、`01h` AT 命令 (ITU-T V.250)、`02h` PCCA-101 AT、`03h` PCCA-101 & Annex O、`04h` GSM 07.07 AT、`05h` 3GPP 27.007 AT、`06h` C-S0017-0 (CDMA TIA AT)、`07h` USB EEM、`08h–FDh` 由 Command Set Functional Descriptor 声明的外部协议、`FEh` 保留、`FFh` 厂商自定义。
 
-**数据接口协议（Table 7 摘要）**：`00h` 无、`01h` Network Transfer Block（NCM 的 NTB，数据接口唯一类协议值）；`30h~32h+` ISDN BRI 物理层协议（I.430/HDLC 等）。
+**数据接口协议（Table 7 摘要）**：`00h` 无、`01h` Network Transfer Block（NCM 的 NTB，数据接口唯一类协议值）；`30h–32h+` ISDN BRI 物理层协议（I.430/HDLC 等）。
 
-### 2. 类特定请求全表（CDC 1.2 Table 19，0x00~0x8A，按子规范归属）
+### 2. 类特定请求全表（CDC 1.2 Table 19，0x00–0x8A，按子规范归属）
 >  对抗抽查（evolve #20）：SET_LINE_CODING=20h、SET_CONTROL_LINE_STATE=22h（PSTN）、SET_ETHERNET_PACKET_FILTER=**43h**（ECM——注意常见误传 0x0E）与 CDC 1.2 原文比对一致。
 
 所有类请求 bmRequestType：SET=`00100001b (0x21)`，GET=`10100001b (0xA1)`；接收者为通信接口（wIndex=接口号，wValue 多为 0 或选择子）。
@@ -5034,7 +5034,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 02h | SET_COMM_FEATURE | PSTN1.2 | OUT：wValue=Feature Selector（00h ABSTRACT_STATE / 01h COUNTRY_SETTING），Data=2B 状态 |
 | 03h | GET_COMM_FEATURE | PSTN1.2 | IN：同上，返回当前特征 |
 | 04h | CLEAR_COMM_FEATURE | PSTN1.2 | 恢复默认特征，无 Data |
-| 05h~0Fh | 保留 | — | — |
+| 05h–0Fh | 保留 | — | — |
 | 10h | SET_AUX_LINE_STATE | PSTN | wValue: 0 断开 / 1 连接副话机 |
 | 11h | SET_HOOK_STATE | PSTN | wValue: 0000h ON_HOOK / 0001h OFF_HOOK / 0002h SNOOPING（来电显示） |
 | 12h | PULSE_SETUP | PSTN | wValue=FFFFh 结束脉冲拨号保持，其他=准备 |
@@ -5057,14 +5057,14 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 43h | SET_ETHERNET_PACKET_FILTER | ECM | wValue 位图（广播/组播/单播等，ECM §6.3.x）；**注意网络旧文常误写 0x0E，规范值为 43h** |
 | 44h | GET_ETHERNET_STATISTIC | ECM | IN：统计计数器结构 |
 | 50h | SET_ATM_DATA_FORMAT / 51h GET_ATM_DEVICE_STATISTICS / 52h SET_ATM_DEFAULT_VC / 53h GET_ATM_VC_STATISTICS | ATM | ATM 数据格式/统计 |
-| 60h~7Fh | MDLM 语义模型专用请求（32 个） | WMC1.1 Table 5-4 | 具体值由 MDLM Detail 描述符声明的语义模型定义 |
+| 60h–7Fh | MDLM 语义模型专用请求（32 个） | WMC1.1 Table 5-4 | 具体值由 MDLM Detail 描述符声明的语义模型定义 |
 | 80h | GET_NTB_PARAMETERS | NCM1.0 | IN：NTB 参数结构（NTB 格式、缓冲大小等） |
 | 81h | GET_NET_ADDRESS / 82h SET_NET_ADDRESS | NCM1.0 | 6 字节 MAC 地址 |
 | 83h | GET_NTB_FORMAT / 84h SET_NTB_FORMAT | NCM1.0 | wValue：0001h=16bit NTB，0002h=32bit NTB |
 | 85h | GET_NTB_INPUT_SIZE / 86h SET_NTB_INPUT_SIZE | NCM1.0 | 4 字节 dwNtbInMaxSize |
 | 87h | GET_MAX_DATAGRAM_SIZE / 88h SET_MAX_DATAGRAM_SIZE | NCM1.0 | 2 字节最大数据报（NCM1.0 新增） |
 | 89h | GET_CRC_MODE / 8Ah SET_CRC_MODE | NCM1.0 | wValue：0000h 无 CRC / 0001h 32bit CRC |
-| 8Bh~FFh | 保留 | — | — |
+| 8Bh–FFh | 保留 | — | — |
 
 **COMM_FEATURE 选择子（PSTN Table 14，SET/GET/CLEAR_COMM_FEATURE 的 wValue）：**
 
@@ -5089,10 +5089,10 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | SET_ETHERNET_MULTICAST_FILTERS (40h) | 过滤器数 N | N×6 字节组播 MAC 列表（网络字节序）；改一个须整表重发 |
 | SET_ETHERNET_POWER_MANAGEMENT_PATTERN_FILTER (41h) | 过滤器编号 | 电源管理唤醒模式结构：MaskSize(2B)+Mask+Pattern（模式从以太帧 DA 起匹配）；wLength=0 表示清除该滤波器 |
 | GET_ETHERNET_POWER_MANAGEMENT_PATTERN_FILTER (42h) | 过滤器编号 | 返回 2B 布尔：0x0001 生效 / 0x0000 未设置或装不下 |
-| SET_ETHERNET_PACKET_FILTER (43h) | 过滤位图 | 无 Data。位图：D0 PACKET_TYPE_PROMISCUOUS、D1 ALL_MULTICAST、D2 DIRECTED、D3 BROADCAST、D4 MULTICAST（列表内组播）；D5~D15 保留 |
+| SET_ETHERNET_PACKET_FILTER (43h) | 过滤位图 | 无 Data。位图：D0 PACKET_TYPE_PROMISCUOUS、D1 ALL_MULTICAST、D2 DIRECTED、D3 BROADCAST、D4 MULTICAST（列表内组播）；D5–D15 保留 |
 | GET_ETHERNET_STATISTIC (44h) | 统计特征选择子 | 返回 4B 无符号计数（上电/复位起累计，回绕） |
 
-统计特征选择子（ECM Table 9）：`01h XMIT_OK`、`02h RCV_OK`、`03h XMIT_ERROR`、`04h RCV_ERROR`、`05h RCV_NO_BUFFER`、`06h~0Bh DIRECTED/MULTICAST/BROADCAST_BYTES/FRAMES_XMIT`、`0Ch~11h …_RCV`（各 4B）。
+统计特征选择子（ECM Table 9）：`01h XMIT_OK`、`02h RCV_OK`、`03h XMIT_ERROR`、`04h RCV_ERROR`、`05h RCV_NO_BUFFER`、`06h–0Bh DIRECTED/MULTICAST/BROADCAST_BYTES/FRAMES_XMIT`、`0Ch–11h …_RCV`（各 4B）。
 
 ### 3. 类特定通知全表（CDC 1.2 §6.3 + PSTN Table 30 + ECM Table 11）
 
@@ -5108,10 +5108,10 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 28h | CALL_STATE_CHANGE | PSTN | wValue 高字节=呼叫索引、低字节=状态变更；Data=变长附信息（来电显示等） |
 | 29h | LINE_STATE_CHANGE | PSTN | 线路状态变更 |
 | 2Ah | CONNECTION_SPEED_CHANGE | 核心/ECM | wLength=8：DLBitRate(4B)+ULBitRate(4B)，bps；规范要求每次 NETWORK_CONNECTION 后必须紧跟本通知 |
-| 40h~5Fh | MDLM 语义模型专用通知（32 个） | WMC1.1 Table 5-5 | 语义模型定义 |
-| 0Ah~07h/21h~27h/2Bh~3Fh/60h~FFh | 保留 | — | — |
+| 40h–5Fh | MDLM 语义模型专用通知（32 个） | WMC1.1 Table 5-5 | 语义模型定义 |
+| 0Ah–07h/21h–27h/2Bh–3Fh/60h–FFh | 保留 | — | — |
 
-**SERIAL_STATE UART 位图（PSTN Table 31）**：D0 bRxCarrier（DCD，V.24-109）、D1 bTxCarrier（DSR，V.24-106）、D2 bBreak、D3 bRingSignal、D4 bFraming、D5 bParity、D6 bOverRun；D7~D15 保留。一次性信号（break/ring/overrun）通知后自动清零，等状态再次变化才重发；载波类信号仅在变化时通知。
+**SERIAL_STATE UART 位图（PSTN Table 31）**：D0 bRxCarrier（DCD，V.24-109）、D1 bTxCarrier（DSR，V.24-106）、D2 bBreak、D3 bRingSignal、D4 bFraming、D5 bParity、D6 bOverRun；D7–D15 保留。一次性信号（break/ring/overrun）通知后自动清零，等状态再次变化才重发；载波类信号仅在变化时通知。
 
 ### 4. 功能描述符子类型全表（CDC 1.2 Table 13，CS_INTERFACE 内）
 
@@ -5132,7 +5132,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 0Ah | Network Channel Terminal（PSTN） | | 17h | Command Set Detail（WMC） |
 | 0Bh | Protocol Unit（PSTN） | | 18h | Telephone Control Model（WMC） |
 | 0Ch | Extension Unit（PSTN） | | 19h | OBEX Service Identifier（WMC） |
-| 1Ah | NCM Functional Descriptor（NCM1.0） | | 1Bh~7Fh 保留 / 80h~FEh 厂商 | |
+| 1Ah | NCM Functional Descriptor（NCM1.0） | | 1Bh–7Fh 保留 / 80h–FEh 厂商 | |
 
 数据类功能描述符（Table 14）只有 `00h Header`，其余保留/厂商。MBIM 功能描述符子类型 0x1F（MBIM 1.0，zip 未缓存，谨慎引用）。
 
@@ -5174,7 +5174,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 0 | bFunctionLength | 4 |
 | 1 | bDescriptorType | 0x24 |
 | 2 | bDescriptorSubtype | 0x02 |
-| 3 | bmCapabilities | D0：支持 SET/GET/CLEAR_COMM_FEATURE；D1：支持 SET_LINE_CODING+SET_CONTROL_LINE_STATE+GET_LINE_CODING+SERIAL_STATE 通知；D2：支持 SEND_BREAK；D3：支持 NETWORK_CONNECTION 通知；D4~D7 保留。虚拟串口设备典型值 **0x02** 或 **0x06** |
+| 3 | bmCapabilities | D0：支持 SET/GET/CLEAR_COMM_FEATURE；D1：支持 SET_LINE_CODING+SET_CONTROL_LINE_STATE+GET_LINE_CODING+SERIAL_STATE 通知；D2：支持 SEND_BREAK；D3：支持 NETWORK_CONNECTION 通知；D4–D7 保留。虚拟串口设备典型值 **0x02** 或 **0x06** |
 
 **Direct Line Management（子类型 03h，PSTN Table 5）：**
 
@@ -5183,7 +5183,7 @@ Remote NDIS 是微软在 CDC-ECM 成熟前定义的私有协议（2001），特�
 | 0 | bFunctionLength | 4 |
 | 1 | bDescriptorType | 0x24 |
 | 2 | bDescriptorSubtype | 0x03 |
-| 3 | bmCapabilities | D0：支持 PULSE_SETUP+SEND_PULSE+SET_PULSE_TIME；D1：支持 SET_AUX_LINE_STATE+RING_AUX_JACK+AUX_JACK_HOOK_STATE 通知；D2：脉冲拨号需额外 PULSE_SETUP 释放保持电路；D3~D7 保留 |
+| 3 | bmCapabilities | D0：支持 PULSE_SETUP+SEND_PULSE+SET_PULSE_TIME；D1：支持 SET_AUX_LINE_STATE+RING_AUX_JACK+AUX_JACK_HOOK_STATE 通知；D2：脉冲拨号需额外 PULSE_SETUP 释放保持电路；D3–D7 保留 |
 
 Country Selection（子类型 07h，核心 Table 17）：iCountryCodeRelDate(1，字符串索引，日期格式 ddmmyyyy) + wCountryCode0..N-1(各 2B，ISO3166 十六进制码)。
 
@@ -5291,9 +5291,9 @@ sequenceDiagram
 | 0 | dCBWSignature | 0x43425355（小端读作 "USBC"） |
 | 4 | dCBWTag | 命令序号，CSW 原样带回——配对凭据 |
 | 8 | dCBWDataTransferLength | 数据阶段期望长度（0 = 无数据阶段） |
-| 12 | bmCBWFlags | bit7=方向（1=数据 IN，即设备→主机）；bit6~0 保留=0 |
-| 13 | bCBWLUN | bit3~0：目标逻辑单元号（多分区读卡器 >0） |
-| 14 | bCBWCBLength | bit4~0：命令块有效长度（1~16） |
+| 12 | bmCBWFlags | bit7=方向（1=数据 IN，即设备→主机）；bit6–0 保留=0 |
+| 13 | bCBWLUN | bit3–0：目标逻辑单元号（多分区读卡器 >0） |
+| 14 | bCBWCBLength | bit4–0：命令块有效长度（1–16） |
 | 15 | CBWCB[16] | 命令块本身（SCSI CDB，大端字段） |
 
 #### CSW 13 字节逐字段
@@ -5328,7 +5328,7 @@ USB Attached SCSI Protocol (UASP) 用**流 (Stream)** 重写传输层，与 BOT 
 | 并发命令 | 一次一条（串行） | 多命令并发（Stream ID 区分，类 SCSI 队列深度） |
 | 状态通道 | 复用批量 IN (CSW) | 独立中断 IN 端点 |
 | 端点 | 批量 IN + OUT | 批量 IN + OUT + 中断 IN |
-| HS 实测 | 30~38 MB/s 封顶 | 40 MB/s+（SS 更显著） |
+| HS 实测 | 30–38 MB/s 封顶 | 40 MB/s+（SS 更显著） |
 | 接口签名 | 0x08/0x06/0x50 | 0x08/0x06/0x62 |
 
 BOT 的性能天花板来自"一条命令未完成不能发下一条"——UAS 解除了这个限制（NCQ 式排队）。注意 UAS 依赖 HS 批量端点的 **Streams 能力**（xHCI 原生支持，EHCI 时代无 UAS）。
@@ -5371,10 +5371,10 @@ sequenceDiagram
 | 偏移 | 内容 | 说明 |
 |---|---|---|
 | 0 | 外设限定符(高3位)\|类型(低5位) | 0x00=直连块设备 |
-| 1~3 | RMB(可移除位7)/版本/数据格式 | RMB=1 是 U 盘/读卡器标志 |
-| 8~15 | 厂商 (ASCII) | 如 "SanDisk " |
-| 16~31 | 产品名 (ASCII) | — |
-| 32~35 | 版本 (ASCII) | — |
+| 1–3 | RMB(可移除位7)/版本/数据格式 | RMB=1 是 U 盘/读卡器标志 |
+| 8–15 | 厂商 (ASCII) | 如 "SanDisk " |
+| 16–31 | 产品名 (ASCII) | — |
+| 32–35 | 版本 (ASCII) | — |
 
 主机驱动凭它决定挂载策略（可移除介质、写保护轮询等）。
 
@@ -5396,7 +5396,7 @@ sequenceDiagram
 
 #### 2.3 READ CAPACITY(10) (0x25) — 容量
 
-返回 8 字节（大端）：偏移 0~3 = **最后一个可寻址 LBA**，偏移 4~7 = 块长度（512/4096）。容量 = (LBA+1)×块长。超过 2 TB（LBA 32 位溢出）必须换 READ CAPACITY(16)。
+返回 8 字节（大端）：偏移 0–3 = **最后一个可寻址 LBA**，偏移 4–7 = 块长度（512/4096）。容量 = (LBA+1)×块长。超过 2 TB（LBA 32 位溢出）必须换 READ CAPACITY(16)。
 
 #### 2.4 READ(10) 0x28 / WRITE(10) 0x2A
 
@@ -5406,9 +5406,9 @@ CDB 10 字节布局：
 |---|---|
 | 0 | 操作码 (0x28/0x2A) |
 | 1 | RDPROTECT 等标志（通常 0） |
-| 2~5 | LBA（大端 32 位） |
+| 2–5 | LBA（大端 32 位） |
 | 6 | 组号（0） |
-| 7~8 | 传输块数（大端 16 位，0=256 块 for READ(10)? 实际 READ(10) 中 0 表示 0 块/无效，65535 上限） |
+| 7–8 | 传输块数（大端 16 位，0=256 块 for READ(10)? 实际 READ(10) 中 0 表示 0 块/无效，65535 上限） |
 | 9 | 控制字节 |
 
 数据阶段：读 = CBW 声明 IN + 块数×块长；写 = OUT。固件把 LBA 翻译成闪存页/NAND 操作，主机视角只有线性扇区数组。
@@ -5493,10 +5493,10 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 |---|---|---|
 | 01h | Read-Write Error Recovery Page | 读/写重试次数、ECC 修正阈值等恢复参数 |
 | 05h | Flexible Disk Page | 软盘几何：磁道数、转速、每扇区字节数、每道扇区数 |
-| 1Bh | Removable Block Access Capabilities | 可移除能力：Page Format(位4)、报告写保护 D0~D1 等；软盘设备应支持 |
+| 1Bh | Removable Block Access Capabilities | 可移除能力：Page Format(位4)、报告写保护 D0–D1 等；软盘设备应支持 |
 | 1Ch | Timer and Protect Page | 超时与软件写保护（SWPP 位） |
 
-介质类型代码（MODE 头 Medium Type，UFI §4.5.3 摘要）：软盘按 2DD/2HD/容量组合编码（如 00h~1Ch 段为 720K/1.44M 等）；U 盘固件一般填 00h。
+介质类型代码（MODE 头 Medium Type，UFI §4.5.3 摘要）：软盘按 2DD/2HD/容量组合编码（如 00h–1Ch 段为 720K/1.44M 等）；U 盘固件一般填 00h。
 
 ### 2. CDB 逐字段（UFI 12 字节 CDB，多字节大端）
 
@@ -5506,12 +5506,12 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 |---|---|---|
 | 0 | Operation Code (28h/2Ah) | — |
 | 1 | LUN(高3位) \| DPO(位4) \| FUA(位3) \| 保留 | DPO/FUA/RelAdr 在 UFI 中应置 0 |
-| 2~5 | Logical Block Address (MSB~LSB) | 起始 LBA，32 位大端 |
+| 2–5 | Logical Block Address (MSB–LSB) | 起始 LBA，32 位大端 |
 | 6 | 保留 | — |
-| 7~8 | Transfer Length (MSB,LSB) | 块数；0=不传输，不算错误 |
-| 9~11 | 保留 | — |
+| 7–8 | Transfer Length (MSB,LSB) | 块数；0=不传输，不算错误 |
+| 9–11 | 保留 | — |
 
-（READ(12)/WRITE(12)：字节 6~9 为 32 位 Transfer Length，字节 10~11 保留。）
+（READ(12)/WRITE(12)：字节 6–9 为 32 位 Transfer Length，字节 10–11 保留。）
 
 **INQUIRY 12h（UFI Table 7 / SPC）：**
 
@@ -5520,7 +5520,7 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | 0 | Operation Code (12h) | — |
 | 1 | LUN \| EVPD(位0) | EVPD=1 时 Byte2 为页码（0x80=序列号）；标准 INQUIRY 用 EVPD=0 |
 | 2 | Page Code | EVPD=0 时保留 |
-| 3~4 | Allocation Length | 主机通常请求 36h |
+| 3–4 | Allocation Length | 主机通常请求 36h |
 | 5 | Control | — |
 
 返回的标准数据 36B 布局见 [01-SCSI命令与UFI.md](15-msc.md)（外设类型 0x00 直连块 / 0x04 软盘 / RMB 位7=1 可移除）。
@@ -5531,9 +5531,9 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 |---|---|---|
 | 0 | Operation Code (03h) | — |
 | 1 | LUN \| 保留 | — |
-| 2~3 | 保留 | — |
+| 2–3 | 保留 | — |
 | 4 | Allocation Length | 通常 18 |
-| 5~11 | 保留 | — |
+| 5–11 | 保留 | — |
 
 规范要求：上一命令的 Sense 数据必须用本命令取回，否则会被下一条命令覆盖；REQUEST SENSE 本身不清 Sense，UNIT ATTENTION 类条件在取回后清除（UFI §4.11）。
 
@@ -5544,7 +5544,7 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | TEST UNIT READY 00h | 仅 Byte0=操作码，Byte1 高 3 位 LUN，其余保留；无数据阶段 |
 | PREVENT/ALLOW 1Eh | Byte4：00h 允许取走 / 01h 禁止 / 10h 保留 / 11h 持续禁止 |
 | START-STOP UNIT 1Bh | Byte1 位0 IMMED（UFI 忽略）；Byte7 位1 LoEj、位0 Start：Start=1 启用介质访问，LoEj=1 且 Start=0 弹出介质 |
-| READ CAPACITY 25h | Byte1 高 3 位 LUN；Byte8=RelAdr 应为 0。返回 8B：Bytes0~3=最后逻辑块地址（LBA，MSB 在前），Bytes4~7=块长度（字节） |
+| READ CAPACITY 25h | Byte1 高 3 位 LUN；Byte8=RelAdr 应为 0。返回 8B：Bytes0–3=最后逻辑块地址（LBA，MSB 在前），Bytes4–7=块长度（字节） |
 | VERIFY 2Fh | Byte1 含 BYTCHK（位2）：0=只校验介质（无数据），1=主机送出待比对数据 |
 
 **READ FORMAT CAPACITIES 23h（可移动介质特色，UFI §4.10）**：返回 Capacity List：头 4B（容量表长度）+ 当前介质容量描述符 8B（块数(3B)+描述符代码(1B：01h 未格式化/02h 已格式化/03h 无介质)+块长(3B)）+ N 个可格式化容量描述符（同 8B 结构）。
@@ -5557,12 +5557,12 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | 1 | 保留 | （分段服务为 71h 时表示延迟错误） |
 | 2 | Sense Key（低 4 位） | 见 §4 |
 | 3 | 保留 | — |
-| 4~7 | Information (MSB~LSB) | 通常为出错 LBA，Valid=1 时有效 |
+| 4–7 | Information (MSB–LSB) | 通常为出错 LBA，Valid=1 时有效 |
 | 8 | Additional Sense Length | 固定填 10h（后续还有 10 字节） |
-| 9~10 | 保留 | — |
+| 9–10 | 保留 | — |
 | 11 | ASC | 附加感知码（必填） |
 | 12 | ASCQ | 附加感知码限定符（必填） |
-| 13~17 | 保留 | — |
+| 13–17 | 保留 | — |
 
 ### 4. Sense Key 全表（UFI Table 50）
 
@@ -5580,9 +5580,9 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | 9h | Vendor Specific | 厂商自定义 |
 | Ah | 保留 | — |
 | Bh | ABORTED COMMAND | 命令被中止，重试可能恢复 |
-| Ch~Fh | 保留 | — |
+| Ch–Fh | 保留 | — |
 
-### 5. Sense Key / ASC / ASCQ 组合全表（UFI Tables 51~53，40 条）
+### 5. Sense Key / ASC / ASCQ 组合全表（UFI Tables 51–53，40 条）
 
 >  对抗抽查（evolve #16）：随机 5 组（02/3A00、06/2800、07/2700、2Bh SEEK、Sense Key 7）与缓存 UFI 原文 grep 比对一致。
 
@@ -5606,7 +5606,7 @@ MODE SENSE 返回 MODE Parameter List：参数头（Mode Data Length(2B)+Medium 
 | 03 | 12 | 00 | ID 字段地址标记未找到 | | 05 | 1A | 00 | 参数表长度错误 |
 | 03 | 13 | 00 | 数据字段地址标记未找到 | | 05 | 20 | 00 | **非法命令操作码** |
 | 03 | 14 | 00 | 未找到记录实体 | | 05 | 21 | 00 | **LBA 越界** |
-| 04 | 40 | NN | 部件 NN 诊断失败(80h~FFh) | | 05 | 24 | 00 | **CDB 字段非法** |
+| 04 | 40 | NN | 部件 NN 诊断失败(80h–FFh) | | 05 | 24 | 00 | **CDB 字段非法** |
 | 0B | 4E | 00 | 尝试重叠命令 | | — | — | — | 完整表见 SPC-3/SBC-2 |
 
 BOT 主机栈最常用组合的速记（与上文表格对应）：`02/3A00` 无介质、`02/0401` 变就绪、`05/2000` 非法命令、`05/2400` 非法 CDB 字段、`05/2100` LBA 越界、`06/2800` 介质变化、`06/2900` 上电复位、`07/2700` 写保护、`03/1100` 不可恢复读错。SBC 场景另有 `02/0402` LU 初始化中、`00/0000` 直接 GOOD 等通用值（完整 ASC/ASCQ 表在 SPC-3 附录，未缓存于此库）。
@@ -5617,7 +5617,7 @@ BOT 主机栈最常用组合的速记（与上文表格对应）：`02/3A00` 无
 
 ### 6. UASP 命令 IU 概貌（UASP-1.0 白皮书 + T10 [UAS]）
 
-管道模型（白皮书 §5.3，Figure 2~9）：**Command 管道**（Bulk-OUT，主机发 CIU）＋ **Status 管道**（Bulk-IN，设备回 RIU/SIU）＋ **Data-IN/OUT 管道**（Bulk，可配 Streams，SID 关联命令）。高速模式用 xHCI/EHCI 模拟 [USB3] Streams 协议子集。
+管道模型（白皮书 §5.3，Figure 2–9）：**Command 管道**（Bulk-OUT，主机发 CIU）＋ **Status 管道**（Bulk-IN，设备回 RIU/SIU）＋ **Data-IN/OUT 管道**（Bulk，可配 Streams，SID 关联命令）。高速模式用 xHCI/EHCI 模拟 [USB3] Streams 协议子集。
 
 | IU | 标识值 | 方向/管道 | 作用 |
 |---|---|---|---|
@@ -5637,8 +5637,8 @@ BOT 主机栈最常用组合的速记（与上文表格对应）：`02/3A00` 无
 |---|---|---|
 | 0 | IU ID（0x03） | 标识本 IU 类型 |
 | 1 | 保留 | — |
-| 2~3 | Tag (LE) | 回带 COMMAND IU 的命令 Tag |
-| 4~5 | Status Qualifier | 状态限定符 |
+| 2–3 | Tag (LE) | 回带 COMMAND IU 的命令 Tag |
+| 4–5 | Status Qualifier | 状态限定符 |
 | 6 | bStatus | SCSI 状态：00h GOOD、02h CHECK CONDITION、08h BUSY、28h TASK SET FULL（SAM 标准值） |
 | 7 | Sense Length | 后随 Sense 数据长度 |
 | 8~ | Sense Data | 18B 标准 Sense（§3 布局） |
@@ -5783,7 +5783,7 @@ VS 接口类特定描述符里列全部能力：
 
 >  全部数值提取自 **UVC 1.5 Class specification**（附录 A 代码表、§2.4.2 状态中断、§4 控制请求）与 **UVC 1.5 各 Payload 白皮书**（Uncompressed/MJPEG/H.264/Frame-Based），缓存见 [../../80-参考资料/README.md](92-spec-references.md)。设备模型与枚举叙述见详解篇，本文只放编号。
 
-### 1. 类代码、子类与描述符子类型（UVC 1.5 附录 A.1~A.7）
+### 1. 类代码、子类与描述符子类型（UVC 1.5 附录 A.1–A.7）
 >  对抗抽查（evolve #20）：VS_PROBE_CONTROL=0x01、VS_COMMIT_CONTROL=0x02（Table A-16）与 UVC 1.5 原文比对一致。
 
 | 代码名 | 值 | 用途 |
@@ -5833,7 +5833,7 @@ VS 接口类特定描述符里列全部能力：
 - SET 只支持 CUR 属性；GET 可取 CUR/MIN/MAX/RES/LEN/INFO/DEF。
 - bmRequestType：控制接口 `0x21/0xA1`；VS 接口 `0x21/0xA1`；VS 数据端点 `0x22/0xA2`。
 
-**GET_INFO 能力位（Table 4-3）**：D0=支持 GET、D1=支持 SET（能力位）；D2=因自动模式禁用、D5=与 Commit 状态不兼容而禁用（状态位）；D3=Autoupdate 控件、D4=异步控件（能力位）；D6~D7 保留。支持 D2/D5 的设备必须具备状态中断能力（D3=1）。
+**GET_INFO 能力位（Table 4-3）**：D0=支持 GET、D1=支持 SET（能力位）；D2=因自动模式禁用、D5=与 Commit 状态不兼容而禁用（状态位）；D3=Autoupdate 控件、D4=异步控件（能力位）；D6–D7 保留。支持 D2/D5 的设备必须具备状态中断能力（D3=1）。
 
 ### 3. VC 接口控制选择子（A.9.1）
 
@@ -5857,7 +5857,7 @@ VS 接口类特定描述符里列全部能力：
 | CT_EXPOSURE_TIME_ABSOLUTE_CONTROL | 0x04 | 同上（单位 100 µs） |
 | CT_EXPOSURE_TIME_RELATIVE_CONTROL | 0x05 | 同上 |
 | CT_FOCUS_ABSOLUTE_CONTROL | 0x06 | 同上 |
-| CT_FOCUS_RELATIVE_CONTROL | 0x07 | 同上（+ GET_SPEED 类扩展，D0~D2 方向位） |
+| CT_FOCUS_RELATIVE_CONTROL | 0x07 | 同上（+ GET_SPEED 类扩展，D0–D2 方向位） |
 | CT_FOCUS_AUTO_CONTROL | 0x08 | 同上（0/1 开关） |
 | CT_IRIS_ABSOLUTE_CONTROL | 0x09 | 同上（f 数 ×100） |
 | CT_IRIS_RELATIVE_CONTROL | 0x0A | 同上 |
@@ -5874,7 +5874,7 @@ VS 接口类特定描述符里列全部能力：
 
 > 请求集"同上"为 §4.2.2.1 各控制通用框架：SET_CUR + GET_CUR/MIN/MAX/RES/DEF/INFO；个别控制有附加字段（如相对控制的 SPEED），以 §4.2.2.1 原文为准。
 
-### 5. Processing Unit 控制选择子全表（A.9.5，PU_* 0x00~0x13）
+### 5. Processing Unit 控制选择子全表（A.9.5，PU_* 0x00–0x13）
 
 | 选择子 | 值 | 选择子 | 值 |
 |---|---|---|---|
@@ -5891,7 +5891,7 @@ VS 接口类特定描述符里列全部能力：
 | PU_WHITE_BALANCE_TEMPERATURE_CONTROL | 0x0A | — | — |
 | PU_WHITE_BALANCE_TEMPERATURE_AUTO_CONTROL | 0x0B | — | — |
 
-请求框架同 §4：无符号量（亮度等）可带 MIN/MAX/RES/DEF；POWER_LINE_FREQUENCY 取 0=禁用/1=50Hz/2=60Hz；ANALOG_VIDEO_STANDARD 取 0~6（None/NTSC/PAL/SECAM/NTSC-M/PAL-M/PAL-N 组合，§4.2.2.2）。
+请求框架同 §4：无符号量（亮度等）可带 MIN/MAX/RES/DEF；POWER_LINE_FREQUENCY 取 0=禁用/1=50Hz/2=60Hz；ANALOG_VIDEO_STANDARD 取 0–6（None/NTSC/PAL/SECAM/NTSC-M/PAL-M/PAL-N 组合，§4.2.2.2）。
 
 ### 6. Encoding Unit 控制选择子全表（A.9.6，EU_*，H.264 编码器用）
 
@@ -5903,7 +5903,7 @@ VS 接口类特定描述符里列全部能力：
 | EU_VIDEO_RESOLUTION_CONTROL | 0x03 | EU_QUANTIZATION_PARAMS_CONTROL | 0x0A |
 | EU_MIN_FRAME_INTERVAL_CONTROL | 0x04 | EU_SYNC_REF_FRAME_CONTROL | 0x0B |
 | EU_SLICE_MODE_CONTROL | 0x05 | EU_LTR_BUFFER_CONTROL / EU_LTR_PICTURE_CONTROL / EU_LTR_VALIDATION_CONTROL | 0x0C / 0x0D / 0x0E |
-| EU_RATE_CONTROL_MODE_CONTROL | 0x06 | EU_LEVEL_IDC_LIMIT_CONTROL 0x0F、EU_SEI_PAYLOADTYPE_CONTROL 0x10、EU_QP_RANGE_CONTROL 0x11、EU_PRIORITY_CONTROL 0x12、EU_START_OR_STOP_LAYER_CONTROL 0x13、EU_ERROR_RESILIENCY_CONTROL 0x14 | 0x0F~0x14 |
+| EU_RATE_CONTROL_MODE_CONTROL | 0x06 | EU_LEVEL_IDC_LIMIT_CONTROL 0x0F、EU_SEI_PAYLOADTYPE_CONTROL 0x10、EU_QP_RANGE_CONTROL 0x11、EU_PRIORITY_CONTROL 0x12、EU_START_OR_STOP_LAYER_CONTROL 0x13、EU_ERROR_RESILIENCY_CONTROL 0x14 | 0x0F–0x14 |
 
 EU 控制多为编码器配置型（SET_CUR + GET_*）；`EU_SELECT_LAYER`/`EU_START_OR_STOP_LAYER` 是 SVC 分层流控键（§4.2.2.4）。
 
@@ -5942,16 +5942,16 @@ EU 控制多为编码器配置型（SET_CUR + GET_*）；`EU_SELECT_LAYER`/`EU_S
 
 | 偏移 | 字段 | 值 |
 |---|---|---|
-| 2 | bEvent | 0x00=Control Change；0x01~0xFF 保留 |
+| 2 | bEvent | 0x00=Control Change；0x01–0xFF 保留 |
 | 3 | bSelector | 触发中断的 Control Selector |
-| 4 | bAttribute | 0x00=值变更(GET_CUR)、0x01=信息变更(GET_INFO)、0x02=失败变更(错误码)、0x03=MIN 变更、0x04=MAX 变更、0x05~0xFF 保留 |
+| 4 | bAttribute | 0x00=值变更(GET_CUR)、0x01=信息变更(GET_INFO)、0x02=失败变更(错误码)、0x03=MIN 变更、0x04=MAX 变更、0x05–0xFF 保留 |
 | 5 | bValue[n] | 变更后的属性值（长度同该控制 GET 请求） |
 
 **Originator = VS 接口时（Table 2-3）：**
 
 | 偏移 | 字段 | 值 |
 |---|---|---|
-| 2 | bEvent | 0x00=Button Press（拍照硬按键）；0x01~0xFF=Stream Error |
+| 2 | bEvent | 0x00=Button Press（拍照硬按键）；0x01–0xFF=Stream Error |
 | 3 | bValue[n] | Button：n=1，0x00=释放 / 0x01=按下。Stream Error：n=1，bValue=bStreamErrorCode（见 §10） |
 
 要点：异步控件（Async）或 Autoupdate 控件完成 SET_CUR 后 ≤10 ms 内必须发 Control Change 中断；硬件快门按钮经 VS 中断上报（§2.4.2.3）。
@@ -5990,7 +5990,7 @@ EU 控制多为编码器配置型（SET_CUR + GET_*）；`EU_SELECT_LAYER`/`EU_S
 | 格式标识 | guidFormat（16B GUID，§11 表） | 无 GUID（隐含 JPEG）；描述符含 bmFlags（D0=FixedSizeSamples） | guidFormat（16B GUID，厂商/标准 FourCC 均可） | 无 GUID；bLength 固定 **52** |
 | 特有字段 | bBitsPerPixel；可选 VS_COLORFORMAT(0x0D) 声明色彩空间 | bmFlags、bDefaultFrameIndex | bBitsPerPixel、bDefaultFrameIndex | bMaxCodecConfigDelay、bmSupportedSliceModes、bmSupportedSyncFrameTypes、bScalingListFlag、bSkipPictureFlag、bSupportedMaxMBpersc、bmSupportedSliceSizes…（编码器能力声明） |
 | 公共字段 | bFormatIndex、bNumFrameDescriptors、bAspectRatioX/Y、bmInterlaceFlags、bCopyProtect、bVariableSize(H.264 无；Frame-Based 有) 同左 同左 | 同左 | 同左 | 同左（另含 bNumClockFreq/bClockFrequency 段与 bNumFrameDurationTypes 变长帧率表） |
-| 帧描述符 | VS_FRAME_*：dwFrameInterval 表（100ns），D0~D3 位型索引 | 同左 | 同左 | 同左 + simulcast 需独立 FORMAT_H264_SIMULCAST 组 |
+| 帧描述符 | VS_FRAME_*：dwFrameInterval 表（100ns），D0–D3 位型索引 | 同左 | 同左 | 同左 + simulcast 需独立 FORMAT_H264_SIMULCAST 组 |
 | 典型载荷头 | 12B 头：EoH/ERR/FID/IPSR/Presentation 位 + dwPresentationTime + dwSourceClock | 同 Uncompressed 头 + Q 位（Q=0 绝对/1 相对 JPEG 质量）+ bQuality | 同 Uncompressed 头 | 同 Frame-Based 头语义，SOF/EOF + PTS/SCR |
 | 白皮书章节 | Uncompressed 1.5 §3 | MJPEG 1.5 §3 | Frame-Based 1.5 §3 | H.264 1.5 §3 |
 
@@ -6102,7 +6102,7 @@ IAD
 | 自适应 Adaptive | 主机数据流 | 设备锁**数据到达速率**恢复时钟 | 中 |
 | **异步 Asynchronous** | **设备**（本地晶振/DAC） | 设备自有高精度时钟，用**反馈端点**告诉主机"我真实消耗速率"，主机微调发送量 | **最佳**（USB 时钟域与音频时钟域隔离） |
 
-反馈端点机制：异步**播放**（主机→设备）设备的同步 OUT 端点旁挂一个同步 IN 端点，周期性上报采样频率比率（格式由**总线速度**决定而非 UAC 版本：全速 FS 为 3 字节 **10.14** 定点、单位"样本/1 ms 帧"；高速 HS 为 4 字节 **16.16** 定点、单位"样本/125 µs 微帧"，见 USB 2.0 §5.12.4.2），FS 下 48 kHz 为 48×2¹⁴ = **0x0C0000**，HS 下为 6×2¹⁶ = **0x00060000**（实测围绕该值 ±100 ppm 微调）。主机据此每毫秒增减 1~2 个采样帧——**这就是"异步 USB 解码器"宣传的协议基础**。
+反馈端点机制：异步**播放**（主机→设备）设备的同步 OUT 端点旁挂一个同步 IN 端点，周期性上报采样频率比率（格式由**总线速度**决定而非 UAC 版本：全速 FS 为 3 字节 **10.14** 定点、单位"样本/1 ms 帧"；高速 HS 为 4 字节 **16.16** 定点、单位"样本/125 µs 微帧"，见 USB 2.0 §5.12.4.2），FS 下 48 kHz 为 48×2¹⁴ = **0x0C0000**，HS 下为 6×2¹⁶ = **0x00060000**（实测围绕该值 ±100 ppm 微调）。主机据此每毫秒增减 1–2 个采样帧——**这就是"异步 USB 解码器"宣传的协议基础**。
 
 ### 5. 控制面：类请求的统一格式
 
@@ -6228,7 +6228,7 @@ UAC2 的两个根本变化：
 | | UAC 1.0 | UAC 2.0 |
 |---|---|---|
 | 读/写当前值 | GET_CUR=**0x81** / SET_CUR=0x01（evolve #37 按 Table A-9 勘误） | CUR：0x01(SET)/0x01(GET, bit7 区分? — 2.0 中请求码 CUR=0x01, RANGE=0x02，方向由 bmRequestType 区分) |
-| 范围查询 | GET_MIN/GET_MAX/GET_RES (0x84~0x86) | **RANGE (0x02)** 一次返回 [Min,Max,Res] 列表 |
+| 范围查询 | GET_MIN/GET_MAX/GET_RES (0x84–0x86) | **RANGE (0x02)** 一次返回 [Min,Max,Res] 列表 |
 | 采样率挂在哪 | 同步端点 (SAMPLING_FREQ_CONTROL) | **Clock Source 实体** (CS_SAM_FREQ_CONTROL=0x01) |
 | 寻址 | wValue/wIndex 简单 | wValue=(控制选择子<<8)\|通道号, wIndex=(实体ID<<8)\|接口——**一切控制都经实体 ID** |
 | 控制位图 | 8 位 | 16 位（支持更多控制类型） |
@@ -6247,7 +6247,7 @@ UAC2 的 GET_INFO 返回能力位（bit0=可读，bit1=可写），驱动先问�
 | 指标 | UAC1 (FS) | UAC2 (HS) |
 |---|---|---|
 | 典型上限 | 16bit/48kHz 立体声舒适 | 24bit/192kHz × 8 通道可行 |
-| 多设备同总线 | 2~3 个即挤占 | 数十个无压力 |
+| 多设备同总线 | 2–3 个即挤占 | 数十个无压力 |
 | DSD/DoP、专业多轨 | 不可行 | DAC 旗舰标配 |
 
 #### 1.5 驱动支持现状
@@ -6329,7 +6329,7 @@ UAC3 的动机：手机/平板 OTG 生态里 USB 音频的**待机功耗**。核
 | 0x02 | **VOLUME** | | 0x08 | DELAY |
 | 0x03 | BASS | | 0x09 | BASS_BOOST |
 | 0x04 | MID | | 0x0A | LOUDNESS |
-| 0x05 | TREBLE | | 0x0B+ | 保留（UAC1 无 0x0B~0x0D） |
+| 0x05 | TREBLE | | 0x0B+ | 保留（UAC1 无 0x0B–0x0D） |
 
 FU 描述符中每通道 1 字节位图：D0=MUTE 支持、D1=VOLUME、…（即 bmaControls 的第 n 位对应控制号 n）；通道 0 为主控（master），后接每逻辑通道各一字节（§3.5.5 / Table 4-7）。
 
@@ -6363,7 +6363,7 @@ FU 描述符中每通道 1 字节位图：D0=MUTE 支持、D1=VOLUME、…（即
 
 **外部终端（0x06xx，Table 2-6）**：0x0600 Undefined、0x0601 Analog connector、0x0602 Digital audio interface、0x0603 Line connector、0x0604 Legacy audio connector、0x0605 S/PDIF interface、0x0606 1394 DA stream、0x0607 1394 DV stream soundtrack。
 
-**内嵌功能终端（0x07xx，Table 2-7）**：0x0700 Undefined、0x0701 Level Calibration Noise Source (O)、0x0702 Equalization Noise (O)、0x0703 CD player (I)、0x0704~0x07xx Turntable、Tape、Tuner、Satellite 等内嵌源（Termt10 §2.7 余段）。
+**内嵌功能终端（0x07xx，Table 2-7）**：0x0700 Undefined、0x0701 Level Calibration Noise Source (O)、0x0702 Equalization Noise (O)、0x0703 CD player (I)、0x0704–0x07xx Turntable、Tape、Tuner、Satellite 等内嵌源（Termt10 §2.7 余段）。
 
 ### 5. UAC1 预置格式类型表（Frmts10 §A.1，wFormatTag）
 
@@ -6438,7 +6438,7 @@ FORMAT_TYPE 码（AS 格式描述符 bFormatType，Frmts10 §A.2）：0x00 未�
 
 **Selector（A.17.6）**：0x00 UNDEFINED、0x01 SU_SELECTOR、0x02 SU_LATENCY。
 
-**Feature Unit（A.17.7，0x00~0x10）**：
+**Feature Unit（A.17.7，0x00–0x10）**：
 
 | 控制号 | 名称 | | 控制号 | 名称 |
 |---|---|---|---|---|
@@ -6452,14 +6452,14 @@ FORMAT_TYPE 码（AS 格式描述符 bFormatType，Frmts10 §A.2）：0x00 未�
 | 0x07 | FU_AUTOMATIC_GAIN | | 0x10 | FU_LATENCY（只读） |
 | 0x08 | FU_DELAY | | — | — |
 
-**Effect Unit（A.17.8，按效果类型分表）**：参数 EQ (PE)：ENABLE 0x01、CENTERFREQ 0x02、QFACTOR 0x03、GAIN 0x04 (+UNDERFLOW/OVERFLOW/LATENCY 0x05~0x07)；混响 (RV)：TYPE 0x02、LEVEL 0x03、TIME 0x04、FEEDBACK 0x05、PREDELAY 0x06、DENSITY 0x07、HIFREQ_ROLLOFF 0x08 (0x09~0x0B 状态)；调制延迟 (MD)：BALANCE 0x02、RATE 0x03、DEPTH 0x04、TIME 0x05；动态范围压缩 (DR)：COMPRESSION_RATE 0x02、MAXAMPL 0x03、THRESHOLD 0x04、ATTACK 0x05、RELEASE 0x06。效果类型码见 A.11（PARAM_EQ_SECTION 0x01、REVERBERATION 0x02、MOD_DELAY 0x03、DYN_RANGE_COMP 0x04）。
+**Effect Unit（A.17.8，按效果类型分表）**：参数 EQ (PE)：ENABLE 0x01、CENTERFREQ 0x02、QFACTOR 0x03、GAIN 0x04 (+UNDERFLOW/OVERFLOW/LATENCY 0x05–0x07)；混响 (RV)：TYPE 0x02、LEVEL 0x03、TIME 0x04、FEEDBACK 0x05、PREDELAY 0x06、DENSITY 0x07、HIFREQ_ROLLOFF 0x08 (0x09–0x0B 状态)；调制延迟 (MD)：BALANCE 0x02、RATE 0x03、DEPTH 0x04、TIME 0x05；动态范围压缩 (DR)：COMPRESSION_RATE 0x02、MAXAMPL 0x03、THRESHOLD 0x04、ATTACK 0x05、RELEASE 0x06。效果类型码见 A.11（PARAM_EQ_SECTION 0x01、REVERBERATION 0x02、MOD_DELAY 0x03、DYN_RANGE_COMP 0x04）。
 
 **Processing Unit（A.17.9）**：Up/Down-mix (UD)、Dolby Prologic (DP)、Stereo Extender (ST) 三类，均 ENABLE/MODE_SELECT + 状态位（UNDERFLOW/OVERFLOW/LATENCY），值表见 A.17.9 原文。
 
 **Extension Unit（A.17.10）**：仅 0x00 UNDEFINED，其余厂商自定义。
 **AudioStreaming 接口（A.17.11）**：0x00 UNDEFINED、0x01 AS_VALID_ALT_CONTROL、0x02 AS_ACT_ALT_CONTROL（只读：当前 alternate setting）。
 
-### 9b. UAC2 其他类型码（A.11~A.13、A.15、A.16）
+### 9b. UAC2 其他类型码（A.11–A.13、A.15、A.16）
 
 **Effect Unit 效果类型 wEffectType（A.11）**：0x00 EFFECT_UNDEFINED、0x01 PARAM_EQ_SECTION_EFFECT、0x02 REVERBERATION_EFFECT、0x03 MOD_DELAY_EFFECT、0x04 DYN_RANGE_COMP_EFFECT（Effect Unit 描述符 wEffectType 字段决定用 A.17.8 的哪张选择子表）。
 
@@ -6572,7 +6572,7 @@ DFU 设备有两种工作模式，通过**不同固件里的两个同名接口**
 | 1 | bitUploadCapable | 支持上传（回读） |
 | 2 | bitWillDetach | Runtime 模式下收到 `DFU_DETACH` 会自行总线分离并重新枚举 |
 | 3 | bitManifestationTolerant | 编程完成后设备能自行切回 dfuIDLE 并继续响应 USB（=1）；否则需复位（=0） |
-| 4~7 | 保留 | 必须为 0 |
+| 4–7 | 保留 | 必须为 0 |
 
 ### 4. 类专属请求（全部为接口请求）
 
@@ -6658,7 +6658,7 @@ stateDiagram-v2
 
 ### 7. 错误码（bStatus）
 
-DFU 1.1 规范（表 4.2）定义了 0x00~0x0F 共 16 个错误码（下表描述为意译，原文措辞见规范）：
+DFU 1.1 规范（表 4.2）定义了 0x00–0x0F 共 16 个错误码（下表描述为意译，原文措辞见规范）：
 
 | bStatus | 名称 | 含义（意译） |
 |---|---|---|
@@ -6797,7 +6797,7 @@ CCID 批量消息以公共头开始，核心字段如下（偏移对两类方向
 |---|---|---|---|
 | 0 | 1 | bMessageType | 消息类型码（方向不同编号空间不同，见下表） |
 | 1 | 4 | dwLength | 后续数据 abData 长度（**小端**） |
-| 5 | 1 | bSlot | 槽号（0 ~ bMaxSlotIndex，多数读卡器仅 1 槽取 0） |
+| 5 | 1 | bSlot | 槽号（0–bMaxSlotIndex，多数读卡器仅 1 槽取 0） |
 | 6 | 1 | bSeq | 主机分配的序号，响应原样带回，用于配对 |
 | 7 | 1 | bStatus | 仅 RDR_to_PC_* 有效：命令状态 + ICC 状态（见第 4 节） |
 | 8 | 1 | bError | 仅 RDR_to_PC_* 有效：错误码/时间扩展参数 |
@@ -6829,8 +6829,8 @@ RDR_to_PC_* 消息的 bStatus 拆为两部分：
 
 | 位 | 含义 |
 |---|---|
-| bit7~6 | 命令状态：00b 处理成功；01b 失败（bError 给出原因）；10b 请求时间扩展（Time Extension，处理未完，稍后再查） |
-| bit5~0 | ICC 状态：0x00 卡在位且激活；0x01 卡在位未激活；0x02 卡不在位 |
+| bit7–6 | 命令状态：00b 处理成功；01b 失败（bError 给出原因）；10b 请求时间扩展（Time Extension，处理未完，稍后再查） |
+| bit5–0 | ICC 状态：0x00 卡在位且激活；0x01 卡在位未激活；0x02 卡不在位 |
 
 时间扩展是 CCID 对慢操作（如密钥生成）的标准应对：读卡器不阻塞批量通道，而是先回"还要等"，主机稍后重询。
 
@@ -7658,9 +7658,9 @@ MIDI 1.0 类**只使用批量传输**，不需要等时（同步）端点——M
 
 | 字节 | 内容 | 说明 |
 |---|---|---|
-| 字节 0 | 高 4 位 = Cable Number（线缆号 CN，0~15） | 设备内部虚拟 MIDI 线编号（多音轨/多端口设备用） |
+| 字节 0 | 高 4 位 = Cable Number（线缆号 CN，0–15） | 设备内部虚拟 MIDI 线编号（多音轨/多端口设备用） |
 | 字节 0 | 低 4 位 = Code Index Number（CIN，代码索引） | 声明后续字节的含义与长度 |
-| 字节 1~3 | MIDI_1 / MIDI_2 / MIDI_3 | MIDI 消息本体；不足 3 字节用 0 补齐 |
+| 字节 1–3 | MIDI_1 / MIDI_2 / MIDI_3 | MIDI 消息本体；不足 3 字节用 0 补齐 |
 
 #### CIN 常用取值表
 
@@ -7764,7 +7764,7 @@ flowchart LR
 
 2020 年 MIDI 协会发布 **MIDI 2.0**，其核心是 **UMP**（Universal MIDI Packet，通用 MIDI 包）：
 
-- UMP 是 4/8/12/16 字节（32/64/96/128 位）四种长度的包格式，首 32 位的**高 4 位为消息类型、次 4 位为组号（Group 0~15）**——每组内再含 16 个通道，容量从"16 通道"扩展为"16 组 × 16 通道"；各组各类消息的具体类型编码见 MIDI 2.0 规范原文；
+- UMP 是 4/8/12/16 字节（32/64/96/128 位）四种长度的包格式，首 32 位的**高 4 位为消息类型、次 4 位为组号（Group 0–15）**——每组内再含 16 个通道，容量从"16 通道"扩展为"16 组 × 16 通道"；各组各类消息的具体类型编码见 MIDI 2.0 规范原文；
 - UMP 兼容封装 MIDI 1.0 通道语音消息，也定义 MIDI 2.0 专属消息（更高分辨率控制、按音符属性等）；
 - **USB MIDI 2.0 类**（USB Device Class Definition for MIDI Devices 2.0）把 UMP 流放在 **USB Audio Class 2.0（UAC 2.0）描述符框架**之上：MIDIStreaming 接口子类仍为 0x03、数据仍走批量端点，但声明版本为 2.0，并可同时提供 MIDI 1.0 传统端点，做到新旧主机通吃。
 
@@ -7838,7 +7838,7 @@ USBTMC 的所有批量通信都以一个 **12 字节消息头**开头，之后�
 | 偏移 | 字段 | 大小 | 说明 |
 |---|---|---|---|
 | 0 | MsgID | 1 | 消息类型（见第 4 节表） |
-| 1 | bTag | 1 | 传输标识，主机每发新头 +1，取值 1~255 |
+| 1 | bTag | 1 | 传输标识，主机每发新头 +1，取值 1–255 |
 | 2 | bTagInverse | 1 | bTag 的反码（如 0x5B ↔ 0xA4），用于帧完整性校验 |
 | 3 | Reserved | 1 | 必须 0x00 |
 | 4-7 | TransferSize | 4 | 消息数据字节数（不含头与对齐字节），小端（LSB 在前） |
@@ -7848,7 +7848,7 @@ USBTMC 的所有批量通信都以一个 **12 字节消息头**开头，之后�
 
 - 主机发出的每个批量 OUT 头携带新 bTag；设备的批量 IN 响应头必须**原样回显**引起该响应的命令的 MsgID/bTag/bTagInverse；
 - 若响应头与请求不匹配（bTagInverse ≠ bTag 反码、bTag 对不上、MsgID 不认识），主机按规范丢弃数据并走中止（INITIATE_ABORT_BULK_IN）恢复同步；设备侧发现参数非法则停转（Halt）批量端点；
-- 主机发送的每笔批量 OUT 事务总长须为 **4 字节对齐**（末尾补 0~3 个对齐字节）；设备的批量 IN 传输**必须以短包（short packet，含零长包）结束**。
+- 主机发送的每笔批量 OUT 事务总长须为 **4 字节对齐**（末尾补 0–3 个对齐字节）；设备的批量 IN 传输**必须以短包（short packet，含零长包）结束**。
 
 一次典型的 `*IDN?` 查询（USB488 设备）：
 
@@ -7871,11 +7871,11 @@ sequenceDiagram
 | 0x01 | OUT | DEV_DEP_MSG_OUT | 设备相关命令消息：主机向仪器写数据（SCPI 命令文本就坐在这里） |
 | 0x02 | OUT | REQUEST_DEV_DEP_MSG_IN | 请求响应：主机通知仪器"请在批量 IN 上回送数据"，TransferSize = 主机最多愿收多少 |
 | 0x02 | IN | DEV_DEP_MSG_IN | 对 REQUEST_DEV_DEP_MSG_IN 的响应消息（**与请求共用 MsgID 2**，靠方向与 bTag 区分） |
-| 0x03~0x7D | — | 保留 | USBTMC 保留 |
+| 0x03–0x7D | — | 保留 | USBTMC 保留 |
 | 0x7E | OUT | VENDOR_SPECIFIC_OUT | 厂商自定义命令消息 |
 | 0x7F | OUT/IN | REQUEST_VENDOR_SPECIFIC_IN / VENDOR_SPECIFIC_IN | 厂商自定义请求/响应 |
-| 0x80~0xBF | — | 保留 | **留给 USBTMC 子类**：USB488 子类在此定义了 0x80 TRIGGER |
-| 0xC0~0xFF | — | 保留 | 留给 VISA 规范 |
+| 0x80–0xBF | — | 保留 | **留给 USBTMC 子类**：USB488 子类在此定义了 0x80 TRIGGER |
+| 0xC0–0xFF | — | 保留 | 留给 VISA 规范 |
 
 > 注意两个易错点：其一，**响应消息 MsgID=2 而不是 3**（0x03 起均为保留值，Linux 内核 usbtmc 驱动即校验 `MsgID == 2`）；其二，主机一次必须把整条命令消息用**一笔传输**发完（DEV_DEP_MSG_OUT 例外，允许多笔传输续传）。完整表见 USBTMC 1.0 规范 Table 2。
 
@@ -7883,7 +7883,7 @@ sequenceDiagram
 
 | 消息 | 偏移 8 | 偏移 9 |
 |---|---|---|
-| DEV_DEP_MSG_OUT | bmTransferAttributes：D0=**EOM**（本传输最后一个数据字节即整条 USBTMC 消息的最后一个字节），D1~D7 保留 | 保留 |
+| DEV_DEP_MSG_OUT | bmTransferAttributes：D0=**EOM**（本传输最后一个数据字节即整条 USBTMC 消息的最后一个字节），D1–D7 保留 | 保留 |
 | REQUEST_DEV_DEP_MSG_IN | bmTransferAttributes：**D1=TermCharEnabled**（须设备在 GET_CAPABILITIES 中声明支持），D0 必须 0 | TermChar（终止字符值） |
 | DEV_DEP_MSG_IN | bmTransferAttributes：D0=EOM；D1=确实因 TermChar 而截断 | 保留 |
 
@@ -7955,7 +7955,7 @@ USB488 子类（bInterfaceProtocol=0x01）的核心设计是"**SCPI/IEEE 488.2 �
 | SRQ 服务请求 | 中断 IN 端点 |
 >  对抗抽查（evolve #60）：bNotify1 D7=1 + bNotify2 状态字节结构，与 USB488 子类规范 §4.3.1.3 比对一致。
  **bNotify1=0x81**（D7=1 子类格式，D6..D0=bTag=0x01）+ **bNotify2=状态字节（Status Byte）**；入队后设备须清除状态字节中的 RQS 位。主机读到 SRQ 即可串行轮询（serial poll）查明是谁在求助 |
-| READ_STATUS_BYTE | 控制请求 0x80 | 主机指定 bTag（2~127），响应 3 字节；**状态字节本体从中断 IN 端点回送**（bNotify1 的 bTag 字段回显请求 bTag，bNotify2=状态字节）；无中断端点时才直接在控制响应里给（RQS 恒 0） |
+| READ_STATUS_BYTE | 控制请求 0x80 | 主机指定 bTag（2–127），响应 3 字节；**状态字节本体从中断 IN 端点回送**（bNotify1 的 bTag 字段回显请求 bTag，bNotify2=状态字节）；无中断端点时才直接在控制响应里给（RQS 恒 0） |
 | 远地/本地 | 控制请求 0xA0/0xA1/0xA2 | REN_CONTROL（wValue=1/0 置位/复位 REN）、GO_TO_LOCAL（面板解锁）、LOCAL_LOCKOUT（本地锁定），能力位 RL1 |
 | 状态字节 MAV 位 | — | 488.2 接口在"输出队列有数据待读"时必须置 MAV，供主机同步等待 |
 
@@ -7975,7 +7975,7 @@ scope = rm.open_resource("USB0::0x0699::0x0368::C000001::INSTR")
 print(scope.query("*IDN?"))            # 写 *IDN? 并等待响应
 ```
 
-open_resource 时 VISA 完成：枚举 → 匹配 0xFE/0x03 → GET_CAPABILITIES → 后续读写全部映射为本文第 3~5 节的消息。调试看门道可用 Wireshark + usbmon（Linux）或 BusBee/硬件抓包仪，重点看 bTag 是否递增、EOM 位置、短包结尾。
+open_resource 时 VISA 完成：枚举 → 匹配 0xFE/0x03 → GET_CAPABILITIES → 后续读写全部映射为本文第 3–5 节的消息。调试看门道可用 Wireshark + usbmon（Linux）或 BusBee/硬件抓包仪，重点看 bTag 是否递增、EOM 位置、短包结尾。
 
 **Windows**：多数仪器装厂商 VISA（NI-VISA/Keysight/ TekVISA）后由其驱动接管；系统自带的 usbtmc.sys 也支持基本通道。
 
@@ -8065,7 +8065,7 @@ Billboard Capability 描述符（挂在 BOS 下）核心字段：
 | 3 | iAdditionalInfoURL | 厂商帮助页 URL 字符串索引 |
 | 4 | bNumberOfAlternateOrUSB4Modes | 支持的模式个数 |
 | 5 | bPreferredAlternateOrUSB4Mode | 首选模式索引（支持 USB4 时须为 0；0xFF=无偏好） |
-| 6-7 | VCONN Power | 适配器需要的 VCONN 功率档位（2~0 位：000b=1W 至 110b=6W；bit15=不需要 VCONN 供电） |
+| 6-7 | VCONN Power | 适配器需要的 VCONN 功率档位（2–0 位：000b=1W 至 110b=6W；bit15=不需要 VCONN 供电） |
 | 8-39 | bmConfigured（32 字节位图） | **每个模式 2 位状态**：00b=未指明错误，01b=未尝试/已退出，10b=尝试了但**未成功进入**，11b=配置成功——系统软件据此决定给用户显示什么 |
 | 40-41 | bcdVersion | 描述符版本（1.2.2 规范为 0x0122；0x0000=第一版设备） |
 | 42 | bAdditionalFailureInfo | bit0=因供电不足失败，bit1=无 USB PD 通信 |
@@ -8141,7 +8141,7 @@ flowchart LR
 | DCh/01h/01h | USB2 Compliance Device | USB 2.0 电气一致性测试的"标准载荷"设备形态（一致性测试仪模拟的就是它） |
 | DCh/02h/01h | Debug Target | xHCI **DbC（Debug Capability）**调试目标：USB3 端口级别的调试直连（如 Intel DCI 方案、内核调试器经 USB3 直连目标机） |
 
-另有 DCh/03h~08h 预留给在 DbC/DvC 上跑的厂商追踪（trace）协议（如 Intel Trace Hub 相关），属于硅厂调试基础设施，普通产品不出现。
+另有 DCh/03h–08h 预留给在 DbC/DvC 上跑的厂商追踪（trace）协议（如 Intel Trace Hub 相关），属于硅厂调试基础设施，普通产品不出现。
 
 #### 9.2 无线控制器类 0xE0 的非蓝牙子类
 
@@ -8152,7 +8152,7 @@ flowchart LR
 | E0/01/02 | Ultra WideBand Radio Control（UWB 无线电控制） | 随 Certified Wireless USB 消亡 |
 | E0/01/03 | RNDIS（无线承载上的 RNDIS） | 罕见组合 |
 | E0/01/04 | Bluetooth AMP Controller | 蓝牙高速旁路控制器（802.11 AMP），未成气候 |
-| E0/02/01~03 | Wireless USB Wire Adapter（主机/设备线适配器） | Certified Wireless USB 的"无线转 USB"适配器，已淘汰 |
+| E0/02/01–03 | Wireless USB Wire Adapter（主机/设备线适配器） | Certified Wireless USB 的"无线转 USB"适配器，已淘汰 |
 
 #### 9.3 CDC 的无线相关子类
 
@@ -8211,7 +8211,7 @@ flowchart TD
 
 ### 2. 架构总览：AVFunction = 控制面 + 数据面
 
-规范的核心抽象是 **AVFunction**（音视频功能）：**必须且只需暴露 1 个 AVControl 接口**（合规底线），可选挂 0~n 个 AVData 流接口。多个接口用 **IAD（接口关联描述符）** 绑成一个功能，IAD 的 Function Class 码 = AV 接口类码 0x10，Function Subclass/Protocol 均为 0x00（AVFunction 1.0 §7.1.1）。
+规范的核心抽象是 **AVFunction**（音视频功能）：**必须且只需暴露 1 个 AVControl 接口**（合规底线），可选挂 0–n 个 AVData 流接口。多个接口用 **IAD（接口关联描述符）** 绑成一个功能，IAD 的 Function Class 码 = AV 接口类码 0x10，Function Subclass/Protocol 均为 0x00（AVFunction 1.0 §7.1.1）。
 
 角色模型：USB 主机一侧叫 **Controller**（控制者），设备一侧叫 **Controllee**（被控者）；流动的媒体数据叫 **AVStream**。
 
@@ -8340,8 +8340,8 @@ AV 类的拓扑语义明显"师承" UAC1 的 Unit/Terminal 模型（同一批编
 |---|---|---|
 | AVControl 接口 | AC_AVDD_INFO(0x0001)、AC_AVDD_CONTENT(0x0002)、AC_COMMIT(0x0003)、AC_POWER_LINE_FREQ(0x0004)、AC_REMOTE_ONLY(0x0005) | XML 文档取回/提交、电源频纹抑制、"仅遥控"开关 |
 | Terminal | TE_CONTROL_UNDEFINED(0x0000)、TE_CLUSTER(0x0001) | 端子簇（多端子编组） |
-| Router 单元 | RU_VIDEOTRACK/AUDIOTRACK/METADATATRACK_SELECTOR(0x0001~3)、RU_VIDEO/AUDIO/METADATA_INPUT_PIN_SELECTOR(0x0004~6)、RU_CLUSTER(0x0007) | 节目轨/输入源路由——机顶盒类设备的"换台换源" |
-| AVData 实体 | AD_CONNECTOR(0x0001)、AD_OVERLOAD(0x0002)、AD_ACT_ALT_SETTING(0x0003)、AD_TUNNEL(0x0004)、AD_AUDIO_LANGUAGE(0x0005)、AD_CEC_WRITE/WRITE_STATUS/READ(0x0006~8)、AD_SOURCEDATA/SINKDATA(0x0009/A)、AD_STREAM_SELECTOR(0x000B)、AD_EDID(0x000C)、AD_REFERENCE_CLOCK/CLOCK_CONNECTOR/CLOCK_VALID(0x000D~F)、AD_PITCH(0x0010) | 连接器管理、HDMI-CEC 隧道、EDID 读写、参考时钟、变速（pitch） |
+| Router 单元 | RU_VIDEOTRACK/AUDIOTRACK/METADATATRACK_SELECTOR(0x0001–3)、RU_VIDEO/AUDIO/METADATA_INPUT_PIN_SELECTOR(0x0004–6)、RU_CLUSTER(0x0007) | 节目轨/输入源路由——机顶盒类设备的"换台换源" |
+| AVData 实体 | AD_CONNECTOR(0x0001)、AD_OVERLOAD(0x0002)、AD_ACT_ALT_SETTING(0x0003)、AD_TUNNEL(0x0004)、AD_AUDIO_LANGUAGE(0x0005)、AD_CEC_WRITE/WRITE_STATUS/READ(0x0006–8)、AD_SOURCEDATA/SINKDATA(0x0009/A)、AD_STREAM_SELECTOR(0x000B)、AD_EDID(0x000C)、AD_REFERENCE_CLOCK/CLOCK_CONNECTOR/CLOCK_VALID(0x000D–F)、AD_PITCH(0x0010) | 连接器管理、HDMI-CEC 隧道、EDID 读写、参考时钟、变速（pitch） |
 
 Mixer/Selector/Feature/Converter 单元各有专属选择子（MU_*/SU_*/FU_*/CU_*，如 CU_AUDIO_MODE_SELECTOR=0x0004），完整表见规范附录 A.11——本表只收全值核实过的族。
 
@@ -8389,7 +8389,7 @@ Mixer/Selector/Feature/Converter 单元各有专属选择子（MU_*/SU_*/FU_*/CU
 调试提示：
 
 - `lsusb -v` / Usbview 认接口：IAD 类 0x10 + 接口 0x10/0x01（或 0x00/0x00，见第 3 节"B褶皱"）即 AVFunction；
-- 类描述符里 0x21~0x29 类型码是强特征（与 CDC/HID 的同名类型码值域不同，别按通用表硬解）；
+- 类描述符里 0x21–0x29 类型码是强特征（与 CDC/HID 的同名类型码值域不同，别按通用表硬解）；
 - CBP 上的 Command/Response 可直接当批量流抓包分析，消息头 16 字节定长，TYPE/PROP 位段见第 4.2 节；
 - 若目标只是"识别"，读到 bInterfaceClass=0x10 即可下结论：老设备或特殊定制，正牌音视频走 UAC/UVC。
 
@@ -8455,9 +8455,9 @@ flowchart TB
 | High.Best | < 2 s | Best | 配置/查询 | 批量 |
 | VeryHigh.Best | < 20 s | Best | 存储转发的大块历史数据 | 批量 |
 
-原始数据率范围约 50 bit/s ~ 1.2 Mbit/s、模拟采样周期 1~50 ms（Table 4）——所以 USB 批量/中断完全够用，不需要等时传输。
+原始数据率范围约 50 bit/s ≈ 1.2 Mbit/s、模拟采样周期 1–50 ms（Table 4）——所以 USB 批量/中断完全够用，不需要等时传输。
 
-### 4. 描述符链（核实自规范 §5.2、§8 Table 15~17）
+### 4. 描述符链（核实自规范 §5.2、§8 Table 15–17）
 
 类专属描述符类型码：**CLASSFUNCTION=0x20、QOS=0x21、METADATA=0x22**。
 
@@ -8465,7 +8465,7 @@ flowchart TB
 |---|---|---|
 | PHDC Class Function（0x20） | 跟在其所属接口描述符后 | `bPHDCDataCode`：**0x01=PHDC_VENDOR**（厂商自定义格式）、**0x02=PHDC_11073_20601**（ISO/IEEE 11073-20601 优化交换协议）；`bmCapability` bit0 = 是否实现 Meta-Data Message Preamble 特性 |
 | Function Extension（0x20 系） | Class Function 之后、端点之前 | 按数据/消息标准分别定义；11073 场景即下述 11073 PHD Function Extension |
-| PHDC QoS（0x21） | **每个端点描述符之后各跟一个** | `bQoSEncodingVersion`=01h；`bmLatencyReliability` 位图 bit0~bit5 对应上表六仓：批量端点可按支持的组合置多位置 1，**中断端点只能置 bit0**（规范 §5.2.3 + Table 9） |
+| PHDC QoS（0x21） | **每个端点描述符之后各跟一个** | `bQoSEncodingVersion`=01h；`bmLatencyReliability` 位图 bit0–bit5 对应上表六仓：批量端点可按支持的组合置多位置 1，**中断端点只能置 bit0**（规范 §5.2.3 + Table 9） |
 | PHDC Meta-Data（0x22） | 可选，跟在 QoS 描述符后 | 枚举期一次性下发"静态元数据"，内容由厂商定义（规范不规定格式） |
 | 11073 PHD Function Extension | 实现 11073 扩展的设备必备 | `bNumDevSpecs` + `wDevSpecializations[]`（**小端 16 位**设备 specialization 码，取自 ISO/IEEE 11073-10101 术语 MDC_PART_INFRA 的设备 specialization 段；不支持任何 specialization 则填 0）——主机据此识别"这是血压计还是体重秤" |
 
@@ -8739,7 +8739,7 @@ USB 3.0 (SuperSpeed) 在 4 针之外新增 **2 对全双工 SuperSpeed 差分对
 | --- | --- | --- |
 | 定位 | 早期便携设备（MP3、相机） | 手机/平板标准，OTG 2.0 载体 |
 | 高度 | 较高 | 更薄，适配超薄机身 |
-| 寿命 | ~5 000 次 | ~10 000 次 |
+| 寿命 | ≈5 000 次 | ≈10 000 次 |
 | 结构弱点 | 插座焊盘小、受力易脱焊 | 加宽固定脚，受力改善 |
 | 遗留影响 | 基本淘汰 | 存量巨大；其 ID 引脚与 Type-C 的 CC 角色机制一脉相承 |
 
@@ -8751,7 +8751,7 @@ USB 3.0 (SuperSpeed) 在 4 针之外新增 **2 对全双工 SuperSpeed 差分对
 | --- | --- | --- |
 | USB 1.x/2.0 | 单元负载 (Unit Load) 100 mA，配置后最高 5×100 mA | 500 mA @5 V（2.5 W） |
 | USB 3.0 | 单元负载提升到 150 mA | 900 mA @5 V（4.5 W） |
-| BC 1.2（见同级 03 叶） | SDP/CDP/DCP 端口分类 | 额定电流 CDP 1.5~5.0 A、DCP 0.5~5.0 A（BC 1.2 Table 5-2） |
+| BC 1.2（见同级 03 叶） | SDP/CDP/DCP 端口分类 | 额定电流 CDP 1.5–5.0 A、DCP 0.5–5.0 A（BC 1.2 Table 5-2） |
 | Type-C（Rp 广播） | 默认 / 1.5 A / 3.0 A 三档 | 最高 3 A @5 V（15 W） |
 | USB PD 2.0/3.0 | CC 上 BMC 协商电压电流 | 最高 20 V/5 A = 100 W |
 | USB PD 3.1 | 扩展功率范围 (EPR) | 最高 48 V/5 A = 240 W |
@@ -8870,7 +8870,7 @@ Type-C 用**上拉/下拉电阻组合**在供电协商发生前完成"谁供电�
 | 双角色端口 | DRP (Dual-Role Port) | 上电后以周期在 DFP/UFP 之间交替尝试，直到对端确定角色；手机/笔记本普遍采用 |
 | 供电线缆 | Powered Cable | 带 E-marker、由 VCONN 供电的线缆芯片，不是数据端点 |
 
-DRP 切换周期与占空比规范给出范围（tDRP 约 50~100 ms 量级，具体见 Type-C 规范），两个 DRP 相连时靠随机抖动避免死锁。
+DRP 切换周期与占空比规范给出范围（tDRP 约 50–100 ms 量级，具体见 Type-C 规范），两个 DRP 相连时靠随机抖动避免死锁。
 
 ### 六、连接状态机概述
 
@@ -8889,7 +8889,7 @@ stateDiagram-v2
     Attached_SRC --> PoweredCableAttached_SRC: 先见 Ra 后见 Rd（E-marker 线）
 ```
 
-关键去抖参数：tCCDebounce 约 100~200 ms（连接确认），具体见规范。E-marker 线的连接多一个 VCONN 分配子状态。
+关键去抖参数：tCCDebounce 约 100–200 ms（连接确认），具体见规范。E-marker 线的连接多一个 VCONN 分配子状态。
 
 ### 七、电流确定时序
 
@@ -8900,7 +8900,7 @@ sequenceDiagram
     participant D as Sink（取电方）
     S->>C: CC1/CC2 挂 Rp 上拉
     C->>S: 方向侧 CC 经线缆连通 Rd
-    S->>S: 检测 Rd 分压 → 去抖（~100-200 ms）
+    S->>S: 检测 Rd 分压 → 去抖（≈100-200 ms）
     S->>D: VBUS 上电 5 V
     Note over D: Sink 读 CC 电压反推 Rp 档位<br/>（默认 / 1.5 A / 3.0 A）
     D->>D: 按档位决定可吸取电流
@@ -8975,11 +8975,11 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 | Rd | Rd | Debug 配件模式（§B，见第十节） | N/A |
 | Ra | Ra | 液体腐蚀缓解模式（§A；即原"音频配件模式"） | N/A |
 
-### 三、Rp / Rd / Ra 终端电阻全表（Table 4-27 ~ 4-31）
+### 三、Rp / Rd / Ra 终端电阻全表（Table 4-27–4-31）
 
 **Table 4-27 Source CC 端接（Rp）**——Rp 档位即"USB Type-C 电流宣告"：
 
-| 宣告档 | 电流源（1.7~5.5 V） | 上拉电阻至 4.75~5.5 V | 上拉电阻至 3.3 V±5% |
+| 宣告档 | 电流源（1.7–5.5 V） | 上拉电阻至 4.75–5.5 V | 上拉电阻至 3.3 V±5% |
 | --- | --- | --- | --- |
 | Default USB Power | 80 µA ±20% | 56 kΩ ±20%（注 1：线缆插头内 56 kΩ±5%） | 36 kΩ ±20% |
 | 1.5 A @ 5 V | 180 µA ±8% | 22 kΩ ±5% | 12 kΩ ±5% |
@@ -8997,14 +8997,14 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 
 | 参数 | 数值 | 出处 |
 | --- | --- | --- |
-| Ra（有源线缆 VCONN 负载） | **800 Ω ~ 1.2 kΩ** | Table 4-29 |
+| Ra（有源线缆 VCONN 负载） | **800 Ω ≈ 1.2 kΩ** | Table 4-29 |
 | zOPEN（未连接判定） | 对地阻抗 ≥ **126 kΩ**（仅在 vCC-Clamp 以下有效） | Table 4-30 |
 | zSBUTermination（SBU 开路态） | ≥ **950 kΩ** | Table 4-31 |
 | vCC-Clamp（CC 钳位电压） | ≥ **2.9 V** | Table 4-40 |
 
-### 四、CC 电压窗口与阈值（Table 4-35 ~ 4-39）
+### 四、CC 电压窗口与阈值（Table 4-35–4-39）
 
-**Table 4-35 Sink CC 电压（Rd±20%，钳位±20%）**：vRd-connected **0.249 ~ 2.181 V**；断连检测阈值 ≤0.248 V。
+**Table 4-35 Sink CC 电压（Rd±20%，钳位±20%）**：vRd-connected **0.249–2.181 V**；断连检测阈值 ≤0.248 V。
 
 **Table 4-36 Sink CC 电压与电流档解析（Rd±10%）**——vRd-USB 即旧名 vRd-Def（Default 档）：
 
@@ -9018,9 +9018,9 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 | 1.5↔3.0 档间阈值 | 1.165 | 1.368 |
 | 断连阈值 | — | 0.276 |
 
-**Table 4-37 Source CC 电压（电流源 Rp）**：连接阈值 vCCCur-Rd-USB 0.261~1.32 V、-1.5 0.676~1.32 V、-3.0 0.88~2.181 V；Ra 窗口 vCCCur-Ra 0~0.115/0.233/0.428 V（USB/1.5/3.0）；Rd↔Ra 判定阈值 0.116~0.260 / 0.234~0.675 / 0.429~0.879 V。断连阈值 = 对应连接阈值 + vOffset（示例取 0.25 V）。
+**Table 4-37 Source CC 电压（电流源 Rp）**：连接阈值 vCCCur-Rd-USB 0.261–1.32 V、-1.5 0.676–1.32 V、-3.0 0.88–2.181 V；Ra 窗口 vCCCur-Ra 0–0.115/0.233/0.428 V（USB/1.5/3.0）；Rd↔Ra 判定阈值 0.116–0.260 / 0.234–0.675 / 0.429–0.879 V。断连阈值 = 对应连接阈值 + vOffset（示例取 0.25 V）。
 
-**Table 4-38/4-39 上拉电阻 Rp（@5 V / @3.3 V）**：结构同上，如 @5 V 时 vCCRes-Rd-USB 0.272~1.32 V、vCCRes-Ra-USB 0~0.143 V，判定阈值 0.144~0.271 V；@3.3 V 时 vCCRes-Rd-3.0 上限降至 2.003 V。完整列值见规范 §4.11.3.2.4/4.11.3.2.5。
+**Table 4-38/4-39 上拉电阻 Rp（@5 V / @3.3 V）**：结构同上，如 @5 V 时 vCCRes-Rd-USB 0.272–1.32 V、vCCRes-Ra-USB 0–0.143 V，判定阈值 0.144–0.271 V；@3.3 V 时 vCCRes-Rd-3.0 上限降至 2.003 V。完整列值见规范 §4.11.3.2.4/4.11.3.2.5。
 
 ### 五、去抖与超时定时器全表
 
@@ -9029,7 +9029,7 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 | 参数 | 最小 | 最大 | 含义 |
 | --- | --- | --- | --- |
 | tCCDebounce | 100 ms | 200 ms | 判定"已连接"的去抖窗 |
->  对抗抽查（evolve #19）：tCCDebounce 100~200 ms 与 Type-C R2.5 原文 Table 4-34 比对一致（注：R2.5 原表列排布经 OCR 提取有错位，本表取跨版本稳定值）。
+>  对抗抽查（evolve #19）：tCCDebounce 100–200 ms 与 Type-C R2.5 原文 Table 4-34 比对一致（注：R2.5 原表列排布经 OCR 提取有错位，本表取跨版本稳定值）。
 
 | tPDDebounce | 10 ms | 20 ms | 判定"已断开"的去抖窗（掩盖 CC 上 PD BMC 通信） |
 | tTryCCDebounce | 10 ms | 20 ms | Try 流程中的再连接判定 |
@@ -9070,7 +9070,7 @@ Source 检测到**双 CC 均为 Ra** 时进入 Audio Accessory 状态：不供 V
 | tVCONNOFF | 0 ms | 35 ms | 断开或被要求后停供 VCONN |
 | tSinkAdj | tRpValueChange(min) | 60 ms | Sink 调整电流至新宣告档 |
 
-**Table 4-3 VBUS Sink 特性**：tSinkDisconnect ≤40 ms（Attached.SNK→Unattached.SNK）；vSinkDisconnect 窗口 **0.8 V（min）~ 3.67 V（max，5 V 合约）**，PPS ≤5 V 合约为 PPS_APDO_Min_Voltage×0.95；vSinkDisconnectPD=90% vSinkPD_min（>5 V 合约）；VBUS 电容 ≤10 µF。
+**Table 4-3 VBUS Sink 特性**：tSinkDisconnect ≤40 ms（Attached.SNK→Unattached.SNK）；vSinkDisconnect 窗口 **0.8 V（min）≈ 3.67 V（max，5 V 合约）**，PPS ≤5 V 合约为 PPS_APDO_Min_Voltage×0.95；vSinkDisconnectPD=90% vSinkPD_min（>5 V 合约）；VBUS 电容 ≤10 µF。
 
 ### 六、Source 状态机（Figure 4-12 + §4.5.2.2）
 
@@ -9096,7 +9096,7 @@ stateDiagram-v2
     ER --> Unattached_SRC: tErrorRecovery 到时
 ```
 
-状态要求速览（§4.5.2.2.7~4.5.2.2.11）：
+状态要求速览（§4.5.2.2.7–4.5.2.2.11）：
 
 | 状态 | 进入要求 | 关键迁出条件 |
 | --- | --- | --- |
@@ -9141,9 +9141,9 @@ stateDiagram-v2
 | Attached.SNK | 入口判定方向；仅对 Rp 所在 CC 保留 Rd；不默认供 VCONN | VBUS<vSinkDisconnect 且非 PR_Swap/硬复位中→Unattached.SNK（≤tSinkDisconnect）；也可监视 CC<vRd-USB 持续 tPDDebounce 判断开；PR_Swap 收 PS_RDY→直接转 Attached.SRC |
 | Powered.Accessory | 源 VCONN 于未用 CC（tVCONNON-PA 内）；作 PD Source/DFP；不驱动 VBUS | SRC.Open→Unattached.SNK；非 VPA/VPD→Try.SNK；Alt Mode 超时（tAMETimeout）→Unsupported.Accessory |
 
-### 八、DRP 与 Try 机制（Figure 4-15 ~ 4-17）
+### 八、DRP 与 Try 机制（Figure 4-15–4-17）
 
-- **简单 DRP（Figure 4-15）**：Unattached.SRC/SNK 间以 tDRP 周期翻转（dcSRC.DRP 占空比 30~70%）；两边各自走 AttachWait→Attached 回路；PR_Swap 完成时 Attached.SRC→Attached.SNK（收到 PS_RDY）或 Attached.SNK→Attached.SRC（Accept 后），保持数据角色与 VCONN 供给方不变。
+- **简单 DRP（Figure 4-15）**：Unattached.SRC/SNK 间以 tDRP 周期翻转（dcSRC.DRP 占空比 30–70%）；两边各自走 AttachWait→Attached 回路；PR_Swap 完成时 Attached.SRC→Attached.SNK（收到 PS_RDY）或 Attached.SNK→Attached.SRC（Accept 后），保持数据角色与 VCONN 供给方不变。
 - **Try.SRC（Figure 4-16，强偏好 Source）**：AttachWait.SNK 本该进 Attached.SNK 时改进 Try.SRC（Rp 双脚）；tTryCCDebounce 内检出单脚 Rd→Attached.SRC，否则 tDRPTry/tTryTimeout→TryWait.SNK（Rd 双脚等 VBUS→Attached.SNK）。
 - **Try.SNK（Figure 4-17，强偏好 Sink）**：AttachWait.SRC 改进 Try.SNK（Rd 双脚）；先等 tDRPTry 再监视；单脚 Rp tTryCCDebounce+VBUS→Attached.SNK，否则 tDRPTryWait 内无 Rp→TryWait.SRC。
 - 两个 DRP 对连结果不定（可能任一方进 AttachWait.SRC/SNK）；Try.SRC/Try.SNK 只能在初始连接使用一次，且同端口同时只启用其一（§4.5.1.4.1）。推荐配置见规范 Table 4-12。
@@ -9226,8 +9226,8 @@ generated: 2026-11-29
 | 端口类型 | 全称 | 数据 | 额定电流（BC 1.2 Table 5-2） | 识别特征 |
 | --- | --- | --- | --- | --- |
 | SDP | Standard Downstream Port（标准下行口） | 有（传统 USB） | 500 mA（USB 2.0 配置后；3.0 口为 900 mA） | 行为等同普通 USB 口，需枚举 |
-| CDP | Charging Downstream Port（充电下行口） | 有 | ICDP 1.5~5.0 A | D+/D− **不短接**；未连接外设时若在 D+ 上检测到 VDAT_REF~VLGC 之间的电压，就在 D− 上输出 VDM_SRC（§1.4.4），据此与 DCP 区分 |
-| DCP | Dedicated Charging Port（专用充电口） | 无 | IDCP 0.5~5.0 A | **D+ 与 D− 短接**（RDCP_DAT 不超过 200 Ω，§1.4.7），墙上充电器典型形态 |
+| CDP | Charging Downstream Port（充电下行口） | 有 | ICDP 1.5–5.0 A | D+/D− **不短接**；未连接外设时若在 D+ 上检测到 VDAT_REF–VLGC 之间的电压，就在 D− 上输出 VDM_SRC（§1.4.4），据此与 DCP 区分 |
+| DCP | Dedicated Charging Port（专用充电口） | 无 | IDCP 0.5–5.0 A | **D+ 与 D− 短接**（RDCP_DAT 不超过 200 Ω，§1.4.7），墙上充电器典型形态 |
 
 设计动机：墙上充电器没有主机，若沿用 SDP 规则（必须枚举才能取 500 mA），手机永远只能慢充。DCP 用"D+/D− 短接"这一物理特征让设备**无需枚举**即可判定"可安全取 1.5 A"。
 
@@ -9240,7 +9240,7 @@ sequenceDiagram
     participant P as 外设/手机
     participant S as 端口（充电器或主机）
     P->>S: 1. 数据触点检测 DCD：D+ 上开 IDP_SRC，等 D+ 在 VLGC_LOW 保持 TDCD_DBNC
-    Note over P,S: 超时 TDCD_TIMEOUT 300~900 ms（Table 5-5，§3.2.3）；超时直接进入主检测
+    Note over P,S: 超时 TDCD_TIMEOUT 300–900 ms（Table 5-5，§3.2.3）；超时直接进入主检测
     P->>S: 2. 主检测 Primary：确认 D+/D− 是否短接
     alt D− 跟随（短接）
         P->>P: 判定 DCP（或 CDP 候选）→ 可取 IDEV_CHG ≤1.5 A（Table 5-2）
@@ -9302,7 +9302,7 @@ QC 走另一条路：**用 D+/D− 电平组合命令充电器改变输出电压
 
 #### 4.3 QC 3.0
 
-在 2.0 基础上改为**连续调压**：3.6 V~20 V、**200 mV 步进**，设备通过 INCREMENT/DECREMENT 电平脉冲逐级升降电压，可寻最优效率点。QC 3.0 兼容 2.0 档位。
+在 2.0 基础上改为**连续调压**：3.6 V–20 V、**200 mV 步进**，设备通过 INCREMENT/DECREMENT 电平脉冲逐级升降电压，可寻最优效率点。QC 3.0 兼容 2.0 档位。
 
 ### 五、其他专有快充（一句话档案）
 
@@ -9320,11 +9320,11 @@ QC 走另一条路：**用 D+/D− 电平组合命令充电器改变输出电压
 | --- | --- | --- | --- | --- |
 | BC 1.2 SDP | 枚举+总线规则 | 5 V 固定 | 2.5 W（500 mA） | 是 |
 | BC 1.2 CDP | D± 握手 | 5 V 固定 | ICDP 至少 1.5 A，上限 5.0 A（Table 5-2） | 是 |
-| BC 1.2 DCP | D± 短接特征 | 5 V 固定 | IDCP 0.5~5.0 A（Table 5-2） | 否 |
+| BC 1.2 DCP | D± 短接特征 | 5 V 固定 | IDCP 0.5–5.0 A（Table 5-2） | 否 |
 | Apple 分压 | D± 固定电平 | 5 V 固定 | 12 W（2.4 A） | 否 |
-| QC 2.0 | D± 电平命令 | 5/9/12 V（Class B 加 20 V） | 18~60 W（按档） | 否 |
-| QC 3.0 | D± 电平脉冲 | 3.6~20 V 连续，200 mV 步进 | 同上 | 否 |
-| AFC / FCP | D±（类 QC） | 9 V 档为主 | 15~18 W | 否 |
+| QC 2.0 | D± 电平命令 | 5/9/12 V（Class B 加 20 V） | 18–60 W（按档） | 否 |
+| QC 3.0 | D± 电平脉冲 | 3.6–20 V 连续，200 mV 步进 | 同上 | 否 |
+| AFC / FCP | D±（类 QC） | 9 V 档为主 | 15–18 W | 否 |
 | SCP | 专有信令+专用线 | 低压大电流直充 | 22.5 W 起步 | 否 |
 | USB PD 2.0/3.0 | CC（BMC） | Fixed + PPS 连续 | 100 W | 是（完整 USB 3.x） |
 | USB PD 3.1 | CC（BMC） | + EPR 28/36/48 V | 240 W | 是 |
@@ -9419,9 +9419,9 @@ flowchart LR
 
 | 阶段 | 动作 | 参数 |
 | --- | --- | --- |
-| ① 数据线脉冲 (Data Line Pulsing) | B 打开自己的数据线上拉：全速设备拉 **D+**，低速设备拉 **D-**，持续 **5~10 ms** | 脉宽区间为规范规定（一致性测试 E22 即测此区间） |
+| ① 数据线脉冲 (Data Line Pulsing) | B 打开自己的数据线上拉：全速设备拉 **D+**，低速设备拉 **D-**，持续 **5–10 ms** | 脉宽区间为规范规定（一致性测试 E22 即测此区间） |
 | ② VBUS 脉冲 (VBUS Pulsing) | B 用微弱电流源给 VBUS 充电，**至少充到约 2.1 V**（A 侧检测阈值，规范记作 VA_SRP_DET 一类参数），但不允许充到 VBUS 有效值以上（避免被误判为已有供电） | 弱充电，拉不动重负载 |
-| 前提 | B 发起前须确认会话确已结束：**VBUS 低于会话结束阈值**（约 0.8~2 V 区间的实现值）且数据线保持 SE0 一段时间（规范 b_se0_srp 条件） | 具体定时器名与取值见规范原文 |
+| 前提 | B 发起前须确认会话确已结束：**VBUS 低于会话结束阈值**（约 0.8–2 V 区间的实现值）且数据线保持 SE0 一段时间（规范 b_se0_srp 条件） | 具体定时器名与取值见规范原文 |
 | 核心定时器（evolve #26 自 OTG 2.0 v1.1a 定时表提取） | TA_AIDL_BDIS=200 ms（A-Idle→B-Detach，超时 A 可结束会话）；TA_BDIS_ACON≤100 ms（A 检出 SE0 后转主控）；TB_ASE0_BRST≥155 ms；TA_WAIT_BCON≥1.1 s；TA_BCON_SDB_WIN 典型 1.75 s | 取值单位 ms，出处 OTG 2.0 §5.3.1/§5.2.1 |
 | 失败处理 | A 无响应时 B 放弃，须**等 VBUS 完全放电**到会话结束阈值以下才能重试 | 防止残余电压导致 A 误判 |
 
@@ -9431,7 +9431,7 @@ sequenceDiagram
     participant A as A设备(默认主机/供电方)
     Note over A,B: 会话结束态: VBUS 已关闭放电, 数据线 SE0
     B->>B: 等待 VBUS 低于会话结束阈值 且 SE0 满足
-    B->>A: ① 数据线脉冲: D+ 上拉 5~10 ms (低速设备用 D-)
+    B->>A: ① 数据线脉冲: D+ 上拉 5–10 ms (低速设备用 D-)
     B->>A: ② VBUS 脉冲: 弱充电至 ≥ 约 2.1 V
     A->>A: 检测到任一脉冲, 决定接受会话
     A->>B: ③ 施加 VBUS (a_wait_vrise, 最低 8 mA 供电能力)
@@ -9559,7 +9559,7 @@ stateDiagram-v2
 | B 设备请求供电 | SRP 两段脉冲 | 插入检测 + PD Request | Type-C 下插入即被 Rp/Rd 检测，SRP 消亡 |
 | 主机角色让渡 | HNP（挂起+SE0+上拉移交） | PD **DR_Swap**（数据角色交换） | 都不需重新插拔 |
 | ——（OTG 无此能力） | — | PD **PR_Swap**（电源角色交换） | OTG 时代 VBUS 永远归 A；PD 才能换 |
-| A/B 双方协商偏好 | 应用层约定 | DRP 轮换 (tDRP，约 50~100 ms) + **Try.SRC/Try.SNK** | "谁说了算"的现代解法 |
+| A/B 双方协商偏好 | 应用层约定 | DRP 轮换 (tDRP，约 50–100 ms) + **Try.SRC/Try.SNK** | "谁说了算"的现代解法 |
 | 探测接入 | ADP / SRP | CC 线连接检测（Type-C 规范原生能力） | Type-C 恒有 CC 检测，问题天然简化 |
 
 OTG 的剩余价值：
@@ -9648,15 +9648,15 @@ USB Power Delivery (PD) 是运行在 **CC 线**上的供电协商协议：Source
 
 ### 三、消息帧结构
 
-每条 PD 消息 = **16 位 Header** + 0~7 个 **32 位数据对象**。
+每条 PD 消息 = **16 位 Header** + 0–7 个 **32 位数据对象**。
 
 #### 3.1 Header 位段表
 
 | 位 | 字段 | 说明 |
 | --- | --- | --- |
 | 15 | Extended | 1 = 扩展消息（可跨多块，PD 3.0 分块传输） |
-| 14:12 | Number of Data Objects | 后续 32 位对象个数（0~7） |
-| 11:9 | Message ID | 消息序号（0~7 循环），配合 GoodCRC 去重/确认 |
+| 14:12 | Number of Data Objects | 后续 32 位对象个数（0–7） |
+| 11:9 | Message ID | 消息序号（0–7 循环），配合 GoodCRC 去重/确认 |
 | 8 | Port Power Role / Cable Plug | SOP 消息：电源角色（0=Sink,1=Source）；SOP'/SOP''：线缆插头端标识 |
 | 7:6 | Specification Revision | 00=Rev1, 01=Rev2（PD2.0）, 10=Rev3（PD3.0） |
 | 5 | Port Data Role | 0=UFP, 1=DFP |
@@ -9685,9 +9685,9 @@ Source_Capabilities 中的每个 32 位对象是一个 PDO (Power Data Object)�
 | Fixed Supply | 固定电压 + 最大电流 | 5 V 必为第 1 个；常用 9/15/20 V 档 |
 | Battery | 电压范围 + 最大功率 | 按功率请求，电池供电系统 |
 | Variable Supply（非电池） | Vmin/Vmax + 电流 | 电压可漂移的适配器 |
-| APDO: PPS (Augmented) | 3.3~21 V 内连续、**20 mV 步进**、电流 50 mA 步进、可随时再协商 | 直充/恒压恒流闭环，游戏手机快充主力 |
+| APDO: PPS (Augmented) | 3.3–21 V 内连续、**20 mV 步进**、电流 50 mA 步进、可随时再协商 | 直充/恒压恒流闭环，游戏手机快充主力 |
 | APDO: EPR | 28/36/48 V 固定档 | PD 3.1，需 5 A E-marker 线，进入 EPR 模式须专门流程 |
-| APDO: AVS | 连续可调电压（100 mV 步进量级） | SPR 档 15~20 V，EPR 档更高，档位细节见规范 |
+| APDO: AVS | 连续可调电压（100 mV 步进量级） | SPR 档 15–20 V，EPR 档更高，档位细节见规范 |
 
 #### 功率档位速查
 
@@ -9711,7 +9711,7 @@ Request 消息中的 32 位对象是 RDO (Request Data Object)，核心字段：
 | 23 | USB Comm Capable | 具备 USB 数据通信能力 |
 | 27 | GiveBack | 支持降档到最小工作电流（PD 3.0 起弱化为历史位） |
 | 26 | Capability Mismatch（能力不匹配位） | 1 = Source 无一档完全满足 Sink 需求，仅按最接近档位供电（evolve 勘误：曾误写为 B27，内核 `RDO_CAP_MISMATCH`=26） |
-| 31:28 | Object Position（对象位置） | 1~7：指向 Source_Capabilities 中被请求的那个 PDO（内核 `RDO_OBJ_POS_SHIFT`=28；evolve 勘误——曾误写为"EPR Mode"，进入 EPR 走 EPR_Mode Entry 消息序列，见 [08 篇](22-usb-pd.md)） |
+| 31:28 | Object Position（对象位置） | 1–7：指向 Source_Capabilities 中被请求的那个 PDO（内核 `RDO_OBJ_POS_SHIFT`=28；evolve 勘误——曾误写为"EPR Mode"，进入 EPR 走 EPR_Mode Entry 消息序列，见 [08 篇](22-usb-pd.md)） |
 
 **能力不匹配位**是诊断"能充但不满速"的关键证据；Object Position 指出请求的是第几个 PDO；**240 W 不是普通 Request 一步可达**——需先经 EPR Mode Entry 消息序列进入 EPR 模式（见 [08 篇](22-usb-pd.md)）。
 
@@ -9803,7 +9803,7 @@ flowchart TB
 | 项目 | 参数 |
 | --- | --- |
 | 传输媒介 | 连接方向一致的一根 **CC 线**（半双工，同一时刻只有一个发送方） |
-| 调制 | **BMC** (Biphase Mark Coding，双相标记编码)，速率约 **200~300 kbps**（标称 300 kbps） |
+| 调制 | **BMC** (Biphase Mark Coding，双相标记编码)，速率约 **200–300 kbps**（标称 300 kbps） |
 | 线路编码 | 数据部分经 **4b5b** 编码（每 4 位映射 5 位码字，编码表见规范原文；另有 Sync/RST/EOP 等 K 码），LSB 先发 |
 | 帧前导 | **Preamble**：64 位 0101 交替序列（不参与 4b5b），供接收方锁定时钟 |
 | 校验 | **CRC-32**（多项式与以太网同族 0x04C11DB7） |
@@ -9833,16 +9833,16 @@ MessageID 计数器、重传状态等均**按 SOP 类型独立维护**；E-marke
 可靠传输三件套：
 
 1. **GoodCRC 自动应答**：接收方对收到的每条消息立即回控制消息 GoodCRC（**回显相同 MessageID**），通常由 PHY/控制器硬件自动完成；
-2. **tReceive 超时**：接收方须在 **tReceive（约 0.9~1.1 ms）** 内收完整帧，否则整帧丢弃；发送方在此窗口内未等到 GoodCRC 即**重发**；
-3. **MessageID 去重重传**：每端口**每 SOP 类型、每方向**维护 3 位计数器 **nMessageIDCounter（0~7 循环）**，每条新消息自增；重发沿用同一 MessageID，重试上限 **nRetryCount**（规范默认值，见 PD Timers 表）；接收方收到重复 MessageID 丢弃但**仍回 GoodCRC**。Hard Reset、Cable Reset、BIST 消息**不**回 GoodCRC，重试计数另有 **nHardResetCount（=2）**。
+2. **tReceive 超时**：接收方须在 **tReceive（约 0.9–1.1 ms）** 内收完整帧，否则整帧丢弃；发送方在此窗口内未等到 GoodCRC 即**重发**；
+3. **MessageID 去重重传**：每端口**每 SOP 类型、每方向**维护 3 位计数器 **nMessageIDCounter（0–7 循环）**，每条新消息自增；重发沿用同一 MessageID，重试上限 **nRetryCount**（规范默认值，见 PD Timers 表）；接收方收到重复 MessageID 丢弃但**仍回 GoodCRC**。Hard Reset、Cable Reset、BIST 消息**不**回 GoodCRC，重试计数另有 **nHardResetCount（=2）**。
 
 ### 四、Header 16 位逐字段表
 
 | 位 | 字段 | 取值/说明 |
 | --- | --- | --- |
 | 15 | Extended | 1 = 扩展消息（结构化扩展头跟在 Header 后，见第八节） |
-| 14:12 | Number of Data Objects | 后续 32 位对象数 0~7（控制消息=0） |
-| 11:9 | MessageID | 0~7 循环，配 GoodCRC 确认/去重 |
+| 14:12 | Number of Data Objects | 后续 32 位对象数 0–7（控制消息=0） |
+| 11:9 | MessageID | 0–7 循环，配 GoodCRC 确认/去重 |
 | 8 | Port Power Role | SOP 消息：0=Sink，1=Source（SOP'/SOP'' 中含义见规范） |
 | 7:6 | Specification Revision | 00=Rev1.0，01=Rev2.0，10=Rev3.x（双方取共同版本） |
 | 5 | Port Data Role | 0=UFP，1=DFP（SOP'/SOP'' 消息中为线缆插头标识） |
@@ -9888,7 +9888,7 @@ MessageID 计数器、重传状态等均**按 SOP 类型独立维护**；E-marke
 | 0x06 | Alert | 3.0 | 异步事件告警（如外部电源插入等，见规范） |
 | 0x07 | Get_Country_Info | 3.0 | 索要国家/地区相关信息 |
 | 0x08 | Enter_USB | 3.0 | 请求进入指定 USB 版本/速率的数据模式（USB4 协商入口之一） |
-| 0x09~0x0D | （EPR 模式专用消息，见第十一节；编号以规范为准） | 3.1 | EPR_Request / EPR_Mode 等 |
+| 0x09–0x0D | （EPR 模式专用消息，见第十一节；编号以规范为准） | 3.1 | EPR_Request / EPR_Mode 等 |
 | 0x0E | 保留 | — | — |
 | 0x0F | **Vendor_Defined (VDM)** | 1.0 | 厂商扩展：Alt Mode、Discover Identity、线缆查询等（见第十三节） |
 
@@ -9914,11 +9914,11 @@ stateDiagram-v2
     state "Source PE(简化)" as src {
         [*] --> SRC_Disabled
         SRC_Disabled --> SRC_WaitCap: CC 检测到 Sink(Attached.SRC)
-        SRC_WaitCap --> SRC_SentCap: tTypeCSendSourceCap(100~200ms) 到时
+        SRC_WaitCap --> SRC_SentCap: tTypeCSendSourceCap(100–200ms) 到时
         SRC_SentCap --> SRC_WaitRequest: Source_Cap 已发
         SRC_WaitRequest --> SRC_SentCap: 超时未收到 Request(nCapsCount=50 次内重发)
         SRC_WaitRequest --> SRC_Accept: 收到 Request
-        SRC_Accept --> SRC_PSRDY: 调整电源(tPSTransition 450~550ms)
+        SRC_Accept --> SRC_PSRDY: 调整电源(tPSTransition 450–550ms)
         SRC_PSRDY --> SRC_Ready: Explicit Contract 成立
         SRC_Ready --> SRC_Accept: 新 Request 重协商
         SRC_Ready --> SRC_Disabled: 断开/Hard Reset
@@ -9930,7 +9930,7 @@ stateDiagram-v2
     state "Sink PE(简化)" as snk {
         [*] --> SNK_WaitCap: 等 Source_Cap
         SNK_WaitCap --> SNK_Evaluate: 收到 Source_Cap
-        SNK_Evaluate --> SNK_SendRequest: 选最优 PDO(tSenderResponse 27~50ms 内)
+        SNK_Evaluate --> SNK_SendRequest: 选最优 PDO(tSenderResponse 27–50ms 内)
         SNK_SendRequest --> SNK_WaitPSRDY: 收到 Accept
         SNK_WaitPSRDY --> SNK_Ready: 收到 PS_RDY
         SNK_WaitPSRDY --> SNK_WaitCap: Reject/Wait 超时/复位
@@ -10021,7 +10021,7 @@ VDM 首个 32 位对象为 **VDM Header**（结构化 SVDM）：
 | 15 | VDM Type | 0=结构化 SVDM，1=非结构化 UVDM |
 | 14:13 | SVDM Version | 结构化版本（PD 3.0 用 10=2.0） |
 | 12:11 | VDO Version | VDO 版本 |
-| 10:8 | Object Position | 模式索引 1~7 |
+| 10:8 | Object Position | 模式索引 1–7 |
 | 7 | 保留 | — |
 | 6 | ACK | 1=应答 |
 | 5 | IRQ | 1=有后续消息 |
@@ -10048,19 +10048,19 @@ PD 3.0 引入 **Security_Request / Security_Response** 扩展消息对，配合 
 
 | 定时器/计数器 | 取值 | 用途 |
 | --- | --- | --- |
-| tReceive | 0.9~1.1 ms | 收帧/GoodCRC 等待窗口 |
-| tSenderResponse | 27~50 ms | 收到请求类消息后的应答时限（PD R3.3 Table 7.10；旧版 24~30 ms 已勘误） |
-| tTypeCSendSourceCap | 100~200 ms | Source 重发 Source_Cap 间隔 |
+| tReceive | 0.9–1.1 ms | 收帧/GoodCRC 等待窗口 |
+| tSenderResponse | 27–50 ms | 收到请求类消息后的应答时限（PD R3.3 Table 7.10；旧版 24–30 ms 已勘误） |
+| tTypeCSendSourceCap | 100–200 ms | Source 重发 Source_Cap 间隔 |
 | nCapsCount | 50 | Source_Cap 最大重发次数 |
-| tNoResponseTimer | 4.5~5.5 s | 无应答总超时（之后回退/报错） |
-| tPSTransition | 450~550 ms | 电源状态切换窗口 |
-| tSrcRecover | 660~1000 ms | Source 恢复时间窗 |
+| tNoResponseTimer | 4.5–5.5 s | 无应答总超时（之后回退/报错） |
+| tPSTransition | 450–550 ms | 电源状态切换窗口 |
+| tSrcRecover | 660–1000 ms | Source 恢复时间窗 |
 | nHardResetCount | 2 | Hard Reset 重试上限 |
-| tFirstSourceCap | 约 100~250 ms（见规范） | attach 后首包 Source_Cap 窗口 |
+| tFirstSourceCap | 约 100–250 ms（见规范） | attach 后首包 Source_Cap 窗口 |
 
 PE 实现要点：
 
-1. MessageID 计数器**每 SOP 类型、每方向**独立 0~7 循环；重复 ID 丢包仍回 GoodCRC；
+1. MessageID 计数器**每 SOP 类型、每方向**独立 0–7 循环；重复 ID 丢包仍回 GoodCRC；
 2. 收到 Request 时校验 RDO 对象位置、电流是否超 PDO 上限，违规回 Reject（3.0+ 可回 Not_Supported）；
 3. 状态机必须处理 Wait（对方稍等）与超时重试的边界；Hard Reset 后从 vSafe0V 重新走协商；
 4. SOP' 查询线缆能力在 EPR/高电流场景是前置步骤，勿遗漏；
@@ -10081,11 +10081,11 @@ PE 实现要点：
 flowchart LR
     H["Header bit15=0<br/>普通消息"] --> N{"Number of<br/>Data Objects"}
     H -->|bit15=1| E["扩展消息<br/>+2字节扩展头"]
-    N -->|"=0"| C["控制消息<br/>类型 0x00~0x18"]
-    N -->|">0"| D["数据消息<br/>类型 0x00~0x0F<br/>载荷 1~7 个 32 位对象"]
+    N -->|"=0"| C["控制消息<br/>类型 0x00–0x18"]
+    N -->|">0"| D["数据消息<br/>类型 0x00–0x0F<br/>载荷 1–7 个 32 位对象"]
     D -->|type=3| B["BIST (BDO)"]
     D -->|type=15| V["Vendor_Defined (VDM)"]
-    E --> X["扩展消息类型 0x01~0x0F<br/>数据 2~260 字节"]
+    E --> X["扩展消息类型 0x01–0x0F<br/>数据 2–260 字节"]
 ```
 
 ### 二、控制消息类型全表（Header 中 NDO=0，类型编号 4:0 位）
@@ -10108,7 +10108,7 @@ flowchart LR
 | 0x0B | PD_CTRL_VCONN_SWAP | VCONN_Swap | 2.0 | VCONN 供电方交换 |
 | 0x0C | PD_CTRL_WAIT | Wait | 1.0 | "稍等"，发起方可超时重试 |
 | 0x0D | PD_CTRL_SOFT_RESET | Soft_Reset | 1.0 | 复位协议层（MessageID/定时器） |
-| 0x0E~0x0F | — | Reserved | — | 保留 |
+| 0x0E–0x0F | — | Reserved | — | 保留 |
 | 0x10 | PD_CTRL_NOT_SUPP | Not_Supported | 3.0 | 对不支持消息的规范应答 |
 | 0x11 | PD_CTRL_GET_SOURCE_CAP_EXT | Get_Source_Cap_Extended | 3.0 | 触发 Source_Cap_Extended 应答 |
 | 0x12 | PD_CTRL_GET_STATUS | Get_Status | 3.0 | 触发 Status 应答 |
@@ -10118,7 +10118,7 @@ flowchart LR
 | 0x16 | PD_CTRL_GET_SINK_CAP_EXT | Get_Sink_Cap_Extended | 3.x | 触发 Sink_Cap_Extended 应答 |
 | 0x17 | — | Reserved | — | 内核 pd.h 标注保留 |
 | 0x18 | PD_CTRL_GET_REVISION | Get_Revision | 3.x | 索要 Revision（触发数据消息 Revision） |
-| 0x19~0x1F | — | Reserved | — | 保留 |
+| 0x19–0x1F | — | Reserved | — | 保留 |
 
 ### 三、数据消息类型全表（NDO≥1，类型编号 4:0 位）
 
@@ -10132,16 +10132,16 @@ flowchart LR
 | 0x03 | PD_DATA_BIST | BIST | 1×BDO | 一致性测试入口（见第十节） |
 | 0x04 | PD_DATA_SINK_CAP | Sink_Capabilities | ≤7×PDO | Sink 能力上报 |
 | 0x05 | PD_DATA_BATT_STATUS | Battery_Status | 1×BSDO | 电池状态（见第三节末） |
-| 0x06 | PD_DATA_ALERT | Alert | 1~2 对象 | 异步事件告警（位定义见 PD 规范） |
+| 0x06 | PD_DATA_ALERT | Alert | 1–2 对象 | 异步事件告警（位定义见 PD 规范） |
 | 0x07 | PD_DATA_GET_COUNTRY_INFO | Get_Country_Info | 1 对象 | 索要国家/地区信息 |
 | 0x08 | PD_DATA_ENTER_USB | Enter_USB | 1×EUDO | 请求进入指定 USB 模式（见第八节） |
 | 0x09 | EPR_Request | EPR 请求（EPR 模式内） | 3.1 | **已按 PD 3.2 规范 Table 6.5 权威核实**（evolve：PD 3.2 V1.2 缓存提取；内核 pd.h 未给宏） |
 | 0x0A | EPR_Mode | 进入/退出 EPR 模式 | 3.1 | 同上（Table 6.5） |
 | 0x0B | Source_Info | 源信息（PDP/工作状态） | 3.0 | 同上（Table 6.5；注意与 Get_Source_Info 控制消息配套） |
 | 0x0C | PD_DATA_REVISION | Revision | 2 对象 | Get_Revision 的应答（版本协商） |
-| 0x0D~0x0E | — | Reserved | — | 保留 |
+| 0x0D–0x0E | — | Reserved | — | 保留 |
 | 0x0F | PD_DATA_VENDOR_DEF | Vendor_Defined | VDM | 厂商扩展：Alt Mode/线缆查询（见第九节） |
-| 0x10~0x1F | — | Reserved | — | 保留 |
+| 0x10–0x1F | — | Reserved | — | 保留 |
 
 ### 四、扩展消息类型全表（Header bit15=1）与扩展头位域
 
@@ -10165,16 +10165,16 @@ flowchart LR
 | 0x0D | PD_EXT_COUNTRY_INFO | Country_Info | 国家/地区信息应答 |
 | 0x0E | PD_EXT_COUNTRY_CODES | Country_Codes | Get_Country_Codes 应答（国家码列表） |
 | 0x0F | PD_EXT_SINK_CAP_EXT | Sink_Cap_Extended | Sink 能力扩展（内核 `sink_caps_ext_msg`：SKEDB 版本、负载特性、SPR/EPR 的 min/op/max PDP、模式位 SINK_MODE_PPS/VBUS/AC_SUPPLY/BATT/AVS） |
-| 0x10~0x1F | — | Reserved | 保留 |
+| 0x10–0x1F | — | Reserved | 保留 |
 
 **扩展头（16 位）位域**（内核 `PD_EXT_HDR_*`）：
 
 | 位 | 字段 | 说明 |
 | --- | --- | --- |
 | 15 | Chunked | 1=分块传输（PD 3.0） |
-| 14:11 | Chunk Number | 块号 0~15（`PD_EXT_HDR_CHUNK_NUM`） |
+| 14:11 | Chunk Number | 块号 0–15（`PD_EXT_HDR_CHUNK_NUM`） |
 | 10 | Request Chunk | 1=请求重发指定块 |
-| 9:0 | Data Size | 扩展数据总字节数 0~511（规范上限 260） |
+| 9:0 | Data Size | 扩展数据总字节数 0–511（规范上限 260） |
 
 每块数据固定 **26 字节**（内核 `PD_EXT_MAX_CHUNK_DATA`），即 7 个 32 位对象扣除扩展头后单块有效载荷。
 
@@ -10186,7 +10186,7 @@ flowchart LR
 
 | 位 | 字段（Fixed RDO） | 说明 |
 | --- | --- | --- |
-| 31:28 | Object Position | 所选 PDO 在 Source_Cap 中的序号 1~7（`RDO_OBJ_POS`） |
+| 31:28 | Object Position | 所选 PDO 在 Source_Cap 中的序号 1–7（`RDO_OBJ_POS`） |
 | 27 | GiveBack | 支持降到最小工作电流（`RDO_GIVE_BACK`） |
 | 26 | Capability Mismatch | 无完全匹配 PDO（`RDO_CAP_MISMATCH`） |
 | 25 | USB Comm Capable | USB 通信能力（`RDO_USB_COMM`） |
@@ -10221,7 +10221,7 @@ EPR 模式下的 Request（EPR_Request）首对象为 **RMDO（Request Message O
 | 25 | Dual-Role Data | 支持 DR_Swap（`PDO_FIXED_DATA_SWAP`） |
 | 24 | Unchunked Extended（Source）/ FRS 当前档高位 | `PDO_FIXED_UNCHUNK_EXT`；Sink 侧 B24:23 为 FR_Swap 电流档（`PDO_FIXED_FRS_CURR`） |
 | 23 | FRS 当前档低位 | 与 B24 合成 2 位 FR_Swap 电流能力 |
-| 22:20 | Peak Current | 峰值电流档 0~3（`PDO_FIXED_PEAK_CURR`） |
+| 22:20 | Peak Current | 峰值电流档 0–3（`PDO_FIXED_PEAK_CURR`） |
 | 19:10 | Voltage | 电压，**50 mV 单位**（`PDO_FIXED_VOLT`） |
 | 9:0 | Maximum Current | 最大电流，**10 mA 单位**（`PDO_FIXED_CURR`） |
 
@@ -10256,7 +10256,7 @@ EPR 模式下的 Request（EPR_Request）首对象为 **RMDO（Request Message O
 | 子类型 | 位域 | 单位 |
 | --- | --- | --- |
 | EPR AVS（Source/Sink） | B27:26 峰值电流档；B25:17 最大电压；B15:8 最小电压（均 100 mV）；B7:0 PDP | **1 W**（PDP） |
-| SPR AVS（Source） | B27:26 峰值电流档；B19:10 9~15 V 档最大电流；B9:0 15~20 V 档最大电流 | **10 mA**；电压档 9/15/20 V（内核 `SPR_AVS_TIER*`），步进 100 mV |
+| SPR AVS（Source） | B27:26 峰值电流档；B19:10 9–15 V 档最大电流；B9:0 15–20 V 档最大电流 | **10 mA**；电压档 9/15/20 V（内核 `SPR_AVS_TIER*`），步进 100 mV |
 
 PPS 电压范围 3.3 V 起、20 mV 步进及运行循环的叙述见 [07-USBPD深入-状态机与消息全表](22-usb-pd.md) 第十节。
 
@@ -10284,7 +10284,7 @@ PPS 电压范围 3.3 V 起、20 mV 步进及运行循环的叙述见 [07-USBPD�
 | 15 | VDM Type | 1=结构化 SVDM，0=非结构化 UVDM |
 | 14:13 | SVDM Version | 结构化版本（内核 `VDO_SVDM_VERS`） |
 | 12:11 | 保留（内核注释） | SVDM 规范中为 VDO Version——两处定义不一致，以 PD 规范为准 |
-| 10:8 | Object Position | 模式索引 1~7（Enter/Exit Mode 用） |
+| 10:8 | Object Position | 模式索引 1–7（Enter/Exit Mode 用） |
 | 7:6 | Command Type | 0=INIT 发起，1=ACK，2=NAK，3=BUSY（`CMDT_*`） |
 | 5 | 保留（SVDM） | UVDM 中作为命令类型位 |
 | 4:0 | Command | 1=Discover Identity，2=Discover SVIDs，3=Discover Modes，4=Enter Mode，5=Exit Mode，6=Attention，0x10+ 厂商自定义 |
@@ -10306,11 +10306,11 @@ PPS 电压范围 3.3 V 起、20 mV 步进及运行循环的叙述见 [07-USBPD�
 | 0 | BDO_MODE_RECV | Receiver Mode：接收载波测试帧不回 GoodCRC |
 | 1 | BDO_MODE_TRANSMIT | Transmit Mode：被测端发送载波 |
 | 2 | BDO_MODE_COUNTERS | Counters Mode：回送错误/丢弃计数 |
-| 3~6 | BDO_MODE_CARRIER0~3 | Carrier Mode 2~5（载波序列） |
+| 3–6 | BDO_MODE_CARRIER0–3 | Carrier Mode 2–5（载波序列） |
 | 7 | BDO_MODE_EYE | Eye Pattern Mode：发标称载波供眼图 |
 | 8 | BDO_MODE_TESTDATA | Test Data Mode |
 
-BIST Carrier Mode 持续 **30~60 ms**（内核 `PD_T_BIST_CONT_MODE` 典型 50 ms）；进入 BIST 后测试帧不参与 MessageID/GoodCRC 规则，用毕以 Hard Reset 或 Soft_Reset 退出。整体测试流程见 ../70-枝干-调试测试与安全/。
+BIST Carrier Mode 持续 **30–60 ms**（内核 `PD_T_BIST_CONT_MODE` 典型 50 ms）；进入 BIST 后测试帧不参与 MessageID/GoodCRC 规则，用毕以 Hard Reset 或 Soft_Reset 退出。整体测试流程见 ../70-枝干-调试测试与安全/。
 
 ### 十一、PD 定时器总表
 
@@ -10318,30 +10318,30 @@ BIST Carrier Mode 持续 **30~60 ms**（内核 `PD_T_BIST_CONT_MODE` 典型 50 m
 
 | 定时器/计数器 | 内核典型值 | 规范范围 | 用途 |
 | --- | --- | --- | --- |
-| tReceive | — | 0.9~1.1 ms | 收帧/GoodCRC 窗口（见 07 篇） |
-| tSenderResponse | 60（放宽实现） | 27~50 ms（PD R3.3 Table 7.10） | 请求类消息应答时限（内核注释 "relaxed"） |
+| tReceive | — | 0.9–1.1 ms | 收帧/GoodCRC 窗口（见 07 篇） |
+| tSenderResponse | 60（放宽实现） | 27–50 ms（PD R3.3 Table 7.10） | 请求类消息应答时限（内核注释 "relaxed"） |
 | tReceiverResponse | 15 | ≤15 ms | 接收方响应上限 |
-| tTypeCSendSourceCap（PD_T_SEND_SOURCE_CAP） | 150 | 100~200 ms | Source 重发 Source_Cap 间隔 |
-| tFirstSourceCap | — | 约 100~250 ms（见 PD 规范 PD Timers 表） | attach 后首包 Source_Cap 窗口 |
+| tTypeCSendSourceCap（PD_T_SEND_SOURCE_CAP） | 150 | 100–200 ms | Source 重发 Source_Cap 间隔 |
+| tFirstSourceCap | — | 约 100–250 ms（见 PD 规范 PD Timers 表） | attach 后首包 Source_Cap 窗口 |
 | nCapsCount | 50 | 50 | Source_Cap 重发上限（PD_T_NO_RESPONSE÷tTypeCSendSourceCap） |
-| tNoResponse | 5000 | 4.5~5.5 s | 无应答总超时 |
-| tSinkWaitCap | 310 | 310~620 ms | Sink 等 Source_Cap |
-| tPSTransition | 500 | 450~550 ms | 电源切换窗口 |
+| tNoResponse | 5000 | 4.5–5.5 s | 无应答总超时 |
+| tSinkWaitCap | 310 | 310–620 ms | Sink 等 Source_Cap |
+| tPSTransition | 500 | 450–550 ms | 电源切换窗口 |
 | tSrcTransition | 35 | 见 PD 规范 | Source 电压调整子窗 |
 | tPSSourceOff | 920 | 见 PD 规范（内核 920 ms） | PR_Swap 关源时限 |
-| tPSSourceOn（PRS 用 PD_T_PS_SOURCE_ON_PRS） | 480/450 | 390~480 ms | PR_Swap 开源时限 |
-| tSrcRecover | 760（上限 1000） | 660~1000 ms | Hard Reset 后恢复窗 |
+| tPSSourceOn（PRS 用 PD_T_PS_SOURCE_ON_PRS） | 480/450 | 390–480 ms | PR_Swap 开源时限 |
+| tSrcRecover | 760（上限 1000） | 660–1000 ms | Hard Reset 后恢复窗 |
 | tSrcTurnOn | 275 | ≤275 ms | vSafe0V→vSafe5V |
 | tSafe0V | 650 | ≤650 ms | 放电至 vSafe0V |
 | tVCONNSourceOn | 100 | ≤100 ms | 接管 VCONN 供电 |
 | tSinkRequest | 100 | ≥100 ms | 两次 Request 最小间隔 |
 | tPPSRequest | — | 见 PD 规范 PD Timers 表（内核 pd.h 未定义） | PPS 保活重发 Request 周期，超时退出 PPS |
-| tChunkNotSupp | 42 | 40~50 ms | 拒绝分块请求的应答窗 |
+| tChunkNotSupp | 42 | 40–50 ms | 拒绝分块请求的应答窗 |
 | tVCONNStable | 50 | 50 ms | VCONN 稳定等待 |
-| tBISTContMode | 50 | 30~60 ms | BIST 载波模式时长 |
+| tBISTContMode | 50 | 30–60 ms | BIST 载波模式时长 |
 | tErrorRecovery（内核实现值） | 100 | Type-C 层 min 25 ms（见 09 篇） | 内核注释 "minimum 25 is insufficient"，实现取 100 ms |
 | tSrcSwapStdby / tNewSrc | 625/250 | ≤650 / ≤275 ms | FR_Swap 相关窗 |
-| tDRPTry / tDRPTryWait | 100/600 | 75~150 / 400~800 ms | 对应 Type-C tDRPTry/tDRPTryWait |
+| tDRPTry / tDRPTryWait | 100/600 | 75–150 / 400–800 ms | 对应 Type-C tDRPTry/tDRPTryWait |
 | nHardResetCount | 2 | 2 | Hard Reset 重试上限 |
 | tAVSSrcTrans small/large | 50/700 | 见 PD 规范 | AVS 电压调整时限 |
 | PD_I_SNK_STBY / PD_P_SNK_STDBY | 500 mA / 2500 mW | 规范常量 | Standby 电流/功率预算 |
@@ -10432,7 +10432,7 @@ DisplayPort Alt Mode 是最普及的 Alt Mode。VESA 定义了多种 **Pin Assig
 | E | 4 通道（映射面向适配器） | 无 | Type-C→DP/HDMI 适配器（转传统 DP 排布） |
 | F | DP Alt Mode v2.0 新增 | 按规范 | 配合 DP 2.0 UHBR 高速率 |
 
-> 精确的 ML0~ML3 与 TX/RX 对、AUX/HPD 的逐引脚映射见 VESA《DP Alt Mode on USB Type-C》规范。工程上记住主线即可：**C/E = 4 通道纯显示；D = 2 通道显示 + USB 3.x 并行**。
+> 精确的 ML0–ML3 与 TX/RX 对、AUX/HPD 的逐引脚映射见 VESA《DP Alt Mode on USB Type-C》规范。工程上记住主线即可：**C/E = 4 通道纯显示；D = 2 通道显示 + USB 3.x 并行**。
 
 - **2 通道（D）能力**：DP 1.4 下约可支撑 4K@60（视压缩/DSC 而定）；若显示器带宽不足，检查是否落在 2 通道模式；
 - **MST (Multi-Stream Transport)**：DP Alt Mode 支持多流传输，可经显示器/坞站菊花链扩展多屏（各屏共享总带宽）；
@@ -10484,7 +10484,7 @@ Discover Identity 响应包含：厂商/型号、**电流档位（3 A 或 5 A）
 | 类型 | 结构 | 代价/限制 |
 | --- | --- | --- |
 | 被动线 (Passive) | 纯铜线对直连 | 高速档长度受限（40 Gbps 无源铜线一般 ≤0.8 m 量级，具体见规范/认证） |
-| 有源线 (Active) | 内置 Redriver/Retimer 芯片 | 可到 2~3 m，需 VCONN 供电 |
+| 有源线 (Active) | 内置 Redriver/Retimer 芯片 | 可到 2–3 m，需 VCONN 供电 |
 | 光纤线（光雷电线等） | 电-光转换 | 数十米，单向供电/方向性限制，多用于长距显示/部署场景 |
 
 > 有源与光纤线要注意**方向标记**：部分产品区分 Source 端/Sink 端（插反不工作或半速），插头上有标记；这也是它们与普通被动线在使用上最大的差别。
@@ -10741,7 +10741,7 @@ DP 专用字段（同在 32 字节头内）：
 | 字段 | 宽度 | 取值/含义 |
 |---|---|---|
 | Data Length | — | Data Payload 有效字节数指示（编码粒度与位宽见规范原文；DP 载荷最大 1024 B） |
-| Sequence Number | 5 bit | 取值 0~31，DP 的序号，供 TP ACK 应答与重传判定 |
+| Sequence Number | 5 bit | 取值 0–31，DP 的序号，供 TP ACK 应答与重传判定 |
 | Retry Bit | 1 bit | 重发位置 1：接收方已收过同序号 DP 时静默丢弃并补 ACK，作用类似 2.0 的 DATA0/DATA1 触发位 |
 
 > 字段在 4 个 DW 间的精确排布（含跨 DW 拆分与保留位）见规范原文第 8 章；抓包分析时建议直接依赖分析仪解码而非手工按位拼头。
@@ -10797,7 +10797,7 @@ sequenceDiagram
 - 头部 CRC-16 失败的 TP/DP 同样按未收到处理。
 
 **链路层 Replay（Gen2 新增）**：
-- Gen2 (128b/132b) 要求更高吞吐、更少停顿，链路层把已发送的包缓存在 **Replay Buffer**，以 **LGOOD_n / LBAD_n** 有序集做批量确认：n 为 4 bit 链路序号（0~15）；收到 LBAD_n → 发送方从检查点把缓存包**整体重放**，链路层错误不再逐包上抛协议层；
+- Gen2 (128b/132b) 要求更高吞吐、更少停顿，链路层把已发送的包缓存在 **Replay Buffer**，以 **LGOOD_n / LBAD_n** 有序集做批量确认：n 为 4 bit 链路序号（0–15）；收到 LBAD_n → 发送方从检查点把缓存包**整体重放**，链路层错误不再逐包上抛协议层；
 - Gen1 则依赖上述协议层逐包重传。两代的目标 BER 均为 10⁻¹²，Gen2 用 Replay 把错误恢复从"微秒级往返"压缩到链路内消化。
 
 ### 6. 有序集 (Ordered Sets) 总表
@@ -10949,7 +10949,7 @@ stateDiagram-v2
 
 CRC 实现（§7.2.1.1.2）：CRC-16 多项式 **100Bh**、初值 FFFFh、余数取反、接收端恒定残差 **F6AAh**——与 USB 2.0 的 CRC-16 不同。CRC-5（LCW 用）多项式 00101b、初值 11111b、残差 01100b。
 
-### 2. 16 字节逐字段排布（DW0~DW3）
+### 2. 16 字节逐字段排布（DW0–DW3）
 
 以 TP 为例（USB 3.2 spec 图 8-2、表 8-13；位序以规范表为准）：
 
@@ -10957,7 +10957,7 @@ CRC 实现（§7.2.1.1.2）：CRC-16 多项式 **100Bh**、初值 FFFFh、余数
 |---|---|---|---|
 | 0 | 4:0 | Type | 表 8-1，5 bit，见 §3 |
 | 0 | 24:5 | Route String / Reserved（20 b） | 下行包由 hub 路由；设备上行时置 0（§8.9：每级 hub 4 位端口号，Hub Depth×4 为偏移） |
-| 0 | 31:25 | Device Address（7 b） | 1~127，0 为默认地址（§8.8） |
+| 0 | 31:25 | Device Address（7 b） | 1–127，0 为默认地址（§8.8） |
 | 1 | 3:0 | SubType | TP 子类型，见 §3 |
 | 1 | 5:4 | Rsvd | 0 |
 | 1 | 6 | rty（仅 ACK） | 重发数据包请求 |
@@ -10980,12 +10980,12 @@ Link Control Word（§7.2.1.1.3、表 8-2，偏移记作 3:bit）：
 
 | 位段（SS） | 位段（SSP） | 字段 | 说明 |
 |---|---|---|---|
-| 3:16~3:18 | 3:16~3:19 | Header Sequence Number | 0~7（SS）/0~15（SSP） |
-| 3:19~3:21 | 3:20~3:21 | Reserved | 0 |
-| 3:22~3:24 | 3:22~3:24 | Hub Depth | 仅 Deferred 包有效，0~4 |
+| 3:16–3:18 | 3:16–3:19 | Header Sequence Number | 0–7（SS）/0–15（SSP） |
+| 3:19–3:21 | 3:20–3:21 | Reserved | 0 |
+| 3:22–3:24 | 3:22–3:24 | Hub Depth | 仅 Deferred 包有效，0–4 |
 | 3:25 | 3:25 | DL（Delayed） | 包被延迟/重发，一路置位不清除 |
 | 3:26 | 3:26 | DF（Deferred） | 仅 hub 可置：目标下行口在 U1/U2 |
-| 3:27~3:31 | 3:27~3:31 | CRC-5 | 保护前 11 位 |
+| 3:27–3:31 | 3:27–3:31 | CRC-5 | 保护前 11 位 |
 
 ### 3. Type 字段与 TP 子类型全表
 
@@ -11014,7 +11014,7 @@ TP SubType（表 8-12，4 bit）：
 | 0110b | DEV_NOTIFICATION | 设备通知：Function Wake、LTM（延迟容忍消息）、Bus Interval Adjustment、Sublink Speed（§8.5.6） |
 | 0111b | PING | 主机探测链路/设备在场（§8.5.7） |
 | 1000b | PING_RESPONSE | 对 PING 的应答（§8.5.8） |
-| 1001b~1111b | Reserved | — |
+| 1001b–1111b | Reserved | — |
 
 ### 4. LMP 子类型表与端口配置流
 
@@ -11030,9 +11030,9 @@ LMP SubType（表 8-3，4 bit，偏移 0:5）：
 | 0101b | Port Configuration | 端口配置（速度/通道协商的结果下发，§8.4.6） |
 | 0110b | Port Configuration Response | 配置应答（§8.4.7） |
 | 0111b | Precision Time Management | PTM/LDM（链路延迟测量）相关（§8.4.8） |
-| 1000b~1111b | Reserved | — |
+| 1000b–1111b | Reserved | — |
 
-**进入 U0 的握手次序**（§7.2.4.2.1 前置条件 4、§8.4.5~8.4.7）：
+**进入 U0 的握手次序**（§7.2.4.2.1 前置条件 4、§8.4.5–8.4.7）：
 
 ```mermaid
 flowchart LR
@@ -11098,15 +11098,15 @@ Gen 2 的控制块全集（§6.3.2.2）：**TS1、TS2、TSEQ、SYNC、SKP、SDS*
 
 | Class:Type | 命令 | 语义（表 7-5） |
 |---|---|---|
-| 00 | LGOOD_n（n=序号） | 确认收到对应序号的 Header Packet（SS：n=0~7；SSP：0~15） |
-| 00 | LCRD_x / LCRD1_x / LCRD2_x | Rx Header Buffer 信用（x=A~G；Type1/Type2 两类流量各一组） |
+| 00 | LGOOD_n（n=序号） | 确认收到对应序号的 Header Packet（SS：n=0–7；SSP：0–15） |
+| 00 | LCRD_x / LCRD1_x / LCRD2_x | Rx Header Buffer 信用（x=A–G；Type1/Type2 两类流量各一组） |
 | 00 | LBAD | 收到坏序号 HP，要求重发 |
 | 00 | LRTY | 请求对端重发（重发 HP 不改 CRC-16） |
 | 01 | LGO_U1 / LGO_U2 / LGO_U3 | 请求进入低功耗链路态 |
 | 01 | LAU / LXU / LPMA | 接受/拒绝低功耗请求 / 电源管理确认 |
 | 10 | LUP / LDN | 端口在 U0 在场宣告（up/down） |
 
-Gen 2x2 每类信用从 A~D 扩到 **A~G**（多 3 个，§7.2.2.2）。流量分类：Type 1 = 周期 DP、TP、ITP、LMP；Type 2 = 异步 DP。
+Gen 2x2 每类信用从 A–D 扩到 **A–G**（多 3 个，§7.2.2.2）。流量分类：Type 1 = 周期 DP、TP、ITP、LMP；Type 2 = 异步 DP。
 
 ### 8. 信用管理与 Replay 重传定时
 
@@ -11123,7 +11123,7 @@ Gen 2x2 每类信用从 A~D 扩到 **A~G**（多 3 个，§7.2.2.2）。流量�
 | PM_LC_TIMER / PM_ENTRY_TIMER | 4/8 µs、8/16 µs（x1/x2） | 低功耗入口 |
 | Ux_EXIT_TIMER / U1_MIN_RESIDENCY_TIMER | 6,000 µs / 3 µs | 低功耗出口/驻留 |
 
-定时器容差 0~+50%（§7.5）。完整 LTSSM 状态超时表见 [../90-附录/03-时序参数全表.md](90-quick-reference.md)。
+定时器容差 0–+50%（§7.5）。完整 LTSSM 状态超时表见 [../90-附录/03-时序参数全表.md](90-quick-reference.md)。
 
 ### 9. DFP / UFP 传输方向术语
 
@@ -11265,9 +11265,9 @@ USB4 传输层不关心载荷内容，只按 Path 转发；四种隧道覆盖既
 
 | 流量 | 需求 | 40G 链路下 |
 | --- | --- | --- |
-| DP（双 4K60，DSC） | ~30 Gbps | 优先预留 |
-| USB3 存储（SSD） | ~10 Gbps | 保障 |
-| PCIe 万兆网卡 | ~10 Gbps | 排队/降速 |
+| DP（双 4K60，DSC） | ≈30 Gbps | 优先预留 |
+| USB3 存储（SSD） | ≈10 Gbps | 保障 |
+| PCIe 万兆网卡 | ≈10 Gbps | 排队/降速 |
 | USB2 | 独立线对 | 不占上表预算 |
 
 当 DP 需求激增（如切换 8K），主机可压缩 USB3/PCIe 配额——这与 2.0"各口共享 480 Mbps"的静态均分是完全不同的资源观。
@@ -11546,7 +11546,7 @@ USB4 规范第 13 章专门定义与 Thunderbolt 3 系统的互操作：边带�
 | 27 | SuppID | 区分需要附加标识的链路管理包 |
 | 31:28 | PDF | 协议定义字段：隧道包由协议适配层定义；控制包/链路管理包与 SuppID、HopID 共同决定包类型 |
 
-载荷恒为 4 字节倍数（源适配器补 0~3 B 填充，目的端剥离，§5.1.2.2）。包分三类：Tunneled（协议适配层产生）、Control（配置层，PDF=1h~8h，见 §6）、Link Management（传输层自带，含 Time Sync，见 §11/TMU）。
+载荷恒为 4 字节倍数（源适配器补 0–3 B 填充，目的端剥离，§5.1.2.2）。包分三类：Tunneled（协议适配层产生）、Control（配置层，PDF=1h–8h，见 §6）、Link Management（传输层自带，含 Time Sync，见 §11/TMU）。
 
 ### 2. 配置空间体系
 
@@ -11618,7 +11618,7 @@ Router 能力链表（表 8-2）：**TMU Router Configuration（Capability ID = 
 
 > **v2 结构变化（evolve #8 以 `-table` 模式重提取核实）**：v2 的 ADP_CS_2 已把旧版单字节 Adapter Type 拆为三字段——**7:0 Adapter Type Sub-type、15:8 Adapter Type Version、23:16 Adapter Type Protocol**（均 RO、编码见 Table 8-10），ADP_CS_2 的 31:24 Reserved 固定写 01h；v2 新增 **DP OUT AUX Adapter** 与 **USB3 Gen T Adapter**（21h 等新 Type 值）。上表为 v1 兼容取值；v2 三字段逐值仍以规范 Table 8-10 为准（提取文本仅见字段定义，取值行错位未定，已在 COVERAGE 记账）。
 
-Adapter 级能力组（§8.2.2.2~8.2.2.8）：TMU Adapter Capability、Lane Adapter Configuration Capability、USB4 Port Capability、USB3 Gen X Adapter Configuration Capabilities、DP Adapter Configuration Capabilities、PCIe Adapter Configuration Capability、Vendor Specific Adapter Capability。
+Adapter 级能力组（§8.2.2.2–8.2.2.8）：TMU Adapter Capability、Lane Adapter Configuration Capability、USB4 Port Capability、USB3 Gen X Adapter Configuration Capabilities、DP Adapter Configuration Capabilities、PCIe Adapter Configuration Capability、Vendor Specific Adapter Capability。
 
 CM 写入约束（表 8-10 后的 CONNECTION MANAGER NOTE）：不得改 Non-Flow Controlled Buffers、Link Credits Allocated；Lane 1 Adapter 的基本寄存器不得写；Disable Hot Plug Events 等位必须在 Lock/Enable 置位**之前**写好。
 
@@ -11643,12 +11643,12 @@ CM 写入约束（表 8-10 后的 CONNECTION MANAGER NOTE）：不得改 Non-Flo
 
 ### 6. Control Packet 类型表
 
-控制包 = 传输层头（Length=10h、HopID=00h、SuppID=0）+ Route String High/Low + Control Data + **CRC-32**（多项式 1EDC6F41h、初值/XorOut FFFFFFFFh、RefIn/Out True，只覆盖 Route String 与数据，§6.4.2.2 表 6-1）。各类型按 PDF 区分（§6.4.2.3~6.4.2.12）：
+控制包 = 传输层头（Length=10h、HopID=00h、SuppID=0）+ Route String High/Low + Control Data + **CRC-32**（多项式 1EDC6F41h、初值/XorOut FFFFFFFFh、RefIn/Out True，只覆盖 Route String 与数据，§6.4.2.2 表 6-1）。各类型按 PDF 区分（§6.4.2.3–6.4.2.12）：
 
 | PDF | 包类型 | 要点 |
 |---|---|---|
-| 1h | Read Request / Read Response | Address（DW 地址）、Read Size（1~60 DW）、Adapter Num；响应带读回数据 |
-| 2h | Write Request / Write Response | Write Size（1~60 DW）+ 写数据 |
+| 1h | Read Request / Read Response | Address（DW 地址）、Read Size（1–60 DW）、Adapter Num；响应带读回数据 |
+| 2h | Write Request / Write Response | Write Size（1–60 DW）+ 写数据 |
 | 3h | Notification（含 Hot Plug Acknowledgment 变体） | Event Code/Event Info，带 SN 位与防重放 Sequence |
 | 4h | Notification Acknowledgement | 确认 Notification |
 | 5h | Hot Plug Event | 热插拔上报（Adapter Num、PG 等） |
@@ -11662,7 +11662,7 @@ Read Request 的 DW 级布局（表 6-2；Write Request 结构对称，数据 DW
 | 0 | 31:0 | 传输层头 | Length=10h，HopID=00h，SuppID=0b，PDF=1h |
 | 1 / 2 | 31:0 | Route String High / Low | 目标 Router 的 TopologyID 路由串（§6.4.2.2） |
 | 3 | 12:0 | Address | 目标配置寄存器的 **DW 地址** |
-| 3 | 18:13 | Read Size | 读取的 DW 数（1~60） |
+| 3 | 18:13 | Read Size | 读取的 DW 数（1–60） |
 | 3 | 24:19 | Adapter Num | 目标适配器号 |
 | 4… | — | Control Data / CRC | Read Response 中为读回数据 |
 
@@ -11701,7 +11701,7 @@ sequenceDiagram
 |---|---|
 | 0h | LFPS 序列 / OOB 消息 |
 | 1h | 一个 TS1、TS2 或 SDS 有序集 |
-| 2h | 一个 USB3 Link Command（Gen T：1~4 个） |
+| 2h | 一个 USB3 Link Command（Gen T：1–4 个） |
 | 3h | 一个 Header Packet（LMP/TP/Deferred DPH/ITP） |
 | 4h / 5h / 6h | USB3 数据包的 Start / Middle / End 分段（>256 B 分段重组） |
 | 7h | nullified DPH |
@@ -11779,7 +11779,7 @@ USB4 DROM
 
 | 偏移 | 内容 | 说明 |
 |---|---|---|
-| 0~8 | Reserved + 基本标识区 | 保留字段置 0 |
+| 0–8 | Reserved + 基本标识区 | 保留字段置 0 |
 | 9 | CRC32 | 覆盖 DROM 内容的完整性校验 |
 | 13 | Version（bcd） | DROM 格式版本 |
 | … | Length | DROM 总长（CM 据此界定读取范围） |
@@ -11999,7 +11999,7 @@ USB 不是"能发包就行"的总线，主机侧必须保证**周期性传输的
 | 时间基准 | 1ms 帧 + 125µs 微帧 | 125µs 服务间隔(Service Interval) |
 | 带宽预留 | 软件按 **bit time** 精确预算：同步与中断传输的 `wMaxPacketSize`×倍率 在每帧中预留时隙，插入前由 USB 核心做准入检查(带宽仲裁)，失败则配置被拒 | 无全局 bit-time 预算；硬件用**突发(Burst)**+链路层**信用(Credit)**流控填充线路，端点以 `wBytesPerInterval` 声明每服务间隔需求，主机控制器据此规划 |
 | 非周期流量 | 填充周期时隙之外的剩余带宽 | 与周期流量在服务间隔内动态穿插 |
-| 实际效果 | 总线利用率有限（HS 常见仅 ~60-80% 可用），插多了直接报"带宽不足" | 利用率高，"带宽不足"报错大幅减少 |
+| 实际效果 | 总线利用率有限（HS 常见仅 ≈60-80% 可用），插多了直接报"带宽不足" | 利用率高，"带宽不足"报错大幅减少 |
 
 副作用：主机控制器驱动在为高速同步/中断端点做调度时，需要真实可用的时隙表——这就是为什么旧系统上"第二个摄像头插不进去"是带宽仲裁拒绝，而不是线坏了。
 
@@ -12052,7 +12052,7 @@ USB 不是"能发包就行"的总线，主机侧必须保证**周期性传输的
 
 | 阶段 | 栈形态 | 关键组件 | 备注 |
 |---|---|---|---|
-| XP~7 | WDM USB 2.0 栈 | `usbport.sys`（USB 核心）+ `usbuhci.sys`/`usbohci.sys`/`usbehci.sys` + `usbhub.sys` | 每类 HCI 一个微端口驱动，minidriver 模式 |
+| XP–7 | WDM USB 2.0 栈 | `usbport.sys`（USB 核心）+ `usbuhci.sys`/`usbohci.sys`/`usbehci.sys` + `usbhub.sys` | 每类 HCI 一个微端口驱动，minidriver 模式 |
 | 8 起 | 原生 USB 3.0 栈 | `usbxhci.sys` + **UCX(USB Host Controller Extension, `ucx01000.sys`)** + `usbhub3.sys` | UCX 是 HCI 无关的控制器扩展层，厂商控制器驱动只需对接 UCX；微软从 Win8 开始内置 xHCI 支持 |
 | 10 起 | 用户态框架 WinUSB 成熟 | `winusb.sys`（内核）+ `winusb.dll`（用户态 API） | 不写内核驱动即可访问自定义设备的首选；设备侧配合 MS OS 描述符(WCID/MS OS 2.0)可免 INF 自动绑定 |
 | 10 起 | USB 双角色与 Type-C 框架 | 双角色控制器栈(URS) + USB 连接器管理(UCM) + UCSI 客户端 | 面向 SoC 平台的 OTG/双角色支持；UCSI(USB Type-C Connector System Software Interface) 用于对接 EC/Retimer 中的 Type-C 管理器 |
@@ -12330,7 +12330,7 @@ flowchart LR
 
 #### 2.1 连续读取器（Continuous Reader）骨架
 
-中断 IN 端点的惯用法：框架预挂 N 个读请求在管道上，数据到达即回调，避免高频分配/提交。约 60~80 行可编译级骨架如下（**WDF 版本与 DDI 签名以官方文档为准**）：
+中断 IN 端点的惯用法：框架预挂 N 个读请求在管道上，数据到达即回调，避免高频分配/提交。约 60–80 行可编译级骨架如下（**WDF 版本与 DDI 签名以官方文档为准**）：
 
 ```c
 /* myusb.c —— KMDF USB 驱动骨架：中断 IN 走连续读取器，批量 IN 经 EvtIoRead 转发 */
@@ -12655,7 +12655,7 @@ void submit_read(libusb_device_handle *h, libusb_context *ctx) {
 }
 ```
 
-吞吐经验：同时 submit 多个传输（常见 8~64 个）× 大缓冲，比单传输循环快一个数量级。
+吞吐经验：同时 submit 多个传输（常见 8–64 个）× 大缓冲，比单传输循环快一个数量级。
 
 #### 热插拔（hotplug）
 
@@ -12753,7 +12753,7 @@ Windows 侧等价物：UsbTreeView（见 [02-操作系统USB支持](40-host-cont
 
 | 坑 | 现象 | 处置 |
 |---|---|---|
-| 超时设 0 | `*_transfer` 永久阻塞 | 明确给 1000~5000ms；异步用 transfer 自身超时 |
+| 超时设 0 | `*_transfer` 永久阻塞 | 明确给 1000–5000ms；异步用 transfer 自身超时 |
 | 接口不可 claim | `LIBUSB_ERROR_BUSY` | 内核驱动占用：auto-detach / `new_id` 换驱动 / 卸载模块 |
 | Linux usbfs 内存上限 | 大吞吐提交报 `LIBUSB_ERROR_NO_MEM` | 调大 `usbfs_memory_mb`（sysfs 或内核参数） |
 | Windows 驱动不匹配 | `LIBUSB_ERROR_NOT_SUPPORTED` | 用 Zadig 给该 VID/PID 安装 WinUSB/libusbK |
@@ -13410,7 +13410,7 @@ int main(void)
 
 #### 2.2 内核态最小驱动骨架
 
-需要内核级集成（作为标准设备类、深度定制错误恢复、被其它内核子系统消费）时，写 `usb_driver` 客户端驱动。约 50~70 行骨架（**内核版本 API 以[内核文档](https://www.kernel.org/doc/html/latest/driver-api/usb/index.html)为准**）：
+需要内核级集成（作为标准设备类、深度定制错误恢复、被其它内核子系统消费）时，写 `usb_driver` 客户端驱动。约 50–70 行骨架（**内核版本 API 以[内核文档](https://www.kernel.org/doc/html/latest/driver-api/usb/index.html)为准**）：
 
 ```c
 /* my_usb.c —— Linux USB 客户端驱动最小骨架 */
@@ -13816,9 +13816,9 @@ cdc_hid_kbd/
 | 块 | 长度 | 内容 |
 |---|---|---|
 | 配置描述符 | 9 | wTotalLength=100，bNumInterfaces=3 |
-| IAD | 8 | 声明"接口 0~1 属于 CDC 功能" |
+| IAD | 8 | 声明"接口 0–1 属于 CDC 功能" |
 | CDC 控制接口 | 9 | 类 0x02，含 4 个功能描述符：Header(5)+Call Mgmt(5)+ACM(4)+Union(5) |
-| 通知端点 | 7 | 0x81 中断 IN，bInterval=1（全速中断端点单位为帧 = 1 ms，取值 1~255，直接即轮询周期；只有高速中断/等时端点才按 2^(bInterval−1) 换算，USB 2.0 Table 9-13） |
+| 通知端点 | 7 | 0x81 中断 IN，bInterval=1（全速中断端点单位为帧 = 1 ms，取值 1–255，直接即轮询周期；只有高速中断/等时端点才按 2^(bInterval−1) 换算，USB 2.0 Table 9-13） |
 | CDC 数据接口 | 9 | 类 0x0A，两个批量端点 |
 | 批量端点 ×2 | 14 | 0x02 OUT / 0x82 IN，64 字节 |
 | HID 接口 | 9 | 类 0x03，Boot 键盘 |
@@ -14314,7 +14314,7 @@ pcapng 是跨工具通用格式：Linux usbmon 与 Windows USBPcap 抓的文件�
 ### 七、抓包注意事项
 
 - **集线器影响**：经 hub 抓/测会引入 TT 转发延迟与信号劣化，测时序或电气时应直插主机；hub 也可能掩盖/改变 NAK 与 split 行为。
-- **USB 3.x 抓包澄清**：SS/SSP 链路上的数据是**明文**（规范未加密），理论可解；但 5~20Gbps 的速率、链路训练(LTSSM)与转发器抖动使捕获需要专用高速采样硬件，因此 SS 分析仪价格高企，软件抓包（USBPcap/usbmon 对 xHCI 同样有效）仍是首选起点。
+- **USB 3.x 抓包澄清**：SS/SSP 链路上的数据是**明文**（规范未加密），理论可解；但 5–20Gbps 的速率、链路训练(LTSSM)与转发器抖动使捕获需要专用高速采样硬件，因此 SS 分析仪价格高企，软件抓包（USBPcap/usbmon 对 xHCI 同样有效）仍是首选起点。
 - **urb 级 ≠ 线级**：软件抓包有 submit/complete 两个视角，统计延迟时注意区分；线级包间隔只能靠硬件。
 - **数据隐私**：HID 键击、MSC 数据、摄像头帧都会原样进 pcap——分享日志前务必清洗载荷（或只保留头部字段）。
 - **抓包本身改变行为**：USBPcap/usbmon 引入额外延迟，可能让临界时序 bug 消失或恶化（海森堡式），重要结论用硬件复测。
@@ -14366,7 +14366,7 @@ flowchart TD
 | VBUS 有无 5V | 万用表测设备端 VBUS-GND | <4.4V 视为异常；无电压查主机口/线缆 |
 | 电流预算 | 主机口标称 500mA(FS)/900mA(HS)；键盘类应 <100mA | 设备需求 > 口供电能力 → 上电即掉 |
 | 线缆类型 | 换一根**确定带数据芯**的线；万用表通断测 D+/D- | 市售大量"充电线"只有 2 芯 |
-| D+/D- 接反/断线 | 万用表从 A 口到 B 口逐芯通断；示波器看差分幅度 | FS 设备插入后 D+ 应被拉高 ~3.3V（D- 拉高 = LS） |
+| D+/D- 接反/断线 | 万用表从 A 口到 B 口逐芯通断；示波器看差分幅度 | FS 设备插入后 D+ 应被拉高 ≈3.3V（D- 拉高 = LS） |
 | 固件上拉 | 重烧固件，确认 pull-up 使能代码在初始化序列末尾 | 无上拉主机永远不会检测到插入 |
 
 >  快速二分：把设备插到**另一台电脑/另一个口**。两边都无反应 → 设备/线缆问题；一边有 → 主机口/系统问题。
@@ -14429,7 +14429,7 @@ HS 设备枚举成 "Full Speed"（Windows 设备管理器/UsbTreeView 直接显�
 sequenceDiagram
     participant H as 主机(EHCI/xHCI)
     participant D as 设备
-    Note over D: 复位末段设备发 chirp K (1~7 ms, TUCH)
+    Note over D: 复位末段设备发 chirp K (1–7 ms, TUCH)
     D->>H: Chirp K（表示"我能跑高速"）
     H->>D: 回发 K-J-K-J 交替序列
     D->>D: 校验 ≥3 组 KJ 交替
@@ -14439,7 +14439,7 @@ sequenceDiagram
 
 | 回落原因 | 验证手段 |
 |---|---|
-| chirp 幅度/时长不达标（PHY 供电低、时钟不准） | 示波器看复位末段 D+ 有无 1~7 ms 的 K 电平（Chirp），随后主机 KJ 交替（每拍 40~60 µs） |
+| chirp 幅度/时长不达标（PHY 供电低、时钟不准） | 示波器看复位末段 D+ 有无 1–7 ms 的 K 电平（Chirp），随后主机 KJ 交替（每拍 40–60 µs） |
 | 主机口本身是 FS-only（老 UHCI/OHCI、劣质 hub、充电口） | 换确认 HS 的主机口直插 |
 | **HS PHY 未供电/时钟缺失**：OTG_HS 内置 PHY 只能 FS；外接 ULPI PHY 缺 60MHz 时钟 → 静默回落 | 查 PHY 电源与时钟、ULPI 寄存器读回 |
 | EMI/长走线使高速眼图闭合 | 眼图测试（认证级）或缩短走线 |
@@ -14480,7 +14480,7 @@ void ep0_setup_handler(const usb_setup_t *s) {
 
 ### 九、修复清单 Checklist
 
-- [ ] VBUS 实测 4.75~5.25V，设备峰值电流 ≤ 口供电能力
+- [ ] VBUS 实测 4.75–5.25V，设备峰值电流 ≤ 口供电能力
 - [ ] 数据线确认带 D+/D-（通断测量）
 - [ ] FS/LS 时钟源满足 ±0.25% 容差（晶振或 CRS，勿裸用 HSI）
 - [ ] 上拉使能在 EP0/描述符就绪之后
@@ -14844,7 +14844,7 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="1234", MODE="0000"
 | 分析软件 | **USBET**（USB-IF） | 对采集波形做模板/幅度/抖动/单调性自动判定，区分 near-end / far-end 设置 |
 | 主机侧工具 | **HSET / XHSET**（xHCI 主机用 XHSET） | 驱动被测主机/集线器的端口进入测试模式、挂起/复位端口 |
 
-测量点与模板的对应（合规规范 §3.2 EL_3~EL_7）：设备**非 captive 线缆**上行口在 **TP3** 用 **Template 1**（近端）；**captive 线缆**设备在 **TP2** 用 **Template 2**（远端，含线缆影响）；Hub/主机下行口在 **TP2** 用 **Template 1**。眼图垂直开口内还要求波形单调（EL_7）。
+测量点与模板的对应（合规规范 §3.2 EL_3–EL_7）：设备**非 captive 线缆**上行口在 **TP3** 用 **Template 1**（近端）；**captive 线缆**设备在 **TP2** 用 **Template 2**（远端，含线缆影响）；Hub/主机下行口在 **TP2** 用 **Template 1**。眼图垂直开口内还要求波形单调（EL_7）。
 
 #### 1.2 USB 2.0：五种测试模式实操
 
@@ -14857,7 +14857,7 @@ DUT 进入测试模式的载体是标准请求 `SET_FEATURE(TEST_MODE)`（wIndex
 | Test_Packet | 04H | HSET 触发 → 隔离 DUT（保持总线供电）→ 示波器采集重复测试包 → USBET 按近/远端设置判眼图、抖动、边沿（§4.1.1 标准流程） |
 | Test_Force_Enable | 05H | 仅 Hub 下行口：HSET 置模式 → 上行口发 Test_Packet → 在下行口采波形（§4.1.2） |
 
-**HSET 触发法**（无分析仪时的主机侧入口）：HSET/XHSET 枚举出 DUT 后，选中目标设备/端口 → 选择测试模式（Test_Packet、Test_J、Test_K、SE0_NAK、SINGLE_STEP_SET_FEATURE 等）→ Execute，工具即经 USB 栈发出对应请求并把端口切换到测试态；测试中 DUT 对主机"失联"是正常现象。响应时序测试用 `SINGLE_STEP_SET_FEATURE`：逐包单步执行，采 3 个包测 SYNC（32 bit）/EOP（8 bit）与 Setup→Data 响应间隔 88~192 bit（EL_21~EL_25，§4.5.1）。
+**HSET 触发法**（无分析仪时的主机侧入口）：HSET/XHSET 枚举出 DUT 后，选中目标设备/端口 → 选择测试模式（Test_Packet、Test_J、Test_K、SE0_NAK、SINGLE_STEP_SET_FEATURE 等）→ Execute，工具即经 USB 栈发出对应请求并把端口切换到测试态；测试中 DUT 对主机"失联"是正常现象。响应时序测试用 `SINGLE_STEP_SET_FEATURE`：逐包单步执行，采 3 个包测 SYNC（32 bit）/EOP（8 bit）与 Setup→Data 响应间隔 88–192 bit（EL_21–EL_25，§4.5.1）。
 
 **无 HSET 时的自制触发**：任何能发标准请求的主机都行（另一块开发板、libusb 脚本、分析仪流量注入）。libusb 版骨架：
 
@@ -14885,7 +14885,7 @@ print("已进入测试模式；此后设备对主机失联属正常，恢复需�
 USB 3.x 没有 SET_FEATURE(TEST_MODE)，电气测量改由链路训练状态机（LTSSM）承担，入口是测试仪发出的**合规入口 LFPS 图样**（§6, [../10-树干-USB核心/12-TestMode与调试模式.md](09-errors-testmode.md)）：
 
 1. DUT 上电/热复位后进入 Polling；BERT（误码仪）发出合规 LFPS 序列；
-2. DUT LTSSM 转入 **Compliance 状态**，按序发送合规图样 CP0~CP16（CP0 加扰数据图样承担 Gen1 眼图/抖动基础测量，后续 CP 覆盖回环 BER 与 Gen2 专用场景）；测试仪用"CP 跳转命令"在图样间**扫描切换**，逐项采集；
+2. DUT LTSSM 转入 **Compliance 状态**，按序发送合规图样 CP0–CP16（CP0 加扰数据图样承担 Gen1 眼图/抖动基础测量，后续 CP 覆盖回环 BER 与 Gen2 专用场景）；测试仪用"CP 跳转命令"在图样间**扫描切换**，逐项采集；
 3. 接收端测试经 **Loopback**：BERT 先发均衡训练图样，再切已知图样统计 BER（Gen2 接收裕量）；Lane Margining 评估电压/时间裕量。
 
 测试模式退出依旧只有复位/断电。逐图样编码与扫描时序以 USB 3.2/USB4 规范原文为准（缓存见 [../80-参考资料/README.md](92-spec-references.md)）。
@@ -14897,19 +14897,19 @@ USB 3.x 没有 SET_FEATURE(TEST_MODE)，电气测量改由链路训练状态机�
 | 测量项 | 限值/模板 | 断言号 |
 |---|---|---|
 | 数据速率 | 480 Mb/s ±0.05% | EL_2 |
-| 上升/下降时间 | 10%~90% 差分 ≥300 ps | EL_6 |
-| 眼图 | Template 1（TP2/TP3）/ Template 2（captive 远端 TP2） | EL_3~EL_5 |
+| 上升/下降时间 | 10%≈90% 差分 ≥300 ps | EL_6 |
+| 眼图 | Template 1（TP2/TP3）/ Template 2（captive 远端 TP2） | EL_3–EL_5 |
 | 波形单调性 | 眼图垂直开口内单调 | EL_7 |
 | 未驱动线电平 | 0 V ±20 mV（45 Ω 端接，关预加重） | EL_9 |
 | Squelch 阈值 | <40 mV 必静默；>150 mV 必接收 | EL_16/17 |
 | 包络检测速度 | 12 bit 内完成锁定 + SYNC 检出 | EL_18 |
 | SYNC 字段 | 32 bit | EL_21 |
-| 包间隔 IPG | 8~192 bit；主机背靠背 88~192 bit（内建 hub 上限放宽） | EL_22/23 |
+| 包间隔 IPG | 8–192 bit；主机背靠背 88–192 bit（内建 hub 上限放宽） | EL_22/23 |
 | EOP | 8 bit NRZ `01111111`；主机 SOF EOP ≥40 bit | EL_25/EL_55 |
-| Chirp（设备） | 幅度 ~800 mV、时长 1~7 ms；KJ≥3 对；终端切换 <500 µs；HS 复位后 3.1~6.0 ms 起chirp | EL_27~EL_31 |
-| Chirp（Hub 下行） | 响应 ≤100 µs；J/K 各 40~60 µs、~400 mV；末次 chirp 后 100~500 µs 出首 SOF | EL_33~EL_35 |
-| 挂起/恢复 | 3 ms 空闲后 3000~3125 µs 内回 FS 端接；恢复后 2 bit 内回 HS；主机 3 ms 内出 SOF | EL_38~EL_41 |
-| Hub 中继器 | SYNC 截断 ≤4 bit；EOP dribble ≤4 bit；时延 ≤36 bit + 4 ns | EL_42~EL_48 |
+| Chirp（设备） | 幅度 ≈800 mV、时长 1–7 ms；KJ≥3 对；终端切换 <500 µs；HS 复位后 3.1–6.0 ms 起chirp | EL_27–EL_31 |
+| Chirp（Hub 下行） | 响应 ≤100 µs；J/K 各 40–60 µs、≈400 mV；末次 chirp 后 100–500 µs 出首 SOF | EL_33–EL_35 |
+| 挂起/恢复 | 3 ms 空闲后 3000–3125 µs 内回 FS 端接；恢复后 2 bit 内回 HS；主机 3 ms 内出 SOF | EL_38–EL_41 |
+| Hub 中继器 | SYNC 截断 ≤4 bit；EOP dribble ≤4 bit；时延 ≤36 bit + 4 ns | EL_42–EL_48 |
 | DCR（直流电阻） | 设备 ≤17 Ω（captive ≤23 Ω）；主机/Hub/DRD 下行 ≤13 Ω；用 72.5 Ω 校准做假断开/假连接测试 | §3.9 |
 
 流程串起来就是：
@@ -14966,7 +14966,7 @@ USBHSET/XHSET 除触发设备测试模式外，还是 **Hub/主机下行口**测
 - **Hub 下行口信号质量**：对被测 Hub 端口执行 `SetPortFeature(PORT_TEST, TEST_FORCE_ENABLE)`（Hub 类请求，规范 §11.24.2.13），上行口发 Test_Packet，在该下行口采集——空载强制使能是 Hub 测试与设备测试的关键差异；
 - **中继器三指标**：上行/下行口同时采集同一 SOF，判 SYNC 截断（≤4 bit）、EOP dribble（≤4 bit）、转发时延（≤36 bit + 4 ns）；
 - **主机 SOF 字段**：直接采主机 SOF，数 SYNC（32 bit）与 EOP（≥40 bit）；
-- **挂起/复位序列**：HSET 对指定端口下挂起/恢复/复位指令，配合示波器验证 EL_38~EL_41 的时序窗。
+- **挂起/复位序列**：HSET 对指定端口下挂起/恢复/复位指令，配合示波器验证 EL_38–EL_41 的时序窗。
 
 ### 四、互操作（PlugFest）自查清单
 
@@ -15027,7 +15027,7 @@ USB4/USB 80Gbps 与 Thunderbolt 的认证已超出"工具+示波器"的桌面自
 | 14 | 枚举序列比对 | 抓包对照标准枚举流程 | 无异常重试/多余复位 |
 | 15 | 断电恢复 | 测试模式/异常态后拔插 | 总能恢复枚举（对齐测试模式"断电才退"特性） |
 
-自查顺序建议：1→3（纯软件，当天出结果）→ 12/13/14（需抓包）→ 4/5/11 → 6~10/15（矩阵与疲劳）。全部绿灯再谈送测，能省下大半实验室返工费。
+自查顺序建议：1→3（纯软件，当天出结果）→ 12/13/14（需抓包）→ 4/5/11 → 6–10/15（矩阵与疲劳）。全部绿灯再谈送测，能省下大半实验室返工费。
 
 
 ---
@@ -15195,7 +15195,7 @@ flowchart TD
 
 | 维度 | USB 直连 | 经典蓝牙 BR/EDR | BLE | 2.4G 私有 dongle |
 |---|---|---|---|---|
-| 带宽 | 最高（GB 级） | ~2-3 Mbps（EDR） | ~0.7-1.4 Mbps 实效 | 厂商自定（通常 1-2 Mbps） |
+| 带宽 | 最高（GB 级） | ≈2-3 Mbps（EDR） | ≈0.7-1.4 Mbps 实效 | 厂商自定（通常 1-2 Mbps） |
 | 延迟 | 最低 | 中 | 较高（连接间隔下限 7.5ms+） | 最低（游戏级 1ms 回报可达） |
 | 功耗 | 无线外设不适用 | 高 | 极低 | 低（持续射频，比 BLE 耗电） |
 | 跨手机/平板 | 否 | 是 | 是 | 否（无 dongle 槽） |
@@ -15240,14 +15240,14 @@ flowchart TD
 
 | 项目 | 内容 |
 |---|---|
-| 无线技术 | UWB（Ultra-Wideband，超宽带），工作频段 3.1~10.6 GHz |
+| 无线技术 | UWB（Ultra-Wideband，超宽带），工作频段 3.1–10.6 GHz |
 | 波形方案 | WiMedia 联盟的 MB-OFDM（Multi-Band OFDM，多带正交频分复用），把频段切成 528 MHz 子带跳变 |
 | 速率档位 | 53.3 / 80 / 110 / 160 / 200 / 320 / 400 / 480 Mbps（自适应），对外宣传口径"480 Mbps @ 3 m，110 Mbps @ 10 m"（标称，与 USB 2.0 对齐） |
 | 规范 | USB-IF《Certified Wireless USB》1.0，2005 年 5 月发布 |
 | 拓扑 | 一个主机簇（cluster）最多 127 个设备，通过 Hub-ish 的 DWA 可扩展 |
 | 安全 | AES-128 链路加密，配对采用"线缆关联"（Cable Association，插一次线换密钥）或"数字关联"（输入 PIN） |
 
-监管差异是先天硬伤：FCC（美国）2002 年开放全频段 3.1~10.6 GHz；欧盟与日本初期只批 3.1~4.8 GHz（配合 DCR 检测规避机制），上段（6~10 GHz，即 Band Group 3+）迟迟不放行——芯片要全球销售就必须多做频段组合，成本与上市时间双双恶化。
+监管差异是先天硬伤：FCC（美国）2002 年开放全频段 3.1–10.6 GHz；欧盟与日本初期只批 3.1–4.8 GHz（配合 DCR 检测规避机制），上段（6–10 GHz，即 Band Group 3+）迟迟不放行——芯片要全球销售就必须多做频段组合，成本与上市时间双双恶化。
 
 #### 1.2 架构要点
 
@@ -15294,7 +15294,7 @@ timeline
 
 #### 1.6 失败原因（按重要性）
 
-1. **频谱与监管先天不足**：FCC 2002 年规则把 UWB 功率压到噪声地板附近（-41.3 dBm/MHz），实际覆盖远达不到宣传的 10 米/110 Mbps；且各洲监管不一致，欧洲、日本早期只允许 3.1~4.8 GHz 下段（DCR 时代），WiMedia 方案要靠"全频段规划"（Band Group 扩展）补救，产品一再推迟。
+1. **频谱与监管先天不足**：FCC 2002 年规则把 UWB 功率压到噪声地板附近（-41.3 dBm/MHz），实际覆盖远达不到宣传的 10 米/110 Mbps；且各洲监管不一致，欧洲、日本早期只允许 3.1–4.8 GHz 下段（DCR 时代），WiMedia 方案要靠"全频段规划"（Band Group 扩展）补救，产品一再推迟。
 2. **标准内战烧掉了时间窗口**：UWB 阵营自身分裂为 WiMedia（MB-OFDM，Intel/TI 阵营）与 UWB Forum（DS-UWB，Freescale/Motorola 阵营），IEEE 802.15.3a 无法统一，2006 年解散。三年黄金期耗在内斗上。
 3. **芯片昂贵、功耗高**：OFDM 射频+基带早期单套 BOM 数十美元，功耗数倍于后来的 BLE 方案，笔记本厂商没有动力为一个"看不见提速"的场景埋单。
 4. **对手太强**：同期 802.11n（Wi-Fi 4）把无线吞吐推到百 Mbps 实效并全面普及，"传文件"场景被 Wi-Fi 吃掉；2010 年 Wi-Fi Direct 发布，直接接管了"设备点对点直连"的定位。
@@ -15335,7 +15335,7 @@ MA-USB 的分层思路：USB 的端点/管道概念被映射为 MA-USB 的"通�
 
 | 指标 | WUSB（2005） | MA-USB（2015） | BLE | 2.4G 私有方案 |
 |---|---|---|---|---|
-| 峰值速率 | 480 Mbps | ~Gbps（依赖 802.11ad） | 1~2 Mbps | 1~2 Mbps（私有帧） |
+| 峰值速率 | 480 Mbps | ~Gbps（依赖 802.11ad） | 1–2 Mbps | 1–2 Mbps（私有帧） |
 | 供电目标 | 外设级（有线替代） | 坞站级 | 纽扣电池数年 | 充电电池数月~数年 |
 | 链路成本（当年口径） | 数十美元级 | 上百美元（模组） | 美元以下 | 美元以下 |
 | 穿透/覆盖 | 差（UWB 被压到噪声级） | 极差（60 GHz 怕墙） | 好（2.4 GHz） | 好（2.4 GHz） |
@@ -15551,7 +15551,7 @@ flowchart TD
 | HID Control Point | 0x2A4C | 写 | 0x00=挂起（SUSPEND）、0x01=退出挂起（EXIT_SUSPEND） |
 | Report | 0x2A4D | 读/写/Notify | 报告本体；同一 UUID 可有多个实例，靠 Report Reference 区分 |
 | Boot Keyboard Input Report | 0x2A22 | 读/Notify | BIOS 兼容的 8 B 键盘报告 |
-| Boot Mouse Input Report | 0x2A33 | 读/Notify | BIOS 兼容的 3~4 B 鼠标报告 |
+| Boot Mouse Input Report | 0x2A33 | 读/Notify | BIOS 兼容的 3–4 B 鼠标报告 |
 
 #### 2.2 Report Reference 描述符（0x2908）：与 USB wValue 同构
 
@@ -15559,7 +15559,7 @@ flowchart TD
 
 | 偏移 | 字段 | 取值 |
 |---|---|---|
-| 0 | Report ID | 1~255（0 表示无 ID） |
+| 0 | Report ID | 1–255（0 表示无 ID） |
 | 1 | Report Type | 0x01 Input / 0x02 Output / 0x03 Feature |
 
 对照 USB 的 `GET_REPORT/SET_REPORT`：`wValue 低字节 = 报告类型（1/2/3），高字节 = 报告 ID`——**同样的二元组**，两边编码同构，主机栈可以共用查找表。
@@ -15568,7 +15568,7 @@ flowchart TD
 
 | 服务 | UUID | 内容 |
 |---|---|---|
-| Battery Service | 0x180F | Battery Level 0x2A19（0~100%，Notify；键鼠电量显示靠它） |
+| Battery Service | 0x180F | Battery Level 0x2A19（0–100%，Notify；键鼠电量显示靠它） |
 | Device Information | 0x180A | **PnP ID 0x2A50**：VID Source(1)+VID(2)+PID(2)+Version(2)；注意 VID Source 0x01 = USB-IF 分配的 VID——BLE 设备沿用 USB 的厂商编号体系 |
 | Scan Parameters | 0x1813 | Scan Interval Window 0x2A10：外设告诉主机"请按此节奏扫描"，为主机省电 |
 
@@ -15769,7 +15769,7 @@ flowchart LR
 | 设备发现 | 枚举（主机主动拉描述符） | 广播（设备主动推名片） |
 | 速率哲学 | 够快，且越来越快 | 够用就好，睡眠优先 |
 
-吞吐参考（工程口径，随芯片/参数浮动）：LE 1M PHY 不开 DLE 时实用吞吐约 0.6~0.7 Mbps；DLE + LE 2M PHY 后可到 1~1.4 Mbps。别拿它传文件——BLE 的强项是"每秒几次、每次几十字节"的传感器节拍。
+吞吐参考（工程口径，随芯片/参数浮动）：LE 1M PHY 不开 DLE 时实用吞吐约 0.6–0.7 Mbps；DLE + LE 2M PHY 后可到 1–1.4 Mbps。别拿它传文件——BLE 的强项是"每秒几次、每次几十字节"的传感器节拍。
 
 ### 三、典型应用
 
@@ -15822,11 +15822,11 @@ Core Specification（当前 5.4/6.0）按卷组织，本子树章节与卷的对
 | 40 = 3 + 37 | 2.4 GHz 信道总数 = 广播 + 数据信道 |
 | 2402 / 2426 / 2480 MHz | 三个广播信道（信道号 37/38/39） |
 | 0x8E89BED6 | 广播包固定 Access Address |
-| 7.5 ms ~ 4 s | 连接间隔范围 |
-| 20 ms ~ 10.24 s | 广播间隔范围（0.625 ms 步进） |
+| 7.5 ms–4 s | 连接间隔范围 |
+| 20 ms–10.24 s | 广播间隔范围（0.625 ms 步进） |
 | 23 / 517 | ATT MTU 默认值 / 上限 |
 | 31 + 31 / 255 | 传统广播数据+扫描响应 / 扩展广播单包载荷上限 |
-| 5~16 | 连接跳频增量（Hop Increment） |
+| 5–16 | 连接跳频增量（Hop Increment） |
 | 150 µs | 广播→SCAN_REQ/CONNECT_IND 的帧间隔（T_IFS） |
 | 15 min（典型） | RPA 地址轮换周期 |
 
@@ -15877,7 +15877,7 @@ f = 2402 + 2k MHz，k = 0..39
 | 广播（Advertising） | **37** | 2402 MHz | 频段最低端 |
 | 广播 | **38** | 2426 MHz | Wi-Fi 信道 1(2412) 与 6(2437) 之间的空隙 |
 | 广播 | **39** | 2480 MHz | 频段最高端，高于 Wi-Fi 11(2462) |
-| 数据（Data） | 0~36 | 2404~2476 MHz | 跳频使用，由信道图控制 |
+| 数据（Data） | 0–36 | 2404–2476 MHz | 跳频使用，由信道图控制 |
 
 三个广播信道刻意安排在频段两端与中间空隙，**避开 Wi-Fi 最常用的 1/6/11 热点信道中心频点**，降低广播被吞的概率——但只是"降低"，2.4 GHz ISM 从不承诺无干扰（与 USB 的电气隔离不同，见 [../../10-树干-USB核心/03-物理层与电气特性](03-physical-signaling.md) 的确定性对比）。
 
@@ -15893,7 +15893,7 @@ f = 2402 + 2k MHz，k = 0..39
 | LE Coded S=2 | 5.0 | 500 kbps | -75 dBm | 中距，2 倍编码扩展 |
 | LE Coded S=8 | 5.0 | 125 kbps | -80 dBm | 远距（视距数百米级），前向纠错 FEC + 脉冲扩展 |
 
-发射功率：规范允许 -20 ~ +20 dBm（0.01~100 mW），5.2 起 LE 功率控制（LE Power Control）允许对端请求升降功率。典型芯片 0~+8 dBm，空旷视距 10~100 m 量级；Coded PHY 产品可宣传 1 km+（具体取决于天线与噪声环境，见 Core Spec Vol 6 Part A）。
+发射功率：规范允许 -20–+20 dBm（0.01–100 mW），5.2 起 LE 功率控制（LE Power Control）允许对端请求升降功率。典型芯片 0–+8 dBm，空旷视距 10–100 m 量级；Coded PHY 产品可宣传 1 km+（具体取决于天线与噪声环境，见 Core Spec Vol 6 Part A）。
 
 ### 三、链路层状态机
 
@@ -15932,7 +15932,7 @@ stateDiagram-v2
 | Preamble | 1 B（LE 1M）/ 2 B（LE 2M） | 01010101 或 10101010（2M 时 0x5555/0xAAAA），按 Access Address 首位取反对齐，用于接收端时钟同步 |
 | Access Address | 4 B | 包的身份；广播固定 `0x8E89BED6`；每个连接一个随机生成值 |
 | Header | 2 B | 广播头/数据头两种格式，见下 |
-| Payload | 0~255 B | 广播 ≤31+6（含 AdvA）；连接态 DLE 后 ≤251 B |
+| Payload | 0–255 B | 广播 ≤31+6（含 AdvA）；连接态 DLE 后 ≤251 B |
 | MIC | 0 或 4 B | 加密时的消息完整性校验码（Message Integrity Check，CCM 产生） |
 | CRC24 | 3 B | 多项式 x^24+x^10+x^9+x^6+x^4+x^3+x+1（0x00065B）；广播包初值 0x555555，连接包初值由 CONNECT_IND 下发 |
 
@@ -15957,7 +15957,7 @@ stateDiagram-v2
 | 4 | MD | More Data：我还有数据，别睡 |
 | 5 | CP | 时钟精度字段存在（5.2+） |
 | 6-7 | RFU | 保留 |
-| 8-15 | Length | 载荷字节数（0~251，DLE 后；0 表示空包仅作应答） |
+| 8-15 | Length | 载荷字节数（0–251，DLE 后；0 表示空包仅作应答） |
 
 LE Coded PHY 的帧在此基础上前移：Preamble+AA 经 S=2/S=8 编码扩展，头部携带 2-bit CI（Coding Indicator）声明载荷所用编码，载荷+CRC+MIC 进入 FEC 块——细节见 Core Spec Vol 6 Part B 3.x。
 
@@ -15967,16 +15967,16 @@ LE Coded PHY 的帧在此基础上前移：Preamble+AA 经 S=2/S=8 编码扩展�
 
 | 参数 | 范围/单位 | 说明 |
 |---|---|---|
-| 连接间隔 ConnInterval | 7.5 ms ~ 4 s（1.25 ms 单位） | 两次连接事件的周期 |
-| 从机延迟 ConnLatency | 0~499 个事件 | 允许外设连续跳过 N 个事件 |
-| 监督超时 SupervisionTimeout | 100 ms ~ 32 s（10 ms 单位） | 超时未收到有效包则断链；必须 > 2×(1+Latency)×Interval |
+| 连接间隔 ConnInterval | 7.5 ms–4 s（1.25 ms 单位） | 两次连接事件的周期 |
+| 从机延迟 ConnLatency | 0–499 个事件 | 允许外设连续跳过 N 个事件 |
+| 监督超时 SupervisionTimeout | 100 ms–32 s（10 ms 单位） | 超时未收到有效包则断链；必须 > 2×(1+Latency)×Interval |
 
 #### 5.1 跳频机制
 
 | 要素 | 内容 |
 |---|---|
 | Channel Map | 5 字节位图（40 bit 中数据信道 37 bit 有效），把被 Wi-Fi 干扰的信道标 0 剔除（AFH 思想） |
-| Hop Increment | 5 bit，取值 5~16，连接建立时由 Central 指定 |
+| Hop Increment | 5 bit，取值 5–16，连接建立时由 Central 指定 |
 | CSA #1 | 信道选择算法 1：先在未剔除信道里算，再映射回物理信道号 |
 | CSA #2 | 4.2 引入，用信道图生成伪随机重映射表，抗窄带干扰更均匀；广播头 ChSel 位声明 |
 
@@ -16003,7 +16003,7 @@ flowchart LR
 | 0x08/0x09 | LL_FEATURE_REQ / RSP | 特性交换 |
 | 0x0F/0x10 | LL_CONNECTION_PARAM_REQ / RSP | 4.1+ 双方协商连接参数（Peripheral 也能发起） |
 | 0x14/0x15 | LL_LENGTH_REQ / RSP | **DLE**：把空口载荷从 27 B 扩到 251 B |
-| 0x16~0x18 | LL_PHY_REQ / RSP / UPDATE_IND | PHY 切换（2M/Coded） |
+| 0x16–0x18 | LL_PHY_REQ / RSP / UPDATE_IND | PHY 切换（2M/Coded） |
 
 ### 七、加密与白化
 
@@ -16034,23 +16034,23 @@ PDU Type（4 bit）定义于广播头（见 [02-链路层与物理层](61-ble-co
 
 ### 二、广播间隔与功耗权衡
 
-- 间隔 = N × 0.625 ms，N ∈ [0x20, 0x4000] → **20 ms ~ 10.24 s**；规范还要求每次广播事件叠加 0~10 ms 随机延迟（防碰撞）。
+- 间隔 = N × 0.625 ms，N ∈ [0x20, 0x4000] → **20 ms–10.24 s**；规范还要求每次广播事件叠加 0–10 ms 随机延迟（防碰撞）。
 - ADV_IND（可连接）最小 20 ms；不可连接广播 5.x 起也允许到 20 ms（4.x 曾限制 100 ms）。
 
 | 广播间隔 | 被发现速度 | 平均电流（数量级示意） |
 |---|---|---|
 | 20 ms | 毫秒级扫到 | 数十~数百 µA |
-| 100 ms | ~0.1 s | 十 µA 级 |
+| 100 ms | ≈0.1 s | 十 µA 级 |
 | 1 s | 秒级 | 个位数 µA |
 | 10 s | 十秒级 | 亚 µA |
 
-经验法则：待配对期用 20~100 ms，配对成功后停广播；长期 beacon 视场景 1 s+。这就是 BLE 能跑纽扣电池而 USB 外设可以"永远在线"的代价差异。
+经验法则：待配对期用 20–100 ms，配对成功后停广播；长期 beacon 视场景 1 s+。这就是 BLE 能跑纽扣电池而 USB 外设可以"永远在线"的代价差异。
 
 ### 三、扫描
 
 | 参数 | 含义 | 范围 |
 |---|---|---|
-| Scan Interval | 相邻扫描窗口起点间隔 | 2.5 ms ~ 10.24 s |
+| Scan Interval | 相邻扫描窗口起点间隔 | 2.5 ms–10.24 s |
 | Scan Window | 每次连续射频收听时长 | ≤ Scan Interval |
 | 占空比 | Window/Interval | 100%（连续扫描）到个位数 % |
 
@@ -16063,7 +16063,7 @@ sequenceDiagram
     Note over P,C: 主动扫描（Active）
     P->>C: ADV_IND (ch38)
     C->>P: SCAN_REQ (ScanA+AdvA)
-    P->>C: SCAN_RSP（补 0~31 字节，如完整设备名）
+    P->>C: SCAN_RSP（补 0–31 字节，如完整设备名）
 ```
 
 - **被动扫描**只收 ADV_IND，看不到 SCAN_RSP 内容；**主动扫描**多一次问答，把名片凑成两页。
@@ -16154,7 +16154,7 @@ sequenceDiagram
 | Latency | 2 B | 从机延迟 |
 | Timeout | 2 B | 监督超时（10 ms 单位） |
 | ChM | 5 B | 初始信道图 |
-| Hop(5b) + SCA(3b) | 1 B | 跳频增量 5~16；Central 睡眠时钟精度 |
+| Hop(5b) + SCA(3b) | 1 B | 跳频增量 5–16；Central 睡眠时钟精度 |
 
 ### 七、连接参数协商
 
@@ -16162,11 +16162,11 @@ sequenceDiagram
 - 外设主动要：4.1+ 走 `LL_CONNECTION_PARAM_REQ/RSP`（链路层协商）；或 L2CAP 信令信道 0x0005 的 CONNECTION_PARAM_UPDATE（只能 Peripheral→Central）。
 - 合法性约束：`SupervisionTimeout > 2 × (1 + Latency) × Interval`（同时各自满足规范范围），否则链路可能被误判断开。
 
-**功耗计算示例**：Interval = 1 s，Latency = 4 → 外设最多每 `1 s × (4+1) = 5 s` 醒一次；若每次唤醒射频活动 3 mA × 3 ms，平均电流 ≈ 3 mA × 3 ms / 5 s = **1.8 µA**（未计广播），CR2032（~220 mAh）理论上可用十年级——参数每放宽 10 倍间隔，平均电流近似降 10 倍。
+**功耗计算示例**：Interval = 1 s，Latency = 4 → 外设最多每 `1 s × (4+1) = 5 s` 醒一次；若每次唤醒射频活动 3 mA × 3 ms，平均电流 ≈ 3 mA × 3 ms / 5 s = **1.8 µA**（未计广播），CR2032（≈220 mAh）理论上可用十年级——参数每放宽 10 倍间隔，平均电流近似降 10 倍。
 
 ### 八、多连接拓扑
 
-Central 可同时维持多连接（Nordic SoC 常见 8~20 条），调度器把各连接事件在时间轴上**交错**排布；连接间隔小、连接数多时事件拥挤，吞吐与实时性互相挤压——这也是 2.4G 私有 dongle 在游戏键鼠场景仍占优的原因之一（一条独占链路，回报率可做到 1 kHz/8 kHz）。
+Central 可同时维持多连接（Nordic SoC 常见 8–20 条），调度器把各连接事件在时间轴上**交错**排布；连接间隔小、连接数多时事件拥挤，吞吐与实时性互相挤压——这也是 2.4G 私有 dongle 在游戏键鼠场景仍占优的原因之一（一条独占链路，回报率可做到 1 kHz/8 kHz）。
 
 ### 九、广播配置伪代码（nRF / ESP32 风格）
 
@@ -16206,7 +16206,7 @@ on_connection(ble_conn_params_set(INTERVAL_45MS, LATENCY_2, TIMEOUT_4S));
 
 | 元素 | 大小 | 说明 |
 |---|---|---|
-| Handle | 2 B（0x0001~0xFFFF） | 表内索引，服务器内唯一、递增排列 |
+| Handle | 2 B（0x0001–0xFFFF） | 表内索引，服务器内唯一、递增排列 |
 | Type | UUID 16 bit 或 128 bit | 属性类型；16-bit UUID 由 SIG 分配，128-bit 厂商自定义 |
 | Value | ≤ MTU-1 | 任意字节 |
 | Permissions | — | 访问权限：可读/可写/加密后可读/认证后可读等（与本表元数据无关，不占用空口字节） |
@@ -16311,11 +16311,11 @@ CCCD（Client Characteristic Configuration Descriptor，UUID **0x2902**）：2 �
 | 0x1800 | GAP 服务 | Device Name 0x2A00、Appearance 0x2A01、PPCP 0x2A04 |
 | 0x1801 | GATT 服务 | **Service Changed 0x2A05**、Database Hash 0x2B2A（5.1） |
 | 0x180A | Device Information | Manufacturer 0x2A29、Model 0x2A24、Firmware Rev 0x2A26、**PnP ID 0x2A50** |
-| 0x180F | Battery Service | Battery Level 0x2A19（0~100%，Notify） |
+| 0x180F | Battery Service | Battery Level 0x2A19（0–100%，Notify） |
 | 0x1812 | HID 服务 | HOGP 核心，见 [07-HOGP-HIDoverGATT](60-usb-wireless-intersection.md) |
 | 0x1813 | Scan Parameters | Scan Interval Window 0x2A10（客户端建议扫描节奏） |
 
-> **全量编号**：本节为速查（高频 6 服务）；完整标准 UUID 表（声明 0x28xx / 服务 0x18xx / 特征 0x2Axx~0x2Bxx / 描述符 0x29xx，SIG 官方 Assigned Numbers 数据机生成 615 项）见 [16-标准UUID全表](63-ble-uuid.md)。字段结构与语义以缓存规范 GATT_Specification_Supplement.pdf（2026-02-05 版）为准——注意现行 GSS 正文已不含 UUID 编号，编号以 Assigned Numbers 为单一事实源。
+> **全量编号**：本节为速查（高频 6 服务）；完整标准 UUID 表（声明 0x28xx / 服务 0x18xx / 特征 0x2Axx–0x2Bxx / 描述符 0x29xx，SIG 官方 Assigned Numbers 数据机生成 615 项）见 [16-标准UUID全表](63-ble-uuid.md)。字段结构与语义以缓存规范 GATT_Specification_Supplement.pdf（2026-02-05 版）为准——注意现行 GSS 正文已不含 UUID 编号，编号以 Assigned Numbers 为单一事实源。
 
 ### 五、服务发现完整流程（抓包级）
 
@@ -16450,7 +16450,7 @@ GAP 用**过滤接受表（Filter Accept List，旧称白名单 White List）**�
 | 外设主动更新 | L2CAP 信令 `CONNECTION_PARAM_UPDATE`（仅 Peripheral→Central）或链路层 LLCP `LL_CONNECTION_PARAM_REQ/RSP`（双方协商） |
 | 合法性约束 | `SupervisionTimeout > 2 × (1 + Latency) × Interval`，且 Interval ∈ [7.5 ms, 4 s]、Timeout ∈ [100 ms, 32 s] |
 
-手机（Central）常在连接初期用激进参数（7.5~30 ms）快速交换数据，随后按省电需求放宽——主机侧策略不同，同一外设的续航可差数倍。
+手机（Central）常在连接初期用激进参数（7.5–30 ms）快速交换数据，随后按省电需求放宽——主机侧策略不同，同一外设的续航可差数倍。
 
 ### 四、设备名称与外观
 
@@ -16523,7 +16523,7 @@ flowchart LR
 | 1 | 1 | IO Capability | 见 1.2 表 |
 | 2 | 1 | OOB data flag | 0x00 无 / 0x01 有（NFC 等，4.x；5.x 扩展） |
 | 3 | 1 | AuthReq | 见下 |
-| 4 | 1 | MaxEncKeySize | 7~16 字节 |
+| 4 | 1 | MaxEncKeySize | 7–16 字节 |
 | 5 | 1 | Initiator Key Distribution | 位图（加密后发起方想收的密钥） |
 | 6 | 1 | Responder Key Distribution | 位图（加密后响应方想收的密钥） |
 
@@ -16658,7 +16658,7 @@ GATT 属性权限据此拦人：权限不足时 ATT 回 `Insufficient Authentica
 | 峰值速率 | 1 / 2 / 3 Mbps（EDR） | 1 / 2 Mbps；Coded 125k/500k；实用吞吐更低 |
 | 拓扑 | Piconet：1 主 7 活跃从机，可组 Scatternet | 星型多连接（Central 带多个 Peripheral），数量由芯片调度器定 |
 | 连接建立 | inquiry 扫描（典型 10.24 s）+ page 呼叫，秒级~十秒级 | 广播 + CONNECT_IND，毫秒级 |
-| 时间模型 | 持续收发的时隙轮询 | 连接事件 + 深睡（Interval 7.5 ms~4 s + Latency） |
+| 时间模型 | 持续收发的时隙轮询 | 连接事件 + 深睡（Interval 7.5 ms–4 s + Latency） |
 | 功耗 | mW 级持续，不适合纽扣电池 | µA 级平均，纽扣电池数年 |
 | 配对/安全 | PIN（ legacy）→ SSP（Secure Simple Pairing，ECDH P-256） | SMP：Legacy Pairing → LE Secure Connections（同为 ECDH P-256） |
 | 数据模型 | RFCOMM 串口流 / L2CAP 信道 / SDP 服务发现 | ATT 属性表 + GATT 服务/特征 |
@@ -16747,7 +16747,7 @@ BLE 的安全模型是向经典蓝牙 SSP"抄作业"后按低功耗重写的，�
 | 编码 | 所属 | 典型码率 | 评语 |
 |---|---|---|---|
 | SBC | A2DP 强制 | 328 kbps（高音质档） | 兼容性之王，效率一般 |
-| AAC/aptX/LDAC | A2DP 可选扩展 | 256~990 kbps | 厂商授权与专利生态 |
+| AAC/aptX/LDAC | A2DP 可选扩展 | 256–990 kbps | 厂商授权与专利生态 |
 | LC3 | LE Audio 强制 | 160 kbps 起（48 kHz） | 同音质更省电；广播音频唯一标准 |
 
 经典蓝牙 HID 逐渐退出 BLE HOGP 的原因小结：连接建立慢（秒级 vs 毫秒级）、功耗高一个数量级、需要 page/inquiry 全套流程、双模芯片中 BR/EDR 射频成本高——对"纽扣电池遥控器、便携键盘"这类新设计已无理由再选经典 HID。
@@ -16760,7 +16760,7 @@ BLE 的安全模型是向经典蓝牙 SSP"抄作业"后按低功耗重写的，�
 |---|---|
 | 与手机/电脑低功耗交换小数据、传感器、穿戴 | BLE |
 | 键鼠等 HID，要跨平台连手机 | BLE（HOGP） |
-| 键鼠等 HID，只要连 PC 且要 1k~8k Hz 回报率 | 2.4G 私有 dongle（见 [../00-无线概览与USB交汇](60-usb-wireless-intersection.md)） |
+| 键鼠等 HID，只要连 PC 且要 1k–8k Hz 回报率 | 2.4G 私有 dongle（见 [../00-无线概览与USB交汇](60-usb-wireless-intersection.md)） |
 | 立体声音乐、通话，需最大兼容性 | 经典蓝牙（A2DP+HFP），可加 LE Audio 双栈 |
 | 虚拟串口连老仪器/产测工具 | 经典 SPP（BLE 没有标准等价物） |
 | 一对多广播音频（公共空间） | LE Audio Auracast（经典蓝牙无此能力） |
@@ -16880,9 +16880,9 @@ flowchart TB
 | 参数 | 典型取值 | 含义 |
 |---|---|---|
 | SDU_Interval | 7,500 / 10,000 μs | 上层交付一帧语音数据的周期（与 LC3 帧长对齐） |
-| Max_SDU | 26~120+ 字节 | 单个 SDU 上限（由码率×帧长决定） |
-| RTN（Retransmission Number） | 1~5 | 每个 CIS 事件内的重传次数 |
-| Max_Transport_Latency | 10~100 ms | 控制器侧允许的最大传输延迟 |
+| Max_SDU | 26–120+ 字节 | 单个 SDU 上限（由码率×帧长决定） |
+| RTN（Retransmission Number） | 1–5 | 每个 CIS 事件内的重传次数 |
+| Max_Transport_Latency | 10–100 ms | 控制器侧允许的最大传输延迟 |
 | Presentation_Delay | 数十 ms 起 | 接收端"收齐到播出"的缓冲延迟（约束见 BAP） |
 | CIG_Sync_Delay / CIS_Sync_Delay | 控制器计算 | 同步参考点，保证多声道同时对齐播放 |
 
@@ -16988,7 +16988,7 @@ LC3 是 SIG 为 LE Audio 指定的编码器（规范《Low Complexity Communicat
 |---|---|
 | 帧时长 | 7.5 ms 或 10 ms（二选一，逐流配置） |
 | 采样率 | 8 / 16 / 24 / 32 / 44.1 / 48 kHz |
-| 码率 | 16~320 kbps，逐帧可变（帧长按字节整数配置） |
+| 码率 | 16–320 kbps，逐帧可变（帧长按字节整数配置） |
 | 声道 | 单声道流；立体声 = 两条流/两个 ASE（保证声道同步与独立重传） |
 | 算法骨架 | DC 去除 + LTPF 长时后滤波 + MDCT 变换 + 谱系数量化 + 算术编码；帧间无依赖，丢一帧不扩散 |
 
@@ -17002,7 +17002,7 @@ LC3 是 SIG 为 LE Audio 指定的编码器（规范《Low Complexity Communicat
 | 帧时长 | 固定 7.5/10 ms 两档 | 随参数变化（子带/块配置），约数 ms 量级 |
 | 算法 | MDCT + 算术编码 | 子带编码（4/8 子带）+ 位分配 + 块缩放 |
 | 同码率质量 | 显著优于 SBC；SIG 宣称同质量下码率约为 SBC 一半 | 基线 |
-| 码率范围 | 16~320 kbps 连续可调 | A2DP 高质量档典型上限 ~328 kbps（44.1 kHz Joint Stereo） |
+| 码率范围 | 16–320 kbps 连续可调 | A2DP 高质量档典型上限 ≈328 kbps（44.1 kHz Joint Stereo） |
 | 承载 | LE ISO（CIS/BIS） | BR/EDR ACL（L2CAP，见 A2DP 篇） |
 | 系统延迟 | 算法延迟约一帧量级，且端到端延迟由 QoS 参数显式控制 | 算法延迟低但系统延迟由 A2DP 缓冲策略支配，不可显式协商 |
 
@@ -17158,9 +17158,9 @@ flowchart TB
 | 0 | 1 bit | IVI | IV Index 最低位，接收端据此匹配当前/上一 IV Index |
 | 0 | 7 bit | NID | 由 NetKey 派生（k2 算法）的网络标识，节点据此判断"是否认识这个网络" |
 | 1 | 1 bit + 7 bit | CTL + TTL | CTL=1 为控制消息（走 DeviceKey、可免应用层加密）；TTL 每次转发减 1 |
-| 2~4 | 3 字节 | SEQ | 序列号，防重放（同一 SRC 不允许重复） |
-| 5~6 | 2 字节 | SRC | 源单播地址 |
-| 7~8 | 2 字节 | DST | 目的地址（单播/组播/虚拟，见下表） |
+| 2–4 | 3 字节 | SEQ | 序列号，防重放（同一 SRC 不允许重复） |
+| 5–6 | 2 字节 | SRC | 源单播地址 |
+| 7–8 | 2 字节 | DST | 目的地址（单播/组播/虚拟，见下表） |
 | 9~ | 变长 | 传输 PDU + NetMIC | 下层运输 PDU + 网络层 MIC（CTL=0 为 4 字节，CTL=1 为 8 字节） |
 
 整个 Network PDU 上限 **29 字节**——所以应用有效载荷极小，长内容必须靠分段。
@@ -17170,9 +17170,9 @@ flowchart TB
 | 地址范围 | 类型 |
 |---|---|
 | 0x0000 | 未分配（Unassigned） |
-| 0x0001~0x7FFF | 单播（Unicast，每个 Element 一个） |
-| 0x8000~0xBFFF | 虚拟（Virtual，16 字节 Label UUID 的哈希标签） |
-| 0xC000~0xFFFF | 组播（Group，如 0xFFFF 全节点、0xC000 起 SIG 预留组） |
+| 0x0001–0x7FFF | 单播（Unicast，每个 Element 一个） |
+| 0x8000–0xBFFF | 虚拟（Virtual，16 字节 Label UUID 的哈希标签） |
+| 0xC000–0xFFFF | 组播（Group，如 0xFFFF 全节点、0xC000 起 SIG 预留组） |
 
 #### 3.2 Lower Transport：分段重组（SAR）
 
@@ -17356,7 +17356,7 @@ PDU 头：PDU ID（1）+ Transaction ID（2）+ Parameter Length（2）+ 参数�
 
 ### 三、RFCOMM：串口仿真
 
-RFCOMM 基于 ETSI TS 07.10（GSM 串口复用标准）裁剪，跑在 L2CAP PSM **0x0003** 上，向上提供多达 60 条虚拟串口（Server Channel 0~30，两个方向）。
+RFCOMM 基于 ETSI TS 07.10（GSM 串口复用标准）裁剪，跑在 L2CAP PSM **0x0003** 上，向上提供多达 60 条虚拟串口（Server Channel 0–30，两个方向）。
 
 #### 3.1 帧结构与 DLCI
 
@@ -17364,7 +17364,7 @@ RFCOMM 基于 ETSI TS 07.10（GSM 串口复用标准）裁剪，跑在 L2CAP PSM
 |---|---|
 | Address | EA(1) + CR(1) + **DLCI（6 bit）**；DLCI = 2 × ServerChannel + 方向位，标识一条数据链路连接（DLC, Data Link Connection） |
 | Control | UIH（0xEF，带校验不重传，数据帧主流）、SABM（建链请求 0x2F/0x3F）、UA（应答 0x63/0x73）、DISC |
-| Length | 1~2 字节，EA 位指示是否续字节 |
+| Length | 1–2 字节，EA 位指示是否续字节 |
 | Data | 有效载荷（受 MFS 限制） |
 | Credits | 信用流控（Credit-based Flow Control，RFCOMM 特有扩展）：每个 UIH 帧头带 1 字节信用数，收发互赠 |
 | FCS | 帧校验（UIH 仅覆盖 Address+Control） |
@@ -17427,10 +17427,10 @@ flowchart LR
 
 | 编码 | 地位 | 说明 |
 |---|---|---|
-| SBC | **必选** | 子带编码，44.1 kHz Joint Stereo 高质量档 ~328 kbps；bitpool 越大质量越高 |
+| SBC | **必选** | 子带编码，44.1 kHz Joint Stereo 高质量档 ≈328 kbps；bitpool 越大质量越高 |
 | MPEG-1,2 Audio / MPEG-2,4 AAC | SIG 可选 | AAC 常见于苹果生态 |
 | aptX / aptX HD / aptX Adaptive | 厂商扩展（高通，Vendor Specific + Company ID） | 低延迟与自适应码率（公开资料：Adaptive 数十至数百 kbps 动态） |
-| LDAC | 厂商扩展（索尼） | 三档 ~330/660/990 kbps，Hi-Res 认证路线 |
+| LDAC | 厂商扩展（索尼） | 三档 ≈330/660/990 kbps，Hi-Res 认证路线 |
 | LHDC | 厂商扩展（SAVITECH 等联盟） | 高码率低延迟路线 |
 
 协商规则：Source 汇总两边 GET_CAPABILITIES 的交集，选一个双方都支持的编码写进 SET_CONFIGURATION；厂商编码走 Vendor Specific A2DP Codec（媒体载荷格式由厂商定义）。音频流媒体包带简单 RTP 式头部（版本/序号/时间戳）。
@@ -17448,14 +17448,14 @@ AVRCP（Audio/Video Remote Control Profile）跑在 AVCTP（PSM **0x0017**）上
 | 1.4 | **浏览信道（Browsing，独立 L2CAP，PSM 0x001B）**、多播放器选择、**绝对音量（Absolute Volume）** |
 | 1.5/1.6 | 多播放器/浏览目录细节完善（UID Counter、Cover Art 引用等），1.6 为当前主流实现版本 |
 
-- **绝对音量**：手机侧 CT 发 `SetAbsoluteVolume`（0~127），耳机侧 TG 用 `VOLUME_CHANGED` 通知回推——解决"耳机旋钮与手机音量条各自为政"的经典痛点。
+- **绝对音量**：手机侧 CT 发 `SetAbsoluteVolume`（0–127），耳机侧 TG 用 `VOLUME_CHANGED` 通知回推——解决"耳机旋钮与手机音量条各自为政"的经典痛点。
 - **与 A2DP 协作**：暂停/播放经 AVRCP 翻译成 A2DP 的 SUSPEND/START；播放进度靠 AVRCP 通知驱动。二者角色配对：A2DP Source ↔ AVRCP Controller（CT），A2DP Sink ↔ AVRCP Target（TG）。
 
 ### 七、HFP：免提
 
->  规范原文已缓存（evolve #14）：[HFP-1.10.pdf](https://github.com/tangjianfang/USBTree/blob/main/80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4~5 章）。
+>  规范原文已缓存（evolve #14）：[HFP-1.10.pdf](https://github.com/tangjianfang/USBTree/blob/main/80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4–5 章）。
 
->  规范原文已缓存（evolve #14）：[HFP-1.10.pdf](https://github.com/tangjianfang/USBTree/blob/main/80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4~5 章）。
+>  规范原文已缓存（evolve #14）：[HFP-1.10.pdf](https://github.com/tangjianfang/USBTree/blob/main/80-参考资料/bluetooth/HFP-1.10.pdf)（现行最新版；AT 命令全表/eSCO 参数见原文第 4–5 章）。
 
 **常用 AT 命令速查**（evolve #23 自 HFP-1.10 原文提取，数值/行为均可溯源）：
 
@@ -17465,17 +17465,17 @@ AVRCP（Audio/Video Remote Control Profile）跑在 AVCTP（PSM **0x0017**）上
 | AT+BAC=<codec...> | HF→AG | 声明可用编解码（mSBC 等），触发 Codec Negotiation |
 | AT+CIND=? / AT+CIND? | HF→AG | 查询指示器定义/当前状态（call、callsetup、service…） |
 | AT+CMER | HF→AG | 订阅指示器变化上报 |
-| AT+CHLD=? / AT+CHLD=<n> | HF→AG | 三方呼叫能力查询与保持/挂断操作（n=0~4） |
+| AT+CHLD=? / AT+CHLD=<n> | HF→AG | 三方呼叫能力查询与保持/挂断操作（n=0–4） |
 | AT+BIEV=<ind>,<val> | HF→AG | HF Indicator 状态上报（电量 2、语音识别文本 4 等） |
 | AT+BVRA=<0/1> | 双向 | 语音识别开关（AG 侧唤起语音助手） |
 | AT+NREC=<0/1> | HF→AG | 回声消除/降噪开关 |
 | AT+CCLK? / AT+CNUM | HF→AG | 取网络时间 / 本机号码 |
-**eSCO 语音参数速查**（evolve #56 自 HFP-1.10 Tables 6.11~6.14 提取）：
+**eSCO 语音参数速查**（evolve #56 自 HFP-1.10 Tables 6.11–6.14 提取）：
 
 | 场景 | 分组 | 包类型 | Voice_Setting | Max_Latency | Retransmission_Effort |
 |---|---|---|---|---|---|
 | SCO/CVSD 基础 | — | HV1 | CVSD | 4 ms | 0x00/0xFF |
-| eSCO CVSD | S1~S4 | EV3 / 2-EV3 | CVSD | 7 / 7 / 10 / 12 ms | 0x01 / 0x01 / 0x01 / 0x02 |
+| eSCO CVSD | S1–S4 | EV3 / 2-EV3 | CVSD | 7 / 7 / 10 / 12 ms | 0x01 / 0x01 / 0x01 / 0x02 |
 | **mSBC 宽带语音（T1/T2 必选）** | T1 | EV3 | Transparent Data | 不重传语义 | — |
 | | T2 | 2-EV3 | Transparent Data | — | — |
 
@@ -17562,15 +17562,15 @@ PAN（Personal Area Networking Profile）基于 BNEP（Bluetooth Network Encapsu
 
 > Source: [50-枝干-无线关联/BLE-低功耗蓝牙/12-LLCP控制过程全表.md](https://github.com/tangjianfang/USBTree/blob/main/50-枝干-无线关联/BLE-低功耗蓝牙/12-LLCP控制过程全表.md)
 
->  规范依据: Bluetooth Core 6.0（2024-08-27）Vol 6 Part B §2.4.2（PDU 定义）、§4.6（FeatureSet）、§5.1~5.5（控制过程/超时/冲突），本地缓存见 [../../80-参考资料/README.md](92-spec-references.md)
+>  规范依据: Bluetooth Core 6.0（2024-08-27）Vol 6 Part B §2.4.2（PDU 定义）、§4.6（FeatureSet）、§5.1–5.5（控制过程/超时/冲突），本地缓存见 [../../80-参考资料/README.md](92-spec-references.md)
 
 ---
 
 LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据信道 PDU，载荷为 1 字节 Opcode + 定长 CtrData。它管理链路本身的一切——参数、信道图、加密、PHY、DLE、CIS、功控、测距。本文是 [02-链路层与物理层](61-ble-core.md) 第六节 LLCP 简表的"附录化"全量版。
 
-### 一、LL Control PDU 全表（Opcode 0x00~0x4A）
+### 一、LL Control PDU 全表（Opcode 0x00–0x4A）
 
-下表 0x00~0x3C 逐条来自 Core 6.0 Vol 6 Part B Table 2.22；0x3D~0x4A 是 Core 6.0 之后新增、取自 Core 7.0 同表（位级 CtrData 布局见规范 §2.4.2 各小节，本文只给"方向+用途一句话"）。方向列：C=仅 Central 发起，P=仅 Peripheral 发起，双=任一方发起。
+下表 0x00–0x3C 逐条来自 Core 6.0 Vol 6 Part B Table 2.22；0x3D–0x4A 是 Core 6.0 之后新增、取自 Core 7.0 同表（位级 CtrData 布局见规范 §2.4.2 各小节，本文只给"方向+用途一句话"）。方向列：C=仅 Central 发起，P=仅 Peripheral 发起，双=任一方发起。
 
 | Opcode | 名称 | 方向 | 用途一句话 |
 |---|---|---|---|
@@ -17606,7 +17606,7 @@ LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据�
 | 0x1D | LL_CLOCK_ACCURACY_REQ | 双 | 查询对端睡眠时钟精度 SCA（对应 HCI LE Request Peer SCA） |
 | 0x1E | LL_CLOCK_ACCURACY_RSP | 双 | 回报本端 SCA，可据此收紧/放宽锚点窗口 |
 | 0x1F | LL_CIS_REQ |
->  对抗抽查（evolve #44）：CIS 组 0x1F/0x20/0x21/0x22 与 6.0 新增 0x23~0x26（POWER_CONTROL/SUBRATE）经 Core 6.0 提取文本证实。
+>  对抗抽查（evolve #44）：CIS 组 0x1F/0x20/0x21/0x22 与 6.0 新增 0x23–0x26（POWER_CONTROL/SUBRATE）经 Core 6.0 提取文本证实。
  C→P | 建立 CIS：CIG/CIS 编号、ISO 间隔、BN/FT/NSE、PHY、时间窗 |
 | 0x20 | LL_CIS_RSP | P→C | 接受（回传收紧后的时间窗）或随后用 0x11 拒绝 |
 | 0x21 | LL_CIS_IND | C→P | 最终裁定 CIS 锚点时刻 + CIG/CIS_Sync_Delay，收到即建流 |
@@ -17651,7 +17651,7 @@ LL Control PDU（LLCP）是 BLE 连接的"带外管理帧"：LLID=11 的数据�
 | 0x48 | LL_CIS_PERIPHERAL_UPDATE_REQ | 见规范 | Core 7.0 表中定义（6.0 无） |
 | 0x49 | LL_CIS_UPDATE_REQ | 见规范 | Core 7.0 表中定义（6.0 无） |
 | 0x4A | LL_CIS_UPDATE_RSP | 见规范 | Core 7.0 表中定义（6.0 无） |
-| 0xF0~0xFB | 保留 | — | 留给规范开发（specification development purposes） |
+| 0xF0–0xFB | 保留 | — | 留给规范开发（specification development purposes） |
 | 其余 | 保留 | — | 收到不支持的 Opcode 必须回 LL_UNKNOWN_RSP |
 
 > 注：Vol 6 Part B 对大表格的 PDF 排版偶有错位，上表 Opcode↔名称映射已逐段核对；个别 CtrData 字节级布局未在本文展开，位级见 Core 6.0 Vol 6 Part B §2.4.2。
@@ -17680,7 +17680,7 @@ flowchart LR
 
 #### 3.1 连接参数更新（Connection Update / 参数请求协商）
 
-新规范（4.1+）优先走"协商"：任一方发 LL_CONNECTION_PARAM_REQ（给出 Interval_Min/Max 窗口、Latency、Timeout、偏好周期与 6 个锚点偏移 Offset0~5），对端 LL_CONNECTION_PARAM_RSP 收窄窗口；最终仍由 **Central 发 LL_CONNECTION_UPDATE_IND**（WinSize、WinOffset、Interval、Latency、Timeout、Instant）拍板。Peripheral 若不支持协商特性，只能走 L2CAP CoC 信令向 Host 汇报，由 Central 的 Host 触发 0x00。
+新规范（4.1+）优先走"协商"：任一方发 LL_CONNECTION_PARAM_REQ（给出 Interval_Min/Max 窗口、Latency、Timeout、偏好周期与 6 个锚点偏移 Offset0–5），对端 LL_CONNECTION_PARAM_RSP 收窄窗口；最终仍由 **Central 发 LL_CONNECTION_UPDATE_IND**（WinSize、WinOffset、Interval、Latency、Timeout、Instant）拍板。Peripheral 若不支持协商特性，只能走 L2CAP CoC 信令向 Host 汇报，由 Central 的 Host 触发 0x00。
 
 生效规则：从 Instant 前一个连接事件起，双方必须"按时到场"；Instant 处切换 connIntervalOLD→NEW，监督定时器在 Instant 复位；若 peripheral latency 变大，同一 Instant 内还要迁移锚点（WinSize/WinOffset 描述第一个新锚点窗口）。
 
@@ -17772,7 +17772,7 @@ Core 6.0 Vol 6 Part B Table 4.10（本表为位号→特征名摘录；"Send to 
 | 20 | Connectionless CTE Receiver | 46 | Channel Sounding |
 | 21 | Antenna Switching During CTE Transmission (AoD) | 47 | Channel Sounding (Host Support) |
 | 22 | Antenna Switching During CTE Reception (AoA) | 48 | Channel Sounding Tone Quality Indication |
-| 23 | Receiving Constant Tone Extensions | 56~62 | 保留（规范开发用） |
+| 23 | Receiving Constant Tone Extensions | 56–62 | 保留（规范开发用） |
 | 24 | Periodic Advertising Sync Transfer - Sender | 63 | LL Extended Feature Set（支持 64+ 位特征者必置） |
 | — | — | 64/65 | Monitoring Advertisers / Frame Space Update |
 
@@ -17782,7 +17782,7 @@ LL_FEATURE_RSP 的 FeatureSet[0] 是"双方交集"语义（双方都必须支持
 
 > Source: [50-枝干-无线关联/BLE-低功耗蓝牙/13-测向与信道探测.md](https://github.com/tangjianfang/USBTree/blob/main/50-枝干-无线关联/BLE-低功耗蓝牙/13-测向与信道探测.md)
 
->  规范依据: Bluetooth Core 6.0（2024-08-27）——测向：Vol 6 Part B §2.1.5/§2.5（CTE）+ Part A §5（天线切换）；信道探测（CS）：Vol 6 Part H（新分卷）+ Part B §2.4.2.45~2.4.2.58/§4.5.18/§5.1.25~5.1.27 + Part A §3.4/§5.3/§6，本地缓存见 [../../80-参考资料/README.md](92-spec-references.md)
+>  规范依据: Bluetooth Core 6.0（2024-08-27）——测向：Vol 6 Part B §2.1.5/§2.5（CTE）+ Part A §5（天线切换）；信道探测（CS）：Vol 6 Part H（新分卷）+ Part B §2.4.2.45–2.4.2.58/§4.5.18/§5.1.25–5.1.27 + Part A §3.4/§5.3/§6，本地缓存见 [../../80-参考资料/README.md](92-spec-references.md)
 
 ---
 
@@ -17796,7 +17796,7 @@ CTE 是追加在包尾（CRC 之后）的一段**恒定单音**：内容为不�
 
 | 参数 | 值 | 说明 |
 |---|---|---|
-| 总时长 | 16 ~ 160 µs | CTEInfo 的 CTETime 字段，以 8 µs 为单位，取值 2~20（其余保留） |
+| 总时长 | 16–160 µs | CTEInfo 的 CTETime 字段，以 8 µs 为单位，取值 2–20（其余保留） |
 | Guard period | 4 µs | 防御段，切换天线只允许发生在它和 switch slot 内 |
 | Reference period | 8 µs | 参考段，固定用切换序列的第 1 根天线，采 8 个 IQ 样点 |
 | Switch/Sample slot | 各 1 µs 或 2 µs | 交替排列；2 µs 为必选，1 µs 为可选（选了则所有支持 CTE 的 PHY 都得支持） |
@@ -17810,7 +17810,7 @@ flowchart LR
         P["Preamble+AA+PDU+CRC"] --> CTE
     end
     subgraph CTE["Constant Tone Extension"]
-        G["Guard<br/>4µs"] --> R["Reference<br/>8µs<br/>天线 A0"] --> S1["Switch<br/>slot"] --> S2["Sample<br/>slot 1"] --> S3["Switch"] --> S4["Sample<br/>slot 2"] --> SD["…交替 1~37 轮…"]
+        G["Guard<br/>4µs"] --> R["Reference<br/>8µs<br/>天线 A0"] --> S1["Switch<br/>slot"] --> S2["Sample<br/>slot 1"] --> S3["Switch"] --> S4["Sample<br/>slot 2"] --> SD["…交替 1–37 轮…"]
     end
 ```
 
@@ -17821,7 +17821,7 @@ flowchart LR
 | **AoA**（Angle of Arrival） | **接收端**切（发射端单天线不切换） | 标签便宜（单天线发射），定位器/基站做阵列——资产追踪、室内定位经典拓扑 |
 | **AoD**（Angle of Departure） | **发射端**切（接收端单天线即可，可不切换） | 信标侧做阵列，手机侧便宜——导航类广播场景（常配连接less CTE 挂在周期广播上） |
 
-IQ 采样规则（Part B §2.5.4）：参考段内**每微秒采 1 个 IQ 样点**（共 8 个），每个 sample slot 采 1 个；2 µs slot 时建议采在后 1 µs。总样点数 9~82（2 µs 槽 1~37 个、1 µs 槽 2~74 个）。规范还给出采样窗建议：每个 1 µs 周期开头 0.125 µs 与结尾 0.125 µs 之外取 0.75 µs 窗口采样，保证样点间一致性好。CRC 错的包也**可以**做 IQ 采样（丢 CRC 不丢相位）。
+IQ 采样规则（Part B §2.5.4）：参考段内**每微秒采 1 个 IQ 样点**（共 8 个），每个 sample slot 采 1 个；2 µs slot 时建议采在后 1 µs。总样点数 9–82（2 µs 槽 1–37 个、1 µs 槽 2–74 个）。规范还给出采样窗建议：每个 1 µs 周期开头 0.125 µs 与结尾 0.125 µs 之外取 0.75 µs 窗口采样，保证样点间一致性好。CRC 错的包也**可以**做 IQ 采样（丢 CRC 不丢相位）。
 
 三个常见坑：CTE 不参与 CRC/MIC 计算（截掉它不影响链路层校验）；CTE 不能跑在 LE Coded PHY 上（远距与测向互斥，只能 1M/2M）；等时信道（CIS/BIS，LE Audio）的包禁止携带 CTE。
 
@@ -17843,7 +17843,7 @@ flowchart TB
 Δφ = 2π · d · sin(θ) / λ   →   θ = arcsin( Δφ · λ / (2π·d) )
 ```
 
-- 2.4 GHz 时 λ≈12.2 cm，工程上常取 d≈λ/2≈5~6 cm（d 过大出现相位模糊，过小则分辨率差）。
+- 2.4 GHz 时 λ≈12.2 cm，工程上常取 d≈λ/2≈5–6 cm（d 过大出现相位模糊，过小则分辨率差）。
 - **数值例**：d=5 cm、来波 θ=30° 时，Δφ = 2π×0.05×sin30°/0.1224 ≈ 1.28 rad ≈ 73.6°——阵列测量的是这个相位差，逐 slot 采样后按天线分组求平均相对相位（MRP）再反解 θ；规范规定的测试判据（95% 相对相位偏差 ≤±0.52 rad 等）保证了样点可用于此类解算。
 - 多 slot/多天线数据融合：同一根天线在多个 sample slot 的相位取平均（Arg(Σe^iφ) 形式，Part A §5.2.1 定义），等效压制高斯噪声——这也是"CTE 越长精度越好"的原因。
 - 规范把"原始 IQ→相对相位→每根天线的平均相对相位（MRP）"的定义与**测试通过判据**写在 Vol 6 Part A §5.2（如 95% 的相对相位偏差落在 ±0.52 rad 内、MRPD ∈ ±1.125 rad），并给出标准测试切换模式（2 天线 A0,A1,A0,A0；3/4 天线见 Table 5.2）。**角度解算算法本身不在规范内**，由厂商/上层实现（MUSIC、加权最小二乘等）。
@@ -17857,12 +17857,12 @@ flowchart TB
 | LLCP | LL_PERIODIC_SYNC_IND（0x1C） | 连接less CTE（周期广播带 CTE）+ PAST 转移同步 |
 | HCI | LE_Set_Connection_CTE_Receive_Parameters、LE_Set_Connection_CTE_Transmit_Parameters、LE_Connection_CTE_Request_Enable、LE_Connectionless_CTE_Transmit / _Receive、LE_Set_Connectionless_CTE_Sampling_Enable、LE_Antenna_Information | 配置切换模式、slot 时长、使能采样上报（Vol 4 Part E §7.8） |
 | HCI 事件 | LE Connection IQ Report（连接态采样结果）、LE Connectionless IQ Report（周期广播采样结果）、LE CTE Request Failed | IQ 样点流式上报：包统计 + 通道索引 + RSSI + 天线编号 + I/Q 样点数组 |
-| 特征位 | FeatureSet bit17~23 | 连接 CTE 请求/应答、连接less 收发、AoD 发切/AoA 收切、IQ 采样能力 |
+| 特征位 | FeatureSet bit17–23 | 连接 CTE 请求/应答、连接less 收发、AoD 发切/AoA 收切、IQ 采样能力 |
 
 #### 1.5 天线阵列与解算实践（工程知识，非规范内容）
 
-- **阵列几何**：线性阵（ULA）只解一个维度的角度且存在 ±θ 镜像模糊；矩形阵/均匀圆阵（UCA）可解方位角+俯仰角。天线间距常取 d≈λ/2≈5~6 cm；d 越大分辨率越高，但相位差超过 ±π 出现解模糊（需多间距组合或连续性约束消解）。
-- **开关时序**：切换序列（antenna switching pattern）由 Host 配置并循环使用；Part A Table 5.1 强制支持长度：2 天线 1~4、3 天线 1~8、4 天线 1~12；天线只能在 guard period 与 switch slot 内换（换件噪声不能污染 sample slot）。
+- **阵列几何**：线性阵（ULA）只解一个维度的角度且存在 ±θ 镜像模糊；矩形阵/均匀圆阵（UCA）可解方位角+俯仰角。天线间距常取 d≈λ/2≈5–6 cm；d 越大分辨率越高，但相位差超过 ±π 出现解模糊（需多间距组合或连续性约束消解）。
+- **开关时序**：切换序列（antenna switching pattern）由 Host 配置并循环使用；Part A Table 5.1 强制支持长度：2 天线 1–4、3 天线 1–8、4 天线 1–12；天线只能在 guard period 与 switch slot 内换（换件噪声不能污染 sample slot）。
 - **精度账本**：规范侧给的是"能解算的原始材料"（IQ 样点质量与切换时序），最终角度精度由阵列一致性校准（幅度±1 dB、相位±5° 量级的工程目标）、多径环境、CTE 时长/样点数共同决定——室内多径下"米级定位"是合理预期，Free-space 标定环境可到分米级。
 
 ### 二、Channel Sounding（CS，Core 6.0 新增）
@@ -17871,7 +17871,7 @@ flowchart TB
 
 | 方法 | 原理 | 优点 | 局限 |
 |---|---|---|---|
-| **RTT**（Round-Trip Time，step mode-1） | A 发 CS_SYNC 包、B 秒回，测 ToA/ToD 差得往返时间，减去固定收发偏移 T_SY_CENTER_DELTA = T_SY+T_RD+T_IP1 | 只要包级时间戳，最抗多径漂移 | 精度受时基采样分辨率限制（故规范又定义基于 sounding/random 序列的**分数级** timing 精化，Part H §3.2~3.4） |
+| **RTT**（Round-Trip Time，step mode-1） | A 发 CS_SYNC 包、B 秒回，测 ToA/ToD 差得往返时间，减去固定收发偏移 T_SY_CENTER_DELTA = T_SY+T_RD+T_IP1 | 只要包级时间戳，最抗多径漂移 | 精度受时基采样分辨率限制（故规范又定义基于 sounding/random 序列的**分数级** timing 精化，Part H §3.2–3.4） |
 | **PBR**（Phase-Based Ranging，step mode-2） | 多个频率点上测信道相位（CS tone 交换，双方报 IQ/PCT），相位随频率的变化率对应传播时延，解出距离 | 分数级精度高（毫米级理论分辨率） | 存在相位-距离多值模糊（需多频解模糊）；对多径相位失真敏感 |
 
 规范明确：**距离解算算法不在规范内**，只给出数学表示（Vol 1 Part A §9.2）：对称信道下 CH(f) 为信道相位、LO(f) 为双方本振相位差，双方测得 INIT(f)=CH(f)−LO(f)、REFL(f)=CH(f)+LO(f)——两式结合可消掉 LO(f)，再以跨频率的相位斜率估时延。
@@ -17900,7 +17900,7 @@ flowchart TB
     SE2 --> ST2["CS Step（步）<br/>每步以 T_FCS 跳频开始"]
 ```
 
-规模上限（Part B §4.5.18）：每过程 ≤32 个 subevent；每 subevent 2~160 步；每过程 ≤256 步；每 subevent 首步必须是 mode-0。subevent 间留时间空隙以利共存。事件按 T_EVENT_INTERVAL（LE 连接间隔倍数）周期重入，可配 N_PROCEDURE_COUNT 个连续过程实例。
+规模上限（Part B §4.5.18）：每过程 ≤32 个 subevent；每 subevent 2–160 步；每过程 ≤256 步；每 subevent 首步必须是 mode-0。subevent 间留时间空隙以利共存。事件按 T_EVENT_INTERVAL（LE 连接间隔倍数）周期重入，可配 N_PROCEDURE_COUNT 个连续过程实例。
 
 #### 2.3 四种 step 模式
 
@@ -17913,7 +17913,7 @@ flowchart TB
 
 一次 CS 过程最多两种非 mode-0 模式（Main_Mode + Sub_Mode），合法组合：1/2/3 单独、2+1、2+3、3+2（Table 4.11）；Sub_Mode 插入节奏由 DRBG 随机化（Main_Mode_Min/Max_Steps）。跳频准备期 T_FCS 合法值 15/20/30/40/50/60/80/100/120/150 µs 十档（Table 4.3，150 µs 为必选档），一次 CS 过程内固定用同一档；T_IP1/T_IP2 类似（145 µs 档对 T_IP1 必选）。
 
-射频侧配套（Part A）：CS 用 **72 个专用信道**（2402+k MHz，k=2~22 与 26~76，避开广播信道频点）；CS_SYNC 包可跑 LE 1M/2M/**2M 2BT**（BT=2.0，仅 CS 可用）三种 PHY；CS tone 是**未调制单音**（ASK 仅用于 extension slot 的有/无）；要求发射**稳定相位**（T_PM_MEAS 期间 95% 去趋势相位残差 ≤20°）与天线路径切换 N_AP≤4（1:1/1:N/N:1/2:2 配置）。
+射频侧配套（Part A）：CS 用 **72 个专用信道**（2402+k MHz，k=2–22 与 26–76，避开广播信道频点）；CS_SYNC 包可跑 LE 1M/2M/**2M 2BT**（BT=2.0，仅 CS 可用）三种 PHY；CS tone 是**未调制单音**（ASK 仅用于 extension slot 的有/无）；要求发射**稳定相位**（T_PM_MEAS 期间 95% 去趋势相位残差 ≤20°）与天线路径切换 N_AP≤4（1:1/1:N/N:1/2:2 配置）。
 
 #### 2.4 安全特性：为什么 CS 敢说"防中继"
 
@@ -17926,7 +17926,7 @@ flowchart TB
 
 | 层 | 机制 | 内容 |
 |---|---|---|
-| LLCP | 0x2E~0x3A 共 13 条 LL_CS_* | 能力交换、配置、启动/终止、FAE 表、CS 信道图（见 [12-LLCP控制过程全表](62-ble-advanced.md)） |
+| LLCP | 0x2E–0x3A 共 13 条 LL_CS_* | 能力交换、配置、启动/终止、FAE 表、CS 信道图（见 [12-LLCP控制过程全表](62-ble-advanced.md)） |
 | HCI | LE_CS_Read_Remote_Supported_Capabilities、LE_CS_Create_Config / Remove_Config、LE_CS_Set_Channel_Classification、LE_CS_Set_Procedure_Parameters、LE_CS_Procedure_Enable、LE_CS_Test（另含 Security Start 系列） | Vol 4 Part E；对应 HCI 事件回报 IQ/RTT 样本与 NADM |
 | 特征位 | bit46/47 Channel Sounding (Host Support)、bit48 Tone Quality Indication | bit63 扩展页机制承载更多 |
 
@@ -17943,13 +17943,13 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 
 #### 2.6 应用与 UWB 对比（一句话版）
 
-应用：**CCC 数字钥匙（Digital Key 3.0 选定 BLE CS 做精测距）**、Apple Find My 类"精确查找"、门禁/保险柜/防丢器；测向（CTE）则统治室内定位基建（AoA 锚点阵列）。对比 **UWB**（802.15.4z，500 MHz+ 带宽）：UWB 测距精度与抗多径天生更强（约 ±10 cm 级 vs CS 约 ±0.5~1 m 级工程表现，具体见各家实测），但 CS 复用既有 BLE 芯片、成本与部署门槛低一个量级——"够用且便宜"是 CS 的立足点。
+应用：**CCC 数字钥匙（Digital Key 3.0 选定 BLE CS 做精测距）**、Apple Find My 类"精确查找"、门禁/保险柜/防丢器；测向（CTE）则统治室内定位基建（AoA 锚点阵列）。对比 **UWB**（802.15.4z，500 MHz+ 带宽）：UWB 测距精度与抗多径天生更强（约 ±10 cm 级 vs CS 约 ±0.5–1 m 级工程表现，具体见各家实测），但 CS 复用既有 BLE 芯片、成本与部署门槛低一个量级——"够用且便宜"是 CS 的立足点。
 
 #### 2.7 天线路径与天线配置（Part A §5.3）
 
 | 项 | 规范内容 |
 |---|---|
-| N_AP（天线路径数） | 1~4；一条"路径"= Initiator 某天线 × Reflector 某天线的组合（AP1~AP4） |
+| N_AP（天线路径数） | 1–4；一条"路径"= Initiator 某天线 × Reflector 某天线的组合（AP1–AP4） |
 | 配置类别（ACI） | 1:1（双方单天线）、1:N_AP、N_AP:1、2:2（N_AP=4） |
 | 用途 | mode-2/3 的相位测量在每个天线路径上重复（(T_SW+T_PM)×(N_AP+1) 的 +1 即尾部 tone extension slot），多路径数据可解更稳的相位斜率并辅助校准 |
 
@@ -17984,14 +17984,14 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 
 ### 一、频段与信道（Part A §2）
 
-- 工作频段：**2400~2483.5 MHz ISM**，40 个射频信道，中心频率 2402+2k MHz（k=0..39），间隔 2 MHz。
+- 工作频段：**2400–2483.5 MHz ISM**，40 个射频信道，中心频率 2402+2k MHz（k=0..39），间隔 2 MHz。
 - **CS 专用 72 信道**（6.0）：2402+k MHz，k∈{2..22} ∪ {26..76}，间隔 1 MHz——信道探测（见 [13-测向与信道探测](62-ble-advanced.md)）独有的窄格信道。
 
 ### 二、发射参数（Part A §3）
 
 #### 2.1 发射功率与功率等级
 
-最大设定下的辐射发射功率须在 **0.01 mW（−20 dBm）~ 100 mW（+20 dBm）**之间（天线接口处，无接口按 0 dBi 参考天线折算）。功率等级（Table 3.1）：
+最大设定下的辐射发射功率须在 **0.01 mW（−20 dBm）≈ 100 mW（+20 dBm）**之间（天线接口处，无接口按 0 dBi 参考天线折算）。功率等级（Table 3.1）：
 
 | Power Class | 要求（Pmax = 最大辐射功率） |
 |---|---|
@@ -18009,12 +18009,12 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 | 参数 | 规范值 | 备注 |
 |---|---|---|
 | 调制方式 | GFSK，BT = 0.5 | '1'=正频偏，'0'=负频偏 |
-| 调制指数 | 0.45 ~ 0.55 | "稳定调制指数"发射机：0.495~0.505（可声明特征 bit9/bit10） |
+| 调制指数 | 0.45–0.55 | "稳定调制指数"发射机：0.495–0.505（可声明特征 bit9/bit10） |
 | 最小频偏 Fmin | ≥ 80% 满频偏；且 ≥ **185 kHz**（1 Msym/s）、≥ **370 kHz**（2 Msym/s） | 对应调制指数恰为 0.5 时偏差 250/500 kHz |
 | 符号定时精度 | 优于 **±50 ppm** | 晶振选型直接约束（见 §7） |
 | 过零误差 | ≤ ±1/8 符号周期 | |
 | LE 2M 2BT（CS 专用） | BT = 2.0，符号中心最小频偏 ≥ 420 kHz | 仅 CS_SYNC 包可用 |
-| CS SNR 输出控制 | SOI 0~4 → 18/21/24/27/30 dB | 可选；控制误差 ≤3 dB（95% 步） |
+| CS SNR 输出控制 | SOI 0–4 → 18/21/24/27/30 dB | 可选；控制误差 ≤3 dB（95% 步） |
 
 #### 2.3 频率容限（§3.3）
 
@@ -18043,13 +18043,13 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 
 | PHY | 参考灵敏度 | 备注 |
 |---|---|---|
-| LE 1M / LE 2M（未编码） | **−70 dBm** | 实际灵敏度按 BER 与最大载荷长度分级：载荷 1~37 B 时 BER≤0.1%，128~255 B 时 BER≤0.017% |
+| LE 1M / LE 2M（未编码） | **−70 dBm** | 实际灵敏度按 BER 与最大载荷长度分级：载荷 1–37 B 时 BER≤0.1%，128–255 B 时 BER≤0.017% |
 | LE Coded S=2（500 kb/s） | **−75 dBm** | |
 | LE Coded S=8（125 kb/s） | **−82 dBm** | **6.0 已由旧版 −80 dBm 收紧为 −82 dBm**（引用旧文献注意） |
 
-芯片实测灵敏度通常显著优于规范值（1M 典型 −90~−97 dBm，datasheet 值），规范值是互操作底线。
+芯片实测灵敏度通常显著优于规范值（1M 典型 −90–−97 dBm，datasheet 值），规范值是互操作底线。
 
-#### 3.2 抗干扰性能（Tables 4.3~4.6）
+#### 3.2 抗干扰性能（Tables 4.3–4.6）
 
 测量条件：有用信号 −67 dBm（未编码）/ −72 dBm（S=2）/ −79 dBm（S=8），BER ≤0.1%。注意 PDF 表格易错位，下表数值已按原始提取顺序核对（干扰类型→比值一一对应）。
 
@@ -18069,10 +18069,10 @@ CS 事件/子事件的调度参数在 CS Configuration 与 CS Start 过程中协
 
 | 干扰频率 | 干扰电平 | 分辨率带宽 |
 |---|---|---|
-| 30 MHz ~ 2000 MHz | −30 dBm | 10 MHz |
-| 2003 ~ 2399 MHz | −35 dBm | 3 MHz |
-| 2484 ~ 2997 MHz | −35 dBm | 3 MHz |
-| 3000 MHz ~ 12.75 GHz | −30 dBm | 25 MHz |
+| 30 MHz–2000 MHz | −30 dBm | 10 MHz |
+| 2003–2399 MHz | −35 dBm | 3 MHz |
+| 2484–2997 MHz | −35 dBm | 3 MHz |
+| 3000 MHz–12.75 GHz | −30 dBm | 25 MHz |
 
 允许 10 个整数 MHz 中心的例外频点（至少 7 个可放宽到 −50 dBm，最多 3 个更低）。
 
@@ -18122,9 +18122,9 @@ flowchart LR
 |---|---|---|
 | LE 1M | ≈2120 µs | 8+32+16+2040+24 bit = 2120 bit ÷ 1 Mb/s；与 connMaxTxTime 上限一致 |
 | LE 2M | ≈1064 µs | 前导/头按 2M 时序折算，载荷减半 |
-| LE Coded | 462 ~ 17040 µs | Part B Table 2.1 原文（S=2/S=8 合并范围） |
+| LE Coded | 462–17040 µs | Part B Table 2.1 原文（S=2/S=8 合并范围） |
 
-**睡眠时钟精度 SCA 分档**（HCI/LLCP 用 0x00~0x07 表达，Vol 4 Part E；连接参数里 Peripheral 最低须 ±500 ppm）：
+**睡眠时钟精度 SCA 分档**（HCI/LLCP 用 0x00–0x07 表达，Vol 4 Part E；连接参数里 Peripheral 最低须 ±500 ppm）：
 
 | 编码 | 0x00 | 0x01 | 0x02 | 0x03 | 0x04 | 0x05 | 0x06 | 0x07 |
 |---|---|---|---|---|---|---|---|---|
@@ -18136,14 +18136,14 @@ SCA 决定 Peripheral 锚点漂移窗口：connInterval=1 s、SCA=±50 ppm 时�
 
 | PHY | 空口码率 | 空口净荷速率（去 FEC 开销后） | 应用层吞吐（工程估算，1 包/事件理想化） | 说明 |
 |---|---|---|---|---|
-| LE 1M | 1 Mb/s | 1 Mb/s | ~0.6~0.8 Mb/s | 计入接入地址/前导/CRC/帧间隔与重传 |
-| LE 2M | 2 Mb/s | 2 Mb/s | ~1.3~1.6 Mb/s | 帧头开销比例同 1M，包时间减半 |
-| LE Coded S=2 | 1 Msym/s + FEC（S=2，符号组 P=1） | 500 kb/s | ~0.3~0.4 Mb/s | FEC 扩展 2 倍，覆盖换取可靠 |
-| LE Coded S=8 | 1 Msym/s + FEC（S=8，符号组 P=4） | 125 kb/s | ~0.07~0.1 Mb/s | 8 倍扩展；包最长 17040 µs，连接间隔下限也随之抬高 |
+| LE 1M | 1 Mb/s | 1 Mb/s | ≈0.6–0.8 Mb/s | 计入接入地址/前导/CRC/帧间隔与重传 |
+| LE 2M | 2 Mb/s | 2 Mb/s | ≈1.3–1.6 Mb/s | 帧头开销比例同 1M，包时间减半 |
+| LE Coded S=2 | 1 Msym/s + FEC（S=2，符号组 P=1） | 500 kb/s | ≈0.3–0.4 Mb/s | FEC 扩展 2 倍，覆盖换取可靠 |
+| LE Coded S=8 | 1 Msym/s + FEC（S=8，符号组 P=4） | 125 kb/s | ≈0.07–0.1 Mb/s | 8 倍扩展；包最长 17040 µs，连接间隔下限也随之抬高 |
 
 > 空口净荷速率是定义值（S=2/S=8 编码后数据速率 500/125 kb/s，规范原文）；"应用层吞吐"为按 DLE=251 B、无干扰、无重传的典型链路估算值，**非规范数据**，实际取决于连接间隔、MTU、事件内包数（MD 位滚动）。
 
-吞吐三杠杆，按影响排序：**连接间隔**（7.5 ms 间隔下事件密度翻倍再翻倍）、**DLE**（27 B→251 B 使单包有效载荷占比从 ~50% 提到 ~93%）、**PHY**（2M 使包时间减半，T_IFS 占比反而上升）。BLE 5 起还允许一个连接事件内塞多组"包+应答"，逼近空口极限。
+吞吐三杠杆，按影响排序：**连接间隔**（7.5 ms 间隔下事件密度翻倍再翻倍）、**DLE**（27 B→251 B 使单包有效载荷占比从 ≈50% 提到 ≈93%）、**PHY**（2M 使包时间减半，T_IFS 占比反而上升）。BLE 5 起还允许一个连接事件内塞多组"包+应答"，逼近空口极限。
 
 ### 六、链路预算估算示例（工程估算）
 
@@ -18252,7 +18252,7 @@ Audio Codec Type 取值（Bluetooth Assigned Numbers）：**0x00 SBC、0x01 MPEG
 | Octet1 b7..b4 | 块长 | b7=4、b6=8、b5=12、b4=**16**（双侧全必选） |
 | Octet1 b3..b2 | 子带数 | b3=4、b2=**8**（SRC 必须支持 8） |
 | Octet1 b1..b0 | 分配法 | b1=SNR、b0=**LOUDNESS**（SRC 至少支持 Loudness） |
-| Octet2 | 最小 bitpool | 独立 8 位 UiMsbf：**合法范围 2~250** |
+| Octet2 | 最小 bitpool | 独立 8 位 UiMsbf：**合法范围 2–250** |
 | Octet3 | 最大 bitpool | 同上；SNK 至少须支持 2 到"High Quality bitpool"（下表）；能力查询时表示"允许区间"，配置时表示"INT 想用的值" |
 
 现网最常见的一条 SBC 配置即 `21 15 02 35`（BlueZ 默认）——逐字节回读：0x21=44.1k+Joint Stereo，0x15=块 16+8 子带+Loudness，min bitpool=2，max bitpool=53。
@@ -18276,16 +18276,16 @@ Audio Codec Type 取值（Bluetooth Assigned Numbers）：**0x00 SBC、0x01 MPEG
 
 编码信息元素共 **8 字节**。注意：**A2DP 1.4.1（2025）重排了位段**，而现网设备按 1.3 布局互通——两版对照如下（1.3 列为 Android/BlueZ 实现惯例，规范细节见规范）：
 
-| 字段 | A2DP 1.3（部署基线） | A2DP 1.4.1（缓存规范 Table 4.14~4.20） |
+| 字段 | A2DP 1.3（部署基线） | A2DP 1.4.1（缓存规范 Table 4.14–4.20） |
 |---|---|---|
 | Object Type（Octet0） |
 >  对抗抽查（evolve #42）：Object Type 位段描述与 A2DP 1.4.1 原文 §4.5.2.1 比对一致（1.3/1.4.1 差异已在表中并列）。
  b7=**MPEG-2 AAC LC（必选）**、b6=MPEG-4 LC、b5=MPEG-4 SBR、b4=MPEG-4 LD | b7=MPEG-2 LC（必选）、b6=MPEG-4 LC、b5=LTP、b4=scalable、b3=HE-AAC 等扩展；**b0=MPEG-D DRC**（新增，不支持 MPEG-2 LC 时才可置 1） |
-| 采样频率（16 位位图，Octet1~2） | 0x8000=8k、…、0x0100=44.1k、0x0080=48k、…、0x0010=96k | 同布局：Octet1 b7..b0=8k/11.025k/12k/16k/22.05k/24k/32k/44.1k，Octet2 b7..b4=48k/64k/88.2k/96k（SNK 必选 44.1/48） |
+| 采样频率（16 位位图，Octet1–2） | 0x8000=8k、…、0x0100=44.1k、0x0080=48k、…、0x0010=96k | 同布局：Octet1 b7..b0=8k/11.025k/12k/16k/22.05k/24k/32k/44.1k，Octet2 b7..b4=48k/64k/88.2k/96k（SNK 必选 44.1/48） |
 | 声道（Octet2） | b1=1 声道、b0=2 声道 | **重排**：b3=1ch、b2=2ch、b1=5.1、b0=7.1（新增多声道；SNK 必选 1/2ch） |
 | VBR | 与码率同字段最高位 | Octet3 b7=VBR（SNK 必选支持 VBR） |
 | 码率 | 23 位 UiMsbf，单位 b/s；CBR=平均码率，VBR=每帧峰值码率；0=未知 | Octet3 b6..b0 + Octet4 + Octet5，23 位 UiMsbf，语义同左 |
-| 其余 | 保留 | Octet6~7 保留 |
+| 其余 | 保留 | Octet6–7 保留 |
 
 载荷格式：MPEG-4 **LATM**（muxConfigPresent=1）；发 MPEG-2 AAC LC 时 SRC 须先改写编解码信息转成 MPEG-4 LC 再打包（A2DP 1.4.1 §4.5.4 原文要求）。苹果生态大量使用 AAC（典型 SBR+LC 组合、VBR），这也是"iPhone 上 AAC 比 SBC 明显好"的规范层原因。
 
@@ -18315,10 +18315,10 @@ MP3 曾是 SBC 之外最早的 SIG 可选编码，现基本被 AAC 取代，抓�
 |---|---|---|---|
 | aptX（经典） | APT/Qualcomm | 16-bit，44.1/48 kHz，352/384 kb/s 固定（4:1 ADPCM） | 专利授权制；延迟低于 SBC |
 | aptX HD | Qualcomm | 24-bit/48 kHz，576 kb/s 固定 | aptX 的高码率版 |
-| aptX Adaptive | Qualcomm | 最高 24-bit/96 kHz；约 279~420 kb/s 动态自适应 | 按 RF/内容动态调码率与量化，延迟亦动态 |
+| aptX Adaptive | Qualcomm | 最高 24-bit/96 kHz；约 279–420 kb/s 动态自适应 | 按 RF/内容动态调码率与量化，延迟亦动态 |
 | LDAC | Sony | 最高 96 kHz/24-bit；330/660/990 kb/s 三档 + 自适应 | Hi-Res Audio Wireless 认证路线；安卓 8 起集成于 AOSP |
 | LHDC（HWA 联盟） | Savitech/Hi-Res 联盟 | 最高 96 kHz/24-bit，约 900 kb/s 量级（LHDC 3.0/4.0/5.0 逐代提高） | 华为等采用过；认证体系独立 |
-| Samsung Seamless（原 Scalable） | Samsung | 约 88.2~303 kb/s 自适应（官方公开值域） | 三星自家耳机/手机封闭生态 |
+| Samsung Seamless（原 Scalable） | Samsung | 约 88.2–303 kb/s 自适应（官方公开值域） | 三星自家耳机/手机封闭生态 |
 
 厂商编码互操作矩阵完全由授权清单决定：同一副耳机在小米/索尼/苹果手机上可选到的编码列表可以完全不同——这正是 SET_CONFIGURATION 前"能力交集"逻辑的后果。
 
@@ -18333,13 +18333,13 @@ sequenceDiagram
     Note over S: 手机把视频轨道同步点后移，实现"唇音同步"（视频 APP + BT 栈协作）
     participant T as TG（耳机 AVRCP Target）
     S->>T: AVRCP REGISTER_NOTIFICATION(VOLUME_CHANGED)
-    T-->>S: VOLUME_CHANGED（0~127 绝对音量）
+    T-->>S: VOLUME_CHANGED（0–127 绝对音量）
     S->>T: SET_ABSOLUTE_VOLUME(0x5A)
     Note over S,T: AVRCP 1.4 起绝对音量打通"耳机旋钮=手机音量条"
 ```
 
 - **DELAY_REPORT（AVDTP 1.3）**：只有声明了 Delay Reporting 能力（服务类别 0x08）的 SNK 才会发；手机据此校准 A/V 同步——蓝牙耳机看视频不对口型的历史遗留，靠它收敛。
-- **绝对音量（AVRCP 1.4）**：范围 0x00~0x7F；与 A2DP 独立跑在 AVCTP（PSM 0x0017）上。两者与 1.3 之前"耳机只能相对音量、视频永远不同步"的裸 A2DP 时代形成对照。
+- **绝对音量（AVRCP 1.4）**：范围 0x00–0x7F；与 A2DP 独立跑在 AVCTP（PSM 0x0017）上。两者与 1.3 之前"耳机只能相对音量、视频永远不同步"的裸 A2DP 时代形成对照。
 
 ### 9. 双模耳机的音频路径选择策略
 
@@ -18368,7 +18368,7 @@ sequenceDiagram
 | 音量键不同步 | 对端 AVRCP < 1.4，绝对音量不存在；回退相对音量策略 |
 | 视频对口型差 | SNK 不支持 Delay Reporting（AVDTP 1.3 前的老栈），只能靠平台静态延迟估计 |
 
-工具侧： HCI 日志里 `AVDTP_SET_CONFIGURATION_CMD` 的 Configuration Object 直接按第 4~6 节字节表翻译；社区在线工具可自动解析 SBC/AAC 信息元素（btcodecs 类解析器，公开资料）。
+工具侧： HCI 日志里 `AVDTP_SET_CONFIGURATION_CMD` 的 Configuration Object 直接按第 4–6 节字节表翻译；社区在线工具可自动解析 SBC/AAC 信息元素（btcodecs 类解析器，公开资料）。
 
 
 ---
@@ -19108,7 +19108,7 @@ generated: 2026-11-29
 | 0x24 | CS_INTERFACE 类接口（功能描述符） | 类（CDC 等） |
 | 0x25 | CS_ENDPOINT 类端点 | 类（CDC） |
 | 0x29 | HUB 集线器描述符 | 类（Hub） |
-| 0x30~0x3F | 保留给标准未来扩展 | —— |
+| 0x30–0x3F | 保留给标准未来扩展 | —— |
 
 ### 2) 11 个标准 bRequest 表
 
@@ -19119,7 +19119,7 @@ generated: 2026-11-29
 | 0x00 | GET_STATUS | IN | D/I/E | 0 | 0 / 接口 / 端点 | 2 |
 | 0x01 | CLEAR_FEATURE | OUT | D/I/E | 特性选择子 | 0 / 接口 / 端点 | 0 |
 | 0x03 | SET_FEATURE | OUT | D/I/E | 特性选择子 | 0 / 接口 / 端点 | 0 |
-| 0x05 | SET_ADDRESS | OUT | 设备 | 设备地址 1~127 | 0 | 0 |
+| 0x05 | SET_ADDRESS | OUT | 设备 | 设备地址 1–127 | 0 | 0 |
 | 0x06 | GET_DESCRIPTOR | IN | 设备 | 高字节类型<低字节索引 | 0 / 语言 ID | 描述符长度 |
 | 0x07 | SET_DESCRIPTOR | OUT | 设备 | 同上 | 0 / 语言 ID | 描述符长度 |
 | 0x08 | GET_CONFIGURATION | IN | 设备 | 0 | 0 | 1 |
@@ -19134,7 +19134,7 @@ generated: 2026-11-29
 
 详见 [../10-树干-USB核心/08-枚举流程与标准请求.md](07-enumeration-requests.md)
 
-| 位 | D7 | D6 D5 | D4~D0 |
+| 位 | D7 | D6 D5 | D4–D0 |
 |---|---|---|---|
 | 含义 | 传输方向 | 请求类型 | 接收者 |
 | 取值 | 0=OUT(主机→设备)<br>1=IN(设备→主机) | 00=标准<br>01=类<br>10=厂商<br>11=保留 | 00000=设备<br>00001=接口<br>00010=端点<br>00011=其他 |
@@ -19177,7 +19177,7 @@ generated: 2026-11-29
 | 中断 | ≤8 | ≤64 | ≤1024 | ≤1024 |
 | 同步 | 不支持 | ≤1023 | ≤1024 | ≤1024 |
 
-超速批量/中断/同步单次传输可经 burst 聚合（1~16 包/突发），`wMaxPacketSize` 高 11 位记录突发尺寸。
+超速批量/中断/同步单次传输可经 burst 聚合（1–16 包/突发），`wMaxPacketSize` 高 11 位记录突发尺寸。
 
 ### 6) bInterval 语义换算表
 
@@ -19185,10 +19185,10 @@ generated: 2026-11-29
 
 | 速度 | 中断传输 | 同步传输 |
 |---|---|---|
-| 低速 LS | 1~255 ms（帧数） | 不支持 |
-| 全速 FS | 1~255 ms（帧数） | 1~16，周期 = 2^(bInterval−1) ms |
-| 高速 HS | 1~16，周期 = 2^(bInterval−1) × 125µs | 同左 |
-| 超速 SS | 1~16，周期 = 2^(bInterval−1) × 125µs | 同左 |
+| 低速 LS | 1–255 ms（帧数） | 不支持 |
+| 全速 FS | 1–255 ms（帧数） | 1–16，周期 = 2^(bInterval−1) ms |
+| 高速 HS | 1–16，周期 = 2^(bInterval−1) × 125µs | 同左 |
+| 超速 SS | 1–16，周期 = 2^(bInterval−1) × 125µs | 同左 |
 
 例：HS 中断 bInterval=4 → 8×125µs = 1ms；bInterval=1 → 125µs（8000 次/秒）。超速的表述与高速一致（以 125µs 为单位）。
 
@@ -19233,10 +19233,10 @@ generated: 2026-11-29
 
 | 键 | ID | 键 | ID |
 |---|---|---|---|
-| A~Z | 0x04~0x1D | Enter | 0x28 |
-| 1~9 | 0x1E~0x26 | Esc | 0x29 |
+| A–Z | 0x04–0x1D | Enter | 0x28 |
+| 1–9 | 0x1E–0x26 | Esc | 0x29 |
 | 0 | 0x27 | Backspace | 0x2A |
-| F1~F12 | 0x3A~0x45 | Tab | 0x2B |
+| F1–F12 | 0x3A–0x45 | Tab | 0x2B |
 | ↑↓←→ | 0x52/0x51/0x50/0x4F | Space | 0x2C |
 
 **HID 类请求**（bmRequestType 高位：SET=0x21 / GET=0xA1）：
@@ -19290,8 +19290,8 @@ generated: 2026-11-29
 | SPR 常用档 | 9V / 15V | 3A | 27W / 45W |
 | SPR 上限 | 20V | 3A / 5A | 60W / **100W** |
 | PD 3.1 EPR 档 | 28V / 36V / 48V | 5A | 140W / 180W / **240W** |
-| PPS（可编程） | SPR 3.3~11V / 3.3~16V / 3.3~21V | 5A | 任意步进 20mV |
-| AVS（EPR 可调） | 15~48V 连续可调 | — | 至 240W |
+| PPS（可编程） | SPR 3.3–11V / 3.3–16V / 3.3–21V | 5A | 任意步进 20mV |
+| AVS（EPR 可调） | 15–48V 连续可调 | — | 至 240W |
 
 固定 PDO 是"电压档+电流"组合，由源端广播、受电端按 RDO 请求；线缆承载 >3A（5A）需带 eMarker。
 
@@ -19302,14 +19302,14 @@ generated: 2026-11-29
 
 | 参数 | 数值 | 说明 |
 |---|---|---|
-| 复位时长（SE0） | ≥10ms | 主机驱动典型发 10~20ms |
+| 复位时长（SE0） | ≥10ms | 主机驱动典型发 10–20ms |
 | 插入稳定等待 | ≥100ms | 主机检测到连接后到复位前 |
 | SET_ADDRESS 恢复 | ≤2ms | status 完成后地址生效，随后可请求 |
 | 挂起判定 | 3ms | 总线持续空闲 3ms 后进入挂起 |
 | 恢复信号 | ≥20ms | 主机/远程唤醒的 RESUME 保持时长 |
 | 恢复后到首个 SOF | ≤3ms | §7.1.7.7 |
 | 唤醒后恢复传输 | 见全表 §1.3 | resume 撤除到设备可收发的完整定时以 [03 全表](90-quick-reference.md)为准 |
-| HS Chirp K（设备, TUCH） | 1~7ms | 复位末段设备发 K；主机 KJ 交替每拍 40~60µs |
+| HS Chirp K（设备, TUCH） | 1–7ms | 复位末段设备发 K；主机 KJ 交替每拍 40–60µs |
 | 帧长度 | 1ms（FS）/125µs（HS 微帧） | bInterval 的基准 |
 | EOP 定界 | 2 位 SE0 + 1 位 J | 低速为 1 位 SE0 + 1 位 J |
 
@@ -19359,10 +19359,10 @@ generated: 2026-11-29
 
 | 定时器 | 数值 | 用途 |
 |---|---|---|
-| tReceive | 0.9~1.1 ms | GoodCRC 等待窗口，超时重发 |
-| tSenderResponse | 27~50 ms | 命令后等响应（PD R3.3 Table 7.10） |
+| tReceive | 0.9–1.1 ms | GoodCRC 等待窗口，超时重发 |
+| tSenderResponse | 27–50 ms | 命令后等响应（PD R3.3 Table 7.10） |
 | nCapsCount | 50 | Source Capabilities 重发上限 |
-| tTypeCSendSourceCap | 100~200 ms | 上电后首广播窗口 |
+| tTypeCSendSourceCap | 100–200 ms | 上电后首广播窗口 |
 
 ## 16) 速度命名单一事实源表（graph/naming.yaml 生成）
 
@@ -19421,15 +19421,15 @@ generated: 2026-11-29
 | 设备转 HS（TWTHS） | — | — | 500 | µs | §7.1.7.5 步骤 8a |
 | 未见到 KJKJKJ 回退 FS（TWTFS） | 1.0 | — | 2.5 | ms | §7.1.7.5 步骤 8b |
 
-> 说明：任务稿中"主机 KJ 序列 40~60ms"的单位应为 **µs**（TDCHBIT，40~60 µs/拍），整段 hub chirp 序列持续到复位结束前 100~500 µs 才停止。
+> 说明：任务稿中"主机 KJ 序列 40–60ms"的单位应为 **µs**（TDCHBIT，40–60 µs/拍），整段 hub chirp 序列持续到复位结束前 100–500 µs 才停止。
 
 ```mermaid
 flowchart LR
   A[hub 发复位 SE0 ≥10ms] --> B[设备 2.5µs 后启动 HS 握手]
-  B --> C[设备 Chirp K 1~7ms]
-  C --> D[hub ≤100µs 内回 KJ 交替 序列<br>每拍 40~60µs]
+  B --> C[设备 Chirp K 1–7ms]
+  C --> D[hub ≤100µs 内回 KJ 交替 序列<br>每拍 40–60µs]
   D --> E[设备见到 KJKJKJ<br>≤500µs 内切 HS]
-  D --> F[1~2.5ms 未见到<br>回退 FS]
+  D --> F[1–2.5ms 未见到<br>回退 FS]
 ```
 
 #### 1.3 挂起/恢复/远程唤醒
@@ -19470,10 +19470,10 @@ flowchart LR
 | 参数 | 含义 | 最小 | 最大 | 单位 | 出处 |
 |---|---|---|---|---|---|
 | TA_WAIT_BCON | A 等待 B 连接 | 1.1 | 30 | s | §5.2.1 |
-| TA_AIDL_BDIS | A-Idle 到 B 断开 | 200 | 5 | ms / s（200 ms~5 s）※ | §5.3.1 |
+| TA_AIDL_BDIS | A-Idle 到 B 断开 | 200 | 5 | ms / s（200 ms–5 s）※ | §5.3.1 |
 | TA_BIDL_ADIS | B-Idle 到 A 断开 | 155 | 200 | ms | §5.2.1 |
 | TA_BCON_SDB | B 连接短去抖 | 2.5 | — | µs | §5.2.3 |
-| TA_BCON_LDB | B 连接长去抖 | 100 | 30 | ms / s（100 ms~30 s）※ | §5.2.1 |
+| TA_BCON_LDB | B 连接长去抖 | 100 | 30 | ms / s（100 ms–30 s）※ | §5.2.1 |
 | TA_SRP_RSPNS | A 响应 SRP | — | 4.9 | s | §5.1.6 |
 | TB_SSEND_SRP | 会话结束到 B 发起 SRP | 1.5 | 2.0 | s ※ | §5.1.2 |
 | TB_SE0_SRP | SRP 前 SE0 时长 | 100 | 150 | ms ※ | §5.1.2 |
@@ -19485,7 +19485,7 @@ flowchart LR
 
 ### 3. USB 3.x LTSSM 与链路定时
 
-来源：`80-参考资料/usb-core/USB3.2-Specification-2018.zip` 内 `USB 3.2 Revision 1.0.pdf`（下称 USB 3.2 spec）。链路层定时器容差统一为 **0~+50%**（§7.5）。
+来源：`80-参考资料/usb-core/USB3.2-Specification-2018.zip` 内 `USB 3.2 Revision 1.0.pdf`（下称 USB 3.2 spec）。链路层定时器容差统一为 **0–+50%**（§7.5）。
 
 #### 3.1 LFPS 电气与信令（表 6-29/6-30，§6.9.1）
 
@@ -19499,14 +19499,14 @@ flowchart LR
 | U2/Loopback 退出 tBurst | 900 ns | — | 2 µs | — | 表 6-30（evolve #29 以 -table 重提取确认） |
 | U3 唤醒 tBurst | 80 µs | — | 10 ms | — | 表 6-30（evolve #29 确认） |
 
-> ※ 表 6-30 两行已于 evolve #29 以 -table 重提取对照原文确认（Polling.LFPS tBurst 0.6~1.4 µs、tRepeat 6~14 µs 亦同步核实）。**tNoCommonMode、tNoRxTermination** 这两个名字在 USB 3.2 规范文本中未检索到（为 USB 3.0/3.1 时代资料常用名），USB 3.2 以 tNoLFPSResponseTimeout 及表 6-29/6-30 参数承担同类判据——如需这两个符号的权威数值，请查 USB 3.0 规范原文。
+> ※ 表 6-30 两行已于 evolve #29 以 -table 重提取对照原文确认（Polling.LFPS tBurst 0.6–1.4 µs、tRepeat 6–14 µs 亦同步核实）。**tNoCommonMode、tNoRxTermination** 这两个名字在 USB 3.2 规范文本中未检索到（为 USB 3.0/3.1 时代资料常用名），USB 3.2 以 tNoLFPSResponseTimeout 及表 6-29/6-30 参数承担同类判据——如需这两个符号的权威数值，请查 USB 3.0 规范原文。
 
 #### 3.2 LTSSM 状态转移超时（表 7-12，§7.5）
 
 | 参数 | 起始状态 | 超时值 | 出处 |
 |---|---|---|---|
 | teSSInactiveQuietTimeout | eSS.Inactive.Quiet | 12 ms | 表 7-12 |
-| tRxDetectQuietTimeoutDFP | Rx.Detect.Quiet | 12 ms（min）~120 ms（max） | 表 7-12 |
+| tRxDetectQuietTimeoutDFP | Rx.Detect.Quiet | 12 ms（min）≈120 ms（max） | 表 7-12 |
 | tRxDetectQuietTimeoutUFP | Rx.Detect.Quiet | 12 ms | 表 7-12 |
 | tPollingLFPSTimeout | Polling.LFPS(+Plus) | 360 ms | 表 7-12 |
 | tPollingSCDLFPSTimeout（SSP） | Polling.LFPS | 60 µs | 表 7-12 |
@@ -19560,7 +19560,7 @@ flowchart LR
 | tPSTransition（EPR 模式） | 830 | 925 | 1020 | ms | PD R3.3 Table 7.10 |
 | tSinkEPRKeepAlive / tSourceEPRKeepAlive | 250 / 750 | 375 / 875 | 500 / 1000 | ms | PD R3.3 Table 7.10 |
 
-> 勘误（2026-11 复核）：旧版本表把 tSenderResponse 写成 24~30 ms、tFirstSourceCap 写成 100~250 ms、tPPSRequest 写成 4/6/7.5 s，均与 PD 规范 Table 7.10 不符，已按规范原文更正。Linux TCPM 的 `PD_T_*` 常量是实现取值，不能代替规范表。
+> 勘误（2026-11 复核）：旧版本表把 tSenderResponse 写成 24–30 ms、tFirstSourceCap 写成 100–250 ms、tPPSRequest 写成 4/6/7.5 s，均与 PD 规范 Table 7.10 不符，已按规范原文更正。Linux TCPM 的 `PD_T_*` 常量是实现取值，不能代替规范表。
 
 ### 5. USB Type-C（Release 2.5）
 
@@ -19605,16 +19605,16 @@ flowchart LR
 |---|---|---|---|---|---|
 | T_IFS_150（帧间隔，不可协商） | — | 150 | — | µs | Core 6.0 Vol 6 Part B §4.1.1 |
 | T_IFS_ACL_CP / T_IFS_ACL_PC / T_IFS_CIS | — | 150（默认） | — | µs | 同上（可经 Frame Space Update 按 PHY 协商） |
-| connInterval | 7.5（N×1.25） | — | 4 s（N=0x0C80） | ms | Vol 6 Part B §4.5；Vol 4 Part E（Range 0x0006~0x0C80） |
+| connInterval | 7.5（N×1.25） | — | 4 s（N=0x0C80） | ms | Vol 6 Part B §4.5；Vol 4 Part E（Range 0x0006–0x0C80） |
 | 监督超时 supervisionTimeout | 100（N×10） | — | 32 s | ms | Vol 4 Part E HCI 参数 |
 | 监督超时约束 | > (1+Max_Latency)×Subrate_Factor×connIntervalMax×2 | — | — | — | Vol 6 Part B §5.3（连接更新约束） |
 | 连接未建立即判丢 | 6×connInterval（或 6 个连接事件） | — | — | — | Vol 6 Part B §4.5.2 |
-| 传统广播事件间隔 | 20 | — | 10.24 | s | Vol 4 Part E LE Set Advertising Parameters（N×0.625 ms，0x0020~0x4000） |
+| 传统广播事件间隔 | 20 | — | 10.24 | s | Vol 4 Part E LE Set Advertising Parameters（N×0.625 ms，0x0020–0x4000） |
 | 扩展广播事件间隔 | 20 | — | 10,485.759375 | s | Vol 6 Part B（N×1.25 ms） |
 
 ### 7. 使用注意
 
-1. USB 3.x 链路层定时器公差统一 0~+50%（USB 3.2 spec §7.5）；USB 2.0 多数参数只给单边界，"最小"即规范要求。
+1. USB 3.x 链路层定时器公差统一 0–+50%（USB 3.2 spec §7.5）；USB 2.0 多数参数只给单边界，"最小"即规范要求。
 2. Type-C 明确要求 DRP 切换时钟**不要**用精密时钟源（表 4-33 前文），以便两端随机化避免死锁。
 3. 本表不含主机控制器调度类数值（帧预算、事务开销），见 [../10-树干-USB核心/13-总线带宽与调度计算.md](05-transfer-types-bandwidth.md)。
 
@@ -19696,7 +19696,7 @@ generated: 2026-11-29
 - 拖尾（Babble）—— 端点在帧结束(EOF)后仍持续发送的违规行为。
 
 - 链路训练状态机（LTSSM, Link Training and Status State Machine）—— USB 3.x 链路上电/恢复时经历的确定性状态序列（Polling→Configuration→L0 等）。
-- 设备 Chirp（TUCH）—— USB2 高速检测握手中设备发出的 1~7 ms K 电平（Table 7-5）；主机以 40~60 µs/拍的 KJ 交替应答。
+- 设备 Chirp（TUCH）—— USB2 高速检测握手中设备发出的 1–7 ms K 电平（Table 7-5）；主机以 40–60 µs/拍的 KJ 交替应答。
 ### 描述符与枚举
 
 - 描述符（Descriptor）—— 设备自述结构的二进制数据块，首字节为自身长度 bLength。
@@ -19710,10 +19710,10 @@ generated: 2026-11-29
 - 接口关联描述符（Interface Association Descriptor, IAD）—— 把多个接口绑成一个功能（复合设备用），如 CDC 的两接口。
 - 枚举（Enumeration）—— 主机检测插入、复位、取描述符、设地址与配置的完整上线流程。
 - 获取描述符（GET_DESCRIPTOR, bRequest=6）—— 标准请求，主机读取一切描述符的唯一途径。
-- 设置地址（SET_ADDRESS, bRequest=5）—— 主机为设备分配 1~127 的唯一地址，status 阶段后生效。
+- 设置地址（SET_ADDRESS, bRequest=5）—— 主机为设备分配 1–127 的唯一地址，status 阶段后生效。
 - 设置配置（SET_CONFIGURATION, bRequest=9）—— 主机选定非零配置，设备进入可用状态。
 - 请求类型位域（bmRequestType）—— 控制传输首字节：方向/类型（标准·类·厂商）/接收者（设备·接口·端点）。
-- 请求编号（bRequest）—— 控制传输第二字节，标准请求 0~12，类/厂商请求自定义。
+- 请求编号（bRequest）—— 控制传输第二字节，标准请求 0–12，类/厂商请求自定义。
 - 最大包长（wMaxPacketSize）—— 端点单包载荷上限，随速度与传输类型有不同取值域。
 - 轮询间隔（bInterval）—— 中断/同步端点的服务周期，各速度语义不同（帧数或 2 的幂微帧）。
 - BCD 版本号（bcdUSB / bcdDevice）—— 二进制编码十进制的版本字段，如 0x0200 表示 USB 2.0。
@@ -19932,7 +19932,7 @@ generated: 2026-11-29
 | CCID-1.1.pdf | ICCD/CCID 智能卡类 1.1 | [usb.org](https://www.usb.org/sites/default/files/DWG_Smart-Card_CCID_Rev110.pdf) | [CCID](18-other-classes-a.md) |
 | USBTMC-USB488-1.0.zip | USB Test & Measurement Class 1.0（含 USB488 子类） | [usb.org](https://www.usb.org/document-library/test-measurement-class-specification) | [USBTMC](19-other-classes-b.md) |
 | Billboard-1.2.2.zip | USB Billboard Device Class 1.2.2 | [usb.org](https://www.usb.org/document-library/billboard-device-class-spec-revision-122-and-adopters-agreement) | [长尾设备类](19-other-classes-b.md) |
-| AV-1.0.zip | USB Audio/Video Devices 1.0（AVFunction/AVFormat1~3） | [usb.org 直链](https://www.usb.org/sites/default/files/USB_AV_Specification_Rev_1.0.zip) | [AV 设备类详解](19-other-classes-b.md) |
+| AV-1.0.zip | USB Audio/Video Devices 1.0（AVFunction/AVFormat1–3） | [usb.org 直链](https://www.usb.org/sites/default/files/USB_AV_Specification_Rev_1.0.zip) | [AV 设备类详解](19-other-classes-b.md) |
 | AV-BDP-1.0.pdf | USB AV Basic Device Profile 1.0 | [usb.org 直链](https://www.usb.org/sites/default/files/AV_BDP_v1.0.pdf) | 同上 |
 | PHDC-1.0.zip | Personal Healthcare Devices 1.0（含勘误） | [usb.org 直链](https://www.usb.org/sites/default/files/Personal_Healthcare_1.zip) | [PHDC 健康医疗类](19-other-classes-b.md) |
 | *注* | 上表部分 zip 附 `*.txt`（pdftotext 提取文本，便于 grep 检索） | — | — |
@@ -19950,7 +19950,7 @@ generated: 2026-11-29
 | AVDTP-1.3.pdf | A/V Distribution Transport Protocol 1.3（Table 8.6 信令码/§8.21 编码能力） | [bluetooth.com](https://www.bluetooth.com/specifications/specs/a-v-distribution-transport-protocol-1-3/) · DocMan `doc_id=260860` | 同上 |
 | AVRCP-1.6.3.pdf | A/V Remote Control Profile 1.6.3（绝对音量/浏览） | **MANUAL（2026-11 起）**：files.bluetooth.com 现返回 HTML 下载页而非 PDF，须在 [bluetooth.com 规范页](https://www.bluetooth.com/specifications/specs/a-v-remote-control-profile1-6-3/) 用浏览器下载 | [经典 Profile 详解 · AVRCP](62-ble-advanced.md) |
 | HFP-1.10.pdf | Hands-Free Profile 1.10（现行最新，AT 命令/eSCO） | [bluetooth.com](https://www.bluetooth.com/specifications/specs/hands-free-profile-1-10/) | [经典 Profile 详解 · HFP](62-ble-advanced.md) |
-| Bluetooth-Core-7.0.pdf | Bluetooth Core Specification **7.0**（bluetooth.com 发布于 2026-11-03，**现行最新**；LLCP 新增 0x3D~0x4A；2026-11 新增） | [bluetooth.com](https://www.bluetooth.com/specifications/specs/core-specification-7-0/) | BLE 子树（正文仍以 6.0 为引用基线，差异逐条标注） |
+| Bluetooth-Core-7.0.pdf | Bluetooth Core Specification **7.0**（bluetooth.com 发布于 2026-11-03，**现行最新**；LLCP 新增 0x3D–0x4A；2026-11 新增） | [bluetooth.com](https://www.bluetooth.com/specifications/specs/core-specification-7-0/) | BLE 子树（正文仍以 6.0 为引用基线，差异逐条标注） |
 | HOGP-latest.pdf | HID over GATT Profile **1.1**（2025-08-05 采纳，新增 HID ISO；2026-11 新增） | [bluetooth.com](https://www.bluetooth.com/specifications/specs/hid-over-gatt-profile/) | [HOGP](60-usb-wireless-intersection.md) |
 | BAS-latest.pdf / DIS-latest.pdf | Battery Service 1.1（2022-12-20）/ Device Information Service 1.2（2026-11 新增） | [BAS](https://www.bluetooth.com/specifications/specs/battery-service/) · [DIS](https://www.bluetooth.com/specifications/specs/device-information-service/) | HOGP 必备服务 |
 | Assigned_Numbers.pdf | Bluetooth Assigned Numbers（UUID/AD Type/公司 ID 等编号权威来源；2026-11 新增） | [bluetooth.com](https://www.bluetooth.com/specifications/assigned-numbers/) | [标准 UUID 全表](63-ble-uuid.md) |
@@ -20014,7 +20014,7 @@ bash tools/spec_fetch.sh USB4
 |---|---|---|
 | **树根** | 概述、历史与全景 | `00-知识树总图.md`、`README.md` |
 | **树干** | USB 核心协议（一切枝干的基础） | `10-树干-USB核心/` |
-| **主枝（枝干）** | 设备类、接口与供电、高速演进、无线关联、主机实现、框架与API、调试安全 | `20~70` 各目录（含 `65`） |
+| **主枝（枝干）** | 设备类、接口与供电、高速演进、无线关联、主机实现、框架与API、调试安全 | `20–70` 各目录（含 `65`） |
 | **分枝** | HID、CDC、MSC、UAC、UVC、BLE 等协议族内部的子模块 | 各枝干目录下的子目录 |
 | **树叶** | 具体知识点：一个描述符、一条命令、一次配对、一个电阻值 | 各文件内的小节 |
 | **果实/枯枝** | 工具速查、术语表、失败的历史协议（Wireless USB） | `90-附录/`、`50/99-*.md` |

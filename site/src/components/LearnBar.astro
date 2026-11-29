@@ -1,16 +1,19 @@
 ---
 // 文章页学习条：本文属于哪些学习模块 + 「已读 / 已掌握」标记 + 去练习。数据来自 prepare-learn.mjs 生成的 learn.json。
 import learn from '../generated/learn.json';
+import { barePath, isEnPath, pickTitle, withLocale } from '../learn/locale';
 const L: any = learn;
-let url = Astro.url.pathname; try { url = decodeURI(url); } catch {}
+const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
+let url = barePath(Astro.url.pathname); try { url = decodeURI(url); } catch {}
+const lp = (href: string) => withLocale(en, href);
 const mods = (L.lessonIndex[url] ?? []).map((id: string) => L.modules.find((m: any) => m.id === id)).filter(Boolean);
 ---
 {mods.length > 0 && (
   <div class="learn-bar" data-pagefind-ignore>
-    <span class="lb-mods"><span aria-hidden="true">📚</span>学习中心模块：{mods.map((m: any) => <a href={`/learn/module/${m.id}/`}>{m.title}</a>)}</span>
-    <button class="mark" data-mark="read" data-url={url} aria-pressed="false">✓ 已读</button>
-    <button class="mark" data-mark="master" data-url={url} aria-pressed="false">★ 已掌握</button>
-    <a class="lb-go" href={`/learn/practice/?m=${mods[0].id}`}>练这一模块 →</a>
+    <span class="lb-mods"><span aria-hidden="true">📚</span>{en ? 'Learn modules: ' : '学习中心模块：'}{mods.map((m: any) => <a href={lp(`/learn/module/${m.id}/`)}>{pickTitle(en, m)}</a>)}</span>
+    <button class="mark" data-mark="read" data-url={url} aria-pressed="false">{en ? '✓ Read' : '✓ 已读'}</button>
+    <button class="mark" data-mark="master" data-url={url} aria-pressed="false">{en ? '★ Mastered' : '★ 已掌握'}</button>
+    <a class="lb-go" href={lp(`/learn/practice/?m=${mods[0].id}`)}>{en ? 'Practice this module →' : '练这一模块 →'}</a>
   </div>
 )}
 <script>

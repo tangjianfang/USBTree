@@ -1,0 +1,13 @@
+---
+title: Knowledge Graph
+description: "The USBTree entity and relation graph: composition, carriage, dependency, and evolution among protocols, device classes, profiles, and mechanisms. Select a node to open its defining document."
+topic: reference
+tableOfContents: false
+wide: true
+editUrl: false
+---
+import KnowledgeGraph from '../../../components/KnowledgeGraph.astro';
+
+Graph data comes from [graph/entities.yaml](repo:graph/entities.yaml) and [graph/relations.yaml](repo:graph/relations.yaml) in the repository. Every relation carries a “basis” document (`tools/validate.sh` checks that it exists). Larger nodes have more connections.
+
+<KnowledgeGraph />

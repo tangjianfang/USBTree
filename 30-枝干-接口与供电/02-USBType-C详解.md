@@ -90,7 +90,7 @@ Type-C 用**上拉/下拉电阻组合**在供电协商发生前完成"谁供电�
 | 双角色端口 | DRP (Dual-Role Port) | 上电后以周期在 DFP/UFP 之间交替尝试，直到对端确定角色；手机/笔记本普遍采用 |
 | 供电线缆 | Powered Cable | 带 E-marker、由 VCONN 供电的线缆芯片，不是数据端点 |
 
-DRP 切换周期与占空比规范给出范围（tDRP 约 50~100 ms 量级，具体见 Type-C 规范），两个 DRP 相连时靠随机抖动避免死锁。
+DRP 切换周期与占空比规范给出范围（tDRP 约 50–100 ms 量级，具体见 Type-C 规范），两个 DRP 相连时靠随机抖动避免死锁。
 
 ## 六、连接状态机概述
 
@@ -109,7 +109,7 @@ stateDiagram-v2
     Attached_SRC --> PoweredCableAttached_SRC: 先见 Ra 后见 Rd（E-marker 线）
 ```
 
-关键去抖参数：tCCDebounce 约 100~200 ms（连接确认），具体见规范。E-marker 线的连接多一个 VCONN 分配子状态。
+关键去抖参数：tCCDebounce 约 100–200 ms（连接确认），具体见规范。E-marker 线的连接多一个 VCONN 分配子状态。
 
 ## 七、电流确定时序
 
@@ -121,7 +121,7 @@ sequenceDiagram
     participant D as Sink（取电方）
     S->>C: CC1/CC2 挂 Rp 上拉
     C->>S: 方向侧 CC 经线缆连通 Rd
-    S->>S: 检测 Rd 分压 → 去抖（~100-200 ms）
+    S->>S: 检测 Rd 分压 → 去抖（≈100-200 ms）
     S->>D: VBUS 上电 5 V
     Note over D: Sink 读 CC 电压反推 Rp 档位<br/>（默认 / 1.5 A / 3.0 A）
     D->>D: 按档位决定可吸取电流

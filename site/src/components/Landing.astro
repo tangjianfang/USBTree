@@ -2,35 +2,129 @@
 import { Icon } from '@astrojs/starlight/components';
 import data from '../generated/site-data.json';
 import BuildStamp from './BuildStamp.astro';
-const { stats, stages, recent, topics, videos = [] } = data as any;
-const LEVEL: Record<number, string> = { 1: '入门', 2: '基础', 3: '进阶', 4: '专家' };
-const TOPIC_DESC: Record<string, string> = {
-  guide: '学习路线、研究路线、知识树总图与阅读说明',
-  core: '包 · 事务 · 四种传输 · 描述符 · 枚举 · 集线器 · 带宽；USB 3.x / USB4',
-  classes: 'HID、CDC、MSC、UVC、UAC、DFU、CCID、MTP、MIDI、USBTMC…',
-  power: 'Type-C、BC 1.2、USB PD 状态机与消息全表、Alt Mode、OTG',
-  ble: '链路层、广播连接、ATT/GATT、SMP、HOGP、LLCP、LE Audio',
-  platform: '主机控制器、Windows 驱动、Linux / macOS / iOS / Android 栈、虚拟 USB',
-  tools: '软件抓包工具与硬件协议分析仪（Beagle · LeCroy · Ellisys · Cynthion）：原理、选型与实战案例',
-  frameworks: 'WebUSB · WebHID · Web Serial · node-usb · libusb · hidapi · pyusb · Rust / Go / .NET',
-  ai: 'AI 辅助的 USB 工程（描述符、抓包解读、排障、规范检索）与 AI 硬件里的 USB',
-  debug: '协议分析与抓包、枚举失败排查、合规认证、BadUSB、可执行技能',
-  spec: '逐条标注规范章节号的 tech-doc：Ch9、HID/HOGP、PD R3.3、BC 1.2、LLCP',
-  labs: 'usb-labs 七个全栈实验 + 仿真器 + 产测框架 + 原生上位机',
-  reference: '速查卡、知识图谱、术语表、规范索引、给 AI 的原始文本',
+import { isEnPath, withLocale } from '../learn/locale';
+const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
+const raw = data as any;
+const pack = (en ? raw.en : raw.zh) || raw;
+const { stages, recent, topics, videos = [] } = pack;
+const stats = raw.stats || pack.stats || {};
+const u = (href: string) => withLocale(en, href);
+const TOPIC_DESC: Record<string, { zh: string; en: string }> = {
+  guide: { zh: '学习路线、研究路线、知识树总图与阅读说明', en: 'Learning paths, the research path, the knowledge-tree map, and how to read this site' },
+  core: { zh: '包 · 事务 · 四种传输 · 描述符 · 枚举 · 集线器 · 带宽；USB 3.x / USB4', en: 'Packets, transactions, the four transfers, descriptors, enumeration, hubs, bandwidth; USB 3.x / USB4' },
+  classes: { zh: 'HID、CDC、MSC、UVC、UAC、DFU、CCID、MTP、MIDI、USBTMC…', en: 'HID, CDC, MSC, UVC, UAC, DFU, CCID, MTP, MIDI, USBTMC…' },
+  power: { zh: 'Type-C、BC 1.2、USB PD 状态机与消息全表、Alt Mode、OTG', en: 'Type-C, BC 1.2, the USB PD state machine and message tables, Alt Mode, OTG' },
+  ble: { zh: '链路层、广播连接、ATT/GATT、SMP、HOGP、LLCP、LE Audio', en: 'Link layer, advertising and connections, ATT/GATT, SMP, HOGP, LLCP, LE Audio' },
+  platform: { zh: '主机控制器、Windows 驱动、Linux / macOS / iOS / Android 栈、虚拟 USB', en: 'Host controllers, Windows drivers, Linux / macOS / iOS / Android stacks, virtual USB' },
+  tools: { zh: '软件抓包工具与硬件协议分析仪（Beagle · LeCroy · Ellisys · Cynthion）：原理、选型与实战案例', en: 'Software captures and hardware analyzers (Beagle, LeCroy, Ellisys, Cynthion): how they work, how to choose, and case studies' },
+  frameworks: { zh: 'WebUSB · WebHID · Web Serial · node-usb · libusb · hidapi · pyusb · Rust / Go / .NET', en: 'WebUSB, WebHID, Web Serial, node-usb, libusb, hidapi, pyusb, Rust / Go / .NET' },
+  ai: { zh: 'AI 辅助的 USB 工程（描述符、抓包解读、排障、规范检索）与 AI 硬件里的 USB', en: 'AI-assisted USB work (descriptors, captures, troubleshooting, spec lookup) and USB in AI hardware' },
+  debug: { zh: '协议分析与抓包、枚举失败排查、合规认证、BadUSB、可执行技能', en: 'Protocol analysis, enumeration failures, compliance, BadUSB, and executable skills' },
+  spec: { zh: '逐条标注规范章节号的 tech-doc：Ch9、HID/HOGP、PD R3.3、BC 1.2、LLCP', en: 'Spec-traced notes: Chapter 9, HID/HOGP, PD R3.3, BC 1.2, LLCP' },
+  labs: { zh: 'usb-labs 七个全栈实验 + 仿真器 + 产测框架 + 原生上位机', en: 'Seven usb-labs, plus the simulator, production-test framework, and native host app' },
+  reference: { zh: '速查卡、知识图谱、术语表、规范索引、给 AI 的原始文本', en: 'Cheat sheets, the knowledge graph, glossary, specification index, and raw text for AI' },
+};
+const C = en ? {
+  eyebrow: 'USB / BLE engineering notes · traced to the specs',
+  h1a: 'From the protocol to drivers and firmware,',
+  h1b: 'a USB knowledge tree you can trace',
+  lede1: 'USB 2.0 core, device classes, Type-C/PD, USB3/USB4, Bluetooth LE, then the Windows, Linux, macOS, iOS, and Android driver stacks and virtual-USB research, plus analyzer case studies, WebHID/Node.js and other frameworks, and USB engineering in the AI era. Facts are cited to a section or table where we can. The ',
+  labs: 'usb-labs implementations',
+  lede2: ' sit beside the text so you can follow the code.',
+  ctaLearn: 'Learn: paths, practice, tests',
+  ctaResearch: 'Research path: virtual USB, drivers, firmware',
+  ctaGraph: 'Open the knowledge graph',
+  statPages: 'knowledge-tree pages',
+  statTech: 'spec readings',
+  statLabs: 'labs and tools',
+  statSpecs: 'official specs',
+  stackLabel: 'Layers of the tree',
+  stackCap: 'Open a layer · ',
+  posters: 'USB architecture posters (A4–A1 / wallpaper)',
+  paths: 'Learning paths',
+  pathsMore: 'Learn: 7 paths, progress, and practice →',
+  pages: 'pages',
+  labsN: 'labs',
+  videos: 'Code videos',
+  videosMore: 'All',
+  videosTail: 'episodes · full captions →',
+  videosSub: 'Grouped by topic. Watch in order. Figures follow the specs. Nothing autoplays.',
+  cover: 'video cover',
+  related: 'Article:',
+  scene: 'Animation source',
+  topics: 'Browse by topic',
+  newBranch: 'New',
+  items: 'items',
+  building: 'in progress',
+  tools: 'On this site',
+  recent: 'Recently updated',
+  researchEyebrow: 'Research',
+  researchH: 'Virtual USB, drivers, firmware',
+  researchP: 'Build a USB device with no hardware attached: Linux ConfigFS / FunctionFS / Raw Gadget, dummy_hcd, USB/IP, then macOS DriverKit, Windows UDE and KMDF, plus the usbsim protocol simulator and the DevStudio virtual debugger in usb-labs.',
+  researchCta: 'Open the research path',
+  ai: 'For AI',
+  aiP: 'The same knowledge is also plain text, for a RAG index or for pasting into a model:',
+  aiIndex: 'entry index',
+  aiKb: '38 topics, one file',
+  aiTech: 'spec readings, full text',
+  aiGraph: 'knowledge-graph source',
+} : {
+  eyebrow: '中文 USB / BLE 工程知识库 · 规范可溯源',
+  h1a: '从协议到驱动与固件，',
+  h1b: '一棵能溯源的 USB 知识树',
+  lede1: 'USB 2.0 核心、设备类、Type-C/PD、USB3/USB4、蓝牙 BLE，再到 Windows、Linux、macOS、iOS、Android 的驱动栈和虚拟 USB 研究，以及分析仪实战案例、WebHID/Node.js 等框架与 AI 时代的 USB 工程。事实尽量标到官方规范的章节与表号；还有配套的 ',
+  labs: 'usb-labs 实现',
+  lede2: '可以对照代码动手。',
+  ctaLearn: '进入学习中心：路径 · 练习 · 测试',
+  ctaResearch: '研究路线：虚拟 USB · 驱动 · 固件',
+  ctaGraph: '打开知识图谱',
+  statPages: '知识树文档',
+  statTech: '规范精读',
+  statLabs: '实验与工具',
+  statSpecs: '官方规范',
+  stackLabel: '知识树分层',
+  stackCap: '点任一层进入对应分枝 · ',
+  posters: 'USB 整体架构图（A4–A1 海报 / 壁纸）',
+  paths: '学习路线',
+  pathsMore: '学习中心：7 条路径 · 进度 · 练习 →',
+  pages: '篇',
+  labsN: '个实验',
+  videos: '代码视频讲解',
+  videosMore: '全部',
+  videosTail: '集 · 字幕全文 →',
+  videosSub: '按主题分组，建议按学习顺序看。数值按规范核对；点开才加载，不自动播放。',
+  cover: '视频封面',
+  related: '配套：',
+  scene: '动画源码',
+  topics: '按主题浏览',
+  newBranch: '新分枝',
+  items: '项',
+  building: '建设中',
+  tools: '站内工具',
+  recent: '最近更新',
+  researchEyebrow: '研究方向',
+  researchH: '虚拟 USB · 驱动开发 · 固件',
+  researchP: '不插硬件也能“造”一台 USB 设备：Linux ConfigFS / FunctionFS / Raw Gadget、dummy_hcd、USB/IP，再到 macOS DriverKit、Windows UDE 与 KMDF，以及 usb-labs 里的 usbsim 协议仿真器和 DevStudio 虚拟调试器。',
+  researchCta: '查看研究路线',
+  ai: '给 AI 用',
+  aiP: '同一份知识以纯文本提供，适合放进 RAG 或直接贴给大模型：',
+  aiIndex: '入口索引',
+  aiKb: '38 个主题，单文件',
+  aiTech: '规范精读全文',
+  aiGraph: '知识图谱原始数据',
 };
 const stack = [
-  { k: '平台与驱动', v: 'Windows · Linux · macOS · iOS · Android', href: '/60-枝干-主机侧与实现/', c: 'platform' },
-  { k: '设备类', v: 'HID · CDC · MSC · UVC · UAC · DFU', href: '/20-枝干-设备类协议/', c: 'classes' },
-  { k: 'USB 协议核心', v: '包 · 传输 · 描述符 · 枚举 · USB3/USB4', href: '/10-树干-USB核心/', c: 'core' },
-  { k: '接口与供电', v: 'Type-C · PD · BC 1.2 · Alt Mode', href: '/30-枝干-接口与供电/', c: 'power' },
-  { k: '无线关联', v: 'BLE · HOGP · LLCP · HCI over USB', href: '/50-枝干-无线关联/', c: 'ble' },
+  { k: en ? 'Platforms and drivers' : '平台与驱动', v: 'Windows · Linux · macOS · iOS · Android', href: '/60-枝干-主机侧与实现/', c: 'platform' },
+  { k: en ? 'Device classes' : '设备类', v: 'HID · CDC · MSC · UVC · UAC · DFU', href: '/20-枝干-设备类协议/', c: 'classes' },
+  { k: en ? 'USB protocol core' : 'USB 协议核心', v: en ? 'Packets · transfers · descriptors · enumeration · USB3/USB4' : '包 · 传输 · 描述符 · 枚举 · USB3/USB4', href: '/10-树干-USB核心/', c: 'core' },
+  { k: en ? 'Connectors and power' : '接口与供电', v: 'Type-C · PD · BC 1.2 · Alt Mode', href: '/30-枝干-接口与供电/', c: 'power' },
+  { k: en ? 'Wireless' : '无线关联', v: 'BLE · HOGP · LLCP · HCI over USB', href: '/50-枝干-无线关联/', c: 'ble' },
 ];
 const tools = [
-  { t: '速查卡', d: `${stats.cheatsheets} 张卡：请求码、描述符、类代码、PD 定时器、LLCP 操作码`, href: '/reference/cheatsheets/', i: 'list-format' },
-  { t: '知识图谱', d: `${stats.entities} 个实体、${stats.relations} 条关系，点节点直达文档`, href: '/explore/graph/', i: 'random' },
-  { t: '规范索引', d: `${stats.specs} 份官方规范，全部指向 USB-IF / Bluetooth SIG 等官方下载`, href: '/reference/specs/', i: 'document' },
-  { t: '术语表', d: '中英对照的 USB / 蓝牙术语，一页查完', href: '/90-附录/01-术语表/', i: 'open-book' },
+  { t: en ? 'Cheat sheets' : '速查卡', d: en ? `${stats.cheatsheets} cards: requests, descriptors, class codes, PD timers, LLCP opcodes` : `${stats.cheatsheets} 张卡：请求码、描述符、类代码、PD 定时器、LLCP 操作码`, href: '/reference/cheatsheets/', i: 'list-format' },
+  { t: en ? 'Knowledge graph' : '知识图谱', d: en ? `${stats.entities} entities and ${stats.relations} relations; a node opens its page` : `${stats.entities} 个实体、${stats.relations} 条关系，点节点直达文档`, href: '/explore/graph/', i: 'random' },
+  { t: en ? 'Specification index' : '规范索引', d: en ? `${stats.specs} official specs, linked to USB-IF, Bluetooth SIG, and other publishers` : `${stats.specs} 份官方规范，全部指向 USB-IF / Bluetooth SIG 等官方下载`, href: '/reference/specs/', i: 'document' },
+  { t: en ? 'Glossary' : '术语表', d: en ? 'USB and Bluetooth terms in Chinese and English, on one page' : '中英对照的 USB / 蓝牙术语，一页查完', href: '/90-附录/01-术语表/', i: 'open-book' },
 ];
 const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] = [];
 {
@@ -51,42 +145,42 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
 <div class="landing">
   <section class="hero2">
     <div class="hero2-text">
-      <p class="eyebrow">中文 USB / BLE 工程知识库 · 规范可溯源</p>
+      <p class="eyebrow">{C.eyebrow}</p>
       <BuildStamp />
-      <h1>从协议到驱动与固件，<br />一棵能溯源的 USB 知识树</h1>
-      <p class="lede">USB 2.0 核心、设备类、Type-C/PD、USB3/USB4、蓝牙 BLE，再到 Windows、Linux、macOS、iOS、Android 的驱动栈和虚拟 USB 研究，以及分析仪实战案例、WebHID/Node.js 等框架与 AI 时代的 USB 工程。事实尽量标到官方规范的章节与表号；还有配套的 <a href="/labs/">usb-labs 实现</a>可以对照代码动手。</p>
+      <h1>{C.h1a}<br />{C.h1b}</h1>
+      <p class="lede">{C.lede1}<a href={u('/labs/')}>{C.labs}</a>{C.lede2}</p>
       <div class="cta">
-        <a class="btn primary" href="/learn/">进入学习中心：路径 · 练习 · 测试 <Icon name="right-arrow" size="1rem" /></a>
-        <a class="btn" href="/guide/research/">研究路线：虚拟 USB · 驱动 · 固件</a>
-        <a class="btn ghost" href="/explore/graph/">打开知识图谱</a>
+        <a class="btn primary" href={u('/learn/')}>{C.ctaLearn} <Icon name="right-arrow" size="1rem" /></a>
+        <a class="btn" href={u('/guide/research/')}>{C.ctaResearch}</a>
+        <a class="btn ghost" href={u('/explore/graph/')}>{C.ctaGraph}</a>
       </div>
       <ul class="stats">
-        <li><b>{stats.pages}</b><span>知识树文档</span></li>
-        <li><b>{stats.techdoc}</b><span>规范精读</span></li>
-        <li><b>{stats.labs}</b><span>实验与工具</span></li>
-        <li><b>{stats.specs}</b><span>官方规范</span></li>
+        <li><b>{stats.pages}</b><span>{C.statPages}</span></li>
+        <li><b>{stats.techdoc}</b><span>{C.statTech}</span></li>
+        <li><b>{stats.labs}</b><span>{C.statLabs}</span></li>
+        <li><b>{stats.specs}</b><span>{C.statSpecs}</span></li>
       </ul>
     </div>
-    <div class="hero2-stack" aria-label="知识树分层">
+    <div class="hero2-stack" aria-label={C.stackLabel}>
       {stack.map((s, i) => (
-        <a class={`stack-layer s-${s.c}`} href={s.href} style={`--i:${i}`}>
+        <a class={`stack-layer s-${s.c}`} href={u(s.href)} style={`--i:${i}`}>
           <span class="stack-k">{s.k}</span><span class="stack-v">{s.v}</span>
         </a>
       ))}
-      <p class="stack-cap">点任一层进入对应分枝 · <a href="/posters/">🖼 USB 整体架构图（A4–A1 海报 / 壁纸）</a></p>
+      <p class="stack-cap">{C.stackCap}<a href={u('/posters/')}>🖼 {C.posters}</a></p>
     </div>
   </section>
 
   <section class="l-sec">
-    <div class="l-head"><h2>学习路线</h2><a href="/learn/">学习中心：7 条路径 · 进度 · 练习 →</a></div>
+    <div class="l-head"><h2>{C.paths}</h2><a href={u('/learn/')}>{C.pathsMore}</a></div>
     <ol class="stage-grid">
       {stages.map((s: any) => (
         <li class="stage-card">
-          <a href={`/guide/learning-paths/#${s.id}`} class="stage-link">
+          <a href={u(`/guide/learning-paths/#${s.id}`)} class="stage-link">
             <span class="stage-n">{String(s.n).padStart(2, '0')}</span>
             <span class="stage-t">{s.title}</span>
             <span class="stage-g">{s.goal}</span>
-            <span class="stage-m">{s.pages.length} 篇{s.labs.length ? ` · 🧪 ${s.labs.length} 个实验` : ''}</span>
+            <span class="stage-m">{s.pages.length} {C.pages}{s.labs.length ? ` · 🧪 ${s.labs.length} ${C.labsN}` : ''}</span>
           </a>
         </li>
       ))}
@@ -95,8 +189,8 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
 
   {videos.length > 0 && (
   <section class="l-sec">
-    <div class="l-head"><h2>代码视频讲解</h2><a href="/videos/">全部 {videos.length} 集 · 字幕全文 →</a></div>
-    <p class="l-sub">按主题分组，建议按学习顺序看。数值按规范核对；点开才加载，不自动播放。</p>
+    <div class="l-head"><h2>{C.videos}</h2><a href={u('/videos/')}>{C.videosMore} {videos.length} {C.videosTail}</a></div>
+    <p class="l-sub">{C.videosSub}</p>
     {videoGroups.map((g) => (
       <div class="vid-group">
         <h3>{g.title}</h3>
@@ -104,17 +198,17 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
         <ul class="vid-grid">
           {g.items.map((v: any) => (
             <li class="vid-card">
-              <a class="vid-main" href={`/videos/#${v.id}`}>
+              <a class="vid-main" href={u(`/videos/#${v.id}`)}>
                 <span class="vid-shot">
-                  <img src={`/videos/${v.id}.thumb.jpg`} alt={`${v.title} 视频封面`} width="640" height="360" loading="lazy" decoding="async" />
+                  <img src={`/videos/${v.id}.thumb.jpg`} alt={`${v.title} ${C.cover}`} width="640" height="360" loading="lazy" decoding="async" />
                   {v.order ? <span class="vid-ord">{String(v.order).padStart(2, '0')}</span> : null}
                 </span>
                 <span class="vid-t">{v.title}</span>
                 <span class="vid-d">▶ {v.duration}</span>
               </a>
               <span class="vid-rel">
-                {v.articleUrl && <a href={v.articleUrl}>配套：{v.articleTitle}</a>}
-                {v.sceneUrl && <a href={v.sceneUrl}>动画源码</a>}
+                {v.articleUrl && <a href={u(v.articleUrl)}>{C.related}{v.articleTitle}</a>}
+                {v.sceneUrl && <a href={v.sceneUrl}>{C.scene}</a>}
               </span>
             </li>
           ))}
@@ -125,13 +219,13 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
   )}
 
   <section class="l-sec">
-    <div class="l-head"><h2>按主题浏览</h2></div>
+    <div class="l-head"><h2>{C.topics}</h2></div>
     <div class="topic-grid">
       {topics.filter((t: any) => t.id !== 'guide').map((t: any) => (
-        <a class:list={["topic-card", { "topic-feature": ["tools", "frameworks", "ai"].includes(t.id) }]} href={t.link}>
+        <a class:list={["topic-card", { "topic-feature": ["tools", "frameworks", "ai"].includes(t.id) }]} href={u(t.link)}>
           <span class="topic-ico"><Icon name={t.icon} size="1.25rem" /></span>
-          <span class="topic-t">{t.label}{["tools", "frameworks", "ai"].includes(t.id) && <em class="topic-new">新分枝</em>}<small>{t.id === 'labs' ? `${stats.labs} 项` : t.count ? `${t.count} 篇` : '建设中'}</small></span>
-          <span class="topic-d">{TOPIC_DESC[t.id]}</span>
+          <span class="topic-t">{t.label}{["tools", "frameworks", "ai"].includes(t.id) && <em class="topic-new">{C.newBranch}</em>}<small>{t.id === 'labs' ? `${stats.labs} ${C.items}` : t.count ? `${t.count} ${C.pages}` : C.building}</small></span>
+          <span class="topic-d">{TOPIC_DESC[t.id]?.[en ? 'en' : 'zh']}</span>
         </a>
       ))}
     </div>
@@ -139,18 +233,18 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
 
   <section class="l-sec two-col">
     <div>
-      <div class="l-head"><h2>站内工具</h2></div>
+      <div class="l-head"><h2>{C.tools}</h2></div>
       <div class="tool-grid">
         {tools.map((t) => (
-          <a class="tool-card" href={t.href}><Icon name={t.i as any} size="1.25rem" /><span class="tool-t">{t.t}</span><span class="tool-d">{t.d}</span></a>
+          <a class="tool-card" href={u(t.href)}><Icon name={t.i as any} size="1.25rem" /><span class="tool-t">{t.t}</span><span class="tool-d">{t.d}</span></a>
         ))}
       </div>
     </div>
     <div>
-      <div class="l-head"><h2>最近更新</h2></div>
+      <div class="l-head"><h2>{C.recent}</h2></div>
       <ul class="recent">
         {recent.map((r: any) => (
-          <li><a href={r.url}>{r.title}</a><span>{r.section} · {r.date}</span></li>
+          <li><a href={u(r.url)}>{r.title}</a><span>{r.section} · {r.date}</span></li>
         ))}
       </ul>
     </div>
@@ -158,27 +252,27 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
 
   <section class="l-sec research">
     <div>
-      <p class="eyebrow">研究方向</p>
-      <h2>虚拟 USB · 驱动开发 · 固件</h2>
-      <p>不插硬件也能“造”一台 USB 设备：Linux ConfigFS / FunctionFS / Raw Gadget、dummy_hcd、USB/IP，再到 macOS DriverKit、Windows UDE 与 KMDF，以及 usb-labs 里的 usbsim 协议仿真器和 DevStudio 虚拟调试器。</p>
-      <a class="btn primary" href="/guide/research/">查看研究路线 <Icon name="right-arrow" size="1rem" /></a>
+      <p class="eyebrow">{C.researchEyebrow}</p>
+      <h2>{C.researchH}</h2>
+      <p>{C.researchP}</p>
+      <a class="btn primary" href={u('/guide/research/')}>{C.researchCta} <Icon name="right-arrow" size="1rem" /></a>
     </div>
     <ul class="research-list">
-      <li><a href="/tech-doc/06-linux-virtual-usb/">Linux 虚拟 USB：Gadget、Raw Gadget、USB/IP</a></li>
-      <li><a href="/tech-doc/12-cross-platform-comparison/">跨平台 USB 栈异同（含 Windows 对照）</a></li>
-      <li><a href="/60-枝干-主机侧与实现/08-WindowsUSB驱动开发/">Windows USB 驱动开发</a></li>
-      <li><a href="/labs/usbsim/">usbsim：纯软件协议仿真器</a></li>
+      <li><a href={u('/tech-doc/06-linux-virtual-usb/')}>{en ? 'Linux virtual USB: Gadget, Raw Gadget, USB/IP' : 'Linux 虚拟 USB：Gadget、Raw Gadget、USB/IP'}</a></li>
+      <li><a href={u('/tech-doc/12-cross-platform-comparison/')}>{en ? 'USB stacks compared, including Windows' : '跨平台 USB 栈异同（含 Windows 对照）'}</a></li>
+      <li><a href={u('/60-枝干-主机侧与实现/08-WindowsUSB驱动开发/')}>{en ? 'Windows USB driver development' : 'Windows USB 驱动开发'}</a></li>
+      <li><a href={u('/labs/usbsim/')}>{en ? 'usbsim: a software protocol simulator' : 'usbsim：纯软件协议仿真器'}</a></li>
     </ul>
   </section>
 
   <section class="l-sec ai">
-    <h2>给 AI 用</h2>
-    <p>同一份知识以纯文本提供，适合放进 RAG 或直接贴给大模型：</p>
+    <h2>{C.ai}</h2>
+    <p>{C.aiP}</p>
     <div class="ai-links">
-      <a href="/llms.txt"><code>/llms.txt</code><span>入口索引</span></a>
-      <a href="/ai-kb/llms-full.md"><code>/ai-kb/llms-full.md</code><span>38 个主题，单文件</span></a>
-      <a href="/tech-doc/llms-full.md"><code>/tech-doc/llms-full.md</code><span>规范精读全文</span></a>
-      <a href="/graph/entities.yaml"><code>/graph/*.yaml</code><span>知识图谱原始数据</span></a>
+      <a href="/llms.txt"><code>/llms.txt</code><span>{C.aiIndex}</span></a>
+      <a href="/ai-kb/llms-full.md"><code>/ai-kb/llms-full.md</code><span>{C.aiKb}</span></a>
+      <a href="/tech-doc/llms-full.md"><code>/tech-doc/llms-full.md</code><span>{C.aiTech}</span></a>
+      <a href="/graph/entities.yaml"><code>/graph/*.yaml</code><span>{C.aiGraph}</span></a>
     </div>
   </section>
 </div>

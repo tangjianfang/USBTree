@@ -160,7 +160,7 @@ flowchart TD
 
 | 维度 | USB 直连 | 经典蓝牙 BR/EDR | BLE | 2.4G 私有 dongle |
 |---|---|---|---|---|
-| 带宽 | 最高（GB 级） | ~2-3 Mbps（EDR） | ~0.7-1.4 Mbps 实效 | 厂商自定（通常 1-2 Mbps） |
+| 带宽 | 最高（GB 级） | ≈2-3 Mbps（EDR） | ≈0.7-1.4 Mbps 实效 | 厂商自定（通常 1-2 Mbps） |
 | 延迟 | 最低 | 中 | 较高（连接间隔下限 7.5ms+） | 最低（游戏级 1ms 回报可达） |
 | 功耗 | 无线外设不适用 | 高 | 极低 | 低（持续射频，比 BLE 耗电） |
 | 跨手机/平板 | 否 | 是 | 是 | 否（无 dongle 槽） |
@@ -205,14 +205,14 @@ flowchart TD
 
 | 项目 | 内容 |
 |---|---|
-| 无线技术 | UWB（Ultra-Wideband，超宽带），工作频段 3.1~10.6 GHz |
+| 无线技术 | UWB（Ultra-Wideband，超宽带），工作频段 3.1–10.6 GHz |
 | 波形方案 | WiMedia 联盟的 MB-OFDM（Multi-Band OFDM，多带正交频分复用），把频段切成 528 MHz 子带跳变 |
 | 速率档位 | 53.3 / 80 / 110 / 160 / 200 / 320 / 400 / 480 Mbps（自适应），对外宣传口径"480 Mbps @ 3 m，110 Mbps @ 10 m"（标称，与 USB 2.0 对齐） |
 | 规范 | USB-IF《Certified Wireless USB》1.0，2005 年 5 月发布 |
 | 拓扑 | 一个主机簇（cluster）最多 127 个设备，通过 Hub-ish 的 DWA 可扩展 |
 | 安全 | AES-128 链路加密，配对采用"线缆关联"（Cable Association，插一次线换密钥）或"数字关联"（输入 PIN） |
 
-监管差异是先天硬伤：FCC（美国）2002 年开放全频段 3.1~10.6 GHz；欧盟与日本初期只批 3.1~4.8 GHz（配合 DCR 检测规避机制），上段（6~10 GHz，即 Band Group 3+）迟迟不放行——芯片要全球销售就必须多做频段组合，成本与上市时间双双恶化。
+监管差异是先天硬伤：FCC（美国）2002 年开放全频段 3.1–10.6 GHz；欧盟与日本初期只批 3.1–4.8 GHz（配合 DCR 检测规避机制），上段（6–10 GHz，即 Band Group 3+）迟迟不放行——芯片要全球销售就必须多做频段组合，成本与上市时间双双恶化。
 
 #### 1.2 架构要点
 
@@ -259,7 +259,7 @@ timeline
 
 #### 1.6 失败原因（按重要性）
 
-1. **频谱与监管先天不足**：FCC 2002 年规则把 UWB 功率压到噪声地板附近（-41.3 dBm/MHz），实际覆盖远达不到宣传的 10 米/110 Mbps；且各洲监管不一致，欧洲、日本早期只允许 3.1~4.8 GHz 下段（DCR 时代），WiMedia 方案要靠"全频段规划"（Band Group 扩展）补救，产品一再推迟。
+1. **频谱与监管先天不足**：FCC 2002 年规则把 UWB 功率压到噪声地板附近（-41.3 dBm/MHz），实际覆盖远达不到宣传的 10 米/110 Mbps；且各洲监管不一致，欧洲、日本早期只允许 3.1–4.8 GHz 下段（DCR 时代），WiMedia 方案要靠"全频段规划"（Band Group 扩展）补救，产品一再推迟。
 2. **标准内战烧掉了时间窗口**：UWB 阵营自身分裂为 WiMedia（MB-OFDM，Intel/TI 阵营）与 UWB Forum（DS-UWB，Freescale/Motorola 阵营），IEEE 802.15.3a 无法统一，2006 年解散。三年黄金期耗在内斗上。
 3. **芯片昂贵、功耗高**：OFDM 射频+基带早期单套 BOM 数十美元，功耗数倍于后来的 BLE 方案，笔记本厂商没有动力为一个"看不见提速"的场景埋单。
 4. **对手太强**：同期 802.11n（Wi-Fi 4）把无线吞吐推到百 Mbps 实效并全面普及，"传文件"场景被 Wi-Fi 吃掉；2010 年 Wi-Fi Direct 发布，直接接管了"设备点对点直连"的定位。
@@ -300,7 +300,7 @@ MA-USB 的分层思路：USB 的端点/管道概念被映射为 MA-USB 的"通�
 
 | 指标 | WUSB（2005） | MA-USB（2015） | BLE | 2.4G 私有方案 |
 |---|---|---|---|---|
-| 峰值速率 | 480 Mbps | ~Gbps（依赖 802.11ad） | 1~2 Mbps | 1~2 Mbps（私有帧） |
+| 峰值速率 | 480 Mbps | ~Gbps（依赖 802.11ad） | 1–2 Mbps | 1–2 Mbps（私有帧） |
 | 供电目标 | 外设级（有线替代） | 坞站级 | 纽扣电池数年 | 充电电池数月~数年 |
 | 链路成本（当年口径） | 数十美元级 | 上百美元（模组） | 美元以下 | 美元以下 |
 | 穿透/覆盖 | 差（UWB 被压到噪声级） | 极差（60 GHz 怕墙） | 好（2.4 GHz） | 好（2.4 GHz） |
@@ -516,7 +516,7 @@ flowchart TD
 | HID Control Point | 0x2A4C | 写 | 0x00=挂起（SUSPEND）、0x01=退出挂起（EXIT_SUSPEND） |
 | Report | 0x2A4D | 读/写/Notify | 报告本体；同一 UUID 可有多个实例，靠 Report Reference 区分 |
 | Boot Keyboard Input Report | 0x2A22 | 读/Notify | BIOS 兼容的 8 B 键盘报告 |
-| Boot Mouse Input Report | 0x2A33 | 读/Notify | BIOS 兼容的 3~4 B 鼠标报告 |
+| Boot Mouse Input Report | 0x2A33 | 读/Notify | BIOS 兼容的 3–4 B 鼠标报告 |
 
 #### 2.2 Report Reference 描述符（0x2908）：与 USB wValue 同构
 
@@ -524,7 +524,7 @@ flowchart TD
 
 | 偏移 | 字段 | 取值 |
 |---|---|---|
-| 0 | Report ID | 1~255（0 表示无 ID） |
+| 0 | Report ID | 1–255（0 表示无 ID） |
 | 1 | Report Type | 0x01 Input / 0x02 Output / 0x03 Feature |
 
 对照 USB 的 `GET_REPORT/SET_REPORT`：`wValue 低字节 = 报告类型（1/2/3），高字节 = 报告 ID`——**同样的二元组**，两边编码同构，主机栈可以共用查找表。
@@ -533,7 +533,7 @@ flowchart TD
 
 | 服务 | UUID | 内容 |
 |---|---|---|
-| Battery Service | 0x180F | Battery Level 0x2A19（0~100%，Notify；键鼠电量显示靠它） |
+| Battery Service | 0x180F | Battery Level 0x2A19（0–100%，Notify；键鼠电量显示靠它） |
 | Device Information | 0x180A | **PnP ID 0x2A50**：VID Source(1)+VID(2)+PID(2)+Version(2)；注意 VID Source 0x01 = USB-IF 分配的 VID——BLE 设备沿用 USB 的厂商编号体系 |
 | Scan Parameters | 0x1813 | Scan Interval Window 0x2A10：外设告诉主机"请按此节奏扫描"，为主机省电 |
 

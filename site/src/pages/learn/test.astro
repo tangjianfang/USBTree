@@ -3,8 +3,12 @@ import LearnPage from '../../learn/LearnPage.astro';
 import I from '../../learn/I.astro';
 import { T } from '../../learn/T';
 import Scope from '../../learn/Scope.astro';
+import { siteLang, withLocale } from '../../learn/locale';
+const lang = Astro.props.locale === 'en' || siteLang(Astro.url.pathname) === 'en' ? 'en' as const : 'zh' as const;
+const lp = (href: string) => withLocale(lang === 'en', href);
+const TT = (k: string, v?: Record<string, unknown>) => T(k, v, lang);
 ---
-<LearnPage title={T('page.test')} titleKey="page.test" description="限时模拟测试：作答过程不给反馈，交卷后给出总分、分章节与分模块成绩以及全部错题解析。">
+<LearnPage title={TT('page.test')} titleKey="page.test" description="限时模拟测试：作答过程不给反馈，交卷后给出总分、分章节与分模块成绩以及全部错题解析。">
   <div id="setup" class="setup card-hi">
     <Scope allKey="set.allTest" />
     <fieldset class="seg"><legend><I k="set.countTime" /></legend>
@@ -32,7 +36,7 @@ import Scope from '../../learn/Scope.astro';
     const lists = shuffle([...byM.values()]); const out: any[] = [];
     while (out.length < n && lists.some((l) => l.length)) for (const l of lists) { if (l.length && out.length < n) out.push(l.pop()); }
     document.getElementById('setup')!.hidden = true;
-    runQuiz(document.getElementById('stage')!, shuffle(out), { mode: 'test', title: `${t('page.test')} · ${sel.selectedOptions[0].textContent!.replace(/（.*）/, '')}`, seconds: out.length * 60, back: '/learn/test/', again: () => location.reload() });
+    runQuiz(document.getElementById('stage')!, shuffle(out), { mode: 'test', title: `${t('page.test')} · ${sel.selectedOptions[0].textContent!.replace(/（.*）/, '')}`, seconds: out.length * 60, back: (location.pathname.startsWith('/en/') ? '/en' : '') + '/learn/test/', again: () => location.reload() });
   };
   document.getElementById('go')!.onclick = start;
 </script>

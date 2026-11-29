@@ -21,9 +21,9 @@ Usage（用法）是 HID 的"语义词汇表"：报告描述符里的每个字�
 例: 0x00010030 = Generic Desktop 页的 X 轴
 ```
 
-- Usage Page 与 Usage ID 都是 16 位编码空间（0x0000~0xFFFF），合起来是 32 位扩展 Usage（HID 1.11 §5.5 与 §6.2.2.8：高 16 位为 Usage Page、低 16 位为 Usage ID；HUT 1.7 第 3 章 Usage Pages：Usage page values are limited to 16 bits）；
+- Usage Page 与 Usage ID 都是 16 位编码空间（0x0000–0xFFFF），合起来是 32 位扩展 Usage（HID 1.11 §5.5 与 §6.2.2.8：高 16 位为 Usage Page、低 16 位为 Usage ID；HUT 1.7 第 3 章 Usage Pages：Usage page values are limited to 16 bits）；
 - `Usage Page(Generic Desktop)` 后跟 `Usage(X 0x30)`，等价于完整 Usage `0x00010030`；
-- 分配权威是 USB-IF 的《HID Usage Tables》，任何页/ID 都应能在其中查到出处，**禁止私造**——厂商私有功能应使用厂商自定义页（0xFF00~0xFFFF）。
+- 分配权威是 USB-IF 的《HID Usage Tables》，任何页/ID 都应能在其中查到出处，**禁止私造**——厂商私有功能应使用厂商自定义页（0xFF00–0xFFFF）。
 
 ## 2. 常用 Usage Page 一览
 
@@ -49,7 +49,7 @@ Usage（用法）是 HID 的"语义词汇表"：报告描述符里的每个字�
 | `0x8D` | Scale | 电子秤 |
 | `0x91` | Camera Control | 相机控制 |
 | `0x92` | Arcade | 街机设备 |
-| `0xFF00`~`0xFFFF` | Vendor Defined | 厂商私有 |
+| `0xFF00`–`0xFFFF` | Vendor Defined | 厂商私有 |
 
 传感器(Sensor)类 Usage（Windows HIDSensor 使用）由微软规范单独定义，具体页码与 ID 请查阅最新《HID Usage Tables》及微软 HID Sensors 文档。另外 0x04(Sport)、0x0B(Telephony)、0x0E(Haptics) 等页也存在，此处不展开。
 
@@ -116,7 +116,7 @@ flowchart LR
 
 ## 5. 键盘修饰键 Usage（0xE0–0xE7）
 
-Keyboard/Keypad 页(0x07)的 0xE0~0xE7 是 8 个修饰键，天然构成 1 字节位图（Boot 报告字节 0，见 [05-键盘详解.md](05-键盘详解.md)）：
+Keyboard/Keypad 页(0x07)的 0xE0–0xE7 是 8 个修饰键，天然构成 1 字节位图（Boot 报告字节 0，见 [05-键盘详解.md](05-键盘详解.md)）：
 
 | Usage ID | 修饰键 | 报告位 |
 |---|---|---|
@@ -132,7 +132,7 @@ Keyboard/Keypad 页(0x07)的 0xE0~0xE7 是 8 个修饰键，天然构成 1 字�
 ## 6. 使用规则速查
 
 1. `Usage Page` 属于 **Global** 状态：设置后一直有效，直到下次设置；`Usage/Usage Min/Usage Max` 属于 **Local**：贴完一个 Main Item 即清空（见 [02-报告描述符与Item编码.md](02-报告描述符与Item编码.md)）。
-2. 位图字段用 `Usage Minimum~Usage Maximum` 连续区间一次声明（如 LED 0x01~0x05）；离散 Usage 则逐个 `Usage` 列举。
+2. 位图字段用 `Usage Minimum–Usage Maximum` 连续区间一次声明（如 LED 0x01–0x05）；离散 Usage 则逐个 `Usage` 列举。
 3. Array 字段中，**报告值本身就是要选中的 Usage ID**，因此 Usage Min/Max 必须覆盖 Logical Min/Max 的取值范围，否则解析器查表落空。
 4. Usage 超出当前页 16 位 ID 空间的"扩展用法"（Extended Usages）在部分新版 Usage Tables 中存在，遇到时请以最新 Usage Tables 为准。
 
@@ -159,7 +159,7 @@ Keyboard/Keypad 页(0x07)的 0xE0~0xE7 是 8 个修饰键，天然构成 1 字�
 1. 确定 TLC（Application Collection 的 Usage）——决定 OS 归类；
 2. 在 Usage Tables 索引中找到对应 Usage Page，确认页码与所需 Usage ID 及其类型标注；
 3. 检查该 Usage 要求的值域/位宽（DV 类常注明建议 Logical 范围）；
-4. 厂商私有功能一律进 0xFF00~0xFFFF 厂商页，不得占用标准编号；
+4. 厂商私有功能一律进 0xFF00–0xFFFF 厂商页，不得占用标准编号；
 5. 记录版本：Usage Tables 有多个版本，编号偶有增补，描述符注释里注明依据的版本，便于回归。
 
 ## 9. Ordinal 页(0x0A)与编号语义

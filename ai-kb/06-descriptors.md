@@ -112,7 +112,7 @@ Device Descriptor（18 B）：bLength(1)=0x12, bDescriptorType(1)=0x01, bcdUSB(2
 | 4 | bNumInterfaces | 接口数 |
 | 5 | bConfigurationValue | SET_CONFIGURATION 的参数（多配置设备如"固件升级配置/正常配置"） |
 | 6 | iConfiguration | 字符串索引 |
-| 7 | bmAttributes | bit7=1(必须，历史保留)；bit6=自供电；bit5=支持远程唤醒；bit4~0 保留 |
+| 7 | bmAttributes | bit7=1(必须，历史保留)；bit6=自供电；bit5=支持远程唤醒；bit4–0 保留 |
 | 8 | bMaxPower | **单位 2 mA**：500 mA 写 0xFA=250——常被乘错的字段（[合规](51-compliance-security.md)常见不合规点） |
 
 ### 4. 接口描述符 (0x04, 9 字节) —— 功能的户口本
@@ -133,9 +133,9 @@ Device Descriptor（18 B）：bLength(1)=0x12, bDescriptorType(1)=0x01, bcdUSB(2
 
 | 偏移 | 字段 | 要点 |
 |---|---|---|
-| 2 | bEndpointAddress | bit7=方向(IN=0x80)，bit3~0=端点号 |
-| 3 | bmAttributes | bit1~0：00 控制 / 01 同步 / 10 批量 / 11 中断；bit5~3 是同步类型（同步端点专用） |
-| 4 | wMaxPacketSize | bit10~0=包长；**bit12~11 仅 HS 同步端点**：每微帧附加事务数（1/2/3 次） |
+| 2 | bEndpointAddress | bit7=方向(IN=0x80)，bit3–0=端点号 |
+| 3 | bmAttributes | bit1–0：00 控制 / 01 同步 / 10 批量 / 11 中断；bit5–3 是同步类型（同步端点专用） |
+| 4 | wMaxPacketSize | bit10–0=包长；**bit12–11 仅 HS 同步端点**：每微帧附加事务数（1/2/3 次） |
 | 6 | bInterval | 轮询间隔，语义随速率与传输类型变（换算表见[四种传输类型](05-transfer-types-bandwidth.md)） |
 
 ### 6. 其它标准描述符
