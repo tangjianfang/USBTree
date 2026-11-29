@@ -1,1 +1,47 @@
-{}
+{
+  "10-树干-USB核心/06-四种传输类型.md": {
+    "slug": "usb-transfer-types",
+    "duration": 489.632,
+    "sentences": 95,
+    "bytes": 2448480,
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en",
+    "audio": "/audio/usb-transfer-types/en/audio.mp3"
+  },
+  "10-树干-USB核心/08-枚举流程与标准请求.md": {
+    "slug": "usb-enumeration",
+    "duration": 222.981,
+    "sentences": 44,
+    "bytes": 1115160,
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en",
+    "audio": "/audio/usb-enumeration/en/audio.mp3"
+  },
+  "20-枝干-设备类协议/HID-人机接口设备/02-报告描述符与Item编码.md": {
+    "slug": "hid-report-descriptor",
+    "duration": 426.263,
+    "sentences": 89,
+    "bytes": 2131560,
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en",
+    "audio": "/audio/hid-report-descriptor/en/audio.mp3"
+  },
+  "30-枝干-接口与供电/02-USBType-C详解.md": {
+    "slug": "usb-type-c",
+    "duration": 476.554,
+    "sentences": 102,
+    "bytes": 2383080,
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en",
+    "audio": "/audio/usb-type-c/en/audio.mp3"
+  },
+  "60-枝干-主机侧与实现/固件开发入门/01-USB设备固件整体架构.md": {
+    "slug": "firmware-architecture",
+    "duration": 200.999,
+    "sentences": 42,
+    "bytes": 1005240,
+    "voice": "en-US-AvaMultilingualNeural",
+    "lang": "en",
+    "audio": "/audio/firmware-architecture/en/audio.mp3"
+  }
+}
