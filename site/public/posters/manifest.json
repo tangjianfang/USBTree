@@ -1,0 +1,238 @@
+{
+ "posters": [
+  {
+   "id": "usb-architecture-a4",
+   "paper": "A4",
+   "lvl": 1,
+   "w_mm": 297,
+   "h_mm": 210,
+   "cols": 3,
+   "body_pt": 9.98,
+   "min_pt": 6.99,
+   "svg": "usb-architecture-a4.svg",
+   "pdf": "usb-architecture-a4.pdf",
+   "pdf_bleed": "usb-architecture-a4-bleed3mm.pdf",
+   "preview": "usb-architecture-a4.preview.webp",
+   "bytes": {
+    "svg": 163234,
+    "pdf": 172478,
+    "pdf_bleed": 185590
+   }
+  },
+  {
+   "id": "usb-architecture-a3",
+   "paper": "A3",
+   "lvl": 2,
+   "w_mm": 420,
+   "h_mm": 297,
+   "cols": 4,
+   "body_pt": 8.94,
+   "min_pt": 6.26,
+   "svg": "usb-architecture-a3.svg",
+   "pdf": "usb-architecture-a3.pdf",
+   "pdf_bleed": "usb-architecture-a3-bleed3mm.pdf",
+   "preview": "usb-architecture-a3.preview.webp",
+   "bytes": {
+    "svg": 252868,
+    "pdf": 370472,
+    "pdf_bleed": 376589
+   }
+  },
+  {
+   "id": "usb-architecture-a2",
+   "paper": "A2",
+   "lvl": 3,
+   "w_mm": 594,
+   "h_mm": 420,
+   "cols": 5,
+   "body_pt": 10.44,
+   "min_pt": 7.31,
+   "svg": "usb-architecture-a2.svg",
+   "pdf": "usb-architecture-a2.pdf",
+   "pdf_bleed": "usb-architecture-a2-bleed3mm.pdf",
+   "preview": "usb-architecture-a2.preview.webp",
+   "bytes": {
+    "svg": 310407,
+    "pdf": 466218,
+    "pdf_bleed": 506397
+   }
+  },
+  {
+   "id": "usb-architecture-a1",
+   "paper": "A1",
+   "lvl": 4,
+   "w_mm": 841,
+   "h_mm": 594,
+   "cols": 6,
+   "body_pt": 12.96,
+   "min_pt": 9.07,
+   "svg": "usb-architecture-a1.svg",
+   "pdf": "usb-architecture-a1.pdf",
+   "pdf_bleed": "usb-architecture-a1-bleed3mm.pdf",
+   "preview": "usb-architecture-a1.preview.webp",
+   "bytes": {
+    "svg": 373378,
+    "pdf": 539712,
+    "pdf_bleed": 617897
+   }
+  }
+ ],
+ "wallpapers": [
+  {
+   "id": "wallpaper-phone-1179x2556-light",
+   "w": 1179,
+   "h": 2556,
+   "lvl": 1,
+   "theme": "light",
+   "cols": 1,
+   "body_px": 32.6,
+   "min_px": 22.82,
+   "png": "wallpaper-phone-1179x2556-light.png",
+   "thumb": "wallpaper-phone-1179x2556-light.thumb.webp",
+   "bytes": 117064
+  },
+  {
+   "id": "wallpaper-phone-1179x2556-dark",
+   "w": 1179,
+   "h": 2556,
+   "lvl": 1,
+   "theme": "dark",
+   "cols": 1,
+   "body_px": 32.6,
+   "min_px": 22.82,
+   "png": "wallpaper-phone-1179x2556-dark.png",
+   "thumb": "wallpaper-phone-1179x2556-dark.thumb.webp",
+   "bytes": 116298
+  },
+  {
+   "id": "wallpaper-phone-1170x2532-light",
+   "w": 1170,
+   "h": 2532,
+   "lvl": 1,
+   "theme": "light",
+   "cols": 1,
+   "body_px": 32.31,
+   "min_px": 22.62,
+   "png": "wallpaper-phone-1170x2532-light.png",
+   "thumb": "wallpaper-phone-1170x2532-light.thumb.webp",
+   "bytes": 116863
+  },
+  {
+   "id": "wallpaper-phone-1170x2532-dark",
+   "w": 1170,
+   "h": 2532,
+   "lvl": 1,
+   "theme": "dark",
+   "cols": 1,
+   "body_px": 32.31,
+   "min_px": 22.62,
+   "png": "wallpaper-phone-1170x2532-dark.png",
+   "thumb": "wallpaper-phone-1170x2532-dark.thumb.webp",
+   "bytes": 114407
+  },
+  {
+   "id": "wallpaper-desktop-1920x1080-light",
+   "w": 1920,
+   "h": 1080,
+   "lvl": 1,
+   "theme": "light",
+   "cols": 3,
+   "body_px": 19.45,
+   "min_px": 13.61,
+   "png": "wallpaper-desktop-1920x1080-light.png",
+   "thumb": "wallpaper-desktop-1920x1080-light.thumb.webp",
+   "bytes": 124766
+  },
+  {
+   "id": "wallpaper-desktop-1920x1080-dark",
+   "w": 1920,
+   "h": 1080,
+   "lvl": 1,
+   "theme": "dark",
+   "cols": 3,
+   "body_px": 19.45,
+   "min_px": 13.61,
+   "png": "wallpaper-desktop-1920x1080-dark.png",
+   "thumb": "wallpaper-desktop-1920x1080-dark.thumb.webp",
+   "bytes": 123741
+  },
+  {
+   "id": "wallpaper-desktop-2560x1440-light",
+   "w": 2560,
+   "h": 1440,
+   "lvl": 2,
+   "theme": "light",
+   "cols": 5,
+   "body_px": 17.4,
+   "min_px": 12.18,
+   "png": "wallpaper-desktop-2560x1440-light.png",
+   "thumb": "wallpaper-desktop-2560x1440-light.thumb.webp",
+   "bytes": 251385
+  },
+  {
+   "id": "wallpaper-desktop-2560x1440-dark",
+   "w": 2560,
+   "h": 1440,
+   "lvl": 2,
+   "theme": "dark",
+   "cols": 5,
+   "body_px": 17.4,
+   "min_px": 12.18,
+   "png": "wallpaper-desktop-2560x1440-dark.png",
+   "thumb": "wallpaper-desktop-2560x1440-dark.thumb.webp",
+   "bytes": 248090
+  },
+  {
+   "id": "wallpaper-desktop-3840x2160-light",
+   "w": 3840,
+   "h": 2160,
+   "lvl": 2,
+   "theme": "light",
+   "cols": 5,
+   "body_px": 26.1,
+   "min_px": 18.27,
+   "png": "wallpaper-desktop-3840x2160-light.png",
+   "thumb": "wallpaper-desktop-3840x2160-light.thumb.webp",
+   "bytes": 414697
+  },
+  {
+   "id": "wallpaper-desktop-3840x2160-dark",
+   "w": 3840,
+   "h": 2160,
+   "lvl": 2,
+   "theme": "dark",
+   "cols": 5,
+   "body_px": 26.1,
+   "min_px": 18.27,
+   "png": "wallpaper-desktop-3840x2160-dark.png",
+   "thumb": "wallpaper-desktop-3840x2160-dark.thumb.webp",
+   "bytes": 413566
+  },
+  {
+   "id": "wallpaper-desktop-5120x2880-light",
+   "w": 5120,
+   "h": 2880,
+   "lvl": 3,
+   "theme": "light",
+   "cols": 6,
+   "body_px": 28.49,
+   "min_px": 19.94,
+   "png": "wallpaper-desktop-5120x2880-light.png",
+   "thumb": "wallpaper-desktop-5120x2880-light.thumb.webp",
+   "bytes": 705397
+  },
+  {
+   "id": "wallpaper-desktop-5120x2880-dark",
+   "w": 5120,
+   "h": 2880,
+   "lvl": 3,
+   "theme": "dark",
+   "cols": 6,
+   "body_px": 28.49,
+   "min_px": 19.94,
+   "png": "wallpaper-desktop-5120x2880-dark.png",
+   "thumb": "wallpaper-desktop-5120x2880-dark.thumb.webp",
+   "bytes": 704016
+  }
+ ]
+}

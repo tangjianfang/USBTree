@@ -1,0 +1,152 @@
+---
+// USB 整体架构图：A4–A1 海报（SVG 主格式，可缩放平移）+ 分辨率壁纸。
+// 数据来自 site/public/posters/manifest.json（posters/build.sh 生成）。
+import fs from 'node:fs';
+import path from 'node:path';
+const manPath = path.join(process.cwd(), 'public/posters/manifest.json');
+const man = fs.existsSync(manPath) ? JSON.parse(fs.readFileSync(manPath, 'utf8')) : { posters: [], wallpapers: [] };
+const LV: Record<number, string> = { 1: 'L1 概览', 2: 'L2 协议要素', 3: 'L3 格式与软件栈', 4: 'L4 工程细节' };
+const kb = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`);
+const posters = [...man.posters].sort((a: any, b: any) => a.lvl - b.lvl);
+const groups: Record<string, any[]> = {};
+for (const w of man.wallpapers) (groups[`${w.w}×${w.h}`] ||= []).push(w);
+const wallLabel = (w: number, h: number) => (h > w ? (w === 1179 ? 'iPhone 15 Pro / 16 等' : 'iPhone 12–14 等') : ({ 1920: '1080p', 2560: '1440p / 2K', 3840: '4K UHD', 5120: '5K' } as any)[w] || '');
+---
+<div class="pg">
+  <div class="pg-tabs" role="tablist" aria-label="选择纸张尺寸">
+    {posters.map((p: any, i: number) => (
+      <button type="button" role="tab" class="pg-tab" aria-selected={i === 0 ? 'true' : 'false'} data-svg={`/posters/${p.svg}`} data-id={p.id}>
+        <b>{p.paper}</b><span>{LV[p.lvl]}</span>
+      </button>
+    ))}
+  </div>
+  <div class="pg-stage" tabindex="0" aria-label="架构图查看器：滚轮或双指缩放，拖动平移">
+    <img class="pg-img" alt="USB 整体架构图" src={posters.length ? `/posters/${posters[0].svg}` : ''} draggable="false" decoding="async" />
+    <div class="pg-tools">
+      <button type="button" data-z="in" aria-label="放大">＋</button>
+      <button type="button" data-z="out" aria-label="缩小">－</button>
+      <button type="button" data-z="fit" aria-label="适应窗口">适应</button>
+      <button type="button" data-z="full" aria-label="全屏">⤢</button>
+    </div>
+    <p class="pg-hint">滚轮 / 双指缩放 · 拖动平移 · 双击放大</p>
+  </div>
+  <ul class="pg-cards">
+    {posters.map((p: any) => (
+      <li class="pg-card" id={p.paper.toLowerCase()}>
+        <img src={`/posters/${p.preview}`} alt={`${p.paper} 海报预览（${LV[p.lvl]}）`} width="1600" height={Math.round(1600 * p.h_mm / p.w_mm)} loading="lazy" decoding="async" />
+        <div class="pg-meta">
+          <b>{p.paper} · {LV[p.lvl]}</b>
+          <span>{p.w_mm} × {p.h_mm} mm 横版 · {p.cols} 栏 · 正文 {p.body_pt} pt，最小字 {p.min_pt} pt</span>
+          <span class="pg-dl">
+            <a href={`/posters/${p.svg}`} download>SVG（{kb(p.bytes.svg)}）</a>
+            <a href={`/posters/${p.pdf}`} download>PDF（{kb(p.bytes.pdf)}）</a>
+            <a href={`/posters/${p.pdf_bleed}`} download>PDF 含 3 mm 出血</a>
+          </span>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <h2 id="wallpapers">高清壁纸</h2>
+  <p>按分辨率选颗粒度：手机竖屏只放分层模型、拓扑与设备类；1080p 是 L1，1440p / 4K 是 L2，5K 是 L3。每个尺寸都有浅色和深色两版，PNG 像素与屏幕一一对应。</p>
+  <ul class="pg-walls">
+    {Object.entries(groups).map(([res, ws]) => (
+      <li class="pg-wall">
+        <div class={`pg-wthumbs ${ws[0].h > ws[0].w ? 'is-phone' : ''}`}>
+          {ws.map((w: any) => (
+            <a href={`/posters/${w.png}`} download title={`下载 ${res} ${w.theme === 'dark' ? '深色' : '浅色'}`}>
+              <img src={`/posters/${w.thumb}`} alt={`${res} ${w.theme === 'dark' ? '深色' : '浅色'}壁纸`} loading="lazy" decoding="async" width={ws[0].h > ws[0].w ? 296 : 640} height={ws[0].h > ws[0].w ? 640 : 360} />
+            </a>
+          ))}
+        </div>
+        <b>{res}</b><span>{wallLabel(ws[0].w, ws[0].h)} · {LV[ws[0].lvl]}</span>
+        <span class="pg-dl">{ws.map((w: any) => <a href={`/posters/${w.png}`} download>{w.theme === 'dark' ? '深色' : '浅色'} PNG（{kb(w.bytes)}）</a>)}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  function setup(root: HTMLElement) {
+    const stage = root.querySelector<HTMLElement>('.pg-stage')!;
+    const img = root.querySelector<HTMLImageElement>('.pg-img')!;
+    let s = 1, x = 0, y = 0, base = 1;
+    const apply = () => { img.style.transform = `translate(${x}px, ${y}px) scale(${s})`; };
+    const fit = () => {
+      const r = stage.getBoundingClientRect();
+      const iw = img.naturalWidth || 1600, ih = img.naturalHeight || 1131;
+      base = Math.min(r.width / iw, r.height / ih);
+      img.style.width = `${iw * base}px`; img.style.height = `${ih * base}px`;
+      s = 1; x = (r.width - iw * base) / 2; y = (r.height - ih * base) / 2; apply();
+    };
+    const zoomAt = (k: number, cx: number, cy: number) => {
+      const ns = Math.min(24, Math.max(0.5, s * k)); const kk = ns / s;
+      x = cx - (cx - x) * kk; y = cy - (cy - y) * kk; s = ns; apply();
+    };
+    img.addEventListener('load', fit);
+    new ResizeObserver(fit).observe(stage);
+    stage.addEventListener('wheel', (e) => { e.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    const pts = new Map<number, { x: number; y: number }>(); let lastDist = 0;
+    stage.addEventListener('pointerdown', (e) => { if ((e.target as HTMLElement).closest('button')) return; stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); lastDist = 0; });
+    stage.addEventListener('pointermove', (e) => {
+      const p = pts.get(e.pointerId); if (!p) return;
+      if (pts.size === 1) { x += e.clientX - p.x; y += e.clientY - p.y; apply(); }
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const r = stage.getBoundingClientRect();
+        if (lastDist) zoomAt(d / lastDist, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+        lastDist = d;
+      }
+    });
+    const up = (e: PointerEvent) => { pts.delete(e.pointerId); lastDist = 0; };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    stage.addEventListener('dblclick', (e) => { const r = stage.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top); });
+    root.querySelectorAll<HTMLButtonElement>('.pg-tools button').forEach((b) => b.addEventListener('click', () => {
+      const r = stage.getBoundingClientRect(); const z = b.dataset.z;
+      if (z === 'in') zoomAt(1.4, r.width / 2, r.height / 2);
+      else if (z === 'out') zoomAt(1 / 1.4, r.width / 2, r.height / 2);
+      else if (z === 'fit') fit();
+      else if (z === 'full') { document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.(); }
+    }));
+    document.addEventListener('fullscreenchange', () => setTimeout(fit, 50));
+    root.querySelectorAll<HTMLButtonElement>('.pg-tab').forEach((t) => t.addEventListener('click', () => {
+      root.querySelectorAll('.pg-tab').forEach((o) => o.setAttribute('aria-selected', String(o === t)));
+      img.src = t.dataset.svg!;
+    }));
+    const hash = location.hash.slice(1);
+    const pre = hash && root.querySelector<HTMLButtonElement>(`.pg-tab[data-id$="-${hash}"]`);
+    if (pre) pre.click();
+  }
+  document.querySelectorAll<HTMLElement>('.pg').forEach(setup);
+</script>
+
+<style>
+  .pg-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .75rem; }
+  .pg-tab { display: flex; flex-direction: column; align-items: flex-start; padding: .4rem .8rem; border: 1px solid var(--sl-color-gray-5); border-radius: .5rem; background: var(--sl-color-bg); color: var(--sl-color-text); cursor: pointer; font: inherit; line-height: 1.25; }
+  .pg-tab b { font-size: 1rem; } .pg-tab span { font-size: .78rem; color: var(--sl-color-gray-3); }
+  .pg-tab[aria-selected='true'] { border-color: #0f766e; background: #0f766e; color: #fff; }
+  .pg-tab[aria-selected='true'] span { color: #ccfbf1; }
+  .pg > *, .pg-tabs > *, .pg-tools > *, .pg-stage > *, .pg-meta > *, .pg-wall > *, .pg-dl > *, .pg-wthumbs > * { margin-top: 0 !important; }
+  .pg-stage { position: relative; width: 100%; aspect-ratio: 1.414; max-height: 80vh; min-height: 18rem; overflow: hidden; border: 1px solid var(--sl-color-gray-5); border-radius: .75rem; background: #eef5f4; touch-action: none; cursor: grab; user-select: none; }
+  :root[data-theme='dark'] .pg-stage { background: #0b1416; }
+  .pg-stage:active { cursor: grabbing; }
+  .pg-stage:fullscreen { height: 100vh; border-radius: 0; }
+  .pg-img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; margin: 0 !important; }
+  .pg-tools { position: absolute; right: .6rem; top: .6rem; display: flex; gap: .35rem; }
+  .pg-tools button { min-width: 2.4rem; height: 2.4rem; border-radius: .5rem; border: 1px solid #0f766e; background: rgba(255,255,255,.92); color: #0f766e; font: inherit; font-weight: 700; cursor: pointer; padding: 0 .5rem; }
+  .pg-hint { position: absolute; left: .75rem; bottom: .5rem; margin: 0 !important; font-size: .75rem; color: #475569; background: rgba(255,255,255,.85); padding: .1rem .5rem; border-radius: .4rem; }
+  .pg-cards, .pg-walls { list-style: none; padding: 0 !important; display: grid; gap: 1rem; margin-top: 1.25rem !important; }
+  .pg-cards { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .pg-walls { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .pg-card, .pg-wall { margin: 0 !important; border: 1px solid var(--sl-color-gray-5); border-radius: .75rem; overflow: hidden; display: flex; flex-direction: column; }
+  .pg-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--sl-color-gray-5); }
+  .pg-meta { padding: .6rem .8rem .8rem; display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; }
+  .pg-meta span { color: var(--sl-color-gray-3); }
+  .pg-dl { display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: .2rem; }
+  .pg-dl a { font-weight: 600; color: #0f766e; }
+  :root[data-theme='dark'] .pg-dl a { color: #5eead4; }
+  .pg-wall { padding: .6rem .8rem .8rem; gap: .25rem; font-size: .85rem; }
+  .pg-wall > span { color: var(--sl-color-gray-3); }
+  .pg-wthumbs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-bottom: .4rem; }
+  .pg-wthumbs img { width: 100%; height: auto; display: block; border-radius: .35rem; border: 1px solid var(--sl-color-gray-5); }
+  .pg-wthumbs.is-phone { grid-template-columns: 1fr 1fr; max-width: 12rem; }
+</style>
