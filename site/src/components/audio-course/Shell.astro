@@ -1,0 +1,11 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../../styles/audio-course.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<StarlightPage frontmatter={{ title, description, topic: 'guide', tableOfContents: false, pagefind: true, pagination: false } as any}>
+  <div class="ac">
+    <slot />
+  </div>
+</StarlightPage>

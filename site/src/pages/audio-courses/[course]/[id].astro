@@ -1,0 +1,10 @@
+---
+import Episode from '../../../components/audio-course/Episode.astro';
+import catalog from '../../../data/audio-courses/catalog.json';
+
+export function getStaticPaths() {
+  return catalog.courses.flatMap((c) => c.episodes.map((ep) => ({ params: { course: c.id, id: ep.id } })));
+}
+const { course, id } = Astro.params;
+---
+<Episode courseId={course!} episodeId={id!} />

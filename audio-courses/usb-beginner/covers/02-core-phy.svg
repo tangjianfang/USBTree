@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400">
+  <rect width="1400" height="1400" fill="#0e1116"/>
+  <rect x="48" y="48" width="1304" height="1304" rx="48" fill="none" stroke="#134e4a" stroke-width="4"/>
+  
+<g transform="translate(700 300) scale(3.4) translate(-32 -32)">
+  <rect width="64" height="64" rx="14" fill="#0f766e"/>
+  <path d="M32 10v34" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 10l-5 7h10z" fill="#fff"/>
+  <path d="M32 34l-11-9v-6" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21" cy="16" r="3.6" fill="#fff"/>
+  <path d="M32 29l11-8v-4" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="39.5" y="11" width="7" height="7" rx="1.2" fill="#fff"/>
+  <circle cx="32" cy="49" r="5" fill="#fff"/>
+</g>
+
+  <text x="700" y="760" text-anchor="middle" fill="#2dd4bf" font-size="200" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Noto Sans CJK JP, sans-serif">02</text>
+  <text x="700" y="940" text-anchor="middle" fill="#e6edf3" font-size="84" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Noto Sans CJK JP, sans-serif">线与编码</text>
+  <text x="700" y="1188" text-anchor="middle" fill="#93a1b0" font-size="36" font-family="WenQuanYi Micro Hei, Noto Sans CJK SC, Noto Sans CJK JP, sans-serif">USB 基础入门</text>
+</svg>

@@ -1,0 +1,261 @@
+---
+import Shell from './Shell.astro';
+import catalog from '../../data/audio-courses/catalog.json';
+import { copy, statusLabel, type AudioLang } from '../../data/audio-courses/ui';
+import { withLocale } from '../../learn/locale';
+interface Props { courseId: string; episodeId: string; locale?: AudioLang }
+const lang: AudioLang = Astro.props.locale === 'en' ? 'en' : 'zh';
+const t = copy[lang];
+const en = lang === 'en';
+const u = (href: string) => withLocale(en, href);
+const course = catalog.courses.find((c) => c.id === Astro.props.courseId);
+const ep = course?.episodes.find((e) => e.id === Astro.props.episodeId);
+if (!course || !ep) throw new Error('missing episode');
+const idx = course.episodes.findIndex((e) => e.id === ep.id);
+const ready = ep.status === 'ready' && !!ep.audio;
+const payload = {
+  lang,
+  id: `${course.id}/${ep.id}`,
+  audio: ep.audio,
+  duration: ep.durationSec,
+  cues: ep.cues,
+  ui: { play: t.play, pause: t.pause },
+};
+const pageTitle = en ? `Episode ${idx + 1}` : ep.title;
+const pageDesc = en
+  ? 'Chinese audio lesson. Controls, downloads, and status labels on this page are in English.'
+  : ep.title;
+const zhPage = `/audio-courses/${course.id}/${ep.id}/`;
+let sectionNo = 0;
+const chapterLabels = ep.chapters.map((ch) => {
+  if (ch.kind === 'open') return 'Opening';
+  if (ch.kind === 'learn') return 'What you will learn';
+  if (ch.kind === 'recap') return 'Recap';
+  if (ch.kind === 'next') return 'Next episode';
+  sectionNo += 1;
+  return `Section ${sectionNo}`;
+});
+const specCounts = {
+  checked: ep.spec.filter((r) => r.status === '已核对').length,
+  tree: ep.spec.filter((r) => r.status === '知识树').length,
+  unverified: ep.spec.filter((r) => r.status === '待核实').length,
+};
+const mins = (sec: number) => Math.max(1, Math.round(sec / 60));
+---
+<Shell title={pageTitle} description={pageDesc}>
+  <nav class="ac-crumb" aria-label={t.courses}>
+    <a href={u('/audio-courses/')}>{t.all}</a>
+    <a href={u(`/audio-courses/${course.id}/`)}>{t.back}</a>
+  </nav>
+  {en && <p class="ac-note" lang="en">{t.langNote}</p>}
+  <header class="ac-hero">
+    <img class="ac-ep-cover" src={ep.cover} alt={t.episodeCoverAlt} width="1400" height="1400" />
+    <div>
+      {en && <p class="ac-dl"><a href={zhPage}>{copy.en.openChinese}</a></p>}
+      <p class="ac-meta">{ready ? `${mins(ep.durationSec || 0)} ${t.minutes}` : `${t.pending} · ${t.estimated} ${mins(ep.estimateSec)} ${t.minutes}`}</p>
+    </div>
+  </header>
+
+  {ready ? (
+    <section class="ac-player" aria-label={t.player} data-player>
+      <p class="ac-time"><span data-now>0:00</span> / <span data-dur>0:00</span></p>
+      <div class="ac-transport">
+        <div class="ac-buttons">
+          {ep.prev && <a href={u(`/audio-courses/${course.id}/${ep.prev}/`)}>{t.prev}</a>}
+          <button type="button" class="primary" data-play aria-pressed="false">{t.play}</button>
+          {ep.next && <a href={u(`/audio-courses/${course.id}/${ep.next}/`)}>{t.next}</a>}
+          <label>{t.speed}
+            <select class="ac-speed" data-speed>
+              {[0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => <option value={String(r)} selected={r === 1}>{r}×</option>)}
+            </select>
+          </label>
+        </div>
+        <div class="ac-seek">
+          <label for={`seek-${ep.id}`}>{t.seek}</label>
+          <input id={`seek-${ep.id}`} data-seek type="range" min="0" max="1000" value="0" step="1" />
+        </div>
+      </div>
+      <audio class="ac-hidden-audio" data-audio preload="metadata" playsinline></audio>
+      <p class="ac-meta">{t.keyboard}</p>
+    </section>
+  ) : (
+    <p class="ac-note" role="status">{t.pending}. {t.pendingDetail}</p>
+  )}
+
+  <section aria-labelledby="ac-ch">
+    <h2 id="ac-ch">{t.chapters}</h2>
+    <ol class="ac-chapters">
+      {ep.chapters.map((ch, i) => (
+        <li><button type="button" data-cue={ch.cue} data-start={ch.start ?? ''} lang={en ? 'en' : 'zh-CN'}>{en ? chapterLabels[i] : ch.title}</button></li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="ac-sub">
+    <h2 id="ac-sub">{t.subtitles}</h2>
+    {en ? (
+      <p class="ac-note" lang="en">{copy.en.scriptNote} <a href={zhPage}>{copy.en.openChinese}</a></p>
+    ) : (
+      <ol class="ac-cues" lang="zh-CN">
+        {ep.cues.map((c, i) => (
+          <li><button type="button" id={`c-${i}`} data-cue={i} data-start={c.start ?? ''} data-end={c.end ?? ''}>{c.subtitle}</button></li>
+        ))}
+      </ol>
+    )}
+  </section>
+
+  <section aria-labelledby="ac-dl">
+    <h2 id="ac-dl">{t.downloadEpisode}</h2>
+    {ready ? (
+      <p class="ac-dl">
+        <a href={ep.downloads.mp3 || '#'}>{t.downloadMp3}</a>
+        <a href={ep.downloads.srt || '#'}>{t.downloadSrt}</a>
+        <a href={ep.downloads.vtt || '#'}>{t.downloadVtt}</a>
+        <a href={ep.downloads.lrc || '#'}>{t.downloadLrc}</a>
+      </p>
+    ) : <p class="ac-meta">{t.noAudio}</p>}
+    {course.textPack && <p class="ac-dl"><a class="ac-textpack" href={course.textPack}>{t.downloadAlbum}</a></p>}
+  </section>
+
+  <section aria-labelledby="ac-notes" lang={en ? 'en' : 'zh-CN'}>
+    <h2 id="ac-notes">{t.shownotes}</h2>
+    {en ? <p class="ac-note">{copy.en.scriptNote} <a href={zhPage}>{copy.en.openChinese}</a></p> : <div class="ac-intro" set:html={ep.shownotesHtml} />}
+  </section>
+
+  <section aria-labelledby="ac-spec">
+    <h2 id="ac-spec">{t.sources}</h2>
+    {en ? (
+      <p class="ac-note" lang="en">{specCounts.checked} {t.checked}. {specCounts.tree} {t.fromTree}. {specCounts.unverified} {t.unverified}. <a href={zhPage}>{copy.en.openChinese}</a></p>
+    ) : (
+    <div class="ac-spec-wrap">
+    <table class="ac-spec">
+      <thead>
+        <tr><th>{t.claim}</th><th>{t.cite}</th><th>{t.note}</th><th>{t.state}</th></tr>
+      </thead>
+      <tbody>
+        {ep.spec.map((row) => (
+          <tr lang="zh-CN">
+            <td>{row.claim}</td><td>{row.source}</td><td>{row.note}</td>
+            <td>{en ? statusLabel('en', row.status) : row.status}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    </div>
+    )}
+  </section>
+
+  <script type="application/json" id="ac-data" is:inline set:html={JSON.stringify(payload).replace(/</g, '\\u003c')}></script>
+  <script is:inline>
+    const data = JSON.parse(document.getElementById('ac-data').textContent || '{}');
+    const root = document.querySelector('[data-player]');
+    const audio = document.querySelector('[data-audio]');
+    const buttons = [...document.querySelectorAll('[data-cue]')];
+    const rateKey = 'usbtree.ac.rate';
+    const posKey = 'usbtree.ac.pos.' + data.id;
+    const fmt = (s) => {
+      if (!Number.isFinite(s) || s < 0) s = 0;
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return m + ':' + String(sec).padStart(2, '0');
+    };
+    function cueAt(t) {
+      const cues = data.cues || [];
+      let hit = -1;
+      for (let i = 0; i < cues.length; i++) {
+        const c = cues[i];
+        if (c.start == null) break;
+        if (t + 0.02 >= c.start && t < (c.end ?? 1e9)) hit = i;
+      }
+      if (hit < 0 && cues.length && t >= (cues[cues.length - 1].end || 0)) hit = cues.length - 1;
+      return hit;
+    }
+    function mark(i) {
+      buttons.forEach((b) => {
+        const on = Number(b.getAttribute('data-cue')) === i && b.closest('.ac-cues');
+        if (b.closest('.ac-cues')) b.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+      const el = document.getElementById('c-' + i);
+      if (el) el.scrollIntoView({ block: 'nearest' });
+    }
+    function seekTo(t) {
+      if (!audio || !data.audio) return;
+      audio.currentTime = Math.max(0, t);
+      paint();
+    }
+    function paint() {
+      if (!audio) return;
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (data.duration || 0);
+      const now = audio.currentTime || 0;
+      const nowEl = document.querySelector('[data-now]');
+      const durEl = document.querySelector('[data-dur]');
+      if (nowEl) nowEl.textContent = fmt(now);
+      if (durEl) durEl.textContent = fmt(dur);
+      const range = document.querySelector('[data-seek]');
+      if (range && dur) range.value = String(Math.round(now / dur * 1000));
+      mark(cueAt(now));
+    }
+    buttons.forEach((b) => {
+      b.addEventListener('click', () => {
+        const start = b.getAttribute('data-start');
+        if (data.audio && start !== '') seekTo(Number(start));
+        else {
+          const id = b.getAttribute('data-cue');
+          const el = document.getElementById('c-' + id);
+          if (el) el.focus();
+        }
+      });
+    });
+    if (audio && data.audio) {
+      audio.src = data.audio;
+      const play = document.querySelector('[data-play]');
+      const speed = document.querySelector('[data-speed]');
+      try {
+        const saved = localStorage.getItem(rateKey);
+        if (saved && speed) { speed.value = saved; audio.playbackRate = Number(saved); }
+        const pos = Number(localStorage.getItem(posKey) || '');
+        if (pos > 1) audio.currentTime = pos;
+      } catch (e) {}
+      play?.addEventListener('click', async () => {
+        if (audio.paused) { try { await audio.play(); } catch (e) {} }
+        else audio.pause();
+      });
+      audio.addEventListener('play', () => { play.textContent = data.ui.pause; play.setAttribute('aria-pressed', 'true'); });
+      audio.addEventListener('pause', () => { play.textContent = data.ui.play; play.setAttribute('aria-pressed', 'false'); });
+      audio.addEventListener('timeupdate', () => {
+        paint();
+        try { localStorage.setItem(posKey, String(audio.currentTime || 0)); } catch (e) {}
+      });
+      audio.addEventListener('loadedmetadata', paint);
+      audio.addEventListener('ended', () => { try { localStorage.removeItem(posKey); } catch (e) {} });
+      speed?.addEventListener('change', () => {
+        audio.playbackRate = Number(speed.value);
+        try { localStorage.setItem(rateKey, speed.value); } catch (e) {}
+      });
+      document.querySelector('[data-seek]')?.addEventListener('input', (ev) => {
+        const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (data.duration || 0);
+        if (!dur) return;
+        audio.currentTime = Number(ev.target.value) / 1000 * dur;
+      });
+      play?.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          audio.currentTime = Math.max(0, (audio.currentTime || 0) + (ev.key === 'ArrowRight' ? 5 : -5));
+        }
+      });
+      root?.addEventListener('keydown', (ev) => {
+        if (ev.target !== play && ev.key === ' ') return;
+        if (ev.key === ' ' && ev.target === play) { ev.preventDefault(); play.click(); }
+      });
+      document.addEventListener('keydown', (ev) => {
+        const tag = (ev.target && ev.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        if (ev.key === ' ' && root && root.contains(document.activeElement)) {
+          ev.preventDefault();
+          play?.click();
+        }
+      });
+      paint();
+    }
+  </script>
+</Shell>

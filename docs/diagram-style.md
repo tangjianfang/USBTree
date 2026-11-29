@@ -100,5 +100,5 @@ classDef faded opacity:0.6,stroke-dasharray:4 3
 ```bash
 python3 tools/check_diagrams.py            # 风格 + 真实解析，0 error 才算通过
 cd site && npm run build                   # 0 断链
-bash tools/validate.sh                     # 16/16
+bash tools/validate.sh                     # 17/17
 ```

@@ -1,0 +1,89 @@
+# 《USB 基础入门》专辑元数据。口播句子在 episodes/*.md，本文件不拿去合成。
+id: usb-beginner
+lang: zh
+album_title: USB 基础入门
+album_title_mark: 《USB 基础入门》
+artist: USBTree
+album_artist: USBTree
+site_path: /audio-courses/usb-beginner/
+# 新课：把 track_id 改成 curriculum.yaml 里的另一条路线，modules 取其连续一段。
+# 例如通用基础路线剩下的模块、hid 路线里的 cls-hid、typec 路线里的 pwr-typec 起。
+track_id: general
+order: contiguous
+modules:
+  - core-map
+  - core-phy
+  - core-packet
+  - core-desc
+  - core-transfer
+  - core-enum
+voice:
+  name: zh-CN-Xiaochen:DragonHDLatestNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: zh-CN
+  rate: "+0%"
+  # HD 声音支持 8/16/24/48 kHz。优先 48 kHz。若服务对这个格式或这把声音返回 400/401/403，
+  # 合成器改用 fallback，并写 synth-format.json。不换声音，不升付费 SKU，不改 Azure 资源。
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: riff-48khz-16bit-mono-pcm
+  word_boundary: false
+gaps:
+  lead_in: 0.40
+  sentence: 0.26
+  chapter: 0.85
+  lead_out: 0.80
+estimate:
+  # 合成前的经验语速。真实句长以 PCM 采样数为准，测完再改这个数。
+  chars_per_sec: 4.2
+budget:
+  f0_rest_per_min: 20
+  neural_chars_per_month: 500000
+encode:
+  # 平台稿与网页稿优先同一条 CBR 128 kbps。单集低于 pages_max_mib 就两用，并加 -write_xing 0，方便 iPhone Safari 拖动。
+  # 超限则网页另压到 96k，再不行 64k。WAV 母带不进网页，也不入库。
+  platform_bitrate: 128k
+  web_bitrate: 128k
+  web_fallback_bitrates: [96k, 64k]
+  write_xing: 0
+  pages_max_mib: 24
+ai_disclosure: >-
+  本专辑使用人工智能语音合成，声音是微软 Azure 语音里的 zh-CN-Xiaochen Dragon HD，不是真人主播。
+  每一集开头也会再说一遍。内容由 USBTree 知识库改成口语，关键数字以每集节目备注里的规范核对表为准。
+intro: >-
+  这是一套给初学者的 USB 口语课，一共六集，沿着通用基础路线的前六个模块走：全局地图、物理层与信号编码、包与事务、描述符、四种传输，以及枚举和标准请求。
+  它不把知识库文章从头念一遍，表和图会改成能听懂的话。本专辑使用人工智能语音合成。
+  对得上规范章节的数字写在核对表里；知识库没给出处、又不能从库内已有引用溯源的，标成待核实，不当成事实来念。
+tags:
+  suggested: [USB, 硬件, 计算机, 协议, 入门]
+  limits:
+    - source: 喜马拉雅创作者帮助里常见的说法是每张专辑最多 5 个标签、每个不超过 8 个汉字
+      verified: false
+      note: 这次没有打开官方帮助页复核。上传时以你看见的表单为准。
+    - source: 有的第三方页面写成最多 10 个标签、每个 15 个汉字
+      verified: false
+      note: 未核实。不要按这条去填。
+episode_title_max_chars: 40
+ximalaya_intro_max_chars: 10000
+cover_px: [1400, 960]
+cover_max_bytes: 3000000
+episodes:
+  - id: 01-core-map
+    file: episodes/01-core-map.md
+    title: 第01集 USB 全局地图：版本、角色与分层
+  - id: 02-core-phy
+    file: episodes/02-core-phy.md
+    title: 第02集 四根线、上拉判速与 NRZI
+  - id: 03-core-packet
+    file: episodes/03-core-packet.md
+    title: 第03集 包、事务，以及 DATA 翻转
+  - id: 04-core-desc
+    file: episodes/04-core-desc.md
+    title: 第04集 描述符：设备怎么介绍自己
+  - id: 05-core-transfer
+    file: episodes/05-core-transfer.md
+    title: 第05集 四种传输：可靠、准时或有空再传
+  - id: 06-core-enum
+    file: episodes/06-core-enum.md
+    title: 第06集 枚举：八字节 Setup 与标准请求

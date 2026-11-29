@@ -21,3 +21,10 @@ tech-doc/shots-check/
 
 # 代码视频：中间产物不入库（成品在 site/public/videos/，入库）
 videos/out/
+
+# 音频课：WAV 母带和平台 MP3 不入库。封面、口播稿、待合成的 timing.json 入库。
+# 合成后的网页 MP3 若低于 Pages 上限，放在 site/public/audio-courses/，不写在这里。
+audio-courses/**/masters/
+audio-courses/**/*.wav
+audio-courses/**/publish/**/*.mp3
+audio-courses/**/sources/
