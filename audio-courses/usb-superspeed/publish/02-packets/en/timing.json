@@ -1,0 +1,142 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The wires exist. How is a packet acknowledged?",
+      "spoken": "The wires exist. How is a packet acknowledged?",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode is the link's ack and replay, not the whole packet poster.",
+      "spoken": "This episode is the link's ack and replay, not the whole packet poster.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A received packet gets an acknowledgement.",
+      "spoken": "A received packet gets an acknowledgement.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A bad packet asks for a replay.",
+      "spoken": "A bad packet asks for a replay.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Credit limits how far ahead the sender may run.",
+      "spoken": "Credit limits how far ahead the sender may run.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "LGOOD means the link accepted the packet.",
+      "spoken": "LGOOD means the link accepted the packet.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "LBAD means this one is wrong. Send it again.",
+      "spoken": "LBAD means this one is wrong. Send it again.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The replay unit is a link packet, not a USB 2.0 three-packet transaction.",
+      "spoken": "The replay unit is a link packet, not a USB 2.0 three-packet transaction.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson writes both commands for SuperSpeed and SuperSpeedPlus.",
+      "spoken": "The lesson writes both commands for SuperSpeed and SuperSpeedPlus.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "How far the sequence number counts differs by generation.",
+      "spoken": "How far the sequence number counts differs by generation.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode does not collapse that width into one number.",
+      "spoken": "This episode does not collapse that width into one number.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The sender cannot run ahead without limit.",
+      "spoken": "The sender cannot run ahead without limit.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Credit says whether the other side still has buffer.",
+      "spoken": "Credit says whether the other side still has buffer.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "When credit is gone, stop, and wait for it to return.",
+      "spoken": "When credit is gone, stop, and wait for it to return.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This is not the same mechanism as a USB 2.0 NAK.",
+      "spoken": "This is not the same mechanism as a USB 2.0 NAK.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NAK is a transaction handshake. Credit is link buffer.",
+      "spoken": "NAK is a transaction handshake. Credit is link buffer.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "LGOOD acknowledges. LBAD asks for a replay.",
+      "spoken": "LGOOD acknowledges. LBAD asks for a replay.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The unit of replay is a link packet.",
+      "spoken": "The unit of replay is a link packet.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Credit is about buffer that has not been freed.",
+      "spoken": "Credit is about buffer that has not been freed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next walks the link from the handshake to U0, then into sleep.",
+      "spoken": "Next walks the link from the handshake to U0, then into sleep.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

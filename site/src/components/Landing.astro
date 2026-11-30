@@ -1,6 +1,9 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
 import data from '../generated/site-data.json';
+import catalog from '../data/audio-courses/catalog.json';
+import { albumDurationSec, albumEn, audioGroups, formatClock } from '../data/audio-courses/groups';
+import { copy as audioCopy } from '../data/audio-courses/ui';
 import BuildStamp from './BuildStamp.astro';
 import { isEnPath, withLocale } from '../learn/locale';
 const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
@@ -45,9 +48,11 @@ const C = en ? {
   pathsMore: 'Learn: 7 paths, progress, and practice →',
   pages: 'pages',
   labsN: 'labs',
-  audio: 'Audio course',
-  audioMore: 'Open the album →',
-  audioSub: 'A six-episode spoken introduction in Chinese, with subtitles. The player on the English page keeps these controls in English. Voiceover files appear after synthesis; the script is already there.',
+  audio: 'Audio courses',
+  audioAll: 'All',
+  audioTail: 'albums →',
+  audioSub: 'Covers, episode counts, and duration when a voiceover exists. The path comes first, then topic albums. Synthesized episodes play in the album. Albums still waiting for audio show the script only.',
+  audioPending: audioCopy.en.pending,
   videos: 'Code videos',
   videosMore: 'All',
   videosTail: 'episodes · full captions →',
@@ -93,8 +98,10 @@ const C = en ? {
   pages: '篇',
   labsN: '个实验',
   audio: '音频课',
-  audioMore: '打开专辑 →',
-  audioSub: '六集口语课《USB 基础入门》，带字幕。配音还没合成时可以先读口播稿和规范核对表，页面上会标明「配音待生成」，不放静音文件。',
+  audioAll: '全部',
+  audioTail: '辑 →',
+  audioSub: '封面、集数，以及已经合成的时长。由入门到精通按顺序，专题单独成辑。点进专辑收听；还没合成的只放文稿，不放静音文件。',
+  audioPending: audioCopy.zh.pending,
   videos: '代码视频讲解',
   videosMore: '全部',
   videosTail: '集 · 字幕全文 →',
@@ -147,6 +154,21 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
   for (const g of videoGroups) g.items.sort((a, b) => (a.order || 0) - (b.order || 0));
   videoGroups.sort((a, b) => (a.items[0]?.groupOrder ?? 999) - (b.items[0]?.groupOrder ?? 999));
 }
+const audioById = new Map(catalog.courses.map((c) => [c.id, c]));
+const audioSections = audioGroups.map((g) => ({
+  ...g,
+  items: g.courses.map((id) => {
+    const course = audioById.get(id);
+    if (!course) throw new Error(`audio group lists missing course ${id}`);
+    if (!albumEn[id]) throw new Error(`missing English album chrome for ${id}`);
+    return course;
+  }),
+}));
+const audioGrouped = new Set(audioSections.flatMap((g) => g.items.map((c) => c.id)));
+for (const course of catalog.courses) {
+  if (!audioGrouped.has(course.id)) throw new Error(`audio course ${course.id} is not in a group`);
+}
+const audioCount = catalog.courses.length;
 ---
 <div class="landing">
   <section class="hero2">
@@ -193,6 +215,35 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
     </ol>
   </section>
 
+  <section class="l-sec" id="audio-courses">
+    <div class="l-head"><h2>{C.audio}</h2><a href={u('/audio-courses/')}>{C.audioAll} {audioCount} {C.audioTail}</a></div>
+    <p class="l-sub">{C.audioSub}</p>
+    {audioSections.map((g) => (
+      <div class="vid-group">
+        <h3>{en ? g.titleEn : g.title}</h3>
+        <p class="vid-blurb">{en ? g.blurbEn : g.blurb}</p>
+        <ul class="vid-grid aud-grid">
+          {g.items.map((c, i) => {
+            const known = albumDurationSec(en ? c.episodes.map((e) => (e as { en?: { status?: string; durationSec?: number | null } }).en || { status: 'pending' }) : c.episodes);
+            const title = en ? albumEn[c.id].title : c.titleMark;
+            return (
+              <li class="vid-card">
+                <a class="vid-main" href={u(`/audio-courses/${c.id}/`)}>
+                  <span class="vid-shot">
+                    <img src={c.cover} alt={en ? audioCopy.en.coverAlt : `${title} ${audioCopy.zh.coverAlt}`} width="1400" height="1400" loading="lazy" decoding="async" />
+                    <span class="vid-ord">{String(i + 1).padStart(2, '0')}</span>
+                  </span>
+                  <span class="vid-t" lang={en ? 'en' : 'zh-CN'}>{title}</span>
+                  <span class="vid-d">{known != null ? `▶ ${formatClock(known)} · ` : ''}{c.episodes.length} {en ? 'episodes' : '集'}{known == null ? ` · ${C.audioPending}` : ''}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </section>
+
   {videos.length > 0 && (
   <section class="l-sec">
     <div class="l-head"><h2>{C.videos}</h2><a href={u('/videos/')}>{C.videosMore} {videos.length} {C.videosTail}</a></div>
@@ -223,11 +274,6 @@ const videoGroups: { id: string; title: string; blurb: string; items: any[] }[] 
     ))}
   </section>
   )}
-
-  <section class="l-sec">
-    <div class="l-head"><h2>{C.audio}</h2><a href={u('/audio-courses/usb-beginner/')}>{C.audioMore}</a></div>
-    <p class="l-sub">{C.audioSub}</p>
-  </section>
 
   <section class="l-sec">
     <div class="l-head"><h2>{C.topics}</h2></div>

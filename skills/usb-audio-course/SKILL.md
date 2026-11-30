@@ -15,7 +15,8 @@ description: 把 USBTree 知识库改写成带字幕的中文口语课，并生�
 
 - 合成只在另一台已经放好 `~/.azure-speech/env` 的机器上做。本仓库的检查、`--dry-run` 和 `export` 不需要密钥。
 - 密钥文件只给当前用户读。脚本读到密钥后不会打印它。
-- 声音锁定：`zh-CN-Xiaochen:DragonHDLatestNeural`，区域 `southeastasia`，资源保持 Speech F0。不要改成 Dragon HD Omni、Flash，也不要升付费 SKU。
+- 中文声音锁定：`zh-CN-Xiaochen:DragonHDLatestNeural`，区域 `southeastasia`，资源保持 Speech F0。不要改成 Dragon HD Omni、Flash，也不要升付费 SKU。
+- 英文声音锁定：`en-US-AvaMultilingualNeural`（标准神经语音，F0 可用）。区域仍是 `southeastasia`，不换资源。不要用 Dragon HD、Omni 或 Flash 去读英文。英文稿放在 `en/episodes/`，文件名与中文集相同。网页文件在 `/audio-courses/<课>/<集>/en/audio.mp3`，不要放到 `/en/audio-courses/`。英文界面没有英文 MP3 时不要改播中文。合成英文：`python3 tools/audio-course/course.py synth <课程 id> --lang en`。
 - Dragon HD 没有 WordBoundary。字幕时间只能来自每一句 PCM 的采样数，再加上插入的静音。因此一句口播就是一条字幕，写的时候就拆到手机上一行能读完（不超过 42 个码位）。
 - 需要 `ffmpeg`、`ffprobe`。封面需要 `cairosvg` 和文泉驿微米黑或 Noto Sans CJK。
 - 不要提交静音或占位 MP3。不要把 WAV 放到网页上。不要把视频成片放进音频课目录或网站包。
@@ -25,7 +26,7 @@ description: 把 USBTree 知识库改写成带字幕的中文口语课，并生�
 
 1. 打开 `site/data/learn/curriculum.yaml`，选定一条 `tracks`。
 2. 复制 `audio-courses/usb-beginner/` 成新目录，改 `course.yaml` 的 `id`、`track_id`、`modules`。
-3. `modules` 必须是该路线里连续的一段，顺序与路线一致。
+3. `modules` 必须是该路线里连续的一段，顺序与路线一致。一个模块可以连续拆成多集：`modules` 仍写不重复的那一段，各集的 `module` 按这段顺序重复，不能跳过，也不能回头。
 4. 文件名 `速查表` 或路径含 `tech-doc/` 的课文放进该集的 `shownotes_only`，不单独成集。
 5. 专辑简介至少 50 字，并写明人工智能语音合成。分集标题不超过 40 字，用「第01集」起头。
 
@@ -44,11 +45,28 @@ description: 把 USBTree 知识库改写成带字幕的中文口语课，并生�
 - frontmatter：`id`、`module`、`title`、`cover`、`sources`、可选 `shownotes_only`
 - `## 口播`：`### 片头`、`### 你将学到`、若干 `### 章节：…`、`### 回顾`、`### 下集预告`
 - 句子是 `- ` 列表。一行就是一条字幕，也是一次合成请求。
+- 要在讲到某一句时出流程图，就在那一句上面放一个 `diagram` 围栏。它不进字幕，也不进 SRT。网页播放器从这一句开始显示，直到下一张图。节点和边的标签用英文，好让英文页也能画；中文说明只写 `caption`，并给 `caption_en`。颜色用 `docs/diagram-style.md` 的 classDef。不要画装饰性位图，不要把规范里没有的数字写进图。
+
+```diagram
+caption: 一台主机，经集线器接到设备
+caption_en: One host, through a hub, to devices
+mermaid: |
+  flowchart TB
+    H["Host"]:::host
+    Hub["Hub"]:::hw
+    D["Device"]:::device
+    H --> Hub --> D
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+```
 - 需要特殊读法时，在下一行缩进写 `朗读：`。这一行不再套读音规则。
 - `## 规范核对表`：四列「说法 / 出处 / 要点 / 状态」
 - `## 节目备注`：给人看的出处链接
 
 片头第一句要说明这是人工智能语音合成。数字范围用连接号 `–`，不要用 `~`（Markdown 会把它当删除线）。
+
+英文稿用同样的结构，标题可以写成英文：`## Script`、`### Opening`、`### You will learn`、`### Chapter: …`、`### Recap`、`### Next`，核对表用 `## Spec check`，备注用 `## Show notes`。第一句要说明声音是 Azure Ava，是合成语音，不是真人。一句英文不超过 96 个码位。节点标签保持英文。英文页在配音生成之后可以显示这些英文字幕。
 
 读音规则在 `tools/audio-course/spoken.py`，从 `tools/gen_tts.py` 的 `spoken()` 和 `videos/tools/voiceover.py` 复制而来。不要改那两个原文件。
 
@@ -105,6 +123,7 @@ WAV 母带写到 `audio-courses/<id>/masters/`，已 gitignore。
 - 光栅化正方形封面：1400 与 960，PNG 入库，小于 3 MB。深色底 `#0e1116`，青色 `#0f766e` / `#2dd4bf`。不要二维码、微信号或「精品」角标。
 - 写 `publish/` 里的专辑简介、上传清单、每集文稿和简介。
 - 尚无音频时写 `timing.json`，`start`/`end` 为 null。不写假的 SRT。
+- 图写进播放器数据，也写进该集 `文稿.md` 对应章节。SRT、VTT、LRC 仍然只是句子。
 - 打一个不含音频的 `album-text.zip`。整张专辑的 128 kbps 音频包会超过网页单文件上限，不要放到 Pages。
 - 若单集已合成且低于 24 MiB，把 `audio.mp3` 和字幕复制到 `site/public/audio-courses/`。
 - 更新 `site/src/data/audio-courses/catalog.json`。播放器数据不含朗读稿。
@@ -121,7 +140,7 @@ python3 tools/audio-course/course.py validate usb-beginner
 
 检查口播、核对表、标题长度、人工智能声明、封面尺寸、字幕长度、播放器数据和稿子的哈希是否一致。已有 MP3 时再对 ffprobe 时长和最后一条字幕，并拒绝平均音量过低的占位文件。没有音频、且没有假字幕，是合法的「待生成」状态。
 
-`tools/validate.sh` 的第 17 项会跑这一检查。第 16 项仍是英文站可见中文扫描，不要改它的编号，也不要放宽它。
+`tools/validate.sh` 的第 17 项会跑这一检查，而且不带课程 id，所以 `audio-courses/` 里的每一门都会查，并要求 `catalog.json`、首页分组和英文专辑文案是同一组课。第 16 项仍是英文站可见中文扫描，不要改它的编号，也不要放宽它。
 
 ## 10. 网站播放器
 

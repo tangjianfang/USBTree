@@ -95,6 +95,17 @@ def spoken(text: str) -> str:
     return s
 
 
+def spoken_en(text: str) -> str:
+    """英文口播的读法。不要套中文规则，否则 § 会被念成「第」。"""
+    s = text.strip()
+    s = s.replace("§", "section ")
+    s = re.sub(r"\b0x([0-9A-Fa-f]+)\b", lambda m: "hex " + " ".join(m.group(1).upper()), s)
+    s = s.replace("≥", " at least ").replace("≤", " at most ")
+    s = s.replace("–", " to ").replace("—", ", ")
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
+
+
 def self_test() -> list[str]:
     """返回失败说明。空列表表示通过。"""
     cases = {

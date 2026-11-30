@@ -1,0 +1,460 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode is how the host uses endpoint zero to give a device an address.",
+      "spoken": "This episode is how the host uses endpoint zero to give a device an address.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The core is 8 bytes. The standard requests all fit in those 8 bytes.",
+      "spoken": "The core is 8 bytes. The standard requests all fit in those 8 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "What each field of the Setup packet means.",
+      "spoken": "What each field of the Setup packet means.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The order from attach to SET_CONFIGURATION.",
+      "spoken": "The order from attach to SET_CONFIGURATION.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Which recipient codes are defined, and which are reserved.",
+      "spoken": "Which recipient codes are defined, and which are reserved.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The data packet is fixed at 8 bytes, and it uses DATA0.",
+      "spoken": "The data packet is fixed at 8 bytes, and it uses DATA0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bit D7 is direction. 1 means data from device to host, which is IN.",
+      "spoken": "Bit D7 is direction. 1 means data from device to host, which is IN.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "D6 and D5 are the type. 00 standard, 01 class, 10 vendor, 11 reserved.",
+      "spoken": "D6 and D5 are the type. 00 standard, 01 class, 10 vendor, 11 reserved.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The low five bits, D4 through D0, are the recipient.",
+      "spoken": "The low five bits, D4 through D0, are the recipient.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "00000 is the device. 00001 is the interface. 00010 is the endpoint. 00011 is other.",
+      "spoken": "00000 is the device. 00001 is the interface. 00010 is the endpoint. 00011 is other.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "From 00100 through 11111, the codes are reserved.",
+      "spoken": "From 00100 through 11111, the codes are reserved.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "00011 means other.",
+      "spoken": "00011 means other.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode does not invent a job for that code.",
+      "spoken": "This episode does not invent a job for that code.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bytes five and six are wIndex. A device request often uses 0.",
+      "spoken": "Bytes five and six are wIndex. A device request often uses 0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An interface request puts the interface number there.",
+      "spoken": "An interface request puts the interface number there.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An endpoint request puts the endpoint address there.",
+      "spoken": "An endpoint request puts the endpoint address there.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson gives eight example bytes for reading the device descriptor.",
+      "spoken": "The lesson gives eight example bytes for reading the device descriptor.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "They are 80, 06, 00, 01, 00, 00, 40, 00.",
+      "spoken": "They are 80, 06, 00, 01, 00, 00, 40, 00.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "80 means IN, standard, recipient device.",
+      "spoken": "80 means IN, standard, recipient device.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "06 is GET_DESCRIPTOR.",
+      "spoken": "06 is GET_DESCRIPTOR.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "00 01 puts the descriptor type in the high byte and the index in the low byte.",
+      "spoken": "00 01 puts the descriptor type in the high byte and the index in the low byte.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Type 01 is the device descriptor. Index 0.",
+      "spoken": "Type 01 is the device descriptor. Index 0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The next two zeros are wIndex. For a device descriptor this is not a language id.",
+      "spoken": "The next two zeros are wIndex. For a device descriptor this is not a language id.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "40 00 is length 64, little-endian, low byte first.",
+      "spoken": "40 00 is length 64, little-endian, low byte first.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The first read often asks for 64 bytes, or fewer, to probe endpoint zero.",
+      "spoken": "The first read often asks for 64 bytes, or fewer, to probe endpoint zero.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An 18-byte descriptor does not exceed that request.",
+      "spoken": "An 18-byte descriptor does not exceed that request.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson lists eleven standard requests. The numbers are not a neat 0 to 11.",
+      "spoken": "The lesson lists eleven standard requests. The numbers are not a neat 0 to 11.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "GET_STATUS is 0, direction IN. It reads self-powered, remote wake, or halt.",
+      "spoken": "GET_STATUS is 0, direction IN. It reads self-powered, remote wake, or halt.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SET_ADDRESS sets an address from 1 to 127.",
+      "spoken": "SET_ADDRESS sets an address from 1 to 127.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SET_CONFIGURATION writes the configuration value. Writing 0 unconfigures.",
+      "spoken": "SET_CONFIGURATION writes the configuration value. Writing 0 unconfigures.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An unknown request should STALL cleanly. Do not wedge endpoint zero.",
+      "spoken": "An unknown request should STALL cleanly. Do not wedge endpoint zero.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device pulls D+ or D- high. The host sees the attach.",
+      "spoken": "The device pulls D+ or D- high. The host sees the attach.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host waits out debounce, then drives the port into reset.",
+      "spoken": "The host waits out debounce, then drives the port into reset.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Reset is SE0 for at least 10 milliseconds. A high-speed device then chirps.",
+      "spoken": "Reset is SE0 for at least 10 milliseconds. A high-speed device then chirps.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "After reset, the device waits on address 0.",
+      "spoken": "After reset, the device waits on address 0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host sends GET_DESCRIPTOR for the device descriptor, often length 64.",
+      "spoken": "The host sends GET_DESCRIPTOR for the device descriptor, often length 64.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That step probes how much endpoint zero can take.",
+      "spoken": "That step probes how much endpoint zero can take.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Many hosts reset once more. The lesson says most hosts, not every host must.",
+      "spoken": "Many hosts reset once more. The lesson says most hosts, not every host must.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Then SET_ADDRESS gives a non-zero address.",
+      "spoken": "Then SET_ADDRESS gives a non-zero address.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device switches address only after the status stage completes.",
+      "spoken": "The device switches address only after the status stage completes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host uses the new address and reads all 18 bytes of the device descriptor.",
+      "spoken": "The host uses the new address and reads all 18 bytes of the device descriptor.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Then the configuration. First the 9-byte header, for the total length, then the whole bundle.",
+      "spoken": "Then the configuration. First the 9-byte header, for the total length, then the whole bundle.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Strings: language table first, then vendor, product, and serial by index.",
+      "spoken": "Strings: language table first, then vendor, product, and serial by index.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Last is SET_CONFIGURATION. The device is configured, and the class driver binds.",
+      "spoken": "Last is SET_CONFIGURATION. The device is configured, and the class driver binds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "After reset, firmware must answer on address 0.",
+      "spoken": "After reset, firmware must answer on address 0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson mentions a shorter millisecond figure with no spec section.",
+      "spoken": "The lesson mentions a shorter millisecond figure with no spec section.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That figure is left out of the recording. Address 0 must answer when reset ends.",
+      "spoken": "That figure is left out of the recording. Address 0 must answer when reset ends.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Endpoint zero must not NAK forever on SETUP or on the status stage.",
+      "spoken": "Endpoint zero must not NAK forever on SETUP or on the status stage.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A long descriptor is split on endpoint zero's max packet.",
+      "spoken": "A long descriptor is split on endpoint zero's max packet.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A class descriptor, such as a report descriptor, is routed to its interface.",
+      "spoken": "A class descriptor, such as a report descriptor, is routed to its interface.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SET_ADDRESS moves from host to device, so D7 is 0.",
+      "spoken": "SET_ADDRESS moves from host to device, so D7 is 0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The type is standard. The recipient is the device. The low five bits are all 0.",
+      "spoken": "The type is standard. The recipient is the device. The low five bits are all 0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "So the first byte is 0. That is the opposite of the 80 used to read a descriptor.",
+      "spoken": "So the first byte is 0. That is the opposite of the 80 used to read a descriptor.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The request number is 5. The lesson's table writes it as hex 05.",
+      "spoken": "The request number is 5. The lesson's table writes it as hex 05.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "wValue carries the new address, from 1 to 127.",
+      "spoken": "wValue carries the new address, from 1 to 127.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "wIndex is 0. wLength is 0. There is no data stage.",
+      "spoken": "wIndex is 0. wLength is 0. There is no data stage.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device finishes the status stage before it leaves address 0.",
+      "spoken": "The device finishes the status stage before it leaves address 0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If SET_ADDRESS was ACKed and the device still answers only address 0, it switched late.",
+      "spoken": "If SET_ADDRESS was ACKed and the device still answers only address 0, it switched late.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Reading a configuration uses GET_DESCRIPTOR with type 02.",
+      "spoken": "Reading a configuration uses GET_DESCRIPTOR with type 02.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The first wLength can be just enough for the 9-byte header.",
+      "spoken": "The first wLength can be just enough for the 9-byte header.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If the device never leaves address 0, look at the clock and at the declared packet size.",
+      "spoken": "If the device never leaves address 0, look at the clock and at the declared packet size.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "After enumeration, the class driver keeps using endpoint zero.",
+      "spoken": "After enumeration, the class driver keeps using endpoint zero.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It sets the type bits to class, D6 and D5 equal to 01.",
+      "spoken": "It sets the type bits to class, D6 and D5 equal to 01.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A human-interface set-report uses request hex 09.",
+      "spoken": "A human-interface set-report uses request hex 09.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A communications-class line coding uses request hex 20.",
+      "spoken": "A communications-class line coding uses request hex 20.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A vendor request sets the type bits to 10.",
+      "spoken": "A vendor request sets the type bits to 10.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Every class request table starts by reading those five recipient bits.",
+      "spoken": "Every class request table starts by reading those five recipient bits.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A composite device puts class 0 at device level, or the miscellaneous class code.",
+      "spoken": "A composite device puts class 0 at device level, or the miscellaneous class code.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Eight-byte Setup. The first byte is direction, type, and recipient.",
+      "spoken": "Eight-byte Setup. The first byte is direction, type, and recipient.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Recipients: 00000 device, 00001 interface, 00010 endpoint, 00011 other.",
+      "spoken": "Recipients: 00000 device, 00001 interface, 00010 endpoint, 00011 other.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "00100 through 11111 are reserved. Do not name them.",
+      "spoken": "00100 through 11111 are reserved. Do not name them.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The next album continues with hubs, suspend, and errors.",
+      "spoken": "The next album continues with hubs, suspend, and errors.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Human interface, Type-C, and SuperSpeed are separate albums.",
+      "spoken": "Human interface, Type-C, and SuperSpeed are separate albums.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

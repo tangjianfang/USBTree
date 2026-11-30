@@ -9,7 +9,7 @@ from pathlib import Path
 
 import yaml
 
-from spoken import spoken
+from spoken import spoken, spoken_en
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSES = ROOT / "audio-courses"
@@ -29,12 +29,21 @@ SHOWNOTES_NAME = re.compile(r"速查表|tech-doc/")
 
 
 @dataclass
+class Diagram:
+    """跟某一句一起出现的流程图。节点标签用英文，中文只放 caption。"""
+    caption: str
+    caption_en: str
+    mermaid: str
+
+
+@dataclass
 class Cue:
     subtitle: str
     spoken: str
     chapter: str
     chapter_index: int
     override: bool
+    diagram: Diagram | None = None
 
 
 @dataclass
@@ -66,6 +75,7 @@ class Episode:
     spec: list[SpecRow]
     shownotes: str
     raw: str
+    lang: str = "zh"
 
     @property
     def spoken_text(self) -> str:
@@ -78,6 +88,7 @@ class Course:
     path: Path
     raw: dict
     episodes: list[Episode]
+    en_episodes: list[Episode]
 
     @property
     def dir(self) -> Path:
@@ -101,13 +112,14 @@ def discover(course_id: str | None = None) -> list[Path]:
 
 def _kind(title: str) -> str:
     t = title.strip()
-    if t in {"片头", "开场", "AI 声明", "AI声明"}:
+    low = t.lower()
+    if t in {"片头", "开场", "AI 声明", "AI声明"} or low in {"opening", "cold open"}:
         return "open"
-    if t in {"你将学到", "你将学到什么"}:
+    if t in {"你将学到", "你将学到什么"} or low.startswith("you will learn"):
         return "learn"
-    if t in {"回顾", "复盘"}:
+    if t in {"回顾", "复盘"} or low in {"recap", "review"}:
         return "recap"
-    if t.startswith("下集"):
+    if t.startswith("下集") or low.startswith("next"):
         return "next"
     return "chapter"
 
@@ -133,19 +145,35 @@ def _section(body: str, name: str) -> str:
     return rest[: nxt.start()] if nxt else rest
 
 
-def parse_episode(path: Path) -> Episode:
+def parse_episode(path: Path, lang: str = "zh") -> Episode:
     raw = path.read_text(encoding="utf-8")
     fm, body = _split_frontmatter(raw)
-    spoken_src = _section(body, "口播")
+    spoken_src = _section(body, "口播") or _section(body, "Script")
     if not spoken_src.strip():
-        raise SystemExit(f"{path} 缺少 ## 口播")
+        raise SystemExit(f"{path} 缺少 ## 口播 或 ## Script")
     chapters: list[Chapter] = []
     current: Chapter | None = None
-    for line in spoken_src.splitlines():
+    pending: Diagram | None = None
+    lines = spoken_src.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("```diagram"):
+            buf: list[str] = []
+            i += 1
+            while i < len(lines) and lines[i].strip() != "```":
+                buf.append(lines[i])
+                i += 1
+            if i >= len(lines):
+                raise SystemExit(f"{path} 的图示围栏没有结束")
+            pending = _parse_diagram(path, "\n".join(buf))
+            i += 1
+            continue
         if line.startswith("### "):
             title = line[4:].strip()
             current = Chapter(title=title, kind=_kind(title))
             chapters.append(current)
+            i += 1
             continue
         if line.startswith("- "):
             if current is None:
@@ -154,22 +182,30 @@ def parse_episode(path: Path) -> Episode:
             text = line[2:].strip()
             if text.startswith("字幕："):
                 text = text[3:].strip()
-            current.cues.append(Cue(text, "", current.title, len(chapters) - 1, False))
+            current.cues.append(Cue(text, "", current.title, len(chapters) - 1, False, pending))
+            pending = None
+            i += 1
             continue
         m = re.match(r"^\s+朗读[:：]\s*(.+)$", line)
         if m and current and current.cues:
             current.cues[-1].spoken = m.group(1).strip()
             current.cues[-1].override = True
+        i += 1
+    if pending is not None and current and current.cues:
+        current.cues[-1].diagram = pending
+        pending = None
+    elif pending is not None:
+        raise SystemExit(f"{path} 有一张图没有落到任何一句口播上")
     cues: list[Cue] = []
     for ch in chapters:
         for cue in ch.cues:
             if not cue.override:
-                cue.spoken = spoken(cue.subtitle)
+                cue.spoken = spoken(cue.subtitle) if lang != "en" else spoken_en(cue.subtitle)
             if not cue.spoken:
                 raise SystemExit(f"{path} 有一句朗读稿为空：{cue.subtitle[:40]}")
             cues.append(cue)
-    spec = _parse_spec(_section(body, "规范核对表"))
-    shownotes = _section(body, "节目备注").strip()
+    spec = _parse_spec(_section(body, "规范核对表") or _section(body, "Spec check"))
+    shownotes = (_section(body, "节目备注") or _section(body, "Show notes")).strip()
     return Episode(
         id=str(fm.get("id") or path.stem),
         module=str(fm.get("module") or ""),
@@ -183,6 +219,21 @@ def parse_episode(path: Path) -> Episode:
         spec=spec,
         shownotes=shownotes,
         raw=raw,
+        lang=lang,
+    )
+
+
+def _parse_diagram(path: Path, text: str) -> Diagram:
+    data = yaml.safe_load(text) or {}
+    if not isinstance(data, dict):
+        raise SystemExit(f"{path} 的图示不是 YAML")
+    mermaid = str(data.get("mermaid") or "").strip("\n")
+    if "```" in mermaid:
+        raise SystemExit(f"{path} 的图示不要再套一层围栏")
+    return Diagram(
+        caption=str(data.get("caption") or "").strip(),
+        caption_en=str(data.get("caption_en") or "").strip(),
+        mermaid=mermaid,
     )
 
 
@@ -194,7 +245,7 @@ def _parse_spec(text: str) -> list[SpecRow]:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if not cells or all(re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) or c == "" for c in cells):
             continue
-        if cells[0] in {"口播说法", "说法"}:
+        if cells[0] in {"口播说法", "说法", "Claim"}:
             continue
         while len(cells) < 4:
             cells.append("")
@@ -215,7 +266,24 @@ def load_course(path: Path) -> Course:
         if item.get("title") and item["title"] != ep.title:
             raise SystemExit(f"{ep_path} 标题与 course.yaml 不一致")
         eps.append(ep)
-    return Course(id=str(raw.get("id") or path.parent.name), path=path, raw=raw, episodes=eps)
+    en_eps: list[Episode] = []
+    en_dir = path.parent / "en" / "episodes"
+    if en_dir.is_dir() or raw.get("en_voice"):
+        for item in raw.get("episodes") or []:
+            ep_path = en_dir / Path(item["file"]).name
+            if not ep_path.exists():
+                raise SystemExit(f"缺少英文口播 {ep_path}")
+            en_ep = parse_episode(ep_path, lang="en")
+            if item.get("id") and item["id"] != en_ep.id:
+                raise SystemExit(f"{ep_path} id={en_ep.id} 与 {item['id']} 不一致")
+            en_eps.append(en_ep)
+    return Course(
+        id=str(raw.get("id") or path.parent.name),
+        path=path,
+        raw=raw,
+        episodes=eps,
+        en_episodes=en_eps,
+    )
 
 
 def gaps_of(course: Course) -> dict[str, float]:
@@ -230,7 +298,11 @@ def gaps_of(course: Course) -> dict[str, float]:
 
 def estimate(course: Course, ep: Episode) -> dict:
     g = gaps_of(course)
-    cps = float((course.raw.get("estimate") or {}).get("chars_per_sec") or DEFAULT_CPS)
+    est = course.raw.get("estimate") or {}
+    if ep.lang == "en":
+        cps = float(est.get("en_chars_per_sec") or 13)
+    else:
+        cps = float(est.get("chars_per_sec") or DEFAULT_CPS)
     chars = sum(len(c.spoken) for c in ep.cues)
     speech = chars / cps if cps else 0
     gap = g["lead_in"] + g["lead_out"]
@@ -263,6 +335,8 @@ def script_hash(course: Course) -> str:
     h = hashlib.sha1()
     h.update(course.path.read_bytes())
     for ep in course.episodes:
+        h.update(ep.path.read_bytes())
+    for ep in course.en_episodes:
         h.update(ep.path.read_bytes())
     return h.hexdigest()[:16]
 

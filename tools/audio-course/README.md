@@ -12,4 +12,4 @@ python3 tools/audio-course/course.py validate usb-beginner
 
 有密钥时才运行 `synth`。步骤、声音锁定、48 kHz 优先与 24 kHz 回退，写在 `skills/usb-audio-course/SKILL.md`。
 
-`tools/validate.sh` 不包含本检查。全库那 15 项仍要单独通过。
+`tools/validate.sh` 第 17 项会不带课程 id 跑 `validate`，因此目录里的每一门课都会查。不要只对 `usb-beginner` 做这一项。

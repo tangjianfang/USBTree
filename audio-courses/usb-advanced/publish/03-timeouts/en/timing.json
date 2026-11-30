@@ -1,0 +1,190 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A missing reply is a timeout.",
+      "spoken": "A missing reply is a timeout.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode separates full speed from high speed, in bit times.",
+      "spoken": "This episode separates full speed from high speed, in bit times.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full-speed and low-speed timeout is a dozen bit times, not eight hundred.",
+      "spoken": "Full-speed and low-speed timeout is a dozen bit times, not eight hundred.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High speed has a floor, before which you must not time out, and a ceiling.",
+      "spoken": "High speed has a floor, before which you must not time out, and a ceiling.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SYNC and end of packet change with speed.",
+      "spoken": "SYNC and end of packet change with speed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Two high-speed gaps are not the same error.",
+      "spoken": "Two high-speed gaps are not the same error.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "At full speed and low speed, 16 to 18 bit times with no reply is a timeout.",
+      "spoken": "At full speed and low speed, 16 to 18 bit times with no reply is a timeout.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The section is USB 2.0 7.1.19.1.",
+      "spoken": "The section is USB 2.0 7.1.19.1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High speed must not time out before 736 high-speed bit times.",
+      "spoken": "High speed must not time out before 736 high-speed bit times.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "By 816 high-speed bit times, it must have timed out. Section 7.1.19.2.",
+      "spoken": "By 816 high-speed bit times, it must have timed out. Section 7.1.19.2.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "816 is a high-speed bit time. Do not apply it to full speed or low speed.",
+      "spoken": "816 is a high-speed bit time. Do not apply it to full speed or low speed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "One error page wrote 816 next to full speed. That sentence is not spoken.",
+      "spoken": "One error page wrote 816 next to full speed. That sentence is not spoken.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A NAK is not a timeout. NAK is ordinary flow control.",
+      "spoken": "A NAK is not a timeout. NAK is ordinary flow control.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full-speed and low-speed SYNC is 8 bits. High speed is 32. Section 8.2.",
+      "spoken": "Full-speed and low-speed SYNC is 8 bits. High speed is 32. Section 8.2.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full-speed end of packet is 2 bit times of SE0, then 1 of J. Section 7.1.7.4.1.",
+      "spoken": "Full-speed end of packet is 2 bit times of SE0, then 1 of J. Section 7.1.7.4.1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Low speed is 1 bit time of SE0, then 1 of J, in low-speed bit times.",
+      "spoken": "Low speed is 1 bit time of SE0, then 1 of J, in low-speed bit times.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High-speed end of packet is 8 bits. The table points at Table 5-3 and Table 5-10.",
+      "spoken": "High-speed end of packet is 8 bits. The table points at Table 5-3 and Table 5-10.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Those lengths are packet edges, not the timeout.",
+      "spoken": "Those lengths are packet edges, not the timeout.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Back-to-back high-speed packets in one direction wait at least 88 bit times.",
+      "spoken": "Back-to-back high-speed packets in one direction wait at least 88 bit times.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The name is THSIPDSD. Section 7.1.18.2, Table 7-13.",
+      "spoken": "The name is THSIPDSD. Section 7.1.18.2, Table 7-13.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A reply from a device or the root port waits at most 192 high-speed bit times.",
+      "spoken": "A reply from a device or the root port waits at most 192 high-speed bit times.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The name is THSRSPIPD1. Same section, same table.",
+      "spoken": "The name is THSRSPIPD1. Same section, same table.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "One gap is how long you must leave when you send again.",
+      "spoken": "One gap is how long you must leave when you send again.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The other is how long the other side may take to answer.",
+      "spoken": "The other is how long the other side may take to answer.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full speed and low speed: 16 to 18 bit times.",
+      "spoken": "Full speed and low speed: 16 to 18 bit times.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High speed: not before 736, and by 816.",
+      "spoken": "High speed: not before 736, and by 816.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SYNC is 8 or 32. Same-direction gap at least 88. A reply at most 192.",
+      "spoken": "SYNC is 8 or 32. Same-direction gap at least 88. A reply at most 192.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The last episode is test mode, and its five selectors.",
+      "spoken": "The last episode is test mode, and its five selectors.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

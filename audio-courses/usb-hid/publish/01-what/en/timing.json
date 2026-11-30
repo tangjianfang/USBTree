@@ -1,0 +1,184 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This album is the human interface class, six episodes.",
+      "spoken": "This album is the human interface class, six episodes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This one only places the class and the three pipes.",
+      "spoken": "This one only places the class and the three pipes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "HID is a class on an interface, not a new plug.",
+      "spoken": "HID is a class on an interface, not a new plug.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The class code is hex 03.",
+      "spoken": "The class code is hex 03.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Input, output, and feature do not share one pipe.",
+      "spoken": "Input, output, and feature do not share one pipe.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Enumeration order does not change.",
+      "spoken": "Enumeration order does not change.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is still device, configuration, then interface.",
+      "spoken": "It is still device, configuration, then interface.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The class code is hex 03.",
+      "spoken": "The class code is hex 03.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Keyboards, mice, and gamepads are usually this class.",
+      "spoken": "Keyboards, mice, and gamepads are usually this class.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Subclass 0 does not support the boot protocol.",
+      "spoken": "Subclass 0 does not support the boot protocol.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Subclass 1 is the boot interface.",
+      "spoken": "Subclass 1 is the boot interface.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Protocol 1 is a keyboard. Protocol 2 is a mouse.",
+      "spoken": "Protocol 1 is a keyboard. Protocol 2 is a mouse.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Those protocol numbers matter only when the subclass is 1.",
+      "spoken": "Those protocol numbers matter only when the subclass is 1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An input report is state the device gives the host.",
+      "spoken": "An input report is state the device gives the host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It uses the interrupt IN endpoint.",
+      "spoken": "It uses the interrupt IN endpoint.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An output report may use control, or interrupt OUT.",
+      "spoken": "An output report may use control, or interrupt OUT.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A feature report is configuration, not a key stream.",
+      "spoken": "A feature report is configuration, not a key stream.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson says feature reports use only the control pipe.",
+      "spoken": "The lesson says feature reports use only the control pipe.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The requests are GET_REPORT and SET_REPORT.",
+      "spoken": "The requests are GET_REPORT and SET_REPORT.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Report type 3 is feature.",
+      "spoken": "Report type 3 is feature.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The same report model can move onto Bluetooth.",
+      "spoken": "The same report model can move onto Bluetooth.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That is another album.",
+      "spoken": "That is another album.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The captures and endpoints in this episode are USB.",
+      "spoken": "The captures and endpoints in this episode are USB.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Class code hex 03, on the interface.",
+      "spoken": "Class code hex 03, on the interface.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Subclass 1 is what makes a boot keyboard or boot mouse.",
+      "spoken": "Subclass 1 is what makes a boot keyboard or boot mouse.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Feature reports do not ride the interrupt stream.",
+      "spoken": "Feature reports do not ride the interrupt stream.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next episode is the class descriptor and the class requests.",
+      "spoken": "Next episode is the class descriptor and the class requests.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

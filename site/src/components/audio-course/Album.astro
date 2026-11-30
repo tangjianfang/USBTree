@@ -1,6 +1,7 @@
 ---
 import Shell from './Shell.astro';
 import catalog from '../../data/audio-courses/catalog.json';
+import { albumEn } from '../../data/audio-courses/groups';
 import { copy, type AudioLang } from '../../data/audio-courses/ui';
 import { withLocale } from '../../learn/locale';
 interface Props { courseId: string; locale?: AudioLang }
@@ -10,11 +11,18 @@ const en = lang === 'en';
 const u = (href: string) => withLocale(en, href);
 const course = catalog.courses.find((c) => c.id === Astro.props.courseId);
 if (!course) throw new Error('missing course');
+const enMeta = albumEn[course.id];
+if (!enMeta) throw new Error(`missing English album chrome for ${course.id}`);
 const mins = (sec: number) => Math.max(1, Math.round(sec / 60));
-const pageTitle = en ? 'USB beginner audio course' : course.titleMark;
-const pageDesc = en
-  ? 'A Chinese spoken introduction to USB. Player controls on this page are in English.'
-  : course.intro.slice(0, 140);
+const pageTitle = en ? enMeta.pageTitle : course.titleMark;
+const pageDesc = en ? enMeta.pageDesc : course.intro.slice(0, 140);
+const readyCount = course.episodes.filter((ep) => {
+  if (en) {
+    const track = (ep as { en?: { status?: string } }).en;
+    return track?.status === 'ready';
+  }
+  return ep.status === 'ready';
+}).length;
 ---
 <Shell title={pageTitle} description={pageDesc}>
   <nav class="ac-crumb" aria-label={t.courses}>
@@ -25,26 +33,40 @@ const pageDesc = en
     <img src={course.cover} alt={t.coverAlt} width="1400" height="1400" />
     <div>
       <p class="ac-kicker">USBTree</p>
-      {en ? <h2>{copy.en.albumTitle}</h2> : <h2 lang="zh-CN">{course.titleMark}</h2>}
-      <p class="ac-intro" lang={en ? 'en' : 'zh-CN'}>{en ? copy.en.albumBlurb : course.intro}</p>
+      {en ? <h2>{enMeta.title}</h2> : <h2 lang="zh-CN">{course.titleMark}</h2>}
+      <p class="ac-hero-facts">
+        <span class="ac-meta">{course.episodes.length} {t.episodes}</span>
+        <span class="ac-meta">{readyCount ? `${readyCount} ${en ? 'ready' : '集可听'}` : (en ? copy.en.enPending : t.pending)}</span>
+      </p>
     </div>
   </header>
-  <p class="ac-note" lang={en ? 'en' : 'zh-CN'}>{en ? copy.en.aiEn : course.aiDisclosure}</p>
-  {en && <p class="ac-dl"><a href={`/audio-courses/${course.id}/`}>{copy.en.openChinese}</a></p>}
   <section aria-labelledby="ac-episodes">
     <h2 id="ac-episodes">{t.episodes}</h2>
     <ol class="ac-list">
-      {course.episodes.map((ep, i) => (
+      {course.episodes.map((ep, i) => {
+        const track = en ? (ep as { en?: { status?: string; durationSec?: number | null; estimateSec?: number } }).en : null;
+        const status = en ? (track?.status || 'pending') : ep.status;
+        const dur = en ? track?.durationSec : ep.durationSec;
+        const est = en ? (track?.estimateSec || ep.estimateSec) : ep.estimateSec;
+        return (
         <li>
           <a class="ac-row" href={u(`/audio-courses/${course.id}/${ep.id}/`)}>
             <span class="ac-num">{String(i + 1).padStart(2, '0')}</span>
-            <span class="ac-ep-title" lang={en ? 'en' : 'zh-CN'}>{en ? `Episode ${i + 1}` : ep.title}{ep.status !== 'ready' && <span class="ac-pending">{t.pending}</span>}</span>
-            <span class="ac-meta">{ep.durationSec ? `${mins(ep.durationSec)} ${t.minutes}` : `${t.estimated} ${mins(ep.estimateSec)} ${t.minutes}`}</span>
+            <span class="ac-ep-title" lang={en ? 'en' : 'zh-CN'}>{en ? `Episode ${i + 1}` : ep.title}</span>
+            <span class="ac-meta">{dur ? `${mins(dur)} ${t.minutes}` : `${t.estimated} ${mins(est)} ${t.minutes}`}</span>
+            <span class={status === 'ready' ? 'ac-status ac-status-ready' : 'ac-status'}>{status === 'ready' ? t.statusReady : (en ? copy.en.enPendingShort : t.pending)}</span>
           </a>
         </li>
-      ))}
+        );
+      })}
     </ol>
   </section>
+  <details class="ac-note">
+    <summary>{en ? 'About this album' : '专辑简介'}</summary>
+    <p class="ac-intro" lang={en ? 'en' : 'zh-CN'}>{en ? enMeta.blurb : course.intro}</p>
+    <p lang={en ? 'en' : 'zh-CN'}>{en ? copy.en.aiEn : course.aiDisclosure}</p>
+  </details>
+  {en && <p class="ac-dl"><a href={`/audio-courses/${course.id}/`}>{copy.en.hearChinese}</a></p>}
   {course.textPack && (
     <p class="ac-dl">
       <a href={course.textPack}>{t.downloadAlbum}</a>

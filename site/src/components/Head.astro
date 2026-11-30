@@ -5,4 +5,12 @@ const wide = (Astro.locals as any).starlightRoute?.entry?.data?.wide;
 ---
 <Default />
 <LocalePersist />
+<script is:inline>
+  function acFit() {
+    const v = document.querySelector('meta[name="viewport"]');
+    if (v && v.content && v.content.indexOf('viewport-fit') < 0) v.content += ', viewport-fit=cover';
+  }
+  acFit();
+  document.addEventListener('DOMContentLoaded', acFit);
+</script>
 {wide && <style is:global>html:root { --sl-content-width: 72rem; }</style>}

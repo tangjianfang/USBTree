@@ -1,0 +1,514 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode is the wires, the pull-up that announces speed, and NRZI.",
+      "spoken": "This episode is the wires, the pull-up that announces speed, and NRZI.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Which wire is power, and which pair is data.",
+      "spoken": "Which wire is power, and which pair is data.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Why a zero flips the level, and a run of ones must be broken.",
+      "spoken": "Why a zero flips the level, and a run of ones must be broken.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "How long the host waits after attach before it may reset.",
+      "spoken": "How long the host waits after attach before it may reset.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "In a USB 2.0 cable, data uses one pair.",
+      "spoken": "In a USB 2.0 cable, data uses one pair.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "VBUS supplies the device.",
+      "spoken": "VBUS supplies the device.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "At the source, the lesson's range is 4.75 to 5.25 volts.",
+      "spoken": "At the source, the lesson's range is 4.75 to 5.25 volts.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "At the device, the worst case in the lesson can fall to 4.4 volts.",
+      "spoken": "At the device, the worst case in the lesson can fall to 4.4 volts.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "D- and D+ are the differential pair.",
+      "spoken": "D- and D+ are the differential pair.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson states 90 ohms, plus or minus 15 percent. It does not invent a section number.",
+      "spoken": "The lesson states 90 ohms, plus or minus 15 percent. It does not invent a section number.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Ground is the return path.",
+      "spoken": "Ground is the return path.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Mini and Micro add an ID pin for OTG. That pin is not data.",
+      "spoken": "Mini and Micro add an ID pin for OTG. That pin is not data.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The suggested full-speed cable is about 5 meters. Low speed is about 3 meters.",
+      "spoken": "The suggested full-speed cable is about 5 meters. Low speed is about 3 meters.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That is a recommendation, not a formula that fails at one extra meter.",
+      "spoken": "That is a recommendation, not a formula that fails at one extra meter.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A charge-only cable has no D+ and D-. The host sees nothing.",
+      "spoken": "A charge-only cable has no D+ and D-. The host sees nothing.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host pulls both data lines down.",
+      "spoken": "The host pulls both data lines down.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson states that pulldown as 15 kilohms.",
+      "spoken": "The lesson states that pulldown as 15 kilohms.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A full-speed device pulls D+ up, inside itself, with 1.5 kilohms.",
+      "spoken": "A full-speed device pulls D+ up, inside itself, with 1.5 kilohms.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A low-speed device pulls D- up with 1.5 kilohms.",
+      "spoken": "A low-speed device pulls D- up with 1.5 kilohms.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Chirp, after reset, is how a device asks for 480 megabits.",
+      "spoken": "Chirp, after reset, is how a device asks for 480 megabits.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "After attach, the host waits out the debounce.",
+      "spoken": "After attach, the host waits out the debounce.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The name in the spec is TATTDB.",
+      "spoken": "The name in the spec is TATTDB.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is USB 2.0 section 7.1.7.3, Figure 7-29.",
+      "spoken": "It is USB 2.0 section 7.1.7.3, Figure 7-29.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The minimum is 100 milliseconds. Shorter than that is not the spec interval.",
+      "spoken": "The minimum is 100 milliseconds. Shorter than that is not the spec interval.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Reset is both data lines low, for at least 10 milliseconds.",
+      "spoken": "Reset is both data lines low, for at least 10 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Both lines low is called SE0.",
+      "spoken": "Both lines low is called SE0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson writes full-speed and low-speed single-ended swing as the 0 to 3.3 volt range.",
+      "spoken": "The lesson writes full-speed and low-speed single-ended swing as the 0 to 3.3 volt range.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The differential receiver must recognize at least 200 millivolts.",
+      "spoken": "The differential receiver must recognize at least 200 millivolts.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The single-ended thresholds sit between 0.8 volts and 2.0 volts.",
+      "spoken": "The single-ended thresholds sit between 0.8 volts and 2.0 volts.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full-speed edges are about 4 to 20 nanoseconds. Low speed is about 75 to 300.",
+      "spoken": "Full-speed edges are about 4 to 20 nanoseconds. Low speed is about 75 to 300.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The four states you will hear are J, K, SE0, and illegal SE1.",
+      "spoken": "The four states you will hear are J, K, SE0, and illegal SE1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SE0 is both lines low. SE1 is both lines high. The spec treats SE1 as illegal.",
+      "spoken": "SE0 is both lines low. SE1 is both lines high. The spec treats SE1 as illegal.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The same differential one is called J at full speed and K at low speed.",
+      "spoken": "The same differential one is called J at full speed and K at low speed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 2.0 data has no separate clock wire.",
+      "spoken": "USB 2.0 data has no separate clock wire.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A data zero flips the line between J and K.",
+      "spoken": "A data zero flips the line between J and K.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A data one holds the level.",
+      "spoken": "A data one holds the level.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A long run of ones gives the receiver no edges, and its clock drifts.",
+      "spoken": "A long run of ones gives the receiver no edges, and its clock drifts.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "From USB 3 onward the encodings are 8b/10b or 128b/132b.",
+      "spoken": "From USB 3 onward the encodings are 8b/10b or 128b/132b.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Stuffing, sync, and end of packet in this episode are still USB 2.0 NRZI.",
+      "spoken": "Stuffing, sync, and end of packet in this episode are still USB 2.0 NRZI.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "After six ones in a row, a zero is inserted, whatever the next data bit was.",
+      "spoken": "After six ones in a row, a zero is inserted, whatever the next data bit was.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That forces an edge at least about every seven bit times.",
+      "spoken": "That forces an edge at least about every seven bit times.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The inserted zero is not data. The receiver deletes it.",
+      "spoken": "The inserted zero is not data. The receiver deletes it.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The count starts at the last one of the sync field.",
+      "spoken": "The count starts at the last one of the sync field.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The sections are USB 2.0 7.1.9 and 8.3.5.",
+      "spoken": "The sections are USB 2.0 7.1.9 and 8.3.5.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The end of packet is not stuffed.",
+      "spoken": "The end of packet is not stuffed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If the CRC ends in six ones, the stuffed zero sits between the CRC and end of packet.",
+      "spoken": "If the CRC ends in six ones, the stuffed zero sits between the CRC and end of packet.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Seven ones in a row inside a packet is a bit-stuffing error.",
+      "spoken": "Seven ones in a row inside a packet is a bit-stuffing error.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The receiver drops that packet and does not answer.",
+      "spoken": "The receiver drops that packet and does not answer.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full speed and low speed use an 8-bit sync field.",
+      "spoken": "Full speed and low speed use an 8-bit sync field.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The waveform is K J K J K J K K. The bits are 00000001.",
+      "spoken": "The waveform is K J K J K J K K. The bits are 00000001.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High speed uses 32 bits: fifteen KJ pairs, then KK.",
+      "spoken": "High speed uses 32 bits: fifteen KJ pairs, then KK.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson states that 32-bit length. The longer sync is for locking at 480 megabits.",
+      "spoken": "The lesson states that 32-bit length. The longer sync is for locking at 480 megabits.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full-speed and low-speed end of packet is SE0 for two bit times, then one bit time of J.",
+      "spoken": "Full-speed and low-speed end of packet is SE0 for two bit times, then one bit time of J.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High speed does not use that SE0. It ends the packet with a deliberate NRZI error.",
+      "spoken": "High speed does not use that SE0. It ends the packet with a deliberate NRZI error.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Do not describe the high-speed end of packet as two bits of SE0.",
+      "spoken": "Do not describe the high-speed end of packet as two bits of SE0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Reset is SE0 for at least 10 milliseconds.",
+      "spoken": "Reset is SE0 for at least 10 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Suspend is idle for at least 3 milliseconds. Full-speed idle is its own J.",
+      "spoken": "Suspend is idle for at least 3 milliseconds. Full-speed idle is its own J.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Wake is the K state for at least 20 milliseconds, then a low-speed end of packet.",
+      "spoken": "Wake is the K state for at least 20 milliseconds, then a low-speed end of packet.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The physical-layer lesson states 2.5 milliamps after suspend.",
+      "spoken": "The physical-layer lesson states 2.5 milliamps after suspend.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It does not cite a spec section for that current, so this episode does not invent one.",
+      "spoken": "It does not cite a spec section for that current, so this episode does not invent one.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 3 unit load and suspend current are a different set of numbers.",
+      "spoken": "USB 3 unit load and suspend current are a different set of numbers.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "After the reset SE0, a high-speed device sends Chirp K.",
+      "spoken": "After the reset SE0, a high-speed device sends Chirp K.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That K lasts 1 to 7 milliseconds. The name is TUCH.",
+      "spoken": "That K lasts 1 to 7 milliseconds. The name is TUCH.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Each host chirp bit is 40 to 60 microseconds. The name is TDCHBIT.",
+      "spoken": "Each host chirp bit is 40 to 60 microseconds. The name is TDCHBIT.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Both ranges are USB 2.0 Table 7-5. The knowledge base corrected older chirp numbers.",
+      "spoken": "Both ranges are USB 2.0 Table 7-5. The knowledge base corrected older chirp numbers.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device then switches to the high-speed transceiver and removes the 1.5 kilohm pull-up.",
+      "spoken": "The device then switches to the high-speed transceiver and removes the 1.5 kilohm pull-up.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Traffic continues at 480 megabits per second. Termination becomes about 45 ohms.",
+      "spoken": "Traffic continues at 480 megabits per second. Termination becomes about 45 ohms.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson states full-speed device tolerance as plus or minus 0.25 percent.",
+      "spoken": "The lesson states full-speed device tolerance as plus or minus 0.25 percent.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High speed is plus or minus 500 ppm. A plain RC oscillator often misses the full-speed window.",
+      "spoken": "High speed is plus or minus 500 ppm. A plain RC oscillator often misses the full-speed window.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Debounce is at least 100 milliseconds. Before that, attach is not stable.",
+      "spoken": "Debounce is at least 100 milliseconds. Before that, attach is not stable.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Then the host drives SE0 for at least 10 milliseconds. That is reset.",
+      "spoken": "Then the host drives SE0 for at least 10 milliseconds. That is reset.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A device that wants high speed sends Chirp K for 1 to 7 milliseconds after reset.",
+      "spoken": "A device that wants high speed sends Chirp K for 1 to 7 milliseconds after reset.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Every six ones are broken by a stuff bit.",
+      "spoken": "Every six ones are broken by a stuff bit.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The end of packet is not part of that count.",
+      "spoken": "The end of packet is not part of that count.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "TATTDB is at least 100 milliseconds, and only then reset.",
+      "spoken": "TATTDB is at least 100 milliseconds, and only then reset.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Reset is SE0 for at least 10 milliseconds.",
+      "spoken": "Reset is SE0 for at least 10 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NRZI: a zero flips, a one holds. After six ones, insert a zero.",
+      "spoken": "NRZI: a zero flips, a one holds. After six ones, insert a zero.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Stuffing runs from the last one of sync through the CRC. The end of packet is not stuffed.",
+      "spoken": "Stuffing runs from the last one of sync through the CRC. The end of packet is not stuffed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Seven ones inside a packet is an error. Drop the packet and do not answer.",
+      "spoken": "Seven ones inside a packet is an error. Drop the packet and do not answer.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Suspend is idle for at least 3 milliseconds. Wake is K for at least 20 milliseconds.",
+      "spoken": "Suspend is idle for at least 3 milliseconds. Wake is K for at least 20 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is the 8-bit PID: four type bits and four inverted bits.",
+      "spoken": "Next is the 8-bit PID: four type bits and four inverted bits.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Then tokens, data, handshake, and how DATA0 and DATA1 prevent duplicates.",
+      "spoken": "Then tokens, data, handshake, and how DATA0 and DATA1 prevent duplicates.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

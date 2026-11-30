@@ -87,3 +87,14 @@ episodes:
   - id: 06-core-enum
     file: episodes/06-core-enum.md
     title: 第06集 枚举：八字节 Setup 与标准请求
+
+en_voice:
+  name: en-US-AvaMultilingualNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: en-US
+  rate: "+0%"
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: preferred-not-yet-tried
+  word_boundary: false

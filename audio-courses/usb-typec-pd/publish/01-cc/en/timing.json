@@ -1,0 +1,148 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This album is Type-C and USB PD, five episodes.",
+      "spoken": "This album is Type-C and USB PD, five episodes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This one is only CC: orientation and debounce.",
+      "spoken": "This one is only CC: orientation and debounce.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The plug is reversible because there are two CC pins.",
+      "spoken": "The plug is reversible because there are two CC pins.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The source presents Rp. The sink presents Rd.",
+      "spoken": "The source presents Rp. The sink presents Rd.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Attach waits through a debounce window.",
+      "spoken": "Attach waits through a debounce window.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Type-C has two CC pins.",
+      "spoken": "Type-C has two CC pins.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The cable connects only one of them.",
+      "spoken": "The cable connects only one of them.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That pin tells the host the orientation.",
+      "spoken": "That pin tells the host the orientation.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The source uses Rp to advertise a current level.",
+      "spoken": "The source uses Rp to advertise a current level.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The sink uses Rd to say it wants power.",
+      "spoken": "The sink uses Rd to say it wants power.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The level names are default, 1.5 amp, and 3 amp.",
+      "spoken": "The level names are default, 1.5 amp, and 3 amp.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The ohm table is in the lesson. This episode does not recite it.",
+      "spoken": "The ohm table is in the lesson. This episode does not recite it.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The voltage bounces just after connect.",
+      "spoken": "The voltage bounces just after connect.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Wait for tCCDebounce.",
+      "spoken": "Wait for tCCDebounce.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The table is 100 to 200 milliseconds.",
+      "spoken": "The table is 100 to 200 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The source is Type-C Table 4-34.",
+      "spoken": "The source is Type-C Table 4-34.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Do not call it attached before that window.",
+      "spoken": "Do not call it attached before that window.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Orientation is which CC pin connected.",
+      "spoken": "Orientation is which CC pin connected.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Rp is on the source. Rd is on the sink.",
+      "spoken": "Rp is on the source. Rd is on the sink.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Debounce is 100 to 200 milliseconds.",
+      "spoken": "Debounce is 100 to 200 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is alternate mode, and the electronic marker in the cable.",
+      "spoken": "Next is alternate mode, and the electronic marker in the cable.",
+      "start": null,
+      "end": null
+    }
+  ]
+}
