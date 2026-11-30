@@ -66,7 +66,7 @@ mermaid: |
 - 测试的两个是 Loopback 和 Compliance。
 - 剩下两个：eSS.Inactive 是错误，要软件介入。
 - eSS.Disabled 关掉超速连接，链路可以改在 USB 2.0 上工作。
-- 旧文章里的 SS.Inactive，在 3.2 里改叫 eSS.Inactive。
+- 3.0 版叫 SS.Inactive，3.2 版改名 eSS.Inactive。
 - 指的是同一个错误状态。
 
 ### 章节：从找到对方，到训练完成
