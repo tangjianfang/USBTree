@@ -1,6 +1,6 @@
 # COVERAGE · Knowledge Coverage Scorecard
 
-<!-- usbtree-stats: articles=167 lines=29901 entities=104 edges=102 specs=71 checks=17 -->
+<!-- usbtree-stats: articles=173 lines=30477 entities=118 edges=112 specs=71 checks=17 -->
 
 > Scoring date: 2026-09-05 (after round three · EP-1/2/3; earlier rounds are in docs/evolve-log.md) · Scoring method is at the end. Goal: body coverage ≥95%, approaching 99% after counting "one step away via a cached specification".
 
@@ -19,7 +19,8 @@
 | Frameworks and APIs | **90%** | new | Frameworks and APIs, 12 articles ([browser API overview](65-枝干-框架与API/01-浏览器设备API总览与安全模型.md), [WebHID](65-枝干-框架与API/03-WebHID详解.md), [comparison and selection](65-枝干-框架与API/11-框架横向对比与选型指南.md), [seven hands-on cases](65-枝干-框架与API/12-实战案例-外设控制七例.md)); specifications and the blocklist are taken item by item from WHATWG/WICG text, and library APIs from official repositories | Flutter / React Native list only the community status; the Chromium internal "protected Usage" list follows the source and is not transcribed item by item |
 | Debug / compliance / security | **90%** | +15 | Debug, 5 articles + [Tools and Analyzers](70-枝干-调试测试与安全/工具与分析仪/00-工具与分析仪索引.md), 19 articles (commercial / open-source analyzer comparison and selection, software-capture practice, 10 hands-on cases) ([hands-on compliance testing](70-枝干-调试测试与安全/05-合规测试实操.md); USB 2.0 Electrical Compliance Specification v1.08 is cached) | USB4-class laboratory testing is only an overview; USBCV distribution channels change with the official site; LeCroy/Ellisys prices and some capacities are not published |
 | USB in the AI era | — | new | [USB in the AI era](78-AI时代的USB/00-索引.md), 13 articles (part A: AI enabling USB engineering / part B: USB's role in AI hardware), with facts / calculations / experience labeled separately | Benchmarks without a stated source are not collected; vendor product status changes over time and needs periodic review |
-| Graph / skill layer | — | — | `graph/` (104 entities / 102 edges), `skills/` (4 skill packs), `tools/` | Relation edges stay in sync as content updates (maintenance rules below) |
+| Embodied-robot communication | — | new | [Embodied-robot protocols](72-枝干-具身机器人协议/00-索引.md), 6 articles (selection overview, EtherCAT, CAN/CANopen/CiA 402, ROS 2/DDS, TSN, RS-485/Modbus). Numbers are taken from ETG.2200, the EtherCAT Compendium, the ISO 11898-1 preview, public CiA pages, DDS 1.4, DDSI-RTPS 2.5, rmw `qos_profiles.h`, Modbus V1.02, and TIA-485 application notes | Camera links stay in the overview. The CiA 402 clause number, the 802.1AS default sync interval, and CSI-2/GMSL rates are marked to be verified. A vendor cycle time is not written as a specification constant |
+| Graph / skill layer | — | — | `graph/` (118 entities / 112 edges), `skills/` (4 skill packs), `tools/` | Relation edges stay in sync as content updates (maintenance rules below) |
 
 **Weighted total: about 95% (body basis) / ≈99% (body + one step away via a cached specification, 71 documents (consistent with the tools/spec_fetch.sh list; binaries are not stored in the repository), including extracted text for grep)**
 

@@ -110,6 +110,7 @@ const TOPICS = [
   { id: 'classes', label: '设备类', icon: 'puzzle', link: '/20-枝干-设备类协议/' },
   { id: 'power', label: '接口与供电', icon: 'sun', link: '/30-枝干-接口与供电/' },
   { id: 'ble', label: '蓝牙 BLE', icon: 'comment-alt', link: '/50-枝干-无线关联/' },
+  { id: 'robot', label: '具身机器人', icon: 'approve-check-circle', link: '/72-枝干-具身机器人协议/' },
   { id: 'platform', label: '平台与驱动', icon: 'laptop', link: '/60-枝干-主机侧与实现/' },
   { id: 'debug', label: '调试与安全', icon: 'magnifier', link: '/70-枝干-调试测试与安全/' },
   resTopic('tools'),
@@ -123,7 +124,7 @@ const TOPICS = [
 const DIR_LABEL = {
   '10-树干-USB核心': 'USB 2.0 核心（树干）', '20-枝干-设备类协议': '设备类协议', '30-枝干-接口与供电': '接口与供电',
   '40-枝干-高速演进': 'USB 3.x / USB4 高速演进', '50-枝干-无线关联': '无线关联', '60-枝干-主机侧与实现': '主机侧与实现',
-  '65-枝干-框架与API': '框架与 API', '70-枝干-调试测试与安全': '调试、测试与安全', '78-AI时代的USB': 'AI 时代的 USB', '80-参考资料': '参考资料', '90-附录': '附录',
+  '65-枝干-框架与API': '框架与 API', '70-枝干-调试测试与安全': '调试、测试与安全', '72-枝干-具身机器人协议': '具身机器人协议', '78-AI时代的USB': 'AI 时代的 USB', '80-参考资料': '参考资料', '90-附录': '附录',
   'HID-人机接口设备': 'HID 人机接口设备', 'CDC-通信设备类': 'CDC 通信设备类', 'MSC-大容量存储': 'MSC 大容量存储',
   'Video-UVC': 'UVC 视频类', 'Audio-UAC': 'UAC 音频类', '其他设备类': '其他设备类', 'BLE-低功耗蓝牙': 'BLE 低功耗蓝牙',
   '固件开发入门': '固件开发入门',
@@ -141,6 +142,7 @@ function topicOf(rel) {
   if (rel.startsWith('20-')) return 'classes';
   if (rel.startsWith('30-')) return 'power';
   if (rel.startsWith('50-')) return 'ble';
+  if (rel.startsWith('72-')) return 'robot';
   if (rel.startsWith('60-')) return 'platform';
   if (rel.startsWith('70-') || rel.startsWith('skills/')) return 'debug';
   if (rel.startsWith('tech-doc/')) {
@@ -771,6 +773,7 @@ const items = {
   classes: [{ label: '总览', items: [L('分枝概览', '/20-枝干-设备类协议/'), ...filesIn('20-枝干-设备类协议').map(item)] }, ...subGroups('20-枝干-设备类协议', true)],
   power: [group('接口与供电', '30-枝干-接口与供电')],
   ble: [{ label: '无线关联', items: [L('分枝概览', '/50-枝干-无线关联/'), ...filesIn('50-枝干-无线关联').map(item)] }, ...subGroups('50-枝干-无线关联', false)],
+  robot: [group('具身机器人协议', '72-枝干-具身机器人协议')],
   platform: [group('主机侧与实现', '60-枝干-主机侧与实现'), ...subGroups('60-枝干-主机侧与实现', false), { label: '各平台 USB 栈', items: techDoc(/\/(0[7-9]|1[0-2])-/) }, { label: '虚拟 USB', items: techDoc(/\/06-/) }],
   debug: [group('调试、测试与安全', '70-枝干-调试测试与安全'),
     ...(RES.tools.dir?.startsWith('70-') ? [{ label: '工具与分析仪', items: [L(`分枝概览（${filesIn(RES.tools.dir).length} 篇）`, `/${RES.tools.dir}/`)] }] : []), { label: '可执行技能（skills）', items: [...pages.keys()].filter((r) => r.startsWith('skills/')).map((r) => ({ label: meta[r].title, link: meta[r].url })) }],
@@ -790,7 +793,7 @@ const items = {
     { label: '附录', items: [L('附录概览', '/90-附录/'), ...filesIn('90-附录').map(item), L('参考资料缓存索引', '/80-参考资料/')] },
     { label: '给 AI 用', items: [L('AI 接入说明', '/reference/for-ai/'), L('ai-kb 主题知识库', '/ai-kb/')] }],
 };
-const KNOWN_DIR = /^(10|20|30|40|50|60|80|90)-|^70-枝干-/;
+const KNOWN_DIR = /^(10|20|30|40|50|60|72|80|90)-|^70-枝干-/;
 for (const d of CONTENT_DIRS.filter((d) => !RESERVED.some((r) => r.dir === d) && !KNOWN_DIR.test(d))) {
   items.reference.splice(1, 0, { label: dirLabel(d), collapsed: true, items: [L('分枝概览', `/${d}/`), ...filesIn(d).map(item)] }, ...subGroups(d, true));
 }

@@ -2,16 +2,16 @@
 
 [![validate](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml/badge.svg)](https://github.com/tangjianfang/USBTree/actions/workflows/validate.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Content](https://img.shields.io/badge/%E5%86%85%E5%AE%B9-167%20%E7%AF%87%C2%B729901%E8%A1%8C-blue)
-<!-- usbtree-stats: articles=167 lines=29901 entities=104 edges=102 specs=71 checks=17 -->
+![Content](https://img.shields.io/badge/%E5%86%85%E5%AE%B9-173%20%E7%AF%87%C2%B730477%E8%A1%8C-blue)
+<!-- usbtree-stats: articles=173 lines=30477 entities=118 edges=112 specs=71 checks=17 -->
 
 > **Knowledge tree × relation graph × executable skills × official specification cache**
 >
 > 🌐 Read online (searchable, phone-friendly): <https://usbtree.gumuhub.com> · How it is built: [site/README.md](site/README.md)
 >
 > English TL;DR — A Chinese knowledge system for USB & Bluetooth LE: a hierarchical
-> knowledge tree (167 in-depth articles from the USB core to HID/CDC/MSC/UAC/UVC,
-> Type-C/PD, USB4 and BLE), a typed knowledge graph (104 entities / 102 relations),
+> knowledge tree (173 in-depth articles from the USB core to HID/CDC/MSC/UAC/UVC,
+> Type-C/PD, USB4 and BLE), a typed knowledge graph (118 entities / 112 relations),
 > executable agent skills, and an index of 71 cached official specifications.
 > Content is MIT-licensed; third-party specification binaries are not
 > redistributed — fetch them via [80-参考资料/README.md](80-参考资料/README.md)
@@ -27,6 +27,7 @@ With **USB** as the trunk, every protocol that depends on or is associated with 
 | 🌳 Trunk | USB core protocol (13 articles) | [10-树干-USB核心/](10-树干-USB核心/01-概述与版本演进.md) |
 | 🌿 Main branches | Seven branches: device classes / interface and power / high-speed evolution / wireless association / host-side implementation / frameworks and APIs / debug and security | Directories `20–70` (including `65`) |
 | 🤖 New branch | USB in the AI era: how AI helps USB engineering (specification RAG, descriptors, capture MCP, fuzzing, hardware-in-the-loop) + USB's role in AI hardware (accelerators, UVC/UAC, USB4 eGPU, PD power, robots, security) | [78-AI时代的USB/](78-AI时代的USB/00-索引.md) |
+| 🦾 Joints and body | Embodied-robot communication: EtherCAT, CAN/CANopen/CiA 402, ROS 2 (DDS/RTPS), TSN, RS-485/Modbus, and where camera links sit in the overview | [72-枝干-具身机器人协议/](72-枝干-具身机器人协议/00-索引.md) |
 | 🍃 Sub-branch → leaf | HID report descriptors, BOT transfers, PD negotiation, GATT services… down to a single field / command / resistor value | Files and sections inside each branch |
 
 ## 📂 Directory structure
@@ -58,6 +59,7 @@ USBTree/
 ├── 60-枝干-主机侧与实现/      (9 articles + 00-index: host-controller stack / operating systems / firmware stack / libusb / hands-on TinyUSB / hands-on libusb / hands-on Gadget and usbip / Windows driver development / macOS and Linux host development; sub-branch 固件开发入门/ 10 articles + index)
 ├── 65-枝干-框架与API/          (12 articles + 00-index: browser APIs and the security model / WebUSB / WebHID / WebSerial and WebBluetooth / web configurator and VIA / Node.js / libusb and hidapi / OS-native APIs / language bindings / WebUSB firmware bridge / comparison and selection / seven hands-on examples)
 ├── 70-枝干-调试测试与安全/    (5 articles + 00-index: capture / troubleshooting handbook / compliance certification / USB security and BadUSB / hands-on compliance testing)
+├── 72-枝干-具身机器人协议/    (5 articles + 00-index: bus-selection overview / EtherCAT / CAN, CANopen, and CiA 402 / ROS 2 and DDS / TSN / RS-485 and Modbus)
 │   └── 工具与分析仪/          (19 articles: capture principles / commercial analyzers / PD and electrical instruments / open-source tools / comparison and selection / software capture / device information / simulation and virtualization + 10 hands-on cases)
 ├── 78-AI时代的USB/            (13 articles + 00-index: AI reading specifications and the hallucination trap / descriptor generation and review / capture and MCP / drivers, firmware, and fuzzing / agent hardware-in-the-loop / AI accelerators / UVC-UAC bandwidth / USB4 eGPU and PD / robots / wearables and security / prompt templates / lessons and pitfalls / local assistant)
 ├── 80-参考资料/               (official-specification original cache: 71 files (the list is tools/spec_fetch.sh; binaries are not committed) + index README + extracted text)
@@ -103,6 +105,7 @@ USBTree/
 - Look up an abbreviation / encoding → [Glossary](90-附录/01-术语表.md) · [Quick-reference compendium](90-附录/02-速查表大全.md)
 - Use AI to read a specification / review a descriptor / read a capture → [USB in the AI era index](78-AI时代的USB/00-索引.md) → [prompt templates and checklists](78-AI时代的USB/11-提示词模板与检查清单.md)
 - Build AI hardware (accelerator stick / camera / eGPU / robot) → [UVC and UAC bandwidth calculation](78-AI时代的USB/07-UVC与UAC喂给模型-带宽与延迟计算.md) · [USB4 eGPU and PD power](78-AI时代的USB/08-USB4雷电外接GPU与AI设备供电.md)
+- See the buses on a humanoid or legged robot (EtherCAT, CAN, ROS 2, TSN, Modbus) → [Embodied-robot communication protocols](72-枝干-具身机器人协议/00-索引.md)
 
 ## 🎯 Three reading paths
 
@@ -117,7 +120,7 @@ USBTree/
 
 ## 🤖 Agent guide (Graph + Skill, two engines)
 
-- **Graph answers "what is known"**: `graph/entities.yaml` (104 entities: protocols / classes / mechanisms, with class codes and a primary document) + `graph/relations.yaml` (102 typed relation edges: carries/reuses/supersedes/tunnels/enables…, each edge carrying evidence that points at the body). Example query: "HOGP reuses HID-ReportDescriptor" — reuse across transports, generational replacement (BOT→UAS, ECM→NCM, OTG→DRP), and tunnel carriage (USB4→USB3/PCIe/DP) are all structured and queryable. The panorama is `graph/export.mmd`.
+- **Graph answers "what is known"**: `graph/entities.yaml` (118 entities: protocols / classes / mechanisms, with class codes and a primary document) + `graph/relations.yaml` (112 typed relation edges: carries/reuses/supersedes/tunnels/enables…, each edge carrying evidence that points at the body). Example query: "HOGP reuses HID-ReportDescriptor" — reuse across transports, generational replacement (BOT→UAS, ECM→NCM, OTG→DRP), and tunnel carriage (USB4→USB3/PCIe/DP) are all structured and queryable. The panorama is `graph/export.mmd`.
 - **Skill answers "how to do it"**: seven skill packs under `skills/`, each with a trigger condition, step-by-step actions, a verification step, and a fallback —
   1. [usb-enum-troubleshoot](skills/usb-enum-troubleshoot/SKILL.md): stage-by-stage troubleshooting of enumeration failure;
   2. [usb-capture-analysis](skills/usb-capture-analysis/SKILL.md): trace-analysis method and an anomaly-signature table;

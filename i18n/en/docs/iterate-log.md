@@ -6,3 +6,4 @@ One row per round: findings, what verification kept or dropped, what shipped, th
 
 | Round | Date (Asia/Shanghai) | Findings and decisions | Shipped | Verified HEAD | Live short SHA |
 |---|---|---|---|---|---|
+| 1 | 2026-11-30 | The request was to add communication protocols used on embodied robots. Checked: the site only had 78/09 on the USB boundary. There was no body for EtherCAT, CAN/CANopen, ROS 2, TSN, or Modbus. Camera-link rates, the paid CiA 402 clause numbers, and the 802.1AS default sync interval could not be checked against a public text, so they are marked to be verified and no number was invented. Audio courses were not touched. The evolve driver stays retired. No deploy. | Six articles under `72-枝干-具身机器人协议/` plus `i18n/en/` twins; sidebar topic, map, coverage, and 14 graph entities with 10 edges | HEADPENDING1 | |

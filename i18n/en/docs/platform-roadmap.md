@@ -102,6 +102,7 @@
 | Video voice | Azure HD Xiaochen, −16 LUFS, a single subtitle track | Rendered, waiting to be published |
 | Read-aloud proposal | Pre-generated HD audio + sentence-by-sentence highlight | Waiting for the pilot |
 | Tool library v1 | Submitted in the same batch as this document | Waiting to merge |
+| Embodied-robot communication | EtherCAT, CAN/CANopen/CiA 402, ROS 2 (DDS/RTPS), TSN, RS-485/Modbus; 6 articles in each language. Camera links stay in the overview | Written this round, waiting to merge |
 
 ## 6. Maintenance conventions
 
