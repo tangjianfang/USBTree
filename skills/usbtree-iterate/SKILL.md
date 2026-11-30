@@ -32,7 +32,7 @@ description: "对 USBTree 全站做一轮已核实的小改动。当用户要完
 - 线上中文站和 `/en/`
 - [platform-roadmap.md](../../docs/platform-roadmap.md) 与 [epics.md](../../docs/epics.md)
 - 本仓库未关闭的 issue
-- [COVERAGE.md](../../COVERAGE.md) 和正文里的「待核实」
+- [COVERAGE.md](../../COVERAGE.md) 和正文里的 `待核实` 标记
 - `bash tools/validate.sh`，以及 `cd site && npm ci && npm run build` 的链接检查
 - iPhone 宽度和 iOS Safari（播放器拖动、缓存、无痕）
 - 播放器、音频课、学习看板的界面
@@ -46,7 +46,7 @@ description: "对 USBTree 全站做一轮已核实的小改动。当用户要完
 
 缺陷要复现。功能要确认现在确实没有，并且路线图、用户要求或明显的产品缺口说明它该有。核实不了的丢掉，记一笔原因。
 
-规范数字必须和本库已有的 USB-IF / Bluetooth SIG / 平台引用一致，或从本地规范缓存用 `bash tools/spec_extract.sh` 抽出来。对不上就标「待核实」，不要编。下面这些已经锁定，不要改写：
+规范数字必须和本库已有的 USB-IF / Bluetooth SIG / 平台引用一致，或从本地规范缓存用 `bash tools/spec_extract.sh` 抽出来。对不上就标 `待核实`，不要编。下面这些已经锁定，不要改写：
 
 | 事实 | 出处 |
 |---|---|
@@ -54,7 +54,7 @@ description: "对 USBTree 全站做一轮已核实的小改动。当用户要完
 | PING 的响应是 ACK 或 NAK，不是 NYET | USB 2.0 §5.8.4 / §8.5.1 |
 | 数据载荷 LS ≤8 / FS ≤1023 / HS ≤1024 | USB 2.0 §8.4.4 |
 | `wMaxPacketSize` 的 bit 12–11 同时用于高速同步和高速中断；附加事务 0/1/2 = 每微帧 1/2/3 次 | USB 2.0 §9.6.6 / §5.7.4 |
-| 位填充从 SYNC 的最后一个 1 算到 PID 和 CRC，EOP 不填充 | USB 2.0 §7.1.9 / §8.3.5 |
+| 位填充从 SYNC 的最后一个 1 算到 PID 和 CRC，EOP 不填充。CRC 末尾若已连续 6 个 1，填充的 0 插在 CRC 之后、EOP 之前 | USB 2.0 §7.1.9 / §8.3.5 |
 | `tPPSRequest` 最大 10 s。`tPPSTimeout` 最小 12.0 / 典型 13.5 / 最大 15.0 s。不要把 `tSenderResponse` 当成保活窗口 | PD R3.3 Table 7.10 |
 | Setup `bmRequestType`：D6–D5 是类型，D4–D0 是接收者。00000 设备，00001 接口，00010 端点，00011 其他，00100–11111 保留 | USB 2.0 Setup |
 | Type-C `tCCDebounce` ≈100–200 ms | Type-C Table 4-34 |
