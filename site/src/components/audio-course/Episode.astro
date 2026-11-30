@@ -61,6 +61,9 @@ const payload = {
     seek: t.seek,
     speed: t.speed,
     close: t.close,
+    more: t.more,
+    less: t.less,
+    now: t.now,
     diagram: t.diagram,
     expand: t.expand,
     collapse: t.collapse,
@@ -128,6 +131,12 @@ const mins = (sec: number) => Math.max(1, Math.round(sec / 60));
             </select>
           </label>
         </div>
+      </div>
+      <div class="ac-live" aria-label={t.now}>
+        <p class="ac-live-label">{t.now}</p>
+        <p class="ac-live-prev" data-cap-prev></p>
+        <p class="ac-live-now" data-cap-now></p>
+        <p class="ac-live-next" data-cap-next></p>
       </div>
       <audio class="ac-hidden-audio" data-audio preload="metadata" playsinline></audio>
       <p class="ac-kbd">{t.keyboard}</p>
