@@ -42,7 +42,8 @@ export const TOPIC_EN = {
   learn: 'Learn',
 };
 
-export const LEVEL_EN = { 1: 'Intro', 2: 'Core', 3: 'Advanced', 4: 'Expert' };
+// 与学习阶段同口径（curriculum.yaml / i18n.yaml stages）：入门、基础、进阶、专家。
+export const LEVEL_EN = { 1: 'Beginner', 2: 'Foundation', 3: 'Intermediate', 4: 'Expert' };
 
 export const VIDEO_GROUP_EN = {
   signal: { title: 'Signaling and encoding', blurb: 'How bits on the wire become 0s and 1s. Start here.' },

@@ -113,9 +113,12 @@ const ui = en ? {
     const nowT = $<HTMLElement>('.ra-now-t'), follow = $<HTMLButtonElement>('.ra-follow');
     const audio = new Audio();
     audio.preload = 'none';
+    // iPhone Safari 无痕里 localStorage 的读写会抛错；抛错不能打断播放条初始化。
+    const storageGet = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
+    const storageSet = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* 无痕或配额为 0 */ } };
     let S: S[] = [], els: Element[][] = [], cur = -1, ready = false, raf = 0, userScrollAt = 0, pendingSeek = -1;
-    let rate = Number(localStorage.getItem('ra:rate')) || 1; if (!RATES.includes(rate)) rate = 1;
-    let follows = localStorage.getItem('ra:follow') !== '0';
+    let rate = Number(storageGet('ra:rate')) || 1; if (!RATES.includes(rate)) rate = 1;
+    let follows = storageGet('ra:follow') !== '0';
     const en = host.dataset.lang === 'en';
     const applyRate = () => { audio.defaultPlaybackRate = rate; audio.playbackRate = rate; rateB.textContent = `${rate}×`; rateB.setAttribute('aria-label', en ? `Speed ${rate}×` : `语速 ${rate} 倍`); };
     const applyFollow = () => { follow.setAttribute('aria-pressed', String(follows)); };
@@ -182,8 +185,8 @@ const ui = en ? {
     play.addEventListener('click', () => (audio.paused ? (audio.ended && seekTo(0), start()) : audio.pause()));
     $<HTMLButtonElement>('.ra-prev').addEventListener('click', () => { if (!ready) return; go(cur > 0 && audio.currentTime - S[cur].a < 1.2 ? cur - 1 : cur); });
     $<HTMLButtonElement>('.ra-next').addEventListener('click', () => { if (ready) go(cur + 1); });
-    rateB.addEventListener('click', () => { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; localStorage.setItem('ra:rate', String(rate)); applyRate(); });
-    follow.addEventListener('click', () => { follows = !follows; localStorage.setItem('ra:follow', follows ? '1' : '0'); applyFollow(); if (follows) { userScrollAt = 0; const c = cur; cur = -1; if (c >= 0) setCur(c); } });
+    rateB.addEventListener('click', () => { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; storageSet('ra:rate', String(rate)); applyRate(); });
+    follow.addEventListener('click', () => { follows = !follows; storageSet('ra:follow', follows ? '1' : '0'); applyFollow(); if (follows) { userScrollAt = 0; const c = cur; cur = -1; if (c >= 0) setCur(c); } });
     seek.addEventListener('input', () => seekTo(Number(seek.value)));
     $<HTMLButtonElement>('.ra-close').addEventListener('click', () => {
       audio.pause(); bar.hidden = true; document.documentElement.classList.remove('ra-active');

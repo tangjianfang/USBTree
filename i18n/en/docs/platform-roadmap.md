@@ -14,7 +14,7 @@
 | [Total Phase blog](https://www.totalphase.com/blog/), [Ellisys technology pages](https://www.ellisys.com/technology/), [Teledyne LeCroy technical library](https://www.teledynelecroy.com/support/techlib/) | Explains protocol problems with real captures, case-driven | Practical tool cases: complete data, analysis steps, official screenshots (source noted) |
 | [Wireshark USB capture guide](https://wiki.wireshark.org/CaptureSetup/USB) | Community-maintained, with clear steps per platform | Software capture gives reproducible steps and sample files per platform |
 
-**Differentiation**: Chinese; a knowledge tree + a relation graph + executable skills (skills/) + a matching implementation (usb-labs) + code videos + a learning dashboard, and “to be verified” is published as a first-class mark.
+**Differentiation**: Chinese; a knowledge tree + a relation graph + executable skills (skills/) + a matching implementation (usb-labs) + code videos + a learning dashboard, and `to be verified` is published as a first-class mark.
 
 ## 2. Information architecture
 
@@ -36,9 +36,9 @@
 ## 3. Quality bar
 
 1. **Cite only official sources**: a protocol fact cites a first-hand document from USB-IF / Bluetooth SIG / the platform vendor, marked to a chapter or table number; third-party material is only supplementary and is noted as such.
-2. **To be verified**: content with no first-hand source, content that requires a login to see, or content that disagrees with the specification is marked “to be verified” in every case. The count is shown at the top of the page and collected under “items to be confirmed”.
-3. **Tool-library check**: every tool record has `verified` (the check date) and `verify_status`; a link that will not open, or a version that cannot be found, is marked to be verified and the reason is written. Descriptions are self-written summaries and do not copy vendor copy or images; official screenshots are used only on case pages and the source is noted.
-4. **Automatic checks**: all 16 items of `bash tools/validate.sh` must be green before merge (links, fences, graph, frontmatter, titles, export, naming block, orphan pages, statistics, learning-center question bank, tool-library data, read-aloud audio, home-page version mark, visible Chinese in English mode, and others); the site build has an internal-link check (0 broken links).
+2. **`to be verified`**: content with no first-hand source, content that requires a login to see, or content that disagrees with the specification is marked `to be verified` in every case. The count is shown at the top of the page and collected under “items to be confirmed”.
+3. **Tool-library check**: every tool record has `verified` (the check date) and `verify_status`; a link that will not open, or a version that cannot be found, is marked `to be verified` and the reason is written. Descriptions are self-written summaries and do not copy vendor copy or images; official screenshots are used only on case pages and the source is noted.
+4. **Automatic checks**: all 17 items of `bash tools/validate.sh` must be green before merge (links, fences, graph, frontmatter, titles, export, naming block, orphan pages, statistics, learning-center question bank, tool-library data, read-aloud audio, home-page version mark, visible Chinese in English mode, audio courses, and others); the site build has an internal-link check (0 broken links).
 5. **Review**: a content PR is checked against an official source at least once; a change to a specification number states the specification version and chapter in the PR description.
 6. **Do not distribute specification originals**: PDF/ZIP stay in a local cache. The repository and the site carry only official direct links.
 

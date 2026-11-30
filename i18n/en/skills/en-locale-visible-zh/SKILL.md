@@ -23,7 +23,7 @@ Chinese stays the source language. English mode reads a parallel string. A compo
 | Quiz and cards | `i18n/en/learn/quiz/*.yaml`, `i18n/en/learn/cards.yaml` | `qEn`, `explainEn`, `optionsEn`, `frontEn`, `backEn` |
 | Dashboard chrome, category, stage, track | `site/data/learn/i18n.yaml` (`en:` on each string; `categories` / `stages` / `tracks`) | `T()` / `<I>`. Do not render `curriculum.yaml` `label` on an English page. |
 | Starlight sidebar and directory labels | `site/scripts/i18n-copy.mjs` (`DIR_LABEL_EN`, `NAV_EN`, `SHEET_EN`) and `navLabel()` | Chinese URL pathnames stay. Only the visible label changes. |
-| Tool names, descriptions, pros, limits | `site/src/data/tools/_en.yaml` (keyed by id) | The Chinese YAML is unchanged. `tools-hub.mjs` `pick()` shows the overlay on `/en/`. Exact `待核实` / `待补充` render as “to be verified” / “to be filled in”. |
+| Tool names, descriptions, pros, limits | `site/src/data/tools/_en.yaml` (keyed by id) | The Chinese YAML is unchanged. `tools-hub.mjs` `pick()` shows the overlay on `/en/`. Exact `待核实` / `待补充` render as `to be verified` / “to be filled in”. |
 | Knowledge-graph node name | glossary stem in `90-附录/01-术语表.md`, or the English article title when that article is the entity's only `docs` | `prepare.mjs` `entityName`. Do not invent a spec term. A shared article does not rename every entity on it. |
 | Zoom and poster chrome | `MermaidZoom.astro`, `PosterGallery.astro` | Branch on `Astro.currentLocale` / `isEnPath`. |
 | Code-block copy button and terminal label | `site/src/content/i18n/en.json` | Starlight's built-in English dictionary has no `expressiveCode.*` strings, so they otherwise fall back to zh-CN. |
@@ -54,5 +54,5 @@ UI chrome, learn titles, map prerequisites, the tools hub, and sidebar labels ar
 
 - Do not hide a leak by widening the fallback file or by skipping `/en/learn/`, `/en/tools-hub/`, or the sidebar.
 - Do not guess a specification term so a graph node looks translated. A mixed name that already contains an English token plus a Chinese gloss stays Chinese until a glossary line or a unique article title gives the English.
-- Ranges use an en dash (`–`, U+2013). Unverified stays `待核实` in the Chinese data and “to be verified” on `/en/`.
+- Ranges use an en dash (`–`, U+2013). Unverified stays `待核实` in the Chinese data and `to be verified` on `/en/`.
 - Spec numbers do not change. This skill does not regenerate audio, re-render Manim, or edit Azure voices.
