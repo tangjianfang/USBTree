@@ -337,8 +337,10 @@ function transformBody(body, srcRel, ctx, { isTechDoc } = {}) {
   // mermaid：去掉写死浅色主题的 init 指令，让图随站点明暗切换
   body = body.replace(/(```mermaid\n)%%\{init:[^\n]*\}%%\n/g, '$1');
   ctx.tbv = (body.match(/class="tbv"/g) || []).length;
-  const tbvHead = body.match(/^#{2,3} (待确认项|.*\bto be verified\b.*)$/im);
-  ctx.tbvAnchor = tbvHead ? tbvHead[1].trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff\s-]/g, '').trim().replace(/\s+/g, '-') : '';
+  // 标题里的「待核实 / to be verified」已被换成 span。锚点按可见文字计算，与 Starlight 的标题 id 一致。
+  const tbvHead = body.match(/^#{2,3} (.*(?:待确认项|待核实|to be verified).*)$/im);
+  const tbvPlain = tbvHead ? tbvHead[1].replace(/<[^>]+>/g, '') : '';
+  ctx.tbvAnchor = tbvPlain.trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff\s-]/g, '').trim().replace(/\s+/g, '-');
   return body;
 }
 
