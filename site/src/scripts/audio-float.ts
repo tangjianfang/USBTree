@@ -1,12 +1,22 @@
-// 全站只有一个 <audio>。本集页面用页面里的那个；离开页面后，同一标签页用 sessionStorage
-// 记位置，新页面再造一个元素，等用户点播放（iOS 不允许自动接着播）。
+// 全站课程播放器只有一个 <audio>。本集页面用页面里的那个；离开页面后，同一标签页用
+// sessionStorage 记位置，新页面再造一个元素，等用户点播放（iOS 不允许自动接着播）。
+//
+// iPhone 上「播一会儿没声」：currentTime 停住后 timeupdate 不再来，按钮停在「暂停」，
+// 但 mediaSession 仍是 playing，系统会按上一次 setPositionState 把进度往前推（页面 0:33、
+// 控制中心已经 0:53）。元素被 clip 成 0 像素、或缓冲进入 waiting/stalled/error 时，
+// paused 仍是 false。这里在同一元素上先小幅回退再 play()；仍不走就 load() 回到原进度。
+// 计时器里的 play() 可能被 iOS 拒绝，用户再点一次播放才算手势。
+import { cueAt } from './audio-cues.mjs';
 import style from '../mermaid-style.json';
 
 const KEY = 'usbtree.ac.session';
 const RATE = 'usbtree.ac.rate';
 const HAN = /[\u4e00-\u9fff]/;
+const STALL_MS = 4000;
+const MAX_RECOVER = 4;
 
 type Diagram = { cue: number; caption?: string; captionEn?: string; mermaid?: string };
+type Cue = { subtitle?: string; start?: number | null; end?: number | null };
 type Boot = {
   lang?: string;
   id?: string;
@@ -22,10 +32,24 @@ type Boot = {
   page?: string;
   prev?: string | null;
   next?: string | null;
-  cues?: { subtitle?: string; start?: number | null; end?: number | null }[];
+  cues?: Cue[];
   diagrams?: Diagram[];
   ui?: Record<string, string>;
 };
+
+type Saved = Boot & { t?: number; paused?: boolean; rate?: number };
+
+function storageGet(store: Storage, key: string) {
+  try { return store.getItem(key); } catch { return null; }
+}
+
+function storageSet(store: Storage, key: string, value: string) {
+  try { store.setItem(key, value); return true; } catch { return false; }
+}
+
+function storageRemove(store: Storage, key: string) {
+  try { store.removeItem(key); } catch { /* 私密模式或配额满 */ }
+}
 
 function readBoot(): Boot | null {
   const el = document.getElementById('ac-data');
@@ -33,26 +57,40 @@ function readBoot(): Boot | null {
   try { return JSON.parse(el.textContent); } catch { return null; }
 }
 
-function readSession(): Boot | null {
-  try {
-    const raw = sessionStorage.getItem(KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch { return null; }
+function readSession(): Saved | null {
+  const raw = storageGet(sessionStorage, KEY);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
 }
 
 function writeSession(data: Boot, audio: HTMLAudioElement) {
-  try {
-    sessionStorage.setItem(KEY, JSON.stringify({
-      ...data,
-      t: audio.currentTime || 0,
-      paused: audio.paused,
-      rate: audio.playbackRate || 1,
-    }));
-  } catch { /* 配额满了就放弃跨页 */ }
+  const base = {
+    lang: data.lang,
+    id: data.id,
+    audio: data.audio,
+    duration: data.duration,
+    cover: data.cover,
+    title: data.title,
+    titleZh: data.titleZh,
+    titleEn: data.titleEn,
+    album: data.album,
+    albumZh: data.albumZh,
+    albumEn: data.albumEn,
+    page: data.page,
+    prev: data.prev,
+    next: data.next,
+    cues: data.cues,
+    ui: data.ui,
+    t: audio.currentTime || 0,
+    paused: audio.paused,
+    rate: audio.playbackRate || 1,
+  };
+  const full = JSON.stringify({ ...base, diagrams: data.diagrams });
+  if (!storageSet(sessionStorage, KEY, full)) storageSet(sessionStorage, KEY, JSON.stringify(base));
 }
 
 function clearSession() {
-  try { sessionStorage.removeItem(KEY); } catch { /* ignore */ }
+  storageRemove(sessionStorage, KEY);
 }
 
 function enPage() {
@@ -68,18 +106,6 @@ function fmt(s: number) {
   const m = Math.floor(s / 60);
   const sec = Math.floor(s % 60);
   return m + ':' + String(sec).padStart(2, '0');
-}
-
-function cueAt(data: Boot, t: number) {
-  const cues = data.cues || [];
-  let hit = -1;
-  for (let i = 0; i < cues.length; i++) {
-    const c = cues[i];
-    if (c.start == null) break;
-    if (t + 0.02 >= c.start && t < (c.end ?? 1e9)) hit = i;
-  }
-  if (hit < 0 && cues.length && t >= (cues[cues.length - 1].end || 0)) hit = cues.length - 1;
-  return hit;
 }
 
 function diagramAt(data: Boot, index: number): Diagram | null {
@@ -143,16 +169,10 @@ async function renderMermaid(host: HTMLElement, source: string) {
   }
 }
 
-function boot() {
-  const page = readBoot();
-  const saved = readSession() as (Boot & { t?: number; paused?: boolean; rate?: number }) | null;
-  if (page && !page.audio && (page.diagrams || []).length) bindPageDiagrams(page);
-  const own = !!(page && page.audio);
-  const savedOk = saved && saved.audio && !(enPage() && saved.lang !== 'en');
-  const data = own ? page : (savedOk ? saved : null);
-  if (!data || !data.audio) return;
-
-  let audio = document.querySelector<HTMLAudioElement>('[data-audio]');
+function oneAudio(data: Boot): HTMLAudioElement | null {
+  const nodes = Array.from(document.querySelectorAll<HTMLAudioElement>('audio[data-audio]'));
+  for (const extra of nodes.slice(1)) extra.remove();
+  let audio = nodes[0];
   if (!audio) {
     audio = document.createElement('audio');
     audio.setAttribute('data-audio', '');
@@ -161,13 +181,30 @@ function boot() {
     audio.setAttribute('playsinline', '');
     document.body.appendChild(audio);
   }
-  if (!audio.src) audio.src = abs(data.audio);
+  if (!audio.getAttribute('src') && !audio.src && data.audio) audio.src = abs(data.audio);
   audio.setAttribute('playsinline', '');
+  return audio;
+}
+
+function boot() {
+  if (document.documentElement.dataset.acBoot === '1') return;
+  document.documentElement.dataset.acBoot = '1';
+  const page = readBoot();
+  const saved = readSession();
+  if (page && !page.audio && (page.diagrams || []).length) bindPageDiagrams(page);
+  const own = !!(page && page.audio);
+  const savedOk = !!(saved && saved.audio && !(enPage() && saved.lang !== 'en'));
+  const data = own ? page : (savedOk ? saved : null);
+  if (!data || !data.audio) return;
+
+  const audio = oneAudio(data);
+  if (!audio) return;
 
   const ui = data.ui || {};
   const names = titles(data);
   const bar = document.createElement('div');
   bar.className = 'ac-float';
+  bar.hidden = true;
   bar.setAttribute('role', 'region');
   bar.setAttribute('aria-label', ui.floatLabel || 'Playback');
   bar.innerHTML = `
@@ -176,36 +213,38 @@ function boot() {
       <div class="ac-stage-view" data-ac-float-view tabindex="0"></div>
     </div>
     <div class="ac-float-main">
-      <img data-ac-cover alt="" width="72" height="72" />
+      <img class="ac-float-cover" data-ac-cover alt="" width="72" height="72" />
       <div class="ac-float-text">
-        <strong data-ac-title></strong>
-        <span data-ac-album></span>
-        <span data-ac-lyric lang="zh-CN"></span>
+        <span class="ac-float-ep" data-ac-title></span>
+        <strong class="ac-float-cue" data-ac-lyric></strong>
       </div>
       <div class="ac-float-actions">
         <button type="button" data-ac-play></button>
+        <button type="button" data-ac-more-btn aria-expanded="false"></button>
         <button type="button" data-ac-close></button>
       </div>
     </div>
-    <div class="ac-float-seek">
-      <label><span data-ac-seek-label></span><input data-ac-seek type="range" min="0" max="1000" value="0" step="1" /></label>
-      <span data-ac-clock>0:00</span>
-      <label><span data-ac-speed-label></span>
-        <select data-ac-speed>
-          ${[0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${r === 1 ? ' selected' : ''}>${r}×</option>`).join('')}
-        </select>
-      </label>
-      <button type="button" data-ac-expand hidden></button>
+    <div class="ac-float-more" data-ac-more hidden>
+      <div class="ac-float-seek">
+        <label><span data-ac-seek-label></span><input data-ac-seek type="range" min="0" max="1000" value="0" step="1" /></label>
+        <span data-ac-clock>0:00</span>
+        <label><span data-ac-speed-label></span>
+          <select data-ac-speed>
+            ${[0.75, 1, 1.25, 1.5, 1.75, 2].map((r) => `<option value="${r}"${r === 1 ? ' selected' : ''}>${r}×</option>`).join('')}
+          </select>
+        </label>
+        <button type="button" data-ac-expand hidden></button>
+      </div>
     </div>`;
   document.body.appendChild(bar);
-  document.documentElement.classList.add('ac-float-on');
 
   const floatPlay = bar.querySelector<HTMLButtonElement>('[data-ac-play]')!;
   const pagePlay = document.querySelector<HTMLButtonElement>('[data-play]');
   const closeBtn = bar.querySelector<HTMLButtonElement>('[data-ac-close]')!;
+  const moreBtn = bar.querySelector<HTMLButtonElement>('[data-ac-more-btn]')!;
+  const morePanel = bar.querySelector<HTMLElement>('[data-ac-more]')!;
   const cover = bar.querySelector<HTMLImageElement>('[data-ac-cover]')!;
   const titleEl = bar.querySelector<HTMLElement>('[data-ac-title]')!;
-  const albumEl = bar.querySelector<HTMLElement>('[data-ac-album]')!;
   const lyricEl = bar.querySelector<HTMLElement>('[data-ac-lyric]')!;
   const seek = bar.querySelector<HTMLInputElement>('[data-ac-seek]')!;
   const clock = bar.querySelector<HTMLElement>('[data-ac-clock]')!;
@@ -221,14 +260,20 @@ function boot() {
   const pageSpeed = document.querySelector<HTMLSelectElement>('[data-player] [data-speed]');
   const pageNow = document.querySelector<HTMLElement>('[data-now]');
   const pageDur = document.querySelector<HTMLElement>('[data-dur]');
+  const capPrev = document.querySelector<HTMLElement>('[data-cap-prev]');
+  const capNow = document.querySelector<HTMLElement>('[data-cap-now]');
+  const capNext = document.querySelector<HTMLElement>('[data-cap-next]');
+  const cueList = document.querySelector<HTMLElement>('.ac-cues');
+  const transport = document.querySelector<HTMLElement>('[data-player] .ac-transport');
 
-  floatPlay.textContent = ui.play || 'Play';
-  if (pagePlay) pagePlay.textContent = ui.play || 'Play';
-  closeBtn.textContent = ui.close || 'Close';
+  const zhUi = !enPage();
+  floatPlay.textContent = ui.play || (zhUi ? '播放' : 'Play');
+  if (pagePlay) pagePlay.textContent = ui.play || (zhUi ? '播放' : 'Play');
+  closeBtn.textContent = ui.close || (zhUi ? '关闭' : 'Close');
+  moreBtn.textContent = ui.more || (zhUi ? '展开' : 'More');
   speed.value = '1';
   expandBtn.textContent = ui.expand || 'Diagram';
   titleEl.textContent = names.title;
-  albumEl.textContent = names.album;
   if (data.cover) {
     cover.src = data.cover;
     cover.alt = ui.coverAlt || '';
@@ -238,32 +283,51 @@ function boot() {
   if (seekLabel) seekLabel.textContent = ui.seek || 'Seek';
   if (speedLabel) speedLabel.textContent = ui.speed || 'Speed';
 
-  let wantPause = false;
+  let wantPlay = false;
+  let heard = false;
+  let stalled = false;
+  let recovering = false;
+  let recovers = 0;
+  let recoveredAt = -1;
+  let stallTimer = 0;
+  let seekAfterLoad = -1;
+  let pendingPos = -1;
+  let resumeOnce = (saved && saved.id === data.id && (saved.t || 0) > 1) ? saved.t! : 0;
+  let wantedRate = 1;
+  let painting = false;
+  let dismissed = false;
+  let transportInView = false;
+  let moreOpen = false;
   let sample = { t: 0, at: 0 };
+  let advance = { t: 0, at: performance.now() };
   let rendered = '';
   let metaKey = '';
-  let metaAt = 0;
-  let posAt = 0;
+  let lastCue = -2;
   let saveAt = 0;
   let open = false;
+  let userScrollAt = 0;
+  let autoScroll = false;
+  const cues = data.cues || [];
 
   function durOf() {
-    return Number.isFinite(audio!.duration) && audio!.duration > 0 ? audio!.duration : (data!.duration || 0);
+    const native = audio.duration;
+    if (Number.isFinite(native) && native > 0) return native;
+    return data.duration && Number.isFinite(data.duration) ? data.duration : 0;
   }
 
   function playingNow() {
-    // iOS Safari 有时在 currentTime 已经往前走时仍把 paused 留在 true，
-    // 而且 timeupdate 可以隔一秒才来一次。按钮文案必须跟这个状态走，不能只在点击时改。
-    const t = audio!.currentTime || 0;
+    // iOS Safari 有时在 currentTime 已经往前走时仍把 paused 留在 true。
+    const t = audio.currentTime || 0;
     const at = performance.now();
     const dt = at - sample.at;
     const moved = dt > 40 && dt < 2500 && t > sample.t + 0.04;
     sample = { t, at };
-    return !audio!.paused || moved;
+    return (!audio.paused && !audio.ended) || moved;
   }
+
   function syncButtons() {
     const playing = playingNow();
-    const primary = playing ? (ui.pause || 'Pause') : (ui.play || 'Play');
+    const primary = playing ? (ui.pause || (zhUi ? '暂停' : 'Pause')) : (ui.play || (zhUi ? '播放' : 'Play'));
     floatPlay.textContent = primary;
     floatPlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
     if (pagePlay) {
@@ -271,25 +335,45 @@ function boot() {
       pagePlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
     }
   }
-  function onPrimary() {
-    if (playingNow()) pause();
-    else void play();
+
+  function lineAt(index: number) {
+    if (enPage() && data.lang !== 'en') return '';
+    if (index < 0 || index >= cues.length) return '';
+    return cues[index].subtitle || '';
   }
 
-  function paintLyric(index: number) {
-    const cue = (data!.cues || [])[index];
-    const line = cue?.subtitle || '';
-    lyricEl.lang = data!.lang === 'en' ? 'en' : 'zh-CN';
-    if (enPage() && data!.lang !== 'en') lyricEl.textContent = '';
-    else lyricEl.textContent = line;
-    document.querySelectorAll<HTMLElement>('[data-cue]').forEach((b) => {
-      const on = Number(b.getAttribute('data-cue')) === index && !!b.closest('.ac-cues');
-      if (b.closest('.ac-cues')) b.setAttribute('aria-current', on ? 'true' : 'false');
+  function shownIndex(t: number, index: number) {
+    if (index >= 0) return index;
+    if (cues.length && t <= (cues[0].start || 0)) return 0;
+    return -1;
+  }
+
+  function paintCue(index: number) {
+    const prev = lineAt(index - 1);
+    const now = lineAt(index);
+    const next = lineAt(index + 1);
+    if (capPrev) capPrev.textContent = prev;
+    if (capNow) capNow.textContent = now;
+    if (capNext) capNext.textContent = next;
+    lyricEl.lang = data.lang === 'en' ? 'en' : 'zh-CN';
+    lyricEl.textContent = now || names.title;
+    cueList?.querySelectorAll<HTMLElement>('[aria-current="true"]').forEach((el) => {
+      el.setAttribute('aria-current', 'false');
     });
+    const btn = index >= 0 ? cueList?.querySelector<HTMLElement>(`[data-cue="${index}"]`) : null;
+    if (btn) {
+      btn.setAttribute('aria-current', 'true');
+      if (cueList && performance.now() - userScrollAt > 4000) {
+        const top = btn.offsetTop - cueList.clientHeight / 2 + btn.clientHeight / 2;
+        autoScroll = true;
+        cueList.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        window.setTimeout(() => { autoScroll = false; }, 700);
+      }
+    }
   }
 
   async function paintDiagram(index: number) {
-    const d = diagramAt(data!, index);
+    const d = diagramAt(data, index);
     const ok = showDiagram(d);
     const host = own ? stage : null;
     const view = own ? stageView : floatView;
@@ -314,98 +398,227 @@ function boot() {
   }
 
   function pushMeta(force = false) {
-    const session = navigator.mediaSession;
-    if (!session || typeof MediaMetadata === 'undefined') return;
-    const index = cueAt(data!, audio!.currentTime || 0);
-    const lyric = (data!.cues || [])[index]?.subtitle || '';
-    const title = lyric || names.title;
-    const artist = names.title;
-    const album = names.album;
-    const key = `${title}|${artist}|${album}`;
-    const now = performance.now();
-    if (!force && key === metaKey) return;
-    if (!force && now - metaAt < 900) return;
-    metaKey = key;
-    metaAt = now;
-    const art = data!.cover ? abs(data!.cover) : '';
-    session.metadata = new MediaMetadata({
-      title,
-      artist,
-      album,
-      artwork: art ? [{ src: art, sizes: '1400x1400', type: 'image/png' }] : [],
-    });
-    try { session.playbackState = audio!.paused ? 'paused' : 'playing'; } catch { /* ignore */ }
+    try {
+      const session = navigator.mediaSession;
+      if (!session || typeof MediaMetadata === 'undefined') return;
+      const t = (recovering || audio.seeking) && pendingPos >= 0 ? pendingPos : (audio.currentTime || 0);
+      const index = shownIndex(t, cueAt(cues, t));
+      const lyric = lineAt(index);
+      const title = lyric || names.title;
+      const artist = names.title;
+      const album = names.album;
+      const key = `${title}|${artist}|${album}`;
+      if (!force && key === metaKey) return;
+      metaKey = key;
+      try { audio.setAttribute('title', title); } catch { /* ignore */ }
+      const art = data.cover ? abs(data.cover) : '';
+      const artwork = art ? [{ src: art, sizes: '1400x1400', type: 'image/png' }] : [];
+      try {
+        session.metadata = new MediaMetadata({ title, artist, album, artwork });
+      } catch {
+        session.metadata = new MediaMetadata({ title, artist, album });
+      }
+      const moving = wantPlay && !audio.paused && !audio.ended && !stalled && !recovering;
+      session.playbackState = moving ? 'playing' : 'paused';
+    } catch { /* 这台浏览器拒绝元数据 */ }
   }
 
   function pushPos(force = false) {
-    const session = navigator.mediaSession;
-    if (!session?.setPositionState) return;
-    const now = performance.now();
-    if (!force && now - posAt < 1000) return;
-    const dur = durOf();
-    if (!dur) return;
-    posAt = now;
     try {
+      const session = navigator.mediaSession;
+      if (!session?.setPositionState) return;
+      const dur = durOf();
+      const raw = (recovering || audio.seeking) && pendingPos >= 0 ? pendingPos : (audio.currentTime || 0);
+      const rate = audio.playbackRate || wantedRate || 1;
+      if (!Number.isFinite(dur) || dur <= 0) return;
+      if (!Number.isFinite(raw) || raw < 0) return;
+      if (!Number.isFinite(rate) || rate === 0) return;
+      const position = Math.min(dur, raw);
+      const moving = wantPlay && !audio.paused && !audio.ended && !stalled && !recovering;
+      try { session.playbackState = moving ? 'playing' : 'paused'; } catch { /* ignore */ }
+      if (!moving && !force) return;
       session.setPositionState({
         duration: dur,
-        playbackRate: audio!.playbackRate || 1,
-        position: Math.min(dur, Math.max(0, audio!.currentTime || 0)),
+        playbackRate: moving ? rate : 1,
+        position,
       });
-    } catch { /* ignore */ }
+    } catch { /* 进度不合法就跳过，不能打断 timeupdate */ }
   }
 
   function paint() {
-    const dur = durOf();
-    const now = audio!.currentTime || 0;
-    if (pageNow) pageNow.textContent = fmt(now);
-    if (pageDur) pageDur.textContent = fmt(dur);
-    clock.textContent = fmt(now) + (dur ? ' / ' + fmt(dur) : '');
-    const ratio = dur ? String(Math.round(now / dur * 1000)) : '0';
-    if (document.activeElement !== seek) seek.value = ratio;
-    if (pageSeek && document.activeElement !== pageSeek) pageSeek.value = ratio;
-    const index = cueAt(data!, now);
-    paintLyric(index);
-    void paintDiagram(index);
-    syncButtons();
-    pushMeta(false);
-    pushPos(false);
-    const t = performance.now();
-    if (t - saveAt > 2000) {
-      saveAt = t;
-      writeSession(data!, audio!);
+    painting = true;
+    try {
+      const dur = durOf();
+      const raw = audio.currentTime || 0;
+      const now = (recovering || audio.seeking) && pendingPos >= 0 ? pendingPos : raw;
+      if (pageNow) pageNow.textContent = fmt(now);
+      if (pageDur) pageDur.textContent = fmt(dur);
+      clock.textContent = fmt(now) + (dur ? ' / ' + fmt(dur) : '');
+      const ratio = dur ? String(Math.round(now / dur * 1000)) : '0';
+      if (document.activeElement !== seek) seek.value = ratio;
+      if (pageSeek && document.activeElement !== pageSeek) pageSeek.value = ratio;
+      const index = shownIndex(now, cueAt(cues, now));
+      if (index !== lastCue) {
+        lastCue = index;
+        paintCue(index);
+        void paintDiagram(index);
+        pushMeta(false);
+      }
+      syncButtons();
+      const t = performance.now();
+      if (t - saveAt > 5000) {
+        saveAt = t;
+        writeSession(data, audio);
+        if (!stalled && !recovering) pushPos(false);
+      }
+    } finally {
+      painting = false;
     }
   }
 
+  function noteHealthy(t: number) {
+    if (recoveredAt >= 0 && t > recoveredAt + 5) {
+      recovers = 0;
+      recoveredAt = -1;
+    }
+  }
+
+  function clearStall() {
+    if (stallTimer) window.clearTimeout(stallTimer);
+    stallTimer = 0;
+  }
+
+  function armStall() {
+    if (!wantPlay || !heard || recovering || audio.seeking || document.hidden) return;
+    if (stallTimer) return;
+    stallTimer = window.setTimeout(() => {
+      stallTimer = 0;
+      if (!wantPlay || audio.paused || audio.ended || recovering || document.hidden) return;
+      const t = audio.currentTime || 0;
+      if (t > advance.t + 0.05 && audio.readyState >= 3) {
+        advance = { t, at: performance.now() };
+        return;
+      }
+      stalled = true;
+      pushPos(true);
+      recover(false);
+    }, STALL_MS);
+  }
+
+  function applySeek(target: number) {
+    if (!(target >= 0)) return;
+    try {
+      const dur = durOf();
+      const next = dur ? Math.min(dur, target) : target;
+      if (Math.abs((audio.currentTime || 0) - next) > 0.35) audio.currentTime = next;
+    } catch { /* 还不能 seek */ }
+  }
+
+  function recover(fromGesture: boolean) {
+    if (!wantPlay || recovering) return;
+    if (!fromGesture && recovers >= MAX_RECOVER) return;
+    recovering = true;
+    recovers += 1;
+    stalled = true;
+    clearStall();
+    const t = pendingPos >= 0 ? pendingPos : (audio.currentTime || 0);
+    recoveredAt = t;
+    pendingPos = t;
+    // 自动恢复的前两次不换元素、不改 src：iOS 会记住这次播放的手势。小幅回退让缓冲重新要数据。
+    // 用户再点播放，或已经试过两次，或元素报错，才 load() 回到原进度。
+    const reload = fromGesture || recovers > 2 || !!audio.error;
+    if (!reload) {
+      try { audio.playbackRate = wantedRate || 1; } catch { /* ignore */ }
+      try { audio.currentTime = Math.max(0, t - 0.3); } catch { /* ignore */ }
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { recovering = false; }).catch(() => { recovering = false; });
+      } else recovering = false;
+      advance = { t: audio.currentTime || 0, at: performance.now() };
+      pushPos(true);
+      return;
+    }
+    seekAfterLoad = Math.max(0, t);
+    try {
+      const src = audio.currentSrc || audio.src;
+      if (!src) { recovering = false; return; }
+      audio.src = src;
+      audio.load();
+    } catch { recovering = false; return; }
+    window.setTimeout(() => { if (recovering) recovering = false; }, 8000);
+  }
+
   async function play() {
-    wantPause = false;
-    try { await audio!.play(); }
+    wantPlay = true;
+    try { audio.preload = 'auto'; } catch { /* ignore */ }
+    pushMeta(true);
+    if (heard && (stalled || !!audio.error)) {
+      recover(true);
+      return;
+    }
+    try { await audio.play(); }
     catch { syncButtons(); }
-    if (wantPause) audio!.pause();
+    if (!wantPlay) {
+      try { audio.pause(); } catch { /* ignore */ }
+    }
+    syncButtons();
+    pushPos(true);
   }
 
   function pause() {
-    wantPause = true;
-    audio!.pause();
+    wantPlay = false;
+    stalled = false;
+    clearStall();
+    try { audio.pause(); } catch { /* ignore */ }
     syncButtons();
     pushMeta(true);
     pushPos(true);
-    writeSession(data!, audio!);
+    writeSession(data, audio);
+  }
+
+  function onPrimary() {
+    if (playingNow()) pause();
+    else void play();
+  }
+
+  function dismissFloat() {
+    dismissed = true;
+    layoutFloat();
+  }
+
+  function setMore(openMore: boolean) {
+    moreOpen = openMore;
+    morePanel.hidden = !openMore;
+    moreBtn.setAttribute('aria-expanded', openMore ? 'true' : 'false');
+    moreBtn.textContent = openMore ? (ui.less || (zhUi ? '收起' : 'Less')) : (ui.more || (zhUi ? '展开' : 'More'));
+    layoutFloat();
+  }
+
+  function layoutFloat() {
+    const vv = window.visualViewport;
+    let overlap = 0;
+    if (vv) overlap = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    const show = !dismissed && !transportInView;
+    bar.hidden = !show;
+    if (show) bar.style.bottom = overlap + 'px';
+    const space = show ? bar.offsetHeight + overlap : 0;
+    document.documentElement.style.setProperty('--ac-float-space', space + 'px');
+    document.documentElement.classList.toggle('ac-float-on', show);
   }
 
   floatPlay.addEventListener('click', () => onPrimary());
   pagePlay?.addEventListener('click', () => onPrimary());
-  closeBtn.addEventListener('click', () => {
-    pause();
-    clearSession();
-    bar.remove();
-    document.documentElement.classList.remove('ac-float-on');
-    if (audio!.hasAttribute('data-ac-owned')) audio!.remove();
-  });
+  closeBtn.addEventListener('click', () => dismissFloat());
+  moreBtn.addEventListener('click', () => setMore(!moreOpen));
 
   function seekToRatio(ratio: number) {
+    if (painting) return;
     const dur = durOf();
     if (!dur) return;
-    audio!.currentTime = Math.max(0, Math.min(dur, ratio / 1000 * dur));
+    const next = Math.max(0, Math.min(dur, ratio / 1000 * dur));
+    pendingPos = next;
+    try { audio.currentTime = next; } catch { /* ignore */ }
+    advance = { t: next, at: performance.now() };
     paint();
     pushPos(true);
   }
@@ -415,10 +628,11 @@ function boot() {
   function applyRate(v: string) {
     const n = Number(v);
     if (!n) return;
-    audio!.playbackRate = n;
+    wantedRate = n;
+    try { audio.playbackRate = n; } catch { /* ignore */ }
     speed.value = v;
     if (pageSpeed) pageSpeed.value = v;
-    try { localStorage.setItem(RATE, v); } catch { /* ignore */ }
+    storageSet(localStorage, RATE, v);
     pushPos(true);
   }
   speed.addEventListener('change', () => applyRate(speed.value));
@@ -437,79 +651,208 @@ function boot() {
     }
     floatDiagram.hidden = !open;
     if (open) {
-      const index = cueAt(data!, audio!.currentTime || 0);
-      const d = diagramAt(data!, index);
+      const index = cueAt(cues, audio.currentTime || 0);
+      const d = diagramAt(data, index);
       if (d?.mermaid && showDiagram(d)) {
-        try { await renderMermaid(floatView, d.mermaid); } catch { /* caption already set */ }
+        try { await renderMermaid(floatView, d.mermaid); rendered = d.mermaid; } catch { /* caption already set */ }
       }
     }
+    layoutFloat();
   }
 
   document.querySelectorAll<HTMLElement>('[data-cue]').forEach((b) => {
     b.addEventListener('click', () => {
       const start = b.getAttribute('data-start');
-      if (data!.audio && start) {
-        audio!.currentTime = Math.max(0, Number(start));
+      if (data.audio && start) {
+        const next = Math.max(0, Number(start));
+        pendingPos = next;
+        try { audio.currentTime = next; } catch { /* ignore */ }
+        advance = { t: next, at: performance.now() };
+        userScrollAt = 0;
         paint();
+        pushPos(true);
       }
     });
   });
 
-  audio.addEventListener('play', () => { wantPause = false; syncButtons(); pushMeta(true); writeSession(data!, audio!); });
-  audio.addEventListener('playing', () => { wantPause = false; syncButtons(); pushMeta(true); });
-  audio.addEventListener('pause', () => { syncButtons(); pushMeta(true); pushPos(true); writeSession(data!, audio!); });
-  audio.addEventListener('timeupdate', paint);
-  audio.addEventListener('loadedmetadata', () => {
-    const resume = (saved && saved.id === data!.id && (saved.t || 0) > 1) ? saved.t! : 0;
-    if (resume && Math.abs((audio!.currentTime || 0) - resume) > 1) audio!.currentTime = resume;
+  audio.addEventListener('play', () => {
+    wantPlay = true;
+    syncButtons();
+    pushMeta(true);
+    writeSession(data, audio);
+  });
+  audio.addEventListener('playing', () => {
+    heard = true;
+    wantPlay = true;
+    recovering = false;
+    stalled = false;
+    clearStall();
+    advance = { t: audio.currentTime || 0, at: performance.now() };
+    noteHealthy(audio.currentTime || 0);
+    syncButtons();
+    pushMeta(true);
+    pushPos(true);
+  });
+  audio.addEventListener('pause', () => {
+    // load() 恢复时也会冒出 pause。那种情况不能把用户的播放意图清掉。
+    if (!recovering) wantPlay = false;
+    clearStall();
+    syncButtons();
+    pushMeta(true);
+    pushPos(true);
+    writeSession(data, audio);
+  });
+  audio.addEventListener('timeupdate', () => {
+    const t = audio.currentTime || 0;
+    if (t > advance.t + 0.05) {
+      advance = { t, at: performance.now() };
+      if (stalled) stalled = false;
+      noteHealthy(t);
+      clearStall();
+    }
     paint();
   });
-  audio.addEventListener('ended', () => { clearSession(); syncButtons(); });
+  audio.addEventListener('waiting', armStall);
+  audio.addEventListener('stalled', armStall);
+  audio.addEventListener('error', () => {
+    stalled = true;
+    pushPos(true);
+    if (wantPlay) recover(false);
+  });
+  audio.addEventListener('loadedmetadata', () => {
+    const target = seekAfterLoad >= 0 ? seekAfterLoad : (resumeOnce > 1 ? resumeOnce : -1);
+    seekAfterLoad = -1;
+    resumeOnce = 0;
+    if (target >= 0) pendingPos = target;
+    applySeek(target);
+    try { audio.playbackRate = wantedRate || 1; } catch { /* ignore */ }
+    if (recovering && wantPlay) {
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { recovering = false; stalled = false; }).catch(() => { recovering = false; });
+      } else recovering = false;
+    } else recovering = false;
+    paint();
+  });
+  audio.addEventListener('loadeddata', () => { if (pendingPos >= 0) applySeek(pendingPos); });
+  audio.addEventListener('seeked', () => {
+    pendingPos = -1;
+    advance = { t: audio.currentTime || 0, at: performance.now() };
+    paint();
+  });
+  audio.addEventListener('ended', () => {
+    wantPlay = false;
+    clearStall();
+    clearSession();
+    syncButtons();
+    pushMeta(true);
+    pushPos(true);
+  });
   audio.addEventListener('ratechange', () => pushPos(true));
 
-  const session = navigator.mediaSession;
-  if (session) {
-    const handlers: [MediaSessionAction, (d: MediaSessionActionDetails) => void][] = [
-      ['play', () => { void play(); }],
-      ['pause', () => pause()],
-      ['seekto', (d) => { if (d.seekTime != null) { audio!.currentTime = d.seekTime; paint(); pushPos(true); } }],
-      ['seekbackward', (d) => { audio!.currentTime = Math.max(0, (audio!.currentTime || 0) - (d.seekOffset || 10)); paint(); pushPos(true); }],
-      ['seekforward', (d) => { audio!.currentTime = Math.min(durOf() || 1e9, (audio!.currentTime || 0) + (d.seekOffset || 10)); paint(); pushPos(true); }],
-    ];
-    if (data.prev) handlers.push(['previoustrack', () => { location.assign(data.prev!); }]);
-    if (data.next) handlers.push(['nexttrack', () => { location.assign(data.next!); }]);
-    for (const [name, fn] of handlers) {
-      try { session.setActionHandler(name, fn); } catch { /* 这台浏览器没有这个动作 */ }
-    }
-  }
-
   try {
-    const savedRate = localStorage.getItem(RATE);
-    if (savedRate) applyRate(savedRate);
-    else if (saved?.rate) applyRate(String(saved.rate));
-  } catch { /* ignore */ }
+    const session = navigator.mediaSession;
+    if (session) {
+      const handlers: [MediaSessionAction, (d: MediaSessionActionDetails) => void][] = [
+        ['play', () => { void play(); }],
+        ['pause', () => pause()],
+        ['seekto', (d) => {
+          if (d.seekTime == null) return;
+          pendingPos = d.seekTime;
+          try { audio.currentTime = d.seekTime; } catch { /* ignore */ }
+          paint();
+          pushPos(true);
+        }],
+        ['seekbackward', (d) => {
+          const next = Math.max(0, (audio.currentTime || 0) - (d.seekOffset || 10));
+          pendingPos = next;
+          try { audio.currentTime = next; } catch { /* ignore */ }
+          paint();
+          pushPos(true);
+        }],
+        ['seekforward', (d) => {
+          const next = Math.min(durOf() || 1e9, (audio.currentTime || 0) + (d.seekOffset || 10));
+          pendingPos = next;
+          try { audio.currentTime = next; } catch { /* ignore */ }
+          paint();
+          pushPos(true);
+        }],
+      ];
+      if (data.prev) handlers.push(['previoustrack', () => { location.assign(data.prev!); }]);
+      if (data.next) handlers.push(['nexttrack', () => { location.assign(data.next!); }]);
+      for (const [name, fn] of handlers) {
+        try { session.setActionHandler(name, fn); } catch { /* 这台浏览器没有这个动作 */ }
+      }
+    }
+  } catch { /* mediaSession 不可用 */ }
+
+  const savedRate = storageGet(localStorage, RATE);
+  if (savedRate) applyRate(savedRate);
+  else if (saved?.rate) applyRate(String(saved.rate));
 
   document.addEventListener('keydown', (ev) => {
     const tag = (ev.target as HTMLElement | null)?.tagName || '';
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
     if (ev.key === ' ' && (bar.contains(document.activeElement) || document.querySelector('[data-player]')?.contains(document.activeElement))) {
       ev.preventDefault();
-      if (audio!.paused) void play();
-      else pause();
+      onPrimary();
     }
   });
-  function pinBar() {
-    const vv = window.visualViewport;
-    if (!vv) return;
-    const overlap = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-    bar.style.bottom = overlap + 'px';
+
+  cueList?.addEventListener('scroll', () => {
+    if (autoScroll) return;
+    userScrollAt = performance.now();
+  }, { passive: true });
+
+  if (transport && 'IntersectionObserver' in window) {
+    transportInView = true;
+    const io = new IntersectionObserver((entries) => {
+      transportInView = entries.some((e) => e.isIntersecting);
+      layoutFloat();
+    }, { threshold: [0, 0.2] });
+    io.observe(transport);
   }
-  pinBar();
-  window.visualViewport?.addEventListener('resize', pinBar);
-  window.visualViewport?.addEventListener('scroll', pinBar);
-  window.addEventListener('pagehide', () => writeSession(data!, audio!));
+  if ('ResizeObserver' in window) new ResizeObserver(() => layoutFloat()).observe(bar);
+  layoutFloat();
+  window.visualViewport?.addEventListener('resize', layoutFloat);
+  window.visualViewport?.addEventListener('scroll', layoutFloat);
+  window.addEventListener('pagehide', () => writeSession(data, audio));
+  document.addEventListener('visibilitychange', () => {
+    advance = { t: audio.currentTime || 0, at: performance.now() };
+    clearStall();
+    if (!document.hidden) pushPos(true);
+  });
+
+  window.setInterval(() => {
+    if (!wantPlay || !heard || recovering || audio.paused || audio.ended || audio.seeking || document.hidden) {
+      advance = { t: audio.currentTime || 0, at: performance.now() };
+      return;
+    }
+    const t = audio.currentTime || 0;
+    const now = performance.now();
+    if (t > advance.t + 0.05) {
+      advance = { t, at: now };
+      if (stalled) {
+        stalled = false;
+        pushPos(true);
+      }
+      noteHealthy(t);
+      return;
+    }
+    if (now - advance.at >= STALL_MS) {
+      stalled = true;
+      pushPos(true);
+      recover(false);
+    }
+  }, 1000);
+
+  if (audio.readyState >= 1 && resumeOnce > 1) {
+    applySeek(resumeOnce);
+    resumeOnce = 0;
+  }
   paint();
   pushMeta(true);
+  pushPos(true);
 }
 
 function bindPageDiagrams(data: Boot) {

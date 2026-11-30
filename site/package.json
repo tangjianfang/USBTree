@@ -7,7 +7,7 @@
   "scripts": {
     "prepare-content": "node scripts/prepare.mjs && node scripts/prepare-learn.mjs",
     "dev": "node scripts/prepare.mjs && node scripts/prepare-learn.mjs && astro dev",
-    "build": "node scripts/prepare.mjs && node scripts/prepare-learn.mjs && astro build && node scripts/postbuild.mjs",
+    "build": "node scripts/prepare.mjs && node scripts/prepare-learn.mjs && astro build && node scripts/postbuild.mjs && node scripts/check-audio-player.mjs",
     "check": "python3 scripts/check_links.py dist",
     "preview": "astro preview"
   },
