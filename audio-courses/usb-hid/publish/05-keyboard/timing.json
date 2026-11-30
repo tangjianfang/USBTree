@@ -1,0 +1,166 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "声音是晓辰 Dragon HD，不是真人。",
+      "spoken": "声音是晓辰 Dragon HD，不是真人。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "从这一集起，看具体的启动报告。",
+      "spoken": "从这一集起，看具体的启动报告。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "先把键盘的 8 个字节记住。",
+      "spoken": "先把键盘的 8 个字节记住。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "启动键盘的输入报告固定 8 字节。",
+      "spoken": "启动键盘的输入报告固定 8 字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "第 0 字节是修饰键。",
+      "spoken": "第 0 字节是修饰键。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这 8 字节里没有报告号。",
+      "spoken": "这 8 字节里没有报告号。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "子类是 1，协议是 1，这才是启动键盘。",
+      "spoken": "子类是 1，协议是 1，这才是启动键盘。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "启动协议下，输入报告固定 8 字节。",
+      "spoken": "启动协议下，输入报告固定 8 字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它不跟着报告描述符变长。",
+      "spoken": "它不跟着报告描述符变长。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "第 0 字节是 8 个修饰键的位图。",
+      "spoken": "第 0 字节是 8 个修饰键的位图。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "第 1 字节保留。",
+      "spoken": "第 1 字节保留。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "第 2 到第 7 字节，是最多 6 个键码。",
+      "spoken": "第 2 到第 7 字节，是最多 6 个键码。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这 8 字节前面，不加报告号。",
+      "spoken": "这 8 字节前面，不加报告号。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "6 个键码满了，再按就会冲突。",
+      "spoken": "6 个键码满了，再按就会冲突。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "全键无冲要用别的报告格式。",
+      "spoken": "全键无冲要用别的报告格式。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "常见做法是位图，或者多个报告号。",
+      "spoken": "常见做法是位图，或者多个报告号。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那已经不是启动协议的这 8 字节。",
+      "spoken": "那已经不是启动协议的这 8 字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "知识库里有一份启动键盘描述符，长度 63 字节。",
+      "spoken": "知识库里有一份启动键盘描述符，长度 63 字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "十六进制是 3F。口播只记这个长度，不念整份。",
+      "spoken": "十六进制是 3F。口播只记这个长度，不念整份。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "启动键盘：8 字节，修饰键在最前。",
+      "spoken": "启动键盘：8 字节，修饰键在最前。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "没有报告号字节。",
+      "spoken": "没有报告号字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "全键无冲是另一份报告。",
+      "spoken": "全键无冲是另一份报告。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下一集是启动鼠标，和消费类按键。",
+      "spoken": "下一集是启动鼠标，和消费类按键。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "整份描述符放在节目备注，不在口播里逐字节念。",
+      "spoken": "整份描述符放在节目备注，不在口播里逐字节念。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

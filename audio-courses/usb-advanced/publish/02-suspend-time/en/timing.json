@@ -1,0 +1,220 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Suspend was named in the last album.",
+      "spoken": "Suspend was named in the last album.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode puts the milliseconds back on the table.",
+      "spoken": "This episode puts the milliseconds back on the table.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A frame and a microframe have a tolerance, not only a typical value.",
+      "spoken": "A frame and a microframe have a tolerance, not only a typical value.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Three different 10 millisecond limits are not one number.",
+      "spoken": "Three different 10 millisecond limits are not one number.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Resume K, the first frame, and remote wake each have a bound.",
+      "spoken": "Resume K, the first frame, and remote wake each have a bound.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A full-speed frame is typically 1.000 milliseconds.",
+      "spoken": "A full-speed frame is typically 1.000 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The allowed range is 0.9995 to 1.0005 milliseconds.",
+      "spoken": "The allowed range is 0.9995 to 1.0005 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The section is USB 2.0 7.1.12.",
+      "spoken": "The section is USB 2.0 7.1.12.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A high-speed microframe is typically 125.0 microseconds.",
+      "spoken": "A high-speed microframe is typically 125.0 microseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The range is 124.9375 to 125.0625 microseconds. Same section.",
+      "spoken": "The range is 124.9375 to 125.0625 microseconds. Same section.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A hub also has a full-speed frame-timer tracking range.",
+      "spoken": "A hub also has a full-speed frame-timer tracking range.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That range is not the frame interval.",
+      "spoken": "That range is not the frame interval.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode does not call 12000 the number of bits in a frame.",
+      "spoken": "This episode does not call 12000 the number of bits in a frame.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Idle longer than 3.0 milliseconds starts suspend. Section 7.1.7.6.",
+      "spoken": "Idle longer than 3.0 milliseconds starts suspend. Section 7.1.7.6.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Suspend current only, within 10 milliseconds. Same section.",
+      "spoken": "Suspend current only, within 10 milliseconds. Same section.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That 10 milliseconds is not the software-must-wait limit after reset.",
+      "spoken": "That 10 milliseconds is not the software-must-wait limit after reset.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Recovery after resume also has a 10 millisecond minimum, TRSMRCY, section 7.1.7.7.",
+      "spoken": "Recovery after resume also has a 10 millisecond minimum, TRSMRCY, section 7.1.7.7.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Reset has another 10 milliseconds, TRSTRCY, section 7.1.7.5.",
+      "spoken": "Reset has another 10 milliseconds, TRSTRCY, section 7.1.7.5.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Three limits of 10 milliseconds. Ask which one before you use the number.",
+      "spoken": "Three limits of 10 milliseconds. Ask which one before you use the number.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Downstream resume K is at least 20 milliseconds. TDRSMDN, section 7.1.7.7.",
+      "spoken": "Downstream resume K is at least 20 milliseconds. TDRSMDN, section 7.1.7.7.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The first start-of-frame is due within 3 milliseconds. Same section.",
+      "spoken": "The first start-of-frame is due within 3 milliseconds. Same section.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Before remote wake, the bus must have been idle at least 5 milliseconds. TWTRSM.",
+      "spoken": "Before remote wake, the bus must have been idle at least 5 milliseconds. TWTRSM.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device drives K for 1 to 15 milliseconds. TDRSMUP.",
+      "spoken": "The device drives K for 1 to 15 milliseconds. TDRSMUP.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The hub reflects or replays that resume within 1 millisecond. TURSM.",
+      "spoken": "The hub reflects or replays that resume within 1 millisecond. TURSM.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An intermediate hub drives resume upstream for 1 to 15 milliseconds as well.",
+      "spoken": "An intermediate hub drives resume upstream for 1 to 15 milliseconds as well.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The power page said about 10 milliseconds until the device can talk.",
+      "spoken": "The power page said about 10 milliseconds until the device can talk.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The table's communication limit is the first frame, within 3 milliseconds.",
+      "spoken": "The table's communication limit is the first frame, within 3 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The about-10 sentence is not spoken.",
+      "spoken": "The about-10 sentence is not spoken.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Frame 1 millisecond. Microframe 125 microseconds. Both in 7.1.12.",
+      "spoken": "Frame 1 millisecond. Microframe 125 microseconds. Both in 7.1.12.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Suspend starts past 3.0 milliseconds and is in effect within 10.",
+      "spoken": "Suspend starts past 3.0 milliseconds and is in effect within 10.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Resume K is at least 20 milliseconds. The frame returns within 3.",
+      "spoken": "Resume K is at least 20 milliseconds. The frame returns within 3.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Remote wake waits 5 milliseconds, then drives K for 1 to 15.",
+      "spoken": "Remote wake waits 5 milliseconds, then drives K for 1 to 15.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is the transaction timeout, in bit times, and the gap between packets.",
+      "spoken": "Next is the transaction timeout, in bit times, and the gap between packets.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

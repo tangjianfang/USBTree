@@ -1,0 +1,280 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集讲包坏了、设备发疯了、端点拒绝了，主机和设备各自怎么办。",
+      "spoken": "这一集讲包坏了、设备发疯了、端点拒绝了，主机和设备各自怎么办。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "超时到底是多少个位时间，下一张专辑按表念。这里不念那个容易记混的数。",
+      "spoken": "超时到底是多少个位时间，下一张专辑按表念。这里不念那个容易记混的数。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "校验失败时，接收方不发握手。",
+      "spoken": "校验失败时，接收方不发握手。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "序号对不上时，要丢掉载荷，但仍然应答。",
+      "spoken": "序号对不上时，要丢掉载荷，但仍然应答。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "STALL 是停下来等主机，不是“等一下再来”。",
+      "spoken": "STALL 是停下来等主机，不是“等一下再来”。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Babble 会让集线器把那个口关掉。",
+      "spoken": "Babble 会让集线器把那个口关掉。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "控制、批量和中断，靠握手和重传。",
+      "spoken": "控制、批量和中断，靠握手和重传。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "接收方发现循环校验或位填充不对，就静默丢掉，不发握手。",
+      "spoken": "接收方发现循环校验或位填充不对，就静默丢掉，不发握手。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "发送方等不到握手，就超时，把同一份数据和同一个序号再发一次。",
+      "spoken": "发送方等不到握手，就超时，把同一份数据和同一个序号再发一次。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "位填充从 SYNC 的最后一个 1 算起，一直算到 PID 和 CRC。",
+      "spoken": "位填充从 SYNC 的最后一个 1 算起，一直算到 PID 和 CRC。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "包结束不算进填充。这是 USB 2.0 的 7.1.9 和 8.3.5。",
+      "spoken": "包结束不算进填充。这是 USB 2.0 的 7.1.9 和 8.3.5。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果序号和接收方期望的不一致，说明这包多半是上次已经收下的重发。",
+      "spoken": "如果序号和接收方期望的不一致，说明这包多半是上次已经收下的重发。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这时丢掉载荷，但仍然回 ACK，让发送方往前走。",
+      "spoken": "这时丢掉载荷，但仍然回 ACK，让发送方往前走。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "同步传输没有这条回路。它不握手，也不为了这一包再传一次。",
+      "spoken": "同步传输没有这条回路。它不握手，也不为了这一包再传一次。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机用 CLEAR_FEATURE 清除端点暂停时，两端的序号都回到 DATA0。",
+      "spoken": "主机用 CLEAR FEATURE 清除端点暂停时，两端的序号都回到 DATA0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设置配置或设置接口之后，端点序号也回到 DATA0。",
+      "spoken": "设置配置或设置接口之后，端点序号也回到 DATA0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "控制传输的建立阶段用 DATA0。数据阶段从 DATA1 开始。",
+      "spoken": "控制传输的建立阶段用 DATA0。数据阶段从 DATA1 开始。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "驱动和固件如果有一边没复位序号，第一批数据会被整段丢掉。",
+      "spoken": "驱动和固件如果有一边没复位序号，第一批数据会被整段丢掉。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "现象常常像“重装之后第一包全没了”。",
+      "spoken": "现象常常像“重装之后第一包全没了”。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NAK 的意思是：现在不行，请再来。",
+      "spoken": "NAK 的意思是：现在不行，请再来。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "STALL 的意思是：这一端停了，需要主机来处理。",
+      "spoken": "STALL 的意思是：这一端停了，需要主机来处理。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "功能 STALL 挂在端点上，比如存储介质出错。",
+      "spoken": "功能 STALL 挂在端点上，比如存储介质出错。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机要清除端点暂停，序号才回到 DATA0。",
+      "spoken": "主机要清除端点暂停，序号才回到 DATA0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "协议 STALL 用来拒绝不认识的请求。下一个 SETUP 会把它清掉。",
+      "spoken": "协议 STALL 用来拒绝不认识的请求。下一个 SETUP 会把它清掉。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "建立阶段本身仍然要 ACK。拒绝发生在后面的数据阶段或状态阶段。",
+      "spoken": "建立阶段本身仍然要 ACK。拒绝发生在后面的数据阶段或状态阶段。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机收到这种 STALL，这次控制传输以错误结束。",
+      "spoken": "主机收到这种 STALL，这次控制传输以错误结束。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "类驱动记下来即可，不必为此把整台设备卸掉。",
+      "spoken": "类驱动记下来即可，不必为此把整台设备卸掉。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Babble 是包该结束了，总线上却还有活动。",
+      "spoken": "Babble 是包该结束了，总线上却还有活动。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器发现之后，把这个端口禁用，免得一台坏设备拖死整棵树。",
+      "spoken": "集线器发现之后，把这个端口禁用，免得一台坏设备拖死整棵树。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这是中继器的职责，不是类驱动的职责。",
+      "spoken": "这是中继器的职责，不是类驱动的职责。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速批量输出如果老被 NAK，大包会占掉整个微帧。",
+      "spoken": "高速批量输出如果老被 NAK，大包会占掉整个微帧。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备可以先用 NYET 告诉主机：这包我收下了，下一包你先问我。",
+      "spoken": "设备可以先用 NYET 告诉主机：这包我收下了，下一包你先问我。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机随后改发 PING。PING 的回答是 ACK 或 NAK，不是 NYET。",
+      "spoken": "主机随后改发 PING。PING 的回答是 ACK 或 NAK，不是 NYET。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这是 USB 2.0 的 5.8.4 和 8.5.1。不要把两种握手记成同一个。",
+      "spoken": "这是 USB 2.0 的 5.8.4 和 8.5.1。不要把两种握手记成同一个。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "知识库有一页把高速超时上限写到了全速旁边。那句数字这一集不念。",
+      "spoken": "知识库有一页把高速超时上限写到了全速旁边。那句数字这一集不念。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "坏包不握手，发送方原样重发。旧序号要 ACK，但不要把数据再交上去。",
+      "spoken": "坏包不握手，发送方原样重发。旧序号要 ACK，但不要把数据再交上去。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "清掉功能 STALL，序号回到 DATA0。",
+      "spoken": "清掉功能 STALL，序号回到 DATA0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Babble 关端口。PING 只回答 ACK 或 NAK。",
+      "spoken": "Babble 关端口。PING 只回答 ACK 或 NAK。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "超时的位时间，下一张专辑对表。",
+      "spoken": "超时的位时间，下一张专辑对表。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下一张专辑叫 USB 精通。",
+      "spoken": "下一张专辑叫 USB 精通。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它把复位、Chirp、挂起、恢复和事务超时逐项对到规范表。",
+      "spoken": "它把复位、Chirp、挂起、恢复和事务超时逐项对到规范表。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "最后一集是 Test Mode 的五个选择器。",
+      "spoken": "最后一集是 Test Mode 的五个选择器。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "人机接口和 Type-C 不插进这个顺序，它们是后面的专题。",
+      "spoken": "人机接口和 Type-C 不插进这个顺序，它们是后面的专题。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

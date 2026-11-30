@@ -1,0 +1,526 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode chooses a transfer by the promise it makes.",
+      "spoken": "This episode chooses a transfer by the promise it makes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Control, bulk, interrupt, and isochronous promise different things.",
+      "spoken": "Control, bulk, interrupt, and isochronous promise different things.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The same bInterval means different times at different speeds.",
+      "spoken": "The same bInterval means different times at different speeds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High-bandwidth bits do not turn 125 microseconds into 1 millisecond.",
+      "spoken": "High-bandwidth bits do not turn 125 microseconds into 1 millisecond.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Control carries commands, configuration, and enumeration.",
+      "spoken": "Control carries commands, configuration, and enumeration.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It retries. Time is not guaranteed. Endpoint zero keeps a reserved share.",
+      "spoken": "It retries. Time is not guaranteed. Endpoint zero keeps a reserved share.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bulk moves large data. It retries. Correctness is kept. Bandwidth is not promised.",
+      "spoken": "Bulk moves large data. It retries. Correctness is kept. Bandwidth is not promised.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Interrupt is for small packets that need a maximum gap.",
+      "spoken": "Interrupt is for small packets that need a maximum gap.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It retries. The host promises to ask on the interval.",
+      "spoken": "It retries. The host promises to ask on the interval.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Isochronous is for audio and video that cannot wait.",
+      "spoken": "Isochronous is for audio and video that cannot wait.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It reserves bandwidth, and it does not retry.",
+      "spoken": "It reserves bandwidth, and it does not retry.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A keyboard on bulk stalls when the bus is busy.",
+      "spoken": "A keyboard on bulk stalls when the bus is busy.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A disk on interrupt spends a precious slot on bulk cargo.",
+      "spoken": "A disk on interrupt spends a precious slot on bulk cargo.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Live audio on bulk sounds fine until the bus is busy, then it breaks.",
+      "spoken": "Live audio on bulk sounds fine until the bus is busy, then it breaks.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Control is the only transfer whose shape is fixed.",
+      "spoken": "Control is the only transfer whose shape is fixed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Stage one is setup. The host sends SETUP and 8 bytes. The device must ACK.",
+      "spoken": "Stage one is setup. The host sends SETUP and 8 bytes. The device must ACK.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Stage two is data. It may be empty. If present, it starts on DATA1.",
+      "spoken": "Stage two is data. It may be empty. If present, it starts on DATA1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Stage three is status, in the opposite direction from the data stage.",
+      "spoken": "Stage three is status, in the opposite direction from the data stage.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device reports success with a zero-length data packet.",
+      "spoken": "The device reports success with a zero-length data packet.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "To refuse the request, STALL in the data stage or the status stage.",
+      "spoken": "To refuse the request, STALL in the data stage or the status stage.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That STALL clears when the next SETUP arrives.",
+      "spoken": "That STALL clears when the next SETUP arrives.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A STALL on another endpoint stays until the host clears it.",
+      "spoken": "A STALL on another endpoint stays until the host clears it.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Endpoint zero max packet: low speed 8.",
+      "spoken": "Endpoint zero max packet: low speed 8.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full speed may be 8, 16, 32, or 64. High speed is 64. SuperSpeed is 512.",
+      "spoken": "Full speed may be 8, 16, 32, or 64. High speed is 64. SuperSpeed is 512.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "In USB 2.0 those are byte counts. The exponent belongs to SuperSpeed.",
+      "spoken": "In USB 2.0 those are byte counts. The exponent belongs to SuperSpeed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Enumeration, standard requests, and class requests all use this pipe.",
+      "spoken": "Enumeration, standard requests, and class requests all use this pipe.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bulk tries to finish quickly without starving isochronous and interrupt.",
+      "spoken": "Bulk tries to finish quickly without starving isochronous and interrupt.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Max packet: full speed 64 bytes, high speed 512. Low speed has no bulk.",
+      "spoken": "Max packet: full speed 64 bytes, high speed 512. Low speed has no bulk.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson quotes a full-speed theoretical ceiling near 1.216 megabytes per second.",
+      "spoken": "The lesson quotes a full-speed theoretical ceiling near 1.216 megabytes per second.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That comes from the chapter 5 bandwidth table, not from one measured cable.",
+      "spoken": "That comes from the chapter 5 bandwidth table, not from one measured cable.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A measurement will be lower. Do not call about 1 megabyte per second the spec cap.",
+      "spoken": "A measurement will be lower. Do not call about 1 megabyte per second the spec cap.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Interrupt is the host asking on a reservation, not a device IRQ line.",
+      "spoken": "Interrupt is the host asking on a reservation, not a device IRQ line.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Max packet: low speed 8, full speed 64, high speed 1024.",
+      "spoken": "Max packet: low speed 8, full speed 64, high speed 1024.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Low-speed interrupt: bInterval is a frame count. One frame is 1 millisecond.",
+      "spoken": "Low-speed interrupt: bInterval is a frame count. One frame is 1 millisecond.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The legal range is 10 to 255.",
+      "spoken": "The legal range is 10 to 255.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "So the fastest low-speed interrupt is about 100 hertz, not 1000.",
+      "spoken": "So the fastest low-speed interrupt is about 100 hertz, not 1000.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full-speed interrupt is also a frame count, range 1 to 255.",
+      "spoken": "Full-speed interrupt is also a frame count, range 1 to 255.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "bInterval 1 is 1 millisecond, which is 1000 hertz.",
+      "spoken": "bInterval 1 is 1 millisecond, which is 1000 hertz.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A 1000 hertz mouse can be a full-speed interrupt endpoint.",
+      "spoken": "A 1000 hertz mouse can be a full-speed interrupt endpoint.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full-speed isochronous uses 2 to the bInterval minus 1, in frames.",
+      "spoken": "Full-speed isochronous uses 2 to the bInterval minus 1, in frames.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "bInterval runs from 1 to 16, from 1 millisecond out to 32.768 seconds.",
+      "spoken": "bInterval runs from 1 to 16, from 1 millisecond out to 32.768 seconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High-speed interrupt and isochronous use 2 to the bInterval minus 1.",
+      "spoken": "High-speed interrupt and isochronous use 2 to the bInterval minus 1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Multiply that by 125 microseconds.",
+      "spoken": "Multiply that by 125 microseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "bInterval is still 1 to 16.",
+      "spoken": "bInterval is still 1 to 16.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The minimum is 125 microseconds, which is 8000 hertz when bInterval is 1.",
+      "spoken": "The minimum is 125 microseconds, which is 8000 hertz when bInterval is 1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The maximum is 2 to the 15th times 125 microseconds, which is 4.096 seconds.",
+      "spoken": "The maximum is 2 to the 15th times 125 microseconds, which is 4.096 seconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is not 16 microframes, and it is not 256 milliseconds. The lesson struck that old line.",
+      "spoken": "It is not 16 microframes, and it is not 256 milliseconds. The lesson struck that old line.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "For 1 millisecond at high speed, set bInterval to 4.",
+      "spoken": "For 1 millisecond at high speed, set bInterval to 4.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "2 to the 3rd is 8. Eight times 125 microseconds is 1 millisecond.",
+      "spoken": "2 to the 3rd is 8. Eight times 125 microseconds is 1 millisecond.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SuperSpeed interrupt and isochronous use the same formula. The unit is still 125 microseconds.",
+      "spoken": "SuperSpeed interrupt and isochronous use the same formula. The unit is still 125 microseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "How to fill the field is section 9.6.6. The periods point at sections 5.6.4 and 5.7.4.",
+      "spoken": "How to fill the field is section 9.6.6. The periods point at sections 5.6.4 and 5.7.4.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bits 12 and 11 add 0, 1, or 2 extra transactions per microframe.",
+      "spoken": "Bits 12 and 11 add 0, 1, or 2 extra transactions per microframe.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Together that is 1, 2, or 3 transactions per microframe.",
+      "spoken": "Together that is 1, 2, or 3 transactions per microframe.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A high-bandwidth endpoint must set bInterval to 1.",
+      "spoken": "A high-bandwidth endpoint must set bInterval to 1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Those bits do not mean: I want 1 millisecond, so I write interval 1.",
+      "spoken": "Those bits do not mean: I want 1 millisecond, so I write interval 1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Interval 1 at high speed is 125 microseconds.",
+      "spoken": "Interval 1 at high speed is 125 microseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "For 1 millisecond, write the exponent 4. Do not change those two bits.",
+      "spoken": "For 1 millisecond, write the exponent 4. Do not change those two bits.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full-speed isochronous is at most 1023 bytes per frame.",
+      "spoken": "Full-speed isochronous is at most 1023 bytes per frame.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High speed is at most 1024 bytes per transaction, times 1 to 3 per microframe.",
+      "spoken": "High speed is at most 1024 bytes per transaction, times 1 to 3 per microframe.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That 1 to 3 is the high-bandwidth field.",
+      "spoken": "That 1 to 3 is the high-bandwidth field.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A missed packet is not repeated. The next slot is the next chance.",
+      "spoken": "A missed packet is not repeated. The next slot is the next chance.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A high-speed microframe is 125 microseconds.",
+      "spoken": "A high-speed microframe is 125 microseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson says one microframe can hold about thirteen 512-byte bulk transactions.",
+      "spoken": "The lesson says one microframe can hold about thirteen 512-byte bulk transactions.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A full-speed 1 millisecond frame uses the same order.",
+      "spoken": "A full-speed 1 millisecond frame uses the same order.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson checks one full-speed 64-byte bulk transaction.",
+      "spoken": "The lesson checks one full-speed 64-byte bulk transaction.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Payload 64 bytes, protocol overhead 13 bytes, matching Table 5-9.",
+      "spoken": "Payload 64 bytes, protocol overhead 13 bytes, matching Table 5-9.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Those 13 bytes cover sync, PID, checks, and the gap between packets.",
+      "spoken": "Those 13 bytes cover sync, PID, checks, and the gap between packets.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A full-speed frame has 12000 bit times.",
+      "spoken": "A full-speed frame has 12000 bit times.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That is 12 megabits times 1 millisecond, section 11.2.2.",
+      "spoken": "That is 12 megabits times 1 millisecond, section 11.2.2.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A keyboard uses interrupt. At full speed, interval 1 means 1 millisecond.",
+      "spoken": "A keyboard uses interrupt. At full speed, interval 1 means 1 millisecond.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "At high speed, to keep 1 millisecond, write interval 4, not 1.",
+      "spoken": "At high speed, to keep 1 millisecond, write interval 4, not 1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High-speed interrupt with interval 1 is 125 microseconds, 8000 hertz.",
+      "spoken": "High-speed interrupt with interval 1 is 125 microseconds, 8000 hertz.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That is a faster rate, not another spelling of 1 millisecond.",
+      "spoken": "That is a faster rate, not another spelling of 1 millisecond.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A disk uses bulk. Full speed max packet 64, high speed 512. Low speed cannot do bulk.",
+      "spoken": "A disk uses bulk. Full speed max packet 64, high speed 512. Low speed cannot do bulk.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Commands, status, and configuration use control, on endpoint zero.",
+      "spoken": "Commands, status, and configuration use control, on endpoint zero.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Large correct data uses bulk.",
+      "spoken": "Large correct data uses bulk.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Small data with a deadline uses interrupt.",
+      "spoken": "Small data with a deadline uses interrupt.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Audio and video that must be on time use isochronous, and accept no retry.",
+      "spoken": "Audio and video that must be on time use isochronous, and accept no retry.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Low speed has no bulk. Full-speed bulk max packet is 64. High speed is 512.",
+      "spoken": "Low speed has no bulk. Full-speed bulk max packet is 64. High speed is 512.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full-speed interrupt interval 1 is 1 millisecond.",
+      "spoken": "Full-speed interrupt interval 1 is 1 millisecond.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High-speed interrupt interval 1 is 125 microseconds.",
+      "spoken": "High-speed interrupt interval 1 is 125 microseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The high-speed interval ceiling is 4.096 seconds, not 256 milliseconds.",
+      "spoken": "The high-speed interval ceiling is 4.096 seconds, not 256 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "High bandwidth means more transactions per microframe, and the interval must be 1.",
+      "spoken": "High bandwidth means more transactions per microframe, and the interval must be 1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next episode opens the 8-byte Setup packet on endpoint zero.",
+      "spoken": "Next episode opens the 8-byte Setup packet on endpoint zero.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

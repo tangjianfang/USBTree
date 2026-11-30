@@ -1,0 +1,166 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "声音是晓辰 Dragon HD，不是真人。",
+      "spoken": "声音是晓辰 Dragon HD，不是真人。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "包能确认之后，链路自己还有状态。",
+      "spoken": "包能确认之后，链路自己还有状态。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集从握手讲到 U0，再讲三种睡眠。",
+      "spoken": "这一集从握手讲到 U0，再讲三种睡眠。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "先用低频脉冲，不靠高速时钟。",
+      "spoken": "先用低频脉冲，不靠高速时钟。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U0 才是正常传数据的状态。",
+      "spoken": "U0 才是正常传数据的状态。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U1、U2、U3 是越来越深的睡眠。",
+      "spoken": "U1、U2、U3 是越来越深的睡眠。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Polling.LFPS 是一串低频脉冲。",
+      "spoken": "Polling.LFPS 是一串低频脉冲。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "双方还不必锁定高速时钟。",
+      "spoken": "双方还不必锁定高速时钟。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "脉冲宽度 tBurst，0.6 到 1.4 微秒。",
+      "spoken": "脉冲宽度 t Burst，0.6 到 1.4 微秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "重复周期 tRepeat，6 到 14 微秒。",
+      "spoken": "重复周期 t Repeat，6 到 14 微秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "出处是表 6-30。",
+      "spoken": "出处是表 6 减 30。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "握手之后才训练，再进入 U0。",
+      "spoken": "握手之后才训练，再进入 U0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U0 是链路在工作。",
+      "spoken": "U0 是链路在工作。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U1 睡得浅，唤醒快。",
+      "spoken": "U1 睡得浅，唤醒快。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U2 睡得更深。",
+      "spoken": "U2 睡得更深。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U3 是挂起，对应设备级的睡眠。",
+      "spoken": "U3 是挂起，对应设备级的睡眠。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "从这些状态回来，仍靠 LFPS。",
+      "spoken": "从这些状态回来，仍靠 LFPS。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "有两个旧名字，规范文本里对不上。",
+      "spoken": "有两个旧名字，规范文本里对不上。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那两个超时，口播不念。",
+      "spoken": "那两个超时，口播不念。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "先 LFPS，再 U0。",
+      "spoken": "先 LFPS，再 U0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "脉冲 0.6 到 1.4 微秒，周期 6 到 14 微秒。",
+      "spoken": "脉冲 0.6 到 1.4 微秒，周期 6 到 14 微秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U3 才是挂起。",
+      "spoken": "U3 才是挂起。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "超速这一张到这里。",
+      "spoken": "超速这一张到这里。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB4 的隧道不在这三集里。",
+      "spoken": "USB4 的隧道不在这三集里。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 # 第 15 项：首页构建标记（更新时间 / 版本 / version.json 短缓存，tools/check_build_stamp.py）。
 # 第 16 项：英文站可见中文（site/dist/en 的正文与侧栏、学习中心、工具库；tools/check_en_locale.py）。
 #   没有构建产物时只做源码检查（--allow-missing-dist）。站点工作流在构建后不带该参数再跑一遍。
-# 第 17 项：音频课口播、核对表、封面和播放器数据（tools/audio-course/course.py validate）。不调用语音服务。
+# 第 17 项：每一门音频课的口播、核对表、封面和播放器数据（tools/audio-course/course.py validate，不带课程 id）。不调用语音服务。
 # 用法: bash tools/validate.sh   （退出码 0 = 全部通过）
 # ai-kb/ 与 tech-doc/ 是派生产物，不参与内容页检查与篇数统计（见 check_orphans.py、gen_stats.py）。
 # site/ 是静态站点工程（Astro Starlight，正文在构建时从仓库生成，含 node_modules），不参与任何检查。
@@ -244,7 +244,7 @@ else
   rc=1
 fi
 
-echo "== 17/17 音频课（口播/核对表/封面/播放器数据，tools/audio-course/course.py validate） =="
+echo "== 17/17 音频课（catalog 里每一门：口播/核对表/封面/播放器数据，tools/audio-course/course.py validate） =="
 if [ -z "$PY" ]; then
   echo "  未找到 python3 或 python"; rc=1
 elif "$PY" tools/audio-course/course.py validate; then

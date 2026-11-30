@@ -1,6 +1,7 @@
 ---
 import Shell from './Shell.astro';
 import catalog from '../../data/audio-courses/catalog.json';
+import { albumDurationSec, albumEn, audioGroups, formatClock } from '../../data/audio-courses/groups';
 import { copy, type AudioLang } from '../../data/audio-courses/ui';
 import { withLocale } from '../../learn/locale';
 interface Props { locale?: AudioLang }
@@ -8,19 +9,49 @@ const lang: AudioLang = Astro.props.locale === 'en' ? 'en' : 'zh';
 const t = copy[lang];
 const en = lang === 'en';
 const u = (href: string) => withLocale(en, href);
+const byId = new Map(catalog.courses.map((c) => [c.id, c]));
+const sections = audioGroups.map((g) => ({
+  ...g,
+  items: g.courses.map((id) => {
+    const course = byId.get(id);
+    if (!course) throw new Error(`audio group lists missing course ${id}`);
+    if (!albumEn[id]) throw new Error(`missing English album chrome for ${id}`);
+    return course;
+  }),
+}));
+const grouped = new Set(sections.flatMap((g) => g.items.map((c) => c.id)));
+for (const course of catalog.courses) {
+  if (!grouped.has(course.id)) throw new Error(`audio course ${course.id} is not in a group`);
+}
+const pageDesc = en
+  ? 'Chinese audio courses from the USBTree knowledge base, grouped as a path and as topic albums.'
+  : '由 USBTree 知识库改写的中文口语课。先是由入门到精通，再是专题。';
 ---
-<Shell title={t.courses} description={en ? 'Chinese audio courses from the USBTree knowledge base.' : '由 USBTree 知识库改写的中文口语课。'}>
+<Shell title={t.courses} description={pageDesc}>
   {en && <p class="ac-note" lang="en">{t.langNote}</p>}
-  <ul class="ac-card-grid">
-    {catalog.courses.map((c) => (
-      <li>
-        <a class="ac-card" href={u(`/audio-courses/${c.id}/`)}>
-          <img src={c.cover} alt={en ? t.coverAlt : `${c.titleMark} ${t.coverAlt}`} width="1400" height="1400" />
-          {en ? <strong>{copy.en.albumTitle}</strong> : <strong lang="zh-CN">{c.titleMark}</strong>}
-          {en && <span class="ac-meta">{t.chineseCourse}</span>}
-          <span class="ac-meta">{c.episodes.length} {en ? 'episodes' : '集'}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {sections.map((g) => (
+    <section class="ac-group" aria-labelledby={`ac-group-${g.id}`}>
+      <h2 id={`ac-group-${g.id}`}>{en ? g.titleEn : g.title}</h2>
+      <p class="ac-intro">{en ? g.blurbEn : g.blurb}</p>
+      <ul class="ac-card-grid">
+        {g.items.map((c) => {
+          const known = albumDurationSec(c.episodes);
+          const meta = en ? albumEn[c.id] : null;
+          return (
+            <li>
+              <a class="ac-card" href={u(`/audio-courses/${c.id}/`)}>
+                <img src={c.cover} alt={en ? t.coverAlt : `${c.titleMark} ${t.coverAlt}`} width="1400" height="1400" />
+                {en ? <strong>{meta!.title}</strong> : <strong lang="zh-CN">{c.titleMark}</strong>}
+                {en && <span class="ac-meta">{t.chineseCourse}</span>}
+                <span class="ac-meta">
+                  {c.episodes.length} {en ? 'episodes' : '集'}
+                  {known != null ? ` · ${formatClock(known)}` : ` · ${t.pending}`}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
 </Shell>

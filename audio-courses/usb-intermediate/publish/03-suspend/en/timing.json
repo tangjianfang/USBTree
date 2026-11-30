@@ -1,0 +1,262 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode is how USB 2.0 puts the bus to sleep, and how it wakes.",
+      "spoken": "This episode is how USB 2.0 puts the bus to sleep, and how it wakes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A time that matches a section is spoken. A time that does not is left out.",
+      "spoken": "A time that matches a section is spoken. A time that does not is left out.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Suspend starts when the host stops frames.",
+      "spoken": "Suspend starts when the host stops frames.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device enters on idle time. There is no please-sleep token.",
+      "spoken": "The device enters on idle time. There is no please-sleep token.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Remote wake must be enabled, and it must not start too soon.",
+      "spoken": "Remote wake must be enabled, and it must not start too soon.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Selective suspend sleeps one subtree. LPM is a shorter sleep.",
+      "spoken": "Selective suspend sleeps one subtree. LPM is a shorter sleep.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 2.0 treats the bus as one whole.",
+      "spoken": "USB 2.0 treats the bus as one whole.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host stops sending start-of-frame. That is the switch.",
+      "spoken": "The host stops sending start-of-frame. That is the switch.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "On the device, idle longer than 3.0 milliseconds starts suspend.",
+      "spoken": "On the device, idle longer than 3.0 milliseconds starts suspend.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The section is USB 2.0 7.1.7.6.",
+      "spoken": "The section is USB 2.0 7.1.7.6.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The same section says suspend is fully in effect within 10 milliseconds.",
+      "spoken": "The same section says suspend is fully in effect within 10 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device should then draw only suspend current.",
+      "spoken": "The device should then draw only suspend current.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That 10 milliseconds is the suspend limit.",
+      "spoken": "That 10 milliseconds is the suspend limit.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is not a firmware deadline after reset. Do not merge the two.",
+      "spoken": "It is not a firmware deadline after reset. Do not merge the two.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Host resume drives K downstream for at least 20 milliseconds.",
+      "spoken": "Host resume drives K downstream for at least 20 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The name is TDRSMDN, section 7.1.7.7.",
+      "spoken": "The name is TDRSMDN, section 7.1.7.7.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The first start-of-frame is due within 3 milliseconds. Same section.",
+      "spoken": "The first start-of-frame is due within 3 milliseconds. Same section.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A device that wakes the host is doing remote wake.",
+      "spoken": "A device that wakes the host is doing remote wake.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It must already have been idle for at least 5 milliseconds. That is TWTRSM.",
+      "spoken": "It must already have been idle for at least 5 milliseconds. That is TWTRSM.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It then drives K for 1 to 15 milliseconds. That is TDRSMUP.",
+      "spoken": "It then drives K for 1 to 15 milliseconds. That is TDRSMUP.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The hub reflects the wake upstream within 1 millisecond. That is TURSM.",
+      "spoken": "The hub reflects the wake upstream within 1 millisecond. That is TURSM.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A wake with no enable is the device's fault.",
+      "spoken": "A wake with no enable is the device's fault.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The enable is SET_FEATURE, device remote wakeup.",
+      "spoken": "The enable is SET_FEATURE, device remote wakeup.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The configuration descriptor must declare the capability first.",
+      "spoken": "The configuration descriptor must declare the capability first.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson puts that capability in bmAttributes bit 5.",
+      "spoken": "The lesson puts that capability in bmAttributes bit 5.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That bit is spoken from the lesson, with no extra table number.",
+      "spoken": "That bit is spoken from the lesson, with no extra table number.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Three conditions: declared, enabled, and idle for 5 milliseconds.",
+      "spoken": "Three conditions: declared, enabled, and idle for 5 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Selective suspend is not the whole tree.",
+      "spoken": "Selective suspend is not the whole tree.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host suspends one port, and only the subtree below it sleeps.",
+      "spoken": "The host suspends one port, and only the subtree below it sleeps.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Link power management can enter a state called L1.",
+      "spoken": "Link power management can enter a state called L1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host sends an extended token. It does not stop frames for that long.",
+      "spoken": "The host sends an extended token. It does not stop frames for that long.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson puts the in and out on the order of tens of microseconds.",
+      "spoken": "The lesson puts the in and out on the order of tens of microseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device declares support in the USB 2.0 extension capability, inside BOS.",
+      "spoken": "The device declares support in the USB 2.0 extension capability, inside BOS.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson's power page states 2.5 milliamps, with no spec section.",
+      "spoken": "The lesson's power page states 2.5 milliamps, with no spec section.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode does not speak that current as a checked fact.",
+      "spoken": "This episode does not speak that current as a checked fact.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Idle past 3.0 milliseconds starts suspend. It is fully in effect within 10.",
+      "spoken": "Idle past 3.0 milliseconds starts suspend. It is fully in effect within 10.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Host resume is at least 20 milliseconds of K.",
+      "spoken": "Host resume is at least 20 milliseconds of K.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Remote wake waits 5 milliseconds, then drives K for 1 to 15.",
+      "spoken": "Remote wake waits 5 milliseconds, then drives K for 1 to 15.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Selective suspend is one port. L1 is the short sleep.",
+      "spoken": "Selective suspend is one port. L1 is the short sleep.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is what happens after an error: silence, retry, STALL, and Babble.",
+      "spoken": "Next is what happens after an error: silence, retry, STALL, and Babble.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A fixed contract can sit still.",
+      "spoken": "A fixed contract can sit still.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "PPS cannot. It has to be renewed.",
+      "spoken": "PPS cannot. It has to be renewed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The sink must repeat the request inside a limit.",
+      "spoken": "The sink must repeat the request inside a limit.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The source has a longer timeout.",
+      "spoken": "The source has a longer timeout.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Both numbers are in Table 7.10.",
+      "spoken": "Both numbers are in Table 7.10.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "tPPSRequest is the sink's clock.",
+      "spoken": "tPPSRequest is the sink's clock.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The maximum is 10 seconds. A new request must go out inside that.",
+      "spoken": "The maximum is 10 seconds. A new request must go out inside that.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "tPPSTimeout is the source's clock.",
+      "spoken": "tPPSTimeout is the source's clock.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Minimum 12 seconds, typical 13.5, maximum 15.",
+      "spoken": "Minimum 12 seconds, typical 13.5, maximum 15.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If no new request arrives, PPS ends.",
+      "spoken": "If no new request arrives, PPS ends.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The source is PD R3.3 Table 7.10.",
+      "spoken": "The source is PD R3.3 Table 7.10.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Do not substitute tSenderResponse.",
+      "spoken": "Do not substitute tSenderResponse.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The source also repeats its capabilities, on a 100 to 200 millisecond step.",
+      "spoken": "The source also repeats its capabilities, on a 100 to 200 millisecond step.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That timer is tTypeCSendSourceCap. It is not PPS.",
+      "spoken": "That timer is tTypeCSendSourceCap. It is not PPS.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The names look alike. The windows do not.",
+      "spoken": "The names look alike. The windows do not.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If you hear seconds, ask whether it is PPS.",
+      "spoken": "If you hear seconds, ask whether it is PPS.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Repeat the request within 10 seconds.",
+      "spoken": "Repeat the request within 10 seconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If the source still has not heard one between 12 and 15 seconds, PPS ends.",
+      "spoken": "If the source still has not heard one between 12 and 15 seconds, PPS ends.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A millisecond reply is not this clock.",
+      "spoken": "A millisecond reply is not this clock.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Type-C and PD end here.",
+      "spoken": "Type-C and PD end here.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The SuperSpeed link is another album.",
+      "spoken": "The SuperSpeed link is another album.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

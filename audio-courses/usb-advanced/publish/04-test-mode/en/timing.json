@@ -1,0 +1,268 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The last episode is a lab mode.",
+      "spoken": "The last episode is a lab mode.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Five selectors, one request, and how you leave.",
+      "spoken": "Five selectors, one request, and how you leave.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The selector sits in the high byte of wIndex.",
+      "spoken": "The selector sits in the high byte of wIndex.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A high-speed device must accept the request before it is configured.",
+      "spoken": "A high-speed device must accept the request before it is configured.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device port leaves only by removing power.",
+      "spoken": "The device port leaves only by removing power.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SE0_NAK answers a good IN with NAK. That is not PING.",
+      "spoken": "SE0_NAK answers a good IN with NAK. That is not PING.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "bmRequestType is 0. Recipient device, host to device, no data stage.",
+      "spoken": "bmRequestType is 0. Recipient device, host to device, no data stage.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "bRequest is 3, which is SET_FEATURE.",
+      "spoken": "bRequest is 3, which is SET_FEATURE.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "wValue is 2. The feature selector TEST_MODE is 2, Table 9-6.",
+      "spoken": "wValue is 2. The feature selector TEST_MODE is 2, Table 9-6.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The high byte of wIndex is the test selector. The low byte must be 0.",
+      "spoken": "The high byte of wIndex is the test selector. The low byte must be 0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "wLength is 0. If it is not 0, the behavior is undefined, and this episode does not guess.",
+      "spoken": "wLength is 0. If it is not 0, the behavior is undefined, and this episode does not guess.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_J is 1. Test_K is 2. Test_SE0_NAK is 3.",
+      "spoken": "Test_J is 1. Test_K is 2. Test_SE0_NAK is 3.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_Packet is 4. Test_Force_Enable is 5.",
+      "spoken": "Test_Packet is 4. Test_Force_Enable is 5.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Both numbers are written in the high byte of wIndex.",
+      "spoken": "Both numbers are written in the high byte of wIndex.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A high-speed device accepts this in the default, addressed, and configured states.",
+      "spoken": "A high-speed device accepts this in the default, addressed, and configured states.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It does not have to be configured first. Sections 9.4.9 and 7.1.20.",
+      "spoken": "It does not have to be configured first. Sections 9.4.9 and 7.1.20.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A device that is not high speed should STALL.",
+      "spoken": "A device that is not high speed should STALL.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A bad selector is a request error, and it also STALLs.",
+      "spoken": "A bad selector is a request error, and it also STALLs.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Enter the mode within 3 milliseconds after the status stage is ACKed. Section 7.1.20.",
+      "spoken": "Enter the mode within 3 milliseconds after the status stage is ACKed. Section 7.1.20.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Do not switch before the status stage. The host would think the request failed.",
+      "spoken": "Do not switch before the status stage. The host would think the request failed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device's own upstream port has no exit-test request.",
+      "spoken": "The device's own upstream port has no exit-test request.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It leaves only when power is removed, including an unplug.",
+      "spoken": "It leaves only when power is removed, including an unplug.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A hub downstream port uses a class request. PORT_TEST is 21.",
+      "spoken": "A hub downstream port uses a class request. PORT_TEST is 21.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The hub bmRequestType is hex 23.",
+      "spoken": "The hub bmRequestType is hex 23.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Exit by resetting that hub. Section 11.24.2.13.",
+      "spoken": "Exit by resetting that hub. Section 11.24.2.13.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_J holds high-speed J, to see the high level on D+.",
+      "spoken": "Test_J holds high-speed J, to see the high level on D+.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_K holds high-speed K, to see the high level on D-.",
+      "spoken": "Test_K holds high-speed K, to see the high level on D-.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_SE0_NAK stays in high-speed receive, and the bus stays at SE0.",
+      "spoken": "Test_SE0_NAK stays in high-speed receive, and the bus stays at SE0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A CRC-good IN token is answered NAK.",
+      "spoken": "A CRC-good IN token is answered NAK.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That measures impedance, the low level, and squelch. It is not the PING protocol.",
+      "spoken": "That measures impedance, the low level, and squelch. It is not the PING protocol.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_Packet repeats one fixed packet, for the eye and for jitter.",
+      "spoken": "Test_Packet repeats one fixed packet, for the eye and for jitter.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The contents are Table 7-9: SYNC, DATA0, the patterns, CRC, then end of packet.",
+      "spoken": "The contents are Table 7-9: SYNC, DATA0, the patterns, CRC, then end of packet.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The gap is at least the minimum gap, and at most 125 microseconds. Section 7.1.18.",
+      "spoken": "The gap is at least the minimum gap, and at most 125 microseconds. Section 7.1.18.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson says the packet is about 53 bytes. That about is not spoken.",
+      "spoken": "The lesson says the packet is about 53 bytes. That about is not spoken.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_Force_Enable is the fifth selector. This episode only confirms that it exists.",
+      "spoken": "Test_Force_Enable is the fifth selector. This episode only confirms that it exists.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The selector is the high byte of wIndex.",
+      "spoken": "The selector is the high byte of wIndex.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "1 through 5 are J, K, SE0_NAK, Packet, and Force_Enable.",
+      "spoken": "1 through 5 are J, K, SE0_NAK, Packet, and Force_Enable.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Enter within 3 milliseconds. A device port leaves by power. A hub port leaves by hub reset.",
+      "spoken": "Enter within 3 milliseconds. A device port leaves by power. A hub port leaves by hub reset.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SE0_NAK answers a good IN with NAK. The test packet is for the eye.",
+      "spoken": "SE0_NAK answers a good IN with NAK. The test packet is for the eye.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 3.x compliance and loopback are a different state machine.",
+      "spoken": "USB 3.x compliance and loopback are a different state machine.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "They are not these five selectors.",
+      "spoken": "They are not these five selectors.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

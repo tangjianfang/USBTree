@@ -1,0 +1,142 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "CC answered orientation and current.",
+      "spoken": "CC answered orientation and current.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Display, or higher power, is a separate talk.",
+      "spoken": "Display, or higher power, is a separate talk.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Alternate mode carries another protocol.",
+      "spoken": "Alternate mode carries another protocol.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It starts after PD. It is not there at plug-in.",
+      "spoken": "It starts after PD. It is not there at plug-in.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson requires a marker for the higher current.",
+      "spoken": "The lesson requires a marker for the higher current.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Alternate mode lets the same plug carry another protocol.",
+      "spoken": "Alternate mode lets the same plug carry another protocol.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Display is the usual example.",
+      "spoken": "Display is the usual example.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is not a second USB device appearing on the bus.",
+      "spoken": "It is not a second USB device appearing on the bus.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson's order is: PD first, then the mode.",
+      "spoken": "The lesson's order is: PD first, then the mode.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Without that step, do not hunt for it in the enumeration log.",
+      "spoken": "Without that step, do not hunt for it in the enumeration log.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson says a cable above 60 watts, or one that wants 5 amps, needs a marker.",
+      "spoken": "The lesson says a cable above 60 watts, or one that wants 5 amps, needs a marker.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "With no marker, the source falls back to 3 amps.",
+      "spoken": "With no marker, the source falls back to 3 amps.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson gives no spec table number for that sentence.",
+      "spoken": "The lesson gives no spec table number for that sentence.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Treat it as a knowledge-tree rule. Do not invent a section.",
+      "spoken": "Treat it as a knowledge-tree rule. Do not invent a section.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The marker chip is powered from VCONN.",
+      "spoken": "The marker chip is powered from VCONN.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "VCONN is not the same rail as VBUS.",
+      "spoken": "VCONN is not the same rail as VBUS.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Alternate mode comes after PD.",
+      "spoken": "Alternate mode comes after PD.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson says a high-power cable needs a marker, or the source falls back to 3 amps.",
+      "spoken": "The lesson says a high-power cable needs a marker, or the source falls back to 3 amps.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "There is no spec table number. Do not invent one.",
+      "spoken": "There is no spec table number. Do not invent one.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next leaves Type-C for the older BC 1.2 charger detect.",
+      "spoken": "Next leaves Type-C for the older BC 1.2 charger detect.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# 《USB 3.x 与 LTSSM》专辑元数据。口播句子在 episodes/*.md。
+id: usb-superspeed
+lang: zh
+album_title: USB 3.x 与 LTSSM
+album_title_mark: 《USB 3.x 与 LTSSM》
+artist: USBTree
+album_artist: USBTree
+site_path: /audio-courses/usb-superspeed/
+# hs-usb3 在 typec 路线上是单独一段，不把 USB4 并进来。
+track_id: typec
+order: contiguous
+modules:
+  - hs-usb3
+ai_disclosure: >-
+  本专辑使用人工智能语音合成，声音是微软 Azure 语音里的 zh-CN-Xiaochen Dragon HD，不是真人主播。
+  每一集开头也会再说一遍。内容由 USBTree 知识库改成口语，关键数字以每集节目备注里的规范核对表为准。
+intro: >-
+  这张专题讲 USB 3.x 的线、编码、链路包和 LTSSM。一共三集。
+  它不把文章从头念一遍，也不讲 USB4 隧道。本专辑使用人工智能语音合成。
+  对得上规范表的数字才当事实念。对不上的标成待核实，口播不念。
+cover_title: 超速链路
+cover_subtitle: 三集口语课
+cover_footer: 对照规范，不照读文章
+cover_series: USB 3.x
+episodes:
+  - id: 01-wires
+    file: episodes/01-wires.md
+    title: 第01集 超速的线和编码
+  - id: 02-packets
+    file: episodes/02-packets.md
+    title: 第02集 包、信用和重放
+  - id: 03-ltssm
+    file: episodes/03-ltssm.md
+    title: 第03集 LTSSM：从 Polling 到 U0
+voice:
+  name: zh-CN-Xiaochen:DragonHDLatestNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: zh-CN
+  rate: "+0%"
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: preferred-not-yet-tried
+  word_boundary: false
+gaps:
+  lead_in: 0.40
+  sentence: 0.26
+  chapter: 0.85
+  lead_out: 0.80
+estimate:
+  chars_per_sec: 4.2
+budget:
+  f0_rest_per_min: 20
+  neural_chars_per_month: 500000
+encode:
+  platform_bitrate: 128k
+  web_bitrate: 128k
+  web_fallback_bitrates: [96k, 64k]
+  write_xing: 0
+  pages_max_mib: 24
+tags:
+  suggested: [USB, 硬件, 计算机, 协议, 专题]
+  limits:
+    - source: 喜马拉雅创作者帮助里常见的说法是每张专辑最多 5 个标签、每个不超过 8 个汉字
+      verified: false
+      note: 这次没有打开官方帮助页复核。上传时以你看见的表单为准。
+    - source: 有的第三方页面写成最多 10 个标签、每个 15 个汉字
+      verified: false
+      note: 未核实。不要按这条去填。
+episode_title_max_chars: 40
+ximalaya_intro_max_chars: 10000
+cover_px: [1400, 960]
+cover_max_bytes: 3000000
+
+en_voice:
+  name: en-US-AvaMultilingualNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: en-US
+  rate: "+0%"
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: preferred-not-yet-tried
+  word_boundary: false

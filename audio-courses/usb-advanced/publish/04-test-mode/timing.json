@@ -1,0 +1,286 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "抓包能看协议对不对。眼图要的是一段已知、可重复的波形。",
+      "spoken": "抓包能看协议对不对。眼图要的是一段已知、可重复的波形。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 2.0 用测试模式把设备锁在这种波形上。节号是 7.1.20。",
+      "spoken": "USB 2.0 用测试模式把设备锁在这种波形上。节号是 7.1.20。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "进入测试模式用的是 SET_FEATURE，不是一条私有命令。",
+      "spoken": "进入测试模式用的是 SET FEATURE，不是一条私有命令。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "五个选择器放在 wIndex 的高字节。",
+      "spoken": "五个选择器放在 w Index 的高字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备口和集线器下行口，退出的办法不一样。",
+      "spoken": "设备口和集线器下行口，退出的办法不一样。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "状态阶段完成之后，3 毫秒内必须切过去。",
+      "spoken": "状态阶段完成之后，3 毫秒内必须切过去。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "bmRequestType 是 0。接收者是设备，主机到设备，没有数据阶段。",
+      "spoken": "bm Request Type 是 0。接收者是设备，主机到设备，没有数据阶段。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "bRequest 是 3，也就是 SET_FEATURE。",
+      "spoken": "b Request 是 3，也就是 SET FEATURE。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "wValue 是 2。特性选择器 TEST_MODE 等于 2，表 9-6。",
+      "spoken": "w Value 是 2。特性选择器 TEST MODE 等于 2，表 9 减 6。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "wIndex 的高字节才是测试选择器。低字节必须是 0。",
+      "spoken": "w Index 的高字节才是测试选择器。低字节必须是 0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "wLength 是 0。如果它不是 0，行为没有定义，口播不猜。",
+      "spoken": "w Length 是 0。如果它不是 0，行为没有定义，口播不猜。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_J 是 1，Test_K 是 2，Test_SE0_NAK 是 3。",
+      "spoken": "Test_J 是 1，Test_K 是 2，Test_SE0 NAK 是 3。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_Packet 是 4。Test_Force_Enable 是 5。",
+      "spoken": "Test_Packet 是 4。Test_Force_Enable 是 5。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这两个号都写在 wIndex 的高字节。",
+      "spoken": "这两个号都写在 w Index 的高字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速设备在默认、已设地址、已配置这三种状态下，都要能接受这个请求。",
+      "spoken": "高速设备在默认、已设地址、已配置这三种状态下，都要能接受这个请求。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "不是“必须先配置完”。这是 9.4.9 和 7.1.20。",
+      "spoken": "不是“必须先配置完”。这是 9.4.9 和 7.1.20。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "非高速设备不支持，应当 STALL。",
+      "spoken": "非高速设备不支持，应当 STALL。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "选择器无效，也是请求错误，回 STALL。",
+      "spoken": "选择器无效，也是请求错误，回 STALL。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "状态阶段完成并 ACK 之后，3 毫秒内要进入测试模式。7.1.20。",
+      "spoken": "状态阶段完成并 ACK 之后，3 毫秒内要进入测试模式。7.1.20。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "不能早于状态阶段就切。否则主机以为请求失败了。",
+      "spoken": "不能早于状态阶段就切。否则主机以为请求失败了。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备自己的上行口，没有一条“退出测试”的请求。",
+      "spoken": "设备自己的上行口，没有一条“退出测试”的请求。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "要断电，包括拔插，才出得来。",
+      "spoken": "要断电，包括拔插，才出得来。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器的下行口走另一条类请求。端口特性 PORT_TEST 等于 21。",
+      "spoken": "集线器的下行口走另一条类请求。端口特性 PORT TEST 等于 21。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器的 bmRequestType 是十六进制 23。",
+      "spoken": "集线器的 bm Request Type 是十六进制 23。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "退出方式是复位这台集线器。节号 11.24.2.13。",
+      "spoken": "退出方式是复位这台集线器。节号 11.24.2.13。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_J 持续发高速 J，用来看 D 正的高电平。",
+      "spoken": "Test_J 持续发高速 J，用来看 D 正的高电平。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_K 持续发高速 K，用来看 D 负的高电平。",
+      "spoken": "Test_K 持续发高速 K，用来看 D 负的高电平。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_SE0_NAK 停在高速接收，总线保持 SE0。",
+      "spoken": "Test_SE0 NAK 停在高速接收，总线保持 S E 零。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "对收到的、CRC 正确的 IN 令牌，它回 NAK。",
+      "spoken": "对收到的、CRC 正确的 IN 令牌，它回 NAK。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这是为了测输出阻抗、低电平和静噪，不是 PING 协议。",
+      "spoken": "这是为了测输出阻抗、低电平和静噪，不是 PING 协议。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_Packet 无限重复一个固定测试包，用来看眼图和抖动。",
+      "spoken": "Test_Packet 无限重复一个固定测试包，用来看眼图和抖动。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "包的内容在表 7-9：SYNC、DATA0、若干特征序列、CRC、然后包结束。",
+      "spoken": "包的内容在表 7 减 9：SYNC、DATA0、若干特征序列、CRC、然后包结束。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "包和包的间隔不小于最小间隙，并且不大于 125 微秒。7.1.18。",
+      "spoken": "包和包的间隔不小于最小间隙，并且不大于 125 微秒。7.1.18。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "课文说整包大约 53 字节。这个“大约”口播不念。",
+      "spoken": "课文说整包大约 53 字节。这个“大约”口播不念。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Test_Force_Enable 是第五个选择器。口播只确认它存在，不另编用途。",
+      "spoken": "Test_Force_Enable 是第五个选择器。口播只确认它存在，不另编用途。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "选择器在 wIndex 的高字节。",
+      "spoken": "选择器在 w Index 的高字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "1 到 5 是 J、K、SE0_NAK、Packet、Force_Enable。",
+      "spoken": "1 到 5 是 J、K、S E 零 NAK、Packet、Force_Enable。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "3 毫秒内切入。设备口靠断电退出，集线器口靠复位集线器。",
+      "spoken": "3 毫秒内切入。设备口靠断电退出，集线器口靠复位集线器。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SE0_NAK 对合法 IN 回 NAK。测试包用来叠眼图。",
+      "spoken": "S E 零 NAK 对合法 IN 回 NAK。测试包用来叠眼图。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "3.x 的符合性和回环是另一套状态，不在这五个选择器里。",
+      "spoken": "3.x 的符合性和回环是另一套状态，不在这五个选择器里。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "协议主干的三张专辑到这里为止。",
+      "spoken": "协议主干的三张专辑到这里为止。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "后面的专题不插进这个顺序。",
+      "spoken": "后面的专题不插进这个顺序。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下一张专题是人机接口：类代码、报告描述符，以及启动键盘。",
+      "spoken": "下一张专题是人机接口：类代码、报告描述符，以及启动键盘。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "感谢你跟到表这一层。合成说明在每一集开头，上传时请保留。",
+      "spoken": "感谢你跟到表这一层。合成说明在每一集开头，上传时请保留。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

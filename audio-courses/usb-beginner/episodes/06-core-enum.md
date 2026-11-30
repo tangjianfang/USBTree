@@ -96,6 +96,24 @@ shownotes_only:
 
 ### 章节：从插入到配置完成
 
+```diagram
+caption: 从插上、复位、地址 0，到设地址，再设配置
+caption_en: Attach, reset, address 0, then set address, then set configuration.
+mermaid: |
+  flowchart TB
+  Att["Attach"]:::hw
+  Rst["Reset"]:::state
+  A0["Address 0"]:::device
+  Desc["Get descriptor"]:::host
+  Addr["Set address"]:::host
+  Cfg["Set configuration"]:::state
+  Att --> Rst --> A0 --> Desc --> Addr --> Cfg
+  classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+  classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+  classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+```
+
 - 设备把 D 正或 D 负拉高，主机看见插入。
 - 主机按上一集的去抖等够，再把端口拉进复位。
 - 复位是 SE0，至少 10 毫秒。高速设备接着做 Chirp。

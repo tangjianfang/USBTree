@@ -1,0 +1,86 @@
+# 《USB 进阶》专辑元数据。口播句子在 episodes/*.md，本文件不拿去合成。
+id: usb-intermediate
+lang: zh
+album_title: USB 进阶
+album_title_mark: 《USB 进阶》
+artist: USBTree
+album_artist: USBTree
+site_path: /audio-courses/usb-intermediate/
+# 通用基础路线里，紧接枚举之后的那一个模块。一课三篇，拆成四集。
+track_id: general
+order: contiguous
+modules:
+  - core-hub-power
+voice:
+  name: zh-CN-Xiaochen:DragonHDLatestNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: zh-CN
+  rate: "+0%"
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: preferred-not-yet-tried
+  word_boundary: false
+gaps:
+  lead_in: 0.40
+  sentence: 0.26
+  chapter: 0.85
+  lead_out: 0.80
+estimate:
+  chars_per_sec: 4.2
+budget:
+  f0_rest_per_min: 20
+  neural_chars_per_month: 500000
+encode:
+  platform_bitrate: 128k
+  web_bitrate: 128k
+  web_fallback_bitrates: [96k, 64k]
+  write_xing: 0
+  pages_max_mib: 24
+ai_disclosure: >-
+  本专辑使用人工智能语音合成，声音是微软 Azure 语音里的 zh-CN-Xiaochen Dragon HD，不是真人主播。
+  每一集开头也会再说一遍。内容由 USBTree 知识库改成口语，关键数字以每集节目备注里的规范核对表为准。
+intro: >-
+  这是《USB 基础入门》之后的进阶口语课，一共四集，仍在通用基础路线上：集线器与端口、分裂事务、挂起和远程唤醒，以及错误、Babble 和重试。
+  它不把知识库文章从头念一遍。本专辑使用人工智能语音合成。对得上规范章节的数字写在核对表里；对不上的标成待核实，不当成事实来念。
+tags:
+  suggested: [USB, 硬件, 计算机, 协议, 进阶]
+  limits:
+    - source: 喜马拉雅创作者帮助里常见的说法是每张专辑最多 5 个标签、每个不超过 8 个汉字
+      verified: false
+      note: 这次没有打开官方帮助页复核。上传时以你看见的表单为准。
+    - source: 有的第三方页面写成最多 10 个标签、每个 15 个汉字
+      verified: false
+      note: 未核实。不要按这条去填。
+episode_title_max_chars: 40
+ximalaya_intro_max_chars: 10000
+cover_px: [1400, 960]
+cover_max_bytes: 3000000
+cover_title: 协议进阶
+cover_subtitle: 四集口语课
+cover_footer: 对照规范，不照读文章
+cover_series: USB 进阶
+episodes:
+  - id: 01-hub-ports
+    file: episodes/01-hub-ports.md
+    title: 第01集 集线器：端口状态和热插拔
+  - id: 02-hub-split
+    file: episodes/02-hub-split.md
+    title: 第02集 分裂事务：别让慢设备占总线
+  - id: 03-suspend
+    file: episodes/03-suspend.md
+    title: 第03集 挂起、远程唤醒和 LPM
+  - id: 04-errors
+    file: episodes/04-errors.md
+    title: 第04集 错误、Babble，以及重试
+
+en_voice:
+  name: en-US-AvaMultilingualNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: en-US
+  rate: "+0%"
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: preferred-not-yet-tried
+  word_boundary: false

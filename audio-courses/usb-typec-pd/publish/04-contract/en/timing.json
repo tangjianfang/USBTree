@@ -1,0 +1,148 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "BC 1.2 only names the kind of port.",
+      "spoken": "BC 1.2 only names the kind of port.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "PD negotiates voltage and current. This episode is the order.",
+      "spoken": "PD negotiates voltage and current. This episode is the order.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Capabilities first, then a request.",
+      "spoken": "Capabilities first, then a request.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Accept is not the new voltage yet.",
+      "spoken": "Accept is not the new voltage yet.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The PPS keep-alive is not the message-response timer.",
+      "spoken": "The PPS keep-alive is not the message-response timer.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The source offers the levels it can give.",
+      "spoken": "The source offers the levels it can give.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The sink picks one and sends a request.",
+      "spoken": "The sink picks one and sends a request.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The source accepts, or it rejects.",
+      "spoken": "The source accepts, or it rejects.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "When the supply is actually ready, it sends PS_RDY.",
+      "spoken": "When the supply is actually ready, it sends PS_RDY.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Before PS_RDY, do not treat the new voltage as present.",
+      "spoken": "Before PS_RDY, do not treat the new voltage as present.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "For SPR, the lesson gives a transition maximum of 550 milliseconds.",
+      "spoken": "For SPR, the lesson gives a transition maximum of 550 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "EPR is longer. The maximum is 1020 milliseconds.",
+      "spoken": "EPR is longer. The maximum is 1020 milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A diagram that only says 550 is SPR, not every contract.",
+      "spoken": "A diagram that only says 550 is SPR, not every contract.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "There is a timer called tSenderResponse.",
+      "spoken": "There is a timer called tSenderResponse.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is a message reply, on the order of milliseconds.",
+      "spoken": "It is a message reply, on the order of milliseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is not the PPS keep-alive window.",
+      "spoken": "It is not the PPS keep-alive window.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The keep-alive is the next episode.",
+      "spoken": "The keep-alive is the next episode.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Capabilities, request, accept, then PS_RDY.",
+      "spoken": "Capabilities, request, accept, then PS_RDY.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "550 milliseconds is the SPR cap.",
+      "spoken": "550 milliseconds is the SPR cap.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The reply timer is not the life of PPS.",
+      "spoken": "The reply timer is not the life of PPS.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next episode separates the two PPS timers.",
+      "spoken": "Next episode separates the two PPS timers.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

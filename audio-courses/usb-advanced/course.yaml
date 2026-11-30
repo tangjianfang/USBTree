@@ -1,0 +1,88 @@
+# 《USB 精通》专辑元数据。口播句子在 episodes/*.md，本文件不拿去合成。
+id: usb-advanced
+lang: zh
+album_title: USB 精通
+album_title_mark: 《USB 精通》
+artist: USBTree
+album_artist: USBTree
+site_path: /audio-courses/usb-advanced/
+# core-timing 在课程表的调试与测试路线里，是连续的一段（只有这一个模块）。
+# 网站上把它放在「由入门到精通」的第三步，不改 curriculum.yaml。
+track_id: debug
+order: contiguous
+modules:
+  - core-timing
+voice:
+  name: zh-CN-Xiaochen:DragonHDLatestNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: zh-CN
+  rate: "+0%"
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: preferred-not-yet-tried
+  word_boundary: false
+gaps:
+  lead_in: 0.40
+  sentence: 0.26
+  chapter: 0.85
+  lead_out: 0.80
+estimate:
+  chars_per_sec: 4.2
+budget:
+  f0_rest_per_min: 20
+  neural_chars_per_month: 500000
+encode:
+  platform_bitrate: 128k
+  web_bitrate: 128k
+  web_fallback_bitrates: [96k, 64k]
+  write_xing: 0
+  pages_max_mib: 24
+ai_disclosure: >-
+  本专辑使用人工智能语音合成，声音是微软 Azure 语音里的 zh-CN-Xiaochen Dragon HD，不是真人主播。
+  每一集开头也会再说一遍。内容由 USBTree 知识库改成口语，关键数字以每集节目备注里的规范核对表为准。
+intro: >-
+  这是协议主干上的深度口语课，一共四集：复位和 Chirp、挂起与恢复、事务超时，以及 Test Mode 选择器。
+  只念知识库已经引用到规范表的数字。PDF 提取错位、或课文自己标成通行值的，标成待核实，口播不念。
+  本专辑使用人工智能语音合成。它不把时序全表从头念完。
+tags:
+  suggested: [USB, 硬件, 计算机, 协议, 时序]
+  limits:
+    - source: 喜马拉雅创作者帮助里常见的说法是每张专辑最多 5 个标签、每个不超过 8 个汉字
+      verified: false
+      note: 这次没有打开官方帮助页复核。上传时以你看见的表单为准。
+    - source: 有的第三方页面写成最多 10 个标签、每个 15 个汉字
+      verified: false
+      note: 未核实。不要按这条去填。
+episode_title_max_chars: 40
+ximalaya_intro_max_chars: 10000
+cover_px: [1400, 960]
+cover_max_bytes: 3000000
+cover_title: 时序精通
+cover_subtitle: 四集口语课
+cover_footer: 对照规范，不照读文章
+cover_series: USB 精通
+episodes:
+  - id: 01-reset-chirp
+    file: episodes/01-reset-chirp.md
+    title: 第01集 复位和 Chirp，按表来记
+  - id: 02-suspend-time
+    file: episodes/02-suspend-time.md
+    title: 第02集 挂起和恢复的时限
+  - id: 03-timeouts
+    file: episodes/03-timeouts.md
+    title: 第03集 事务超时和包间间隔
+  - id: 04-test-mode
+    file: episodes/04-test-mode.md
+    title: 第04集 Test Mode 的五个选择器
+
+en_voice:
+  name: en-US-AvaMultilingualNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: en-US
+  rate: "+0%"
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: preferred-not-yet-tried
+  word_boundary: false

@@ -33,6 +33,22 @@ shownotes_only:
 
 ### 章节：俄罗斯套娃
 
+```diagram
+caption: 设备下面是配置，配置下面是接口和端点
+caption_en: A device contains configurations, then interfaces, then endpoints.
+mermaid: |
+  flowchart TB
+  Dev["Device"]:::device
+  Cfg["Configuration"]:::state
+  If["Interface"]:::note
+  Ep["Endpoint"]:::hw
+  Dev --> Cfg --> If --> Ep
+  classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+  classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+  classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+```
+
 - 最外面是设备描述符，类型码是十六进制 01，长度 18 字节。
 - 它不把所有接口都塞在自己身体里。
 - 它只说：我有几份配置，我的端点 0 有多大，我是哪家厂商。
@@ -94,6 +110,25 @@ shownotes_only:
 - 整张类代码表在设备类索引和速查表里，口播不从 01 念到 FF。
 
 ### 章节：端点描述符和高位上的事务数
+
+```diagram
+caption: 高速同步和高速中断，用 bit 12 到 11 表示每个微帧的事务数
+caption_en: High-speed isochronous and interrupt use bits 12 and 11 for transactions per microframe.
+mermaid: |
+  flowchart TB
+  Lo["Bits 10 to 0, packet size"]:::note
+  Hi["Bits 12 to 11"]:::host
+  A["0 means 1"]:::state
+  B["1 means 2"]:::state
+  C["2 means 3"]:::state
+  Lo --> Hi
+  Hi --> A
+  Hi --> B
+  Hi --> C
+  classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+  classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
 
 - 端点地址字节里，bit 7 是方向。
 - IN 把这一位置 1，所以地址常常带十六进制 80。

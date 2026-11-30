@@ -1,0 +1,130 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A report descriptor is not another device descriptor.",
+      "spoken": "A report descriptor is not another device descriptor.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is a stream of short items.",
+      "spoken": "It is a stream of short items.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Global items stick. Local items cover one step.",
+      "spoken": "Global items stick. Local items cover one step.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Report ID 0 means there is no id.",
+      "spoken": "Report ID 0 means there is no id.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If one report uses an id, every report on that interface does.",
+      "spoken": "If one report uses an id, every report on that interface does.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A global item remembers the page, the report size, and the report count.",
+      "spoken": "A global item remembers the page, the report size, and the report count.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Later items inherit those values.",
+      "spoken": "Later items inherit those values.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A local item, such as a usage, covers only the next step.",
+      "spoken": "A local item, such as a usage, covers only the next step.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A main item is what actually lands in input, output, or feature.",
+      "spoken": "A main item is what actually lands in input, output, or feature.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Report id 0 means this interface does not use ids.",
+      "spoken": "Report id 0 means this interface does not use ids.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The data then has no id byte in front.",
+      "spoken": "The data then has no id byte in front.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If any report uses a non-zero id, every report on that interface needs one.",
+      "spoken": "If any report uses a non-zero id, every report on that interface needs one.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A boot-protocol report does not carry that byte.",
+      "spoken": "A boot-protocol report does not carry that byte.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Even if the descriptor uses ids, the boot format does not.",
+      "spoken": "Even if the descriptor uses ids, the boot format does not.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Global items remain. Local items cover one step.",
+      "spoken": "Global items remain. Local items cover one step.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Use an id, and every report on the interface has one.",
+      "spoken": "Use an id, and every report on the interface has one.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The boot report does not add an id byte.",
+      "spoken": "The boot report does not add an id byte.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is usage pages, and the three kinds of collection.",
+      "spoken": "Next is usage pages, and the three kinds of collection.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

@@ -101,9 +101,9 @@ def _request(region: str, key: str, ssml: str, fmt: str) -> bytes:
         return r.read()
 
 
-def synth_sentence(course: Course, text: str) -> tuple[bytes, int]:
+def synth_sentence(course: Course, text: str, voice: dict | None = None) -> tuple[bytes, int]:
     """返回去首尾静音的 PCM，以及采样率。Dragon HD 不用 WordBoundary。"""
-    voice = _voice(course)
+    voice = voice or _voice(course)
     global _format_state
     if not _format_state:
         name = voice.get("output_format") or PREFERRED[0][0]
@@ -165,7 +165,7 @@ def _silence(sec: float, rate: int) -> bytes:
     return b"\x00\x00" * int(round(sec * rate))
 
 
-def assemble(course: Course, ep: Episode) -> dict:
+def assemble(course: Course, ep: Episode, voice: dict | None = None, subdir: str = "") -> dict:
     if shutil.which("ffmpeg") is None:
         raise SystemExit("需要 ffmpeg")
     g = _gaps(course)
@@ -174,7 +174,7 @@ def assemble(course: Course, ep: Episode) -> dict:
     cues = []
     chunks: list[tuple[str, bytes]] = []
     for i, cue in enumerate(ep.cues):
-        clip, rate = synth_sentence(course, cue.spoken)
+        clip, rate = synth_sentence(course, cue.spoken, voice)
         kind = "gap-chapter" if i and cue.chapter_index != ep.cues[i - 1].chapter_index else "gap"
         if i == 0:
             chunks.append(("lead", _silence(g["lead_in"], rate)))
@@ -197,20 +197,23 @@ def assemble(course: Course, ep: Episode) -> dict:
             cue_i += 1
         pcm.write(blob)
         samples += n
+    voice = voice or _voice(course)
     masters = course.dir / "masters"
     masters.mkdir(parents=True, exist_ok=True)
-    wav_path = masters / f"{ep.id}.wav"
+    wav_name = f"{ep.id}.en.wav" if subdir == "en" else f"{ep.id}.wav"
+    wav_path = masters / wav_name
     with wave.open(str(wav_path), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(rate)
         w.writeframes(pcm.getvalue())
     duration = samples / rate
-    state_path = course.dir / "synth-format.json"
+    state_name = "synth-format.en.json" if subdir == "en" else "synth-format.json"
+    state_path = course.dir / state_name
     state_path.write_text(json.dumps({
-        "voice": _voice(course)["name"],
-        "region": _voice(course).get("region"),
-        "requested": _voice(course).get("output_format"),
+        "voice": voice["name"],
+        "region": voice.get("region"),
+        "requested": voice.get("output_format"),
         "used": _format_state.get("format"),
         "sample_rate_hz": rate,
         "fallback": bool(_format_state.get("fallback")),
@@ -218,11 +221,13 @@ def assemble(course: Course, ep: Episode) -> dict:
         "word_boundary": False,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     pub = course.dir / "publish" / ep.id
+    if subdir:
+        pub = pub / subdir
     pub.mkdir(parents=True, exist_ok=True)
     timing = {
         "v": 1,
         "status": "measured",
-        "voice": _voice(course)["name"],
+        "voice": voice["name"],
         "format": _format_state.get("format"),
         "sampleRateHz": rate,
         "duration": round(duration, 3),
@@ -302,13 +307,22 @@ def _encode(course: Course, ep: Episode, wav: Path, rate: int, pub: Path) -> Non
     # 平台稿留在 publish/，gitignore。网页稿在 export 时若低于上限才复制到 site/public。
 
 
-def synth_course(course: Course, only: str | None) -> None:
-    azure_key(_voice(course))  # 尽早失败，且不打印密钥
-    for ep in course.episodes:
+def synth_course(course: Course, only: str | None, lang: str = "zh") -> None:
+    if lang == "en":
+        voice = course.raw.get("en_voice") or {}
+        if voice.get("name") != "en-US-AvaMultilingualNeural":
+            raise SystemExit("英文合成只使用 en-US-AvaMultilingualNeural")
+        azure_key(voice)
+        episodes = course.en_episodes
+    else:
+        voice = None
+        azure_key(_voice(course))  # 尽早失败，且不打印密钥
+        episodes = course.episodes
+    for ep in episodes:
         if only and ep.id != only:
             continue
-        print(f"合成 {ep.id} · {len(ep.cues)} 句")
-        assemble(course, ep)
+        print(f"合成 {lang} {ep.id} · {len(ep.cues)} 句")
+        assemble(course, ep, voice=voice, subdir="en" if lang == "en" else "")
     export_course(course)
 
 
@@ -372,10 +386,11 @@ def _md_to_html(md: str, ep_dir: Path) -> str:
     return "\n".join(out)
 
 
-def _public_episode(course: Course, ep: Episode) -> dict:
+def _public_episode(course: Course, ep: Episode, rel: str | None = None) -> dict:
+    rel = rel or ep.id
     st = estimate(course, ep)
     base = f"/audio-courses/{course.id}"
-    pub = course.dir / "publish" / ep.id
+    pub = course.dir / "publish" / rel
     timing_path = pub / "timing.json"
     measured = None
     if timing_path.exists():
@@ -383,7 +398,11 @@ def _public_episode(course: Course, ep: Episode) -> dict:
         if measured.get("status") != "measured":
             measured = None
     audio_file = pub / "audio.mp3"
-    has_audio = audio_file.exists() and measured
+    web_mp3 = SITE_PUBLIC / course.id / rel / "audio.mp3"
+    # 网页目录里已经有合成好的 MP3 时，不要因为 publish/ 被 gitignore 掉母带就把它标成待生成。
+    has_audio = bool(measured) and (audio_file.exists() or web_mp3.exists())
+    if has_audio and measured and len(measured.get("cues") or []) != len(ep.cues):
+        has_audio = False
     cues = []
     chapters = []
     cursor = 0
@@ -403,15 +422,25 @@ def _public_episode(course: Course, ep: Episode) -> dict:
             start = cues[cursor]["start"]
         chapters.append({"title": ch.title, "kind": ch.kind, "cue": cursor, "start": start})
         cursor += len(ch.cues)
+    diagrams = []
+    for i, cue in enumerate(ep.cues):
+        if not cue.diagram:
+            continue
+        diagrams.append({
+            "cue": i,
+            "caption": cue.diagram.caption,
+            "captionEn": cue.diagram.caption_en,
+            "mermaid": cue.diagram.mermaid,
+        })
     downloads = {"mp3": None, "srt": None, "vtt": None, "lrc": None}
     web_audio = None
     if has_audio:
-        web_audio = f"{base}/{ep.id}/audio.mp3"
+        web_audio = f"{base}/{rel}/audio.mp3"
         downloads = {
             "mp3": web_audio,
-            "srt": f"{base}/{ep.id}/audio.srt",
-            "vtt": f"{base}/{ep.id}/audio.vtt",
-            "lrc": f"{base}/{ep.id}/audio.lrc",
+            "srt": f"{base}/{rel}/audio.srt",
+            "vtt": f"{base}/{rel}/audio.vtt",
+            "lrc": f"{base}/{rel}/audio.lrc",
         }
     return {
         "id": ep.id,
@@ -421,10 +450,11 @@ def _public_episode(course: Course, ep: Episode) -> dict:
         "cover": f"{base}/{ep.id}-1400.png",
         "status": "ready" if has_audio else "pending",
         "estimateSec": round(st["total_sec"]),
-        "durationSec": None if not measured else measured.get("duration"),
+        "durationSec": None if not has_audio else measured.get("duration"),
         "audio": web_audio,
         "downloads": downloads,
         "chapters": chapters,
+        "diagrams": diagrams,
         "cues": cues,
         "spec": [{"claim": r.claim, "source": r.source, "note": r.note, "status": r.status} for r in ep.spec],
         "shownotesHtml": _md_to_html(ep.shownotes, ep.path.parent),
@@ -433,7 +463,21 @@ def _public_episode(course: Course, ep: Episode) -> dict:
 
 def _copy_web(course: Course, catalog_eps: list[dict]) -> None:
     dest = SITE_PUBLIC / course.id
+    preserved: dict[str, dict[str, bytes]] = {}
     if dest.exists():
+        for ep, meta in zip(course.episodes, catalog_eps):
+            if meta["status"] != "ready":
+                continue
+            pub_mp3 = course.dir / "publish" / ep.id / "audio.mp3"
+            slot = dest / ep.id
+            if pub_mp3.exists() or not (slot / "audio.mp3").exists():
+                continue
+            names = ("audio.mp3", "audio.srt", "audio.vtt", "audio.lrc", "timing.json")
+            preserved[ep.id] = {
+                name: (slot / name).read_bytes()
+                for name in (*names, *(f"en/{name}" for name in names))
+                if (slot / name).exists()
+            }
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     covers = course.dir / "covers"
@@ -442,8 +486,15 @@ def _copy_web(course: Course, catalog_eps: list[dict]) -> None:
     for ep in course.episodes:
         shutil.copyfile(covers / f"{ep.id}-1400.png", dest / f"{ep.id}-1400.png")
     limit = int(float((course.raw.get("encode") or {}).get("pages_max_mib") or 24) * 1024 * 1024)
+    for ep_id, files in preserved.items():
+        slot = dest / ep_id
+        slot.mkdir(parents=True, exist_ok=True)
+        for name, blob in files.items():
+            dest_file = slot / name
+            dest_file.parent.mkdir(parents=True, exist_ok=True)
+            dest_file.write_bytes(blob)
     for ep, meta in zip(course.episodes, catalog_eps):
-        if meta["status"] != "ready":
+        if meta["status"] != "ready" or ep.id in preserved:
             continue
         pub = course.dir / "publish" / ep.id
         slot = dest / ep.id
@@ -550,6 +601,13 @@ def _write_publish_text(course: Course) -> None:
             for cue in ch.cues:
                 lines.append(cue.subtitle)
                 lines.append("")
+                if cue.diagram:
+                    lines.append(cue.diagram.caption)
+                    lines.append("")
+                    lines.append("```mermaid")
+                    lines.append(cue.diagram.mermaid.rstrip())
+                    lines.append("```")
+                    lines.append("")
         lines.append("## 规范核对")
         lines.append("")
         lines.append("| 说法 | 出处 | 要点 | 状态 |")
@@ -575,13 +633,49 @@ def _write_publish_text(course: Course) -> None:
                 "duration": None,
                 "cues": [{"subtitle": c.subtitle, "spoken": c.spoken, "start": None, "end": None} for c in ep.cues],
             }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        en_ep = next((item for item in course.en_episodes if item.id == ep.id), None)
+        if en_ep:
+            en_slot = slot / "en"
+            en_slot.mkdir(parents=True, exist_ok=True)
+            en_lines = [f"# {en_ep.title}", ""]
+            for ch in en_ep.chapters:
+                en_lines.append(f"## {ch.title}")
+                en_lines.append("")
+                for cue in ch.cues:
+                    en_lines.append(cue.subtitle)
+                    en_lines.append("")
+                    if cue.diagram:
+                        en_lines.append(cue.diagram.caption_en or cue.diagram.caption)
+                        en_lines.append("")
+                        en_lines.append("```mermaid")
+                        en_lines.append(cue.diagram.mermaid.rstrip())
+                        en_lines.append("```")
+                        en_lines.append("")
+            (en_slot / "script.md").write_text("\n".join(en_lines).strip() + "\n", encoding="utf-8")
+            if not (en_slot / "timing.json").exists():
+                en_voice = course.raw.get("en_voice") or {}
+                (en_slot / "timing.json").write_text(json.dumps({
+                    "v": 1,
+                    "status": "pending",
+                    "voice": en_voice.get("name"),
+                    "format": None,
+                    "sampleRateHz": None,
+                    "duration": None,
+                    "cues": [{"subtitle": c.subtitle, "spoken": c.spoken, "start": None, "end": None} for c in en_ep.cues],
+                }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def export_course(course: Course) -> None:
     print(f"导出 {course.id}")
     write_covers(course)
     _write_publish_text(course)
-    eps = [_public_episode(course, ep) for ep in course.episodes]
+    en_by_id = {ep.id: ep for ep in course.en_episodes}
+    eps = []
+    for ep in course.episodes:
+        row = _public_episode(course, ep)
+        if ep.id in en_by_id:
+            row["en"] = _public_episode(course, en_by_id[ep.id], rel=f"{ep.id}/en")
+        eps.append(row)
     for i, ep in enumerate(eps):
         ep["prev"] = eps[i - 1]["id"] if i else None
         ep["next"] = eps[i + 1]["id"] if i + 1 < len(eps) else None

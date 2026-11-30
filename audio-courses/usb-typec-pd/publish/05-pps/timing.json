@@ -1,0 +1,154 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "声音是晓辰 Dragon HD，不是真人。",
+      "spoken": "声音是晓辰 Dragon HD，不是真人。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "上一集的契约谈完，电压就定了。",
+      "spoken": "上一集的契约谈完，电压就定了。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "PPS 不一样。它要不停地续约。",
+      "spoken": "PPS 不一样。它要不停地续约。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "用电方要在时限内重发请求。",
+      "spoken": "用电方要在时限内重发请求。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "供电方另有一个更长的超时。",
+      "spoken": "供电方另有一个更长的超时。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这两个数都在表 7.10。",
+      "spoken": "这两个数都在表 7.10。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "tPPSRequest 是用电方的钟。",
+      "spoken": "t PPS Request 是用电方的钟。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "最大 10 秒，之内要再发一次请求。",
+      "spoken": "最大 10 秒，之内要再发一次请求。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "tPPSTimeout 是供电方的钟。",
+      "spoken": "t PPS Timeout 是供电方的钟。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "最小 12 秒，典型 13.5 秒，最大 15 秒。",
+      "spoken": "最小 12 秒，典型 13.5 秒，最大 15 秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "超时还没有新请求，就退出 PPS。",
+      "spoken": "超时还没有新请求，就退出 PPS。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "出处是 PD R3.3 表 7.10。",
+      "spoken": "出处是 PD R3.3 表 7.10。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "不要用 tSenderResponse 代替它们。",
+      "spoken": "不要用 t Sender Response 代替它们。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "源端重发能力，也有 100 到 200 毫秒一档。",
+      "spoken": "源端重发能力，也有 100 到 200 毫秒一档。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那是 tTypeCSendSourceCap，不是 PPS。",
+      "spoken": "那是 t Type C Send Source Cap，不是 PPS。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "名字像，窗口完全不同。",
+      "spoken": "名字像，窗口完全不同。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "听到秒级，先问是不是 PPS。",
+      "spoken": "听到秒级，先问是不是 PPS。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "请求最晚 10 秒再发一次。",
+      "spoken": "请求最晚 10 秒再发一次。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "供电方 12 到 15 秒还没听到，就退出。",
+      "spoken": "供电方 12 到 15 秒还没听到，就退出。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "应答毫秒，不是这只钟。",
+      "spoken": "应答毫秒，不是这只钟。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Type-C 和 PD 这一张到这里。",
+      "spoken": "Type-C 和 PD 这一张到这里。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "超速链路在另一张专题。",
+      "spoken": "超速链路在另一张专题。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

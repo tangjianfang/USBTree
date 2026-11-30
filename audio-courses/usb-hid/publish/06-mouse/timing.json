@@ -1,0 +1,166 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "声音是晓辰 Dragon HD，不是真人。",
+      "spoken": "声音是晓辰 Dragon HD，不是真人。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "键盘的 8 字节可以收起来了。",
+      "spoken": "键盘的 8 字节可以收起来了。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集看鼠标，再看多媒体键为什么是另一页。",
+      "spoken": "这一集看鼠标，再看多媒体键为什么是另一页。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "启动鼠标的基础报告是 3 字节。",
+      "spoken": "启动鼠标的基础报告是 3 字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "消费类按键在另一张用途页。",
+      "spoken": "消费类按键在另一张用途页。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "完整描述符留在备注，口播不逐项念。",
+      "spoken": "完整描述符留在备注，口播不逐项念。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "启动鼠标的协议号是 2。",
+      "spoken": "启动鼠标的协议号是 2。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "基础输入报告是 3 字节。",
+      "spoken": "基础输入报告是 3 字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "第 0 字节是按钮。",
+      "spoken": "第 0 字节是按钮。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "后面两字节是 X 和 Y。",
+      "spoken": "后面两字节是 X 和 Y。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "滚轮常常再多一字节。",
+      "spoken": "滚轮常常再多一字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "那一字节不是每只启动鼠标都必须有的。",
+      "spoken": "那一字节不是每只启动鼠标都必须有的。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "所以口播把基础格式说成 3 字节。",
+      "spoken": "所以口播把基础格式说成 3 字节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "音量、播放、静音，不在键盘页上。",
+      "spoken": "音量、播放、静音，不在键盘页上。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它们在消费类用途页。",
+      "spoken": "它们在消费类用途页。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "常常是另一个顶层集合。",
+      "spoken": "常常是另一个顶层集合。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集合之间用报告号分开。",
+      "spoken": "集合之间用报告号分开。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "完整的一份描述符，备注里有课文链接。",
+      "spoken": "完整的一份描述符，备注里有课文链接。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "口播不把每一项的字节念完。",
+      "spoken": "口播不把每一项的字节念完。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "启动鼠标先记按钮、X、Y。",
+      "spoken": "启动鼠标先记按钮、X、Y。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "多媒体键换一页，也常换一个集合。",
+      "spoken": "多媒体键换一页，也常换一个集合。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "描述符正文在备注，不在字幕里。",
+      "spoken": "描述符正文在备注，不在字幕里。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "人机接口这一张到这里。",
+      "spoken": "人机接口这一张到这里。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "接口和供电，在 Type-C 那张专题。",
+      "spoken": "接口和供电，在 Type-C 那张专题。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

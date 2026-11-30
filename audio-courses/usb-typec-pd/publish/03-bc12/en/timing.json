@@ -1,0 +1,130 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Before Type-C, chargers already had a detect.",
+      "spoken": "Before Type-C, chargers already had a detect.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The name is BC 1.2. This episode is the three ports.",
+      "spoken": "The name is BC 1.2. This episode is the three ports.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SDP, CDP, and DCP are three different ports.",
+      "spoken": "SDP, CDP, and DCP are three different ports.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A dedicated charger shorts D+ to D-.",
+      "spoken": "A dedicated charger shorts D+ to D-.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That short has a resistance cap.",
+      "spoken": "That short has a resistance cap.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SDP is an ordinary data port. It offers little current.",
+      "spoken": "SDP is an ordinary data port. It offers little current.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "CDP carries data and can charge harder.",
+      "spoken": "CDP carries data and can charge harder.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "DCP is a dedicated charging port. It does not carry USB data.",
+      "spoken": "DCP is a dedicated charging port. It does not carry USB data.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A DCP shorts D+ to D-.",
+      "spoken": "A DCP shorts D+ to D-.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The short resistance, RDCP_DAT, is at most 200 ohms.",
+      "spoken": "The short resistance, RDCP_DAT, is at most 200 ohms.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The section is BC 1.2 section 1.4.7.",
+      "spoken": "The section is BC 1.2 section 1.4.7.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Apple's divider, and QC timings, are not this table.",
+      "spoken": "Apple's divider, and QC timings, are not this table.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Those numbers are left out of the recording.",
+      "spoken": "Those numbers are left out of the recording.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "First ask whether the handshake is BC, or the vendor's own.",
+      "spoken": "First ask whether the handshake is BC, or the vendor's own.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Three ports: data, data plus charge, charge only.",
+      "spoken": "Three ports: data, data plus charge, charge only.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Charge-only shorts D+ to D-.",
+      "spoken": "Charge-only shorts D+ to D-.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The resistance cap is 200 ohms.",
+      "spoken": "The resistance cap is 200 ohms.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is USB PD, and how a contract is made.",
+      "spoken": "Next is USB PD, and how a contract is made.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

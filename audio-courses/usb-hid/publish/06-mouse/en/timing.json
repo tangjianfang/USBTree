@@ -1,0 +1,160 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The eight keyboard bytes can sit down.",
+      "spoken": "The eight keyboard bytes can sit down.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode is the mouse, then why media keys change page.",
+      "spoken": "This episode is the mouse, then why media keys change page.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A basic boot mouse report is 3 bytes.",
+      "spoken": "A basic boot mouse report is 3 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Consumer controls live on another usage page.",
+      "spoken": "Consumer controls live on another usage page.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The full descriptor stays in the notes.",
+      "spoken": "The full descriptor stays in the notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The boot mouse protocol number is 2.",
+      "spoken": "The boot mouse protocol number is 2.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The basic input report is 3 bytes.",
+      "spoken": "The basic input report is 3 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Byte 0 is the buttons.",
+      "spoken": "Byte 0 is the buttons.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The next two bytes are X and Y.",
+      "spoken": "The next two bytes are X and Y.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A wheel is often one more byte.",
+      "spoken": "A wheel is often one more byte.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That byte is not required on every boot mouse.",
+      "spoken": "That byte is not required on every boot mouse.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "So the basic format spoken here is 3 bytes.",
+      "spoken": "So the basic format spoken here is 3 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Volume, play, and mute are not on the keyboard page.",
+      "spoken": "Volume, play, and mute are not on the keyboard page.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "They are on the consumer usage page.",
+      "spoken": "They are on the consumer usage page.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "They are often another top-level collection.",
+      "spoken": "They are often another top-level collection.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Collections are separated by report id.",
+      "spoken": "Collections are separated by report id.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The full descriptor is linked in the notes.",
+      "spoken": "The full descriptor is linked in the notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode does not read every item aloud.",
+      "spoken": "This episode does not read every item aloud.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Boot mouse: buttons, X, and Y.",
+      "spoken": "Boot mouse: buttons, X, and Y.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Media keys change page, and often change collection.",
+      "spoken": "Media keys change page, and often change collection.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The descriptor body is in the notes, not in the subtitles.",
+      "spoken": "The descriptor body is in the notes, not in the subtitles.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The human-interface album ends here.",
+      "spoken": "The human-interface album ends here.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Connectors and power are the Type-C album.",
+      "spoken": "Connectors and power are the Type-C album.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

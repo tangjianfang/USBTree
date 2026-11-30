@@ -1,0 +1,92 @@
+# 《Type-C 与 USB PD》专辑元数据。口播句子在 episodes/*.md。
+id: usb-typec-pd
+lang: zh
+album_title: Type-C 与 USB PD
+album_title_mark: 《Type-C 与 USB PD》
+artist: USBTree
+album_artist: USBTree
+site_path: /audio-courses/usb-typec-pd/
+# typec 路线上这三段是连续的：Type-C、BC 1.2、PD。
+track_id: typec
+order: contiguous
+modules:
+  - pwr-typec
+  - pwr-bc
+  - pwr-pd
+ai_disclosure: >-
+  本专辑使用人工智能语音合成，声音是微软 Azure 语音里的 zh-CN-Xiaochen Dragon HD，不是真人主播。
+  每一集开头也会再说一遍。内容由 USBTree 知识库改成口语，关键数字以每集节目备注里的规范核对表为准。
+intro: >-
+  这张专题讲 Type-C 的 CC、交替模式、BC 1.2，以及 USB PD 的契约和 PPS 定时器。一共五集。
+  它不把文章从头念一遍。本专辑使用人工智能语音合成。
+  对得上规范表的数字才当事实念。对不上的标成待核实，口播不念。
+cover_title: 接口供电
+cover_subtitle: 五集口语课
+cover_footer: 对照规范，不照读文章
+cover_series: Type-C 与 PD
+episodes:
+  - id: 01-cc
+    file: episodes/01-cc.md
+    title: 第01集 Type-C：CC 和方向
+  - id: 02-alt-emarker
+    file: episodes/02-alt-emarker.md
+    title: 第02集 交替模式和 E-marker
+  - id: 03-bc12
+    file: episodes/03-bc12.md
+    title: 第03集 BC 1.2：三种充电口
+  - id: 04-contract
+    file: episodes/04-contract.md
+    title: 第04集 PD：契约是怎么谈成的
+  - id: 05-pps
+    file: episodes/05-pps.md
+    title: 第05集 PD 定时器，含 PPS
+voice:
+  name: zh-CN-Xiaochen:DragonHDLatestNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: zh-CN
+  rate: "+0%"
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: preferred-not-yet-tried
+  word_boundary: false
+gaps:
+  lead_in: 0.40
+  sentence: 0.26
+  chapter: 0.85
+  lead_out: 0.80
+estimate:
+  chars_per_sec: 4.2
+budget:
+  f0_rest_per_min: 20
+  neural_chars_per_month: 500000
+encode:
+  platform_bitrate: 128k
+  web_bitrate: 128k
+  web_fallback_bitrates: [96k, 64k]
+  write_xing: 0
+  pages_max_mib: 24
+tags:
+  suggested: [USB, 硬件, 计算机, 协议, 专题]
+  limits:
+    - source: 喜马拉雅创作者帮助里常见的说法是每张专辑最多 5 个标签、每个不超过 8 个汉字
+      verified: false
+      note: 这次没有打开官方帮助页复核。上传时以你看见的表单为准。
+    - source: 有的第三方页面写成最多 10 个标签、每个 15 个汉字
+      verified: false
+      note: 未核实。不要按这条去填。
+episode_title_max_chars: 40
+ximalaya_intro_max_chars: 10000
+cover_px: [1400, 960]
+cover_max_bytes: 3000000
+
+en_voice:
+  name: en-US-AvaMultilingualNeural
+  region: southeastasia
+  resource: SpeechServices-F0
+  xml_lang: en-US
+  rate: "+0%"
+  output_format: riff-48khz-16bit-mono-pcm
+  fallback_format: riff-24khz-16bit-mono-pcm
+  format_status: preferred-not-yet-tried
+  word_boundary: false

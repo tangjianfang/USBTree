@@ -1,0 +1,214 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集对三件事：等多久算超时，包头有多长，两包之间至少空多久。",
+      "spoken": "这一集对三件事：等多久算超时，包头有多长，两包之间至少空多久。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "只念时序全表已经标到章节的数。",
+      "spoken": "只念时序全表已经标到章节的数。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "全速和低速的事务超时是十几个位时间，不是八百多。",
+      "spoken": "全速和低速的事务超时是十几个位时间，不是八百多。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速有一个“还不许超时”的下限，和一个“必须超时”的上限。",
+      "spoken": "高速有一个“还不许超时”的下限，和一个“必须超时”的上限。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SYNC 和 EOP 的长度随速度变。",
+      "spoken": "SYNC 和 EOP 的长度随速度变。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速同向连发，和应答返回，空的位数不一样。",
+      "spoken": "高速同向连发，和应答返回，空的位数不一样。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "全速和低速：响应没到，16 到 18 个位时间就算超时。",
+      "spoken": "全速和低速：响应没到，16 到 18 个位时间就算超时。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这是 USB 2.0 的 7.1.19.1。",
+      "spoken": "这是 USB 2.0 的 7.1.19.1。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速不一样。736 个高速位时间之内，还不许判超时。",
+      "spoken": "高速不一样。736 个高速位时间之内，还不许判超时。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "到了 816 个高速位时间，就必须判超时。7.1.19.2。",
+      "spoken": "到了 816 个高速位时间，就必须判超时。7.1.19.2。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "816 的单位是高速位时间，不能拿去套全速或低速。",
+      "spoken": "816 的单位是高速位时间，不能拿去套全速或低速。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "错误处理那一页把 816 写在全速和低速旁边。那句口播不念。",
+      "spoken": "错误处理那一页把 816 写在全速和低速旁边。那句口播不念。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机收到 NAK，不算超时。NAK 是正常的流控。",
+      "spoken": "主机收到 NAK，不算超时。NAK 是正常的流控。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "全速和低速的 SYNC 是 8 位。高速是 32 位。USB 2.0 的 8.2。",
+      "spoken": "全速和低速的 SYNC 是 8 位。高速是 32 位。USB 2.0 的 8.2。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "全速的包结束是 2 位 SE0 再加 1 位 J。7.1.7.4.1。",
+      "spoken": "全速的包结束是 2 位 S E 零 再加 1 位 J。7.1.7.4.1。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "低速是 1 位 SE0 再加 1 位 J，按低速自己的位时间算。",
+      "spoken": "低速是 1 位 S E 零 再加 1 位 J，按低速自己的位时间算。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速包结束是 8 位。全表注的是表 5-3 和表 5-10。",
+      "spoken": "高速包结束是 8 位。全表注的是表 5 减 3 和表 5 减 10。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这些长度是包的边界，不是超时。",
+      "spoken": "这些长度是包的边界，不是超时。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速主机朝同一方向连发，包间延迟下限是 88 个高速位时间。",
+      "spoken": "高速主机朝同一方向连发，包间延迟下限是 88 个高速位时间。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "名字是 THSIPDSD。7.1.18.2，表 7-13。",
+      "spoken": "名字是 THSIPDSD。7.1.18.2，表 7 减 13。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速设备或根端口回答时，包间延迟上限是 192 个高速位时间。",
+      "spoken": "高速设备或根端口回答时，包间延迟上限是 192 个高速位时间。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "名字是 THSRSPIPD1。同一节、同一张表。",
+      "spoken": "名字是 THSRSPIPD1。同一节、同一张表。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "一个是“你自己连着发，至少空这么多”。",
+      "spoken": "一个是“你自己连着发，至少空这么多”。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "另一个是“对方回答你，最多拖这么多”。",
+      "spoken": "另一个是“对方回答你，最多拖这么多”。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "抓包里如果把这两个间隔当成同一种错，就会找错方向。",
+      "spoken": "抓包里如果把这两个间隔当成同一种错，就会找错方向。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "全速和低速超时：16 到 18 个位时间。",
+      "spoken": "全速和低速超时：16 到 18 个位时间。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速：736 之前不许超时，816 必须超时。",
+      "spoken": "高速：736 之前不许超时，816 必须超时。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SYNC 是 8 或 32。高速包间，连发至少 88，应答至多 192。",
+      "spoken": "SYNC 是 8 或 32。高速包间，连发至少 88，应答至多 192。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "写混了速度的那句 816，不要再当事实。",
+      "spoken": "写混了速度的那句 816，不要再当事实。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下一集离开时间表，讲测试模式。",
+      "spoken": "下一集离开时间表，讲测试模式。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机用一个标准请求，让设备发出已知的波形。",
+      "spoken": "主机用一个标准请求，让设备发出已知的波形。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "五个选择器，各自测的不是同一件事。",
+      "spoken": "五个选择器，各自测的不是同一件事。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

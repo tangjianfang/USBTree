@@ -1,0 +1,220 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A high-speed hub contains a translator.",
+      "spoken": "A high-speed hub contains a translator.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode is why, and how the host uses it.",
+      "spoken": "This episode is why, and how the host uses it.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A slow device must not hold the 480 megabit bus.",
+      "spoken": "A slow device must not hold the 480 megabit bus.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A split has a start and a complete.",
+      "spoken": "A split has a start and a complete.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "One translator, or one per port, changes who waits.",
+      "spoken": "One translator, or one per port, changes who waits.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SuperSpeed does not use this path.",
+      "spoken": "SuperSpeed does not use this path.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The upstream port of a high-speed hub runs at high speed.",
+      "spoken": "The upstream port of a high-speed hub runs at high speed.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A downstream port may hold a full-speed keyboard, or a low-speed mouse.",
+      "spoken": "A downstream port may hold a full-speed keyboard, or a low-speed mouse.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If that device holds the upstream bus, every high-speed device waits.",
+      "spoken": "If that device holds the upstream bus, every high-speed device waits.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The translator turns the high-speed description into a real slow transaction.",
+      "spoken": "The translator turns the high-speed description into a real slow transaction.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The slow work happens on the small bus below the hub.",
+      "spoken": "The slow work happens on the small bus below the hub.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The high-speed bus is used only to start, and to collect the result.",
+      "spoken": "The high-speed bus is used only to start, and to collect the result.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The first beat is the start split. The host hands the description to the translator.",
+      "spoken": "The first beat is the start split. The host hands the description to the translator.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The translator runs the real transaction on the full-speed or low-speed side.",
+      "spoken": "The translator runs the real transaction on the full-speed or low-speed side.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The second beat is the complete split. The host comes back for the result.",
+      "spoken": "The second beat is the complete split. The host comes back for the result.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson draws start, then run, then collect.",
+      "spoken": "The lesson draws start, then run, then collect.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host budgets the slow device into microframes.",
+      "spoken": "The host budgets the slow device into microframes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The translator also keeps a full-speed frame. The two schedules are not one table.",
+      "spoken": "The translator also keeps a full-speed frame. The two schedules are not one table.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A single translator is shared by every downstream port.",
+      "spoken": "A single translator is shared by every downstream port.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "One busy slow device makes the other slow ports queue.",
+      "spoken": "One busy slow device makes the other slow ports queue.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A multi translator gives each port its own.",
+      "spoken": "A multi translator gives each port its own.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A keyboard on one port then cannot stall a disk on another.",
+      "spoken": "A keyboard on one port then cannot stall a disk on another.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson says a multi translator sets bDeviceProtocol to 2.",
+      "spoken": "The lesson says a multi translator sets bDeviceProtocol to 2.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That is a lesson field. This episode invents no spec table number.",
+      "spoken": "That is a lesson field. This episode invents no spec table number.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A USB 3.x hub is two halves.",
+      "spoken": "A USB 3.x hub is two halves.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The SuperSpeed half routes a packet. It does not broadcast to every port.",
+      "spoken": "The SuperSpeed half routes a packet. It does not broadcast to every port.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Full speed and low speed stay on the USB 2.0 half, and the translator stays there.",
+      "spoken": "Full speed and low speed stay on the USB 2.0 half, and the translator stays there.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Splits did not vanish. They no longer cover the SuperSpeed domain.",
+      "spoken": "Splits did not vanish. They no longer cover the SuperSpeed domain.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A split keeps a slow device off the high-speed bus.",
+      "spoken": "A split keeps a slow device off the high-speed bus.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host starts it, then comes back.",
+      "spoken": "The host starts it, then comes back.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Multi means per port. Single means shared.",
+      "spoken": "Multi means per port. Single means shared.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SuperSpeed routes. It does not split.",
+      "spoken": "SuperSpeed routes. It does not split.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is power: how long idle means suspend, and what remote wake must be granted.",
+      "spoken": "Next is power: how long idle means suspend, and what remote wake must be granted.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

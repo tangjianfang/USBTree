@@ -1,0 +1,226 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "专辑叫 USB 精通，一共四集。",
+      "spoken": "专辑叫 USB 精通，一共四集。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集只念时序全表里、已经标到 USB 2.0 章节的复位和 Chirp。",
+      "spoken": "这一集只念时序全表里、已经标到 USB 2.0 章节的复位和 Chirp。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "旧文章里勘误过的 Chirp 数字，这一集不念。",
+      "spoken": "旧文章里勘误过的 Chirp 数字，这一集不念。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器下行复位和根端口复位，不是同一个下限。",
+      "spoken": "集线器下行复位和根端口复位，不是同一个下限。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备自己判定复位，比主机发出的复位窄得多。",
+      "spoken": "设备自己判定复位，比主机发出的复位窄得多。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Chirp K 有一个毫秒级的窗口，不是越长越好。",
+      "spoken": "Chirp K 有一个毫秒级的窗口，不是越长越好。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "看不到交替的 K 和 J，设备就退回全速。",
+      "spoken": "看不到交替的 K 和 J，设备就退回全速。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器下行复位的宽度，下限是 10 毫秒。名字是 TDRST。",
+      "spoken": "集线器下行复位的宽度，下限是 10 毫秒。名字是 TDRST。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "出处是 USB 2.0 的 7.1.7.5。",
+      "spoken": "出处是 USB 2.0 的 7.1.7.5。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "根端口复位更宽，下限是 50 毫秒。名字是 TDRSTR。同一节。",
+      "spoken": "根端口复位更宽，下限是 50 毫秒。名字是 TDRSTR。同一节。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "根端口可以分段做。段和段之间，间隔要小于 3 毫秒。",
+      "spoken": "根端口可以分段做。段和段之间，间隔要小于 3 毫秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这个间隔叫 TRHRSI。每一段 SE0 仍然至少 10 毫秒。",
+      "spoken": "这个间隔叫 TRHRSI。每一段 S E 零 仍然至少 10 毫秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备判定自己被复位，看的是上游 SE0，下限 2.5 微秒。",
+      "spoken": "设备判定自己被复位，看的是上游 S E 零，下限 2.5 微秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "名字是 TDETRST。不要把它和主机那 10 毫秒记成同一个数。",
+      "spoken": "名字是 TDETRST。不要把它和主机那 10 毫秒记成同一个数。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备在全速状态下，启动高速握手的窗口，从 2.5 微秒到 3.0 毫秒。",
+      "spoken": "设备在全速状态下，启动高速握手的窗口，从 2.5 微秒到 3.0 毫秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "名字是 TWTRSTFS，仍是 7.1.7.5。",
+      "spoken": "名字是 TWTRSTFS，仍是 7.1.7.5。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果设备本来在高速，回退到全速的窗口是 3.0 到 3.125 毫秒。",
+      "spoken": "如果设备本来在高速，回退到全速的窗口是 3.0 到 3.125 毫秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "回退之后再采样总线，窗口是 100 到 875 微秒。",
+      "spoken": "回退之后再采样总线，窗口是 100 到 875 微秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这些是步骤里的时间窗，不是“随便等一会儿”。",
+      "spoken": "这些是步骤里的时间窗，不是“随便等一会儿”。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备发出的 Chirp K，时长是 1.0 到 7.0 毫秒。",
+      "spoken": "设备发出的 Chirp K，时长是 1.0 到 7.0 毫秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器要滤掉短于 2.5 微秒的毛刺，才认这是 Chirp。",
+      "spoken": "集线器要滤掉短于 2.5 微秒的毛刺，才认这是 Chirp。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器开始回应 K 和 J 的序列，要在 100 微秒以内。",
+      "spoken": "集线器开始回应 K 和 J 的序列，要在 100 微秒以内。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "序列里每一拍的宽度是 40 到 60 微秒。",
+      "spoken": "序列里每一拍的宽度是 40 到 60 微秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "序列要在复位结束前的 100 到 500 微秒里停下来。",
+      "spoken": "序列要在复位结束前的 100 到 500 微秒里停下来。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备见到足够的交替之后，转到高速，上限 500 微秒。",
+      "spoken": "设备见到足够的交替之后，转到高速，上限 500 微秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "如果 1.0 到 2.5 毫秒里仍看不到 KJKJKJ，就退回全速。",
+      "spoken": "如果 1.0 到 2.5 毫秒里仍看不到 KJKJKJ，就退回全速。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "口播只记这些已经写进时序全表的边界。",
+      "spoken": "口播只记这些已经写进时序全表的边界。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下行复位至少 10 毫秒，根端口至少 50 毫秒。",
+      "spoken": "下行复位至少 10 毫秒，根端口至少 50 毫秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备 Chirp K 是 1 到 7 毫秒。每一拍 40 到 60 微秒。",
+      "spoken": "设备 Chirp K 是 1 到 7 毫秒。每一拍 40 到 60 微秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "看不到交替序列，就在 1 到 2.5 毫秒里退回全速。",
+      "spoken": "看不到交替序列，就在 1 到 2.5 毫秒里退回全速。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "没有写进这张表的旧数字，不要拿来当事实。",
+      "spoken": "没有写进这张表的旧数字，不要拿来当事实。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下一集把挂起和恢复再对一次表。",
+      "spoken": "下一集把挂起和恢复再对一次表。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "进阶课已经念过 3 毫秒、10 毫秒、20 毫秒和 5 毫秒。",
+      "spoken": "进阶课已经念过 3 毫秒、10 毫秒、20 毫秒和 5 毫秒。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一张专辑把它们和规范节号对齐，并标出哪一句不要混。",
+      "spoken": "这一张专辑把它们和规范节号对齐，并标出哪一句不要混。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

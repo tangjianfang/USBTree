@@ -98,6 +98,20 @@ sources:
 
 ### 章节：三笔事务
 
+```diagram
+caption: 一笔事务是令牌、数据和握手
+caption_en: A transaction is token, data, then handshake.
+mermaid: |
+  flowchart TB
+  Tok["Token, from the host"]:::host
+  Dat["Data"]:::note
+  Hs["Handshake"]:::state
+  Tok --> Dat --> Hs
+  classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
+  classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
+
 - IN 事务：主机先发 IN，带上地址和端点。
 - 设备有数据，就回一个数据包，主机再回 ACK。
 - 设备暂时没有，就回 NAK。主机稍后重试，这不计入那种错误计数。
@@ -115,6 +129,21 @@ sources:
 - 不要把这两段混成“控制传输全程不能 STALL”。
 
 ### 章节：PING 的回答只有 ACK 或 NAK
+
+```diagram
+caption: PING 的回答只有 ACK 或 NAK
+caption_en: A PING is answered with ACK or NAK.
+mermaid: |
+  flowchart TB
+  P["PING"]:::host
+  A["ACK, space free"]:::state
+  N["NAK, busy"]:::error
+  P --> A
+  P --> N
+  classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+  classDef error fill:#fff1f2,stroke:#e11d48,color:#881337,stroke-dasharray:4 3
+```
 
 - 高速批量 OUT 有一个优化，避免大包白跑。
 - 主机可以先发 PING，问端点还有没有空间。

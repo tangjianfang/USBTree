@@ -35,6 +35,18 @@ shownotes_only:
 
 ### 章节：四根线和能差多少伏
 
+```diagram
+caption: USB 2.0 电缆里，数据只靠一对差分线
+caption_en: In a USB 2.0 cable, data uses one differential pair.
+mermaid: |
+  flowchart TB
+  V["VBUS"]:::hw
+  Dm["D-"]:::hw
+  Dp["D+"]:::hw
+  G["GND"]:::hw
+  classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+```
+
 - USB 2.0 的电缆里，数据只靠一对线。
 - 第一根是 VBUS，给设备供电。
 - 源端电压大约 4.75 到 5.25 伏。

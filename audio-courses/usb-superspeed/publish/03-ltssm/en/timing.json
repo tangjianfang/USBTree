@@ -1,0 +1,160 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Once packets can be acknowledged, the link still has states.",
+      "spoken": "Once packets can be acknowledged, the link still has states.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode goes from the handshake to U0, then three sleeps.",
+      "spoken": "This episode goes from the handshake to U0, then three sleeps.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The first handshake is a low-frequency pulse. It does not need the high-speed clock.",
+      "spoken": "The first handshake is a low-frequency pulse. It does not need the high-speed clock.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U0 is the state that carries data.",
+      "spoken": "U0 is the state that carries data.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U1, U2, and U3 are deeper sleep.",
+      "spoken": "U1, U2, and U3 are deeper sleep.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Polling.LFPS is a burst of low-frequency pulses.",
+      "spoken": "Polling.LFPS is a burst of low-frequency pulses.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The two sides do not need the high-speed clock locked yet.",
+      "spoken": "The two sides do not need the high-speed clock locked yet.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The burst width, tBurst, is 0.6 to 1.4 microseconds.",
+      "spoken": "The burst width, tBurst, is 0.6 to 1.4 microseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The repeat, tRepeat, is 6 to 14 microseconds.",
+      "spoken": "The repeat, tRepeat, is 6 to 14 microseconds.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The source is Table 6-30.",
+      "spoken": "The source is Table 6-30.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "After the handshake comes training, then U0.",
+      "spoken": "After the handshake comes training, then U0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U0 is the link at work.",
+      "spoken": "U0 is the link at work.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U1 is a light sleep, and it wakes quickly.",
+      "spoken": "U1 is a light sleep, and it wakes quickly.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U2 sleeps deeper.",
+      "spoken": "U2 sleeps deeper.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U3 is suspend, the link-level match for device suspend.",
+      "spoken": "U3 is suspend, the link-level match for device suspend.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Leaving these states still uses LFPS.",
+      "spoken": "Leaving these states still uses LFPS.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Two older timer names do not appear in the spec text the appendix searched.",
+      "spoken": "Two older timer names do not appear in the spec text the appendix searched.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Those two timeouts are left out of the recording.",
+      "spoken": "Those two timeouts are left out of the recording.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "LFPS first, then U0.",
+      "spoken": "LFPS first, then U0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The pulse is 0.6 to 1.4 microseconds. The repeat is 6 to 14.",
+      "spoken": "The pulse is 0.6 to 1.4 microseconds. The repeat is 6 to 14.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "U3 is the suspend.",
+      "spoken": "U3 is the suspend.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The SuperSpeed album ends here.",
+      "spoken": "The SuperSpeed album ends here.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB4 tunnels are not in these three episodes.",
+      "spoken": "USB4 tunnels are not in these three episodes.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

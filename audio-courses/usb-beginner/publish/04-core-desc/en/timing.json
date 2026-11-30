@@ -1,0 +1,496 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A device introduces itself with a stack of descriptors.",
+      "spoken": "A device introduces itself with a stack of descriptors.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Device, configuration, interface, endpoint: four nested types.",
+      "spoken": "Device, configuration, interface, endpoint: four nested types.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "In USB 2.0, endpoint zero's max packet is a byte count.",
+      "spoken": "In USB 2.0, endpoint zero's max packet is a byte count.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bits 12 and 11 of wMaxPacketSize apply to high-speed isochronous and interrupt.",
+      "spoken": "Bits 12 and 11 of wMaxPacketSize apply to high-speed isochronous and interrupt.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The outside is the device descriptor. Type hex 01. Length 18 bytes.",
+      "spoken": "The outside is the device descriptor. Type hex 01. Length 18 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It says how many configurations, how big endpoint zero is, and who made it.",
+      "spoken": "It says how many configurations, how big endpoint zero is, and who made it.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The configuration descriptor is type hex 02. The header is 9 bytes.",
+      "spoken": "The configuration descriptor is type hex 02. The header is 9 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host reads those 9 bytes, takes the total length, then reads the whole bundle.",
+      "spoken": "The host reads those 9 bytes, takes the total length, then reads the whole bundle.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An interface descriptor is type hex 04, also 9 bytes.",
+      "spoken": "An interface descriptor is type hex 04, also 9 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An endpoint descriptor is type hex 05, 7 bytes.",
+      "spoken": "An endpoint descriptor is type hex 05, 7 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A string is type hex 03. It is fetched by index, not embedded in the configuration bundle.",
+      "spoken": "A string is type hex 03. It is fetched by index, not embedded in the configuration bundle.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device descriptor therefore starts with 18 and type 01.",
+      "spoken": "The device descriptor therefore starts with 18 and type 01.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "bcdUSB 0200 means USB 2.0.",
+      "spoken": "bcdUSB 0200 means USB 2.0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "0210 is tied to link power management. 0300 enters USB 3.x.",
+      "spoken": "0210 is tied to link power management. 0300 enters USB 3.x.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Many devices put zero in class, subclass, and protocol.",
+      "spoken": "Many devices put zero in class, subclass, and protocol.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Zero means: read the class from the interface. That is the common case.",
+      "spoken": "Zero means: read the class from the interface. That is the common case.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A hub puts hex 09 at device level.",
+      "spoken": "A hub puts hex 09 at device level.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "CDC is an exception. Its class can appear at device level, code hex 02.",
+      "spoken": "CDC is an exception. Its class can appear at device level, code hex 02.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The endpoint-zero field is bMaxPacketSize0.",
+      "spoken": "The endpoint-zero field is bMaxPacketSize0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "In USB 2.0 and earlier it is a byte count, not a power of two.",
+      "spoken": "In USB 2.0 and earlier it is a byte count, not a power of two.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Legal values are only 8, 16, 32, and 64. High speed must be 64.",
+      "spoken": "Legal values are only 8, 16, 32, and 64. High speed must be 64.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "In USB 3.2 the legal exponent is hex 09.",
+      "spoken": "In USB 3.2 the legal exponent is hex 09.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That is 2 to the 9th, 512 bytes.",
+      "spoken": "That is 2 to the 9th, 512 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If you see 64, read 64 bytes. Do not read 2 to the 64th.",
+      "spoken": "If you see 64, read 64 bytes. Do not read 2 to the 64th.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Three string indexes point at vendor, product, and serial. Zero means absent.",
+      "spoken": "Three string indexes point at vendor, product, and serial. Zero means absent.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A non-zero serial separates two devices of the same model.",
+      "spoken": "A non-zero serial separates two devices of the same model.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The last byte is the number of configurations. Most devices have one.",
+      "spoken": "The last byte is the number of configurations. Most devices have one.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Configuration value 0 is not a normal configuration. It unconfigures the device.",
+      "spoken": "Configuration value 0 is not a normal configuration. It unconfigures the device.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "In the attributes byte, bit 7 must be 1. That bit is historical.",
+      "spoken": "In the attributes byte, bit 7 must be 1. That bit is historical.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bit 6 means self-powered. Bit 5 means remote wake.",
+      "spoken": "Bit 6 means self-powered. Bit 5 means remote wake.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The low five bits are reserved. Do not hide a private flag there.",
+      "spoken": "The low five bits are reserved. Do not hide a private flag there.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Max power is in units of 2 milliamps, not 1.",
+      "spoken": "Max power is in units of 2 milliamps, not 1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "500 milliamps is written as 250, which is hex FA.",
+      "spoken": "500 milliamps is written as 250, which is hex FA.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Interface numbers start at 0. Alternate settings prepare several endpoint sets.",
+      "spoken": "Interface numbers start at 0. Alternate settings prepare several endpoint sets.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Video often uses alternate setting 0 with no bandwidth, and setting 1 to stream.",
+      "spoken": "Video often uses alternate setting 0 with no bandwidth, and setting 1 to stream.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The interface's endpoint count does not include endpoint zero.",
+      "spoken": "The interface's endpoint count does not include endpoint zero.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Three class codes are enough for now: hex 03 human interface, 08 mass storage, 01 audio.",
+      "spoken": "Three class codes are enough for now: hex 03 human interface, 08 mass storage, 01 audio.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The full class table stays in the notes. This episode does not read from 01 to FF.",
+      "spoken": "The full class table stays in the notes. This episode does not read from 01 to FF.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "In the endpoint address byte, bit 7 is direction.",
+      "spoken": "In the endpoint address byte, bit 7 is direction.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "IN sets that bit, so the address often carries hex 80.",
+      "spoken": "IN sets that bit, so the address often carries hex 80.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The low four bits are the endpoint number.",
+      "spoken": "The low four bits are the endpoint number.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The low two bits of the attributes choose the transfer type.",
+      "spoken": "The low two bits of the attributes choose the transfer type.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "00 is control, 01 isochronous, 10 bulk, 11 interrupt.",
+      "spoken": "00 is control, 01 isochronous, 10 bulk, 11 interrupt.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "wMaxPacketSize is not a plain integer.",
+      "spoken": "wMaxPacketSize is not a plain integer.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The low 11 bits, bit 10 through bit 0, are the packet size.",
+      "spoken": "The low 11 bits, bit 10 through bit 0, are the packet size.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bits 12 and 11 are for high-speed isochronous and high-speed interrupt.",
+      "spoken": "Bits 12 and 11 are for high-speed isochronous and high-speed interrupt.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Those two bits are additional transactions: 0, 1, or 2.",
+      "spoken": "Those two bits are additional transactions: 0, 1, or 2.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Together that is 1, 2, or 3 transactions per microframe.",
+      "spoken": "Together that is 1, 2, or 3 transactions per microframe.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The field is section 9.6.6. The microframe relationship is section 5.7.4.",
+      "spoken": "The field is section 9.6.6. The microframe relationship is section 5.7.4.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is not isochronous only. Interrupt uses the same bits.",
+      "spoken": "It is not isochronous only. Interrupt uses the same bits.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It does not turn 125 microseconds into 1 millisecond.",
+      "spoken": "It does not turn 125 microseconds into 1 millisecond.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A high-bandwidth endpoint must also set the polling interval to 1.",
+      "spoken": "A high-bandwidth endpoint must also set the polling interval to 1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The last byte is bInterval. Without speed and transfer type, it has no fixed unit.",
+      "spoken": "The last byte is bInterval. Without speed and transfer type, it has no fixed unit.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Strings are little-endian UTF-16. Index 0 is the language table, not a sentence.",
+      "spoken": "Strings are little-endian UTF-16. Index 0 is the language table, not a sentence.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The interface association descriptor type is hex 0B.",
+      "spoken": "The interface association descriptor type is hex 0B.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "BOS type is hex 0F.",
+      "spoken": "BOS type is hex 0F.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson says BOS is required when bcdUSB reaches 0201, or the device is USB 3.x.",
+      "spoken": "The lesson says BOS is required when bcdUSB reaches 0201, or the device is USB 3.x.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The first GET_DESCRIPTOR may ask for only 64 bytes, or even 8.",
+      "spoken": "The first GET_DESCRIPTOR may ask for only 64 bytes, or even 8.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The device must truncate. It must not insist on pushing all 18 bytes.",
+      "spoken": "The device must truncate. It must not insist on pushing all 18 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The first byte is 18, the length of this descriptor.",
+      "spoken": "The first byte is 18, the length of this descriptor.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The next two bytes are little-endian 0200, meaning USB 2.0.",
+      "spoken": "The next two bytes are little-endian 0200, meaning USB 2.0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Low byte first, so the stream shows 00 and then 02.",
+      "spoken": "Low byte first, so the stream shows 00 and then 02.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Class, subclass, and protocol are zero. The class code is on the interface.",
+      "spoken": "Class, subclass, and protocol are zero. The class code is on the interface.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The next byte is 64. Endpoint zero takes at most 64 bytes.",
+      "spoken": "The next byte is 64. Endpoint zero takes at most 64 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson's example vendor id is hex 2341.",
+      "spoken": "The lesson's example vendor id is hex 2341.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The example product id is 0001. That is this mouse, not every mouse.",
+      "spoken": "The example product id is 0001. That is this mouse, not every mouse.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The example device release is 0100.",
+      "spoken": "The example device release is 0100.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The example serial index is 0, so there is no serial number.",
+      "spoken": "The example serial index is 0, so there is no serial number.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The last byte is 1. One configuration.",
+      "spoken": "The last byte is 1. One configuration.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Those 18 bytes do not yet tell you the interfaces and endpoints.",
+      "spoken": "Those 18 bytes do not yet tell you the interfaces and endpoints.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If that 64 is wrong, and the endpoint sends another length, the next step fails.",
+      "spoken": "If that 64 is wrong, and the endpoint sends another length, the next step fails.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Device, configuration, interface, endpoint: types 01, 02, 04, and 05.",
+      "spoken": "Device, configuration, interface, endpoint: types 01, 02, 04, and 05.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The class code is usually on the interface. Device-level zero means that.",
+      "spoken": "The class code is usually on the interface. Device-level zero means that.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 2.0 endpoint zero is 8, 16, 32, or 64 bytes. High speed must be 64.",
+      "spoken": "USB 2.0 endpoint zero is 8, 16, 32, or 64 bytes. High speed must be 64.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Exponent 09 means 512. That is SuperSpeed, not USB 2.0.",
+      "spoken": "Exponent 09 means 512. That is SuperSpeed, not USB 2.0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Max power is in units of 2 milliamps. 500 milliamps is written 250.",
+      "spoken": "Max power is in units of 2 milliamps. 500 milliamps is written 250.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bits 12 and 11 serve high-speed isochronous and high-speed interrupt.",
+      "spoken": "Bits 12 and 11 serve high-speed isochronous and high-speed interrupt.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Additional 0, 1, or 2 means 1, 2, or 3 transactions per microframe.",
+      "spoken": "Additional 0, 1, or 2 means 1, 2, or 3 transactions per microframe.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next episode chooses among the four transfer types.",
+      "spoken": "Next episode chooses among the four transfer types.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

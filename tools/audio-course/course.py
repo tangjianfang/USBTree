@@ -112,14 +112,25 @@ def main(argv: list[str]) -> int:
         if "--episode" in rest:
             i = rest.index("--episode")
             only = rest[i + 1]
+        lang = "zh"
+        if "--lang" in rest:
+            i = rest.index("--lang")
+            lang = rest[i + 1]
         for path in discover(course_id):
-            synth_course(load_course(path), only)
+            synth_course(load_course(path), only, lang)
         return 0
     if cmd == "validate":
-        from validate import validate_course
+        from validate import validate_catalog_membership, validate_course
         rc = 0
-        for path in discover(course_id):
-            rc |= validate_course(load_course(path))
+        paths = discover(course_id)
+        ids: list[str] = []
+        for path in paths:
+            course = load_course(path)
+            ids.append(course.id)
+            rc |= validate_course(course)
+        # 不带课程 id 时，第 17 项要覆盖目录里的每一门，不能只查 usb-beginner。
+        if course_id is None:
+            rc |= validate_catalog_membership(ids)
         return rc
     print(__doc__)
     return 2

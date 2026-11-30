@@ -1,0 +1,154 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This album is USB 3.x and the link state machine, three episodes.",
+      "spoken": "This album is USB 3.x and the link state machine, three episodes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This one is the extra wires, and two encodings.",
+      "spoken": "This one is the extra wires, and two encodings.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SuperSpeed adds two pairs. It does not speed up D+ and D-.",
+      "spoken": "SuperSpeed adds two pairs. It does not speed up D+ and D-.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "5 gigabits uses 8b/10b.",
+      "spoken": "5 gigabits uses 8b/10b.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "10 gigabits uses 128b/132b.",
+      "spoken": "10 gigabits uses 128b/132b.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "USB 2.0 D+ and D- are still there.",
+      "spoken": "USB 2.0 D+ and D- are still there.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SuperSpeed adds SSTX and SSRX.",
+      "spoken": "SuperSpeed adds SSTX and SSRX.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Each pair is one direction.",
+      "spoken": "Each pair is one direction.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The link is full duplex.",
+      "spoken": "The link is full duplex.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Lose the SuperSpeed pairs, and the device can fall back to USB 2.0.",
+      "spoken": "Lose the SuperSpeed pairs, and the device can fall back to USB 2.0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Generation 1 line rate is 5 gigabits per second.",
+      "spoken": "Generation 1 line rate is 5 gigabits per second.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The encoding is 8b/10b.",
+      "spoken": "The encoding is 8b/10b.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson puts the payload near 4 gigabits per second.",
+      "spoken": "The lesson puts the payload near 4 gigabits per second.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Generation 2 line rate is 10 gigabits per second.",
+      "spoken": "Generation 2 line rate is 10 gigabits per second.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The encoding changes to 128b/132b.",
+      "spoken": "The encoding changes to 128b/132b.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Two lanes of 10 gigabits is 20. That needs Type-C.",
+      "spoken": "Two lanes of 10 gigabits is 20. That needs Type-C.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A box that says 3.2 may be any of those three.",
+      "spoken": "A box that says 3.2 may be any of those three.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Read the rate, not only the version.",
+      "spoken": "Read the rate, not only the version.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The old pair stays. Two new pairs are unidirectional.",
+      "spoken": "The old pair stays. Two new pairs are unidirectional.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "5 goes with 8b/10b. 10 goes with 128b/132b.",
+      "spoken": "5 goes with 8b/10b. 10 goes with 128b/132b.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "20 is two lanes, and it needs Type-C.",
+      "spoken": "20 is two lanes, and it needs Type-C.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is how the link acknowledges a packet, and how it asks for a replay.",
+      "spoken": "Next is how the link acknowledges a packet, and how it asks for a replay.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

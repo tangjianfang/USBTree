@@ -1,0 +1,256 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode is a bad packet, a halted endpoint, and a device that will not stop.",
+      "spoken": "This episode is a bad packet, a halted endpoint, and a device that will not stop.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The bit-time timeout is the next album. The easy-to-mix number is not spoken here.",
+      "spoken": "The bit-time timeout is the next album. The easy-to-mix number is not spoken here.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A bad CRC gets no handshake.",
+      "spoken": "A bad CRC gets no handshake.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A wrong toggle drops the payload, and still answers.",
+      "spoken": "A wrong toggle drops the payload, and still answers.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "STALL waits for the host. It is not try again.",
+      "spoken": "STALL waits for the host. It is not try again.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Babble makes the hub disable that port.",
+      "spoken": "Babble makes the hub disable that port.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Control, bulk, and interrupt retry.",
+      "spoken": "Control, bulk, and interrupt retry.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A bad CRC or a bit-stuff error is dropped in silence. No handshake.",
+      "spoken": "A bad CRC or a bit-stuff error is dropped in silence. No handshake.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The sender times out, and sends the same data and the same toggle again.",
+      "spoken": "The sender times out, and sends the same data and the same toggle again.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Stuffing runs from the last 1 of SYNC through the PID and the CRC.",
+      "spoken": "Stuffing runs from the last 1 of SYNC through the PID and the CRC.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The end of packet is not stuffed. Sections 7.1.9 and 8.3.5.",
+      "spoken": "The end of packet is not stuffed. Sections 7.1.9 and 8.3.5.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A toggle that is not the expected one is usually a replay of data already kept.",
+      "spoken": "A toggle that is not the expected one is usually a replay of data already kept.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Drop the payload, and still ACK, so the sender moves on.",
+      "spoken": "Drop the payload, and still ACK, so the sender moves on.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Isochronous has no such loop. It does not handshake, and it does not retry.",
+      "spoken": "Isochronous has no such loop. It does not handshake, and it does not retry.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "CLEAR_FEATURE of endpoint halt returns both sides to DATA0.",
+      "spoken": "CLEAR_FEATURE of endpoint halt returns both sides to DATA0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "SET_CONFIGURATION and SET_INTERFACE also return the toggle to DATA0.",
+      "spoken": "SET_CONFIGURATION and SET_INTERFACE also return the toggle to DATA0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A control setup uses DATA0. The data stage starts on DATA1.",
+      "spoken": "A control setup uses DATA0. The data stage starts on DATA1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "If one side forgets to reset the toggle, the first payload is dropped.",
+      "spoken": "If one side forgets to reset the toggle, the first payload is dropped.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NAK means not now. Please come again.",
+      "spoken": "NAK means not now. Please come again.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "STALL means this endpoint has stopped, and the host must act.",
+      "spoken": "STALL means this endpoint has stopped, and the host must act.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A function stall stays on the endpoint, for example a bad storage medium.",
+      "spoken": "A function stall stays on the endpoint, for example a bad storage medium.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host clears endpoint halt, and the toggle returns to DATA0.",
+      "spoken": "The host clears endpoint halt, and the toggle returns to DATA0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A protocol stall refuses a request the device does not know.",
+      "spoken": "A protocol stall refuses a request the device does not know.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The next SETUP clears it.",
+      "spoken": "The next SETUP clears it.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Setup itself is still ACKed. The refusal is in the data stage or the status stage.",
+      "spoken": "Setup itself is still ACKed. The refusal is in the data stage or the status stage.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The class driver can remember the error. It does not have to unplug the device.",
+      "spoken": "The class driver can remember the error. It does not have to unplug the device.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Babble is activity on the bus after the packet should have ended.",
+      "spoken": "Babble is activity on the bus after the packet should have ended.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The hub disables that port, so one bad device does not take the tree.",
+      "spoken": "The hub disables that port, so one bad device does not take the tree.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That is the repeater's job.",
+      "spoken": "That is the repeater's job.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A high-speed bulk OUT that keeps getting NAK can fill a microframe.",
+      "spoken": "A high-speed bulk OUT that keeps getting NAK can fill a microframe.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "NYET tells the host: I kept this packet. Ask before the next one.",
+      "spoken": "NYET tells the host: I kept this packet. Ask before the next one.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host then sends PING. PING answers ACK or NAK, not NYET.",
+      "spoken": "The host then sends PING. PING answers ACK or NAK, not NYET.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The sections are 5.8.4 and 8.5.1. Do not merge the two handshakes.",
+      "spoken": "The sections are 5.8.4 and 8.5.1. Do not merge the two handshakes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "One page wrote the high-speed timeout next to full speed. That sentence is not spoken.",
+      "spoken": "One page wrote the high-speed timeout next to full speed. That sentence is not spoken.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A bad packet gets no handshake. A stale toggle is ACKed, and the data is not delivered again.",
+      "spoken": "A bad packet gets no handshake. A stale toggle is ACKed, and the data is not delivered again.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Clear a function stall, and the toggle returns to DATA0.",
+      "spoken": "Clear a function stall, and the toggle returns to DATA0.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Babble disables the port. PING answers ACK or NAK.",
+      "spoken": "Babble disables the port. PING answers ACK or NAK.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The next album matches reset, chirp, suspend, and timeouts to the tables.",
+      "spoken": "The next album matches reset, chirp, suspend, and timeouts to the tables.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The last episode there is the five test-mode selectors.",
+      "spoken": "The last episode there is the five test-mode selectors.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

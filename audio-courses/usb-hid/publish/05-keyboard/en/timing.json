@@ -1,0 +1,154 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "From here the reports are concrete.",
+      "spoken": "From here the reports are concrete.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Start with the eight keyboard bytes.",
+      "spoken": "Start with the eight keyboard bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A boot keyboard input report is fixed at 8 bytes.",
+      "spoken": "A boot keyboard input report is fixed at 8 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Byte 0 is the modifier bitmap.",
+      "spoken": "Byte 0 is the modifier bitmap.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Those 8 bytes do not include a report id.",
+      "spoken": "Those 8 bytes do not include a report id.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Subclass 1 and protocol 1 is a boot keyboard.",
+      "spoken": "Subclass 1 and protocol 1 is a boot keyboard.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Under the boot protocol the input report is 8 bytes.",
+      "spoken": "Under the boot protocol the input report is 8 bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It does not grow with the report descriptor.",
+      "spoken": "It does not grow with the report descriptor.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Byte 0 is the bitmap of eight modifiers.",
+      "spoken": "Byte 0 is the bitmap of eight modifiers.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Byte 1 is reserved.",
+      "spoken": "Byte 1 is reserved.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Bytes 2 through 7 hold at most six key codes.",
+      "spoken": "Bytes 2 through 7 hold at most six key codes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "There is no report-id byte in front.",
+      "spoken": "There is no report-id byte in front.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Six key codes fill up, and another key collides.",
+      "spoken": "Six key codes fill up, and another key collides.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "N-key rollover uses another report format.",
+      "spoken": "N-key rollover uses another report format.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A bitmap, or several report ids, is the usual shape.",
+      "spoken": "A bitmap, or several report ids, is the usual shape.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That is no longer these eight boot bytes.",
+      "spoken": "That is no longer these eight boot bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson's boot keyboard descriptor is 63 bytes long.",
+      "spoken": "The lesson's boot keyboard descriptor is 63 bytes long.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "In hex that is 3F. This episode remembers the length, not every item.",
+      "spoken": "In hex that is 3F. This episode remembers the length, not every item.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Boot keyboard: 8 bytes, modifiers first.",
+      "spoken": "Boot keyboard: 8 bytes, modifiers first.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "No report-id byte.",
+      "spoken": "No report-id byte.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "N-key rollover is another report.",
+      "spoken": "N-key rollover is another report.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is the boot mouse, and why media keys are another page.",
+      "spoken": "Next is the boot mouse, and why media keys are another page.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

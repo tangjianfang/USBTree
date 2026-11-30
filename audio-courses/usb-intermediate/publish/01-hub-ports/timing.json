@@ -1,0 +1,298 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "本集语音由人工智能合成，不是真人主播。",
+      "spoken": "本集语音由人工智能合成，不是真人主播。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "声音是晓辰 Dragon HD，不是真人。",
+      "spoken": "声音是晓辰 Dragon HD，不是真人。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "数字以节目备注里的规范核对表为准。",
+      "spoken": "数字以节目备注里的规范核对表为准。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "专辑叫 USB 进阶，一共四集。",
+      "spoken": "专辑叫 USB 进阶，一共四集。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "上一张专辑停在枚举。这一张从集线器接着讲。",
+      "spoken": "上一张专辑停在枚举。这一张从集线器接着讲。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这一集只讲端口和热插拔，不讲分裂事务。",
+      "spoken": "这一集只讲端口和热插拔，不讲分裂事务。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器自己也是一台设备。",
+      "spoken": "集线器自己也是一台设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "热插拔不是魔法，是一条轮询链。",
+      "spoken": "热插拔不是魔法，是一条轮询链。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "端口电源可以按口开，也可以整组开。",
+      "spoken": "端口电源可以按口开，也可以整组开。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "层数和地址有上限，超了常常没有报错。",
+      "spoken": "层数和地址有上限，超了常常没有报错。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "往上只有一个口，往下可以有很多口。",
+      "spoken": "往上只有一个口，往下可以有很多口。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "中继器负责电气上的转发和连接检测。",
+      "spoken": "中继器负责电气上的转发和连接检测。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "控制器才是协议里的那台设备。",
+      "spoken": "控制器才是协议里的那台设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "它也要从地址 0 被枚举，也有端点 0。",
+      "spoken": "它也要从地址 0 被枚举，也有端点 0。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "类代码是十六进制 09。",
+      "spoken": "类代码是十六进制 09。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "第三块是事务转换器，只有高速集线器才有。",
+      "spoken": "第三块是事务转换器，只有高速集线器才有。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "慢设备怎么穿过高速总线，下一集再拆。",
+      "spoken": "慢设备怎么穿过高速总线，下一集再拆。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备用上拉电阻告诉下行口：我在。",
+      "spoken": "设备用上拉电阻告诉下行口：我在。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下行口这边有下拉，电压一变，状态位就置上。",
+      "spoken": "下行口这边有下拉，电压一变，状态位就置上。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "知识库写的是 15 千欧下拉。这句按课文记，不编章节号。",
+      "spoken": "知识库写的是 15 千欧下拉。这句按课文记，不编章节号。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "置上的是连接变更位，名字叫 C_PORT_CONNECTION。",
+      "spoken": "置上的是连接变更位，名字叫 C PORT CONNECTION。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机的集线器驱动在轮询这些变更位。",
+      "spoken": "主机的集线器驱动在轮询这些变更位。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "看见了，就复位这个端口，然后才开始枚举。",
+      "spoken": "看见了，就复位这个端口，然后才开始枚举。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "所以热插拔的协议实现，就是这条轮询链。",
+      "spoken": "所以热插拔的协议实现，就是这条轮询链。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "变更位的清除方式是写 1 清除。",
+      "spoken": "变更位的清除方式是写 1 清除。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "不是写 0。排错时别把方向记反。",
+      "spoken": "不是写 0。排错时别把方向记反。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "有的集线器每个口单独供电。",
+      "spoken": "有的集线器每个口单独供电。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机可以用端口特性把某一个下行口的电关掉。",
+      "spoken": "主机可以用端口特性把某一个下行口的电关掉。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "有的集线器是分组供电，几个口一起开、一起关。",
+      "spoken": "有的集线器是分组供电，几个口一起开、一起关。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "分组供电省成本，坏处是一个口出问题会连累邻居。",
+      "spoken": "分组供电省成本，坏处是一个口出问题会连累邻居。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "电流超限时，过流位会被置上，主机可以关口。",
+      "spoken": "电流超限时，过流位会被置上，主机可以关口。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "复位做完，端口进入使能。",
+      "spoken": "复位做完，端口进入使能。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "失败的话，主机会再复位几次，然后放弃。",
+      "spoken": "失败的话，主机会再复位几次，然后放弃。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "设备看起来像假死，有时就是卡在这一步。",
+      "spoken": "设备看起来像假死，有时就是卡在这一步。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "层数含根集线器，最多 7 层。",
+      "spoken": "层数含根集线器，最多 7 层。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "根算一层。设备和主机之间，最多再串 5 个非根集线器。",
+      "spoken": "根算一层。设备和主机之间，最多再串 5 个非根集线器。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "这是传播延迟的限制，不是厂商随便写的规格。",
+      "spoken": "这是传播延迟的限制，不是厂商随便写的规格。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "地址有 7 位。0 留给还没分配地址的设备。",
+      "spoken": "地址有 7 位。0 留给还没分配地址的设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "所以最多 127 个可寻址设备，集线器自己也算。",
+      "spoken": "所以最多 127 个可寻址设备，集线器自己也算。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "超限的表现常常是：多插的那台不枚举，也没有一句报错。",
+      "spoken": "超限的表现常常是：多插的那台不枚举，也没有一句报错。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "排查外设时，先数一层里的集线器，别只盯着设备。",
+      "spoken": "排查外设时，先数一层里的集线器，别只盯着设备。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "集线器是设备，类代码十六进制 09。",
+      "spoken": "集线器是设备，类代码十六进制 09。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "热插拔靠变更位，主机轮询到了才复位、才枚举。",
+      "spoken": "热插拔靠变更位，主机轮询到了才复位、才枚举。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "变更位写 1 才清除。",
+      "spoken": "变更位写 1 才清除。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "7 层和 127 个地址，两个上限一起算。",
+      "spoken": "7 层和 127 个地址，两个上限一起算。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "下一集讲事务转换器。",
+      "spoken": "下一集讲事务转换器。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "高速集线器下面挂全速或低速设备时，不能让慢设备占住整条高速总线。",
+      "spoken": "高速集线器下面挂全速或低速设备时，不能让慢设备占住整条高速总线。",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "主机用的办法叫分裂事务。",
+      "spoken": "主机用的办法叫分裂事务。",
+      "start": null,
+      "end": null
+    }
+  ]
+}

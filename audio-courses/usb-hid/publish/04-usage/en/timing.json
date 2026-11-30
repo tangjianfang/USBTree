@@ -1,0 +1,136 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Last episode grouped the bytes.",
+      "spoken": "Last episode grouped the bytes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This one says what those bytes mean.",
+      "spoken": "This one says what those bytes mean.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A usage is a page plus an id on that page.",
+      "spoken": "A usage is a page plus an id on that page.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A collection wraps usages into one function.",
+      "spoken": "A collection wraps usages into one function.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Several top-level collections need report ids.",
+      "spoken": "Several top-level collections need report ids.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A usage is not a lone small number.",
+      "spoken": "A usage is not a lone small number.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The lesson teaches it as 32 bits: page in the high half, id in the low half.",
+      "spoken": "The lesson teaches it as 32 bits: page in the high half, id in the low half.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The keyboard page and the LED page can reuse an id. The page makes them different.",
+      "spoken": "The keyboard page and the LED page can reuse an id. The page makes them different.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Do not name a control from the id alone.",
+      "spoken": "Do not name a control from the id alone.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "An application collection is the frame of one function.",
+      "spoken": "An application collection is the frame of one function.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A keyboard is one. A mouse is another.",
+      "spoken": "A keyboard is one. A mouse is another.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A physical collection means they share one piece of hardware.",
+      "spoken": "A physical collection means they share one piece of hardware.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A logical collection is only a group inside the descriptor.",
+      "spoken": "A logical collection is only a group inside the descriptor.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "One device may have several top-level application collections.",
+      "spoken": "One device may have several top-level application collections.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Report ids separate those reports. That is the same rule as last episode.",
+      "spoken": "Report ids separate those reports. That is the same rule as last episode.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Page first, then the id on that page.",
+      "spoken": "Page first, then the id on that page.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Application collections wrap functions. Physical collections wrap hardware.",
+      "spoken": "Application collections wrap functions. Physical collections wrap hardware.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Several top-level collections use report ids.",
+      "spoken": "Several top-level collections use report ids.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next episode walks the eight bytes of a boot keyboard.",
+      "spoken": "Next episode walks the eight bytes of a boot keyboard.",
+      "start": null,
+      "end": null
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "v": 1,
+  "status": "pending",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": null,
+  "sampleRateHz": null,
+  "duration": null,
+  "cues": [
+    {
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The class sits on the interface.",
+      "spoken": "The class sits on the interface.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "This episode is descriptor types and request numbers.",
+      "spoken": "This episode is descriptor types and request numbers.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The HID descriptor and the report descriptor are different.",
+      "spoken": "The HID descriptor and the report descriptor are different.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The report descriptor is fetched on its own.",
+      "spoken": "The report descriptor is fetched on its own.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Six class requests: separate the reads from the writes.",
+      "spoken": "Six class requests: separate the reads from the writes.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The class descriptor type is hex 21.",
+      "spoken": "The class descriptor type is hex 21.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It follows the interface and can be read with the configuration.",
+      "spoken": "It follows the interface and can be read with the configuration.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The report descriptor type is hex 22.",
+      "spoken": "The report descriptor type is hex 22.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "It is not read with the configuration.",
+      "spoken": "It is not read with the configuration.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The host sends GET_DESCRIPTOR again.",
+      "spoken": "The host sends GET_DESCRIPTOR again.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The physical descriptor type is hex 23.",
+      "spoken": "The physical descriptor type is hex 23.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A device with no physical descriptor can skip it.",
+      "spoken": "A device with no physical descriptor can skip it.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Get report is request hex 01.",
+      "spoken": "Get report is request hex 01.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Get idle is 02. Get protocol is 03.",
+      "spoken": "Get idle is 02. Get protocol is 03.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Set report is 09. Set idle is 0A. Set protocol is 0B.",
+      "spoken": "Set report is 09. Set idle is 0A. Set protocol is 0B.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A read uses bmRequestType hex A1.",
+      "spoken": "A read uses bmRequestType hex A1.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "A write uses hex 21.",
+      "spoken": "A write uses hex 21.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "The recipient is the interface, not the device.",
+      "spoken": "The recipient is the interface, not the device.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Report type 1 is input, 2 is output, 3 is feature.",
+      "spoken": "Report type 1 is input, 2 is output, 3 is feature.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Which byte of wValue holds the type, and which holds the id, disagrees across two pages.",
+      "spoken": "Which byte of wValue holds the type, and which holds the id, disagrees across two pages.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "That byte position is left out of the recording.",
+      "spoken": "That byte position is left out of the recording.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "21 is the class descriptor. 22 is the report descriptor.",
+      "spoken": "21 is the class descriptor. 22 is the report descriptor.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Reads use A1. Writes use 21.",
+      "spoken": "Reads use A1. Writes use 21.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Request numbers 01, 02, 03, and 09, 0A, 0B.",
+      "spoken": "Request numbers 01, 02, 03, and 09, 0A, 0B.",
+      "start": null,
+      "end": null
+    },
+    {
+      "subtitle": "Next is report items, and the rule for report IDs.",
+      "spoken": "Next is report items, and the rule for report IDs.",
+      "start": null,
+      "end": null
+    }
+  ]
+}
