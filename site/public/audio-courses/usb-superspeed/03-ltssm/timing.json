@@ -4,7 +4,7 @@
   "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
   "format": "riff-48khz-16bit-mono-pcm",
   "sampleRateHz": 48000,
-  "duration": 79.614,
+  "duration": 369.194,
   "cues": [
     {
       "start": 0.4,
@@ -14,153 +14,471 @@
     },
     {
       "start": 4.346,
-      "end": 7.803,
-      "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-      "spoken": "声音是晓辰 Dragon HD，不是真人。"
-    },
-    {
-      "start": 8.063,
-      "end": 11.061,
+      "end": 7.343,
       "subtitle": "数字以节目备注里的规范核对表为准。",
       "spoken": "数字以节目备注里的规范核对表为准。"
     },
     {
-      "start": 11.321,
-      "end": 13.906,
-      "subtitle": "包能确认之后，链路自己还有状态。",
-      "spoken": "包能确认之后，链路自己还有状态。"
+      "start": 7.603,
+      "end": 15.228,
+      "subtitle": "专辑叫 USB 3.x 与 LTSSM。这一集是第三集，也是最后一集。",
+      "spoken": "专辑叫 USB 3.x 与 LTSSM。这一集是第三集，也是最后一集。"
     },
     {
-      "start": 14.166,
-      "end": 17.882,
-      "subtitle": "这一集从握手讲到 U0，再讲三种睡眠。",
-      "spoken": "这一集从握手讲到 U0，再讲三种睡眠。"
+      "start": 15.488,
+      "end": 19.302,
+      "subtitle": "上一集的 LGOOD 和信用，只在 U0 里跑。",
+      "spoken": "上一集的 LGOOD 和信用，只在 U0 里跑。"
     },
     {
-      "start": 18.732,
-      "end": 21.68,
-      "subtitle": "先用低频脉冲，不靠高速时钟。",
-      "spoken": "先用低频脉冲，不靠高速时钟。"
+      "start": 19.562,
+      "end": 23.545,
+      "subtitle": "这一集讲链路怎么进 U0，以及进不去时落在哪。",
+      "spoken": "这一集讲链路怎么进 U0，以及进不去时落在哪。"
     },
     {
-      "start": 21.94,
-      "end": 24.631,
-      "subtitle": "U0 才是正常传数据的状态。",
-      "spoken": "U0 才是正常传数据的状态。"
+      "start": 24.395,
+      "end": 29.814,
+      "subtitle": "十二个链路状态分成四组：工作、训练、测试、出错或禁用。",
+      "spoken": "十二个链路状态分成四组：工作、训练、测试、出错或禁用。"
     },
     {
-      "start": 24.891,
-      "end": 28.0,
-      "subtitle": "U1、U2、U3 是越来越深的睡眠。",
-      "spoken": "U1、U2、U3 是越来越深的睡眠。"
+      "start": 30.074,
+      "end": 36.106,
+      "subtitle": "U0 才能传包。U1、U2、U3 是越来越深的省电。",
+      "spoken": "U0 才能传包。U1、U2、U3 是越来越深的省电。"
     },
     {
-      "start": 28.85,
-      "end": 32.426,
-      "subtitle": "Polling.LFPS 是一串低频脉冲。",
-      "spoken": "Polling.LFPS 是一串低频脉冲。"
+      "start": 36.366,
+      "end": 40.09,
+      "subtitle": "Polling.LFPS 超时是 360 毫秒。",
+      "spoken": "Polling.LFPS 超时是 360 毫秒。"
     },
     {
-      "start": 32.686,
-      "end": 34.744,
-      "subtitle": "双方还不必锁定高速时钟。",
-      "spoken": "双方还不必锁定高速时钟。"
+      "start": 40.35,
+      "end": 43.14,
+      "subtitle": "Polling.Idle 超时是 2 毫秒。",
+      "spoken": "Polling.Idle 超时是 2 毫秒。"
     },
     {
-      "start": 35.004,
-      "end": 37.857,
-      "subtitle": "脉冲宽度 tBurst，0.6 到 1.4 微秒。",
-      "spoken": "脉冲宽度 t Burst，0.6 到 1.4 微秒。"
+      "start": 43.4,
+      "end": 48.12,
+      "subtitle": "这些定时器允许比表上的值多 50%，不允许更短。",
+      "spoken": "这些定时器允许比表上的值多 50%，不允许更短。"
     },
     {
-      "start": 38.117,
-      "end": 40.731,
-      "subtitle": "重复周期 tRepeat，6 到 14 微秒。",
-      "spoken": "重复周期 t Repeat，6 到 14 微秒。"
+      "start": 48.38,
+      "end": 55.122,
+      "subtitle": "eSS.Inactive 要软件介入。eSS.Disabled 可以把超速关掉，",
+      "spoken": "e SS.Inactive 要软件介入。e SS.Disabled 可以把超速关掉"
     },
     {
-      "start": 40.991,
-      "end": 42.845,
-      "subtitle": "出处是表 6-30。",
-      "spoken": "出处是表 6 减 30。"
+      "start": 55.382,
+      "end": 57.236,
+      "subtitle": "只留 USB 2.0。",
+      "spoken": "只留 USB 2.0。"
     },
     {
-      "start": 43.105,
-      "end": 45.466,
-      "subtitle": "握手之后才训练，再进入 U0。",
-      "spoken": "握手之后才训练，再进入 U0。"
+      "start": 58.086,
+      "end": 63.151,
+      "subtitle": "第 7.5 节：链路训练和状态机有十二个链路状态。",
+      "spoken": "第 7.5 节：链路训练和状态机有十二个链路状态。"
     },
     {
-      "start": 46.316,
-      "end": 47.969,
-      "subtitle": "U0 是链路在工作。",
-      "spoken": "U0 是链路在工作。"
+      "start": 63.411,
+      "end": 67.066,
+      "subtitle": "工作的四个是 U0、U1、U2、U3。",
+      "spoken": "工作的四个是 U0、U1、U2、U3。"
     },
     {
-      "start": 48.229,
-      "end": 50.222,
-      "subtitle": "U1 睡得浅，唤醒快。",
-      "spoken": "U1 睡得浅，唤醒快。"
+      "start": 67.326,
+      "end": 72.066,
+      "subtitle": "U0 里链路已经使能。可以在传包，也可以是空闲。",
+      "spoken": "U0 里链路已经使能。可以在传包，也可以是空闲。"
     },
     {
-      "start": 50.482,
-      "end": 51.873,
-      "subtitle": "U2 睡得更深。",
-      "spoken": "U2 睡得更深。"
+      "start": 72.326,
+      "end": 76.438,
+      "subtitle": "U1 不传包，链路连接可以关掉，用来省电。",
+      "spoken": "U1 不传包，链路连接可以关掉，用来省电。"
     },
     {
-      "start": 52.133,
-      "end": 55.309,
-      "subtitle": "U3 是挂起，对应设备级的睡眠。",
-      "spoken": "U3 是挂起，对应设备级的睡眠。"
+      "start": 76.698,
+      "end": 79.416,
+      "subtitle": "U2 比 U1 更省，退出更慢。",
+      "spoken": "U2 比 U1 更省，退出更慢。"
     },
     {
-      "start": 55.569,
-      "end": 58.48,
-      "subtitle": "从这些状态回来，仍靠 LFPS。",
-      "spoken": "从这些状态回来，仍靠 LFPS。"
+      "start": 79.676,
+      "end": 82.383,
+      "subtitle": "U3 是链路挂起，省电最深。",
+      "spoken": "U3 是链路挂起，省电最深。"
     },
     {
-      "start": 58.74,
-      "end": 61.714,
-      "subtitle": "有两个旧名字，规范文本里对不上。",
-      "spoken": "有两个旧名字，规范文本里对不上。"
+      "start": 82.643,
+      "end": 87.608,
+      "subtitle": "训练的四个是 Rx.Detect、Polling、Recovery、",
+      "spoken": "训练的四个是 Rx.Detect、Polling、Recovery"
     },
     {
-      "start": 61.974,
-      "end": 64.167,
-      "subtitle": "那两个超时，口播不念。",
-      "spoken": "那两个超时，口播不念。"
+      "start": 87.868,
+      "end": 88.541,
+      "subtitle": "Hot Reset。",
+      "spoken": "Hot Reset。"
     },
     {
-      "start": 65.017,
-      "end": 67.151,
-      "subtitle": "先 LFPS，再 U0。",
-      "spoken": "先 LFPS，再 U0。"
+      "start": 88.801,
+      "end": 91.774,
+      "subtitle": "测试的两个是 Loopback 和 Compliance。",
+      "spoken": "测试的两个是 Loopback 和 Compliance。"
     },
     {
-      "start": 67.411,
-      "end": 71.51,
-      "subtitle": "脉冲 0.6 到 1.4 微秒，周期 6 到 14 微秒。",
-      "spoken": "脉冲 0.6 到 1.4 微秒，周期 6 到 14 微秒。"
+      "start": 92.034,
+      "end": 97.564,
+      "subtitle": "剩下两个：eSS.Inactive 是错误，要软件介入。",
+      "spoken": "剩下两个：e SS.Inactive 是错误，要软件介入。"
     },
     {
-      "start": 71.77,
-      "end": 73.032,
-      "subtitle": "U3 才是挂起。",
-      "spoken": "U3 才是挂起。"
+      "start": 97.824,
+      "end": 105.54,
+      "subtitle": "eSS.Disabled 关掉超速连接，链路可以改在 USB 2.0 上工作。",
+      "spoken": "e SS.Disabled 关掉超速连接，链路可以改在 USB 2.0 上工作。"
     },
     {
-      "start": 73.882,
-      "end": 75.321,
-      "subtitle": "超速这一张到这里。",
-      "spoken": "超速这一张到这里。"
+      "start": 105.8,
+      "end": 111.673,
+      "subtitle": "3.0 版叫 SS.Inactive，3.2 版改名 eSS.Inactive。",
+      "spoken": "3.0 版叫 SS.Inactive，3.2 版改名 e SS.Inactive。"
     },
     {
-      "start": 75.581,
-      "end": 78.814,
-      "subtitle": "USB4 的隧道不在这三集里。",
-      "spoken": "USB4 的隧道不在这三集里。"
+      "start": 111.933,
+      "end": 113.851,
+      "subtitle": "指的是同一个错误状态。",
+      "spoken": "指的是同一个错误状态。"
+    },
+    {
+      "start": 114.701,
+      "end": 120.751,
+      "subtitle": "上电后的起点是 Rx.Detect。口在这里判断超速的对端在不在。",
+      "spoken": "上电后的起点是 Rx.Detect。口在这里判断超速的对端在不在。"
+    },
+    {
+      "start": 121.011,
+      "end": 128.475,
+      "subtitle": "表 7-12：下行口的安静超时最短 12 毫秒，最长 120 毫秒，然后去主动检测。",
+      "spoken": "表 7 减 12：下行口的安静超时最短 12 毫秒，最长 120 毫秒，然后去主动检测。"
+    },
+    {
+      "start": 128.735,
+      "end": 131.795,
+      "subtitle": "上行口这个安静超时就是 12 毫秒。",
+      "spoken": "上行口这个安静超时就是 12 毫秒。"
+    },
+    {
+      "start": 132.055,
+      "end": 137.434,
+      "subtitle": "找到对端之后进 Polling。两边训练发送和接收，对齐，准备传包。",
+      "spoken": "找到对端之后进 Polling。两边训练发送和接收，对齐，准备传包。"
+    },
+    {
+      "start": 137.694,
+      "end": 140.885,
+      "subtitle": "Polling.LFPS 超时 360 毫秒。",
+      "spoken": "Polling.LFPS 超时 360 毫秒。"
+    },
+    {
+      "start": 141.145,
+      "end": 144.904,
+      "subtitle": "超时后可以去 Compliance、回到 Rx.Detect、",
+      "spoken": "超时后可以去 Compliance、回到 Rx.Detect"
+    },
+    {
+      "start": 145.164,
+      "end": 149.657,
+      "subtitle": "进 eSS.Disabled，或进 eSS.Inactive。",
+      "spoken": "进 e SS.Disabled，或进 e SS.Inactive。"
+    },
+    {
+      "start": 149.917,
+      "end": 151.874,
+      "subtitle": "超速增强还有更短的一档：",
+      "spoken": "超速增强还有更短的一档："
+    },
+    {
+      "start": 152.134,
+      "end": 158.151,
+      "subtitle": "Polling.LFPS 到 Polling.RxEQ 的超时是 60 微秒。",
+      "spoken": "Polling.LFPS 到 Polling.Rx EQ 的超时是 60 微秒。"
+    },
+    {
+      "start": 158.411,
+      "end": 160.664,
+      "subtitle": "Polling.Active 和 Polling.Configuration，",
+      "spoken": "Polling.Active 和 Polling.Configuration"
+    },
+    {
+      "start": 160.924,
+      "end": 163.996,
+      "subtitle": "单通道 12 毫秒，双通道 24 毫秒。",
+      "spoken": "单通道 12 毫秒，双通道 24 毫秒。"
+    },
+    {
+      "start": 164.256,
+      "end": 166.918,
+      "subtitle": "Polling.Idle 是 2 毫秒。",
+      "spoken": "Polling.Idle 是 2 毫秒。"
+    },
+    {
+      "start": 167.178,
+      "end": 175.001,
+      "subtitle": "训练成功才进 U0。失败不会“停在半训练”。表里写的下一状态就是上面那几个。",
+      "spoken": "训练成功才进 U0。失败不会“停在半训练”。表里写的下一状态就是上面那几个。"
+    },
+    {
+      "start": 175.261,
+      "end": 181.652,
+      "subtitle": "分析仪上若 LFPS 持续到三百多毫秒还没有训练序列，就是这条 360 毫秒，",
+      "spoken": "分析仪上若 LFPS 持续到三百多毫秒还没有训练序列，就是这条 360 毫秒"
+    },
+    {
+      "start": 181.912,
+      "end": 183.79,
+      "subtitle": "不是 USB 2.0 的复位。",
+      "spoken": "不是 USB 2.0 的复位。"
+    },
+    {
+      "start": 184.64,
+      "end": 188.707,
+      "subtitle": "进了 U0，链路命令和头包才按上一集的规则跑。",
+      "spoken": "进了 U0，链路命令和头包才按上一集的规则跑。"
+    },
+    {
+      "start": 188.967,
+      "end": 194.868,
+      "subtitle": "表 7-12：tU0LTimeout 是 10 微秒，超时后仍回到 U0。",
+      "spoken": "表 7 减 12：t U0L Timeout 是 10 微秒，超时后仍回到 U0。"
+    },
+    {
+      "start": 195.128,
+      "end": 198.585,
+      "subtitle": "它和上一集的 PENDING_HP_TIMER 同是 10 微秒，",
+      "spoken": "它和上一集的 PENDING HP TIMER 同是 10 微秒"
+    },
+    {
+      "start": 198.845,
+      "end": 201.718,
+      "subtitle": "但是链路层这张表上的另一项。",
+      "spoken": "但是链路层这张表上的另一项。"
+    },
+    {
+      "start": 201.978,
+      "end": 206.015,
+      "subtitle": "tU0RecoveryTimeout 是 1 毫秒。U0 里出了问题，",
+      "spoken": "t U0Recovery Timeout 是 1 毫秒。U0 里出了问题"
+    },
+    {
+      "start": 206.275,
+      "end": 207.957,
+      "subtitle": "去 Recovery 重训练。",
+      "spoken": "去 Recovery 重训练。"
+    },
+    {
+      "start": 208.217,
+      "end": 213.42,
+      "subtitle": "Recovery 也在从 U1、U2 退出时使用，或者对端要改工作模式。",
+      "spoken": "Recovery 也在从 U1、U2 退出时使用，或者对端要改工作模式。"
+    },
+    {
+      "start": 213.68,
+      "end": 216.185,
+      "subtitle": "Recovery.Active 超时 12 毫秒，",
+      "spoken": "Recovery.Active 超时 12 毫秒"
+    },
+    {
+      "start": 216.445,
+      "end": 219.373,
+      "subtitle": "Recovery.Configuration 是 6 毫秒。",
+      "spoken": "Recovery.Configuration 是 6 毫秒。"
+    },
+    {
+      "start": 219.633,
+      "end": 222.478,
+      "subtitle": "Recovery.Idle 是 2 毫秒。",
+      "spoken": "Recovery.Idle 是 2 毫秒。"
+    },
+    {
+      "start": 222.738,
+      "end": 227.354,
+      "subtitle": "去向是 eSS.Inactive 或 Rx.Detect。",
+      "spoken": "去向是 e SS.Inactive 或 Rx.Detect。"
+    },
+    {
+      "start": 227.614,
+      "end": 232.837,
+      "subtitle": "Hot Reset 让下行口复位它的上行口。活动超时 12 毫秒，",
+      "spoken": "Hot Reset 让下行口复位它的上行口。活动超时 12 毫秒"
+    },
+    {
+      "start": 233.097,
+      "end": 235.173,
+      "subtitle": "退出超时 2 毫秒。",
+      "spoken": "退出超时 2 毫秒。"
+    },
+    {
+      "start": 235.433,
+      "end": 241.185,
+      "subtitle": "这些毫秒都在表 7-12。口播没有从表外再加一只。",
+      "spoken": "这些毫秒都在表 7 减 12。口播没有从表外再加一只。"
+    },
+    {
+      "start": 242.035,
+      "end": 248.852,
+      "subtitle": "第 7.5 节：除了 U2 不活动定时器，链路层定时器的精度是 0 到正 50%。",
+      "spoken": "第 7.5 节：除了 U2 不活动定时器，链路层定时器的精度是 0 到正 50%。"
+    },
+    {
+      "start": 249.112,
+      "end": 253.291,
+      "subtitle": "可以比表上的值更长，最多长一半。不可以更短。",
+      "spoken": "可以比表上的值更长，最多长一半。不可以更短。"
+    },
+    {
+      "start": 253.551,
+      "end": 260.562,
+      "subtitle": "所以 360 毫秒的实现可以到 540 毫秒。看到 370 毫秒不要判设备违规。",
+      "spoken": "所以 360 毫秒的实现可以到 540 毫秒。看到 370 毫秒不要判设备违规。"
+    },
+    {
+      "start": 260.822,
+      "end": 266.952,
+      "subtitle": "U2 不活动定时器的精度另见第 10.4.1 节，不套这句 50%。",
+      "spoken": "U2 不活动定时器的精度另见第 10.4.1 节，不套这句 50%。"
+    },
+    {
+      "start": 267.212,
+      "end": 274.028,
+      "subtitle": "从 U1 唤醒若等不到 LFPS 响应，2 毫秒后进 eSS.Inactive。",
+      "spoken": "从 U1 唤醒若等不到 LFPS 响应，2 毫秒后进 e SS.Inactive。"
+    },
+    {
+      "start": 274.288,
+      "end": 275.89,
+      "subtitle": "U2 也是 2 毫秒。",
+      "spoken": "U2 也是 2 毫秒。"
+    },
+    {
+      "start": 276.15,
+      "end": 280.777,
+      "subtitle": "U1 里的 ping 超时是 300 毫秒，去向是 Rx.Detect。",
+      "spoken": "U1 里的 ping 超时是 300 毫秒，去向是 Rx.Detect。"
+    },
+    {
+      "start": 281.037,
+      "end": 285.825,
+      "subtitle": "U3 等 LFPS 响应的超时是 10 毫秒，去向仍是 U3。",
+      "spoken": "U3 等 LFPS 响应的超时是 10 毫秒，去向仍是 U3。"
+    },
+    {
+      "start": 286.085,
+      "end": 291.557,
+      "subtitle": "唤醒重试延迟、U2 和 U3 的接收检测延迟，都是 100 毫秒。",
+      "spoken": "唤醒重试延迟、U2 和 U3 的接收检测延迟，都是 100 毫秒。"
+    },
+    {
+      "start": 291.817,
+      "end": 298.135,
+      "subtitle": "eSS.Inactive.Quiet 到断开检测是 12 毫秒。",
+      "spoken": "e SS.Inactive.Quiet 到断开检测是 12 毫秒。"
+    },
+    {
+      "start": 298.395,
+      "end": 302.056,
+      "subtitle": "软件要介入，不是设备自己再 Chirp 一次就能离开。",
+      "spoken": "软件要介入，不是设备自己再 Chirp 一次就能离开。"
+    },
+    {
+      "start": 302.316,
+      "end": 307.368,
+      "subtitle": "下行口可以从任何状态被上层指进 eSS.Disabled。",
+      "spoken": "下行口可以从任何状态被上层指进 e SS.Disabled。"
+    },
+    {
+      "start": 307.628,
+      "end": 311.785,
+      "subtitle": "自供电的上行口在 VBUS 无效时也进这个状态。",
+      "spoken": "自供电的上行口在 V BUS 无效时也进这个状态。"
+    },
+    {
+      "start": 312.045,
+      "end": 318.534,
+      "subtitle": "这时 D+、D− 上的 USB 2.0 还可以单独工作。第一集说的并行总线，",
+      "spoken": "这时 D 正、D 负 上的 USB 2.0 还可以单独工作。第一集说的并行总线"
+    },
+    {
+      "start": 318.794,
+      "end": 320.051,
+      "subtitle": "在这里看见结果。",
+      "spoken": "在这里看见结果。"
+    },
+    {
+      "start": 320.901,
+      "end": 327.579,
+      "subtitle": "U0 传包。U1、U2、U3 逐级省电。训练是检测、Polling、",
+      "spoken": "U0 传包。U1、U2、U3 逐级省电。训练是检测、Polling"
+    },
+    {
+      "start": 327.839,
+      "end": 329.945,
+      "subtitle": "Recovery 和热复位。",
+      "spoken": "Recovery 和热复位。"
+    },
+    {
+      "start": 330.205,
+      "end": 334.976,
+      "subtitle": "Polling.LFPS 360 毫秒，Polling.Idle 2 毫秒。",
+      "spoken": "Polling.LFPS 360 毫秒，Polling.Idle 2 毫秒。"
+    },
+    {
+      "start": 335.236,
+      "end": 338.642,
+      "subtitle": "单通道训练 12 毫秒，双通道 24 毫秒。",
+      "spoken": "单通道训练 12 毫秒，双通道 24 毫秒。"
+    },
+    {
+      "start": 338.902,
+      "end": 343.616,
+      "subtitle": "U0 到 Recovery 的超时是 1 毫秒。链路命令那只是 10 微秒。",
+      "spoken": "U0 到 Recovery 的超时是 1 毫秒。链路命令那只是 10 微秒。"
+    },
+    {
+      "start": 343.876,
+      "end": 348.69,
+      "subtitle": "定时器可以长 50%，不能短。U2 不活动定时器除外。",
+      "spoken": "定时器可以长 50%，不能短。U2 不活动定时器除外。"
+    },
+    {
+      "start": 348.95,
+      "end": 353.465,
+      "subtitle": "错误状态等软件。禁用状态可以只留 USB 2.0。",
+      "spoken": "错误状态等软件。禁用状态可以只留 USB 2.0。"
+    },
+    {
+      "start": 354.315,
+      "end": 356.323,
+      "subtitle": "超速这三集到这里结束。",
+      "spoken": "超速这三集到这里结束。"
+    },
+    {
+      "start": 356.583,
+      "end": 363.242,
+      "subtitle": "下一张专辑是 Type-C 和供电。CC 脚上的 Rp、Rd 决定谁是源、谁是宿。",
+      "spoken": "下一张专辑是 Type-C 和供电。CC 脚上的 Rp、Rd 决定谁是源、谁是宿。"
+    },
+    {
+      "start": 363.502,
+      "end": 368.394,
+      "subtitle": "超速链路训练之前，连接器先要把方向和电流档定下来。",
+      "spoken": "超速链路训练之前，连接器先要把方向和电流档定下来。"
     }
   ]
 }
