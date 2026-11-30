@@ -464,3 +464,61 @@ entities:
     type: tool
     name: syzkaller USB 外部模糊测试
     docs: 78-AI时代的USB/04-AI辅助驱动固件开发与模糊测试.md
+
+  # ── 具身机器人通信（72）──
+  - id: ethercat
+    type: protocol
+    name: EtherCAT
+    docs: 72-枝干-具身机器人协议/01-EtherCAT.md
+  - id: ethercat-dc
+    type: mechanism
+    name: EtherCAT Distributed Clocks
+    docs: 72-枝干-具身机器人协议/01-EtherCAT.md
+  - id: can-cc
+    type: protocol
+    name: CAN CC
+    docs: 72-枝干-具身机器人协议/02-CAN与CANopen与CiA402.md
+  - id: can-fd
+    type: protocol
+    name: CAN FD
+    docs: 72-枝干-具身机器人协议/02-CAN与CANopen与CiA402.md
+  - id: canopen
+    type: protocol
+    name: CANopen
+    docs: 72-枝干-具身机器人协议/02-CAN与CANopen与CiA402.md
+  - id: cia402
+    type: profile
+    name: CiA 402
+    docs: 72-枝干-具身机器人协议/02-CAN与CANopen与CiA402.md
+  - id: dds
+    type: protocol
+    name: DDS
+    docs: 72-枝干-具身机器人协议/03-ROS2与DDS.md
+  - id: rtps
+    type: protocol
+    name: DDSI-RTPS
+    docs: 72-枝干-具身机器人协议/03-ROS2与DDS.md
+  - id: ros2
+    type: protocol
+    name: ROS 2
+    docs: 72-枝干-具身机器人协议/03-ROS2与DDS.md
+  - id: tsn
+    type: standard
+    name: TSN
+    docs: 72-枝干-具身机器人协议/04-TSN时间敏感网络.md
+  - id: rs485
+    type: standard
+    name: RS-485
+    docs: 72-枝干-具身机器人协议/05-RS485与Modbus-RTU.md
+  - id: modbus-rtu
+    type: protocol
+    name: Modbus RTU
+    docs: 72-枝干-具身机器人协议/05-RS485与Modbus-RTU.md
+  - id: mipi-csi2
+    type: external-protocol
+    name: MIPI CSI-2
+    docs: 72-枝干-具身机器人协议/00-索引.md
+  - id: gmsl
+    type: external-protocol
+    name: GMSL
+    docs: 72-枝干-具身机器人协议/00-索引.md

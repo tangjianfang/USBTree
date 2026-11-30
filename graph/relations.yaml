@@ -625,3 +625,65 @@ relations:
     to: descriptors
     evidence: 78-AI时代的USB/03-AI辅助抓包分析与MCP工具.md
     note: 只读 MCP 工具把 sysfs 描述符字段交给模型；设备字符串属不可信输入
+
+  # ── 具身机器人通信 ──
+  - id: rel-103
+    from: ethercat-dc
+    type: part-of
+    to: ethercat
+    evidence: 72-枝干-具身机器人协议/01-EtherCAT.md
+    note: Distributed Clocks synchronize ESC clocks; ETG.2200 §3.6 says much better than 1 us
+  - id: rel-104
+    from: cia402
+    type: runs-on
+    to: canopen
+    evidence: 72-枝干-具身机器人协议/02-CAN与CANopen与CiA402.md
+    note: Controlword 0x6040 and cyclic modes are PDOs after NMT Operational
+  - id: rel-105
+    from: cia402
+    type: runs-on
+    to: ethercat
+    evidence: 72-枝干-具身机器人协议/01-EtherCAT.md
+    note: CoE maps the same drive objects into EtherCAT process data
+  - id: rel-106
+    from: canopen
+    type: runs-on
+    to: can-cc
+    evidence: 72-枝干-具身机器人协议/02-CAN与CANopen与CiA402.md
+    note: CiA 301 NMT, SDO, and PDO use classic CAN frames
+  - id: rel-107
+    from: can-fd
+    type: extends
+    to: can-cc
+    evidence: 72-枝干-具身机器人协议/02-CAN与CANopen与CiA402.md
+    note: ISO 11898-1:2024 puts classic and FD frames in one data-link standard
+  - id: rel-108
+    from: dds
+    type: runs-on
+    to: rtps
+    evidence: 72-枝干-具身机器人协议/03-ROS2与DDS.md
+    note: DDSI-RTPS 2.5 is the DDS interoperability wire protocol
+  - id: rel-109
+    from: ros2
+    type: uses
+    to: dds
+    evidence: 72-枝干-具身机器人协议/03-ROS2与DDS.md
+    note: Default ROS 2 middleware is DDS; QoS presets live in rmw
+  - id: rel-110
+    from: modbus-rtu
+    type: runs-on
+    to: rs485
+    evidence: 72-枝干-具身机器人协议/05-RS485与Modbus-RTU.md
+    note: RTU frames on a TIA/EIA-485 multipoint bus; ADU at most 256 bytes
+  - id: rel-111
+    from: tsn
+    type: similar-to
+    to: ethercat
+    evidence: 72-枝干-具身机器人协议/04-TSN时间敏感网络.md
+    note: Both target determinism; TSN schedules Ethernet queues, EtherCAT edits frames on the fly
+  - id: rel-112
+    from: ethercat
+    type: similar-to
+    to: usb2
+    evidence: 72-枝干-具身机器人协议/00-索引.md
+    note: Joint servos use EtherCAT or CAN; USB stays on cameras and debug

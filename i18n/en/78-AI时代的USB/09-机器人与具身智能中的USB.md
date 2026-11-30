@@ -91,3 +91,4 @@ candump can0
 
 - [Hubs and connection management](../10-树干-USB核心/09-集线器与连接管理.md) · [Error handling and reliability](../10-树干-USB核心/11-错误处理与可靠性.md)
 - [Feeding models with UVC and UAC](07-UVC与UAC喂给模型-带宽与延迟计算.md) · [Lessons and pitfalls](12-经验与坑.md)
+- [Embodied-robot communication protocols](../72-枝干-具身机器人协议/00-索引.md): the articles for EtherCAT, CAN/CANopen, ROS 2, TSN, and Modbus live there. This page keeps only the USB boundary.
