@@ -1,154 +1,154 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 72.306,
   "cues": [
     {
+      "start": 0.4,
+      "end": 4.086,
       "subtitle": "本集语音由人工智能合成，不是真人主播。",
-      "spoken": "本集语音由人工智能合成，不是真人主播。",
-      "start": null,
-      "end": null
+      "spoken": "本集语音由人工智能合成，不是真人主播。"
     },
     {
+      "start": 4.346,
+      "end": 7.803,
       "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-      "spoken": "声音是晓辰 Dragon HD，不是真人。",
-      "start": null,
-      "end": null
+      "spoken": "声音是晓辰 Dragon HD，不是真人。"
     },
     {
+      "start": 8.063,
+      "end": 11.061,
       "subtitle": "数字以节目备注里的规范核对表为准。",
-      "spoken": "数字以节目备注里的规范核对表为准。",
-      "start": null,
-      "end": null
+      "spoken": "数字以节目备注里的规范核对表为准。"
     },
     {
+      "start": 11.321,
+      "end": 15.185,
       "subtitle": "专辑叫 Type-C 与 USB PD，一共五集。",
-      "spoken": "专辑叫 Type-C 与 USB PD，一共五集。",
-      "start": null,
-      "end": null
+      "spoken": "专辑叫 Type-C 与 USB PD，一共五集。"
     },
     {
+      "start": 15.445,
+      "end": 18.095,
       "subtitle": "这一集只讲 CC：方向，和去抖。",
-      "spoken": "这一集只讲 CC：方向，和去抖。",
-      "start": null,
-      "end": null
+      "spoken": "这一集只讲 CC：方向，和去抖。"
     },
     {
+      "start": 18.945,
+      "end": 21.922,
       "subtitle": "插头能正反插，是因为 CC 有两只脚。",
-      "spoken": "插头能正反插，是因为 CC 有两只脚。",
-      "start": null,
-      "end": null
+      "spoken": "插头能正反插，是因为 CC 有两只脚。"
     },
     {
+      "start": 22.182,
+      "end": 24.462,
       "subtitle": "源端放 Rp，受端放 Rd。",
-      "spoken": "源端放 Rp，受端放 Rd。",
-      "start": null,
-      "end": null
+      "spoken": "源端放 Rp，受端放 Rd。"
     },
     {
+      "start": 24.722,
+      "end": 26.575,
       "subtitle": "接上以后要等一段去抖。",
-      "spoken": "接上以后要等一段去抖。",
-      "start": null,
-      "end": null
+      "spoken": "接上以后要等一段去抖。"
     },
     {
+      "start": 27.425,
+      "end": 29.007,
       "subtitle": "Type-C 有两只 CC。",
-      "spoken": "Type-C 有两只 CC。",
-      "start": null,
-      "end": null
+      "spoken": "Type-C 有两只 CC。"
     },
     {
+      "start": 29.267,
+      "end": 31.276,
       "subtitle": "线缆里只连其中一路。",
-      "spoken": "线缆里只连其中一路。",
-      "start": null,
-      "end": null
+      "spoken": "线缆里只连其中一路。"
     },
     {
+      "start": 31.536,
+      "end": 34.139,
       "subtitle": "连上的那一路，告诉主机方向。",
-      "spoken": "连上的那一路，告诉主机方向。",
-      "start": null,
-      "end": null
+      "spoken": "连上的那一路，告诉主机方向。"
     },
     {
+      "start": 34.399,
+      "end": 36.783,
       "subtitle": "供电端用 Rp 宣传电流档。",
-      "spoken": "供电端用 Rp 宣传电流档。",
-      "start": null,
-      "end": null
+      "spoken": "供电端用 Rp 宣传电流档。"
     },
     {
+      "start": 37.043,
+      "end": 39.354,
       "subtitle": "用电端用 Rd 表示自己要电。",
-      "spoken": "用电端用 Rd 表示自己要电。",
-      "start": null,
-      "end": null
+      "spoken": "用电端用 Rd 表示自己要电。"
     },
     {
+      "start": 39.614,
+      "end": 42.725,
       "subtitle": "档位的名字是默认、1.5 安、3 安。",
-      "spoken": "档位的名字是默认、1.5 安、3 安。",
-      "start": null,
-      "end": null
+      "spoken": "档位的名字是默认、1.5 安、3 安。"
     },
     {
+      "start": 42.985,
+      "end": 47.331,
       "subtitle": "电阻的具体欧姆值，课文有，这一集不背表。",
-      "spoken": "电阻的具体欧姆值，课文有，这一集不背表。",
-      "start": null,
-      "end": null
+      "spoken": "电阻的具体欧姆值，课文有，这一集不背表。"
     },
     {
+      "start": 48.181,
+      "end": 49.801,
       "subtitle": "刚接上的电压会抖。",
-      "spoken": "刚接上的电压会抖。",
-      "start": null,
-      "end": null
+      "spoken": "刚接上的电压会抖。"
     },
     {
+      "start": 50.061,
+      "end": 51.64,
       "subtitle": "要等 tCCDebounce。",
-      "spoken": "要等 t CC Debounce。",
-      "start": null,
-      "end": null
+      "spoken": "要等 t CC Debounce。"
     },
     {
+      "start": 51.9,
+      "end": 54.155,
       "subtitle": "表上是 100 到 200 毫秒。",
-      "spoken": "表上是 100 到 200 毫秒。",
-      "start": null,
-      "end": null
+      "spoken": "表上是 100 到 200 毫秒。"
     },
     {
+      "start": 54.415,
+      "end": 57.263,
       "subtitle": "出处是 Type-C 表 4-34。",
-      "spoken": "出处是 Type-C 表 4 减 34。",
-      "start": null,
-      "end": null
+      "spoken": "出处是 Type-C 表 4 减 34。"
     },
     {
+      "start": 57.523,
+      "end": 59.723,
       "subtitle": "没等到这一窗，不要宣布已经接好。",
-      "spoken": "没等到这一窗，不要宣布已经接好。",
-      "start": null,
-      "end": null
+      "spoken": "没等到这一窗，不要宣布已经接好。"
     },
     {
+      "start": 60.573,
+      "end": 62.367,
       "subtitle": "方向看哪一只 CC 连上。",
-      "spoken": "方向看哪一只 CC 连上。",
-      "start": null,
-      "end": null
+      "spoken": "方向看哪一只 CC 连上。"
     },
     {
+      "start": 62.627,
+      "end": 64.948,
       "subtitle": "Rp 在源，Rd 在受。",
-      "spoken": "Rp 在源，Rd 在受。",
-      "start": null,
-      "end": null
+      "spoken": "Rp 在源，Rd 在受。"
     },
     {
+      "start": 65.208,
+      "end": 67.163,
       "subtitle": "去抖 100 到 200 毫秒。",
-      "spoken": "去抖 100 到 200 毫秒。",
-      "start": null,
-      "end": null
+      "spoken": "去抖 100 到 200 毫秒。"
     },
     {
+      "start": 68.013,
+      "end": 71.506,
       "subtitle": "下一集讲交替模式，和线缆里的电子标记。",
-      "spoken": "下一集讲交替模式，和线缆里的电子标记。",
-      "start": null,
-      "end": null
+      "spoken": "下一集讲交替模式，和线缆里的电子标记。"
     }
   ]
 }

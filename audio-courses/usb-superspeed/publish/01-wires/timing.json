@@ -1,160 +1,160 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 87.431,
   "cues": [
     {
+      "start": 0.4,
+      "end": 4.086,
       "subtitle": "本集语音由人工智能合成，不是真人主播。",
-      "spoken": "本集语音由人工智能合成，不是真人主播。",
-      "start": null,
-      "end": null
+      "spoken": "本集语音由人工智能合成，不是真人主播。"
     },
     {
+      "start": 4.346,
+      "end": 7.803,
       "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-      "spoken": "声音是晓辰 Dragon HD，不是真人。",
-      "start": null,
-      "end": null
+      "spoken": "声音是晓辰 Dragon HD，不是真人。"
     },
     {
+      "start": 8.063,
+      "end": 11.061,
       "subtitle": "数字以节目备注里的规范核对表为准。",
-      "spoken": "数字以节目备注里的规范核对表为准。",
-      "start": null,
-      "end": null
+      "spoken": "数字以节目备注里的规范核对表为准。"
     },
     {
+      "start": 11.321,
+      "end": 17.2,
       "subtitle": "专辑叫 USB 3.x 与 LTSSM，一共三集。",
-      "spoken": "专辑叫 USB 3.x 与 LTSSM，一共三集。",
-      "start": null,
-      "end": null
+      "spoken": "专辑叫 USB 3.x 与 LTSSM，一共三集。"
     },
     {
+      "start": 17.46,
+      "end": 20.488,
       "subtitle": "这一集只讲多出来的线，和两种编码。",
-      "spoken": "这一集只讲多出来的线，和两种编码。",
-      "start": null,
-      "end": null
+      "spoken": "这一集只讲多出来的线，和两种编码。"
     },
     {
+      "start": 21.338,
+      "end": 25.162,
       "subtitle": "超速是另两对线，不是把 D 正 D 负加速。",
-      "spoken": "超速是另两对线，不是把 D 正 D 负加速。",
-      "start": null,
-      "end": null
+      "spoken": "超速是另两对线，不是把 D 正 D 负加速。"
     },
     {
+      "start": 25.422,
+      "end": 27.915,
       "subtitle": "5 吉比特用 8b/10b。",
-      "spoken": "5 吉比特用 8b、10b。",
-      "start": null,
-      "end": null
+      "spoken": "5 吉比特用 8b、10b。"
     },
     {
+      "start": 28.175,
+      "end": 31.417,
       "subtitle": "10 吉比特用 128b/132b。",
-      "spoken": "10 吉比特用 128b、132b。",
-      "start": null,
-      "end": null
+      "spoken": "10 吉比特用 128b、132b。"
     },
     {
+      "start": 32.267,
+      "end": 34.974,
       "subtitle": "USB 2.0 的 D 正和 D 负还在。",
-      "spoken": "USB 2.0 的 D 正和 D 负还在。",
-      "start": null,
-      "end": null
+      "spoken": "USB 2.0 的 D 正和 D 负还在。"
     },
     {
+      "start": 35.234,
+      "end": 38.919,
       "subtitle": "超速另加 SSTX 和 SSRX。",
-      "spoken": "超速另加 SSTX 和 SSRX。",
-      "start": null,
-      "end": null
+      "spoken": "超速另加 SSTX 和 SSRX。"
     },
     {
+      "start": 39.179,
+      "end": 40.86,
       "subtitle": "它们是单向的，一发一收。",
-      "spoken": "它们是单向的，一发一收。",
-      "start": null,
-      "end": null
+      "spoken": "它们是单向的，一发一收。"
     },
     {
+      "start": 41.12,
+      "end": 43.647,
       "subtitle": "所以链路是全双工。",
-      "spoken": "所以链路是全双工。",
-      "start": null,
-      "end": null
+      "spoken": "所以链路是全双工。"
     },
     {
+      "start": 43.907,
+      "end": 47.312,
       "subtitle": "拔掉超速对，设备还可以掉回 2.0。",
-      "spoken": "拔掉超速对，设备还可以掉回 2.0。",
-      "start": null,
-      "end": null
+      "spoken": "拔掉超速对，设备还可以掉回 2.0。"
     },
     {
+      "start": 48.162,
+      "end": 50.351,
       "subtitle": "第一代线路速率 5 吉比特每秒。",
-      "spoken": "第一代线路速率 5 吉比特每秒。",
-      "start": null,
-      "end": null
+      "spoken": "第一代线路速率 5 吉比特每秒。"
     },
     {
+      "start": 50.611,
+      "end": 52.052,
       "subtitle": "编码是 8b/10b。",
-      "spoken": "编码是 8b、10b。",
-      "start": null,
-      "end": null
+      "spoken": "编码是 8b、10b。"
     },
     {
+      "start": 52.312,
+      "end": 55.208,
       "subtitle": "课文写有效大约 4 吉比特每秒。",
-      "spoken": "课文写有效大约 4 吉比特每秒。",
-      "start": null,
-      "end": null
+      "spoken": "课文写有效大约 4 吉比特每秒。"
     },
     {
+      "start": 55.468,
+      "end": 58.032,
       "subtitle": "第二代线路速率 10 吉比特每秒。",
-      "spoken": "第二代线路速率 10 吉比特每秒。",
-      "start": null,
-      "end": null
+      "spoken": "第二代线路速率 10 吉比特每秒。"
     },
     {
+      "start": 58.292,
+      "end": 60.695,
       "subtitle": "编码换成 128b/132b。",
-      "spoken": "编码换成 128b、132b。",
-      "start": null,
-      "end": null
+      "spoken": "编码换成 128b、132b。"
     },
     {
+      "start": 60.955,
+      "end": 64.449,
       "subtitle": "双路 10 吉比特，是 20。只在 Type-C 上。",
-      "spoken": "双路 10 吉比特，是 20。只在 Type-C 上。",
-      "start": null,
-      "end": null
+      "spoken": "双路 10 吉比特，是 20。只在 Type-C 上。"
     },
     {
+      "start": 64.709,
+      "end": 67.696,
       "subtitle": "包装上的 3.2，可能是这三档里的一档。",
-      "spoken": "包装上的 3.2，可能是这三档里的一档。",
-      "start": null,
-      "end": null
+      "spoken": "包装上的 3.2，可能是这三档里的一档。"
     },
     {
+      "start": 67.956,
+      "end": 71.216,
       "subtitle": "还是那句：看速率，别只看版本号。",
-      "spoken": "还是那句：看速率，别只看版本号。",
-      "start": null,
-      "end": null
+      "spoken": "还是那句：看速率，别只看版本号。"
     },
     {
+      "start": 72.066,
+      "end": 74.61,
       "subtitle": "旧的一对还在，新的两对单向。",
-      "spoken": "旧的一对还在，新的两对单向。",
-      "start": null,
-      "end": null
+      "spoken": "旧的一对还在，新的两对单向。"
     },
     {
+      "start": 74.87,
+      "end": 78.707,
       "subtitle": "5 配 8b/10b，10 配 128b/132b。",
-      "spoken": "5 配 8b、10b，10 配 128b、132b。",
-      "start": null,
-      "end": null
+      "spoken": "5 配 8b、10b，10 配 128b、132b。"
     },
     {
+      "start": 78.967,
+      "end": 81.647,
       "subtitle": "20 是两路，而且要 Type-C。",
-      "spoken": "20 是两路，而且要 Type-C。",
-      "start": null,
-      "end": null
+      "spoken": "20 是两路，而且要 Type-C。"
     },
     {
+      "start": 82.497,
+      "end": 86.631,
       "subtitle": "下一集讲链路怎么确认一个包，出错怎么重发。",
-      "spoken": "下一集讲链路怎么确认一个包，出错怎么重发。",
-      "start": null,
-      "end": null
+      "spoken": "下一集讲链路怎么确认一个包，出错怎么重发。"
     }
   ]
 }

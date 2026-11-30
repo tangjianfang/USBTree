@@ -13,7 +13,7 @@
       "coverSmall": "/audio-courses/usb-advanced/album-960.png",
       "textPack": "/audio-courses/usb-advanced/album-text.zip",
       "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-      "formatStatus": "preferred-not-yet-tried",
+      "formatStatus": "riff-48khz-16bit-mono-pcm",
       "episodes": [
         {
           "id": "01-reset-chirp",
@@ -21,58 +21,58 @@
           "module": "core-timing",
           "coverLabel": "复位握手",
           "cover": "/audio-courses/usb-advanced/01-reset-chirp-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 242,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 175.02,
+          "audio": "/audio-courses/usb-advanced/01-reset-chirp/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-advanced/01-reset-chirp/audio.mp3",
+            "srt": "/audio-courses/usb-advanced/01-reset-chirp/audio.srt",
+            "vtt": "/audio-courses/usb-advanced/01-reset-chirp/audio.vtt",
+            "lrc": "/audio-courses/usb-advanced/01-reset-chirp/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 21.865
             },
             {
               "title": "章节：复位有多宽",
               "kind": "chapter",
               "cue": 9,
-              "start": null
+              "start": 37.987
             },
             {
               "title": "章节：高速握手的窗口",
               "kind": "chapter",
               "cue": 16,
-              "start": null
+              "start": 80.211
             },
             {
               "title": "章节：Chirp 本身",
               "kind": "chapter",
               "cue": 21,
-              "start": null
+              "start": 107.712
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 29,
-              "start": null
+              "start": 142.121
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 33,
-              "start": null
+              "start": 161.48
             }
           ],
           "diagrams": [
@@ -86,183 +86,183 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.343
             },
             {
               "subtitle": "专辑叫 USB 精通，一共四集。",
-              "start": null,
-              "end": null
+              "start": 7.603,
+              "end": 10.814
             },
             {
               "subtitle": "这一集只念时序全表里、已经标到 USB 2.0 章节的复位和 Chirp。",
-              "start": null,
-              "end": null
+              "start": 11.074,
+              "end": 16.763
             },
             {
               "subtitle": "旧文章里勘误过的 Chirp 数字，这一集不念。",
-              "start": null,
-              "end": null
+              "start": 17.023,
+              "end": 21.015
             },
             {
               "subtitle": "集线器下行复位和根端口复位，不是同一个下限。",
-              "start": null,
-              "end": null
+              "start": 21.865,
+              "end": 26.216
             },
             {
               "subtitle": "设备自己判定复位，比主机发出的复位窄得多。",
-              "start": null,
-              "end": null
+              "start": 26.476,
+              "end": 30.273
             },
             {
               "subtitle": "Chirp K 有一个毫秒级的窗口，不是越长越好。",
-              "start": null,
-              "end": null
+              "start": 30.533,
+              "end": 33.664
             },
             {
               "subtitle": "看不到交替的 K 和 J，设备就退回全速。",
-              "start": null,
-              "end": null
+              "start": 33.924,
+              "end": 37.137
             },
             {
               "subtitle": "集线器下行复位的宽度，下限是 10 毫秒。名字是 TDRST。",
-              "start": null,
-              "end": null
+              "start": 37.987,
+              "end": 43.417
             },
             {
               "subtitle": "出处是 USB 2.0 的 7.1.7.5。",
-              "start": null,
-              "end": null
+              "start": 43.677,
+              "end": 47.664
             },
             {
               "subtitle": "根端口复位更宽，下限是 50 毫秒。名字是 TDRSTR。同一节。",
-              "start": null,
-              "end": null
+              "start": 47.924,
+              "end": 55.943
             },
             {
               "subtitle": "根端口可以分段做。段和段之间，间隔要小于 3 毫秒。",
-              "start": null,
-              "end": null
+              "start": 56.203,
+              "end": 61.305
             },
             {
               "subtitle": "这个间隔叫 TRHRSI。每一段 SE0 仍然至少 10 毫秒。",
-              "start": null,
-              "end": null
+              "start": 61.565,
+              "end": 68.25
             },
             {
               "subtitle": "设备判定自己被复位，看的是上游 SE0，下限 2.5 微秒。",
-              "start": null,
-              "end": null
+              "start": 68.51,
+              "end": 73.429
             },
             {
               "subtitle": "名字是 TDETRST。不要把它和主机那 10 毫秒记成同一个数。",
-              "start": null,
-              "end": null
+              "start": 73.689,
+              "end": 79.361
             },
             {
               "subtitle": "设备在全速状态下，启动高速握手的窗口，从 2.5 微秒到 3.0 毫秒。",
-              "start": null,
-              "end": null
+              "start": 80.211,
+              "end": 86.249
             },
             {
               "subtitle": "名字是 TWTRSTFS，仍是 7.1.7.5。",
-              "start": null,
-              "end": null
+              "start": 86.509,
+              "end": 92.469
             },
             {
               "subtitle": "如果设备本来在高速，回退到全速的窗口是 3.0 到 3.125 毫秒。",
-              "start": null,
-              "end": null
+              "start": 92.729,
+              "end": 98.48
             },
             {
               "subtitle": "回退之后再采样总线，窗口是 100 到 875 微秒。",
-              "start": null,
-              "end": null
+              "start": 98.74,
+              "end": 103.01
             },
             {
               "subtitle": "这些是步骤里的时间窗，不是“随便等一会儿”。",
-              "start": null,
-              "end": null
+              "start": 103.27,
+              "end": 106.862
             },
             {
               "subtitle": "设备发出的 Chirp K，时长是 1.0 到 7.0 毫秒。",
-              "start": null,
-              "end": null
+              "start": 107.712,
+              "end": 111.245
             },
             {
               "subtitle": "集线器要滤掉短于 2.5 微秒的毛刺，才认这是 Chirp。",
-              "start": null,
-              "end": null
+              "start": 111.505,
+              "end": 115.537
             },
             {
               "subtitle": "集线器开始回应 K 和 J 的序列，要在 100 微秒以内。",
-              "start": null,
-              "end": null
+              "start": 115.797,
+              "end": 119.892
             },
             {
               "subtitle": "序列里每一拍的宽度是 40 到 60 微秒。",
-              "start": null,
-              "end": null
+              "start": 120.152,
+              "end": 123.1
             },
             {
               "subtitle": "序列要在复位结束前的 100 到 500 微秒里停下来。",
-              "start": null,
-              "end": null
+              "start": 123.36,
+              "end": 127.228
             },
             {
               "subtitle": "设备见到足够的交替之后，转到高速，上限 500 微秒。",
-              "start": null,
-              "end": null
+              "start": 127.488,
+              "end": 131.75
             },
             {
               "subtitle": "如果 1.0 到 2.5 毫秒里仍看不到 KJKJKJ，就退回全速。",
-              "start": null,
-              "end": null
+              "start": 132.01,
+              "end": 137.469
             },
             {
               "subtitle": "口播只记这些已经写进时序全表的边界。",
-              "start": null,
-              "end": null
+              "start": 137.729,
+              "end": 141.271
             },
             {
               "subtitle": "下行复位至少 10 毫秒，根端口至少 50 毫秒。",
-              "start": null,
-              "end": null
+              "start": 142.121,
+              "end": 146.34
             },
             {
               "subtitle": "设备 Chirp K 是 1 到 7 毫秒。每一拍 40 到 60 微秒。",
-              "start": null,
-              "end": null
+              "start": 146.601,
+              "end": 151.676
             },
             {
               "subtitle": "看不到交替序列，就在 1 到 2.5 毫秒里退回全速。",
-              "start": null,
-              "end": null
+              "start": 151.936,
+              "end": 156.683
             },
             {
               "subtitle": "没有写进这张表的旧数字，不要拿来当事实。",
-              "start": null,
-              "end": null
+              "start": 156.943,
+              "end": 160.63
             },
             {
               "subtitle": "下一集把挂起和恢复再对一次表。",
-              "start": null,
-              "end": null
+              "start": 161.48,
+              "end": 164.387
             },
             {
               "subtitle": "进阶课已经念过 3 毫秒、10 毫秒、20 毫秒和 5 毫秒。",
-              "start": null,
-              "end": null
+              "start": 164.647,
+              "end": 169.292
             },
             {
               "subtitle": "这一张专辑把它们和规范节号对齐，并标出哪一句不要混。",
-              "start": null,
-              "end": null
+              "start": 169.552,
+              "end": 174.22
             }
           ],
           "spec": [
@@ -595,58 +595,58 @@
           "module": "core-timing",
           "coverLabel": "挂起时限",
           "cover": "/audio-courses/usb-advanced/02-suspend-time-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 247,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 189.537,
+          "audio": "/audio-courses/usb-advanced/02-suspend-time/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-advanced/02-suspend-time/audio.mp3",
+            "srt": "/audio-courses/usb-advanced/02-suspend-time/audio.srt",
+            "vtt": "/audio-courses/usb-advanced/02-suspend-time/audio.vtt",
+            "lrc": "/audio-courses/usb-advanced/02-suspend-time/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 4,
-              "start": null
+              "start": 19.302
             },
             {
               "title": "章节：帧有多长",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 39.672
             },
             {
               "title": "章节：挂起的两个毫秒",
               "kind": "chapter",
               "cue": 15,
-              "start": null
+              "start": 72.894
             },
             {
               "title": "章节：恢复和远程唤醒",
               "kind": "chapter",
               "cue": 21,
-              "start": null
+              "start": 110.443
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 29,
-              "start": null
+              "start": 156.461
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 33,
-              "start": null
+              "start": 176.234
             }
           ],
           "diagrams": [
@@ -660,183 +660,183 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.343
             },
             {
               "subtitle": "进阶课讲过挂起怎么发生。这一集只把时间对到表上。",
-              "start": null,
-              "end": null
+              "start": 7.603,
+              "end": 12.898
             },
             {
               "subtitle": "帧和微帧的间隔也放在这里，因为它们决定“空闲”从哪一刻起算。",
-              "start": null,
-              "end": null
+              "start": 13.158,
+              "end": 18.453
             },
             {
               "subtitle": "全速帧大约 1 毫秒，高速微帧大约 125 微秒。",
-              "start": null,
-              "end": null
+              "start": 19.302,
+              "end": 23.668
             },
             {
               "subtitle": "空闲超过 3 毫秒开始挂起，10 毫秒内要完全生效。",
-              "start": null,
-              "end": null
+              "start": 23.928,
+              "end": 28.387
             },
             {
               "subtitle": "恢复的 K、第一个帧起始、远程唤醒，各有自己的边界。",
-              "start": null,
-              "end": null
+              "start": 28.647,
+              "end": 33.483
             },
             {
               "subtitle": "电源页里另有一句“大约 10 毫秒”，这一集不把它当成规范限。",
-              "start": null,
-              "end": null
+              "start": 33.743,
+              "end": 38.822
             },
             {
               "subtitle": "全速帧间隔的典型值是 1.000 毫秒。",
-              "start": null,
-              "end": null
+              "start": 39.672,
+              "end": 42.672
             },
             {
               "subtitle": "允许的范围是 0.9995 到 1.0005 毫秒。",
-              "start": null,
-              "end": null
+              "start": 42.932,
+              "end": 46.913
             },
             {
               "subtitle": "出处是 USB 2.0 的 7.1.12。",
-              "start": null,
-              "end": null
+              "start": 47.173,
+              "end": 50.301
             },
             {
               "subtitle": "高速微帧的典型值是 125.0 微秒。",
-              "start": null,
-              "end": null
+              "start": 50.561,
+              "end": 53.974
             },
             {
               "subtitle": "范围是 124.9375 到 125.0625 微秒。同一节。",
-              "start": null,
-              "end": null
+              "start": 54.234,
+              "end": 60.352
             },
             {
               "subtitle": "集线器里还有一个全速帧定时器的计数范围。",
-              "start": null,
-              "end": null
+              "start": 60.612,
+              "end": 64.47
             },
             {
               "subtitle": "那是跟踪范围，不是帧间隔本身。口播不把 12000 说成一帧有多少位。",
-              "start": null,
-              "end": null
+              "start": 64.73,
+              "end": 72.044
             },
             {
               "subtitle": "数据线空闲超过 3.0 毫秒，设备开始进入挂起。7.1.7.6。",
-              "start": null,
-              "end": null
+              "start": 72.894,
+              "end": 79.17
             },
             {
               "subtitle": "完全只吸挂起电流，上限是 10 毫秒。同一节。",
-              "start": null,
-              "end": null
+              "start": 79.43,
+              "end": 83.057
             },
             {
               "subtitle": "这 10 毫秒是挂起生效，不是复位之后软件不得访问的那 10 毫秒。",
-              "start": null,
-              "end": null
+              "start": 83.317,
+              "end": 87.795
             },
             {
               "subtitle": "复位后的恢复期，下限也是 10 毫秒，节号是 7.1.7.7，名字 TRSMRCY。",
-              "start": null,
-              "end": null
+              "start": 88.055,
+              "end": 95.858
             },
             {
               "subtitle": "复位后另有一个 10 毫秒叫 TRSTRCY，在 7.1.7.5。",
-              "start": null,
-              "end": null
+              "start": 96.118,
+              "end": 102.325
             },
             {
               "subtitle": "三个“10 毫秒”用途不同。听到数字时先问：是挂起、是复位恢复，还是别的。",
-              "start": null,
-              "end": null
+              "start": 102.585,
+              "end": 109.593
             },
             {
               "subtitle": "主机下行恢复信号，K 状态至少 20 毫秒。7.1.7.7，TDRSMDN。",
-              "start": null,
-              "end": null
+              "start": 110.443,
+              "end": 118.071
             },
             {
               "subtitle": "恢复结束到第一个帧起始，上限 3 毫秒。同一节。",
-              "start": null,
-              "end": null
+              "start": 118.331,
+              "end": 122.477
             },
             {
               "subtitle": "设备发起远程唤醒之前，必须已经空闲至少 5 毫秒。TWTRSM。",
-              "start": null,
-              "end": null
+              "start": 122.737,
+              "end": 128.891
             },
             {
               "subtitle": "设备驱动的 K，是 1 到 15 毫秒。TDRSMUP。",
-              "start": null,
-              "end": null
+              "start": 129.151,
+              "end": 133.08
             },
             {
               "subtitle": "集线器转发或重播这次恢复，上限 1 毫秒。TURSM。",
-              "start": null,
-              "end": null
+              "start": 133.34,
+              "end": 138.278
             },
             {
               "subtitle": "中间集线器往上行驱动恢复，也是 1 到 15 毫秒。",
-              "start": null,
-              "end": null
+              "start": 138.538,
+              "end": 142.974
             },
             {
               "subtitle": "电源页写过“恢复结束后大约 10 毫秒内要能通信”。",
-              "start": null,
-              "end": null
+              "start": 143.234,
+              "end": 147.362
             },
             {
               "subtitle": "时序全表对上的通信限是第一个帧起始的 3 毫秒。那句大约 10 毫秒，口播不念。",
-              "start": null,
-              "end": null
+              "start": 147.622,
+              "end": 155.611
             },
             {
               "subtitle": "帧 1 毫秒，微帧 125 微秒，都在 7.1.12。",
-              "start": null,
-              "end": null
+              "start": 156.461,
+              "end": 160.618
             },
             {
               "subtitle": "挂起：超过 3.0 毫秒开始，10 毫秒内生效。",
-              "start": null,
-              "end": null
+              "start": 160.878,
+              "end": 165.28
             },
             {
               "subtitle": "恢复：K 至少 20 毫秒，3 毫秒内要看到帧起始。",
-              "start": null,
-              "end": null
+              "start": 165.54,
+              "end": 170.209
             },
             {
               "subtitle": "远程唤醒：先满 5 毫秒，再驱动 1 到 15 毫秒的 K。",
-              "start": null,
-              "end": null
+              "start": 170.469,
+              "end": 175.384
             },
             {
               "subtitle": "下一集讲等不到握手时，过多少个位时间算超时。",
-              "start": null,
-              "end": null
+              "start": 176.234,
+              "end": 180.784
             },
             {
               "subtitle": "全速、低速和高速不是同一个数。",
-              "start": null,
-              "end": null
+              "start": 181.044,
+              "end": 184.1
             },
             {
               "subtitle": "知识库有一页把它们写混了，这一集按全表纠正。",
-              "start": null,
-              "end": null
+              "start": 184.36,
+              "end": 188.737
             }
           ],
           "spec": [
@@ -1196,58 +1196,58 @@
           "module": "core-timing",
           "coverLabel": "事务超时",
           "cover": "/audio-courses/usb-advanced/03-timeouts-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 217,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 172.082,
+          "audio": "/audio-courses/usb-advanced/03-timeouts/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-advanced/03-timeouts/audio.mp3",
+            "srt": "/audio-courses/usb-advanced/03-timeouts/audio.srt",
+            "vtt": "/audio-courses/usb-advanced/03-timeouts/audio.vtt",
+            "lrc": "/audio-courses/usb-advanced/03-timeouts/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 4,
-              "start": null
+              "start": 18.392
             },
             {
               "title": "章节：超时",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 35.559
             },
             {
               "title": "章节：SYNC 和 EOP",
               "kind": "chapter",
               "cue": 15,
-              "start": null
+              "start": 74.313
             },
             {
               "title": "章节：两包之间",
               "kind": "chapter",
               "cue": 20,
-              "start": null
+              "start": 102.728
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 27,
-              "start": null
+              "start": 141.367
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 31,
-              "start": null
+              "start": 160.816
             }
           ],
           "diagrams": [
@@ -1261,173 +1261,173 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.343
             },
             {
               "subtitle": "这一集对三件事：等多久算超时，包头有多长，两包之间至少空多久。",
-              "start": null,
-              "end": null
+              "start": 7.603,
+              "end": 14.208
             },
             {
               "subtitle": "只念时序全表已经标到章节的数。",
-              "start": null,
-              "end": null
+              "start": 14.468,
+              "end": 17.542
             },
             {
               "subtitle": "全速和低速的事务超时是十几个位时间，不是八百多。",
-              "start": null,
-              "end": null
+              "start": 18.392,
+              "end": 22.231
             },
             {
               "subtitle": "高速有一个“还不许超时”的下限，和一个“必须超时”的上限。",
-              "start": null,
-              "end": null
+              "start": 22.491,
+              "end": 27.069
             },
             {
               "subtitle": "SYNC 和 EOP 的长度随速度变。",
-              "start": null,
-              "end": null
+              "start": 27.329,
+              "end": 30.04
             },
             {
               "subtitle": "高速同向连发，和应答返回，空的位数不一样。",
-              "start": null,
-              "end": null
+              "start": 30.3,
+              "end": 34.709
             },
             {
               "subtitle": "全速和低速：响应没到，16 到 18 个位时间就算超时。",
-              "start": null,
-              "end": null
+              "start": 35.559,
+              "end": 40.708
             },
             {
               "subtitle": "这是 USB 2.0 的 7.1.19.1。",
-              "start": null,
-              "end": null
+              "start": 40.968,
+              "end": 44.343
             },
             {
               "subtitle": "高速不一样。736 个高速位时间之内，还不许判超时。",
-              "start": null,
-              "end": null
+              "start": 44.603,
+              "end": 50.313
             },
             {
               "subtitle": "到了 816 个高速位时间，就必须判超时。7.1.19.2。",
-              "start": null,
-              "end": null
+              "start": 50.573,
+              "end": 57.195
             },
             {
               "subtitle": "816 的单位是高速位时间，不能拿去套全速或低速。",
-              "start": null,
-              "end": null
+              "start": 57.455,
+              "end": 62.866
             },
             {
               "subtitle": "错误处理那一页把 816 写在全速和低速旁边。那句口播不念。",
-              "start": null,
-              "end": null
+              "start": 63.126,
+              "end": 68.909
             },
             {
               "subtitle": "主机收到 NAK，不算超时。NAK 是正常的流控。",
-              "start": null,
-              "end": null
+              "start": 69.169,
+              "end": 73.463
             },
             {
               "subtitle": "全速和低速的 SYNC 是 8 位。高速是 32 位。USB 2.0 的 8.2。",
-              "start": null,
-              "end": null
+              "start": 74.313,
+              "end": 80.522
             },
             {
               "subtitle": "全速的包结束是 2 位 SE0 再加 1 位 J。7.1.7.4.1。",
-              "start": null,
-              "end": null
+              "start": 80.782,
+              "end": 86.696
             },
             {
               "subtitle": "低速是 1 位 SE0 再加 1 位 J，按低速自己的位时间算。",
-              "start": null,
-              "end": null
+              "start": 86.956,
+              "end": 92.459
             },
             {
               "subtitle": "高速包结束是 8 位。全表注的是表 5-3 和表 5-10。",
-              "start": null,
-              "end": null
+              "start": 92.719,
+              "end": 98.564
             },
             {
               "subtitle": "这些长度是包的边界，不是超时。",
-              "start": null,
-              "end": null
+              "start": 98.824,
+              "end": 101.878
             },
             {
               "subtitle": "高速主机朝同一方向连发，包间延迟下限是 88 个高速位时间。",
-              "start": null,
-              "end": null
+              "start": 102.728,
+              "end": 108.435
             },
             {
               "subtitle": "名字是 THSIPDSD。7.1.18.2，表 7-13。",
-              "start": null,
-              "end": null
+              "start": 108.695,
+              "end": 115.876
             },
             {
               "subtitle": "高速设备或根端口回答时，包间延迟上限是 192 个高速位时间。",
-              "start": null,
-              "end": null
+              "start": 116.136,
+              "end": 121.894
             },
             {
               "subtitle": "名字是 THSRSPIPD1。同一节、同一张表。",
-              "start": null,
-              "end": null
+              "start": 122.154,
+              "end": 128.504
             },
             {
               "subtitle": "一个是“你自己连着发，至少空这么多”。",
-              "start": null,
-              "end": null
+              "start": 128.764,
+              "end": 132.358
             },
             {
               "subtitle": "另一个是“对方回答你，最多拖这么多”。",
-              "start": null,
-              "end": null
+              "start": 132.618,
+              "end": 135.957
             },
             {
               "subtitle": "抓包里如果把这两个间隔当成同一种错，就会找错方向。",
-              "start": null,
-              "end": null
+              "start": 136.217,
+              "end": 140.517
             },
             {
               "subtitle": "全速和低速超时：16 到 18 个位时间。",
-              "start": null,
-              "end": null
+              "start": 141.367,
+              "end": 144.808
             },
             {
               "subtitle": "高速：736 之前不许超时，816 必须超时。",
-              "start": null,
-              "end": null
+              "start": 145.068,
+              "end": 150.166
             },
             {
               "subtitle": "SYNC 是 8 或 32。高速包间，连发至少 88，应答至多 192。",
-              "start": null,
-              "end": null
+              "start": 150.426,
+              "end": 156.53
             },
             {
               "subtitle": "写混了速度的那句 816，不要再当事实。",
-              "start": null,
-              "end": null
+              "start": 156.79,
+              "end": 159.966
             },
             {
               "subtitle": "下一集离开时间表，讲测试模式。",
-              "start": null,
-              "end": null
+              "start": 160.816,
+              "end": 163.804
             },
             {
               "subtitle": "主机用一个标准请求，让设备发出已知的波形。",
-              "start": null,
-              "end": null
+              "start": 164.064,
+              "end": 168.081
             },
             {
               "subtitle": "五个选择器，各自测的不是同一件事。",
-              "start": null,
-              "end": null
+              "start": 168.341,
+              "end": 171.282
             }
           ],
           "spec": [
@@ -1750,58 +1750,58 @@
           "module": "core-timing",
           "coverLabel": "测试模式",
           "cover": "/audio-courses/usb-advanced/04-test-mode-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 325,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 237.264,
+          "audio": "/audio-courses/usb-advanced/04-test-mode/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-advanced/04-test-mode/audio.mp3",
+            "srt": "/audio-courses/usb-advanced/04-test-mode/audio.srt",
+            "vtt": "/audio-courses/usb-advanced/04-test-mode/audio.vtt",
+            "lrc": "/audio-courses/usb-advanced/04-test-mode/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 4,
-              "start": null
+              "start": 20.632
             },
             {
               "title": "章节：请求长什么样",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 36.177
             },
             {
               "title": "章节：谁必须支持，怎么退出",
               "kind": "chapter",
               "cue": 16,
-              "start": null
+              "start": 76.435
             },
             {
               "title": "章节：五个模式各测什么",
               "kind": "chapter",
               "cue": 27,
-              "start": null
+              "start": 130.992
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 37,
-              "start": null
+              "start": 190.178
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 42,
-              "start": null
+              "start": 218.592
             }
           ],
           "diagrams": [
@@ -1815,233 +1815,233 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.343
             },
             {
               "subtitle": "抓包能看协议对不对。眼图要的是一段已知、可重复的波形。",
-              "start": null,
-              "end": null
+              "start": 7.603,
+              "end": 12.561
             },
             {
               "subtitle": "USB 2.0 用测试模式把设备锁在这种波形上。节号是 7.1.20。",
-              "start": null,
-              "end": null
+              "start": 12.821,
+              "end": 19.782
             },
             {
               "subtitle": "进入测试模式用的是 SET_FEATURE，不是一条私有命令。",
-              "start": null,
-              "end": null
+              "start": 20.632,
+              "end": 24.447
             },
             {
               "subtitle": "五个选择器放在 wIndex 的高字节。",
-              "start": null,
-              "end": null
+              "start": 24.707,
+              "end": 27.817
             },
             {
               "subtitle": "设备口和集线器下行口，退出的办法不一样。",
-              "start": null,
-              "end": null
+              "start": 28.077,
+              "end": 31.609
             },
             {
               "subtitle": "状态阶段完成之后，3 毫秒内必须切过去。",
-              "start": null,
-              "end": null
+              "start": 31.869,
+              "end": 35.327
             },
             {
               "subtitle": "bmRequestType 是 0。接收者是设备，主机到设备，没有数据阶段。",
-              "start": null,
-              "end": null
+              "start": 36.177,
+              "end": 41.602
             },
             {
               "subtitle": "bRequest 是 3，也就是 SET_FEATURE。",
-              "start": null,
-              "end": null
+              "start": 41.862,
+              "end": 44.648
             },
             {
               "subtitle": "wValue 是 2。特性选择器 TEST_MODE 等于 2，表 9-6。",
-              "start": null,
-              "end": null
+              "start": 44.908,
+              "end": 50.916
             },
             {
               "subtitle": "wIndex 的高字节才是测试选择器。低字节必须是 0。",
-              "start": null,
-              "end": null
+              "start": 51.176,
+              "end": 55.873
             },
             {
               "subtitle": "wLength 是 0。如果它不是 0，行为没有定义，口播不猜。",
-              "start": null,
-              "end": null
+              "start": 56.133,
+              "end": 61.637
             },
             {
               "subtitle": "Test_J 是 1，Test_K 是 2，Test_SE0_NAK 是 3。",
-              "start": null,
-              "end": null
+              "start": 61.897,
+              "end": 67.275
             },
             {
               "subtitle": "Test_Packet 是 4。Test_Force_Enable 是 5。",
-              "start": null,
-              "end": null
+              "start": 67.535,
+              "end": 71.901
             },
             {
               "subtitle": "这两个号都写在 wIndex 的高字节。",
-              "start": null,
-              "end": null
+              "start": 72.161,
+              "end": 75.585
             },
             {
               "subtitle": "高速设备在默认、已设地址、已配置这三种状态下，都要能接受这个请求。",
-              "start": null,
-              "end": null
+              "start": 76.435,
+              "end": 82.703
             },
             {
               "subtitle": "不是“必须先配置完”。这是 9.4.9 和 7.1.20。",
-              "start": null,
-              "end": null
+              "start": 82.963,
+              "end": 88.199
             },
             {
               "subtitle": "非高速设备不支持，应当 STALL。",
-              "start": null,
-              "end": null
+              "start": 88.459,
+              "end": 91.307
             },
             {
               "subtitle": "选择器无效，也是请求错误，回 STALL。",
-              "start": null,
-              "end": null
+              "start": 91.567,
+              "end": 94.254
             },
             {
               "subtitle": "状态阶段完成并 ACK 之后，3 毫秒内要进入测试模式。7.1.20。",
-              "start": null,
-              "end": null
+              "start": 94.514,
+              "end": 101.297
             },
             {
               "subtitle": "不能早于状态阶段就切。否则主机以为请求失败了。",
-              "start": null,
-              "end": null
+              "start": 101.557,
+              "end": 105.512
             },
             {
               "subtitle": "设备自己的上行口，没有一条“退出测试”的请求。",
-              "start": null,
-              "end": null
+              "start": 105.772,
+              "end": 109.443
             },
             {
               "subtitle": "要断电，包括拔插，才出得来。",
-              "start": null,
-              "end": null
+              "start": 109.703,
+              "end": 112.534
             },
             {
               "subtitle": "集线器的下行口走另一条类请求。端口特性 PORT_TEST 等于 21。",
-              "start": null,
-              "end": null
+              "start": 112.794,
+              "end": 119.625
             },
             {
               "subtitle": "集线器的 bmRequestType 是十六进制 23。",
-              "start": null,
-              "end": null
+              "start": 119.885,
+              "end": 123.705
             },
             {
               "subtitle": "退出方式是复位这台集线器。节号 11.24.2.13。",
-              "start": null,
-              "end": null
+              "start": 123.965,
+              "end": 130.142
             },
             {
               "subtitle": "Test_J 持续发高速 J，用来看 D 正的高电平。",
-              "start": null,
-              "end": null
+              "start": 130.992,
+              "end": 135.593
             },
             {
               "subtitle": "Test_K 持续发高速 K，用来看 D 负的高电平。",
-              "start": null,
-              "end": null
+              "start": 135.853,
+              "end": 140.598
             },
             {
               "subtitle": "Test_SE0_NAK 停在高速接收，总线保持 SE0。",
-              "start": null,
-              "end": null
+              "start": 140.858,
+              "end": 146.343
             },
             {
               "subtitle": "对收到的、CRC 正确的 IN 令牌，它回 NAK。",
-              "start": null,
-              "end": null
+              "start": 146.603,
+              "end": 151.664
             },
             {
               "subtitle": "这是为了测输出阻抗、低电平和静噪，不是 PING 协议。",
-              "start": null,
-              "end": null
+              "start": 151.924,
+              "end": 156.046
             },
             {
               "subtitle": "Test_Packet 无限重复一个固定测试包，用来看眼图和抖动。",
-              "start": null,
-              "end": null
+              "start": 156.306,
+              "end": 161.077
             },
             {
               "subtitle": "包的内容在表 7-9：SYNC、DATA0、若干特征序列、CRC、然后包结束。",
-              "start": null,
-              "end": null
+              "start": 161.337,
+              "end": 169.322
             },
             {
               "subtitle": "包和包的间隔不小于最小间隙，并且不大于 125 微秒。7.1.18。",
-              "start": null,
-              "end": null
+              "start": 169.582,
+              "end": 176.908
             },
             {
               "subtitle": "课文说整包大约 53 字节。这个“大约”口播不念。",
-              "start": null,
-              "end": null
+              "start": 177.168,
+              "end": 182.825
             },
             {
               "subtitle": "Test_Force_Enable 是第五个选择器。口播只确认它存在，不另编用途。",
-              "start": null,
-              "end": null
+              "start": 183.085,
+              "end": 189.328
             },
             {
               "subtitle": "选择器在 wIndex 的高字节。",
-              "start": null,
-              "end": null
+              "start": 190.178,
+              "end": 193.146
             },
             {
               "subtitle": "1 到 5 是 J、K、SE0_NAK、Packet、Force_Enable。",
-              "start": null,
-              "end": null
+              "start": 193.406,
+              "end": 199.863
             },
             {
               "subtitle": "3 毫秒内切入。设备口靠断电退出，集线器口靠复位集线器。",
-              "start": null,
-              "end": null
+              "start": 200.123,
+              "end": 206.651
             },
             {
               "subtitle": "SE0_NAK 对合法 IN 回 NAK。测试包用来叠眼图。",
-              "start": null,
-              "end": null
+              "start": 206.911,
+              "end": 211.629
             },
             {
               "subtitle": "3.x 的符合性和回环是另一套状态，不在这五个选择器里。",
-              "start": null,
-              "end": null
+              "start": 211.888,
+              "end": 217.742
             },
             {
               "subtitle": "协议主干的三张专辑到这里为止。",
-              "start": null,
-              "end": null
+              "start": 218.592,
+              "end": 221.495
             },
             {
               "subtitle": "后面的专题不插进这个顺序。",
-              "start": null,
-              "end": null
+              "start": 221.755,
+              "end": 224.108
             },
             {
               "subtitle": "下一张专题是人机接口：类代码、报告描述符，以及启动键盘。",
-              "start": null,
-              "end": null
+              "start": 224.368,
+              "end": 230.84
             },
             {
               "subtitle": "感谢你跟到表这一层。合成说明在每一集开头，上传时请保留。",
-              "start": null,
-              "end": null
+              "start": 231.1,
+              "end": 236.464
             }
           ],
           "spec": [
@@ -11148,7 +11148,7 @@
       "coverSmall": "/audio-courses/usb-hid/album-960.png",
       "textPack": "/audio-courses/usb-hid/album-text.zip",
       "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-      "formatStatus": "preferred-not-yet-tried",
+      "formatStatus": "riff-48khz-16bit-mono-pcm",
       "episodes": [
         {
           "id": "01-what",
@@ -11156,58 +11156,58 @@
           "module": "cls-hid",
           "coverLabel": "人机接口",
           "cover": "/audio-courses/usb-hid/01-what-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 133,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 103.016,
+          "audio": "/audio-courses/usb-hid/01-what/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-hid/01-what/audio.mp3",
+            "srt": "/audio-courses/usb-hid/01-what/audio.srt",
+            "vtt": "/audio-courses/usb-hid/01-what/audio.vtt",
+            "lrc": "/audio-courses/usb-hid/01-what/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 19.658
             },
             {
               "title": "章节：它长在接口上",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 30.49
             },
             {
               "title": "章节：三条报告，三条路",
               "kind": "chapter",
               "cue": 17,
-              "start": null
+              "start": 55.33
             },
             {
               "title": "章节：不要讲成蓝牙",
               "kind": "chapter",
               "cue": 24,
-              "start": null
+              "start": 76.993
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 27,
-              "start": null
+              "start": 86.012
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 30,
-              "start": null
+              "start": 95.546
             }
           ],
           "diagrams": [
@@ -11221,163 +11221,163 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "专辑叫 HID 人机接口，一共六集。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 14.357
             },
             {
               "subtitle": "这一集只回答：它是哪一类，数据从哪条管道走。",
-              "start": null,
-              "end": null
+              "start": 14.617,
+              "end": 18.808
             },
             {
               "subtitle": "人机接口是接口上的类，不是另一种插头。",
-              "start": null,
-              "end": null
+              "start": 19.658,
+              "end": 23.449
             },
             {
               "subtitle": "类代码是十六进制 03。",
-              "start": null,
-              "end": null
+              "start": 23.709,
+              "end": 25.955
             },
             {
               "subtitle": "输入、输出、特性，三条路不要混。",
-              "start": null,
-              "end": null
+              "start": 26.215,
+              "end": 29.64
             },
             {
               "subtitle": "枚举的顺序没有变。",
-              "start": null,
-              "end": null
+              "start": 30.49,
+              "end": 32.08
             },
             {
               "subtitle": "还是设备、配置，然后接口。",
-              "start": null,
-              "end": null
+              "start": 32.34,
+              "end": 34.549
             },
             {
               "subtitle": "人机接口写在接口描述符上。",
-              "start": null,
-              "end": null
+              "start": 34.809,
+              "end": 37.343
             },
             {
               "subtitle": "类代码是十六进制 03。",
-              "start": null,
-              "end": null
+              "start": 37.603,
+              "end": 39.849
             },
             {
               "subtitle": "键盘、鼠标、手柄，通常都是这一类。",
-              "start": null,
-              "end": null
+              "start": 40.109,
+              "end": 42.995
             },
             {
               "subtitle": "子类 0，表示不支持启动协议。",
-              "start": null,
-              "end": null
+              "start": 43.255,
+              "end": 46.077
             },
             {
               "subtitle": "子类 1，才是启动接口。",
-              "start": null,
-              "end": null
+              "start": 46.337,
+              "end": 48.137
             },
             {
               "subtitle": "协议号 1 是键盘，2 是鼠标。",
-              "start": null,
-              "end": null
+              "start": 48.397,
+              "end": 50.872
             },
             {
               "subtitle": "这两个号，只在子类为 1 时才有意义。",
-              "start": null,
-              "end": null
+              "start": 51.132,
+              "end": 54.48
             },
             {
               "subtitle": "输入报告是设备交给主机的状态。",
-              "start": null,
-              "end": null
+              "start": 55.33,
+              "end": 58.15
             },
             {
               "subtitle": "它走中断输入端点。",
-              "start": null,
-              "end": null
+              "start": 58.41,
+              "end": 60.527
             },
             {
               "subtitle": "输出报告可以走控制，也可以走中断输出。",
-              "start": null,
-              "end": null
+              "start": 60.787,
+              "end": 63.777
             },
             {
               "subtitle": "特性报告是配置，不是按键流。",
-              "start": null,
-              "end": null
+              "start": 64.037,
+              "end": 66.896
             },
             {
               "subtitle": "知识库写：特性报告只走控制管道。",
-              "start": null,
-              "end": null
+              "start": 67.156,
+              "end": 70.73
             },
             {
               "subtitle": "用的是 GET_REPORT 和 SET_REPORT。",
-              "start": null,
-              "end": null
+              "start": 70.99,
+              "end": 73.796
             },
             {
               "subtitle": "报告类型号 3 就是特性。",
-              "start": null,
-              "end": null
+              "start": 74.056,
+              "end": 76.143
             },
             {
               "subtitle": "同一份报告模型，也可以搬到蓝牙上。",
-              "start": null,
-              "end": null
+              "start": 76.993,
+              "end": 79.886
             },
             {
               "subtitle": "那是另一张专辑。",
-              "start": null,
-              "end": null
+              "start": 80.146,
+              "end": 81.297
             },
             {
               "subtitle": "这一集的抓包、请求、端点，都还是 USB。",
-              "start": null,
-              "end": null
+              "start": 81.557,
+              "end": 85.162
             },
             {
               "subtitle": "类代码十六进制 03，写在接口上。",
-              "start": null,
-              "end": null
+              "start": 86.012,
+              "end": 89.057
             },
             {
               "subtitle": "子类 1 才谈启动键盘或启动鼠标。",
-              "start": null,
-              "end": null
+              "start": 89.317,
+              "end": 92.729
             },
             {
               "subtitle": "特性报告不走中断流。",
-              "start": null,
-              "end": null
+              "start": 92.989,
+              "end": 94.696
             },
             {
               "subtitle": "下一集拆类描述符，和那一组类请求。",
-              "start": null,
-              "end": null
+              "start": 95.546,
+              "end": 99.195
             },
             {
               "subtitle": "报告描述符不跟配置一起读上来。",
-              "start": null,
-              "end": null
+              "start": 99.455,
+              "end": 102.216
             }
           ],
           "spec": [
@@ -11677,52 +11677,52 @@
           "module": "cls-hid",
           "coverLabel": "描述符",
           "cover": "/audio-courses/usb-hid/02-descriptors-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 134,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 97.732,
+          "audio": "/audio-courses/usb-hid/02-descriptors/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-hid/02-descriptors/audio.mp3",
+            "srt": "/audio-courses/usb-hid/02-descriptors/audio.srt",
+            "vtt": "/audio-courses/usb-hid/02-descriptors/audio.vtt",
+            "lrc": "/audio-courses/usb-hid/02-descriptors/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 18.0
             },
             {
               "title": "章节：两张描述符",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 27.983
             },
             {
               "title": "章节：六个类请求",
               "kind": "chapter",
               "cue": 15,
-              "start": null
+              "start": 47.863
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 27,
-              "start": null
+              "start": 80.059
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 30,
-              "start": null
+              "start": 91.54
             }
           ],
           "diagrams": [
@@ -11736,163 +11736,163 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "上一集把类放在了接口上。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 13.499
             },
             {
               "subtitle": "这一集看描述符类型，和类请求号。",
-              "start": null,
-              "end": null
+              "start": 13.759,
+              "end": 17.15
             },
             {
               "subtitle": "类描述符和报告描述符不是同一张。",
-              "start": null,
-              "end": null
+              "start": 18.0,
+              "end": 21.229
             },
             {
               "subtitle": "报告描述符要单独去取。",
-              "start": null,
-              "end": null
+              "start": 21.489,
+              "end": 23.361
             },
             {
               "subtitle": "六个类请求号，先把读和写分开。",
-              "start": null,
-              "end": null
+              "start": 23.621,
+              "end": 27.133
             },
             {
               "subtitle": "类描述符的类型是十六进制 21。",
-              "start": null,
-              "end": null
+              "start": 27.983,
+              "end": 30.811
             },
             {
               "subtitle": "它跟在接口后面，可以随配置读到。",
-              "start": null,
-              "end": null
+              "start": 31.071,
+              "end": 33.507
             },
             {
               "subtitle": "报告描述符的类型是十六进制 22。",
-              "start": null,
-              "end": null
+              "start": 33.767,
+              "end": 36.585
             },
             {
               "subtitle": "它不跟配置连读。",
-              "start": null,
-              "end": null
+              "start": 36.845,
+              "end": 38.284
             },
             {
               "subtitle": "主机要再发一次 GET_DESCRIPTOR。",
-              "start": null,
-              "end": null
+              "start": 38.544,
+              "end": 41.025
             },
             {
               "subtitle": "物理描述符的类型是十六进制 23。",
-              "start": null,
-              "end": null
+              "start": 41.285,
+              "end": 43.791
             },
             {
               "subtitle": "没有物理描述符的设备，不必做这张。",
-              "start": null,
-              "end": null
+              "start": 44.051,
+              "end": 47.013
             },
             {
               "subtitle": "读报告，请求号十六进制 01。",
-              "start": null,
-              "end": null
+              "start": 47.863,
+              "end": 50.416
             },
             {
               "subtitle": "读空闲率，是 02。",
-              "start": null,
-              "end": null
+              "start": 50.676,
+              "end": 52.446
             },
             {
               "subtitle": "读协议，是 03。",
-              "start": null,
-              "end": null
+              "start": 52.706,
+              "end": 54.338
             },
             {
               "subtitle": "写报告，是 09。",
-              "start": null,
-              "end": null
+              "start": 54.598,
+              "end": 56.005
             },
             {
               "subtitle": "写空闲率，是 0A。",
-              "start": null,
-              "end": null
+              "start": 56.265,
+              "end": 58.318
             },
             {
               "subtitle": "写协议，是 0B。",
-              "start": null,
-              "end": null
+              "start": 58.578,
+              "end": 60.595
             },
             {
               "subtitle": "读的 bmRequestType 是十六进制 A1。",
-              "start": null,
-              "end": null
+              "start": 60.855,
+              "end": 64.039
             },
             {
               "subtitle": "写的是十六进制 21。",
-              "start": null,
-              "end": null
+              "start": 64.299,
+              "end": 65.995
             },
             {
               "subtitle": "接收者是接口，不是设备。",
-              "start": null,
-              "end": null
+              "start": 66.255,
+              "end": 68.542
             },
             {
               "subtitle": "报告类型 1 是输入，2 是输出，3 是特性。",
-              "start": null,
-              "end": null
+              "start": 68.802,
+              "end": 72.01
             },
             {
               "subtitle": "类型和报告号在 wValue 里的高低字节，两页写法相反。",
-              "start": null,
-              "end": null
+              "start": 72.27,
+              "end": 77.187
             },
             {
               "subtitle": "那个位置，口播不念。",
-              "start": null,
-              "end": null
+              "start": 77.447,
+              "end": 79.209
             },
             {
               "subtitle": "21 是类描述符，22 是报告描述符。",
-              "start": null,
-              "end": null
+              "start": 80.059,
+              "end": 83.328
             },
             {
               "subtitle": "读用 A1，写用 21。",
-              "start": null,
-              "end": null
+              "start": 83.588,
+              "end": 85.844
             },
             {
               "subtitle": "请求号 01、02、03，和 09、0A、0B。",
-              "start": null,
-              "end": null
+              "start": 86.104,
+              "end": 90.691
             },
             {
               "subtitle": "下一集讲报告项，和 Report ID。",
-              "start": null,
-              "end": null
+              "start": 91.54,
+              "end": 94.203
             },
             {
               "subtitle": "有一个编号，全家都要有编号。",
-              "start": null,
-              "end": null
+              "start": 94.463,
+              "end": 96.932
             }
           ],
           "spec": [
@@ -12182,52 +12182,52 @@
           "module": "cls-hid",
           "coverLabel": "报告项",
           "cover": "/audio-courses/usb-hid/03-report-id-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 106,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 80.51,
+          "audio": "/audio-courses/usb-hid/03-report-id/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-hid/03-report-id/audio.mp3",
+            "srt": "/audio-courses/usb-hid/03-report-id/audio.srt",
+            "vtt": "/audio-courses/usb-hid/03-report-id/audio.vtt",
+            "lrc": "/audio-courses/usb-hid/03-report-id/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 18.465
             },
             {
               "title": "章节：三项各管一段",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 28.612
             },
             {
               "title": "章节：编号是全家的事",
               "kind": "chapter",
               "cue": 14,
-              "start": null
+              "start": 49.55
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 20,
-              "start": null
+              "start": 66.858
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 23,
-              "start": null
+              "start": 76.41
             }
           ],
           "diagrams": [
@@ -12241,123 +12241,123 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "报告描述符不是又一张设备描述符。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 14.06
             },
             {
               "subtitle": "它是一串短项，告诉主机每个字节是什么。",
-              "start": null,
-              "end": null
+              "start": 14.32,
+              "end": 17.615
             },
             {
               "subtitle": "主项、全局项、局部项，各管一件事。",
-              "start": null,
-              "end": null
+              "start": 18.465,
+              "end": 21.939
             },
             {
               "subtitle": "Report ID 为 0，表示没有编号。",
-              "start": null,
-              "end": null
+              "start": 22.199,
+              "end": 24.899
             },
             {
               "subtitle": "只要一份报告用了编号，其余都要有。",
-              "start": null,
-              "end": null
+              "start": 25.159,
+              "end": 27.762
             },
             {
               "subtitle": "全局项记住页、报告大小、报告数量。",
-              "start": null,
-              "end": null
+              "start": 28.612,
+              "end": 32.917
             },
             {
               "subtitle": "后面的项会继承这些值。",
-              "start": null,
-              "end": null
+              "start": 33.177,
+              "end": 35.315
             },
             {
               "subtitle": "局部项只管眼前这一笔，比如用途。",
-              "start": null,
-              "end": null
+              "start": 35.575,
+              "end": 39.33
             },
             {
               "subtitle": "主项才真正放进输入、输出或特性。",
-              "start": null,
-              "end": null
+              "start": 39.59,
+              "end": 43.061
             },
             {
               "subtitle": "解析的时候，按这个顺序往下收。",
-              "start": null,
-              "end": null
+              "start": 43.321,
+              "end": 45.625
             },
             {
               "subtitle": "不要把用途页写进每一个主项里再念一遍。",
-              "start": null,
-              "end": null
+              "start": 45.885,
+              "end": 48.7
             },
             {
               "subtitle": "报告号 0，表示这个接口不用编号。",
-              "start": null,
-              "end": null
+              "start": 49.55,
+              "end": 51.925
             },
             {
               "subtitle": "数据里也就没有那一个字节。",
-              "start": null,
-              "end": null
+              "start": 52.185,
+              "end": 53.891
             },
             {
               "subtitle": "只要有一份报告用了非 0 的号。",
-              "start": null,
-              "end": null
+              "start": 54.151,
+              "end": 56.421
             },
             {
               "subtitle": "同一接口上的每一份报告都要有号。",
-              "start": null,
-              "end": null
+              "start": 56.681,
+              "end": 59.129
             },
             {
               "subtitle": "启动协议的报告本身不带这个字节。",
-              "start": null,
-              "end": null
+              "start": 59.389,
+              "end": 62.203
             },
             {
               "subtitle": "即使描述符里用了编号，启动格式也不带。",
-              "start": null,
-              "end": null
+              "start": 62.463,
+              "end": 66.008
             },
             {
               "subtitle": "全局项会留下来，局部项只管一笔。",
-              "start": null,
-              "end": null
+              "start": 66.858,
+              "end": 69.612
             },
             {
               "subtitle": "用了报告号，就不能只给其中一份。",
-              "start": null,
-              "end": null
+              "start": 69.872,
+              "end": 72.181
             },
             {
               "subtitle": "启动报告不在数据前再加一字节编号。",
-              "start": null,
-              "end": null
+              "start": 72.441,
+              "end": 75.56
             },
             {
               "subtitle": "下一集讲用途页，和三种集合。",
-              "start": null,
-              "end": null
+              "start": 76.41,
+              "end": 79.71
             }
           ],
           "spec": [
@@ -12600,52 +12600,52 @@
           "module": "cls-hid",
           "coverLabel": "用途页",
           "cover": "/audio-courses/usb-hid/04-usage-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 97,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 75.118,
+          "audio": "/audio-courses/usb-hid/04-usage/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-hid/04-usage/audio.mp3",
+            "srt": "/audio-courses/usb-hid/04-usage/audio.srt",
+            "vtt": "/audio-courses/usb-hid/04-usage/audio.vtt",
+            "lrc": "/audio-courses/usb-hid/04-usage/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 16.769
             },
             {
               "title": "章节：页加编号",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 26.844
             },
             {
               "title": "章节：三种集合",
               "kind": "chapter",
               "cue": 13,
-              "start": null
+              "start": 42.632
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 20,
-              "start": null
+              "start": 62.186
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 23,
-              "start": null
+              "start": 71.266
             }
           ],
           "diagrams": [
@@ -12659,123 +12659,123 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "字节怎么分组，上一集讲过。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 13.107
             },
             {
               "subtitle": "这一集讲这些字节在语义上是什么。",
-              "start": null,
-              "end": null
+              "start": 13.367,
+              "end": 15.919
             },
             {
               "subtitle": "用途是页，加上页里的编号。",
-              "start": null,
-              "end": null
+              "start": 16.769,
+              "end": 19.607
             },
             {
               "subtitle": "集合把一组用途圈成一个功能。",
-              "start": null,
-              "end": null
+              "start": 19.867,
+              "end": 22.569
             },
             {
               "subtitle": "多个顶层集合，就要用报告号分开。",
-              "start": null,
-              "end": null
+              "start": 22.829,
+              "end": 25.994
             },
             {
               "subtitle": "一个用途不是一个孤立的小数。",
-              "start": null,
-              "end": null
+              "start": 26.844,
+              "end": 29.247
             },
             {
               "subtitle": "知识库按 32 位来讲：高半是页，低半是号。",
-              "start": null,
-              "end": null
+              "start": 29.507,
+              "end": 33.577
             },
             {
               "subtitle": "键盘页和灯页，号可以一样，页不一样。",
-              "start": null,
-              "end": null
+              "start": 33.837,
+              "end": 37.036
             },
             {
               "subtitle": "所以不能只拿一个字节去对名字。",
-              "start": null,
-              "end": null
+              "start": 37.296,
+              "end": 40.248
             },
             {
               "subtitle": "先问它在哪一页。",
-              "start": null,
-              "end": null
+              "start": 40.508,
+              "end": 41.782
             },
             {
               "subtitle": "应用集合是一个功能的外框。",
-              "start": null,
-              "end": null
+              "start": 42.632,
+              "end": 44.586
             },
             {
               "subtitle": "键盘是一个，鼠标是另一个。",
-              "start": null,
-              "end": null
+              "start": 44.846,
+              "end": 47.4
             },
             {
               "subtitle": "物理集合表示它们长在同一块硬件上。",
-              "start": null,
-              "end": null
+              "start": 47.66,
+              "end": 50.776
             },
             {
               "subtitle": "逻辑集合只是描述符里的分组。",
-              "start": null,
-              "end": null
+              "start": 51.036,
+              "end": 53.4
             },
             {
               "subtitle": "一台设备可以有多个顶层应用集合。",
-              "start": null,
-              "end": null
+              "start": 53.66,
+              "end": 56.618
             },
             {
               "subtitle": "报告之间用报告号区分。",
-              "start": null,
-              "end": null
+              "start": 56.878,
+              "end": 59.084
             },
             {
               "subtitle": "这和上一集的规矩是同一条。",
-              "start": null,
-              "end": null
+              "start": 59.344,
+              "end": 61.336
             },
             {
               "subtitle": "先有页，再有页里的号。",
-              "start": null,
-              "end": null
+              "start": 62.186,
+              "end": 63.985
             },
             {
               "subtitle": "应用集合圈功能，物理集合圈硬件。",
-              "start": null,
-              "end": null
+              "start": 64.245,
+              "end": 67.45
             },
             {
               "subtitle": "多个顶层集合靠报告号分开。",
-              "start": null,
-              "end": null
+              "start": 67.71,
+              "end": 70.416
             },
             {
               "subtitle": "下一集把启动键盘的 8 个字节按位走完。",
-              "start": null,
-              "end": null
+              "start": 71.266,
+              "end": 74.318
             }
           ],
           "spec": [
@@ -13023,52 +13023,52 @@
           "module": "cls-hid-adv",
           "coverLabel": "启动键盘",
           "cover": "/audio-courses/usb-hid/05-keyboard-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 111,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 81.086,
+          "audio": "/audio-courses/usb-hid/05-keyboard/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-hid/05-keyboard/audio.mp3",
+            "srt": "/audio-courses/usb-hid/05-keyboard/audio.srt",
+            "vtt": "/audio-courses/usb-hid/05-keyboard/audio.vtt",
+            "lrc": "/audio-courses/usb-hid/05-keyboard/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 17.178
             },
             {
               "title": "章节：八个字节",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 24.269
             },
             {
               "title": "章节：和全键无冲分开",
               "kind": "chapter",
               "cue": 15,
-              "start": null
+              "start": 44.269
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 21,
-              "start": null
+              "start": 65.241
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 24,
-              "start": null
+              "start": 73.2
             }
           ],
           "diagrams": [
@@ -13082,133 +13082,133 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "从这一集起，看具体的启动报告。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 13.724
             },
             {
               "subtitle": "先把键盘的 8 个字节记住。",
-              "start": null,
-              "end": null
+              "start": 13.984,
+              "end": 16.328
             },
             {
               "subtitle": "启动键盘的输入报告固定 8 字节。",
-              "start": null,
-              "end": null
+              "start": 17.178,
+              "end": 19.894
             },
             {
               "subtitle": "第 0 字节是修饰键。",
-              "start": null,
-              "end": null
+              "start": 20.154,
+              "end": 21.513
             },
             {
               "subtitle": "这 8 字节里没有报告号。",
-              "start": null,
-              "end": null
+              "start": 21.773,
+              "end": 23.419
             },
             {
               "subtitle": "子类是 1，协议是 1，这才是启动键盘。",
-              "start": null,
-              "end": null
+              "start": 24.269,
+              "end": 27.944
             },
             {
               "subtitle": "启动协议下，输入报告固定 8 字节。",
-              "start": null,
-              "end": null
+              "start": 28.204,
+              "end": 31.196
             },
             {
               "subtitle": "它不跟着报告描述符变长。",
-              "start": null,
-              "end": null
+              "start": 31.456,
+              "end": 33.807
             },
             {
               "subtitle": "第 0 字节是 8 个修饰键的位图。",
-              "start": null,
-              "end": null
+              "start": 34.068,
+              "end": 36.425
             },
             {
               "subtitle": "第 1 字节保留。",
-              "start": null,
-              "end": null
+              "start": 36.685,
+              "end": 37.774
             },
             {
               "subtitle": "第 2 到第 7 字节，是最多 6 个键码。",
-              "start": null,
-              "end": null
+              "start": 38.034,
+              "end": 40.412
             },
             {
               "subtitle": "这 8 字节前面，不加报告号。",
-              "start": null,
-              "end": null
+              "start": 40.672,
+              "end": 43.419
             },
             {
               "subtitle": "6 个键码满了，再按就会冲突。",
-              "start": null,
-              "end": null
+              "start": 44.269,
+              "end": 46.666
             },
             {
               "subtitle": "全键无冲要用别的报告格式。",
-              "start": null,
-              "end": null
+              "start": 46.926,
+              "end": 50.014
             },
             {
               "subtitle": "常见做法是位图，或者多个报告号。",
-              "start": null,
-              "end": null
+              "start": 50.274,
+              "end": 52.867
             },
             {
               "subtitle": "那已经不是启动协议的这 8 字节。",
-              "start": null,
-              "end": null
+              "start": 53.127,
+              "end": 55.397
             },
             {
               "subtitle": "知识库里有一份启动键盘描述符，长度 63 字节。",
-              "start": null,
-              "end": null
+              "start": 55.657,
+              "end": 60.204
             },
             {
               "subtitle": "十六进制是 3F。口播只记这个长度，不念整份。",
-              "start": null,
-              "end": null
+              "start": 60.464,
+              "end": 64.391
             },
             {
               "subtitle": "启动键盘：8 字节，修饰键在最前。",
-              "start": null,
-              "end": null
+              "start": 65.241,
+              "end": 68.557
             },
             {
               "subtitle": "没有报告号字节。",
-              "start": null,
-              "end": null
+              "start": 68.817,
+              "end": 70.085
             },
             {
               "subtitle": "全键无冲是另一份报告。",
-              "start": null,
-              "end": null
+              "start": 70.345,
+              "end": 72.35
             },
             {
               "subtitle": "下一集是启动鼠标，和消费类按键。",
-              "start": null,
-              "end": null
+              "start": 73.2,
+              "end": 76.138
             },
             {
               "subtitle": "整份描述符放在节目备注，不在口播里逐字节念。",
-              "start": null,
-              "end": null
+              "start": 76.398,
+              "end": 80.286
             }
           ],
           "spec": [
@@ -13471,52 +13471,52 @@
           "module": "cls-hid-adv",
           "coverLabel": "鼠标",
           "cover": "/audio-courses/usb-hid/06-mouse-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 103,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 80.263,
+          "audio": "/audio-courses/usb-hid/06-mouse/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-hid/06-mouse/audio.mp3",
+            "srt": "/audio-courses/usb-hid/06-mouse/audio.srt",
+            "vtt": "/audio-courses/usb-hid/06-mouse/audio.vtt",
+            "lrc": "/audio-courses/usb-hid/06-mouse/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 18.423
             },
             {
               "title": "章节：鼠标的三个字节",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 28.708
             },
             {
               "title": "章节：多媒体不是键盘页",
               "kind": "chapter",
               "cue": 15,
-              "start": null
+              "start": 46.989
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 21,
-              "start": null
+              "start": 63.529
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 24,
-              "start": null
+              "start": 74.365
             }
           ],
           "diagrams": [
@@ -13530,133 +13530,133 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "键盘的 8 字节可以收起来了。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 13.31
             },
             {
               "subtitle": "这一集看鼠标，再看多媒体键为什么是另一页。",
-              "start": null,
-              "end": null
+              "start": 13.57,
+              "end": 17.573
             },
             {
               "subtitle": "启动鼠标的基础报告是 3 字节。",
-              "start": null,
-              "end": null
+              "start": 18.423,
+              "end": 21.028
             },
             {
               "subtitle": "消费类按键在另一张用途页。",
-              "start": null,
-              "end": null
+              "start": 21.288,
+              "end": 24.023
             },
             {
               "subtitle": "完整描述符留在备注，口播不逐项念。",
-              "start": null,
-              "end": null
+              "start": 24.283,
+              "end": 27.858
             },
             {
               "subtitle": "启动鼠标的协议号是 2。",
-              "start": null,
-              "end": null
+              "start": 28.708,
+              "end": 30.364
             },
             {
               "subtitle": "基础输入报告是 3 字节。",
-              "start": null,
-              "end": null
+              "start": 30.624,
+              "end": 32.61
             },
             {
               "subtitle": "第 0 字节是按钮。",
-              "start": null,
-              "end": null
+              "start": 32.87,
+              "end": 34.211
             },
             {
               "subtitle": "后面两字节是 X 和 Y。",
-              "start": null,
-              "end": null
+              "start": 34.471,
+              "end": 36.512
             },
             {
               "subtitle": "滚轮常常再多一字节。",
-              "start": null,
-              "end": null
+              "start": 36.772,
+              "end": 38.976
             },
             {
               "subtitle": "那一字节不是每只启动鼠标都必须有的。",
-              "start": null,
-              "end": null
+              "start": 39.236,
+              "end": 42.449
             },
             {
               "subtitle": "所以口播把基础格式说成 3 字节。",
-              "start": null,
-              "end": null
+              "start": 42.709,
+              "end": 46.139
             },
             {
               "subtitle": "音量、播放、静音，不在键盘页上。",
-              "start": null,
-              "end": null
+              "start": 46.989,
+              "end": 50.264
             },
             {
               "subtitle": "它们在消费类用途页。",
-              "start": null,
-              "end": null
+              "start": 50.524,
+              "end": 52.32
             },
             {
               "subtitle": "常常是另一个顶层集合。",
-              "start": null,
-              "end": null
+              "start": 52.58,
+              "end": 54.513
             },
             {
               "subtitle": "集合之间用报告号分开。",
-              "start": null,
-              "end": null
+              "start": 54.773,
+              "end": 57.034
             },
             {
               "subtitle": "完整的一份描述符，备注里有课文链接。",
-              "start": null,
-              "end": null
+              "start": 57.294,
+              "end": 60.257
             },
             {
               "subtitle": "口播不把每一项的字节念完。",
-              "start": null,
-              "end": null
+              "start": 60.517,
+              "end": 62.679
             },
             {
               "subtitle": "启动鼠标先记按钮、X、Y。",
-              "start": null,
-              "end": null
+              "start": 63.529,
+              "end": 66.884
             },
             {
               "subtitle": "多媒体键换一页，也常换一个集合。",
-              "start": null,
-              "end": null
+              "start": 67.144,
+              "end": 69.943
             },
             {
               "subtitle": "描述符正文在备注，不在字幕里。",
-              "start": null,
-              "end": null
+              "start": 70.203,
+              "end": 73.515
             },
             {
               "subtitle": "人机接口这一张到这里。",
-              "start": null,
-              "end": null
+              "start": 74.365,
+              "end": 76.292
             },
             {
               "subtitle": "接口和供电，在 Type-C 那张专题。",
-              "start": null,
-              "end": null
+              "start": 76.552,
+              "end": 79.463
             }
           ],
           "spec": [
@@ -13932,7 +13932,7 @@
       "coverSmall": "/audio-courses/usb-intermediate/album-960.png",
       "textPack": "/audio-courses/usb-intermediate/album-text.zip",
       "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-      "formatStatus": "preferred-not-yet-tried",
+      "formatStatus": "riff-48khz-16bit-mono-pcm",
       "episodes": [
         {
           "id": "01-hub-ports",
@@ -13940,64 +13940,64 @@
           "module": "core-hub-power",
           "coverLabel": "端口状态",
           "cover": "/audio-courses/usb-intermediate/01-hub-ports-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 235,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 189.122,
+          "audio": "/audio-courses/usb-intermediate/01-hub-ports/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-intermediate/01-hub-ports/audio.mp3",
+            "srt": "/audio-courses/usb-intermediate/01-hub-ports/audio.srt",
+            "vtt": "/audio-courses/usb-intermediate/01-hub-ports/audio.vtt",
+            "lrc": "/audio-courses/usb-intermediate/01-hub-ports/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 6,
-              "start": null
+              "start": 24.924
             },
             {
               "title": "章节：集线器里的三块",
               "kind": "chapter",
               "cue": 10,
-              "start": null
+              "start": 38.404
             },
             {
               "title": "章节：插上之后，主机怎么知道",
               "kind": "chapter",
               "cue": 17,
-              "start": null
+              "start": 62.394
             },
             {
               "title": "章节：供电和过流",
               "kind": "chapter",
               "cue": 26,
-              "start": null
+              "start": 98.747
             },
             {
               "title": "章节：树有多深",
               "kind": "chapter",
               "cue": 34,
-              "start": null
+              "start": 128.579
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 41,
-              "start": null
+              "start": 161.868
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 45,
-              "start": null
+              "start": 177.316
             }
           ],
           "diagrams": [
@@ -14011,243 +14011,243 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "专辑叫 USB 进阶，一共四集。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 14.333
             },
             {
               "subtitle": "上一张专辑停在枚举。这一张从集线器接着讲。",
-              "start": null,
-              "end": null
+              "start": 14.593,
+              "end": 19.869
             },
             {
               "subtitle": "这一集只讲端口和热插拔，不讲分裂事务。",
-              "start": null,
-              "end": null
+              "start": 20.129,
+              "end": 24.074
             },
             {
               "subtitle": "集线器自己也是一台设备。",
-              "start": null,
-              "end": null
+              "start": 24.924,
+              "end": 26.836
             },
             {
               "subtitle": "热插拔不是魔法，是一条轮询链。",
-              "start": null,
-              "end": null
+              "start": 27.096,
+              "end": 30.567
             },
             {
               "subtitle": "端口电源可以按口开，也可以整组开。",
-              "start": null,
-              "end": null
+              "start": 30.827,
+              "end": 33.695
             },
             {
               "subtitle": "层数和地址有上限，超了常常没有报错。",
-              "start": null,
-              "end": null
+              "start": 33.955,
+              "end": 37.554
             },
             {
               "subtitle": "往上只有一个口，往下可以有很多口。",
-              "start": null,
-              "end": null
+              "start": 38.404,
+              "end": 41.495
             },
             {
               "subtitle": "中继器负责电气上的转发和连接检测。",
-              "start": null,
-              "end": null
+              "start": 41.755,
+              "end": 44.731
             },
             {
               "subtitle": "控制器才是协议里的那台设备。",
-              "start": null,
-              "end": null
+              "start": 44.991,
+              "end": 47.196
             },
             {
               "subtitle": "它也要从地址 0 被枚举，也有端点 0。",
-              "start": null,
-              "end": null
+              "start": 47.456,
+              "end": 50.897
             },
             {
               "subtitle": "类代码是十六进制 09。",
-              "start": null,
-              "end": null
+              "start": 51.157,
+              "end": 53.751
             },
             {
               "subtitle": "第三块是事务转换器，只有高速集线器才有。",
-              "start": null,
-              "end": null
+              "start": 54.011,
+              "end": 57.871
             },
             {
               "subtitle": "慢设备怎么穿过高速总线，下一集再拆。",
-              "start": null,
-              "end": null
+              "start": 58.131,
+              "end": 61.544
             },
             {
               "subtitle": "设备用上拉电阻告诉下行口：我在。",
-              "start": null,
-              "end": null
+              "start": 62.394,
+              "end": 66.231
             },
             {
               "subtitle": "下行口这边有下拉，电压一变，状态位就置上。",
-              "start": null,
-              "end": null
+              "start": 66.491,
+              "end": 70.189
             },
             {
               "subtitle": "知识库写的是 15 千欧下拉。这句按课文记，不编章节号。",
-              "start": null,
-              "end": null
+              "start": 70.449,
+              "end": 75.657
             },
             {
               "subtitle": "置上的是连接变更位，名字叫 C_PORT_CONNECTION。",
-              "start": null,
-              "end": null
+              "start": 75.917,
+              "end": 80.112
             },
             {
               "subtitle": "主机的集线器驱动在轮询这些变更位。",
-              "start": null,
-              "end": null
+              "start": 80.372,
+              "end": 83.97
             },
             {
               "subtitle": "看见了，就复位这个端口，然后才开始枚举。",
-              "start": null,
-              "end": null
+              "start": 84.23,
+              "end": 87.222
             },
             {
               "subtitle": "所以热插拔的协议实现，就是这条轮询链。",
-              "start": null,
-              "end": null
+              "start": 87.482,
+              "end": 91.135
             },
             {
               "subtitle": "变更位的清除方式是写 1 清除。",
-              "start": null,
-              "end": null
+              "start": 91.395,
+              "end": 94.101
             },
             {
               "subtitle": "不是写 0。排错时别把方向记反。",
-              "start": null,
-              "end": null
+              "start": 94.361,
+              "end": 97.897
             },
             {
               "subtitle": "有的集线器每个口单独供电。",
-              "start": null,
-              "end": null
+              "start": 98.747,
+              "end": 101.269
             },
             {
               "subtitle": "主机可以用端口特性把某一个下行口的电关掉。",
-              "start": null,
-              "end": null
+              "start": 101.529,
+              "end": 105.098
             },
             {
               "subtitle": "有的集线器是分组供电，几个口一起开、一起关。",
-              "start": null,
-              "end": null
+              "start": 105.358,
+              "end": 108.949
             },
             {
               "subtitle": "分组供电省成本，坏处是一个口出问题会连累邻居。",
-              "start": null,
-              "end": null
+              "start": 109.209,
+              "end": 114.06
             },
             {
               "subtitle": "电流超限时，过流位会被置上，主机可以关口。",
-              "start": null,
-              "end": null
+              "start": 114.32,
+              "end": 117.856
             },
             {
               "subtitle": "复位做完，端口进入使能。",
-              "start": null,
-              "end": null
+              "start": 118.117,
+              "end": 120.819
             },
             {
               "subtitle": "失败的话，主机会再复位几次，然后放弃。",
-              "start": null,
-              "end": null
+              "start": 121.079,
+              "end": 123.969
             },
             {
               "subtitle": "设备看起来像假死，有时就是卡在这一步。",
-              "start": null,
-              "end": null
+              "start": 124.229,
+              "end": 127.729
             },
             {
               "subtitle": "层数含根集线器，最多 7 层。",
-              "start": null,
-              "end": null
+              "start": 128.579,
+              "end": 131.552
             },
             {
               "subtitle": "根算一层。设备和主机之间，最多再串 5 个非根集线器。",
-              "start": null,
-              "end": null
+              "start": 131.812,
+              "end": 137.474
             },
             {
               "subtitle": "这是传播延迟的限制，不是厂商随便写的规格。",
-              "start": null,
-              "end": null
+              "start": 137.734,
+              "end": 141.829
             },
             {
               "subtitle": "地址有 7 位。0 留给还没分配地址的设备。",
-              "start": null,
-              "end": null
+              "start": 142.089,
+              "end": 146.316
             },
             {
               "subtitle": "所以最多 127 个可寻址设备，集线器自己也算。",
-              "start": null,
-              "end": null
+              "start": 146.576,
+              "end": 151.079
             },
             {
               "subtitle": "超限的表现常常是：多插的那台不枚举，也没有一句报错。",
-              "start": null,
-              "end": null
+              "start": 151.339,
+              "end": 156.49
             },
             {
               "subtitle": "排查外设时，先数一层里的集线器，别只盯着设备。",
-              "start": null,
-              "end": null
+              "start": 156.75,
+              "end": 161.018
             },
             {
               "subtitle": "集线器是设备，类代码十六进制 09。",
-              "start": null,
-              "end": null
+              "start": 161.868,
+              "end": 165.222
             },
             {
               "subtitle": "热插拔靠变更位，主机轮询到了才复位、才枚举。",
-              "start": null,
-              "end": null
+              "start": 165.482,
+              "end": 170.118
             },
             {
               "subtitle": "变更位写 1 才清除。",
-              "start": null,
-              "end": null
+              "start": 170.378,
+              "end": 173.149
             },
             {
               "subtitle": "7 层和 127 个地址，两个上限一起算。",
-              "start": null,
-              "end": null
+              "start": 173.409,
+              "end": 176.466
             },
             {
               "subtitle": "下一集讲事务转换器。",
-              "start": null,
-              "end": null
+              "start": 177.316,
+              "end": 179.34
             },
             {
               "subtitle": "高速集线器下面挂全速或低速设备时，不能让慢设备占住整条高速总线。",
-              "start": null,
-              "end": null
+              "start": 179.6,
+              "end": 185.78
             },
             {
               "subtitle": "主机用的办法叫分裂事务。",
-              "start": null,
-              "end": null
+              "start": 186.04,
+              "end": 188.322
             }
           ],
           "spec": [
@@ -14631,64 +14631,64 @@
           "module": "core-hub-power",
           "coverLabel": "分裂事务",
           "cover": "/audio-courses/usb-intermediate/02-hub-split-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 218,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 176.11,
+          "audio": "/audio-courses/usb-intermediate/02-hub-split/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-intermediate/02-hub-split/audio.mp3",
+            "srt": "/audio-courses/usb-intermediate/02-hub-split/audio.srt",
+            "vtt": "/audio-courses/usb-intermediate/02-hub-split/audio.vtt",
+            "lrc": "/audio-courses/usb-intermediate/02-hub-split/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 4,
-              "start": null
+              "start": 16.201
             },
             {
               "title": "章节：问题是什么",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 30.146
             },
             {
               "title": "章节：两拍怎么走",
               "kind": "chapter",
               "cue": 14,
-              "start": null
+              "start": 59.33
             },
             {
               "title": "章节：一个转换器还是每个口一个",
               "kind": "chapter",
               "cue": 21,
-              "start": null
+              "start": 92.825
             },
             {
               "title": "章节：3.x 为什么不用它",
               "kind": "chapter",
               "cue": 27,
-              "start": null
+              "start": 124.424
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 32,
-              "start": null
+              "start": 149.0
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 36,
-              "start": null
+              "start": 164.692
             }
           ],
           "diagrams": [
@@ -14702,198 +14702,198 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.343
             },
             {
               "subtitle": "上一集说，高速集线器里有一块事务转换器。",
-              "start": null,
-              "end": null
+              "start": 7.603,
+              "end": 11.119
             },
             {
               "subtitle": "这一集就讲它为什么存在，以及主机怎么跟它配合。",
-              "start": null,
-              "end": null
+              "start": 11.379,
+              "end": 15.351
             },
             {
               "subtitle": "慢设备不能占住 480 兆比特的总线。",
-              "start": null,
-              "end": null
+              "start": 16.201,
+              "end": 19.475
             },
             {
               "subtitle": "分裂事务分成开始和完成两拍。",
-              "start": null,
-              "end": null
+              "start": 19.735,
+              "end": 22.857
             },
             {
               "subtitle": "单转换器和多转换器，差在口与口会不会互相拖累。",
-              "start": null,
-              "end": null
+              "start": 23.117,
+              "end": 27.143
             },
             {
               "subtitle": "超速那一侧不再用这一套。",
-              "start": null,
-              "end": null
+              "start": 27.403,
+              "end": 29.296
             },
             {
               "subtitle": "高速集线器的上行，跑的是高速。",
-              "start": null,
-              "end": null
+              "start": 30.146,
+              "end": 33.155
             },
             {
               "subtitle": "它的某个下行口上，可能是全速键盘，或低速鼠标。",
-              "start": null,
-              "end": null
+              "start": 33.415,
+              "end": 37.172
             },
             {
               "subtitle": "如果主机让这台慢设备直接占住上行，整棵树上的高速设备都要等。",
-              "start": null,
-              "end": null
+              "start": 37.432,
+              "end": 42.816
             },
             {
               "subtitle": "所以转换器把高速一侧的描述，翻译成下行口上真正的慢速事务。",
-              "start": null,
-              "end": null
+              "start": 43.076,
+              "end": 49.881
             },
             {
               "subtitle": "慢事务在集线器下面的那一小段总线上做完。",
-              "start": null,
-              "end": null
+              "start": 50.141,
+              "end": 54.532
             },
             {
               "subtitle": "高速总线只在开始和取结果时被占用一下。",
-              "start": null,
-              "end": null
+              "start": 54.792,
+              "end": 58.48
             },
             {
               "subtitle": "第一拍叫开始分裂。主机把这次事务的描述交给转换器。",
-              "start": null,
-              "end": null
+              "start": 59.33,
+              "end": 63.918
             },
             {
               "subtitle": "转换器再在全速或低速那一侧，把真实事务做完。",
-              "start": null,
-              "end": null
+              "start": 64.178,
+              "end": 68.424
             },
             {
               "subtitle": "第二拍叫完成分裂。主机过一会儿回来取结果。",
-              "start": null,
-              "end": null
+              "start": 68.684,
+              "end": 73.246
             },
             {
               "subtitle": "知识库用一张图把这个顺序画成：开始、执行、再取回。",
-              "start": null,
-              "end": null
+              "start": 73.506,
+              "end": 78.928
             },
             {
               "subtitle": "口播不念图里的箭头，只记这三步。",
-              "start": null,
-              "end": null
+              "start": 79.188,
+              "end": 82.355
             },
             {
               "subtitle": "主机把慢设备的带宽，按开销排进微帧。",
-              "start": null,
-              "end": null
+              "start": 82.615,
+              "end": 86.286
             },
             {
               "subtitle": "转换器自己还有一段全速的帧时间。两边的时间表不是同一张。",
-              "start": null,
-              "end": null
+              "start": 86.546,
+              "end": 91.975
             },
             {
               "subtitle": "单转换器：所有下行口共用一块。",
-              "start": null,
-              "end": null
+              "start": 92.825,
+              "end": 96.022
             },
             {
               "subtitle": "一个慢设备忙的时候，别的口上的慢设备也要排队。",
-              "start": null,
-              "end": null
+              "start": 96.282,
+              "end": 100.549
             },
             {
               "subtitle": "多转换器：每个口一块。一个口上的键盘，拖不垮另一个口上的 U 盘。",
-              "start": null,
-              "end": null
+              "start": 100.809,
+              "end": 107.266
             },
             {
               "subtitle": "知识库写：多转换器把 bDeviceProtocol 设成 2。",
-              "start": null,
-              "end": null
+              "start": 107.526,
+              "end": 112.391
             },
             {
               "subtitle": "这是课文里的字段值，口播不另编规范表号。",
-              "start": null,
-              "end": null
+              "start": 112.651,
+              "end": 116.792
             },
             {
               "subtitle": "多口集线器上，U 盘忽然变慢或掉线，先怀疑是不是单转换器被慢设备占住了。",
-              "start": null,
-              "end": null
+              "start": 117.052,
+              "end": 123.574
             },
             {
               "subtitle": "USB 3.x 的集线器分成两半。",
-              "start": null,
-              "end": null
+              "start": 124.424,
+              "end": 127.204
             },
             {
               "subtitle": "超速那一半用路由字符串把包送到该去的口，不再对所有下行口广播。",
-              "start": null,
-              "end": null
+              "start": 127.464,
+              "end": 133.117
             },
             {
               "subtitle": "全速和低速仍由 2.0 那一半处理，转换器还在那一半里。",
-              "start": null,
-              "end": null
+              "start": 133.377,
+              "end": 138.423
             },
             {
               "subtitle": "所以分裂事务没有消失，它只是不再负责超速域。",
-              "start": null,
-              "end": null
+              "start": 138.683,
+              "end": 142.957
             },
             {
               "subtitle": "排错时先分清：掉速的是 2.0 设备，还是 3.x 设备。",
-              "start": null,
-              "end": null
+              "start": 143.217,
+              "end": 148.15
             },
             {
               "subtitle": "分裂事务是为了不让慢设备占住高速总线。",
-              "start": null,
-              "end": null
+              "start": 149.0,
+              "end": 152.447
             },
             {
               "subtitle": "主机先发起，过后再来取结果。",
-              "start": null,
-              "end": null
+              "start": 152.707,
+              "end": 155.186
             },
             {
               "subtitle": "多转换器是按口分开的，单转换器是全口共用。",
-              "start": null,
-              "end": null
+              "start": 155.446,
+              "end": 159.399
             },
             {
               "subtitle": "3.x 的超速路径改用路由，不靠分裂。",
-              "start": null,
-              "end": null
+              "start": 159.659,
+              "end": 163.842
             },
             {
               "subtitle": "下一集离开拓扑，讲电源。",
-              "start": null,
-              "end": null
+              "start": 164.692,
+              "end": 167.517
             },
             {
               "subtitle": "总线空闲多久算挂起，远程唤醒要先拿到什么授权。",
-              "start": null,
-              "end": null
+              "start": 167.777,
+              "end": 172.741
             },
             {
               "subtitle": "还有一个更短的睡眠，叫 LPM。",
-              "start": null,
-              "end": null
+              "start": 173.001,
+              "end": 175.31
             }
           ],
           "spec": [
@@ -15235,64 +15235,64 @@
           "module": "core-hub-power",
           "coverLabel": "挂起唤醒",
           "cover": "/audio-courses/usb-intermediate/03-suspend-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 292,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 217.882,
+          "audio": "/audio-courses/usb-intermediate/03-suspend/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-intermediate/03-suspend/audio.mp3",
+            "srt": "/audio-courses/usb-intermediate/03-suspend/audio.srt",
+            "vtt": "/audio-courses/usb-intermediate/03-suspend/audio.vtt",
+            "lrc": "/audio-courses/usb-intermediate/03-suspend/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 4,
-              "start": null
+              "start": 16.59
             },
             {
               "title": "章节：怎样算挂起",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 35.357
             },
             {
               "title": "章节：谁来把总线叫回来",
               "kind": "chapter",
               "cue": 15,
-              "start": null
+              "start": 66.738
             },
             {
               "title": "章节：授权和选择性挂起",
               "kind": "chapter",
               "cue": 23,
-              "start": null
+              "start": 110.197
             },
             {
               "title": "章节：LPM 不是同一种睡",
               "kind": "chapter",
               "cue": 31,
-              "start": null
+              "start": 146.91
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 38,
-              "start": null
+              "start": 181.853
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 43,
-              "start": null
+              "start": 204.5
             }
           ],
           "diagrams": [
@@ -15306,233 +15306,233 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.343
             },
             {
               "subtitle": "这一集讲 USB 2.0 怎么把总线睡下去，又怎么叫回来。",
-              "start": null,
-              "end": null
+              "start": 7.603,
+              "end": 11.94
             },
             {
               "subtitle": "能对上规范节的时间会念出来。对不上的，这一集不念。",
-              "start": null,
-              "end": null
+              "start": 12.2,
+              "end": 15.74
             },
             {
               "subtitle": "挂起的开关，是主机停发帧起始。",
-              "start": null,
-              "end": null
+              "start": 16.59,
+              "end": 20.221
             },
             {
               "subtitle": "设备靠空闲计时进入挂起，不是靠一条“请睡觉”的令牌。",
-              "start": null,
-              "end": null
+              "start": 20.481,
+              "end": 25.195
             },
             {
               "subtitle": "远程唤醒要先被授权，而且不能醒得太早。",
-              "start": null,
-              "end": null
+              "start": 25.455,
+              "end": 28.807
             },
             {
               "subtitle": "选择性挂起只睡一棵子树。LPM 是另一档更短的睡眠。",
-              "start": null,
-              "end": null
+              "start": 29.067,
+              "end": 34.507
             },
             {
               "subtitle": "USB 2.0 把整条总线当成一个整体。",
-              "start": null,
-              "end": null
+              "start": 35.357,
+              "end": 38.396
             },
             {
               "subtitle": "主机停止发送帧起始包，就是挂起的开关。",
-              "start": null,
-              "end": null
+              "start": 38.656,
+              "end": 42.351
             },
             {
               "subtitle": "设备这边是被动的：数据线空闲超过 3.0 毫秒，就开始进入挂起。",
-              "start": null,
-              "end": null
+              "start": 42.611,
+              "end": 47.681
             },
             {
               "subtitle": "这个下限写在 USB 2.0 的 7.1.7.6。",
-              "start": null,
-              "end": null
+              "start": 47.941,
+              "end": 51.924
             },
             {
               "subtitle": "同一节还写了：挂起要在 10 毫秒内完全生效，设备这时只该吸取挂起电流。",
-              "start": null,
-              "end": null
+              "start": 52.184,
+              "end": 58.574
             },
             {
               "subtitle": "这 10 毫秒是挂起生效的上限，不是复位之后的固件时限。",
-              "start": null,
-              "end": null
+              "start": 58.834,
+              "end": 63.733
             },
             {
               "subtitle": "两件事不要记成同一个数。",
-              "start": null,
-              "end": null
+              "start": 63.993,
+              "end": 65.888
             },
             {
               "subtitle": "主机恢复时，要在下行方向驱动 K 状态，至少 20 毫秒。",
-              "start": null,
-              "end": null
+              "start": 66.738,
+              "end": 70.798
             },
             {
               "subtitle": "这个下限是 7.1.7.7 里的 TDRSMDN。",
-              "start": null,
-              "end": null
+              "start": 71.058,
+              "end": 75.312
             },
             {
               "subtitle": "恢复结束之后，到第一个帧起始，上限是 3 毫秒。同一节。",
-              "start": null,
-              "end": null
+              "start": 75.572,
+              "end": 79.807
             },
             {
               "subtitle": "设备如果想自己叫主机，叫远程唤醒。",
-              "start": null,
-              "end": null
+              "start": 80.067,
+              "end": 83.005
             },
             {
               "subtitle": "它必须先处于空闲至少 5 毫秒。这个下限叫 TWTRSM。",
-              "start": null,
-              "end": null
+              "start": 83.265,
+              "end": 89.127
             },
             {
               "subtitle": "然后它驱动 K，时长在 1 到 15 毫秒之间。这个范围叫 TDRSMUP。",
-              "start": null,
-              "end": null
+              "start": 89.387,
+              "end": 97.147
             },
             {
               "subtitle": "集线器要把这个唤醒往上送。转发或重播恢复，上限 1 毫秒，名字是 TURSM。",
-              "start": null,
-              "end": null
+              "start": 97.407,
+              "end": 104.971
             },
             {
               "subtitle": "没拿到授权就发唤醒，是固件的错，不是主机的错。",
-              "start": null,
-              "end": null
+              "start": 105.231,
+              "end": 109.347
             },
             {
               "subtitle": "授权用的是标准请求：SET_FEATURE，特性是设备远程唤醒。",
-              "start": null,
-              "end": null
+              "start": 110.197,
+              "end": 115.912
             },
             {
               "subtitle": "配置描述符里还要先声明设备具备这个能力。",
-              "start": null,
-              "end": null
+              "start": 116.172,
+              "end": 120.023
             },
             {
               "subtitle": "知识库把这个能力记在 bmAttributes 的 bit 5。",
-              "start": null,
-              "end": null
+              "start": 120.283,
+              "end": 124.273
             },
             {
               "subtitle": "口播按课文说这一位，不另编表号。",
-              "start": null,
-              "end": null
+              "start": 124.533,
+              "end": 128.254
             },
             {
               "subtitle": "三个条件叠在一起：描述符里声明了，主机授权了，挂起也满了 5 毫秒。",
-              "start": null,
-              "end": null
+              "start": 128.514,
+              "end": 134.324
             },
             {
               "subtitle": "选择性挂起不是停掉整棵树。",
-              "start": null,
-              "end": null
+              "start": 134.584,
+              "end": 136.893
             },
             {
               "subtitle": "主机对某一个端口发挂起，只睡那个口下面的子树。",
-              "start": null,
-              "end": null
+              "start": 137.153,
+              "end": 140.732
             },
             {
               "subtitle": "鼠标可以睡，U 盘可以继续传。这就是系统里那个选择性挂起开关。",
-              "start": null,
-              "end": null
+              "start": 140.992,
+              "end": 146.06
             },
             {
               "subtitle": "后来的链路电源管理，让设备进入叫 L1 的睡眠。",
-              "start": null,
-              "end": null
+              "start": 146.91,
+              "end": 151.056
             },
             {
               "subtitle": "主机发的是扩展令牌，不是把帧起始停掉那么久。",
-              "start": null,
-              "end": null
+              "start": 151.316,
+              "end": 154.952
             },
             {
               "subtitle": "知识库说它进出在几十微秒这一量级，比整条总线的挂起短得多。",
-              "start": null,
-              "end": null
+              "start": 155.212,
+              "end": 161.107
             },
             {
               "subtitle": "设备用 BOS 里的 USB 2.0 扩展能力来声明自己支持。",
-              "start": null,
-              "end": null
+              "start": 161.367,
+              "end": 165.688
             },
             {
               "subtitle": "L1 的电流档比普通挂起宽，具体毫安数这一集不念。",
-              "start": null,
-              "end": null
+              "start": 165.948,
+              "end": 171.237
             },
             {
               "subtitle": "知识库电源页写过 2.5 毫安的挂起上限，但这一页没有给出规范章节。",
-              "start": null,
-              "end": null
+              "start": 171.497,
+              "end": 177.369
             },
             {
               "subtitle": "所以这个电流不当成已经核对的事实来念。",
-              "start": null,
-              "end": null
+              "start": 177.629,
+              "end": 181.003
             },
             {
               "subtitle": "空闲超过 3.0 毫秒开始挂起，10 毫秒内要完全生效。",
-              "start": null,
-              "end": null
+              "start": 181.853,
+              "end": 186.905
             },
             {
               "subtitle": "主机恢复至少 20 毫秒的 K。",
-              "start": null,
-              "end": null
+              "start": 187.165,
+              "end": 189.691
             },
             {
               "subtitle": "远程唤醒要先空闲 5 毫秒，再驱动 1 到 15 毫秒的 K。",
-              "start": null,
-              "end": null
+              "start": 189.951,
+              "end": 194.754
             },
             {
               "subtitle": "选择性挂起只睡一个端口下面的树。",
-              "start": null,
-              "end": null
+              "start": 195.014,
+              "end": 197.919
             },
             {
               "subtitle": "LPM 的 L1 是另一档短睡眠。挂起电流的毫安数，这一集不念。",
-              "start": null,
-              "end": null
+              "start": 198.179,
+              "end": 203.65
             },
             {
               "subtitle": "下一集讲出错以后怎么办。",
-              "start": null,
-              "end": null
+              "start": 204.5,
+              "end": 206.536
             },
             {
               "subtitle": "静默丢掉、重发、STALL，还有 Babble 为什么会把端口关掉。",
-              "start": null,
-              "end": null
+              "start": 206.796,
+              "end": 212.22
             },
             {
               "subtitle": "时序表上的超时位时间，留到下一张专辑再逐项念。",
-              "start": null,
-              "end": null
+              "start": 212.48,
+              "end": 217.082
             }
           ],
           "spec": [
@@ -15939,64 +15939,64 @@
           "module": "core-hub-power",
           "coverLabel": "错误重试",
           "cover": "/audio-courses/usb-intermediate/04-errors-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 300,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 216.687,
+          "audio": "/audio-courses/usb-intermediate/04-errors/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-intermediate/04-errors/audio.mp3",
+            "srt": "/audio-courses/usb-intermediate/04-errors/audio.srt",
+            "vtt": "/audio-courses/usb-intermediate/04-errors/audio.vtt",
+            "lrc": "/audio-courses/usb-intermediate/04-errors/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 4,
-              "start": null
+              "start": 19.886
             },
             {
               "title": "章节：坏包怎么处理",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 32.934
             },
             {
               "title": "章节：序号什么时候回到 DATA0",
               "kind": "chapter",
               "cue": 16,
-              "start": null
+              "start": 76.939
             },
             {
               "title": "章节：STALL 不是 NAK",
               "kind": "chapter",
               "cue": 21,
-              "start": null
+              "start": 102.3
             },
             {
               "title": "章节：Babble 和 PING",
               "kind": "chapter",
               "cue": 29,
-              "start": null
+              "start": 138.853
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 37,
-              "start": null
+              "start": 180.949
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 41,
-              "start": null
+              "start": 199.687
             }
           ],
           "diagrams": [
@@ -16010,228 +16010,228 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.343
             },
             {
               "subtitle": "这一集讲包坏了、设备发疯了、端点拒绝了，主机和设备各自怎么办。",
-              "start": null,
-              "end": null
+              "start": 7.603,
+              "end": 13.137
             },
             {
               "subtitle": "超时到底是多少个位时间，下一张专辑按表念。这里不念那个容易记混的数。",
-              "start": null,
-              "end": null
+              "start": 13.397,
+              "end": 19.036
             },
             {
               "subtitle": "校验失败时，接收方不发握手。",
-              "start": null,
-              "end": null
+              "start": 19.886,
+              "end": 22.242
             },
             {
               "subtitle": "序号对不上时，要丢掉载荷，但仍然应答。",
-              "start": null,
-              "end": null
+              "start": 22.502,
+              "end": 26.169
             },
             {
               "subtitle": "STALL 是停下来等主机，不是“等一下再来”。",
-              "start": null,
-              "end": null
+              "start": 26.429,
+              "end": 29.419
             },
             {
               "subtitle": "Babble 会让集线器把那个口关掉。",
-              "start": null,
-              "end": null
+              "start": 29.679,
+              "end": 32.084
             },
             {
               "subtitle": "控制、批量和中断，靠握手和重传。",
-              "start": null,
-              "end": null
+              "start": 32.934,
+              "end": 37.012
             },
             {
               "subtitle": "接收方发现循环校验或位填充不对，就静默丢掉，不发握手。",
-              "start": null,
-              "end": null
+              "start": 37.272,
+              "end": 42.125
             },
             {
               "subtitle": "发送方等不到握手，就超时，把同一份数据和同一个序号再发一次。",
-              "start": null,
-              "end": null
+              "start": 42.385,
+              "end": 47.593
             },
             {
               "subtitle": "位填充从 SYNC 的最后一个 1 算起，一直算到 PID 和 CRC。",
-              "start": null,
-              "end": null
+              "start": 47.853,
+              "end": 53.51
             },
             {
               "subtitle": "包结束不算进填充。这是 USB 2.0 的 7.1.9 和 8.3.5。",
-              "start": null,
-              "end": null
+              "start": 53.77,
+              "end": 59.939
             },
             {
               "subtitle": "如果序号和接收方期望的不一致，说明这包多半是上次已经收下的重发。",
-              "start": null,
-              "end": null
+              "start": 60.199,
+              "end": 66.04
             },
             {
               "subtitle": "这时丢掉载荷，但仍然回 ACK，让发送方往前走。",
-              "start": null,
-              "end": null
+              "start": 66.299,
+              "end": 70.938
             },
             {
               "subtitle": "同步传输没有这条回路。它不握手，也不为了这一包再传一次。",
-              "start": null,
-              "end": null
+              "start": 71.198,
+              "end": 76.089
             },
             {
               "subtitle": "主机用 CLEAR_FEATURE 清除端点暂停时，两端的序号都回到 DATA0。",
-              "start": null,
-              "end": null
+              "start": 76.939,
+              "end": 82.429
             },
             {
               "subtitle": "设置配置或设置接口之后，端点序号也回到 DATA0。",
-              "start": null,
-              "end": null
+              "start": 82.689,
+              "end": 87.31
             },
             {
               "subtitle": "控制传输的建立阶段用 DATA0。数据阶段从 DATA1 开始。",
-              "start": null,
-              "end": null
+              "start": 87.57,
+              "end": 92.926
             },
             {
               "subtitle": "驱动和固件如果有一边没复位序号，第一批数据会被整段丢掉。",
-              "start": null,
-              "end": null
+              "start": 93.186,
+              "end": 97.799
             },
             {
               "subtitle": "现象常常像“重装之后第一包全没了”。",
-              "start": null,
-              "end": null
+              "start": 98.059,
+              "end": 101.45
             },
             {
               "subtitle": "NAK 的意思是：现在不行，请再来。",
-              "start": null,
-              "end": null
+              "start": 102.3,
+              "end": 105.76
             },
             {
               "subtitle": "STALL 的意思是：这一端停了，需要主机来处理。",
-              "start": null,
-              "end": null
+              "start": 106.02,
+              "end": 110.024
             },
             {
               "subtitle": "功能 STALL 挂在端点上，比如存储介质出错。",
-              "start": null,
-              "end": null
+              "start": 110.284,
+              "end": 113.457
             },
             {
               "subtitle": "主机要清除端点暂停，序号才回到 DATA0。",
-              "start": null,
-              "end": null
+              "start": 113.717,
+              "end": 117.808
             },
             {
               "subtitle": "协议 STALL 用来拒绝不认识的请求。下一个 SETUP 会把它清掉。",
-              "start": null,
-              "end": null
+              "start": 118.068,
+              "end": 122.812
             },
             {
               "subtitle": "建立阶段本身仍然要 ACK。拒绝发生在后面的数据阶段或状态阶段。",
-              "start": null,
-              "end": null
+              "start": 123.072,
+              "end": 129.858
             },
             {
               "subtitle": "主机收到这种 STALL，这次控制传输以错误结束。",
-              "start": null,
-              "end": null
+              "start": 130.118,
+              "end": 133.857
             },
             {
               "subtitle": "类驱动记下来即可，不必为此把整台设备卸掉。",
-              "start": null,
-              "end": null
+              "start": 134.117,
+              "end": 138.003
             },
             {
               "subtitle": "Babble 是包该结束了，总线上却还有活动。",
-              "start": null,
-              "end": null
+              "start": 138.853,
+              "end": 142.354
             },
             {
               "subtitle": "集线器发现之后，把这个端口禁用，免得一台坏设备拖死整棵树。",
-              "start": null,
-              "end": null
+              "start": 142.614,
+              "end": 147.53
             },
             {
               "subtitle": "这是中继器的职责，不是类驱动的职责。",
-              "start": null,
-              "end": null
+              "start": 147.79,
+              "end": 151.133
             },
             {
               "subtitle": "高速批量输出如果老被 NAK，大包会占掉整个微帧。",
-              "start": null,
-              "end": null
+              "start": 151.393,
+              "end": 155.714
             },
             {
               "subtitle": "设备可以先用 NYET 告诉主机：这包我收下了，下一包你先问我。",
-              "start": null,
-              "end": null
+              "start": 155.974,
+              "end": 160.509
             },
             {
               "subtitle": "主机随后改发 PING。PING 的回答是 ACK 或 NAK，不是 NYET。",
-              "start": null,
-              "end": null
+              "start": 160.769,
+              "end": 166.732
             },
             {
               "subtitle": "这是 USB 2.0 的 5.8.4 和 8.5.1。不要把两种握手记成同一个。",
-              "start": null,
-              "end": null
+              "start": 166.992,
+              "end": 173.473
             },
             {
               "subtitle": "知识库有一页把高速超时上限写到了全速旁边。那句数字这一集不念。",
-              "start": null,
-              "end": null
+              "start": 173.733,
+              "end": 180.099
             },
             {
               "subtitle": "坏包不握手，发送方原样重发。旧序号要 ACK，但不要把数据再交上去。",
-              "start": null,
-              "end": null
+              "start": 180.949,
+              "end": 187.635
             },
             {
               "subtitle": "清掉功能 STALL，序号回到 DATA0。",
-              "start": null,
-              "end": null
+              "start": 187.895,
+              "end": 190.516
             },
             {
               "subtitle": "Babble 关端口。PING 只回答 ACK 或 NAK。",
-              "start": null,
-              "end": null
+              "start": 190.776,
+              "end": 195.649
             },
             {
               "subtitle": "超时的位时间，下一张专辑对表。",
-              "start": null,
-              "end": null
+              "start": 195.909,
+              "end": 198.837
             },
             {
               "subtitle": "下一张专辑叫 USB 精通。",
-              "start": null,
-              "end": null
+              "start": 199.687,
+              "end": 202.539
             },
             {
               "subtitle": "它把复位、Chirp、挂起、恢复和事务超时逐项对到规范表。",
-              "start": null,
-              "end": null
+              "start": 202.799,
+              "end": 208.565
             },
             {
               "subtitle": "最后一集是 Test Mode 的五个选择器。",
-              "start": null,
-              "end": null
+              "start": 208.825,
+              "end": 211.355
             },
             {
               "subtitle": "人机接口和 Type-C 不插进这个顺序，它们是后面的专题。",
-              "start": null,
-              "end": null
+              "start": 211.615,
+              "end": 215.887
             }
           ],
           "spec": [
@@ -16635,7 +16635,7 @@
       "coverSmall": "/audio-courses/usb-superspeed/album-960.png",
       "textPack": "/audio-courses/usb-superspeed/album-text.zip",
       "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-      "formatStatus": "preferred-not-yet-tried",
+      "formatStatus": "riff-48khz-16bit-mono-pcm",
       "episodes": [
         {
           "id": "01-wires",
@@ -16643,52 +16643,52 @@
           "module": "hs-usb3",
           "coverLabel": "超速线",
           "cover": "/audio-courses/usb-superspeed/01-wires-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 117,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 87.431,
+          "audio": "/audio-courses/usb-superspeed/01-wires/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-superspeed/01-wires/audio.mp3",
+            "srt": "/audio-courses/usb-superspeed/01-wires/audio.srt",
+            "vtt": "/audio-courses/usb-superspeed/01-wires/audio.vtt",
+            "lrc": "/audio-courses/usb-superspeed/01-wires/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 21.338
             },
             {
               "title": "章节：线还在，又加了两对",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 32.267
             },
             {
               "title": "章节：速率和编码",
               "kind": "chapter",
               "cue": 13,
-              "start": null
+              "start": 48.162
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 21,
-              "start": null
+              "start": 72.066
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 24,
-              "start": null
+              "start": 82.497
             }
           ],
           "diagrams": [
@@ -16702,128 +16702,128 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "专辑叫 USB 3.x 与 LTSSM，一共三集。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 17.2
             },
             {
               "subtitle": "这一集只讲多出来的线，和两种编码。",
-              "start": null,
-              "end": null
+              "start": 17.46,
+              "end": 20.488
             },
             {
               "subtitle": "超速是另两对线，不是把 D 正 D 负加速。",
-              "start": null,
-              "end": null
+              "start": 21.338,
+              "end": 25.162
             },
             {
               "subtitle": "5 吉比特用 8b/10b。",
-              "start": null,
-              "end": null
+              "start": 25.422,
+              "end": 27.915
             },
             {
               "subtitle": "10 吉比特用 128b/132b。",
-              "start": null,
-              "end": null
+              "start": 28.175,
+              "end": 31.417
             },
             {
               "subtitle": "USB 2.0 的 D 正和 D 负还在。",
-              "start": null,
-              "end": null
+              "start": 32.267,
+              "end": 34.974
             },
             {
               "subtitle": "超速另加 SSTX 和 SSRX。",
-              "start": null,
-              "end": null
+              "start": 35.234,
+              "end": 38.919
             },
             {
               "subtitle": "它们是单向的，一发一收。",
-              "start": null,
-              "end": null
+              "start": 39.179,
+              "end": 40.86
             },
             {
               "subtitle": "所以链路是全双工。",
-              "start": null,
-              "end": null
+              "start": 41.12,
+              "end": 43.647
             },
             {
               "subtitle": "拔掉超速对，设备还可以掉回 2.0。",
-              "start": null,
-              "end": null
+              "start": 43.907,
+              "end": 47.312
             },
             {
               "subtitle": "第一代线路速率 5 吉比特每秒。",
-              "start": null,
-              "end": null
+              "start": 48.162,
+              "end": 50.351
             },
             {
               "subtitle": "编码是 8b/10b。",
-              "start": null,
-              "end": null
+              "start": 50.611,
+              "end": 52.052
             },
             {
               "subtitle": "课文写有效大约 4 吉比特每秒。",
-              "start": null,
-              "end": null
+              "start": 52.312,
+              "end": 55.208
             },
             {
               "subtitle": "第二代线路速率 10 吉比特每秒。",
-              "start": null,
-              "end": null
+              "start": 55.468,
+              "end": 58.032
             },
             {
               "subtitle": "编码换成 128b/132b。",
-              "start": null,
-              "end": null
+              "start": 58.292,
+              "end": 60.695
             },
             {
               "subtitle": "双路 10 吉比特，是 20。只在 Type-C 上。",
-              "start": null,
-              "end": null
+              "start": 60.955,
+              "end": 64.449
             },
             {
               "subtitle": "包装上的 3.2，可能是这三档里的一档。",
-              "start": null,
-              "end": null
+              "start": 64.709,
+              "end": 67.696
             },
             {
               "subtitle": "还是那句：看速率，别只看版本号。",
-              "start": null,
-              "end": null
+              "start": 67.956,
+              "end": 71.216
             },
             {
               "subtitle": "旧的一对还在，新的两对单向。",
-              "start": null,
-              "end": null
+              "start": 72.066,
+              "end": 74.61
             },
             {
               "subtitle": "5 配 8b/10b，10 配 128b/132b。",
-              "start": null,
-              "end": null
+              "start": 74.87,
+              "end": 78.707
             },
             {
               "subtitle": "20 是两路，而且要 Type-C。",
-              "start": null,
-              "end": null
+              "start": 78.967,
+              "end": 81.647
             },
             {
               "subtitle": "下一集讲链路怎么确认一个包，出错怎么重发。",
-              "start": null,
-              "end": null
+              "start": 82.497,
+              "end": 86.631
             }
           ],
           "spec": [
@@ -17086,52 +17086,52 @@
           "module": "hs-usb3",
           "coverLabel": "链路包",
           "cover": "/audio-courses/usb-superspeed/02-packets-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 97,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 77.548,
+          "audio": "/audio-courses/usb-superspeed/02-packets/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-superspeed/02-packets/audio.mp3",
+            "srt": "/audio-courses/usb-superspeed/02-packets/audio.srt",
+            "vtt": "/audio-courses/usb-superspeed/02-packets/audio.vtt",
+            "lrc": "/audio-courses/usb-superspeed/02-packets/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 18.936
             },
             {
               "title": "章节：确认和重发",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 26.702
             },
             {
               "title": "章节：信用",
               "kind": "chapter",
               "cue": 14,
-              "start": null
+              "start": 48.561
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 19,
-              "start": null
+              "start": 63.274
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 22,
-              "start": null
+              "start": 72.078
             }
           ],
           "diagrams": [
@@ -17145,118 +17145,118 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "线有了，包怎么被确认？",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 13.763
             },
             {
               "subtitle": "这一集讲链路的确认和重发，不背整张包格式。",
-              "start": null,
-              "end": null
+              "start": 14.023,
+              "end": 18.086
             },
             {
               "subtitle": "收到包要回确认。",
-              "start": null,
-              "end": null
+              "start": 18.936,
+              "end": 20.55
             },
             {
               "subtitle": "出错就请求重发。",
-              "start": null,
-              "end": null
+              "start": 20.81,
+              "end": 22.81
             },
             {
               "subtitle": "信用用来限制还没确认的包。",
-              "start": null,
-              "end": null
+              "start": 23.07,
+              "end": 25.852
             },
             {
               "subtitle": "链路命令里，LGOOD 表示收好了。",
-              "start": null,
-              "end": null
+              "start": 26.702,
+              "end": 30.108
             },
             {
               "subtitle": "LBAD 表示这一份不对，请重发。",
-              "start": null,
-              "end": null
+              "start": 30.368,
+              "end": 33.16
             },
             {
               "subtitle": "重发的是链路层的包，不是 2.0 那种三包事务。",
-              "start": null,
-              "end": null
+              "start": 33.42,
+              "end": 37.347
             },
             {
               "subtitle": "课文对超速和超速加，都写了这两条命令。",
-              "start": null,
-              "end": null
+              "start": 37.607,
+              "end": 41.571
             },
             {
               "subtitle": "序号能数到几，两代不一样。",
-              "start": null,
-              "end": null
+              "start": 41.831,
+              "end": 44.976
             },
             {
               "subtitle": "口播不把宽度念成一个数。",
-              "start": null,
-              "end": null
+              "start": 45.236,
+              "end": 47.711
             },
             {
               "subtitle": "发送方不能无限往前冲。",
-              "start": null,
-              "end": null
+              "start": 48.561,
+              "end": 50.628
             },
             {
               "subtitle": "对方用信用告诉你，缓冲还够不够。",
-              "start": null,
-              "end": null
+              "start": 50.888,
+              "end": 53.442
             },
             {
               "subtitle": "信用用完，就停，等对方还。",
-              "start": null,
-              "end": null
+              "start": 53.702,
+              "end": 55.992
             },
             {
               "subtitle": "这和 2.0 的 NAK 不是同一个机制。",
-              "start": null,
-              "end": null
+              "start": 56.252,
+              "end": 59.091
             },
             {
               "subtitle": "2.0 是事务握手。这里是链路缓冲。",
-              "start": null,
-              "end": null
+              "start": 59.351,
+              "end": 62.424
             },
             {
               "subtitle": "LGOOD 确认，LBAD 要求重发。",
-              "start": null,
-              "end": null
+              "start": 63.274,
+              "end": 66.665
             },
             {
               "subtitle": "重发单位是链路包。",
-              "start": null,
-              "end": null
+              "start": 66.925,
+              "end": 68.401
             },
             {
               "subtitle": "信用管的是还没被收走的缓冲。",
-              "start": null,
-              "end": null
+              "start": 68.661,
+              "end": 71.228
             },
             {
               "subtitle": "下一集把链路状态从握手走到 U0，再看到睡眠。",
-              "start": null,
-              "end": null
+              "start": 72.078,
+              "end": 76.748
             }
           ],
           "spec": [
@@ -17509,52 +17509,52 @@
           "module": "hs-usb3",
           "coverLabel": "状态机",
           "cover": "/audio-courses/usb-superspeed/03-ltssm-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 108,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 79.614,
+          "audio": "/audio-courses/usb-superspeed/03-ltssm/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-superspeed/03-ltssm/audio.mp3",
+            "srt": "/audio-courses/usb-superspeed/03-ltssm/audio.srt",
+            "vtt": "/audio-courses/usb-superspeed/03-ltssm/audio.vtt",
+            "lrc": "/audio-courses/usb-superspeed/03-ltssm/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 18.732
             },
             {
               "title": "章节：先握手",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 28.85
             },
             {
               "title": "章节：四个 U",
               "kind": "chapter",
               "cue": 14,
-              "start": null
+              "start": 46.316
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 21,
-              "start": null
+              "start": 65.017
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 24,
-              "start": null
+              "start": 73.882
             }
           ],
           "diagrams": [
@@ -17568,133 +17568,133 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "包能确认之后，链路自己还有状态。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 13.906
             },
             {
               "subtitle": "这一集从握手讲到 U0，再讲三种睡眠。",
-              "start": null,
-              "end": null
+              "start": 14.166,
+              "end": 17.882
             },
             {
               "subtitle": "先用低频脉冲，不靠高速时钟。",
-              "start": null,
-              "end": null
+              "start": 18.732,
+              "end": 21.68
             },
             {
               "subtitle": "U0 才是正常传数据的状态。",
-              "start": null,
-              "end": null
+              "start": 21.94,
+              "end": 24.631
             },
             {
               "subtitle": "U1、U2、U3 是越来越深的睡眠。",
-              "start": null,
-              "end": null
+              "start": 24.891,
+              "end": 28.0
             },
             {
               "subtitle": "Polling.LFPS 是一串低频脉冲。",
-              "start": null,
-              "end": null
+              "start": 28.85,
+              "end": 32.426
             },
             {
               "subtitle": "双方还不必锁定高速时钟。",
-              "start": null,
-              "end": null
+              "start": 32.686,
+              "end": 34.744
             },
             {
               "subtitle": "脉冲宽度 tBurst，0.6 到 1.4 微秒。",
-              "start": null,
-              "end": null
+              "start": 35.004,
+              "end": 37.857
             },
             {
               "subtitle": "重复周期 tRepeat，6 到 14 微秒。",
-              "start": null,
-              "end": null
+              "start": 38.117,
+              "end": 40.731
             },
             {
               "subtitle": "出处是表 6-30。",
-              "start": null,
-              "end": null
+              "start": 40.991,
+              "end": 42.845
             },
             {
               "subtitle": "握手之后才训练，再进入 U0。",
-              "start": null,
-              "end": null
+              "start": 43.105,
+              "end": 45.466
             },
             {
               "subtitle": "U0 是链路在工作。",
-              "start": null,
-              "end": null
+              "start": 46.316,
+              "end": 47.969
             },
             {
               "subtitle": "U1 睡得浅，唤醒快。",
-              "start": null,
-              "end": null
+              "start": 48.229,
+              "end": 50.222
             },
             {
               "subtitle": "U2 睡得更深。",
-              "start": null,
-              "end": null
+              "start": 50.482,
+              "end": 51.873
             },
             {
               "subtitle": "U3 是挂起，对应设备级的睡眠。",
-              "start": null,
-              "end": null
+              "start": 52.133,
+              "end": 55.309
             },
             {
               "subtitle": "从这些状态回来，仍靠 LFPS。",
-              "start": null,
-              "end": null
+              "start": 55.569,
+              "end": 58.48
             },
             {
               "subtitle": "有两个旧名字，规范文本里对不上。",
-              "start": null,
-              "end": null
+              "start": 58.74,
+              "end": 61.714
             },
             {
               "subtitle": "那两个超时，口播不念。",
-              "start": null,
-              "end": null
+              "start": 61.974,
+              "end": 64.167
             },
             {
               "subtitle": "先 LFPS，再 U0。",
-              "start": null,
-              "end": null
+              "start": 65.017,
+              "end": 67.151
             },
             {
               "subtitle": "脉冲 0.6 到 1.4 微秒，周期 6 到 14 微秒。",
-              "start": null,
-              "end": null
+              "start": 67.411,
+              "end": 71.51
             },
             {
               "subtitle": "U3 才是挂起。",
-              "start": null,
-              "end": null
+              "start": 71.77,
+              "end": 73.032
             },
             {
               "subtitle": "超速这一张到这里。",
-              "start": null,
-              "end": null
+              "start": 73.882,
+              "end": 75.321
             },
             {
               "subtitle": "USB4 的隧道不在这三集里。",
-              "start": null,
-              "end": null
+              "start": 75.581,
+              "end": 78.814
             }
           ],
           "spec": [
@@ -17970,7 +17970,7 @@
       "coverSmall": "/audio-courses/usb-typec-pd/album-960.png",
       "textPack": "/audio-courses/usb-typec-pd/album-text.zip",
       "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-      "formatStatus": "preferred-not-yet-tried",
+      "formatStatus": "riff-48khz-16bit-mono-pcm",
       "episodes": [
         {
           "id": "01-cc",
@@ -17978,52 +17978,52 @@
           "module": "pwr-typec",
           "coverLabel": "CC检测",
           "cover": "/audio-courses/usb-typec-pd/01-cc-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 102,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 72.306,
+          "audio": "/audio-courses/usb-typec-pd/01-cc/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-typec-pd/01-cc/audio.mp3",
+            "srt": "/audio-courses/usb-typec-pd/01-cc/audio.srt",
+            "vtt": "/audio-courses/usb-typec-pd/01-cc/audio.vtt",
+            "lrc": "/audio-courses/usb-typec-pd/01-cc/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 18.945
             },
             {
               "title": "章节：谁接上了哪一只脚",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 27.425
             },
             {
               "title": "章节：去抖",
               "kind": "chapter",
               "cue": 15,
-              "start": null
+              "start": 48.181
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 20,
-              "start": null
+              "start": 60.573
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 23,
-              "start": null
+              "start": 68.013
             }
           ],
           "diagrams": [
@@ -18037,123 +18037,123 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "专辑叫 Type-C 与 USB PD，一共五集。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 15.185
             },
             {
               "subtitle": "这一集只讲 CC：方向，和去抖。",
-              "start": null,
-              "end": null
+              "start": 15.445,
+              "end": 18.095
             },
             {
               "subtitle": "插头能正反插，是因为 CC 有两只脚。",
-              "start": null,
-              "end": null
+              "start": 18.945,
+              "end": 21.922
             },
             {
               "subtitle": "源端放 Rp，受端放 Rd。",
-              "start": null,
-              "end": null
+              "start": 22.182,
+              "end": 24.462
             },
             {
               "subtitle": "接上以后要等一段去抖。",
-              "start": null,
-              "end": null
+              "start": 24.722,
+              "end": 26.575
             },
             {
               "subtitle": "Type-C 有两只 CC。",
-              "start": null,
-              "end": null
+              "start": 27.425,
+              "end": 29.007
             },
             {
               "subtitle": "线缆里只连其中一路。",
-              "start": null,
-              "end": null
+              "start": 29.267,
+              "end": 31.276
             },
             {
               "subtitle": "连上的那一路，告诉主机方向。",
-              "start": null,
-              "end": null
+              "start": 31.536,
+              "end": 34.139
             },
             {
               "subtitle": "供电端用 Rp 宣传电流档。",
-              "start": null,
-              "end": null
+              "start": 34.399,
+              "end": 36.783
             },
             {
               "subtitle": "用电端用 Rd 表示自己要电。",
-              "start": null,
-              "end": null
+              "start": 37.043,
+              "end": 39.354
             },
             {
               "subtitle": "档位的名字是默认、1.5 安、3 安。",
-              "start": null,
-              "end": null
+              "start": 39.614,
+              "end": 42.725
             },
             {
               "subtitle": "电阻的具体欧姆值，课文有，这一集不背表。",
-              "start": null,
-              "end": null
+              "start": 42.985,
+              "end": 47.331
             },
             {
               "subtitle": "刚接上的电压会抖。",
-              "start": null,
-              "end": null
+              "start": 48.181,
+              "end": 49.801
             },
             {
               "subtitle": "要等 tCCDebounce。",
-              "start": null,
-              "end": null
+              "start": 50.061,
+              "end": 51.64
             },
             {
               "subtitle": "表上是 100 到 200 毫秒。",
-              "start": null,
-              "end": null
+              "start": 51.9,
+              "end": 54.155
             },
             {
               "subtitle": "出处是 Type-C 表 4-34。",
-              "start": null,
-              "end": null
+              "start": 54.415,
+              "end": 57.263
             },
             {
               "subtitle": "没等到这一窗，不要宣布已经接好。",
-              "start": null,
-              "end": null
+              "start": 57.523,
+              "end": 59.723
             },
             {
               "subtitle": "方向看哪一只 CC 连上。",
-              "start": null,
-              "end": null
+              "start": 60.573,
+              "end": 62.367
             },
             {
               "subtitle": "Rp 在源，Rd 在受。",
-              "start": null,
-              "end": null
+              "start": 62.627,
+              "end": 64.948
             },
             {
               "subtitle": "去抖 100 到 200 毫秒。",
-              "start": null,
-              "end": null
+              "start": 65.208,
+              "end": 67.163
             },
             {
               "subtitle": "下一集讲交替模式，和线缆里的电子标记。",
-              "start": null,
-              "end": null
+              "start": 68.013,
+              "end": 71.506
             }
           ],
           "spec": [
@@ -18411,52 +18411,52 @@
           "module": "pwr-typec",
           "coverLabel": "交替模式",
           "cover": "/audio-courses/usb-typec-pd/02-alt-emarker-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 103,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 76.966,
+          "audio": "/audio-courses/usb-typec-pd/02-alt-emarker/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-typec-pd/02-alt-emarker/audio.mp3",
+            "srt": "/audio-courses/usb-typec-pd/02-alt-emarker/audio.srt",
+            "vtt": "/audio-courses/usb-typec-pd/02-alt-emarker/audio.vtt",
+            "lrc": "/audio-courses/usb-typec-pd/02-alt-emarker/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 17.892
             },
             {
               "title": "章节：模式不是第二根 USB",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 28.031
             },
             {
               "title": "章节：电子标记",
               "kind": "chapter",
               "cue": 13,
-              "start": null
+              "start": 42.51
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 19,
-              "start": null
+              "start": 61.893
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 22,
-              "start": null
+              "start": 71.829
             }
           ],
           "diagrams": [
@@ -18470,118 +18470,118 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "CC 只回答方向和电流档。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 13.861
             },
             {
               "subtitle": "显示或更高功率，要另外谈。",
-              "start": null,
-              "end": null
+              "start": 14.121,
+              "end": 17.042
             },
             {
               "subtitle": "交替模式承载的是别的协议。",
-              "start": null,
-              "end": null
+              "start": 17.892,
+              "end": 20.033
             },
             {
               "subtitle": "它建立在 PD 之后，不是插上就有。",
-              "start": null,
-              "end": null
+              "start": 20.293,
+              "end": 23.066
             },
             {
               "subtitle": "更高电流的线，课文要求有电子标记。",
-              "start": null,
-              "end": null
+              "start": 23.326,
+              "end": 27.181
             },
             {
               "subtitle": "交替模式让同一只插头跑别的协议。",
-              "start": null,
-              "end": null
+              "start": 28.031,
+              "end": 30.918
             },
             {
               "subtitle": "比如显示。",
-              "start": null,
-              "end": null
+              "start": 31.178,
+              "end": 32.093
             },
             {
               "subtitle": "它不是又发现了一台 USB 设备。",
-              "start": null,
-              "end": null
+              "start": 32.353,
+              "end": 34.428
             },
             {
               "subtitle": "课文的顺序是：先有 PD，再进模式。",
-              "start": null,
-              "end": null
+              "start": 34.688,
+              "end": 38.056
             },
             {
               "subtitle": "没有这一步，不要在枚举日志里找它。",
-              "start": null,
-              "end": null
+              "start": 38.316,
+              "end": 41.66
             },
             {
               "subtitle": "课文写：超过 60 瓦，或要 5 安，线里要有标记。",
-              "start": null,
-              "end": null
+              "start": 42.51,
+              "end": 46.701
             },
             {
               "subtitle": "没有标记，源端退回 3 安。",
-              "start": null,
-              "end": null
+              "start": 46.961,
+              "end": 49.407
             },
             {
               "subtitle": "这一条课文没有给出规范表号。",
-              "start": null,
-              "end": null
+              "start": 49.667,
+              "end": 51.965
             },
             {
               "subtitle": "所以把它当成知识树里的规则，不编章节。",
-              "start": null,
-              "end": null
+              "start": 52.225,
+              "end": 56.015
             },
             {
               "subtitle": "标记芯片靠 VCONN 供电。",
-              "start": null,
-              "end": null
+              "start": 56.275,
+              "end": 58.435
             },
             {
               "subtitle": "VCONN 和 VBUS 不是同一路。",
-              "start": null,
-              "end": null
+              "start": 58.695,
+              "end": 61.043
             },
             {
               "subtitle": "交替模式在 PD 之后。",
-              "start": null,
-              "end": null
+              "start": 61.893,
+              "end": 63.719
             },
             {
               "subtitle": "高功率线要有标记，否则课文说退回 3 安。",
-              "start": null,
-              "end": null
+              "start": 63.979,
+              "end": 68.003
             },
             {
               "subtitle": "这条没有规范表号，不要替它编一个。",
-              "start": null,
-              "end": null
+              "start": 68.263,
+              "end": 70.979
             },
             {
               "subtitle": "下一集离开 Type-C，看旧的 BC 1.2 充电口。",
-              "start": null,
-              "end": null
+              "start": 71.829,
+              "end": 76.166
             }
           ],
           "spec": [
@@ -18834,52 +18834,52 @@
           "module": "pwr-bc",
           "coverLabel": "充电口",
           "cover": "/audio-courses/usb-typec-pd/03-bc12-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 102,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 76.176,
+          "audio": "/audio-courses/usb-typec-pd/03-bc12/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-typec-pd/03-bc12/audio.mp3",
+            "srt": "/audio-courses/usb-typec-pd/03-bc12/audio.srt",
+            "vtt": "/audio-courses/usb-typec-pd/03-bc12/audio.vtt",
+            "lrc": "/audio-courses/usb-typec-pd/03-bc12/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 19.386
             },
             {
               "title": "章节：三种口",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 28.904
             },
             {
               "title": "章节：专有快充不念",
               "kind": "chapter",
               "cue": 14,
-              "start": null
+              "start": 50.337
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 17,
-              "start": null
+              "start": 60.525
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 20,
-              "start": null
+              "start": 71.406
             }
           ],
           "diagrams": [
@@ -18893,108 +18893,108 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "Type-C 之前，充电口就有一套检测。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 14.204
             },
             {
               "subtitle": "名字叫 BC 1.2。这一集只讲三种口。",
-              "start": null,
-              "end": null
+              "start": 14.464,
+              "end": 18.536
             },
             {
               "subtitle": "SDP、CDP、DCP，三种口不要叫混。",
-              "start": null,
-              "end": null
+              "start": 19.386,
+              "end": 22.267
             },
             {
               "subtitle": "专用充电口把 D 正和 D 负短在一起。",
-              "start": null,
-              "end": null
+              "start": 22.527,
+              "end": 25.985
             },
             {
               "subtitle": "短接电阻有一个上限。",
-              "start": null,
-              "end": null
+              "start": 26.245,
+              "end": 28.054
             },
             {
               "subtitle": "SDP 是普通数据口，电很少。",
-              "start": null,
-              "end": null
+              "start": 28.904,
+              "end": 31.722
             },
             {
               "subtitle": "CDP 一边传数据，一边可以充更多。",
-              "start": null,
-              "end": null
+              "start": 31.982,
+              "end": 35.028
             },
             {
               "subtitle": "DCP 是专用充电口，不传 USB 数据。",
-              "start": null,
-              "end": null
+              "start": 35.288,
+              "end": 38.37
             },
             {
               "subtitle": "DCP 的做法，是把 D 正和 D 负短接。",
-              "start": null,
-              "end": null
+              "start": 38.63,
+              "end": 42.459
             },
             {
               "subtitle": "短接电阻 RDCP_DAT，不超过 200 欧。",
-              "start": null,
-              "end": null
+              "start": 42.719,
+              "end": 46.362
             },
             {
               "subtitle": "出处是 BC 1.2 第 1.4.7 节。",
-              "start": null,
-              "end": null
+              "start": 46.622,
+              "end": 49.487
             },
             {
               "subtitle": "苹果的分压，和 QC 的时序，不是这张表。",
-              "start": null,
-              "end": null
+              "start": 50.337,
+              "end": 53.128
             },
             {
               "subtitle": "那些数字口播不念。",
-              "start": null,
-              "end": null
+              "start": 53.388,
+              "end": 55.075
             },
             {
               "subtitle": "排错时先分清：这是 BC，还是厂家自己的握手。",
-              "start": null,
-              "end": null
+              "start": 55.335,
+              "end": 59.675
             },
             {
               "subtitle": "三种口：只数据、数据加电、只充电。",
-              "start": null,
-              "end": null
+              "start": 60.525,
+              "end": 64.609
             },
             {
               "subtitle": "只充电的那一种，D 正 D 负短接。",
-              "start": null,
-              "end": null
+              "start": 64.869,
+              "end": 68.952
             },
             {
               "subtitle": "电阻上限 200 欧。",
-              "start": null,
-              "end": null
+              "start": 69.212,
+              "end": 70.556
             },
             {
               "subtitle": "下一集进入 USB PD。先看契约怎么谈成。",
-              "start": null,
-              "end": null
+              "start": 71.406,
+              "end": 75.376
             }
           ],
           "spec": [
@@ -19237,52 +19237,52 @@
           "module": "pwr-pd",
           "coverLabel": "供电契约",
           "cover": "/audio-courses/usb-typec-pd/04-contract-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 107,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 76.883,
+          "audio": "/audio-courses/usb-typec-pd/04-contract/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-typec-pd/04-contract/audio.mp3",
+            "srt": "/audio-courses/usb-typec-pd/04-contract/audio.srt",
+            "vtt": "/audio-courses/usb-typec-pd/04-contract/audio.vtt",
+            "lrc": "/audio-courses/usb-typec-pd/04-contract/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 18.691
             },
             {
               "title": "章节：四步",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 27.702
             },
             {
               "title": "章节：别拿错定时器",
               "kind": "chapter",
               "cue": 16,
-              "start": null
+              "start": 54.718
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 20,
-              "start": null
+              "start": 63.382
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 23,
-              "start": null
+              "start": 73.17
             }
           ],
           "diagrams": [
@@ -19296,123 +19296,123 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "BC 1.2 只分辨口的种类。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 13.511
             },
             {
               "subtitle": "PD 才谈电压和电流。这一集讲契约的顺序。",
-              "start": null,
-              "end": null
+              "start": 13.771,
+              "end": 17.841
             },
             {
               "subtitle": "先有能力列表，再有请求。",
-              "start": null,
-              "end": null
+              "start": 18.691,
+              "end": 20.942
             },
             {
               "subtitle": "接受以后还要等电源准备好。",
-              "start": null,
-              "end": null
+              "start": 21.202,
+              "end": 23.256
             },
             {
               "subtitle": "PPS 的保活不是这条消息的应答时限。",
-              "start": null,
-              "end": null
+              "start": 23.516,
+              "end": 26.852
             },
             {
               "subtitle": "供电方先发出自己能给的档。",
-              "start": null,
-              "end": null
+              "start": 27.702,
+              "end": 29.979
             },
             {
               "subtitle": "用电方选一档，发请求。",
-              "start": null,
-              "end": null
+              "start": 30.239,
+              "end": 32.374
             },
             {
               "subtitle": "供电方接受，或者拒绝。",
-              "start": null,
-              "end": null
+              "start": 32.634,
+              "end": 34.724
             },
             {
               "subtitle": "电源真正好了，再发 PS_RDY。",
-              "start": null,
-              "end": null
+              "start": 34.984,
+              "end": 37.94
             },
             {
               "subtitle": "在 PS_RDY 之前，不要当成新电压已经加上。",
-              "start": null,
-              "end": null
+              "start": 38.2,
+              "end": 41.92
             },
             {
               "subtitle": "SPR 换档的时间，课文给出最大 550 毫秒。",
-              "start": null,
-              "end": null
+              "start": 42.18,
+              "end": 46.23
             },
             {
               "subtitle": "EPR 那一档更长，最大 1020 毫秒。",
-              "start": null,
-              "end": null
+              "start": 46.49,
+              "end": 49.819
             },
             {
               "subtitle": "图上如果只写 550，那是 SPR，不是全部。",
-              "start": null,
-              "end": null
+              "start": 50.079,
+              "end": 53.868
             },
             {
               "subtitle": "有一个 tSenderResponse。",
-              "start": null,
-              "end": null
+              "start": 54.718,
+              "end": 56.584
             },
             {
               "subtitle": "它是消息应答，毫秒级。",
-              "start": null,
-              "end": null
+              "start": 56.844,
+              "end": 58.831
             },
             {
               "subtitle": "它不是 PPS 的保活窗口。",
-              "start": null,
-              "end": null
+              "start": 59.09,
+              "end": 61.007
             },
             {
               "subtitle": "保活留到下一集。",
-              "start": null,
-              "end": null
+              "start": 61.267,
+              "end": 62.532
             },
             {
               "subtitle": "能力，请求，接受，然后 PS_RDY。",
-              "start": null,
-              "end": null
+              "start": 63.382,
+              "end": 66.984
             },
             {
               "subtitle": "550 毫秒是 SPR 的上限。",
-              "start": null,
-              "end": null
+              "start": 67.244,
+              "end": 69.91
             },
             {
               "subtitle": "应答时限不是 PPS 的寿命。",
-              "start": null,
-              "end": null
+              "start": 70.17,
+              "end": 72.32
             },
             {
               "subtitle": "下一集把 PPS 的两个定时器分开念。",
-              "start": null,
-              "end": null
+              "start": 73.17,
+              "end": 76.083
             }
           ],
           "spec": [
@@ -19670,52 +19670,52 @@
           "module": "pwr-pd",
           "coverLabel": "PPS定时",
           "cover": "/audio-courses/usb-typec-pd/05-pps-1400.png",
-          "status": "pending",
+          "status": "ready",
           "estimateSec": 115,
-          "durationSec": null,
-          "audio": null,
+          "durationSec": 78.487,
+          "audio": "/audio-courses/usb-typec-pd/05-pps/audio.mp3",
           "downloads": {
-            "mp3": null,
-            "srt": null,
-            "vtt": null,
-            "lrc": null
+            "mp3": "/audio-courses/usb-typec-pd/05-pps/audio.mp3",
+            "srt": "/audio-courses/usb-typec-pd/05-pps/audio.srt",
+            "vtt": "/audio-courses/usb-typec-pd/05-pps/audio.vtt",
+            "lrc": "/audio-courses/usb-typec-pd/05-pps/audio.lrc"
           },
           "chapters": [
             {
               "title": "片头",
               "kind": "open",
               "cue": 0,
-              "start": null
+              "start": 0.4
             },
             {
               "title": "你将学到",
               "kind": "learn",
               "cue": 5,
-              "start": null
+              "start": 17.699
             },
             {
               "title": "章节：两个钟",
               "kind": "chapter",
               "cue": 8,
-              "start": null
+              "start": 26.845
             },
             {
               "title": "章节：表上还有别的行",
               "kind": "chapter",
               "cue": 15,
-              "start": null
+              "start": 49.08
             },
             {
               "title": "回顾",
               "kind": "recap",
               "cue": 19,
-              "start": null
+              "start": 64.153
             },
             {
               "title": "下集预告",
               "kind": "next",
               "cue": 22,
-              "start": null
+              "start": 72.953
             }
           ],
           "diagrams": [
@@ -19729,123 +19729,123 @@
           "cues": [
             {
               "subtitle": "本集语音由人工智能合成，不是真人主播。",
-              "start": null,
-              "end": null
+              "start": 0.4,
+              "end": 4.086
             },
             {
               "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-              "start": null,
-              "end": null
+              "start": 4.346,
+              "end": 7.803
             },
             {
               "subtitle": "数字以节目备注里的规范核对表为准。",
-              "start": null,
-              "end": null
+              "start": 8.063,
+              "end": 11.061
             },
             {
               "subtitle": "上一集的契约谈完，电压就定了。",
-              "start": null,
-              "end": null
+              "start": 11.321,
+              "end": 13.595
             },
             {
               "subtitle": "PPS 不一样。它要不停地续约。",
-              "start": null,
-              "end": null
+              "start": 13.855,
+              "end": 16.849
             },
             {
               "subtitle": "用电方要在时限内重发请求。",
-              "start": null,
-              "end": null
+              "start": 17.699,
+              "end": 20.32
             },
             {
               "subtitle": "供电方另有一个更长的超时。",
-              "start": null,
-              "end": null
+              "start": 20.58,
+              "end": 23.22
             },
             {
               "subtitle": "这两个数都在表 7.10。",
-              "start": null,
-              "end": null
+              "start": 23.48,
+              "end": 25.995
             },
             {
               "subtitle": "tPPSRequest 是用电方的钟。",
-              "start": null,
-              "end": null
+              "start": 26.845,
+              "end": 29.873
             },
             {
               "subtitle": "最大 10 秒，之内要再发一次请求。",
-              "start": null,
-              "end": null
+              "start": 30.133,
+              "end": 32.651
             },
             {
               "subtitle": "tPPSTimeout 是供电方的钟。",
-              "start": null,
-              "end": null
+              "start": 32.911,
+              "end": 35.38
             },
             {
               "subtitle": "最小 12 秒，典型 13.5 秒，最大 15 秒。",
-              "start": null,
-              "end": null
+              "start": 35.64,
+              "end": 39.752
             },
             {
               "subtitle": "超时还没有新请求，就退出 PPS。",
-              "start": null,
-              "end": null
+              "start": 40.012,
+              "end": 42.551
             },
             {
               "subtitle": "出处是 PD R3.3 表 7.10。",
-              "start": null,
-              "end": null
+              "start": 42.811,
+              "end": 45.655
             },
             {
               "subtitle": "不要用 tSenderResponse 代替它们。",
-              "start": null,
-              "end": null
+              "start": 45.915,
+              "end": 48.23
             },
             {
               "subtitle": "源端重发能力，也有 100 到 200 毫秒一档。",
-              "start": null,
-              "end": null
+              "start": 49.08,
+              "end": 52.405
             },
             {
               "subtitle": "那是 tTypeCSendSourceCap，不是 PPS。",
-              "start": null,
-              "end": null
+              "start": 52.665,
+              "end": 57.898
             },
             {
               "subtitle": "名字像，窗口完全不同。",
-              "start": null,
-              "end": null
+              "start": 58.158,
+              "end": 60.638
             },
             {
               "subtitle": "听到秒级，先问是不是 PPS。",
-              "start": null,
-              "end": null
+              "start": 60.898,
+              "end": 63.303
             },
             {
               "subtitle": "请求最晚 10 秒再发一次。",
-              "start": null,
-              "end": null
+              "start": 64.153,
+              "end": 66.361
             },
             {
               "subtitle": "供电方 12 到 15 秒还没听到，就退出。",
-              "start": null,
-              "end": null
+              "start": 66.621,
+              "end": 69.678
             },
             {
               "subtitle": "应答毫秒，不是这只钟。",
-              "start": null,
-              "end": null
+              "start": 69.938,
+              "end": 72.103
             },
             {
               "subtitle": "Type-C 和 PD 这一张到这里。",
-              "start": null,
-              "end": null
+              "start": 72.953,
+              "end": 75.02
             },
             {
               "subtitle": "超速链路在另一张专题。",
-              "start": null,
-              "end": null
+              "start": 75.28,
+              "end": 77.687
             }
           ],
           "spec": [
@@ -20101,11 +20101,11 @@
     }
   ],
   "hashes": {
-    "usb-advanced": "fb41557d6ae64634",
+    "usb-advanced": "96086bf075a26862",
     "usb-beginner": "033afaf4d94af932",
-    "usb-hid": "d46661cb458c1669",
-    "usb-intermediate": "bfcfea0228325696",
-    "usb-superspeed": "88f1e66eefc11aa8",
-    "usb-typec-pd": "99c7530ae732e11f"
+    "usb-hid": "c116ec15ec4106b9",
+    "usb-intermediate": "ef7c594f656bcada",
+    "usb-superspeed": "ff6fbc8ed4e5ce87",
+    "usb-typec-pd": "5abc97e082e1965e"
   }
 }

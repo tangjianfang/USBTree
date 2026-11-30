@@ -1,154 +1,154 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 76.883,
   "cues": [
     {
+      "start": 0.4,
+      "end": 4.086,
       "subtitle": "本集语音由人工智能合成，不是真人主播。",
-      "spoken": "本集语音由人工智能合成，不是真人主播。",
-      "start": null,
-      "end": null
+      "spoken": "本集语音由人工智能合成，不是真人主播。"
     },
     {
+      "start": 4.346,
+      "end": 7.803,
       "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-      "spoken": "声音是晓辰 Dragon HD，不是真人。",
-      "start": null,
-      "end": null
+      "spoken": "声音是晓辰 Dragon HD，不是真人。"
     },
     {
+      "start": 8.063,
+      "end": 11.061,
       "subtitle": "数字以节目备注里的规范核对表为准。",
-      "spoken": "数字以节目备注里的规范核对表为准。",
-      "start": null,
-      "end": null
+      "spoken": "数字以节目备注里的规范核对表为准。"
     },
     {
+      "start": 11.321,
+      "end": 13.511,
       "subtitle": "BC 1.2 只分辨口的种类。",
-      "spoken": "BC 1.2 只分辨口的种类。",
-      "start": null,
-      "end": null
+      "spoken": "BC 1.2 只分辨口的种类。"
     },
     {
+      "start": 13.771,
+      "end": 17.841,
       "subtitle": "PD 才谈电压和电流。这一集讲契约的顺序。",
-      "spoken": "PD 才谈电压和电流。这一集讲契约的顺序。",
-      "start": null,
-      "end": null
+      "spoken": "PD 才谈电压和电流。这一集讲契约的顺序。"
     },
     {
+      "start": 18.691,
+      "end": 20.942,
       "subtitle": "先有能力列表，再有请求。",
-      "spoken": "先有能力列表，再有请求。",
-      "start": null,
-      "end": null
+      "spoken": "先有能力列表，再有请求。"
     },
     {
+      "start": 21.202,
+      "end": 23.256,
       "subtitle": "接受以后还要等电源准备好。",
-      "spoken": "接受以后还要等电源准备好。",
-      "start": null,
-      "end": null
+      "spoken": "接受以后还要等电源准备好。"
     },
     {
+      "start": 23.516,
+      "end": 26.852,
       "subtitle": "PPS 的保活不是这条消息的应答时限。",
-      "spoken": "PPS 的保活不是这条消息的应答时限。",
-      "start": null,
-      "end": null
+      "spoken": "PPS 的保活不是这条消息的应答时限。"
     },
     {
+      "start": 27.702,
+      "end": 29.979,
       "subtitle": "供电方先发出自己能给的档。",
-      "spoken": "供电方先发出自己能给的档。",
-      "start": null,
-      "end": null
+      "spoken": "供电方先发出自己能给的档。"
     },
     {
+      "start": 30.239,
+      "end": 32.374,
       "subtitle": "用电方选一档，发请求。",
-      "spoken": "用电方选一档，发请求。",
-      "start": null,
-      "end": null
+      "spoken": "用电方选一档，发请求。"
     },
     {
+      "start": 32.634,
+      "end": 34.724,
       "subtitle": "供电方接受，或者拒绝。",
-      "spoken": "供电方接受，或者拒绝。",
-      "start": null,
-      "end": null
+      "spoken": "供电方接受，或者拒绝。"
     },
     {
+      "start": 34.984,
+      "end": 37.94,
       "subtitle": "电源真正好了，再发 PS_RDY。",
-      "spoken": "电源真正好了，再发 PS RDY。",
-      "start": null,
-      "end": null
+      "spoken": "电源真正好了，再发 PS RDY。"
     },
     {
+      "start": 38.2,
+      "end": 41.92,
       "subtitle": "在 PS_RDY 之前，不要当成新电压已经加上。",
-      "spoken": "在 PS RDY 之前，不要当成新电压已经加上。",
-      "start": null,
-      "end": null
+      "spoken": "在 PS RDY 之前，不要当成新电压已经加上。"
     },
     {
+      "start": 42.18,
+      "end": 46.23,
       "subtitle": "SPR 换档的时间，课文给出最大 550 毫秒。",
-      "spoken": "SPR 换档的时间，课文给出最大 550 毫秒。",
-      "start": null,
-      "end": null
+      "spoken": "SPR 换档的时间，课文给出最大 550 毫秒。"
     },
     {
+      "start": 46.49,
+      "end": 49.819,
       "subtitle": "EPR 那一档更长，最大 1020 毫秒。",
-      "spoken": "EPR 那一档更长，最大 1020 毫秒。",
-      "start": null,
-      "end": null
+      "spoken": "EPR 那一档更长，最大 1020 毫秒。"
     },
     {
+      "start": 50.079,
+      "end": 53.868,
       "subtitle": "图上如果只写 550，那是 SPR，不是全部。",
-      "spoken": "图上如果只写 550，那是 SPR，不是全部。",
-      "start": null,
-      "end": null
+      "spoken": "图上如果只写 550，那是 SPR，不是全部。"
     },
     {
+      "start": 54.718,
+      "end": 56.584,
       "subtitle": "有一个 tSenderResponse。",
-      "spoken": "有一个 t Sender Response。",
-      "start": null,
-      "end": null
+      "spoken": "有一个 t Sender Response。"
     },
     {
+      "start": 56.844,
+      "end": 58.831,
       "subtitle": "它是消息应答，毫秒级。",
-      "spoken": "它是消息应答，毫秒级。",
-      "start": null,
-      "end": null
+      "spoken": "它是消息应答，毫秒级。"
     },
     {
+      "start": 59.09,
+      "end": 61.007,
       "subtitle": "它不是 PPS 的保活窗口。",
-      "spoken": "它不是 PPS 的保活窗口。",
-      "start": null,
-      "end": null
+      "spoken": "它不是 PPS 的保活窗口。"
     },
     {
+      "start": 61.267,
+      "end": 62.532,
       "subtitle": "保活留到下一集。",
-      "spoken": "保活留到下一集。",
-      "start": null,
-      "end": null
+      "spoken": "保活留到下一集。"
     },
     {
+      "start": 63.382,
+      "end": 66.984,
       "subtitle": "能力，请求，接受，然后 PS_RDY。",
-      "spoken": "能力，请求，接受，然后 PS RDY。",
-      "start": null,
-      "end": null
+      "spoken": "能力，请求，接受，然后 PS RDY。"
     },
     {
+      "start": 67.244,
+      "end": 69.91,
       "subtitle": "550 毫秒是 SPR 的上限。",
-      "spoken": "550 毫秒是 SPR 的上限。",
-      "start": null,
-      "end": null
+      "spoken": "550 毫秒是 SPR 的上限。"
     },
     {
+      "start": 70.17,
+      "end": 72.32,
       "subtitle": "应答时限不是 PPS 的寿命。",
-      "spoken": "应答时限不是 PPS 的寿命。",
-      "start": null,
-      "end": null
+      "spoken": "应答时限不是 PPS 的寿命。"
     },
     {
+      "start": 73.17,
+      "end": 76.083,
       "subtitle": "下一集把 PPS 的两个定时器分开念。",
-      "spoken": "下一集把 PPS 的两个定时器分开念。",
-      "start": null,
-      "end": null
+      "spoken": "下一集把 PPS 的两个定时器分开念。"
     }
   ]
 }

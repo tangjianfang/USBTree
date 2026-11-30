@@ -1,202 +1,202 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 103.016,
   "cues": [
     {
+      "start": 0.4,
+      "end": 4.086,
       "subtitle": "本集语音由人工智能合成，不是真人主播。",
-      "spoken": "本集语音由人工智能合成，不是真人主播。",
-      "start": null,
-      "end": null
+      "spoken": "本集语音由人工智能合成，不是真人主播。"
     },
     {
+      "start": 4.346,
+      "end": 7.803,
       "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-      "spoken": "声音是晓辰 Dragon HD，不是真人。",
-      "start": null,
-      "end": null
+      "spoken": "声音是晓辰 Dragon HD，不是真人。"
     },
     {
+      "start": 8.063,
+      "end": 11.061,
       "subtitle": "数字以节目备注里的规范核对表为准。",
-      "spoken": "数字以节目备注里的规范核对表为准。",
-      "start": null,
-      "end": null
+      "spoken": "数字以节目备注里的规范核对表为准。"
     },
     {
+      "start": 11.321,
+      "end": 14.357,
       "subtitle": "专辑叫 HID 人机接口，一共六集。",
-      "spoken": "专辑叫 HID 人机接口，一共六集。",
-      "start": null,
-      "end": null
+      "spoken": "专辑叫 HID 人机接口，一共六集。"
     },
     {
+      "start": 14.617,
+      "end": 18.808,
       "subtitle": "这一集只回答：它是哪一类，数据从哪条管道走。",
-      "spoken": "这一集只回答：它是哪一类，数据从哪条管道走。",
-      "start": null,
-      "end": null
+      "spoken": "这一集只回答：它是哪一类，数据从哪条管道走。"
     },
     {
+      "start": 19.658,
+      "end": 23.449,
       "subtitle": "人机接口是接口上的类，不是另一种插头。",
-      "spoken": "人机接口是接口上的类，不是另一种插头。",
-      "start": null,
-      "end": null
+      "spoken": "人机接口是接口上的类，不是另一种插头。"
     },
     {
+      "start": 23.709,
+      "end": 25.955,
       "subtitle": "类代码是十六进制 03。",
-      "spoken": "类代码是十六进制 03。",
-      "start": null,
-      "end": null
+      "spoken": "类代码是十六进制 03。"
     },
     {
+      "start": 26.215,
+      "end": 29.64,
       "subtitle": "输入、输出、特性，三条路不要混。",
-      "spoken": "输入、输出、特性，三条路不要混。",
-      "start": null,
-      "end": null
+      "spoken": "输入、输出、特性，三条路不要混。"
     },
     {
+      "start": 30.49,
+      "end": 32.08,
       "subtitle": "枚举的顺序没有变。",
-      "spoken": "枚举的顺序没有变。",
-      "start": null,
-      "end": null
+      "spoken": "枚举的顺序没有变。"
     },
     {
+      "start": 32.34,
+      "end": 34.549,
       "subtitle": "还是设备、配置，然后接口。",
-      "spoken": "还是设备、配置，然后接口。",
-      "start": null,
-      "end": null
+      "spoken": "还是设备、配置，然后接口。"
     },
     {
+      "start": 34.809,
+      "end": 37.343,
       "subtitle": "人机接口写在接口描述符上。",
-      "spoken": "人机接口写在接口描述符上。",
-      "start": null,
-      "end": null
+      "spoken": "人机接口写在接口描述符上。"
     },
     {
+      "start": 37.603,
+      "end": 39.849,
       "subtitle": "类代码是十六进制 03。",
-      "spoken": "类代码是十六进制 03。",
-      "start": null,
-      "end": null
+      "spoken": "类代码是十六进制 03。"
     },
     {
+      "start": 40.109,
+      "end": 42.995,
       "subtitle": "键盘、鼠标、手柄，通常都是这一类。",
-      "spoken": "键盘、鼠标、手柄，通常都是这一类。",
-      "start": null,
-      "end": null
+      "spoken": "键盘、鼠标、手柄，通常都是这一类。"
     },
     {
+      "start": 43.255,
+      "end": 46.077,
       "subtitle": "子类 0，表示不支持启动协议。",
-      "spoken": "子类 0，表示不支持启动协议。",
-      "start": null,
-      "end": null
+      "spoken": "子类 0，表示不支持启动协议。"
     },
     {
+      "start": 46.337,
+      "end": 48.137,
       "subtitle": "子类 1，才是启动接口。",
-      "spoken": "子类 1，才是启动接口。",
-      "start": null,
-      "end": null
+      "spoken": "子类 1，才是启动接口。"
     },
     {
+      "start": 48.397,
+      "end": 50.872,
       "subtitle": "协议号 1 是键盘，2 是鼠标。",
-      "spoken": "协议号 1 是键盘，2 是鼠标。",
-      "start": null,
-      "end": null
+      "spoken": "协议号 1 是键盘，2 是鼠标。"
     },
     {
+      "start": 51.132,
+      "end": 54.48,
       "subtitle": "这两个号，只在子类为 1 时才有意义。",
-      "spoken": "这两个号，只在子类为 1 时才有意义。",
-      "start": null,
-      "end": null
+      "spoken": "这两个号，只在子类为 1 时才有意义。"
     },
     {
+      "start": 55.33,
+      "end": 58.15,
       "subtitle": "输入报告是设备交给主机的状态。",
-      "spoken": "输入报告是设备交给主机的状态。",
-      "start": null,
-      "end": null
+      "spoken": "输入报告是设备交给主机的状态。"
     },
     {
+      "start": 58.41,
+      "end": 60.527,
       "subtitle": "它走中断输入端点。",
-      "spoken": "它走中断输入端点。",
-      "start": null,
-      "end": null
+      "spoken": "它走中断输入端点。"
     },
     {
+      "start": 60.787,
+      "end": 63.777,
       "subtitle": "输出报告可以走控制，也可以走中断输出。",
-      "spoken": "输出报告可以走控制，也可以走中断输出。",
-      "start": null,
-      "end": null
+      "spoken": "输出报告可以走控制，也可以走中断输出。"
     },
     {
+      "start": 64.037,
+      "end": 66.896,
       "subtitle": "特性报告是配置，不是按键流。",
-      "spoken": "特性报告是配置，不是按键流。",
-      "start": null,
-      "end": null
+      "spoken": "特性报告是配置，不是按键流。"
     },
     {
+      "start": 67.156,
+      "end": 70.73,
       "subtitle": "知识库写：特性报告只走控制管道。",
-      "spoken": "知识库写：特性报告只走控制管道。",
-      "start": null,
-      "end": null
+      "spoken": "知识库写：特性报告只走控制管道。"
     },
     {
+      "start": 70.99,
+      "end": 73.796,
       "subtitle": "用的是 GET_REPORT 和 SET_REPORT。",
-      "spoken": "用的是 GET REPORT 和 SET REPORT。",
-      "start": null,
-      "end": null
+      "spoken": "用的是 GET REPORT 和 SET REPORT。"
     },
     {
+      "start": 74.056,
+      "end": 76.143,
       "subtitle": "报告类型号 3 就是特性。",
-      "spoken": "报告类型号 3 就是特性。",
-      "start": null,
-      "end": null
+      "spoken": "报告类型号 3 就是特性。"
     },
     {
+      "start": 76.993,
+      "end": 79.886,
       "subtitle": "同一份报告模型，也可以搬到蓝牙上。",
-      "spoken": "同一份报告模型，也可以搬到蓝牙上。",
-      "start": null,
-      "end": null
+      "spoken": "同一份报告模型，也可以搬到蓝牙上。"
     },
     {
+      "start": 80.146,
+      "end": 81.297,
       "subtitle": "那是另一张专辑。",
-      "spoken": "那是另一张专辑。",
-      "start": null,
-      "end": null
+      "spoken": "那是另一张专辑。"
     },
     {
+      "start": 81.557,
+      "end": 85.162,
       "subtitle": "这一集的抓包、请求、端点，都还是 USB。",
-      "spoken": "这一集的抓包、请求、端点，都还是 USB。",
-      "start": null,
-      "end": null
+      "spoken": "这一集的抓包、请求、端点，都还是 USB。"
     },
     {
+      "start": 86.012,
+      "end": 89.057,
       "subtitle": "类代码十六进制 03，写在接口上。",
-      "spoken": "类代码十六进制 03，写在接口上。",
-      "start": null,
-      "end": null
+      "spoken": "类代码十六进制 03，写在接口上。"
     },
     {
+      "start": 89.317,
+      "end": 92.729,
       "subtitle": "子类 1 才谈启动键盘或启动鼠标。",
-      "spoken": "子类 1 才谈启动键盘或启动鼠标。",
-      "start": null,
-      "end": null
+      "spoken": "子类 1 才谈启动键盘或启动鼠标。"
     },
     {
+      "start": 92.989,
+      "end": 94.696,
       "subtitle": "特性报告不走中断流。",
-      "spoken": "特性报告不走中断流。",
-      "start": null,
-      "end": null
+      "spoken": "特性报告不走中断流。"
     },
     {
+      "start": 95.546,
+      "end": 99.195,
       "subtitle": "下一集拆类描述符，和那一组类请求。",
-      "spoken": "下一集拆类描述符，和那一组类请求。",
-      "start": null,
-      "end": null
+      "spoken": "下一集拆类描述符，和那一组类请求。"
     },
     {
+      "start": 99.455,
+      "end": 102.216,
       "subtitle": "报告描述符不跟配置一起读上来。",
-      "spoken": "报告描述符不跟配置一起读上来。",
-      "start": null,
-      "end": null
+      "spoken": "报告描述符不跟配置一起读上来。"
     }
   ]
 }

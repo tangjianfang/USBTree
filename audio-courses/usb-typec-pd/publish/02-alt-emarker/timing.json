@@ -1,148 +1,148 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 76.966,
   "cues": [
     {
+      "start": 0.4,
+      "end": 4.086,
       "subtitle": "本集语音由人工智能合成，不是真人主播。",
-      "spoken": "本集语音由人工智能合成，不是真人主播。",
-      "start": null,
-      "end": null
+      "spoken": "本集语音由人工智能合成，不是真人主播。"
     },
     {
+      "start": 4.346,
+      "end": 7.803,
       "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-      "spoken": "声音是晓辰 Dragon HD，不是真人。",
-      "start": null,
-      "end": null
+      "spoken": "声音是晓辰 Dragon HD，不是真人。"
     },
     {
+      "start": 8.063,
+      "end": 11.061,
       "subtitle": "数字以节目备注里的规范核对表为准。",
-      "spoken": "数字以节目备注里的规范核对表为准。",
-      "start": null,
-      "end": null
+      "spoken": "数字以节目备注里的规范核对表为准。"
     },
     {
+      "start": 11.321,
+      "end": 13.861,
       "subtitle": "CC 只回答方向和电流档。",
-      "spoken": "CC 只回答方向和电流档。",
-      "start": null,
-      "end": null
+      "spoken": "CC 只回答方向和电流档。"
     },
     {
+      "start": 14.121,
+      "end": 17.042,
       "subtitle": "显示或更高功率，要另外谈。",
-      "spoken": "显示或更高功率，要另外谈。",
-      "start": null,
-      "end": null
+      "spoken": "显示或更高功率，要另外谈。"
     },
     {
+      "start": 17.892,
+      "end": 20.033,
       "subtitle": "交替模式承载的是别的协议。",
-      "spoken": "交替模式承载的是别的协议。",
-      "start": null,
-      "end": null
+      "spoken": "交替模式承载的是别的协议。"
     },
     {
+      "start": 20.293,
+      "end": 23.066,
       "subtitle": "它建立在 PD 之后，不是插上就有。",
-      "spoken": "它建立在 PD 之后，不是插上就有。",
-      "start": null,
-      "end": null
+      "spoken": "它建立在 PD 之后，不是插上就有。"
     },
     {
+      "start": 23.326,
+      "end": 27.181,
       "subtitle": "更高电流的线，课文要求有电子标记。",
-      "spoken": "更高电流的线，课文要求有电子标记。",
-      "start": null,
-      "end": null
+      "spoken": "更高电流的线，课文要求有电子标记。"
     },
     {
+      "start": 28.031,
+      "end": 30.918,
       "subtitle": "交替模式让同一只插头跑别的协议。",
-      "spoken": "交替模式让同一只插头跑别的协议。",
-      "start": null,
-      "end": null
+      "spoken": "交替模式让同一只插头跑别的协议。"
     },
     {
+      "start": 31.178,
+      "end": 32.093,
       "subtitle": "比如显示。",
-      "spoken": "比如显示。",
-      "start": null,
-      "end": null
+      "spoken": "比如显示。"
     },
     {
+      "start": 32.353,
+      "end": 34.428,
       "subtitle": "它不是又发现了一台 USB 设备。",
-      "spoken": "它不是又发现了一台 USB 设备。",
-      "start": null,
-      "end": null
+      "spoken": "它不是又发现了一台 USB 设备。"
     },
     {
+      "start": 34.688,
+      "end": 38.056,
       "subtitle": "课文的顺序是：先有 PD，再进模式。",
-      "spoken": "课文的顺序是：先有 PD，再进模式。",
-      "start": null,
-      "end": null
+      "spoken": "课文的顺序是：先有 PD，再进模式。"
     },
     {
+      "start": 38.316,
+      "end": 41.66,
       "subtitle": "没有这一步，不要在枚举日志里找它。",
-      "spoken": "没有这一步，不要在枚举日志里找它。",
-      "start": null,
-      "end": null
+      "spoken": "没有这一步，不要在枚举日志里找它。"
     },
     {
+      "start": 42.51,
+      "end": 46.701,
       "subtitle": "课文写：超过 60 瓦，或要 5 安，线里要有标记。",
-      "spoken": "课文写：超过 60 瓦，或要 5 安，线里要有标记。",
-      "start": null,
-      "end": null
+      "spoken": "课文写：超过 60 瓦，或要 5 安，线里要有标记。"
     },
     {
+      "start": 46.961,
+      "end": 49.407,
       "subtitle": "没有标记，源端退回 3 安。",
-      "spoken": "没有标记，源端退回 3 安。",
-      "start": null,
-      "end": null
+      "spoken": "没有标记，源端退回 3 安。"
     },
     {
+      "start": 49.667,
+      "end": 51.965,
       "subtitle": "这一条课文没有给出规范表号。",
-      "spoken": "这一条课文没有给出规范表号。",
-      "start": null,
-      "end": null
+      "spoken": "这一条课文没有给出规范表号。"
     },
     {
+      "start": 52.225,
+      "end": 56.015,
       "subtitle": "所以把它当成知识树里的规则，不编章节。",
-      "spoken": "所以把它当成知识树里的规则，不编章节。",
-      "start": null,
-      "end": null
+      "spoken": "所以把它当成知识树里的规则，不编章节。"
     },
     {
+      "start": 56.275,
+      "end": 58.435,
       "subtitle": "标记芯片靠 VCONN 供电。",
-      "spoken": "标记芯片靠 V CONN 供电。",
-      "start": null,
-      "end": null
+      "spoken": "标记芯片靠 V CONN 供电。"
     },
     {
+      "start": 58.695,
+      "end": 61.043,
       "subtitle": "VCONN 和 VBUS 不是同一路。",
-      "spoken": "V CONN 和 V BUS 不是同一路。",
-      "start": null,
-      "end": null
+      "spoken": "V CONN 和 V BUS 不是同一路。"
     },
     {
+      "start": 61.893,
+      "end": 63.719,
       "subtitle": "交替模式在 PD 之后。",
-      "spoken": "交替模式在 PD 之后。",
-      "start": null,
-      "end": null
+      "spoken": "交替模式在 PD 之后。"
     },
     {
+      "start": 63.979,
+      "end": 68.003,
       "subtitle": "高功率线要有标记，否则课文说退回 3 安。",
-      "spoken": "高功率线要有标记，否则课文说退回 3 安。",
-      "start": null,
-      "end": null
+      "spoken": "高功率线要有标记，否则课文说退回 3 安。"
     },
     {
+      "start": 68.263,
+      "end": 70.979,
       "subtitle": "这条没有规范表号，不要替它编一个。",
-      "spoken": "这条没有规范表号，不要替它编一个。",
-      "start": null,
-      "end": null
+      "spoken": "这条没有规范表号，不要替它编一个。"
     },
     {
+      "start": 71.829,
+      "end": 76.166,
       "subtitle": "下一集离开 Type-C，看旧的 BC 1.2 充电口。",
-      "spoken": "下一集离开 Type-C，看旧的 BC 1.2 充电口。",
-      "start": null,
-      "end": null
+      "spoken": "下一集离开 Type-C，看旧的 BC 1.2 充电口。"
     }
   ]
 }
