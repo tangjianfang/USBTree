@@ -32,7 +32,7 @@ Find real problems, or propose a feature. Look at each source that applies:
 - The live Chinese site and `/en/`
 - [platform-roadmap.md](../../docs/platform-roadmap.md) and [epics.md](../../docs/epics.md)
 - Open issues in this repository
-- [COVERAGE.md](../../COVERAGE.md) and in-body items still marked to be verified
+- [COVERAGE.md](../../COVERAGE.md) and in-body items still marked `to be verified`
 - `bash tools/validate.sh`, and the link check from `cd site && npm ci && npm run build`
 - iPhone width and iOS Safari (player seeking, cache, Private Browsing)
 - The player, the audio course, and the learn dashboard UI
@@ -46,7 +46,7 @@ Take only a batch that fits in one small pull request. Take reproduced bugs firs
 
 Reproduce a bug. For a feature, confirm it is missing, and that the roadmap, a user request, or a clear product gap says it should exist. Drop anything that does not verify, and write down why.
 
-A specification number has to match a USB-IF, Bluetooth SIG, or platform citation already in this repository, or a passage extracted from the local specification cache with `bash tools/spec_extract.sh`. Otherwise mark it to be verified and do not invent the number. The Chinese articles use `待核实` for that mark. The facts below are locked. Do not rewrite them:
+A specification number has to match a USB-IF, Bluetooth SIG, or platform citation already in this repository, or a passage extracted from the local specification cache with `bash tools/spec_extract.sh`. Otherwise mark it `to be verified` and do not invent the number. The Chinese articles use `待核实` for that mark. The facts below are locked. Do not rewrite them:
 
 | Fact | Source |
 |---|---|
@@ -54,7 +54,7 @@ A specification number has to match a USB-IF, Bluetooth SIG, or platform citatio
 | A PING response is ACK or NAK, not NYET | USB 2.0 §5.8.4 / §8.5.1 |
 | Data payload LS ≤8 / FS ≤1023 / HS ≤1024 | USB 2.0 §8.4.4 |
 | Bits 12–11 of `wMaxPacketSize` apply to high-speed isochronous and high-speed interrupt. Additional transactions 0/1/2 mean 1/2/3 per microframe | USB 2.0 §9.6.6 / §5.7.4 |
-| Bit stuffing runs from the last 1 of SYNC through the PID and the CRC. The EOP is not stuffed | USB 2.0 §7.1.9 / §8.3.5 |
+| Bit stuffing runs from the last 1 of SYNC through the PID and the CRC. The EOP is not stuffed. If the last six bits of the CRC are 1s, a stuffed 0 is inserted after the CRC and before the EOP | USB 2.0 §7.1.9 / §8.3.5 |
 | `tPPSRequest` max 10 s. `tPPSTimeout` min 12.0 / typ 13.5 / max 15.0 s. Do not use `tSenderResponse` as the keep-alive window | PD R3.3 Table 7.10 |
 | Setup `bmRequestType`: D6–D5 is the type, D4–D0 is the recipient. 00000 device, 00001 interface, 00010 endpoint, 00011 other, 00100–11111 reserved | USB 2.0 Setup |
 | Type-C `tCCDebounce` ≈100–200 ms | Type-C Table 4-34 |

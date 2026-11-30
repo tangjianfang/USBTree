@@ -3,11 +3,12 @@
 import LearnBar from './LearnBar.astro';
 import ReadAloud from './ReadAloud.astro';
 import { isEnPath } from '../learn/locale';
+import { LEVEL_EN } from '../../scripts/i18n-copy.mjs';
 const { entry } = Astro.locals.starlightRoute;
 const d = entry.data as any;
 const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
 const LEVEL: Record<number, string> = en
-  ? { 1: 'Intro', 2: 'Core', 3: 'Advanced', 4: 'Expert' }
+  ? LEVEL_EN
   : { 1: '入门', 2: '基础', 3: '进阶', 4: '专家' };
 const fmt = (date: unknown) => date instanceof Date && !isNaN(+date)
   ? new Intl.DateTimeFormat(en ? 'en-CA' : 'zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Shanghai' }).format(date).replace(/\//g, '-')

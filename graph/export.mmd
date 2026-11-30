@@ -104,6 +104,20 @@ graph LR
     scpi["SCPI（外部协议，仪器命令语言）"]
     mcp["Model Context Protocol（外部协议，AI 工具调用）"]
     syzkaller-usb["syzkaller USB 外部模糊测试"]
+    ethercat["EtherCAT"]
+    ethercat-dc["EtherCAT Distributed Clocks"]
+    can-cc["CAN CC"]
+    can-fd["CAN FD"]
+    canopen["CANopen"]
+    cia402["CiA 402"]
+    dds["DDS"]
+    rtps["DDSI-RTPS"]
+    ros2["ROS 2"]
+    tsn["TSN"]
+    rs485["RS-485"]
+    modbus-rtu["Modbus RTU"]
+    mipi-csi2["MIPI CSI-2"]
+    gmsl["GMSL"]
     class-hid -->|uses: Input/Output 报告走中断端点轮询| transfer-interrupt
     cdc-acm -->|uses| transfer-bulk
     msc-bot -->|uses| transfer-bulk
@@ -206,3 +220,13 @@ graph LR
     libusb -->|runs-on: Windows 首选子后端（另有 libusbK/UsbDk）| winusb
     syzkaller-usb -->|uses: Raw Gadget + Dummy HCD/UDC 在内核内仿真外部设备| linux-gadget
     mcp -->|uses: 只读 MCP 工具把 sysfs 描述符字段交给模型；设备字符串属不可信输入| descriptors
+    ethercat-dc -->|part-of: Distributed Clocks synchronize ESC clocks; ETG.2200 §3.6 says much better than 1 us| ethercat
+    cia402 -->|runs-on: Controlword 0x6040 and cyclic modes are PDOs after NMT Operational| canopen
+    cia402 -->|runs-on: CoE maps the same drive objects into EtherCAT process data| ethercat
+    canopen -->|runs-on: CiA 301 NMT, SDO, and PDO use classic CAN frames| can-cc
+    can-fd -->|extends: ISO 11898-1:2024 puts classic and FD frames in one data-link standard| can-cc
+    dds -->|runs-on: DDSI-RTPS 2.5 is the DDS interoperability wire protocol| rtps
+    ros2 -->|uses: Default ROS 2 middleware is DDS; QoS presets live in rmw| dds
+    modbus-rtu -->|runs-on: RTU frames on a TIA/EIA-485 multipoint bus; ADU at most 256 bytes| rs485
+    tsn -->|similar-to: Both target determinism; TSN schedules Ethernet queues, EtherCAT edits frames on the fly| ethercat
+    ethercat -->|similar-to: Joint servos use EtherCAT or CAN; USB stays on cameras and debug| usb2

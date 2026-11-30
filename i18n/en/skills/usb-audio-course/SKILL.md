@@ -56,9 +56,9 @@ Pronunciation rules live in `tools/audio-course/spoken.py`. They were copied fro
 
 ## 4. Check the facts
 
-Only three statuses are allowed: checked against a specification section already cited in the repo, stated in the knowledge tree without a section number, or to be verified. A to-be-verified row says it is not spoken, and the spoken text does not say that it is unverified.
+Only three statuses are allowed: checked against a specification section already cited in the repo, stated in the knowledge tree without a section number, or `to be verified`. A to-be-verified row says it is not spoken, and the spoken text does not say that it is unverified.
 
-Facts this album has to keep: TATTDB is at least 100 ms (USB 2.0 section 7.1.7.3, figure 7-29). A PING response is ACK or NAK, not NYET. Data payload limits are 8 bytes at low speed, 1023 at full speed, and 1024 at high speed (section 8.4.4). Bits 12-11 of `wMaxPacketSize` apply to high-speed isochronous and interrupt endpoints (sections 9.6.6 and 5.7.4). Bit stuffing runs from the last 1 of SYNC through the PID and CRC, and the EOP is not stuffed (sections 7.1.9 and 8.3.5). Setup recipients are device, interface, endpoint, and other, and the remaining codes are reserved.
+Facts this album has to keep: TATTDB is at least 100 ms (USB 2.0 section 7.1.7.3, figure 7-29). A PING response is ACK or NAK, not NYET. Data payload limits are 8 bytes at low speed, 1023 at full speed, and 1024 at high speed (section 8.4.4). Bits 12-11 of `wMaxPacketSize` apply to high-speed isochronous and interrupt endpoints (sections 9.6.6 and 5.7.4). Bit stuffing runs from the last 1 of SYNC through the PID and CRC, and the EOP is not stuffed. If the last six bits of the CRC are 1s, a stuffed 0 is inserted after the CRC and before the EOP (sections 7.1.9 and 8.3.5). Setup recipients are device, interface, endpoint, and other, and the remaining codes are reserved.
 
 Do not speak the article count, a 10 ms firmware deadline after reset, a synthesized PID byte, 12500 bit times in a full-speed frame, or the retracted Chirp timings.
 

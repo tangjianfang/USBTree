@@ -5,6 +5,7 @@ import Default from '@astrojs/starlight/components/Sidebar.astro';
 import { Icon } from '@astrojs/starlight/components';
 import gen from '../generated/topics.json';
 import { isEnPath } from '../learn/locale';
+import { LEVEL_EN } from '../../scripts/i18n-copy.mjs';
 const route = (Astro.locals as any).starlightSidebarTopics;
 const en = Astro.currentLocale === 'en' || isEnPath(Astro.url.pathname);
 const icons = Object.fromEntries(gen.topics.map((t: any) => [t.link, t.icon]));
@@ -42,7 +43,7 @@ const groups = [...GROUPS, [en ? 'Reference' : '参考', []] as [string, string[
         </ul>
       </div>
     ))}
-    <p class="ts-legend" aria-hidden="true">{en ? 'Level' : '难度'} <i class="d1"></i>{en ? 'Intro' : '入门'} <i class="d2"></i>{en ? 'Core' : '基础'} <i class="d3"></i>{en ? 'Advanced' : '进阶'} <i class="d4"></i>{en ? 'Expert' : '专家'}</p>
+    <p class="ts-legend" aria-hidden="true">{en ? 'Level' : '难度'} <i class="d1"></i>{en ? LEVEL_EN[1] : '入门'} <i class="d2"></i>{en ? LEVEL_EN[2] : '基础'} <i class="d3"></i>{en ? LEVEL_EN[3] : '进阶'} <i class="d4"></i>{en ? LEVEL_EN[4] : '专家'}</p>
   </nav>
 )}
 <Default><slot /></Default>

@@ -8,6 +8,7 @@ export const DIR_LABEL_EN = {
   '60-枝干-主机侧与实现': 'Host and implementation',
   '65-枝干-框架与API': 'Frameworks and APIs',
   '70-枝干-调试测试与安全': 'Debug, test, and security',
+  '72-枝干-具身机器人协议': 'Embodied-robot protocols',
   '78-AI时代的USB': 'USB in the AI era',
   '80-参考资料': 'References',
   '90-附录': 'Appendix',
@@ -28,6 +29,7 @@ export const TOPIC_EN = {
   classes: 'Device classes',
   power: 'Connectors and power',
   ble: 'Bluetooth LE',
+  robot: 'Embodied robots',
   platform: 'Platforms and drivers',
   debug: 'Debug and security',
   tools: 'Tools and analyzers',
@@ -40,7 +42,8 @@ export const TOPIC_EN = {
   learn: 'Learn',
 };
 
-export const LEVEL_EN = { 1: 'Intro', 2: 'Core', 3: 'Advanced', 4: 'Expert' };
+// 与学习阶段同口径（curriculum.yaml / i18n.yaml stages）：入门、基础、进阶、专家。
+export const LEVEL_EN = { 1: 'Beginner', 2: 'Foundation', 3: 'Intermediate', 4: 'Expert' };
 
 export const VIDEO_GROUP_EN = {
   signal: { title: 'Signaling and encoding', blurb: 'How bits on the wire become 0s and 1s. Start here.' },
