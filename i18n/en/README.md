@@ -64,10 +64,10 @@ USBTree/
 ├── 90-附录/                   (3 articles: glossary / full cheat-sheet collection / full timing-parameter table)
 ├── ai-kb/                     (technical documents for AI reference: index.md · 38 topics · llms-full.md; rebuild with python3 tools/ai-kb/build_kb.py)
 ├── tech-doc/                  (a structured knowledge base traceable to official specifications + an HTML reading edition: 00–12, 13 articles in all, .md/.html · llms-full.md · build/; see tech-doc/README.md)
-├── docs/                      (epics · evolve-log · lessons)
+├── docs/                      (epics · evolve-log · iterate-log · lessons)
 ├── graph/                     (entities.yaml · relations.yaml · naming.yaml · export.mmd)
 ├── scripts/                   (retired/ historical driver scripts)
-├── skills/                    (Agent skill packs: enumeration troubleshooting / capture analysis / specification lookup / device building)
+├── skills/                    (Agent skill packs: enumeration troubleshooting / capture analysis / specification lookup / device building / visible Chinese in English mode / audio course / internal iteration)
 ├── tools/                     (validate.sh · gen_graph.sh · gen_naming.py · gen_stats.py · inject_frontmatter.sh · spec_extract.sh · spec_fetch.sh · check_orphans.py · check_learn.py · ai-kb/build_kb.py)
 └── COVERAGE.md                (coverage scorecard: per-area percentages and maintenance rules)
 ```
@@ -118,11 +118,14 @@ USBTree/
 ## 🤖 Agent guide (Graph + Skill, two engines)
 
 - **Graph answers "what is known"**: `graph/entities.yaml` (104 entities: protocols / classes / mechanisms, with class codes and a primary document) + `graph/relations.yaml` (102 typed relation edges: carries/reuses/supersedes/tunnels/enables…, each edge carrying evidence that points at the body). Example query: "HOGP reuses HID-ReportDescriptor" — reuse across transports, generational replacement (BOT→UAS, ECM→NCM, OTG→DRP), and tunnel carriage (USB4→USB3/PCIe/DP) are all structured and queryable. The panorama is `graph/export.mmd`.
-- **Skill answers "how to do it"**: four skill packs under `skills/`, each with a trigger condition, step-by-step actions, a verification command, and a fallback path —
+- **Skill answers "how to do it"**: seven skill packs under `skills/`, each with a trigger condition, step-by-step actions, a verification step, and a fallback —
   1. [usb-enum-troubleshoot](skills/usb-enum-troubleshoot/SKILL.md): stage-by-stage troubleshooting of enumeration failure;
   2. [usb-capture-analysis](skills/usb-capture-analysis/SKILL.md): trace-analysis method and an anomaly-signature table;
   3. [usb-spec-lookup](skills/usb-spec-lookup/SKILL.md): a four-level lookup strategy from quick tables → knowledge tree → cached specification PDF;
-  4. [build-usb-device](skills/build-usb-device/SKILL.md): routing among TinyUSB / libusb / gadget engineering templates.
+  4. [build-usb-device](skills/build-usb-device/SKILL.md): routing among TinyUSB / libusb / gadget engineering templates;
+  5. [en-locale-visible-zh](skills/en-locale-visible-zh/SKILL.md): keep visible Chinese out of English mode;
+  6. [usb-audio-course](skills/usb-audio-course/SKILL.md): spoken-course script, covers, and player data, with no automatic upload and no voice change;
+  7. [usbtree-iterate](skills/usbtree-iterate/SKILL.md): one small verified batch across the product; the coordinator deploys only after an independent check.
 - **How to activate**: copy `skills/<name>/` into the skill directory of the Agent platform you use (for example ZCode's skills directory), or cite SKILL.md directly as part of the system prompt.
 - **A derived library for AI retrieval**: `ai-kb/` collects the body into topic files with frontmatter (purpose and how to rebuild: [ai-kb/README.md](ai-kb/README.md)). It is generated and is not counted in the article totals above. After changing the trunk or a branch, run `python3 tools/ai-kb/build_kb.py` from the repository root.
 - **USB in the AI era**: [78-AI时代的USB/](78-AI时代的USB/00-索引.md) explains how to let an Agent use this knowledge base and USB hardware safely — RAG citation discipline, a minimal read-only MCP tool (usbmon/tshark), a human-confirmation guardrail for flash-class operations, and how to stand up a local-model assistant.
