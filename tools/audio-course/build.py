@@ -461,23 +461,42 @@ def _public_episode(course: Course, ep: Episode, rel: str | None = None) -> dict
     }
 
 
+_WEB_MEDIA = ("audio.mp3", "audio.srt", "audio.vtt", "audio.lrc", "timing.json")
+
+
+def _copy_media_dir(src: Path, dest: Path, limit: int) -> None:
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in _WEB_MEDIA:
+        f = src / name
+        if not f.exists():
+            raise SystemExit(f"缺少 {f}")
+        if name == "audio.mp3" and f.stat().st_size >= limit:
+            raise SystemExit(f"{f} 达到 {f.stat().st_size} 字节，不复制到 Pages")
+        shutil.copyfile(f, dest / name)
+
+
 def _copy_web(course: Course, catalog_eps: list[dict]) -> None:
+    """把中文和英文网页稿拷到 site/public。publish 被 gitignore 时，保留已经入库的网页文件。"""
     dest = SITE_PUBLIC / course.id
     preserved: dict[str, dict[str, bytes]] = {}
     if dest.exists():
         for ep, meta in zip(course.episodes, catalog_eps):
-            if meta["status"] != "ready":
-                continue
-            pub_mp3 = course.dir / "publish" / ep.id / "audio.mp3"
             slot = dest / ep.id
-            if pub_mp3.exists() or not (slot / "audio.mp3").exists():
-                continue
-            names = ("audio.mp3", "audio.srt", "audio.vtt", "audio.lrc", "timing.json")
-            preserved[ep.id] = {
-                name: (slot / name).read_bytes()
-                for name in (*names, *(f"en/{name}" for name in names))
-                if (slot / name).exists()
-            }
+            keep: dict[str, bytes] = {}
+            pub_zh = course.dir / "publish" / ep.id / "audio.mp3"
+            if meta.get("status") == "ready" and not pub_zh.exists() and (slot / "audio.mp3").exists():
+                for name in _WEB_MEDIA:
+                    if (slot / name).exists():
+                        keep[name] = (slot / name).read_bytes()
+            en_meta = meta.get("en") or {}
+            pub_en = course.dir / "publish" / ep.id / "en" / "audio.mp3"
+            if en_meta.get("status") == "ready" and not pub_en.exists() and (slot / "en" / "audio.mp3").exists():
+                for name in _WEB_MEDIA:
+                    f = slot / "en" / name
+                    if f.exists():
+                        keep[f"en/{name}"] = f.read_bytes()
+            if keep:
+                preserved[ep.id] = keep
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     covers = course.dir / "covers"
@@ -494,18 +513,17 @@ def _copy_web(course: Course, catalog_eps: list[dict]) -> None:
             dest_file.parent.mkdir(parents=True, exist_ok=True)
             dest_file.write_bytes(blob)
     for ep, meta in zip(course.episodes, catalog_eps):
-        if meta["status"] != "ready" or ep.id in preserved:
-            continue
-        pub = course.dir / "publish" / ep.id
         slot = dest / ep.id
-        slot.mkdir()
-        for name in ("audio.mp3", "audio.srt", "audio.vtt", "audio.lrc", "timing.json"):
-            src = pub / name
-            if not src.exists():
-                raise SystemExit(f"缺少 {src}")
-            if src.stat().st_size >= limit:
-                raise SystemExit(f"{src} 达到 {src.stat().st_size} 字节，不复制到 Pages")
-            shutil.copyfile(src, slot / name)
+        slot.mkdir(parents=True, exist_ok=True)
+        if meta.get("status") == "ready" and not (slot / "audio.mp3").exists():
+            _copy_media_dir(course.dir / "publish" / ep.id, slot, limit)
+        en_meta = meta.get("en") or {}
+        if en_meta.get("status") == "ready":
+            pub_en = course.dir / "publish" / ep.id / "en"
+            if (pub_en / "audio.mp3").exists():
+                _copy_media_dir(pub_en, slot / "en", limit)
+            elif not (slot / "en" / "audio.mp3").exists():
+                raise SystemExit(f"英文 {ep.id} 已标 ready，但 publish 和网页目录都没有 en/audio.mp3")
 
 
 def _zip_text(course: Course) -> Path:
