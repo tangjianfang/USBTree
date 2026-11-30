@@ -4,7 +4,7 @@
   "voice": "zh-CN-Xiaochen:DragonHDLatestNeural",
   "format": "riff-48khz-16bit-mono-pcm",
   "sampleRateHz": 48000,
-  "duration": 76.883,
+  "duration": 369.428,
   "cues": [
     {
       "start": 0.4,
@@ -14,141 +14,447 @@
     },
     {
       "start": 4.346,
-      "end": 7.803,
-      "subtitle": "声音是晓辰 Dragon HD，不是真人。",
-      "spoken": "声音是晓辰 Dragon HD，不是真人。"
-    },
-    {
-      "start": 8.063,
-      "end": 11.061,
+      "end": 7.343,
       "subtitle": "数字以节目备注里的规范核对表为准。",
       "spoken": "数字以节目备注里的规范核对表为准。"
     },
     {
-      "start": 11.321,
-      "end": 13.511,
-      "subtitle": "BC 1.2 只分辨口的种类。",
-      "spoken": "BC 1.2 只分辨口的种类。"
+      "start": 7.603,
+      "end": 12.146,
+      "subtitle": "专辑叫 Type-C 与 USB PD。这一集是第四集。",
+      "spoken": "专辑叫 Type-C 与 USB PD。这一集是第四集。"
     },
     {
-      "start": 13.771,
-      "end": 17.841,
-      "subtitle": "PD 才谈电压和电流。这一集讲契约的顺序。",
-      "spoken": "PD 才谈电压和电流。这一集讲契约的顺序。"
+      "start": 12.406,
+      "end": 15.513,
+      "subtitle": "上一集的充电口最高只是 5 伏上的电流。",
+      "spoken": "上一集的充电口最高只是 5 伏上的电流。"
     },
     {
-      "start": 18.691,
-      "end": 20.942,
-      "subtitle": "先有能力列表，再有请求。",
-      "spoken": "先有能力列表，再有请求。"
+      "start": 15.773,
+      "end": 22.408,
+      "subtitle": "PD 在 CC 上谈电压和电流。谈成之前，宿仍停在 Type-C 的 5 伏默认档。",
+      "spoken": "PD 在 CC 上谈电压和电流。谈成之前，宿仍停在 Type-C 的 5 伏默认档。"
     },
     {
-      "start": 21.202,
-      "end": 23.256,
-      "subtitle": "接受以后还要等电源准备好。",
-      "spoken": "接受以后还要等电源准备好。"
+      "start": 23.258,
+      "end": 28.168,
+      "subtitle": "比特率名义 300 kbps，允许 270 到 330。",
+      "spoken": "比特率名义 300 千比特每秒，允许 270 到 330。"
     },
     {
-      "start": 23.516,
-      "end": 26.852,
-      "subtitle": "PPS 的保活不是这条消息的应答时限。",
-      "spoken": "PPS 的保活不是这条消息的应答时限。"
+      "start": 28.428,
+      "end": 33.136,
+      "subtitle": "前导是 64 位交替的 0 和 1，不做 4b5b。",
+      "spoken": "前导是 64 位交替的 0 和 1，不做 4b5b。"
     },
     {
-      "start": 27.702,
-      "end": 29.979,
-      "subtitle": "供电方先发出自己能给的档。",
-      "spoken": "供电方先发出自己能给的档。"
+      "start": 33.396,
+      "end": 42.039,
+      "subtitle": "16 位头：扩展位、数据对象个数、消息序号、功率角色、规范版本、数据角色、消息类型。",
+      "spoken": "16 位头：扩展位、数据对象个数、消息序号、功率角色、规范版本、数据角色、消息类型。"
     },
     {
-      "start": 30.239,
-      "end": 32.374,
-      "subtitle": "用电方选一档，发请求。",
-      "spoken": "用电方选一档，发请求。"
+      "start": 42.299,
+      "end": 50.731,
+      "subtitle": "GoodCRC 把序号抄成刚收到的那条。没有 GoodCRC，对端会重发。",
+      "spoken": "Good CRC 把序号抄成刚收到的那条。没有 Good CRC，对端会重发。"
     },
     {
-      "start": 32.634,
-      "end": 34.724,
-      "subtitle": "供电方接受，或者拒绝。",
-      "spoken": "供电方接受，或者拒绝。"
+      "start": 50.991,
+      "end": 56.179,
+      "subtitle": "第一份功率对象必须是 5 伏固定档。固定档的电流单位是 10 毫安。",
+      "spoken": "第一份功率对象必须是 5 伏固定档。固定档的电流单位是 10 毫安。"
     },
     {
-      "start": 34.984,
-      "end": 37.94,
-      "subtitle": "电源真正好了，再发 PS_RDY。",
-      "spoken": "电源真正好了，再发 PS RDY。"
+      "start": 56.439,
+      "end": 61.714,
+      "subtitle": "显式契约在 PS_RDY 之后才成立。标准功率范围最高 100 瓦，",
+      "spoken": "显式契约在 PS RDY 之后才成立。标准功率范围最高 100 瓦"
     },
     {
-      "start": 38.2,
-      "end": 41.92,
-      "subtitle": "在 PS_RDY 之前，不要当成新电压已经加上。",
-      "spoken": "在 PS RDY 之前，不要当成新电压已经加上。"
+      "start": 61.974,
+      "end": 63.673,
+      "subtitle": "扩展是 240 瓦。",
+      "spoken": "扩展是 240 瓦。"
     },
     {
-      "start": 42.18,
-      "end": 46.23,
-      "subtitle": "SPR 换档的时间，课文给出最大 550 毫秒。",
-      "spoken": "SPR 换档的时间，课文给出最大 550 毫秒。"
+      "start": 64.523,
+      "end": 68.485,
+      "subtitle": "PD 用 BMC，跑在 CC 上，半双工。",
+      "spoken": "PD 用 BMC，跑在 CC 上，半双工。"
     },
     {
-      "start": 46.49,
-      "end": 49.819,
-      "subtitle": "EPR 那一档更长，最大 1020 毫秒。",
-      "spoken": "EPR 那一档更长，最大 1020 毫秒。"
+      "start": 68.745,
+      "end": 74.399,
+      "subtitle": "表里的比特率 fBitRate：最小 270，名义 300，最大 330，",
+      "spoken": "表里的比特率 f Bit Rate：最小 270，名义 300，最大 330"
     },
     {
-      "start": 50.079,
-      "end": 53.868,
-      "subtitle": "图上如果只写 550，那是 SPR，不是全部。",
-      "spoken": "图上如果只写 550，那是 SPR，不是全部。"
+      "start": 74.659,
+      "end": 76.05,
+      "subtitle": "单位是 kbps。",
+      "spoken": "单位是 kbps。"
     },
     {
-      "start": 54.718,
-      "end": 56.584,
-      "subtitle": "有一个 tSenderResponse。",
-      "spoken": "有一个 t Sender Response。"
+      "start": 76.31,
+      "end": 84.343,
+      "subtitle": "前导是 64 位，0 和 1 交替，从 0 开始。第 5 章写明前导不做 4b5b。",
+      "spoken": "前导是 64 位，0 和 1 交替，从 0 开始。第 5 章写明前导不做 4b5b。"
     },
     {
-      "start": 56.844,
-      "end": 58.831,
-      "subtitle": "它是消息应答，毫秒级。",
-      "spoken": "它是消息应答，毫秒级。"
+      "start": 84.603,
+      "end": 89.049,
+      "subtitle": "前导之后才是 4b5b 的符号，用来形成 SOP。",
+      "spoken": "前导之后才是 4b5b 的符号，用来形成 SOP。"
     },
     {
-      "start": 59.09,
-      "end": 61.007,
-      "subtitle": "它不是 PPS 的保活窗口。",
-      "spoken": "它不是 PPS 的保活窗口。"
+      "start": 89.309,
+      "end": 92.401,
+      "subtitle": "消息头 16 位。表 6.2。",
+      "spoken": "消息头 16 位。表 6.2。"
     },
     {
-      "start": 61.267,
-      "end": 62.532,
-      "subtitle": "保活留到下一集。",
-      "spoken": "保活留到下一集。"
+      "start": 92.661,
+      "end": 98.938,
+      "subtitle": "第 15 位是扩展。0 是控制或数据消息，1 是扩展消息。",
+      "spoken": "第 15 位是扩展。0 是控制或数据消息，1 是扩展消息。"
     },
     {
-      "start": 63.382,
-      "end": 66.984,
-      "subtitle": "能力，请求，接受，然后 PS_RDY。",
-      "spoken": "能力，请求，接受，然后 PS RDY。"
+      "start": 99.198,
+      "end": 102.684,
+      "subtitle": "第 14 到 12 位是 32 位数据对象的个数。",
+      "spoken": "第 14 到 12 位是 32 位数据对象的个数。"
     },
     {
-      "start": 67.244,
-      "end": 69.91,
-      "subtitle": "550 毫秒是 SPR 的上限。",
-      "spoken": "550 毫秒是 SPR 的上限。"
+      "start": 102.944,
+      "end": 107.604,
+      "subtitle": "第 11 到 9 位是消息序号，发送方自己的滚动计数。",
+      "spoken": "第 11 到 9 位是消息序号，发送方自己的滚动计数。"
     },
     {
-      "start": 70.17,
-      "end": 72.32,
-      "subtitle": "应答时限不是 PPS 的寿命。",
-      "spoken": "应答时限不是 PPS 的寿命。"
+      "start": 107.864,
+      "end": 114.663,
+      "subtitle": "第 8 位是功率角色：0 宿，1 源。接收方不得因为这一位不对就做软复位。",
+      "spoken": "第 8 位是功率角色：0 宿，1 源。接收方不得因为这一位不对就做软复位。"
     },
     {
-      "start": 73.17,
-      "end": 76.083,
-      "subtitle": "下一集把 PPS 的两个定时器分开念。",
-      "spoken": "下一集把 PPS 的两个定时器分开念。"
+      "start": 114.923,
+      "end": 120.619,
+      "subtitle": "第 7 到 6 位是规范版本。10 二进制表示 3.x。00 已弃用，",
+      "spoken": "第 7 到 6 位是规范版本。10 二进制表示 3.x。00 已弃用"
+    },
+    {
+      "start": 120.879,
+      "end": 122.832,
+      "subtitle": "收到要按 2.0 理解。",
+      "spoken": "收到要按 2.0 理解。"
+    },
+    {
+      "start": 123.092,
+      "end": 127.16,
+      "subtitle": "第 5 位是数据角色：0 上行，1 下行。",
+      "spoken": "第 5 位是数据角色：0 上行，1 下行。"
+    },
+    {
+      "start": 127.42,
+      "end": 132.621,
+      "subtitle": "若收到的数据角色和自己现在的一样，而且这条不是 GoodCRC，",
+      "spoken": "若收到的数据角色和自己现在的一样，而且这条不是 Good CRC"
+    },
+    {
+      "start": 132.881,
+      "end": 134.501,
+      "subtitle": "要做 Type-C 错误恢复。",
+      "spoken": "要做 Type-C 错误恢复。"
+    },
+    {
+      "start": 134.762,
+      "end": 141.254,
+      "subtitle": "第 4 到 0 位是消息类型。扩展位和对象个数决定去查哪一张表。",
+      "spoken": "第 4 到 0 位是消息类型。扩展位和对象个数决定去查哪一张表。"
+    },
+    {
+      "start": 142.104,
+      "end": 144.51,
+      "subtitle": "对象个数是 0，查表 6.4。",
+      "spoken": "对象个数是 0，查表 6.4。"
+    },
+    {
+      "start": 144.77,
+      "end": 149.477,
+      "subtitle": "GoodCRC 是 1。Accept 是 3。Reject 是 4。",
+      "spoken": "Good CRC 是 1。Accept 是 3。Reject 是 4。"
+    },
+    {
+      "start": 149.737,
+      "end": 151.157,
+      "subtitle": "PS_RDY 是 6。",
+      "spoken": "PS RDY 是 6。"
+    },
+    {
+      "start": 151.417,
+      "end": 161.117,
+      "subtitle": "GoodCRC 表示上一条正确收到。序号必须抄成收到的那条。第 6.3.1 节。",
+      "spoken": "Good CRC 表示上一条正确收到。序号必须抄成收到的那条。第 6.3.1 节。"
+    },
+    {
+      "start": 161.377,
+      "end": 164.437,
+      "subtitle": "发送方从自己的包结束开始等 GoodCRC。",
+      "spoken": "发送方从自己的包结束开始等 Good CRC。"
+    },
+    {
+      "start": 164.697,
+      "end": 168.004,
+      "subtitle": "收方要在 tTransmit 内开始发前导。",
+      "spoken": "收方要在 t Transmit 内开始发前导。"
+    },
+    {
+      "start": 168.264,
+      "end": 172.639,
+      "subtitle": "线缆插头不重试。没分块的大扩展消息也不重试。",
+      "spoken": "线缆插头不重试。没分块的大扩展消息也不重试。"
+    },
+    {
+      "start": 172.899,
+      "end": 177.317,
+      "subtitle": "其余消息可以重试。重试次数的计数上限是 2。",
+      "spoken": "其余消息可以重试。重试次数的计数上限是 2。"
+    },
+    {
+      "start": 177.577,
+      "end": 180.072,
+      "subtitle": "表 7.12 的 nRetryCount。",
+      "spoken": "表 7.12 的 n Retry Count。"
+    },
+    {
+      "start": 180.332,
+      "end": 184.891,
+      "subtitle": "对象个数大于 0 且不是扩展，查表 6.5。",
+      "spoken": "对象个数大于 0 且不是扩展，查表 6.5。"
+    },
+    {
+      "start": 185.151,
+      "end": 188.297,
+      "subtitle": "Source_Capabilities 是 1。Request 是 2。",
+      "spoken": "Source_Capabilities 是 1。Request 是 2。"
+    },
+    {
+      "start": 188.557,
+      "end": 189.954,
+      "subtitle": "厂商定义是 15。",
+      "spoken": "厂商定义是 15。"
+    },
+    {
+      "start": 190.214,
+      "end": 195.464,
+      "subtitle": "第 6.4.1 节：第一份功率对象必须是 vSafe5V 的固定档。",
+      "spoken": "第 6.4.1 节：第一份功率对象必须是 v Safe 5 伏 的固定档。"
+    },
+    {
+      "start": 195.724,
+      "end": 201.761,
+      "subtitle": "固定档的最大电流以 10 毫安为单位。第 6.4.1 节的字段表。",
+      "spoken": "固定档的最大电流以 10 毫安为单位。第 6.4.1 节的字段表。"
+    },
+    {
+      "start": 202.021,
+      "end": 207.977,
+      "subtitle": "标准功率范围最高 100 瓦。扩展功率范围最高 240 瓦。术语表。",
+      "spoken": "标准功率范围最高 100 瓦。扩展功率范围最高 240 瓦。术语表。"
+    },
+    {
+      "start": 208.237,
+      "end": 214.799,
+      "subtitle": "口的能力超过 100 瓦、但线不是扩展功率线时，当前能力不得超过 100 瓦。",
+      "spoken": "口的能力超过 100 瓦、但线不是扩展功率线时，当前能力不得超过 100 瓦。"
+    },
+    {
+      "start": 215.649,
+      "end": 220.755,
+      "subtitle": "第一份显式契约之前，源用 SourceCapabilityTimer 周期发送能力。",
+      "spoken": "第一份显式契约之前，源用 Source Capability Timer 周期发送能力。"
+    },
+    {
+      "start": 221.015,
+      "end": 226.476,
+      "subtitle": "间隔是 tTypeCSendSourceCap：最短 100，名义 150，",
+      "spoken": "间隔是 t Type C Send Source Cap：最短 100，名义 150"
+    },
+    {
+      "start": 226.736,
+      "end": 228.005,
+      "subtitle": "最长 200 毫秒。",
+      "spoken": "最长 200 毫秒。"
+    },
+    {
+      "start": 228.265,
+      "end": 232.944,
+      "subtitle": "收到这条能力的 GoodCRC，定时器停下，然后等 Request。",
+      "spoken": "收到这条能力的 Good CRC，定时器停下，然后等 Request。"
+    },
+    {
+      "start": 233.204,
+      "end": 235.857,
+      "subtitle": "连续 50 次都没有 GoodCRC，",
+      "spoken": "连续 50 次都没有 Good CRC"
+    },
+    {
+      "start": 236.117,
+      "end": 242.486,
+      "subtitle": "源可以改成 tTypeCSendSourceCapIdle。",
+      "spoken": "源可以改成 t Type C Send Source Cap Idle。"
+    },
+    {
+      "start": 242.746,
+      "end": 247.833,
+      "subtitle": "这个空闲间隔最短 100 毫秒，最长 5 秒。nCapsCount 就是 50。",
+      "spoken": "这个空闲间隔最短 100 毫秒，最长 5 秒。n Caps Count 就是 50。"
+    },
+    {
+      "start": 248.093,
+      "end": 251.386,
+      "subtitle": "要求对方回答的消息，用 SenderResponseTimer。",
+      "spoken": "要求对方回答的消息，用 Sender Response Timer。"
+    },
+    {
+      "start": 251.646,
+      "end": 256.0,
+      "subtitle": "tSenderResponse 最短 27 毫秒，最长 50 毫秒。",
+      "spoken": "t Sender Response 最短 27 毫秒，最长 50 毫秒。"
+    },
+    {
+      "start": 256.26,
+      "end": 260.064,
+      "subtitle": "规范举的例子是 Get_Source_Cap。",
+      "spoken": "规范举的例子是 Get_Source_Cap。"
+    },
+    {
+      "start": 260.324,
+      "end": 264.577,
+      "subtitle": "这个窗不是 PPS 的保活。保活是秒级，在下一集。",
+      "spoken": "这个窗不是 PPS 的保活。保活是秒级，在下一集。"
+    },
+    {
+      "start": 264.837,
+      "end": 270.033,
+      "subtitle": "源接受新的请求之后，要在 tPSTransition 内等到 PS_RDY。",
+      "spoken": "源接受新的请求之后，要在 t PS Transition 内等到 PS RDY。"
+    },
+    {
+      "start": 270.293,
+      "end": 275.776,
+      "subtitle": "标准功率：最短 450，名义 500，最长 550 毫秒。",
+      "spoken": "标准功率：最短 450，名义 500，最长 550 毫秒。"
+    },
+    {
+      "start": 276.036,
+      "end": 280.809,
+      "subtitle": "计时从 Accept 对应的 GoodCRC 的包结束开始。",
+      "spoken": "计时从 Accept 对应的 Good CRC 的包结束开始。"
+    },
+    {
+      "start": 281.069,
+      "end": 288.674,
+      "subtitle": "到 PS_RDY 对应的 GoodCRC 的包结束停止。第 7.31.5.1 节。",
+      "spoken": "到 PS RDY 对应的 Good CRC 的包结束停止。第 7.31.5.1 节。"
+    },
+    {
+      "start": 288.934,
+      "end": 291.861,
+      "subtitle": "超时就硬复位，回到 USB 默认操作。",
+      "spoken": "超时就硬复位，回到 USB 默认操作。"
+    },
+    {
+      "start": 292.121,
+      "end": 295.799,
+      "subtitle": "硬复位最多再试 nHardResetCount 次，这个数是 2。",
+      "spoken": "硬复位最多再试 n Hard Reset Count 次，这个数是 2。"
+    },
+    {
+      "start": 296.059,
+      "end": 300.346,
+      "subtitle": "没有响应的定时器是 4.5 到 5.5 秒，名义 5 秒。",
+      "spoken": "没有响应的定时器是 4.5 到 5.5 秒，名义 5 秒。"
+    },
+    {
+      "start": 300.606,
+      "end": 306.375,
+      "subtitle": "显式契约在 PS_RDY 被确认之后才建立。在此之前，",
+      "spoken": "显式契约在 PS RDY 被确认之后才建立。在此之前"
+    },
+    {
+      "start": 306.635,
+      "end": 309.563,
+      "subtitle": "宿用的是 Type-C 广告的 5 伏电流。",
+      "spoken": "宿用的是 Type-C 广告的 5 伏电流。"
+    },
+    {
+      "start": 309.824,
+      "end": 313.815,
+      "subtitle": "分析仪上若只有 Source Capabilities 和 GoodCRC，",
+      "spoken": "分析仪上若只有 Source Capabilities 和 Good CRC"
+    },
+    {
+      "start": 314.075,
+      "end": 316.055,
+      "subtitle": "没有 Request，契约还没开始。",
+      "spoken": "没有 Request，契约还没开始。"
+    },
+    {
+      "start": 316.315,
+      "end": 322.23,
+      "subtitle": "有 Accept 没有 PS_RDY，电压不该已经跳到 9 伏或 15 伏。",
+      "spoken": "有 Accept 没有 PS RDY，电压不该已经跳到 9 伏或 15 伏。"
+    },
+    {
+      "start": 323.08,
+      "end": 329.774,
+      "subtitle": "比特率 270 到 330 kbps。前导 64 位，不做 4b5b。",
+      "spoken": "比特率 270 到 330 千比特每秒。前导 64 位，不做 4b5b。"
+    },
+    {
+      "start": 330.034,
+      "end": 335.695,
+      "subtitle": "GoodCRC 抄序号。固定档电流单位是 10 毫安。第一档必须是 5 伏。",
+      "spoken": "Good CRC 抄序号。固定档电流单位是 10 毫安。第一档必须是 5 伏。"
+    },
+    {
+      "start": 335.955,
+      "end": 341.64,
+      "subtitle": "能力包间隔 100 到 200 毫秒。50 次没人理，可以放到最长 5 秒一次。",
+      "spoken": "能力包间隔 100 到 200 毫秒。50 次没人理，可以放到最长 5 秒一次。"
+    },
+    {
+      "start": 341.9,
+      "end": 347.804,
+      "subtitle": "回答窗是 27 到 50 毫秒。功率切换窗是 450 到 550 毫秒。",
+      "spoken": "回答窗是 27 到 50 毫秒。功率切换窗是 450 到 550 毫秒。"
+    },
+    {
+      "start": 348.064,
+      "end": 353.735,
+      "subtitle": "没有 PS_RDY，就还没有显式契约。标准功率 100 瓦，扩展 240 瓦。",
+      "spoken": "没有 PS RDY，就还没有显式契约。标准功率 100 瓦，扩展 240 瓦。"
+    },
+    {
+      "start": 354.585,
+      "end": 356.197,
+      "subtitle": "下一集是 PPS。",
+      "spoken": "下一集是 PPS。"
+    },
+    {
+      "start": 356.457,
+      "end": 362.633,
+      "subtitle": "宿请求的电压以 20 毫伏为单位。源广告的电压范围以 100 毫伏为单位。",
+      "spoken": "宿请求的电压以 20 毫伏为单位。源广告的电压范围以 100 毫伏为单位。"
+    },
+    {
+      "start": 362.893,
+      "end": 368.628,
+      "subtitle": "保活是 10 秒内再请求一次。源若 12 到 15 秒没听到，就硬复位。",
+      "spoken": "保活是 10 秒内再请求一次。源若 12 到 15 秒没听到，就硬复位。"
     }
   ]
 }
