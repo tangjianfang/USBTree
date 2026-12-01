@@ -34,10 +34,16 @@ groups:
     blurb: 包、传输和枚举：主机与设备怎么把一次插入走完。
   - id: class
     title: 设备类
-    blurb: 类描述符把字节变成键鼠这类具体设备。
+    blurb: 类描述符和类请求把字节变成键鼠、摄像头这类具体设备。
   - id: power
     title: 接口与供电
     blurb: Type-C 的 CC 和 USB PD 怎么谈电压与电流。
+  - id: host
+    title: 主机侧与代码
+    blurb: 主机控制器怎么把请求放上总线，以及亲手写代码解析描述符。
+  - id: wireless
+    title: 无线 HID
+    blurb: 蓝牙键鼠怎样复用同一份 HID 报告描述符。
 
 videos:
   - id: 01-enumeration
@@ -124,3 +130,73 @@ videos:
     pages: [10-树干-USB核心/04-信号编码与比特流.md]
     summary: 逐位画出 SYNC、ACK PID 与 EOP 的 NRZI 波形，演示连续 6 个 1 后插 0 的位填充、接收方如何删除，以及高速 EOP 故意违反位填充的做法。
     specs: [USB 2.0 §7.1.8–§7.1.10, USB 2.0 §7.1.13.2, USB 2.0 §8.3.1 表 8-1]
+  - id: 07-control-setup
+    title: 控制传输与 SETUP 包
+    scene: s07_control_setup.py
+    class: ControlSetup
+    poster: 60
+    script: scripts/07-control-setup.md
+    group: core
+    order: 7
+    short: 控制传输与SETUP包
+    hook: 8 个字节逐位读，wValue 高字节是类型
+    tags: [USB, 控制传输, USB协议, HID, 嵌入式]
+    pages: [10-树干-USB核心/08-枚举流程与标准请求.md]
+    summary: 控制传输的建立、数据、状态三个阶段和 DATA0/DATA1；bmRequestType 的方向、类型、接收者三段位；两字节字段的小端顺序；以 GET_DESCRIPTOR 和 HID GET_REPORT 为例读出 wValue 的高低字节。
+    specs: [USB 2.0 §8.4.6.4, USB 2.0 §8.5.3 图 8-37 / 表 8-7, USB 2.0 §9.3 表 9-2, USB 2.0 §9.4.3, HID 1.11 §7.2.1]
+  - id: 08-config-walk
+    title: 动手写：遍历配置描述符
+    scene: s08_config_walk.py
+    class: ConfigWalk
+    poster: 40
+    script: scripts/08-config-walk.md
+    group: host
+    order: 8
+    short: C代码遍历描述符
+    hook: 偏移加返回的 bLength，别信预期长度
+    tags: [USB, 描述符, C语言, 嵌入式, 驱动开发]
+    pages: [10-树干-USB核心/07-描述符详解.md]
+    summary: 用 20 多行 C 代码按 bLength 遍历 HID 1.11 附录 E 的 59 字节示例配置，解读配置、接口、HID、端点各字段；再喂只读一半、长度为 0、越界三种坏数据，并用 ASan/UBSan 验证不越界。源码与测试在 videos/code/。
+    specs: [USB 2.0 §9.5, USB 2.0 §9.6.3 表 9-10, USB 2.0 §9.6.6 表 9-13, USB 3.2 §9.6.3 表 9-23, HID 1.11 附录 E.2–E.9]
+  - id: 09-xhci-rings
+    title: xHCI：TRB 环、门铃与事件
+    scene: s09_xhci_rings.py
+    class: XhciRings
+    poster: 40
+    script: scripts/09-xhci-rings.md
+    group: host
+    order: 9
+    short: xHCI的TRB环与门铃
+    hook: 放 TRB、按门铃、等事件
+    tags: [USB, xHCI, 主机控制器, 驱动开发, Linux]
+    pages: [60-枝干-主机侧与实现/01-主机控制器栈全景.md]
+    summary: 命令环、传输环、事件环三种环和门铃寄存器；16 字节 TRB 的循环位与链接 TRB 翻转；从端口状态变化事件、启用槽位、地址设备命令，到用建立 / 数据 / 状态三个 TRB 读 8 字节设备描述符。
+    specs: [xHCI 1.2 §4.3, xHCI 1.2 §4.3.4 / §4.6.5, xHCI 1.2 §4.9.2 图 4-6, xHCI 1.2 §5.6 表 5-43, xHCI 1.2 §6.4.1.2.1 / 表 6-91]
+  - id: 10-uvc-probe
+    title: UVC 探测与提交
+    scene: s10_uvc_probe.py
+    class: UvcProbe
+    poster: 60
+    script: scripts/10-uvc-probe.md
+    group: class
+    order: 10
+    short: UVC探测与提交
+    hook: 先探测、再提交，最后选带宽
+    tags: [USB, UVC, 摄像头, 视频, 嵌入式]
+    pages: [20-枝干-设备类协议/Video-UVC/00-UVC详解.md]
+    summary: 为什么同步视频接口要有零带宽的备用设置 0；48 字节探测 / 提交结构里主机填什么、设备填什么；SET_CUR(PROBE) → GET_CUR(PROBE) → SET_CUR(COMMIT) → SET_INTERFACE 的完整请求字节；载荷头的 FID、EOF、PTS、SCR、ERR、EOH。
+    specs: [UVC 1.5 §2.4.3, UVC 1.5 §2.4.3.3 表 2-5, UVC 1.5 §4.3.1 表 4-74, UVC 1.5 §4.3.1.1 表 4-75 / 4-76 / 4-77, UVC 1.5 附录 A.8 / A.9.8]
+  - id: 11-ble-hogp
+    title: BLE HOGP：蓝牙键鼠的 HID
+    scene: s11_ble_hogp.py
+    class: BleHogp
+    poster: 30
+    script: scripts/11-ble-hogp.md
+    group: wireless
+    order: 11
+    short: 蓝牙键鼠HOGP
+    hook: 描述符不变，端点换成 GATT 特征
+    tags: [蓝牙, BLE, HID, HOGP, 键鼠]
+    pages: [50-枝干-无线关联/BLE-低功耗蓝牙/07-HOGP-HIDoverGATT.md, 20-枝干-设备类协议/HID-人机接口设备/10-HID跨传输I2C与BLE.md]
+    summary: HID 服务 0x1812 的报告映射、报告、协议模式、控制点特征如何对应 USB HID；报告引用描述符的报告 ID 与类型；绑定加密、写 CCCD 开通知、句柄值通知的字节；通知不带报告 ID，由主机补回。
+    specs: [HIDS 1.1 §2.2 / §2.5.1 / §2.5.3.2, HOGP 1.1 §4.8.1 / §7, Bluetooth Core 6.0 Vol 3 Part F §3.4.7.1, Bluetooth Core 6.0 Vol 3 Part G §3.3.3.3 / §5.2.1]

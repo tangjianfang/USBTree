@@ -28,5 +28,30 @@
   "title": "NRZI 编码与位填充",
   "duration": 94.2,
   "mp4_bytes": 2737613
+ },
+ "07-control-setup": {
+  "title": "控制传输与 SETUP 包",
+  "duration": 151.8,
+  "mp4_bytes": 4926405
+ },
+ "08-config-walk": {
+  "title": "动手写：遍历配置描述符",
+  "duration": 142.9,
+  "mp4_bytes": 5313452
+ },
+ "09-xhci-rings": {
+  "title": "xHCI：TRB 环、门铃与事件",
+  "duration": 169.9,
+  "mp4_bytes": 5377277
+ },
+ "10-uvc-probe": {
+  "title": "UVC 探测与提交",
+  "duration": 149.4,
+  "mp4_bytes": 5031529
+ },
+ "11-ble-hogp": {
+  "title": "BLE HOGP：蓝牙键鼠的 HID",
+  "duration": 136.5,
+  "mp4_bytes": 4451314
  }
 }

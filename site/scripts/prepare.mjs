@@ -652,7 +652,7 @@ const videoGroupMeta = Object.fromEntries(videoGroupsCfg.map((g) => [g.id, LANG 
         `${videoFigure(v, { heading: false })}\n` +
         `<p class="ut-video-rel"><b>${tr('配套文章', 'Related articles')}</b> ${pagesLinks || '—'}</p>\n` +
         `<p class="ut-video-rel"><b>${tr('动画源码', 'Animation source')}</b> <a href="${scene}">videos/scenes/${escA(v.scene)}</a>${script ? ` · <a href="${script}">${tr('旁白稿', 'narration script')}</a>` : ''}</p>\n` +
-        `<p class="ut-video-spec">${tr('规范出处：', 'Spec sources: ')}${(v.specs || []).map((s) => escA(LANG === 'en' ? s.replaceAll('附录', 'Appendix').replaceAll('表', 'Table') : s)).join(tr('；', '; '))}</p>\n` +
+        `<p class="ut-video-spec">${tr('规范出处：', 'Spec sources: ')}${(v.specs || []).map((s) => escA(LANG === 'en' ? s.replaceAll('附录', 'Appendix').replaceAll('表', 'Table').replaceAll('图', 'Figure') : s)).join(tr('；', '; '))}</p>\n` +
         `<details><summary>${tr('字幕全文（中文旁白）', 'Full captions (Chinese narration)')}</summary><ol>${lines.map((l) => `<li>${escA(l)}</li>`).join('')}</ol></details></section>\n`;
     }
     body += `</section>\n`;

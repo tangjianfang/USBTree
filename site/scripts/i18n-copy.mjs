@@ -48,8 +48,10 @@ export const LEVEL_EN = { 1: 'Beginner', 2: 'Foundation', 3: 'Intermediate', 4: 
 export const VIDEO_GROUP_EN = {
   signal: { title: 'Signaling and encoding', blurb: 'How bits on the wire become 0s and 1s. Start here.' },
   core: { title: 'Protocol core', blurb: 'Packets, transfers, and enumeration: how an insertion finishes.' },
-  class: { title: 'Device classes', blurb: 'Class descriptors turn bytes into devices such as keyboards and mice.' },
+  class: { title: 'Device classes', blurb: 'Class descriptors and class requests turn bytes into devices such as keyboards, mice, and cameras.' },
   power: { title: 'Connectors and power', blurb: 'How Type-C CC and USB PD agree on voltage and current.' },
+  host: { title: 'Host side and code', blurb: 'How the host controller puts requests on the bus, and writing code to parse descriptors.' },
+  wireless: { title: 'Wireless HID', blurb: 'How Bluetooth keyboards and mice reuse the same HID report descriptor.' },
 };
 
 export const VIDEO_EN = {
@@ -76,6 +78,26 @@ export const VIDEO_EN = {
   '06-nrzi': {
     title: 'NRZI and bit stuffing',
     summary: 'SYNC, the ACK PID, and EOP as NRZI waveforms. A stuffed 0 after six 1s, how the receiver removes it, and why high-speed EOP deliberately violates bit stuffing.',
+  },
+  '07-control-setup': {
+    title: 'Control transfers and the SETUP packet',
+    summary: 'The Setup, Data, and Status stages of a control transfer and their DATA0/DATA1 rules; the direction, type, and recipient bits of bmRequestType; little-endian 2-byte fields; and the high and low bytes of wValue, read from GET_DESCRIPTOR and HID GET_REPORT.',
+  },
+  '08-config-walk': {
+    title: 'Hands-on: walking a configuration descriptor',
+    summary: 'About 20 lines of C that walk the 59-byte HID 1.11 Appendix E sample configuration by bLength and decode the configuration, interface, HID, and endpoint fields, then feed it a truncated read, a zero bLength, and an overrun, checked under ASan/UBSan. Source and tests are in videos/code/.',
+  },
+  '09-xhci-rings': {
+    title: 'xHCI: TRB rings, doorbells, and events',
+    summary: 'The Command, Transfer, and Event rings and the doorbell registers; the cycle bit of the 16-byte TRB and the Link TRB toggle; from the Port Status Change Event through Enable Slot and Address Device to reading 8 bytes of the device descriptor with Setup, Data, and Status Stage TRBs.',
+  },
+  '10-uvc-probe': {
+    title: 'UVC probe and commit',
+    summary: 'Why an isochronous video interface needs a zero-bandwidth alternate setting 0; which fields of the 48-byte probe/commit structure the host and the device fill; the request bytes of SET_CUR(PROBE), GET_CUR(PROBE), SET_CUR(COMMIT), and SET_INTERFACE; and the FID, EOF, PTS, SCR, ERR, and EOH bits of the payload header.',
+  },
+  '11-ble-hogp': {
+    title: 'BLE HOGP: HID for Bluetooth keyboards and mice',
+    summary: 'How the Report Map, Report, Protocol Mode, and Control Point characteristics of HID Service 0x1812 map to USB HID; the Report ID and type in the Report Reference descriptor; bonding and encryption, writing the CCCD, and the bytes of a Handle Value Notification; and why the host adds back the Report ID that notifications leave out.',
   },
 };
 

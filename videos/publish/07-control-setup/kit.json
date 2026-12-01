@@ -1,0 +1,59 @@
+{
+ "id": "07-control-setup",
+ "title": "控制传输与 SETUP 包",
+ "order": 7,
+ "group": "core",
+ "hook": "8 个字节逐位读，wValue 高字节是类型",
+ "source": {
+  "path": "site/public/videos/07-control-setup.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 151.9,
+  "audio": "aac",
+  "channels": 1
+ },
+ "layout": {
+  "pic": [
+   48,
+   447,
+   900,
+   450
+  ],
+  "sub_y": 933,
+  "crop_h": 960
+ },
+ "covers": {
+  "cover-9x16.jpg": {
+   "width": 1080,
+   "height": 1920,
+   "bytes": 106726
+  },
+  "cover-3x4.jpg": {
+   "width": 1080,
+   "height": 1440,
+   "bytes": 102871
+  }
+ },
+ "copy": {
+  "douyin": "控制传输与 SETUP 包\n\n控制传输的建立、数据、状态三个阶段和 DATA0/DATA1；bmRequestType 的方向、类型、接收者三段位；两字节字段的小端顺序；以 GET_DESCRIPTOR 和 HID GET_REPORT 为例读出 wValue 的高低字节。\n\n这是学习顺序第 7 集，共 7 集。\n\n规范出处：USB 2.0 §8.4.6.4；USB 2.0 §8.5.3 图 8-37 / 表 8-7；USB 2.0 §9.3 表 9-2；USB 2.0 §9.4.3；HID 1.11 §7.2.1\n\n配套文章：\n枚举流程与标准请求\nhttps://usbtree.gumuhub.com/10-树干-USB核心/08-枚举流程与标准请求/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#07-control-setup\n\n#USB #控制传输 #USB协议 #HID #嵌入式 #USBTree",
+  "channels_short": "控制传输与SETUP包",
+  "channels": "控制传输与 SETUP 包\n\n控制传输的建立、数据、状态三个阶段和 DATA0/DATA1；bmRequestType 的方向、类型、接收者三段位；两字节字段的小端顺序；以 GET_DESCRIPTOR 和 HID GET_REPORT 为例读出 wValue 的高低字节。\n\n这是学习顺序第 7 集，共 7 集。\n\n规范出处：USB 2.0 §8.4.6.4；USB 2.0 §8.5.3 图 8-37 / 表 8-7；USB 2.0 §9.3 表 9-2；USB 2.0 §9.4.3；HID 1.11 §7.2.1\n\n配套文章：\n枚举流程与标准请求\nhttps://usbtree.gumuhub.com/10-树干-USB核心/08-枚举流程与标准请求/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#07-control-setup\n\n#USB #控制传输 #USB协议 #HID #嵌入式 #USBTree",
+  "xhs_title": "控制传输与 SETUP 包",
+  "xhs": "控制传输与 SETUP 包\n\n控制传输的建立、数据、状态三个阶段和 DATA0/DATA1；bmRequestType 的方向、类型、接收者三段位；两字节字段的小端顺序；以 GET_DESCRIPTOR 和 HID GET_REPORT 为例读出 wValue 的高低字节。\n\n这是学习顺序第 7 集，共 7 集。\n\n规范出处：USB 2.0 §8.4.6.4；USB 2.0 §8.5.3 图 8-37 / 表 8-7；USB 2.0 §9.3 表 9-2；USB 2.0 §9.4.3；HID 1.11 §7.2.1\n\n配套文章：\n枚举流程与标准请求\nhttps://usbtree.gumuhub.com/10-树干-USB核心/08-枚举流程与标准请求/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#07-control-setup\n\n#USB #控制传输 #USB协议 #HID #嵌入式 #USBTree",
+  "bili_title": "控制传输与 SETUP 包｜USBTree 代码视频",
+  "bili": "控制传输与 SETUP 包\n\n控制传输的建立、数据、状态三个阶段和 DATA0/DATA1；bmRequestType 的方向、类型、接收者三段位；两字节字段的小端顺序；以 GET_DESCRIPTOR 和 HID GET_REPORT 为例读出 wValue 的高低字节。\n\n这是学习顺序第 7 集，共 7 集。\n\n规范出处：USB 2.0 §8.4.6.4；USB 2.0 §8.5.3 图 8-37 / 表 8-7；USB 2.0 §9.3 表 9-2；USB 2.0 §9.4.3；HID 1.11 §7.2.1\n\n配套文章：\n枚举流程与标准请求\nhttps://usbtree.gumuhub.com/10-树干-USB核心/08-枚举流程与标准请求/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#07-control-setup\n\n标签：USB，控制传输，USB协议，HID，嵌入式，USBTree",
+  "bili_tags": "USB，控制传输，USB协议，HID，嵌入式，USBTree",
+  "yt_title": "控制传输与 SETUP 包｜USBTree",
+  "yt": "控制传输与 SETUP 包\n\n控制传输的建立、数据、状态三个阶段和 DATA0/DATA1；bmRequestType 的方向、类型、接收者三段位；两字节字段的小端顺序；以 GET_DESCRIPTOR 和 HID GET_REPORT 为例读出 wValue 的高低字节。\n\n这是学习顺序第 7 集，共 7 集。\n\n规范出处：USB 2.0 §8.4.6.4；USB 2.0 §8.5.3 图 8-37 / 表 8-7；USB 2.0 §9.3 表 9-2；USB 2.0 §9.4.3；HID 1.11 §7.2.1\n\n配套文章：\n枚举流程与标准请求\nhttps://usbtree.gumuhub.com/10-树干-USB核心/08-枚举流程与标准请求/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#07-control-setup\n\n#USB #控制传输 #USB协议 #HID #嵌入式 #USBTree #Shorts"
+ },
+ "vertical": {
+  "path": "videos/publish/07-control-setup/vertical.mp4",
+  "width": 1080,
+  "height": 1920,
+  "duration": 151.8,
+  "audio": "aac",
+  "channels": 1,
+  "sample_rate": "48000",
+  "bytes": 4296704
+ }
+}

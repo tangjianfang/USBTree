@@ -1,0 +1,59 @@
+{
+ "id": "10-uvc-probe",
+ "title": "UVC 探测与提交",
+ "order": 10,
+ "group": "class",
+ "hook": "先探测、再提交，最后选带宽",
+ "source": {
+  "path": "site/public/videos/10-uvc-probe.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 149.5,
+  "audio": "aac",
+  "channels": 1
+ },
+ "layout": {
+  "pic": [
+   48,
+   447,
+   900,
+   450
+  ],
+  "sub_y": 933,
+  "crop_h": 960
+ },
+ "covers": {
+  "cover-9x16.jpg": {
+   "width": 1080,
+   "height": 1920,
+   "bytes": 71467
+  },
+  "cover-3x4.jpg": {
+   "width": 1080,
+   "height": 1440,
+   "bytes": 66991
+  }
+ },
+ "copy": {
+  "douyin": "UVC 探测与提交\n\n为什么同步视频接口要有零带宽的备用设置 0；48 字节探测 / 提交结构里主机填什么、设备填什么；SET_CUR(PROBE) → GET_CUR(PROBE) → SET_CUR(COMMIT) → SET_INTERFACE 的完整请求字节；载荷头的 FID、EOF、PTS、SCR、ERR、EOH。\n\n这是学习顺序第 10 集，共 10 集。\n\n规范出处：UVC 1.5 §2.4.3；UVC 1.5 §2.4.3.3 表 2-5；UVC 1.5 §4.3.1 表 4-74；UVC 1.5 §4.3.1.1 表 4-75 / 4-76 / 4-77；UVC 1.5 附录 A.8 / A.9.8\n\n配套文章：\nUVC 详解：USB 视频类\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/Video-UVC/00-UVC详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#10-uvc-probe\n\n#USB #UVC #摄像头 #视频 #嵌入式 #USBTree",
+  "channels_short": "UVC探测与提交",
+  "channels": "UVC 探测与提交\n\n为什么同步视频接口要有零带宽的备用设置 0；48 字节探测 / 提交结构里主机填什么、设备填什么；SET_CUR(PROBE) → GET_CUR(PROBE) → SET_CUR(COMMIT) → SET_INTERFACE 的完整请求字节；载荷头的 FID、EOF、PTS、SCR、ERR、EOH。\n\n这是学习顺序第 10 集，共 10 集。\n\n规范出处：UVC 1.5 §2.4.3；UVC 1.5 §2.4.3.3 表 2-5；UVC 1.5 §4.3.1 表 4-74；UVC 1.5 §4.3.1.1 表 4-75 / 4-76 / 4-77；UVC 1.5 附录 A.8 / A.9.8\n\n配套文章：\nUVC 详解：USB 视频类\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/Video-UVC/00-UVC详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#10-uvc-probe\n\n#USB #UVC #摄像头 #视频 #嵌入式 #USBTree",
+  "xhs_title": "UVC 探测与提交",
+  "xhs": "UVC 探测与提交\n\n为什么同步视频接口要有零带宽的备用设置 0；48 字节探测 / 提交结构里主机填什么、设备填什么；SET_CUR(PROBE) → GET_CUR(PROBE) → SET_CUR(COMMIT) → SET_INTERFACE 的完整请求字节；载荷头的 FID、EOF、PTS、SCR、ERR、EOH。\n\n这是学习顺序第 10 集，共 10 集。\n\n规范出处：UVC 1.5 §2.4.3；UVC 1.5 §2.4.3.3 表 2-5；UVC 1.5 §4.3.1 表 4-74；UVC 1.5 §4.3.1.1 表 4-75 / 4-76 / 4-77；UVC 1.5 附录 A.8 / A.9.8\n\n配套文章：\nUVC 详解：USB 视频类\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/Video-UVC/00-UVC详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#10-uvc-probe\n\n#USB #UVC #摄像头 #视频 #嵌入式 #USBTree",
+  "bili_title": "UVC 探测与提交｜USBTree 代码视频",
+  "bili": "UVC 探测与提交\n\n为什么同步视频接口要有零带宽的备用设置 0；48 字节探测 / 提交结构里主机填什么、设备填什么；SET_CUR(PROBE) → GET_CUR(PROBE) → SET_CUR(COMMIT) → SET_INTERFACE 的完整请求字节；载荷头的 FID、EOF、PTS、SCR、ERR、EOH。\n\n这是学习顺序第 10 集，共 10 集。\n\n规范出处：UVC 1.5 §2.4.3；UVC 1.5 §2.4.3.3 表 2-5；UVC 1.5 §4.3.1 表 4-74；UVC 1.5 §4.3.1.1 表 4-75 / 4-76 / 4-77；UVC 1.5 附录 A.8 / A.9.8\n\n配套文章：\nUVC 详解：USB 视频类\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/Video-UVC/00-UVC详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#10-uvc-probe\n\n标签：USB，UVC，摄像头，视频，嵌入式，USBTree",
+  "bili_tags": "USB，UVC，摄像头，视频，嵌入式，USBTree",
+  "yt_title": "UVC 探测与提交｜USBTree",
+  "yt": "UVC 探测与提交\n\n为什么同步视频接口要有零带宽的备用设置 0；48 字节探测 / 提交结构里主机填什么、设备填什么；SET_CUR(PROBE) → GET_CUR(PROBE) → SET_CUR(COMMIT) → SET_INTERFACE 的完整请求字节；载荷头的 FID、EOF、PTS、SCR、ERR、EOH。\n\n这是学习顺序第 10 集，共 10 集。\n\n规范出处：UVC 1.5 §2.4.3；UVC 1.5 §2.4.3.3 表 2-5；UVC 1.5 §4.3.1 表 4-74；UVC 1.5 §4.3.1.1 表 4-75 / 4-76 / 4-77；UVC 1.5 附录 A.8 / A.9.8\n\n配套文章：\nUVC 详解：USB 视频类\nhttps://usbtree.gumuhub.com/20-枝干-设备类协议/Video-UVC/00-UVC详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#10-uvc-probe\n\n#USB #UVC #摄像头 #视频 #嵌入式 #USBTree #Shorts"
+ },
+ "vertical": {
+  "path": "videos/publish/10-uvc-probe/vertical.mp4",
+  "width": 1080,
+  "height": 1920,
+  "duration": 149.4,
+  "audio": "aac",
+  "channels": 1,
+  "sample_rate": "48000",
+  "bytes": 4155462
+ }
+}
