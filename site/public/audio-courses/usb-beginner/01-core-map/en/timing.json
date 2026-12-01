@@ -1,0 +1,568 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 393.973,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.567,
+      "subtitle": "Numbers follow the spec-check table in the show notes.",
+      "spoken": "Numbers follow the spec-check table in the show notes."
+    },
+    {
+      "start": 8.827,
+      "end": 12.901,
+      "subtitle": "This album is a first pass through USB, in six episodes.",
+      "spoken": "This album is a first pass through USB, in six episodes."
+    },
+    {
+      "start": 13.161,
+      "end": 17.322,
+      "subtitle": "This episode draws the map. It does not ask you to memorize tables.",
+      "spoken": "This episode draws the map. It does not ask you to memorize tables."
+    },
+    {
+      "start": 18.172,
+      "end": 20.459,
+      "subtitle": "On this bus, the host speaks first.",
+      "spoken": "On this bus, the host speaks first."
+    },
+    {
+      "start": 20.72,
+      "end": 23.134,
+      "subtitle": "Read the speed, not only the version number.",
+      "spoken": "Read the speed, not only the version number."
+    },
+    {
+      "start": 23.394,
+      "end": 27.104,
+      "subtitle": "There are three roles, and a limit on how many devices fit.",
+      "spoken": "There are three roles, and a limit on how many devices fit."
+    },
+    {
+      "start": 27.364,
+      "end": 30.714,
+      "subtitle": "Host and device each have three layers, lined up.",
+      "spoken": "Host and device each have three layers, lined up."
+    },
+    {
+      "start": 31.564,
+      "end": 35.445,
+      "subtitle": "USB is a polled bus. A device does not grab the wire.",
+      "spoken": "USB is a polled bus. A device does not grab the wire."
+    },
+    {
+      "start": 35.705,
+      "end": 39.013,
+      "subtitle": "Every transaction starts with a token from the host.",
+      "spoken": "Every transaction starts with a token from the host."
+    },
+    {
+      "start": 39.273,
+      "end": 41.677,
+      "subtitle": "A keyboard looks like it interrupts the computer.",
+      "spoken": "A keyboard looks like it interrupts the computer."
+    },
+    {
+      "start": 41.937,
+      "end": 44.108,
+      "subtitle": "The computer is asking it, on a schedule.",
+      "spoken": "The computer is asking it, on a schedule."
+    },
+    {
+      "start": 44.368,
+      "end": 47.788,
+      "subtitle": "The device is more active only for remote wake after suspend.",
+      "spoken": "The device is more active only for remote wake after suspend."
+    },
+    {
+      "start": 48.048,
+      "end": 52.261,
+      "subtitle": "NAK, interrupt transfers, and PING still follow this rule.",
+      "spoken": "NAK, interrupt transfers, and PING still follow this rule."
+    },
+    {
+      "start": 52.521,
+      "end": 55.782,
+      "subtitle": "When something fails, ask first whether the host asked.",
+      "spoken": "When something fails, ask first whether the host asked."
+    },
+    {
+      "start": 56.632,
+      "end": 59.504,
+      "subtitle": "The back of an old PC had a row of ports.",
+      "spoken": "The back of an old PC had a row of ports."
+    },
+    {
+      "start": 59.764,
+      "end": 63.663,
+      "subtitle": "Serial, parallel, PS/2, and a game port.",
+      "spoken": "Serial, parallel, PS/2, and a game port."
+    },
+    {
+      "start": 63.923,
+      "end": 67.765,
+      "subtitle": "USB wanted one plug, hot-plug, and power on the cable.",
+      "spoken": "USB wanted one plug, hot-plug, and power on the cable."
+    },
+    {
+      "start": 68.025,
+      "end": 70.711,
+      "subtitle": "Several devices can share the bus through a hub.",
+      "spoken": "Several devices can share the bus through a hub."
+    },
+    {
+      "start": 70.971,
+      "end": 73.928,
+      "subtitle": "Type-C and USB PD later raise the power.",
+      "spoken": "Type-C and USB PD later raise the power."
+    },
+    {
+      "start": 74.189,
+      "end": 76.562,
+      "subtitle": "Alternate modes can carry other protocols.",
+      "spoken": "Alternate modes can carry other protocols."
+    },
+    {
+      "start": 76.822,
+      "end": 81.161,
+      "subtitle": "Display and PCIe can use the cable. That is a later course.",
+      "spoken": "Display and PCIe can use the cable. That is a later course."
+    },
+    {
+      "start": 81.421,
+      "end": 84.207,
+      "subtitle": "Data and power are not the same version number.",
+      "spoken": "Data and power are not the same version number."
+    },
+    {
+      "start": 85.057,
+      "end": 90.626,
+      "subtitle": "Low speed is about 1.5 megabits per second. Full speed is about 12.",
+      "spoken": "Low speed is about 1.5 megabits per second. Full speed is about 12."
+    },
+    {
+      "start": 90.886,
+      "end": 94.455,
+      "subtitle": "Both were already common in USB 1.1.",
+      "spoken": "Both were already common in USB 1.1."
+    },
+    {
+      "start": 94.715,
+      "end": 100.292,
+      "subtitle": "USB 2.0 adds high speed, nominally 480 megabits per second.",
+      "spoken": "USB 2.0 adds high speed, nominally 480 megabits per second."
+    },
+    {
+      "start": 100.552,
+      "end": 104.925,
+      "subtitle": "High speed still uses NRZI and bit stuffing, not 8b/10b.",
+      "spoken": "High speed still uses NRZI and bit stuffing, not 8 b 10 b."
+    },
+    {
+      "start": 105.185,
+      "end": 107.729,
+      "subtitle": "8b/10b starts with SuperSpeed.",
+      "spoken": "8 b 10 b starts with Super Speed."
+    },
+    {
+      "start": 107.989,
+      "end": 111.763,
+      "subtitle": "USB 3.0 line rate is 5 gigabits per second.",
+      "spoken": "USB 3.0 line rate is 5 gigabits per second."
+    },
+    {
+      "start": 112.023,
+      "end": 116.766,
+      "subtitle": "After encoding, the lesson puts the payload near 4 gigabits per second.",
+      "spoken": "After encoding, the lesson puts the payload near 4 gigabits per second."
+    },
+    {
+      "start": 117.026,
+      "end": 120.963,
+      "subtitle": "Later rates include 10, 20, 40, and 80.",
+      "spoken": "Later rates include 10, 20, 40, and 80."
+    },
+    {
+      "start": 121.223,
+      "end": 125.969,
+      "subtitle": "A box that says USB 3.2 may be 5, 10, or 20.",
+      "spoken": "A box that says USB 3.2 may be 5, 10, or 20."
+    },
+    {
+      "start": 126.229,
+      "end": 131.706,
+      "subtitle": "Marketing names became USB 5Gbps and USB 10Gbps.",
+      "spoken": "Marketing names became USB 5 gigabits per second and USB 10 gigabits per second."
+    },
+    {
+      "start": 131.966,
+      "end": 135.692,
+      "subtitle": "Old Gen 1 and Gen 2 names have to be mapped back to a rate.",
+      "spoken": "Old Gen 1 and Gen 2 names have to be mapped back to a rate."
+    },
+    {
+      "start": 136.542,
+      "end": 139.268,
+      "subtitle": "The plug shape has changed across generations.",
+      "spoken": "The plug shape has changed across generations."
+    },
+    {
+      "start": 139.528,
+      "end": 144.032,
+      "subtitle": "USB 2.0 data is still the D+ and D- pair.",
+      "spoken": "USB 2.0 data is still the D plus and D minus pair."
+    },
+    {
+      "start": 144.882,
+      "end": 146.508,
+      "subtitle": "One bus has one host.",
+      "spoken": "One bus has one host."
+    },
+    {
+      "start": 146.768,
+      "end": 150.935,
+      "subtitle": "The host assigns addresses, starts transactions, and budgets power.",
+      "spoken": "The host assigns addresses, starts transactions, and budgets power."
+    },
+    {
+      "start": 151.195,
+      "end": 154.239,
+      "subtitle": "A device answers requests and delivers its function.",
+      "spoken": "A device answers requests and delivers its function."
+    },
+    {
+      "start": 154.499,
+      "end": 159.126,
+      "subtitle": "A hub is an expander: one upstream port, many downstream ports.",
+      "spoken": "A hub is an expander: one upstream port, many downstream ports."
+    },
+    {
+      "start": 159.386,
+      "end": 162.256,
+      "subtitle": "In the protocol, a hub is also a device.",
+      "spoken": "In the protocol, a hub is also a device."
+    },
+    {
+      "start": 162.516,
+      "end": 164.92,
+      "subtitle": "Its class code is hex 0 9.",
+      "spoken": "Its class code is hex 0 9."
+    },
+    {
+      "start": 165.18,
+      "end": 168.269,
+      "subtitle": "Physically this is a tree, rooted at the host.",
+      "spoken": "Physically this is a tree, rooted at the host."
+    },
+    {
+      "start": 168.529,
+      "end": 171.899,
+      "subtitle": "Logically the host treats each device as point to point.",
+      "spoken": "Logically the host treats each device as point to point."
+    },
+    {
+      "start": 172.159,
+      "end": 175.082,
+      "subtitle": "Function software does not see the hubs in between.",
+      "spoken": "Function software does not see the hubs in between."
+    },
+    {
+      "start": 175.342,
+      "end": 180.218,
+      "subtitle": "The address is 7 bits. Zero is for a device that has no address yet.",
+      "spoken": "The address is 7 bits. Zero is for a device that has no address yet."
+    },
+    {
+      "start": 180.478,
+      "end": 184.794,
+      "subtitle": "That allows 127 addressable devices, and hubs count.",
+      "spoken": "That allows 127 addressable devices, and hubs count."
+    },
+    {
+      "start": 185.054,
+      "end": 188.43,
+      "subtitle": "Including the root hub, the tree is at most 7 tiers.",
+      "spoken": "Including the root hub, the tree is at most 7 tiers."
+    },
+    {
+      "start": 188.69,
+      "end": 193.036,
+      "subtitle": "Between host and device, at most 5 external hubs in a chain.",
+      "spoken": "Between host and device, at most 5 external hubs in a chain."
+    },
+    {
+      "start": 193.296,
+      "end": 196.717,
+      "subtitle": "That limit is about propagation delay, not a product slogan.",
+      "spoken": "That limit is about propagation delay, not a product slogan."
+    },
+    {
+      "start": 196.977,
+      "end": 202.004,
+      "subtitle": "USB 3 later uses a route string. High-speed packets are not broadcast.",
+      "spoken": "USB 3 later uses a route string. High-speed packets are not broadcast."
+    },
+    {
+      "start": 202.264,
+      "end": 206.923,
+      "subtitle": "For USB 2.0, remember the tree and 127.",
+      "spoken": "For USB 2.0, remember the tree and 127."
+    },
+    {
+      "start": 207.773,
+      "end": 211.124,
+      "subtitle": "Host and device each have three layers, lined up.",
+      "spoken": "Host and device each have three layers, lined up."
+    },
+    {
+      "start": 211.384,
+      "end": 214.088,
+      "subtitle": "Only the bottom layer is actually on the wire.",
+      "spoken": "Only the bottom layer is actually on the wire."
+    },
+    {
+      "start": 214.348,
+      "end": 218.045,
+      "subtitle": "The upper two are peers in logic, not extra cables.",
+      "spoken": "The upper two are peers in logic, not extra cables."
+    },
+    {
+      "start": 218.305,
+      "end": 220.062,
+      "subtitle": "The top is the function layer.",
+      "spoken": "The top is the function layer."
+    },
+    {
+      "start": 220.322,
+      "end": 223.845,
+      "subtitle": "On the host, that is the class driver and the application.",
+      "spoken": "On the host, that is the class driver and the application."
+    },
+    {
+      "start": 224.105,
+      "end": 227.228,
+      "subtitle": "On the device, that is an interface and its endpoints.",
+      "spoken": "On the device, that is an interface and its endpoints."
+    },
+    {
+      "start": 227.488,
+      "end": 229.104,
+      "subtitle": "The middle is the device layer.",
+      "spoken": "The middle is the device layer."
+    },
+    {
+      "start": 229.364,
+      "end": 234.708,
+      "subtitle": "The host enumerates, sends standard requests, and sets address and configuration.",
+      "spoken": "The host enumerates, sends standard requests, and sets address and configuration."
+    },
+    {
+      "start": 234.968,
+      "end": 239.224,
+      "subtitle": "The device side is endpoint zero, descriptors, and the default pipe.",
+      "spoken": "The device side is endpoint zero, descriptors, and the default pipe."
+    },
+    {
+      "start": 239.484,
+      "end": 241.313,
+      "subtitle": "The bottom is the bus interface.",
+      "spoken": "The bottom is the bus interface."
+    },
+    {
+      "start": 241.573,
+      "end": 244.761,
+      "subtitle": "On the host, that is the host controller and the root hub.",
+      "spoken": "On the host, that is the host controller and the root hub."
+    },
+    {
+      "start": 245.021,
+      "end": 249.201,
+      "subtitle": "On the device, that is the serial interface engine and the transceiver.",
+      "spoken": "On the device, that is the serial interface engine and the transceiver."
+    },
+    {
+      "start": 249.461,
+      "end": 257.118,
+      "subtitle": "The engine handles NRZI, bit stuffing, sync, end of packet, CRC, address, and PID.",
+      "spoken": "The engine handles NRZI, bit stuffing, sync, end of packet, CRC, address, and PID."
+    },
+    {
+      "start": 257.378,
+      "end": 260.681,
+      "subtitle": "Firmware usually sees data only after the checks pass.",
+      "spoken": "Firmware usually sees data only after the checks pass."
+    },
+    {
+      "start": 260.941,
+      "end": 264.67,
+      "subtitle": "Clock and bit-stuffing faults often leave an empty firmware log.",
+      "spoken": "Clock and bit-stuffing faults often leave an empty firmware log."
+    },
+    {
+      "start": 265.52,
+      "end": 270.427,
+      "subtitle": "An endpoint number is 4 bits, 0 to 15, plus a direction.",
+      "spoken": "An endpoint number is 4 bits, 0 to 15, plus a direction."
+    },
+    {
+      "start": 270.687,
+      "end": 275.624,
+      "subtitle": "Every device has endpoint zero. It is bidirectional and uses control.",
+      "spoken": "Every device has endpoint zero. It is bidirectional and uses control."
+    },
+    {
+      "start": 275.884,
+      "end": 279.544,
+      "subtitle": "Endpoint zero is a message pipe. The format is fixed.",
+      "spoken": "Endpoint zero is a message pipe. The format is fixed."
+    },
+    {
+      "start": 279.804,
+      "end": 284.689,
+      "subtitle": "After reset the device uses default address 0. That is the default state.",
+      "spoken": "After reset the device uses default address 0. That is the default state."
+    },
+    {
+      "start": 284.949,
+      "end": 289.194,
+      "subtitle": "In USB 2.0 a unit load is 100 milliamps.",
+      "spoken": "In USB 2.0 a unit load is 100 milliamps."
+    },
+    {
+      "start": 289.454,
+      "end": 293.812,
+      "subtitle": "After configuration, the high-power cap is 500 milliamps.",
+      "spoken": "After configuration, the high-power cap is 500 milliamps."
+    },
+    {
+      "start": 294.072,
+      "end": 298.568,
+      "subtitle": "About 3 milliseconds of idle, and the device should be ready to suspend.",
+      "spoken": "About 3 milliseconds of idle, and the device should be ready to suspend."
+    },
+    {
+      "start": 298.828,
+      "end": 301.232,
+      "subtitle": "Do not glue those power numbers to a speed name.",
+      "spoken": "Do not glue those power numbers to a speed name."
+    },
+    {
+      "start": 301.492,
+      "end": 307.697,
+      "subtitle": "USB 3 changes the unit load to 150 milliamps, and 900 after configuration.",
+      "spoken": "USB 3 changes the unit load to 150 milliamps, and 900 after configuration."
+    },
+    {
+      "start": 307.957,
+      "end": 312.207,
+      "subtitle": "The lesson calls that 4.5 watts, still in the 5 volt world.",
+      "spoken": "The lesson calls that 4.5 watts, still in the 5 volt world."
+    },
+    {
+      "start": 312.467,
+      "end": 319.473,
+      "subtitle": "BC 1.2 lets a device draw more. The lesson states a charge up to 1.5 amps.",
+      "spoken": "BC 1.2 lets a device draw more. The lesson states a charge up to 1.5 amps."
+    },
+    {
+      "start": 319.733,
+      "end": 326.87,
+      "subtitle": "Type-C advertises current with resistors. One common step is 5 volts at 3 amps, 15 watts.",
+      "spoken": "Type-C advertises current with resistors. One common step is 5 volts at 3 amps, 15 watts."
+    },
+    {
+      "start": 327.13,
+      "end": 334.382,
+      "subtitle": "USB PD negotiates on CC. In the 2.0 and 3.0 era that reached 100 watts.",
+      "spoken": "USB PD negotiates on CC. In the 2.0 and 3.0 era that reached 100 watts."
+    },
+    {
+      "start": 334.642,
+      "end": 341.929,
+      "subtitle": "PD 3.1 extended power range is written as 240 watts, 48 volts times 5 amps.",
+      "spoken": "PD 3.1 extended power range is written as 240 watts, 48 volts times 5 amps."
+    },
+    {
+      "start": 342.189,
+      "end": 345.286,
+      "subtitle": "480 megabits per second is a data rate.",
+      "spoken": "480 megabits per second is a data rate."
+    },
+    {
+      "start": 345.546,
+      "end": 349.924,
+      "subtitle": "100 watts or 240 watts is a different negotiation.",
+      "spoken": "100 watts or 240 watts is a different negotiation."
+    },
+    {
+      "start": 350.184,
+      "end": 354.565,
+      "subtitle": "A cable marked 240 watts is not automatically USB4.",
+      "spoken": "A cable marked 240 watts is not automatically USB4."
+    },
+    {
+      "start": 355.415,
+      "end": 359.546,
+      "subtitle": "The host resets the port. The device returns to address 0.",
+      "spoken": "The host resets the port. The device returns to address 0."
+    },
+    {
+      "start": 359.806,
+      "end": 365.327,
+      "subtitle": "Address 0 is not reserved for your keyboard. It is the temporary door for every new device.",
+      "spoken": "Address 0 is not reserved for your keyboard. It is the temporary door for every new device."
+    },
+    {
+      "start": 365.587,
+      "end": 368.929,
+      "subtitle": "The host reads the device descriptor on endpoint zero.",
+      "spoken": "The host reads the device descriptor on endpoint zero."
+    },
+    {
+      "start": 369.189,
+      "end": 372.672,
+      "subtitle": "Then it assigns an address from 1 to 127.",
+      "spoken": "Then it assigns an address from 1 to 127."
+    },
+    {
+      "start": 373.522,
+      "end": 374.807,
+      "subtitle": "The host speaks first.",
+      "spoken": "The host speaks first."
+    },
+    {
+      "start": 375.067,
+      "end": 378.842,
+      "subtitle": "USB 2.0 on the wire is not 8b/10b.",
+      "spoken": "USB 2.0 on the wire is not 8 b 10 b."
+    },
+    {
+      "start": 379.102,
+      "end": 384.665,
+      "subtitle": "One host, at most 127 addresses, and a limit on tiers.",
+      "spoken": "One host, at most 127 addresses, and a limit on tiers."
+    },
+    {
+      "start": 384.925,
+      "end": 387.29,
+      "subtitle": "Endpoint zero is the default control pipe.",
+      "spoken": "Endpoint zero is the default control pipe."
+    },
+    {
+      "start": 388.14,
+      "end": 393.173,
+      "subtitle": "Next episode is the four wires, the pull-up that announces speed, and NRZI.",
+      "spoken": "Next episode is the four wires, the pull-up that announces speed, and NRZI."
+    }
+  ]
+}

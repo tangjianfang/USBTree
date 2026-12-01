@@ -1,184 +1,634 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "en-US-AvaMultilingualNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 456.578,
   "cues": [
     {
+      "start": 0.4,
+      "end": 5.529,
       "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "start": null,
-      "end": null
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
     },
     {
-      "subtitle": "Numbers follow the spec-check table in the show notes.",
-      "spoken": "Numbers follow the spec-check table in the show notes.",
-      "start": null,
-      "end": null
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
     },
     {
-      "subtitle": "This album is the human interface class, six episodes.",
-      "spoken": "This album is the human interface class, six episodes.",
-      "start": null,
-      "end": null
+      "start": 9.031,
+      "end": 14.252,
+      "subtitle": "This album is about the Human Interface Device class, HID. It has six episodes.",
+      "spoken": "This album is about the Human Interface Device class, HID. It has six episodes."
     },
     {
-      "subtitle": "This one only places the class and the three pipes.",
-      "spoken": "This one only places the class and the three pipes.",
-      "start": null,
-      "end": null
+      "start": 14.512,
+      "end": 18.078,
+      "subtitle": "The beginner course stopped at enumeration and the standard requests.",
+      "spoken": "The beginner course stopped at enumeration and the standard requests."
     },
     {
-      "subtitle": "HID is a class on an interface, not a new plug.",
-      "spoken": "HID is a class on an interface, not a new plug.",
-      "start": null,
-      "end": null
+      "start": 18.338,
+      "end": 23.801,
+      "subtitle": "This episode answers one question: why a keyboard does not need a brand-new class driver.",
+      "spoken": "This episode answers one question: why a keyboard does not need a brand-new class driver."
     },
     {
-      "subtitle": "The class code is hex 03.",
-      "spoken": "The class code is hex 03.",
-      "start": null,
-      "end": null
+      "start": 24.061,
+      "end": 29.28,
+      "subtitle": "It does not cover Bluetooth, and it does not take the report descriptor apart item by item.",
+      "spoken": "It does not cover Bluetooth, and it does not take the report descriptor apart item by item."
     },
     {
-      "subtitle": "Input, output, and feature do not share one pipe.",
-      "spoken": "Input, output, and feature do not share one pipe.",
-      "start": null,
-      "end": null
+      "start": 30.13,
+      "end": 34.675,
+      "subtitle": "HID is a class declared on an interface. It is not another kind of plug.",
+      "spoken": "HID is a class declared on an interface. It is not another kind of plug."
     },
     {
-      "subtitle": "Enumeration order does not change.",
-      "spoken": "Enumeration order does not change.",
-      "start": null,
-      "end": null
+      "start": 34.935,
+      "end": 40.435,
+      "subtitle": "The class code is 0x03. At the device level, the class is often still 0.",
+      "spoken": "The class code is hex 0 3. At the device level, the class is often still 0."
     },
     {
-      "subtitle": "It is still device, configuration, then interface.",
-      "spoken": "It is still device, configuration, then interface.",
-      "start": null,
-      "end": null
+      "start": 40.695,
+      "end": 44.341,
+      "subtitle": "Only subclass 1 talks about a boot keyboard or a boot mouse.",
+      "spoken": "Only subclass 1 talks about a boot keyboard or a boot mouse."
     },
     {
-      "subtitle": "The class code is hex 03.",
-      "spoken": "The class code is hex 03.",
-      "start": null,
-      "end": null
+      "start": 44.601,
+      "end": 48.736,
+      "subtitle": "Input, output, and feature reports travel on different pipes.",
+      "spoken": "Input, output, and feature reports travel on different pipes."
     },
     {
-      "subtitle": "Keyboards, mice, and gamepads are usually this class.",
-      "spoken": "Keyboards, mice, and gamepads are usually this class.",
-      "start": null,
-      "end": null
+      "start": 48.996,
+      "end": 54.098,
+      "subtitle": "An interrupt endpoint is still polled by the host. The device never cuts in line.",
+      "spoken": "An interrupt endpoint is still polled by the host. The device never cuts in line."
     },
     {
-      "subtitle": "Subclass 0 does not support the boot protocol.",
-      "spoken": "Subclass 0 does not support the boot protocol.",
-      "start": null,
-      "end": null
+      "start": 54.948,
+      "end": 59.223,
+      "subtitle": "Keyboards, mice, and gamepads give their buttons very different meanings.",
+      "spoken": "Keyboards, mice, and gamepads give their buttons very different meanings."
     },
     {
-      "subtitle": "Subclass 1 is the boot interface.",
-      "spoken": "Subclass 1 is the boot interface.",
-      "start": null,
-      "end": null
+      "start": 59.483,
+      "end": 63.438,
+      "subtitle": "If every new shape needed its own driver, the host side would explode.",
+      "spoken": "If every new shape needed its own driver, the host side would explode."
     },
     {
-      "subtitle": "Protocol 1 is a keyboard. Protocol 2 is a mouse.",
-      "spoken": "Protocol 1 is a keyboard. Protocol 2 is a mouse.",
-      "start": null,
-      "end": null
+      "start": 63.698,
+      "end": 67.895,
+      "subtitle": "HID's answer is simple: the device carries its own instruction sheet.",
+      "spoken": "HID's answer is simple: the device carries its own instruction sheet."
     },
     {
-      "subtitle": "Those protocol numbers matter only when the subclass is 1.",
-      "spoken": "Those protocol numbers matter only when the subclass is 1.",
-      "start": null,
-      "end": null
+      "start": 68.155,
+      "end": 70.32,
+      "subtitle": "That sheet is called the report descriptor.",
+      "spoken": "That sheet is called the report descriptor."
     },
     {
-      "subtitle": "An input report is state the device gives the host.",
-      "spoken": "An input report is state the device gives the host.",
-      "start": null,
-      "end": null
+      "start": 70.58,
+      "end": 75.131,
+      "subtitle": "It tells the host which bits in the coming bytes are keys, and which bits are motion.",
+      "spoken": "It tells the host which bits in the coming bytes are keys, and which bits are motion."
     },
     {
-      "subtitle": "It uses the interrupt IN endpoint.",
-      "spoken": "It uses the interrupt IN endpoint.",
-      "start": null,
-      "end": null
+      "start": 75.391,
+      "end": 80.706,
+      "subtitle": "The HID class driver on the host reads that sheet, then hands reports up the stack.",
+      "spoken": "The HID class driver on the host reads that sheet, then hands reports up the stack."
     },
     {
-      "subtitle": "An output report may use control, or interrupt OUT.",
-      "spoken": "An output report may use control, or interrupt OUT.",
-      "start": null,
-      "end": null
+      "start": 80.966,
+      "end": 84.576,
+      "subtitle": "So the firmware's job is not to invent a new kind of transfer.",
+      "spoken": "So the firmware's job is not to invent a new kind of transfer."
     },
     {
-      "subtitle": "A feature report is configuration, not a key stream.",
-      "spoken": "A feature report is configuration, not a key stream.",
-      "start": null,
-      "end": null
+      "start": 84.836,
+      "end": 88.68,
+      "subtitle": "Its job is to make the report descriptor and the report bytes agree.",
+      "spoken": "Its job is to make the report descriptor and the report bytes agree."
     },
     {
-      "subtitle": "The lesson says feature reports use only the control pipe.",
-      "spoken": "The lesson says feature reports use only the control pipe.",
-      "start": null,
-      "end": null
+      "start": 88.94,
+      "end": 93.393,
+      "subtitle": "When they disagree, the device still enumerates, but the keys do nothing.",
+      "spoken": "When they disagree, the device still enumerates, but the keys do nothing."
     },
     {
-      "subtitle": "The requests are GET_REPORT and SET_REPORT.",
-      "spoken": "The requests are GET_REPORT and SET_REPORT.",
-      "start": null,
-      "end": null
+      "start": 93.653,
+      "end": 97.537,
+      "subtitle": "You will meet that symptom again and again in the later episodes.",
+      "spoken": "You will meet that symptom again and again in the later episodes."
     },
     {
-      "subtitle": "Report type 3 is feature.",
-      "spoken": "Report type 3 is feature.",
-      "start": null,
-      "end": null
+      "start": 98.387,
+      "end": 100.965,
+      "subtitle": "The order of enumeration does not change.",
+      "spoken": "The order of enumeration does not change."
     },
     {
-      "subtitle": "The same report model can move onto Bluetooth.",
-      "spoken": "The same report model can move onto Bluetooth.",
-      "start": null,
-      "end": null
+      "start": 101.225,
+      "end": 106.05,
+      "subtitle": "It is still the device descriptor first, then the configuration, and only then interfaces.",
+      "spoken": "It is still the device descriptor first, then the configuration, and only then interfaces."
     },
     {
-      "subtitle": "That is another album.",
-      "spoken": "That is another album.",
-      "start": null,
-      "end": null
+      "start": 106.31,
+      "end": 109.724,
+      "subtitle": "Many composite devices put 0 in the device class field.",
+      "spoken": "Many composite devices put 0 in the device class field."
     },
     {
-      "subtitle": "The captures and endpoints in this episode are USB.",
-      "spoken": "The captures and endpoints in this episode are USB.",
-      "start": null,
-      "end": null
+      "start": 109.984,
+      "end": 115.105,
+      "subtitle": "That means: do not guess who I am at the device level. Look at each interface.",
+      "spoken": "That means: do not guess who I am at the device level. Look at each interface."
     },
     {
-      "subtitle": "Class code hex 03, on the interface.",
-      "spoken": "Class code hex 03, on the interface.",
-      "start": null,
-      "end": null
+      "start": 115.365,
+      "end": 118.67,
+      "subtitle": "HID is written in the class field of the interface descriptor.",
+      "spoken": "HID is written in the class field of the interface descriptor."
     },
     {
-      "subtitle": "Subclass 1 is what makes a boot keyboard or boot mouse.",
-      "spoken": "Subclass 1 is what makes a boot keyboard or boot mouse.",
-      "start": null,
-      "end": null
+      "start": 118.93,
+      "end": 121.071,
+      "subtitle": "That value is 0x03.",
+      "spoken": "That value is hex 0 3."
     },
     {
-      "subtitle": "Feature reports do not ride the interrupt stream.",
-      "spoken": "Feature reports do not ride the interrupt stream.",
-      "start": null,
-      "end": null
+      "start": 121.331,
+      "end": 125.07,
+      "subtitle": "A keyboard-and-mouse combo is often two HID interfaces.",
+      "spoken": "A keyboard-and-mouse combo is often two HID interfaces."
     },
     {
-      "subtitle": "Next episode is the class descriptor and the class requests.",
-      "spoken": "Next episode is the class descriptor and the class requests.",
-      "start": null,
-      "end": null
+      "start": 125.33,
+      "end": 128.67,
+      "subtitle": "One interface for the keyboard, one interface for the mouse.",
+      "spoken": "One interface for the keyboard, one interface for the mouse."
+    },
+    {
+      "start": 128.93,
+      "end": 132.222,
+      "subtitle": "Do not look for a \"keyboard\" class code in the device descriptor.",
+      "spoken": "Do not look for a \"keyboard\" class code in the device descriptor."
+    },
+    {
+      "start": 132.482,
+      "end": 136.941,
+      "subtitle": "In a capture, expand the interface first, then read bInterfaceClass.",
+      "spoken": "In a capture, expand the interface first, then read b Interface Class."
+    },
+    {
+      "start": 137.791,
+      "end": 141.645,
+      "subtitle": "Interface subclass 0 means the boot protocol is not supported.",
+      "spoken": "Interface subclass 0 means the boot protocol is not supported."
+    },
+    {
+      "start": 141.905,
+      "end": 145.654,
+      "subtitle": "Most gamepads, touchpads, and custom keypads use 0.",
+      "spoken": "Most gamepads, touchpads, and custom keypads use 0."
+    },
+    {
+      "start": 145.914,
+      "end": 149.774,
+      "subtitle": "Only subclass 1 says this interface supports the boot protocol.",
+      "spoken": "Only subclass 1 says this interface supports the boot protocol."
+    },
+    {
+      "start": 150.034,
+      "end": 153.986,
+      "subtitle": "Protocol 0 carries no boot meaning when the subclass is 0.",
+      "spoken": "Protocol 0 carries no boot meaning when the subclass is 0."
+    },
+    {
+      "start": 154.246,
+      "end": 156.133,
+      "subtitle": "Protocol 1 is a boot keyboard.",
+      "spoken": "Protocol 1 is a boot keyboard."
+    },
+    {
+      "start": 156.393,
+      "end": 158.495,
+      "subtitle": "Protocol 2 is a boot mouse.",
+      "spoken": "Protocol 2 is a boot mouse."
+    },
+    {
+      "start": 158.755,
+      "end": 162.751,
+      "subtitle": "Those two numbers only have their spec meaning when the subclass is 1.",
+      "spoken": "Those two numbers only have their spec meaning when the subclass is 1."
+    },
+    {
+      "start": 163.011,
+      "end": 168.165,
+      "subtitle": "If the subclass is 0 but the protocol says 1, the host should not treat it as a boot keyboard.",
+      "spoken": "If the subclass is 0 but the protocol says 1, the host should not treat it as a boot keyboard."
+    },
+    {
+      "start": 168.425,
+      "end": 171.728,
+      "subtitle": "The BIOS needs the keyboard before any class driver is loaded.",
+      "spoken": "The BIOS needs the keyboard before any class driver is loaded."
+    },
+    {
+      "start": 171.988,
+      "end": 174.651,
+      "subtitle": "It cannot parse an arbitrary report descriptor.",
+      "spoken": "It cannot parse an arbitrary report descriptor."
+    },
+    {
+      "start": 174.911,
+      "end": 178.326,
+      "subtitle": "So the boot protocol fixes one report layout in advance.",
+      "spoken": "So the boot protocol fixes one report layout in advance."
+    },
+    {
+      "start": 178.586,
+      "end": 183.651,
+      "subtitle": "The keyboard gets eight bytes. The first three bytes of a mouse report are fixed too.",
+      "spoken": "The keyboard gets eight bytes. The first three bytes of a mouse report are fixed too."
+    },
+    {
+      "start": 183.911,
+      "end": 187.473,
+      "subtitle": "Episodes five and six take those two layouts apart.",
+      "spoken": "Episodes five and six take those two layouts apart."
+    },
+    {
+      "start": 187.733,
+      "end": 193.139,
+      "subtitle": "For now, remember: the fixed layout is for the BIOS, not the final form Windows uses.",
+      "spoken": "For now, remember: the fixed layout is for the BIOS, not the final form Windows uses."
+    },
+    {
+      "start": 193.989,
+      "end": 198.013,
+      "subtitle": "After power-up, a device uses the report protocol by default.",
+      "spoken": "After power-up, a device uses the report protocol by default."
+    },
+    {
+      "start": 198.273,
+      "end": 201.314,
+      "subtitle": "That means bytes are read according to the report descriptor.",
+      "spoken": "That means bytes are read according to the report descriptor."
+    },
+    {
+      "start": 201.574,
+      "end": 204.66,
+      "subtitle": "A boot-subclass device must support SET_PROTOCOL.",
+      "spoken": "A boot-subclass device must support SET PROTOCOL."
+    },
+    {
+      "start": 204.92,
+      "end": 209.331,
+      "subtitle": "Its request code is 0x0B, and it goes from host to device.",
+      "spoken": "Its request code is hex 0 B, and it goes from host to device."
+    },
+    {
+      "start": 209.591,
+      "end": 212.339,
+      "subtitle": "wValue 0 switches to the boot protocol.",
+      "spoken": "w Value 0 switches to the boot protocol."
+    },
+    {
+      "start": 212.599,
+      "end": 216.022,
+      "subtitle": "wValue 1 switches back to the report protocol.",
+      "spoken": "w Value 1 switches back to the report protocol."
+    },
+    {
+      "start": 216.282,
+      "end": 223.167,
+      "subtitle": "HID 1.11, section 7.2.6, says the host should not assume which one is active.",
+      "spoken": "HID 1.11, section 7.2.6, says the host should not assume which one is active."
+    },
+    {
+      "start": 223.427,
+      "end": 226.24,
+      "subtitle": "During setup, it should set the protocol it wants.",
+      "spoken": "During setup, it should set the protocol it wants."
+    },
+    {
+      "start": 226.5,
+      "end": 229.507,
+      "subtitle": "A non-boot device that receives this request should STALL.",
+      "spoken": "A non-boot device that receives this request should STALL."
+    },
+    {
+      "start": 229.767,
+      "end": 232.845,
+      "subtitle": "So if an analyzer shows SET_PROTOCOL being stalled,",
+      "spoken": "So if an analyzer shows SET PROTOCOL being stalled,"
+    },
+    {
+      "start": 233.105,
+      "end": 236.513,
+      "subtitle": "check whether the subclass is 0 before you blame the firmware.",
+      "spoken": "check whether the subclass is 0 before you blame the firmware."
+    },
+    {
+      "start": 236.773,
+      "end": 240.344,
+      "subtitle": "GET_PROTOCOL reads the current value back, in one data byte.",
+      "spoken": "GET PROTOCOL reads the current value back, in one data byte."
+    },
+    {
+      "start": 240.604,
+      "end": 246.046,
+      "subtitle": "0 means boot, 1 means report. Its request code is 0x03.",
+      "spoken": "0 means boot, 1 means report. Its request code is hex 0 3."
+    },
+    {
+      "start": 246.896,
+      "end": 252.153,
+      "subtitle": "There are three kinds of report. Their number goes in the wValue of the class request.",
+      "spoken": "There are three kinds of report. Their number goes in the w Value of the class request."
+    },
+    {
+      "start": 252.413,
+      "end": 255.645,
+      "subtitle": "1 is input: state the device hands to the host.",
+      "spoken": "1 is input: state the device hands to the host."
+    },
+    {
+      "start": 255.905,
+      "end": 260.558,
+      "subtitle": "2 is output: state the host hands to the device, such as keyboard lights.",
+      "spoken": "2 is output: state the host hands to the device, such as keyboard lights."
+    },
+    {
+      "start": 260.818,
+      "end": 265.764,
+      "subtitle": "3 is feature: used to read and write settings, not a stream of key presses.",
+      "spoken": "3 is feature: used to read and write settings, not a stream of key presses."
+    },
+    {
+      "start": 266.024,
+      "end": 270.204,
+      "subtitle": "The normal path for an input report is the interrupt IN endpoint.",
+      "spoken": "The normal path for an input report is the interrupt IN endpoint."
+    },
+    {
+      "start": 270.464,
+      "end": 276.897,
+      "subtitle": "In the table in HID 1.11, section 4.4, interrupt IN is required.",
+      "spoken": "In the table in HID 1.11, section 4.4, interrupt IN is required."
+    },
+    {
+      "start": 277.157,
+      "end": 282.145,
+      "subtitle": "The same section lists the control pipe as the other one. Interrupt OUT is optional.",
+      "spoken": "The same section lists the control pipe as the other one. Interrupt OUT is optional."
+    },
+    {
+      "start": 282.405,
+      "end": 285.368,
+      "subtitle": "The table has no bulk, and no isochronous.",
+      "spoken": "The table has no bulk, and no isochronous."
+    },
+    {
+      "start": 285.628,
+      "end": 289.539,
+      "subtitle": "Output can use interrupt OUT, or SET_REPORT on the control pipe.",
+      "spoken": "Output can use interrupt OUT, or SET REPORT on the control pipe."
+    },
+    {
+      "start": 289.799,
+      "end": 294.198,
+      "subtitle": "Interrupt OUT is optional. Without it, the lights go over control.",
+      "spoken": "Interrupt OUT is optional. Without it, the lights go over control."
+    },
+    {
+      "start": 294.458,
+      "end": 296.904,
+      "subtitle": "Feature reports use the control pipe only.",
+      "spoken": "Feature reports use the control pipe only."
+    },
+    {
+      "start": 297.164,
+      "end": 300.975,
+      "subtitle": "They use GET_REPORT and SET_REPORT, with report type 3.",
+      "spoken": "They use GET REPORT and SET REPORT, with report type 3."
+    },
+    {
+      "start": 301.235,
+      "end": 304.388,
+      "subtitle": "Do not wait for a feature report on the interrupt endpoint.",
+      "spoken": "Do not wait for a feature report on the interrupt endpoint."
+    },
+    {
+      "start": 304.648,
+      "end": 306.378,
+      "subtitle": "It will never show up in that stream.",
+      "spoken": "It will never show up in that stream."
+    },
+    {
+      "start": 307.228,
+      "end": 311.569,
+      "subtitle": "The beginner course said: on the bus, the host always speaks first.",
+      "spoken": "The beginner course said: on the bus, the host always speaks first."
+    },
+    {
+      "start": 311.829,
+      "end": 313.392,
+      "subtitle": "HID does not break that rule.",
+      "spoken": "HID does not break that rule."
+    },
+    {
+      "start": 313.652,
+      "end": 317.646,
+      "subtitle": "Interrupt IN means the host asks at the rate set by bInterval.",
+      "spoken": "Interrupt IN means the host asks at the rate set by b Interval."
+    },
+    {
+      "start": 317.906,
+      "end": 321.011,
+      "subtitle": "If the device has a new report, it puts it in a data packet.",
+      "spoken": "If the device has a new report, it puts it in a data packet."
+    },
+    {
+      "start": 321.271,
+      "end": 325.615,
+      "subtitle": "If it has nothing new, it can answer NAK, meaning nothing right now.",
+      "spoken": "If it has nothing new, it can answer NAK, meaning nothing right now."
+    },
+    {
+      "start": 325.875,
+      "end": 330.966,
+      "subtitle": "When a key press seems to reach the PC instantly, that is the host asking often enough.",
+      "spoken": "When a key press seems to reach the PC instantly, that is the host asking often enough."
+    },
+    {
+      "start": 331.226,
+      "end": 333.786,
+      "subtitle": "It is not the keyboard grabbing a frame on the bus.",
+      "spoken": "It is not the keyboard grabbing a frame on the bus."
+    },
+    {
+      "start": 334.046,
+      "end": 339.02,
+      "subtitle": "SET_IDLE lets the device keep answering NAK while the report has not changed.",
+      "spoken": "SET IDLE lets the device keep answering NAK while the report has not changed."
+    },
+    {
+      "start": 339.28,
+      "end": 343.96,
+      "subtitle": "When the idle time runs out, it must send a report even without a change.",
+      "spoken": "When the idle time runs out, it must send a report even without a change."
+    },
+    {
+      "start": 344.22,
+      "end": 348.073,
+      "subtitle": "The exact bytes and the 4 millisecond unit come in the next episode.",
+      "spoken": "The exact bytes and the 4 millisecond unit come in the next episode."
+    },
+    {
+      "start": 348.333,
+      "end": 353.972,
+      "subtitle": "For now, remember: silence is protocol behavior. It does not mean the wire is broken.",
+      "spoken": "For now, remember: silence is protocol behavior. It does not mean the wire is broken."
+    },
+    {
+      "start": 354.232,
+      "end": 358.913,
+      "subtitle": "If an analyzer shows interrupt IN answering NAK all the time,",
+      "spoken": "If an analyzer shows interrupt IN answering NAK all the time,"
+    },
+    {
+      "start": 359.173,
+      "end": 364.219,
+      "subtitle": "first tell apart \"no key was pressed\" from \"the idle rate suppressed repeat reports\".",
+      "spoken": "first tell apart \"no key was pressed\" from \"the idle rate suppressed repeat reports\"."
+    },
+    {
+      "start": 365.069,
+      "end": 371.246,
+      "subtitle": "When Device Manager shows a human interface device, that only proves the interface class is 03.",
+      "spoken": "When Device Manager shows a human interface device, that only proves the interface class is 03."
+    },
+    {
+      "start": 371.506,
+      "end": 374.246,
+      "subtitle": "It does not prove the report descriptor can be parsed.",
+      "spoken": "It does not prove the report descriptor can be parsed."
+    },
+    {
+      "start": 374.506,
+      "end": 378.003,
+      "subtitle": "If parsing fails, key presses never reach the system.",
+      "spoken": "If parsing fails, key presses never reach the system."
+    },
+    {
+      "start": 378.263,
+      "end": 381.922,
+      "subtitle": "Yet the enumeration log may already have reached the configured state.",
+      "spoken": "Yet the enumeration log may already have reached the configured state."
+    },
+    {
+      "start": 382.182,
+      "end": 387.549,
+      "subtitle": "So first note the interface class, subclass, and protocol from the configuration descriptor.",
+      "spoken": "So first note the interface class, subclass, and protocol from the configuration descriptor."
+    },
+    {
+      "start": 387.809,
+      "end": 390.885,
+      "subtitle": "Then look separately at the read of the report descriptor.",
+      "spoken": "Then look separately at the read of the report descriptor."
+    },
+    {
+      "start": 391.145,
+      "end": 394.142,
+      "subtitle": "That read is not part of the configuration descriptor.",
+      "spoken": "That read is not part of the configuration descriptor."
+    },
+    {
+      "start": 394.402,
+      "end": 397.862,
+      "subtitle": "It is a later GET_DESCRIPTOR, with type 0x22.",
+      "spoken": "It is a later GET DESCRIPTOR, with type hex 2 2."
+    },
+    {
+      "start": 398.122,
+      "end": 402.312,
+      "subtitle": "Its length must match the length declared in the HID class descriptor.",
+      "spoken": "Its length must match the length declared in the HID class descriptor."
+    },
+    {
+      "start": 402.572,
+      "end": 407.767,
+      "subtitle": "Too short or too long, and the host parser goes out of step from some item onward.",
+      "spoken": "Too short or too long, and the host parser goes out of step from some item onward."
+    },
+    {
+      "start": 408.027,
+      "end": 411.178,
+      "subtitle": "The next episode starts from that nine-byte class descriptor.",
+      "spoken": "The next episode starts from that nine-byte class descriptor."
+    },
+    {
+      "start": 412.028,
+      "end": 417.775,
+      "subtitle": "HID is interface class 0x03, and it describes itself with a report descriptor.",
+      "spoken": "HID is interface class hex 0 3, and it describes itself with a report descriptor."
+    },
+    {
+      "start": 418.035,
+      "end": 423.74,
+      "subtitle": "Only subclass 1 has the boot protocol. Protocol 1 is keyboard, 2 is mouse.",
+      "spoken": "Only subclass 1 has the boot protocol. Protocol 1 is keyboard, 2 is mouse."
+    },
+    {
+      "start": 424.0,
+      "end": 428.713,
+      "subtitle": "After power-up the default is the report protocol. Only the BIOS switches to boot.",
+      "spoken": "After power-up the default is the report protocol. Only the BIOS switches to boot."
+    },
+    {
+      "start": 428.973,
+      "end": 433.571,
+      "subtitle": "Input uses interrupt IN. Feature reports use the control pipe only.",
+      "spoken": "Input uses interrupt IN. Feature reports use the control pipe only."
+    },
+    {
+      "start": 433.831,
+      "end": 439.014,
+      "subtitle": "Interrupt is still host polling. Constant NAKs are not necessarily a fault.",
+      "spoken": "Interrupt is still host polling. Constant NAKs are not necessarily a fault."
+    },
+    {
+      "start": 439.864,
+      "end": 443.623,
+      "subtitle": "Next episode walks through the nine-byte HID class descriptor.",
+      "spoken": "Next episode walks through the nine-byte HID class descriptor."
+    },
+    {
+      "start": 443.883,
+      "end": 451.119,
+      "subtitle": "Then it lines up the high and low bytes of wValue for the six class requests against HID 1.11.",
+      "spoken": "Then it lines up the high and low bytes of w Value for the six class requests against HID 1.11."
+    },
+    {
+      "start": 451.379,
+      "end": 455.778,
+      "subtitle": "It also explains why the report descriptor does not arrive with the configuration.",
+      "spoken": "It also explains why the report descriptor does not arrive with the configuration."
     }
   ]
 }

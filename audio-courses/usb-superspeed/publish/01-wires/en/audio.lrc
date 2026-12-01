@@ -1,0 +1,61 @@
+[00:00.40]This voice is Azure Ava, a synthesized voice, not a human host.
+[00:05.79]Every number follows the spec-check table in the show notes.
+[00:09.03]This album is USB 3.x and the LTSSM. This is episode one.
+[00:14.80]The advanced course stopped at the test modes on D+ and D−.
+[00:19.25]SuperSpeed did not replace those two wires. It added a transmit pair and a receive pair.
+[00:26.26]A USB 3.2 host carries a SuperSpeed bus and a USB 2.0 bus at the same time.
+[00:33.58]At the physical layer, transmit and receive are separate and can run at once.
+[00:38.62]Gen 1 signals at 5 Gbps. After 8b/10b, the raw throughput is 500 MB/s.
+[00:47.03]Gen 2 signals at 10 Gbps. After 128b/132b, the raw throughput is about 1.2 GB/s.
+[00:57.55]Dual-lane doubles that bandwidth. The x1 and x2 in the names are the lane count.
+[01:03.67]Section 3.1: a USB 3.2 host has both an Enhanced SuperSpeed interface and a USB 2.0 interface.
+[01:13.08]They are parallel buses, and both can be active at the same time.
+[01:16.99]A peripheral that wants backward compatibility has to implement both.
+[01:21.06]So a SuperSpeed device in a USB 2.0-only port can still show up as high-, full-, or low-speed.
+[01:29.21]Reset, chirp, and suspend on D+ and D− are not repealed by this chapter.
+[01:35.34]If the SuperSpeed link fails, the port can fall back to USB 2.0. That is the Disabled state,
+[01:42.22]which we cover two episodes from now.
+[01:44.47]An analyzer clipped only on D+ and D− sees enumeration, but no SuperSpeed packets.
+[01:51.06]To see SuperSpeed, the probe must sit on the transmit and receive pairs.
+[01:56.22]Chapter 3 describes the link layer: the physical layer has separate transmit and receive links.
+[02:02.30]So one port can transmit and receive at the same time.
+[02:06.09]Section 4.3.1.1 calls this dual-simplex.
+[02:10.62]USB 2.0 shares one pair, and question and answer take turns on it.
+[02:15.54]SuperSpeed does not wait for one packet's handshake before sending the next.
+[02:20.05]On one SuperSpeed bus, at most one IN transaction is in progress at a time.
+[02:25.61]That is the limit in section 4.4. The OUT direction can have several outstanding.
+[02:31.12]An endpoint answers in the order packets arrived. Across endpoints, the device picks the order.
+[02:37.59]So ACKs interleaved with data in a capture are two directions overlapping, not a confused host.
+[02:45.30]Table 3-1: Gen 1 is 5.0 Gbps, Gen 2 is 10 Gbps.
+[02:53.00]Section 4.4.11 writes out the throughput after coding.
+[02:57.38]Gen 1 single-lane uses 8b/10b. Of every 10 bits at 5 Gbps, only 8 are data.
+[03:05.53]The raw throughput is 500 MB/s.
+[03:08.85]After flow control, framing, and protocol, the useful bandwidth to the app is 450 MB/s or less.
+[03:16.72]Gen 1 dual-lane doubles that useful bandwidth.
+[03:19.67]Gen 2 single-lane uses 128b/132b. The raw throughput is about 1.2 GB/s.
+[03:28.16]At best, about 1.1 GB/s or less reaches the application.
+[03:34.17]Gen 2 dual-lane doubles that again.
+[03:36.62]The spec says "approximately". This script does not turn 1.2 into a more precise bit rate.
+[03:42.84]Names: Gen 1x1 is Gen 1 single-lane. Gen 2x2 is Gen 2 dual-lane.
+[03:49.87]Figure 3-2 calls the Gen 1 architecture SuperSpeed,
+[03:53.88]and the Gen 2 architecture SuperSpeedPlus.
+[03:56.97]Together they are called Enhanced SuperSpeed.
+[03:59.78]Casual "USB 3" talk cannot tell those three layers apart.
+[04:04.71]Section 3.1.2: the power budget on a SuperSpeed bus is higher than on USB 2.0.
+[04:12.28]Single-lane and dual-lane have to be considered separately too.
+[04:15.77]We skip the milliamp figures here. The power album covers them by descriptor and port type.
+[04:21.66]The extra power levels on Type-C are not in the USB 3.2 spec,
+[04:26.39]but in the Type-C and PD specs.
+[04:28.85]Link power saving is another matter: U1, U2, and U3.
+[04:33.45]They pause the SuperSpeed link. They do not rerun the suspend timers on D+ and D−.
+[04:39.86]Episode three places those three states inside the state machine.
+[04:44.69]SuperSpeed and USB 2.0 are two parallel buses, and D+ and D− are still there.
+[04:51.27]Transmit and receive are separate, and can run at the same time.
+[04:55.62]5 Gbps after 8b/10b is 500 MB/s.
+[05:01.49]10 Gbps after 128b/132b is about 1.2 GB/s.
+[05:08.76]Dual-lane doubles both. Useful numbers are lower: 450 MB/s and about 1.1 GB/s in the spec.
+[05:17.98]For power milliamps and U states, this episode only points to their chapters.
+[05:23.66]Next episode is about packets.
+[05:25.86]A packet starts with a 16-byte header: 12 bytes of information, a 2-byte CRC-16,
+[05:32.97]and a 2-byte link control word.
+[05:35.38]Framing symbols are not counted in those 16 bytes.

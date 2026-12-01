@@ -1,0 +1,538 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 454.553,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 12.516,
+      "subtitle": "This is the Human Interface Device album, episode five.",
+      "spoken": "This is the Human Interface Device album, episode five."
+    },
+    {
+      "start": 12.776,
+      "end": 18.0,
+      "subtitle": "The first four episodes laid out the class, descriptors, items, and usage pages.",
+      "spoken": "The first four episodes laid out the class, descriptors, items, and usage pages."
+    },
+    {
+      "start": 18.26,
+      "end": 24.175,
+      "subtitle": "This one walks only the boot keyboard. Full n-key rollover in report protocol comes at the end.",
+      "spoken": "This one walks only the boot keyboard. Full n-key rollover in report protocol comes at the end."
+    },
+    {
+      "start": 24.435,
+      "end": 28.524,
+      "subtitle": "The Bluetooth route is in the show notes. The script does not cover it.",
+      "spoken": "The Bluetooth route is in the show notes. The script does not cover it."
+    },
+    {
+      "start": 29.374,
+      "end": 33.863,
+      "subtitle": "The BIOS does not read the report descriptor. It only knows the eight-byte layout.",
+      "spoken": "The BIOS does not read the report descriptor. It only knows the eight-byte layout."
+    },
+    {
+      "start": 34.123,
+      "end": 37.947,
+      "subtitle": "Byte 0 is the modifier bitmap. Byte 1 is reserved.",
+      "spoken": "Byte 0 is the modifier bitmap. Byte 1 is reserved."
+    },
+    {
+      "start": 38.207,
+      "end": 42.165,
+      "subtitle": "Bytes 2 through 7 are six slots for non-modifier keys.",
+      "spoken": "Bytes 2 through 7 are six slots for non-modifier keys."
+    },
+    {
+      "start": 42.425,
+      "end": 48.099,
+      "subtitle": "With more than six keys, or a ghost key, all six slots are filled with ErrorRollOver.",
+      "spoken": "With more than six keys, or a ghost key, all six slots are filled with Error Roll Over."
+    },
+    {
+      "start": 48.359,
+      "end": 52.637,
+      "subtitle": "The keyboard does not track its own lights. It must wait for SET_REPORT.",
+      "spoken": "The keyboard does not track its own lights. It must wait for SET REPORT."
+    },
+    {
+      "start": 53.487,
+      "end": 58.224,
+      "subtitle": "At power-on, the operating system's HID class driver is not loaded yet.",
+      "spoken": "At power-on, the operating system's HID class driver is not loaded yet."
+    },
+    {
+      "start": 58.484,
+      "end": 63.583,
+      "subtitle": "The BIOS needs the keyboard to pick a boot entry, and it will not parse an arbitrary descriptor.",
+      "spoken": "The BIOS needs the keyboard to pick a boot entry, and it will not parse an arbitrary descriptor."
+    },
+    {
+      "start": 63.843,
+      "end": 67.345,
+      "subtitle": "So the boot subclass fixes the byte layout the BIOS expects.",
+      "spoken": "So the boot subclass fixes the byte layout the BIOS expects."
+    },
+    {
+      "start": 67.605,
+      "end": 73.931,
+      "subtitle": "HID 1.11, Appendix B: the first eight bytes of a keyboard report must follow this layout.",
+      "spoken": "HID 1.11, Appendix B: the first eight bytes of a keyboard report must follow this layout."
+    },
+    {
+      "start": 74.191,
+      "end": 79.558,
+      "subtitle": "The first three bytes of a mouse report must follow its layout too. That is the next episode.",
+      "spoken": "The first three bytes of a mouse report must follow its layout too. That is the next episode."
+    },
+    {
+      "start": 79.818,
+      "end": 85.355,
+      "subtitle": "A device may append data after that, but the report for the BIOS cannot exceed eight bytes.",
+      "spoken": "A device may append data after that, but the report for the BIOS cannot exceed eight bytes."
+    },
+    {
+      "start": 85.615,
+      "end": 90.38,
+      "subtitle": "The BIOS ignores any extension. It does not read the report descriptor either.",
+      "spoken": "The BIOS ignores any extension. It does not read the report descriptor either."
+    },
+    {
+      "start": 90.64,
+      "end": 93.73,
+      "subtitle": "So the descriptor is allowed to differ from the boot layout.",
+      "spoken": "So the descriptor is allowed to differ from the boot layout."
+    },
+    {
+      "start": 93.99,
+      "end": 99.071,
+      "subtitle": "Once the class driver loads, it sends SET_PROTOCOL to switch to the report protocol.",
+      "spoken": "Once the class driver loads, it sends SET PROTOCOL to switch to the report protocol."
+    },
+    {
+      "start": 99.331,
+      "end": 104.691,
+      "subtitle": "After a reset, the keyboard must return to the non-boot protocol its descriptor describes.",
+      "spoken": "After a reset, the keyboard must return to the non-boot protocol its descriptor describes."
+    },
+    {
+      "start": 104.951,
+      "end": 109.358,
+      "subtitle": "That is the same power-up default, report protocol, from episode one.",
+      "spoken": "That is the same power-up default, report protocol, from episode one."
+    },
+    {
+      "start": 109.618,
+      "end": 115.795,
+      "subtitle": "If firmware stays in boot protocol after reset, the host parses by descriptor and data shifts.",
+      "spoken": "If firmware stays in boot protocol after reset, the host parses by descriptor and data shifts."
+    },
+    {
+      "start": 116.645,
+      "end": 121.775,
+      "subtitle": "Byte 0 holds eight modifier keys, one bit each, 1 when pressed.",
+      "spoken": "Byte 0 holds eight modifier keys, one bit each, 1 when pressed."
+    },
+    {
+      "start": 122.035,
+      "end": 125.585,
+      "subtitle": "Bit 0 is left Control. Bit 1 is left Shift.",
+      "spoken": "Bit 0 is left Control. Bit 1 is left Shift."
+    },
+    {
+      "start": 125.845,
+      "end": 128.986,
+      "subtitle": "Bit 2 is left Alt. Bit 3 is left GUI.",
+      "spoken": "Bit 2 is left Alt. Bit 3 is left GUI."
+    },
+    {
+      "start": 129.246,
+      "end": 133.44,
+      "subtitle": "Bits 4 to 7 are right Control, Shift, Alt, and GUI.",
+      "spoken": "Bits 4 to 7 are right Control, Shift, Alt, and GUI."
+    },
+    {
+      "start": 133.7,
+      "end": 141.033,
+      "subtitle": "These eight bits match 0xE0 to 0xE7 on the keyboard page, but 0xE0 never goes into the slots.",
+      "spoken": "These eight bits match hex E 0 to hex E 7 on the keyboard page, but hex E 0 never goes into the slots."
+    },
+    {
+      "start": 141.293,
+      "end": 146.703,
+      "subtitle": "Byte 1 is a constant. Appendix B says it is for the vendor, and the BIOS ignores it.",
+      "spoken": "Byte 1 is a constant. Appendix B says it is for the vendor, and the BIOS ignores it."
+    },
+    {
+      "start": 146.963,
+      "end": 151.284,
+      "subtitle": "Fill it with 0 when unused. Never put a key code into that byte.",
+      "spoken": "Fill it with 0 when unused. Never put a key code into that byte."
+    },
+    {
+      "start": 151.544,
+      "end": 155.366,
+      "subtitle": "Bytes 2 to 7 are six slots, one key code per slot.",
+      "spoken": "Bytes 2 to 7 are six slots, one key code per slot."
+    },
+    {
+      "start": 155.626,
+      "end": 161.482,
+      "subtitle": "An empty slot is 0. This is an array, not a stream of press and release edges.",
+      "spoken": "An empty slot is 0. This is an array, not a stream of press and release edges."
+    },
+    {
+      "start": 161.742,
+      "end": 166.354,
+      "subtitle": "The full list of non-modifier keys still held down lives in those six slots.",
+      "spoken": "The full list of non-modifier keys still held down lives in those six slots."
+    },
+    {
+      "start": 166.614,
+      "end": 170.991,
+      "subtitle": "When a key is released, remove it from the list and send a new report.",
+      "spoken": "When a key is released, remove it from the list and send a new report."
+    },
+    {
+      "start": 171.251,
+      "end": 174.667,
+      "subtitle": "When everything is released, all eight bytes are 0.",
+      "spoken": "When everything is released, all eight bytes are 0."
+    },
+    {
+      "start": 174.927,
+      "end": 179.311,
+      "subtitle": "Skip that all-zero report, and the host thinks a key is still down.",
+      "spoken": "Skip that all-zero report, and the host thinks a key is still down."
+    },
+    {
+      "start": 180.161,
+      "end": 184.988,
+      "subtitle": "Section 8.3 gives an example: Alt, Control, then Delete.",
+      "spoken": "Section 8.3 gives an example: Alt, Control, then Delete."
+    },
+    {
+      "start": 185.248,
+      "end": 193.994,
+      "subtitle": "Left Alt goes down: the modifier byte is binary 00000100, and the slots are still 0.",
+      "spoken": "Left Alt goes down: the modifier byte is binary 0 0 0 0 0 1 0 0, and the slots are still 0."
+    },
+    {
+      "start": 194.254,
+      "end": 201.318,
+      "subtitle": "That is bit 2. Then right Control goes down, giving 00010100.",
+      "spoken": "That is bit 2. Then right Control goes down, giving 0 0 0 1 0 1 0 0."
+    },
+    {
+      "start": 201.578,
+      "end": 207.008,
+      "subtitle": "Delete goes down: the modifier byte stays, and the first slot becomes 0x4C.",
+      "spoken": "Delete goes down: the modifier byte stays, and the first slot becomes hex 4 C."
+    },
+    {
+      "start": 207.268,
+      "end": 215.11,
+      "subtitle": "Delete is released: the slot goes back to 0, and the modifier byte is still 00010100.",
+      "spoken": "Delete is released: the slot goes back to 0, and the modifier byte is still 0 0 0 1 0 1 0 0."
+    },
+    {
+      "start": 215.37,
+      "end": 224.509,
+      "subtitle": "Right Control is released: back to 00000100. Left Alt is released: back to 0.",
+      "spoken": "Right Control is released: back to 0 0 0 0 0 1 0 0. Left Alt is released: back to 0."
+    },
+    {
+      "start": 224.769,
+      "end": 230.031,
+      "subtitle": "The example only draws one array byte, because only one non-modifier key was down.",
+      "spoken": "The example only draws one array byte, because only one non-modifier key was down."
+    },
+    {
+      "start": 230.291,
+      "end": 235.096,
+      "subtitle": "A boot report still sends all eight bytes, with empty slots set to 0.",
+      "spoken": "A boot report still sends all eight bytes, with empty slots set to 0."
+    },
+    {
+      "start": 235.356,
+      "end": 239.105,
+      "subtitle": "Key codes are usages on the keyboard page, not ASCII.",
+      "spoken": "Key codes are usages on the keyboard page, not ASCII."
+    },
+    {
+      "start": 239.365,
+      "end": 244.006,
+      "subtitle": "The letter A is 0x04 on that page, not the character code for A.",
+      "spoken": "The letter A is hex 0 4 on that page, not the character code for A."
+    },
+    {
+      "start": 244.266,
+      "end": 251.292,
+      "subtitle": "Keypad Num Lock is 0x53. The keypad period is not 0x53, it is 0x63.",
+      "spoken": "Keypad Num Lock is hex 5 3. The keypad period is not hex 5 3, it is hex 6 3."
+    },
+    {
+      "start": 251.552,
+      "end": 255.21,
+      "subtitle": "Swap those two, and the keypad period turns into Num Lock.",
+      "spoken": "Swap those two, and the keypad period turns into Num Lock."
+    },
+    {
+      "start": 256.06,
+      "end": 261.305,
+      "subtitle": "When non-modifier keys exceed the report count, you cannot quietly drop the seventh.",
+      "spoken": "When non-modifier keys exceed the report count, you cannot quietly drop the seventh."
+    },
+    {
+      "start": 261.565,
+      "end": 267.066,
+      "subtitle": "Appendix F requires every one of the six slots to be filled with Keyboard ErrorRollOver.",
+      "spoken": "Appendix F requires every one of the six slots to be filled with Keyboard Error Roll Over."
+    },
+    {
+      "start": 267.326,
+      "end": 274.071,
+      "subtitle": "Its usage ID is 0x01 on the keyboard page. It goes in all slots, not just one.",
+      "spoken": "Its usage ID is hex 0 1 on the keyboard page. It goes in all slots, not just one."
+    },
+    {
+      "start": 274.331,
+      "end": 278.162,
+      "subtitle": "Do the same when the device cannot tell which keys are really down together.",
+      "spoken": "Do the same when the device cannot tell which keys are really down together."
+    },
+    {
+      "start": 278.422,
+      "end": 282.087,
+      "subtitle": "The spec's own examples are a ghost key, and a rollover error.",
+      "spoken": "The spec's own examples are a ghost key, and a rollover error."
+    },
+    {
+      "start": 282.347,
+      "end": 287.634,
+      "subtitle": "When the host sees all six slots at 0x01, it should discard that key event.",
+      "spoken": "When the host sees all six slots at hex 0 1, it should discard that key event."
+    },
+    {
+      "start": 287.894,
+      "end": 291.8,
+      "subtitle": "Do not pass 0x01 to an application as if it were a real key.",
+      "spoken": "Do not pass hex 0 1 to an application as if it were a real key."
+    },
+    {
+      "start": 292.06,
+      "end": 295.235,
+      "subtitle": "Full n-key rollover cannot fit in these eight bytes.",
+      "spoken": "Full n-key rollover cannot fit in these eight bytes."
+    },
+    {
+      "start": 295.495,
+      "end": 298.395,
+      "subtitle": "The boot layout's array count is exactly 6.",
+      "spoken": "The boot layout's array count is exactly 6."
+    },
+    {
+      "start": 298.655,
+      "end": 303.079,
+      "subtitle": "For more simultaneous keys, you need the report protocol and a bitmap.",
+      "spoken": "For more simultaneous keys, you need the report protocol and a bitmap."
+    },
+    {
+      "start": 303.339,
+      "end": 309.6,
+      "subtitle": "One approach: a report ID, plus a bitmap of 256 keyboard-page usages.",
+      "spoken": "One approach: a report ID, plus a bitmap of 256 keyboard-page usages."
+    },
+    {
+      "start": 309.86,
+      "end": 316.231,
+      "subtitle": "256 bits is 32 bytes. That is not the Appendix B report, and the BIOS will not accept it.",
+      "spoken": "256 bits is 32 bytes. That is not the Appendix B report, and the BIOS will not accept it."
+    },
+    {
+      "start": 316.491,
+      "end": 320.567,
+      "subtitle": "The bitmap logic is still 0 and 1, one bit per usage.",
+      "spoken": "The bitmap logic is still 0 and 1, one bit per usage."
+    },
+    {
+      "start": 321.417,
+      "end": 325.051,
+      "subtitle": "The output report is a single byte, with no report ID.",
+      "spoken": "The output report is a single byte, with no report ID."
+    },
+    {
+      "start": 325.311,
+      "end": 328.818,
+      "subtitle": "Bit 0 is Num Lock. Bit 1 is Caps Lock.",
+      "spoken": "Bit 0 is Num Lock. Bit 1 is Caps Lock."
+    },
+    {
+      "start": 329.078,
+      "end": 332.788,
+      "subtitle": "Bit 2 is Scroll Lock. Bit 3 is Compose.",
+      "spoken": "Bit 2 is Scroll Lock. Bit 3 is Compose."
+    },
+    {
+      "start": 333.048,
+      "end": 336.481,
+      "subtitle": "Bit 4 is Kana. Bits 5 to 7 are constant.",
+      "spoken": "Bit 4 is Kana. Bits 5 to 7 are constant."
+    },
+    {
+      "start": 336.741,
+      "end": 342.502,
+      "subtitle": "LED usages are on page 0x08, IDs 0x01 to 0x05.",
+      "spoken": "LED usages are on page hex 0 8, IDs hex 0 1 to hex 0 5."
+    },
+    {
+      "start": 342.762,
+      "end": 350.68,
+      "subtitle": "Usage IDs and bit masks are different numbers. Caps is usage 0x02 and mask 0x02 by chance.",
+      "spoken": "Usage IDs and bit masks are different numbers. Caps is usage hex 0 2 and mask hex 0 2 by chance."
+    },
+    {
+      "start": 350.94,
+      "end": 355.772,
+      "subtitle": "Num Lock is usage 0x01, and its mask is also 0x01.",
+      "spoken": "Num Lock is usage hex 0 1, and its mask is also hex 0 1."
+    },
+    {
+      "start": 356.032,
+      "end": 360.712,
+      "subtitle": "Scroll Lock is usage 0x03, but its mask is 0x04.",
+      "spoken": "Scroll Lock is usage hex 0 3, but its mask is hex 0 4."
+    },
+    {
+      "start": 360.972,
+      "end": 364.723,
+      "subtitle": "Do not shift by the usage ID and use that as the mask.",
+      "spoken": "Do not shift by the usage ID and use that as the mask."
+    },
+    {
+      "start": 364.983,
+      "end": 369.325,
+      "subtitle": "These lights are absolute outputs. 1 is on, 0 is off.",
+      "spoken": "These lights are absolute outputs. 1 is on, 0 is off."
+    },
+    {
+      "start": 369.585,
+      "end": 371.157,
+      "subtitle": "1 does not mean \"toggle\".",
+      "spoken": "1 does not mean \"toggle\"."
+    },
+    {
+      "start": 371.417,
+      "end": 377.575,
+      "subtitle": "Appendix F: without a SET_REPORT from the host, the keyboard must not keep its own light state.",
+      "spoken": "Appendix F: without a SET REPORT from the host, the keyboard must not keep its own light state."
+    },
+    {
+      "start": 377.835,
+      "end": 382.658,
+      "subtitle": "If the firmware flips Caps Lock locally, the host and the real light will fight.",
+      "spoken": "If the firmware flips Caps Lock locally, the host and the real light will fight."
+    },
+    {
+      "start": 382.918,
+      "end": 387.22,
+      "subtitle": "When the host turns on Caps Lock, the data byte is 0x02.",
+      "spoken": "When the host turns on Caps Lock, the data byte is hex 0 2."
+    },
+    {
+      "start": 387.48,
+      "end": 394.036,
+      "subtitle": "The request is SET_REPORT, type output. Episode two already matched its high and low bytes.",
+      "spoken": "The request is SET REPORT, type output. Episode two already matched its high and low bytes."
+    },
+    {
+      "start": 394.296,
+      "end": 397.23,
+      "subtitle": "The keyboard must also support SET_IDLE.",
+      "spoken": "The keyboard must also support SET IDLE."
+    },
+    {
+      "start": 397.49,
+      "end": 403.476,
+      "subtitle": "Appendix F says: when the interrupt endpoint is polled, send a report even with no new key.",
+      "spoken": "Appendix F says: when the interrupt endpoint is polled, send a report even with no new key."
+    },
+    {
+      "start": 403.736,
+      "end": 409.004,
+      "subtitle": "SET_IDLE can change that behavior, as section 7.2.4 describes.",
+      "spoken": "SET IDLE can change that behavior, as section 7.2.4 describes."
+    },
+    {
+      "start": 409.264,
+      "end": 414.308,
+      "subtitle": "The recommended default idle rate is 500 milliseconds, as episode two said.",
+      "spoken": "The recommended default idle rate is 500 milliseconds, as episode two said."
+    },
+    {
+      "start": 415.158,
+      "end": 422.138,
+      "subtitle": "Eight bytes: modifiers, reserved, six key slots. Send all zeros when everything is released.",
+      "spoken": "Eight bytes: modifiers, reserved, six key slots. Send all zeros when everything is released."
+    },
+    {
+      "start": 422.398,
+      "end": 428.38,
+      "subtitle": "Modifiers are a bitmap. Ordinary keys are an array, and key codes are not ASCII.",
+      "spoken": "Modifiers are a bitmap. Ordinary keys are an array, and key codes are not ASCII."
+    },
+    {
+      "start": 428.64,
+      "end": 434.682,
+      "subtitle": "With more than six keys, or a ghost key, all six slots carry usage 0x01.",
+      "spoken": "With more than six keys, or a ghost key, all six slots carry usage hex 0 1."
+    },
+    {
+      "start": 434.942,
+      "end": 438.167,
+      "subtitle": "The lights are absolute, and only follow SET_REPORT.",
+      "spoken": "The lights are absolute, and only follow SET REPORT."
+    },
+    {
+      "start": 438.427,
+      "end": 442.684,
+      "subtitle": "Full n-key rollover is a report-protocol bitmap, not this boot report.",
+      "spoken": "Full n-key rollover is a report-protocol bitmap, not this boot report."
+    },
+    {
+      "start": 443.534,
+      "end": 447.166,
+      "subtitle": "Next episode covers the first three bytes of a boot mouse.",
+      "spoken": "Next episode covers the first three bytes of a boot mouse."
+    },
+    {
+      "start": 447.426,
+      "end": 449.641,
+      "subtitle": "The wheel is not in those three bytes.",
+      "spoken": "The wheel is not in those three bytes."
+    },
+    {
+      "start": 449.901,
+      "end": 453.753,
+      "subtitle": "Then we move consumer-control usages out of the keyboard collection.",
+      "spoken": "Then we move consumer-control usages out of the keyboard collection."
+    }
+  ]
+}

@@ -1,142 +1,436 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "en-US-AvaMultilingualNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 414.1,
   "cues": [
     {
+      "start": 0.4,
+      "end": 5.529,
       "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "start": null,
-      "end": null
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
     },
     {
-      "subtitle": "Numbers follow the spec-check table in the show notes.",
-      "spoken": "Numbers follow the spec-check table in the show notes.",
-      "start": null,
-      "end": null
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
     },
     {
-      "subtitle": "The wires exist. How is a packet acknowledged?",
-      "spoken": "The wires exist. How is a packet acknowledged?",
-      "start": null,
-      "end": null
+      "start": 9.031,
+      "end": 14.48,
+      "subtitle": "This album is USB 3.x and the LTSSM. This is episode two.",
+      "spoken": "This album is USB 3.x and the LTSSM. This is episode two."
     },
     {
-      "subtitle": "This episode is the link's ack and replay, not the whole packet poster.",
-      "spoken": "This episode is the link's ack and replay, not the whole packet poster.",
-      "start": null,
-      "end": null
+      "start": 14.74,
+      "end": 18.321,
+      "subtitle": "Last time we split the wires into transmit and receive.",
+      "spoken": "Last time we split the wires into transmit and receive."
     },
     {
-      "subtitle": "A received packet gets an acknowledgement.",
-      "spoken": "A received packet gets an acknowledgement.",
-      "start": null,
-      "end": null
+      "start": 18.581,
+      "end": 25.001,
+      "subtitle": "This time: the header on those wires. Which of the 16 bytes is protocol, and which is link.",
+      "spoken": "This time: the header on those wires. Which of the 16 bytes is protocol, and which is link."
     },
     {
-      "subtitle": "A bad packet asks for a replay.",
-      "spoken": "A bad packet asks for a replay.",
-      "start": null,
-      "end": null
+      "start": 25.851,
+      "end": 32.93,
+      "subtitle": "A header is 12 bytes of information plus a 2-byte CRC-16, plus a 2-byte link control word.",
+      "spoken": "A header is 12 bytes of information plus a 2-byte CRC-16, plus a 2-byte link control word."
     },
     {
-      "subtitle": "Credit limits how far ahead the sender may run.",
-      "spoken": "Credit limits how far ahead the sender may run.",
-      "start": null,
-      "end": null
+      "start": 33.19,
+      "end": 39.624,
+      "subtitle": "There are four packet types: link management, transaction, data, and isochronous timestamp.",
+      "spoken": "There are four packet types: link management, transaction, data, and isochronous timestamp."
     },
     {
-      "subtitle": "LGOOD means the link accepted the packet.",
-      "spoken": "LGOOD means the link accepted the packet.",
-      "start": null,
-      "end": null
+      "start": 39.884,
+      "end": 45.799,
+      "subtitle": "A data payload is 0 to 1024 bytes, followed by a CRC-32.",
+      "spoken": "A data payload is 0 to 1024 bytes, followed by a CRC-32."
     },
     {
-      "subtitle": "LBAD means this one is wrong. Send it again.",
-      "spoken": "LBAD means this one is wrong. Send it again.",
-      "start": null,
-      "end": null
+      "start": 46.059,
+      "end": 51.291,
+      "subtitle": "SuperSpeed sequence numbers wrap at 8. SuperSpeedPlus wraps at 16.",
+      "spoken": "Super Speed sequence numbers wrap at 8. Super Speed Plus wraps at 16."
     },
     {
-      "subtitle": "The replay unit is a link packet, not a USB 2.0 three-packet transaction.",
-      "spoken": "The replay unit is a link packet, not a USB 2.0 three-packet transaction.",
-      "start": null,
-      "end": null
+      "start": 51.551,
+      "end": 59.151,
+      "subtitle": "After a header arrives, SuperSpeed must answer LGOOD or LBAD within 3.0 microseconds.",
+      "spoken": "After a header arrives, Super Speed must answer LGOOD or LBAD within 3.0 microseconds."
     },
     {
-      "subtitle": "The lesson writes both commands for SuperSpeed and SuperSpeedPlus.",
-      "spoken": "The lesson writes both commands for SuperSpeed and SuperSpeedPlus.",
-      "start": null,
-      "end": null
+      "start": 59.411,
+      "end": 63.463,
+      "subtitle": "For SuperSpeedPlus it is 1.5 microseconds.",
+      "spoken": "For Super Speed Plus it is 1.5 microseconds."
     },
     {
-      "subtitle": "How far the sequence number counts differs by generation.",
-      "spoken": "How far the sequence number counts differs by generation.",
-      "start": null,
-      "end": null
+      "start": 64.313,
+      "end": 71.465,
+      "subtitle": "Section 4.3.1.2: an Enhanced SuperSpeed packet starts with a 16-byte header.",
+      "spoken": "Section 4.3.1.2: an Enhanced Super Speed packet starts with a 16-byte header."
     },
     {
-      "subtitle": "This episode does not collapse that width into one number.",
-      "spoken": "This episode does not collapse that width into one number.",
-      "start": null,
-      "end": null
+      "start": 71.725,
+      "end": 79.181,
+      "subtitle": "Section 7.2.1.1.2 writes the packet header part as 14 bytes.",
+      "spoken": "Section 7.2.1.1.2 writes the packet header part as 14 bytes."
     },
     {
-      "subtitle": "The sender cannot run ahead without limit.",
-      "spoken": "The sender cannot run ahead without limit.",
-      "start": null,
-      "end": null
+      "start": 79.441,
+      "end": 85.929,
+      "subtitle": "14 bytes is the 12 bytes of header information, plus the CRC-16 that protects them.",
+      "spoken": "14 bytes is the 12 bytes of header information, plus the CRC-16 that protects them."
     },
     {
-      "subtitle": "Credit says whether the other side still has buffer.",
-      "spoken": "Credit says whether the other side still has buffer.",
-      "start": null,
-      "end": null
+      "start": 86.189,
+      "end": 94.332,
+      "subtitle": "The last 2 bytes are the link control word. It has its own 5-bit CRC-5, outside the CRC-16.",
+      "spoken": "The last 2 bytes are the link control word. It has its own 5-bit CRC-5, outside the CRC-16."
     },
     {
-      "subtitle": "When credit is gone, stop, and wait for it to return.",
-      "spoken": "When credit is gone, stop, and wait for it to return.",
-      "start": null,
-      "end": null
+      "start": 94.592,
+      "end": 101.407,
+      "subtitle": "There is framing on the wire too. A Gen 1 header packet is 20 symbols, with a 4-symbol HPSTART.",
+      "spoken": "There is framing on the wire too. A Gen 1 header packet is 20 symbols, with a 4-symbol HPSTART."
     },
     {
-      "subtitle": "This is not the same mechanism as a USB 2.0 NAK.",
-      "spoken": "This is not the same mechanism as a USB 2.0 NAK.",
-      "start": null,
-      "end": null
+      "start": 101.667,
+      "end": 108.565,
+      "subtitle": "That is section 7.2.1.1. Twenty symbols is not a 20-byte protocol header.",
+      "spoken": "That is section 7.2.1.1. Twenty symbols is not a 20-byte protocol header."
     },
     {
-      "subtitle": "NAK is a transaction handshake. Credit is link buffer.",
-      "spoken": "NAK is a transaction handshake. Credit is link buffer.",
-      "start": null,
-      "end": null
+      "start": 108.825,
+      "end": 114.348,
+      "subtitle": "A non-deferred Gen 2 data header uses DPHSTART, and copies the length after the link word.",
+      "spoken": "A non-deferred Gen 2 data header uses DPHSTART, and copies the length after the link word."
     },
     {
-      "subtitle": "LGOOD acknowledges. LBAD asks for a replay.",
-      "spoken": "LGOOD acknowledges. LBAD asks for a replay.",
-      "start": null,
-      "end": null
+      "start": 114.608,
+      "end": 119.856,
+      "subtitle": "A deferred Gen 2 data packet header still uses HPSTART, and carries no such copy.",
+      "spoken": "A deferred Gen 2 data packet header still uses HPSTART, and carries no such copy."
     },
     {
-      "subtitle": "The unit of replay is a link packet.",
-      "spoken": "The unit of replay is a link packet.",
-      "start": null,
-      "end": null
+      "start": 120.116,
+      "end": 125.436,
+      "subtitle": "If an analyzer counts framing symbols in the \"header length\", it will not match 16 bytes.",
+      "spoken": "If an analyzer counts framing symbols in the \"header length\", it will not match 16 bytes."
     },
     {
-      "subtitle": "Credit is about buffer that has not been freed.",
-      "spoken": "Credit is about buffer that has not been freed.",
-      "start": null,
-      "end": null
+      "start": 125.697,
+      "end": 127.904,
+      "subtitle": "Strip the HPSTART first, then count.",
+      "spoken": "Strip the HPSTART first, then count."
     },
     {
-      "subtitle": "Next walks the link from the handshake to U0, then into sleep.",
-      "spoken": "Next walks the link from the handshake to U0, then into sleep.",
-      "start": null,
-      "end": null
+      "start": 128.754,
+      "end": 133.328,
+      "subtitle": "A link management packet only travels between two directly connected ports.",
+      "spoken": "A link management packet only travels between two directly connected ports."
+    },
+    {
+      "start": 133.588,
+      "end": 139.366,
+      "subtitle": "A transaction packet has no payload. It crosses every link on the path from host to device.",
+      "spoken": "A transaction packet has no payload. It crosses every link on the path from host to device."
+    },
+    {
+      "start": 139.626,
+      "end": 146.092,
+      "subtitle": "A data packet is a data packet header plus a payload. The payload is 0 to 1024 bytes,",
+      "spoken": "A data packet is a data packet header plus a payload. The payload is 0 to 1024 bytes,"
+    },
+    {
+      "start": 146.352,
+      "end": 149.177,
+      "subtitle": "plus a 4-byte CRC-32.",
+      "spoken": "plus a 4-byte CRC-32."
+    },
+    {
+      "start": 149.437,
+      "end": 157.221,
+      "subtitle": "That is section 7.2.1.2.2. The polynomial is 04C11DB7.",
+      "spoken": "That is section 7.2.1.2.2. The polynomial is hex 0 4 C 1 1 D B 7."
+    },
+    {
+      "start": 157.481,
+      "end": 161.114,
+      "subtitle": "The initial value is all ones, and the remainder is inverted.",
+      "spoken": "The initial value is all ones, and the remainder is inverted."
+    },
+    {
+      "start": 161.374,
+      "end": 167.163,
+      "subtitle": "An isochronous timestamp packet is multicast by the host or hub to every active link.",
+      "spoken": "An isochronous timestamp packet is multicast by the host or hub to every active link."
+    },
+    {
+      "start": 167.423,
+      "end": 172.63,
+      "subtitle": "Every other packet from the host carries a route string and travels unicast along that path.",
+      "spoken": "Every other packet from the host carries a route string and travels unicast along that path."
+    },
+    {
+      "start": 172.89,
+      "end": 178.76,
+      "subtitle": "Device packets need no route. A hub forwards what it sees downstream to its upstream port.",
+      "spoken": "Device packets need no route. A hub forwards what it sees downstream to its upstream port."
+    },
+    {
+      "start": 179.02,
+      "end": 183.268,
+      "subtitle": "The broadcast tokens of USB 2.0 have no equivalent here.",
+      "spoken": "The broadcast tokens of USB 2.0 have no equivalent here."
+    },
+    {
+      "start": 183.528,
+      "end": 189.851,
+      "subtitle": "When an endpoint is not ready, the device sends NRDY, instead of answering NAK on the bus.",
+      "spoken": "When an endpoint is not ready, the device sends NRDY, instead of answering NAK on the bus."
+    },
+    {
+      "start": 190.111,
+      "end": 198.111,
+      "subtitle": "Section 8.5.2: NRDY is only for non-isochronous endpoints. For OUT it means no buffer,",
+      "spoken": "Section 8.5.2: NRDY is only for non-isochronous endpoints. For OUT it means no buffer,"
+    },
+    {
+      "start": 198.371,
+      "end": 202.305,
+      "subtitle": "and for IN it means no data packet can be given right now.",
+      "spoken": "and for IN it means no data packet can be given right now."
+    },
+    {
+      "start": 202.565,
+      "end": 208.096,
+      "subtitle": "When ready, the device sends ERDY. That is section 8.5.3.",
+      "spoken": "When ready, the device sends ERDY. That is section 8.5.3."
+    },
+    {
+      "start": 208.356,
+      "end": 213.237,
+      "subtitle": "The host does not have to keep asking in vain, the way it does on USB 2.0.",
+      "spoken": "The host does not have to keep asking in vain, the way it does on USB 2.0."
+    },
+    {
+      "start": 214.087,
+      "end": 221.036,
+      "subtitle": "The link control word has a header sequence number. SuperSpeed uses 3 bits: 0 to 7, then 0.",
+      "spoken": "The link control word has a header sequence number. Super Speed uses 3 bits: 0 to 7, then 0."
+    },
+    {
+      "start": 221.296,
+      "end": 227.564,
+      "subtitle": "SuperSpeedPlus uses 4 bits and wraps at 16. That is section 7.2.4.",
+      "spoken": "Super Speed Plus uses 4 bits and wraps at 16. That is section 7.2.4."
+    },
+    {
+      "start": 227.824,
+      "end": 233.885,
+      "subtitle": "The partner confirms header n with LGOOD_n. Out of order, and the link enters Recovery.",
+      "spoken": "The partner confirms header n with LGOOD n. Out of order, and the link enters Recovery."
+    },
+    {
+      "start": 234.145,
+      "end": 239.139,
+      "subtitle": "Credit is a separate system. It says whether the partner still has an empty receive buffer.",
+      "spoken": "Credit is a separate system. It says whether the partner still has an empty receive buffer."
+    },
+    {
+      "start": 239.399,
+      "end": 246.002,
+      "subtitle": "SuperSpeed uses LCRD_x. SuperSpeedPlus splits traffic into two classes, each with credits.",
+      "spoken": "Super Speed uses LCRD x. Super Speed Plus splits traffic into two classes, each with credits."
+    },
+    {
+      "start": 246.262,
+      "end": 252.38,
+      "subtitle": "Class one is periodic data packets, plus transaction, timestamp, and link management packets.",
+      "spoken": "Class one is periodic data packets, plus transaction, timestamp, and link management packets."
+    },
+    {
+      "start": 252.64,
+      "end": 255.744,
+      "subtitle": "Class two is asynchronous data packets only.",
+      "spoken": "Class two is asynchronous data packets only."
+    },
+    {
+      "start": 256.004,
+      "end": 261.887,
+      "subtitle": "The credits are LCRD1_x and LCRD2_x. The letters must arrive in order.",
+      "spoken": "The credits are LCRD1 x and LCRD2 x. The letters must arrive in order."
+    },
+    {
+      "start": 262.147,
+      "end": 265.283,
+      "subtitle": "Out of order, the link enters Recovery as well.",
+      "spoken": "Out of order, the link enters Recovery as well."
+    },
+    {
+      "start": 265.543,
+      "end": 272.257,
+      "subtitle": "Gen 2 dual-lane gives each class three extra credits, E, F, and G, to absorb bursts.",
+      "spoken": "Gen 2 dual-lane gives each class three extra credits, E, F, and G, to absorb bursts."
+    },
+    {
+      "start": 272.517,
+      "end": 278.174,
+      "subtitle": "A sequence number answers \"did you get this header\". Credit answers \"how many more may I send\".",
+      "spoken": "A sequence number answers \"did you get this header\". Credit answers \"how many more may I send\"."
+    },
+    {
+      "start": 278.434,
+      "end": 283.267,
+      "subtitle": "Treat LGOOD as credit, and a sender keeps going after the buffer is full,",
+      "spoken": "Treat LGOOD as credit, and a sender keeps going after the buffer is full,"
+    },
+    {
+      "start": 283.527,
+      "end": 287.191,
+      "subtitle": "until CREDIT_HP_TIMER expires.",
+      "spoken": "until CREDIT HP T I M E R expires."
+    },
+    {
+      "start": 288.041,
+      "end": 292.971,
+      "subtitle": "Table 7-7: PENDING_HP_TIMER is 10 microseconds.",
+      "spoken": "Table 7 dash 7: PENDING HP TIMER is 10 microseconds."
+    },
+    {
+      "start": 293.231,
+      "end": 297.69,
+      "subtitle": "CREDIT_HP_TIMER is 5000 microseconds.",
+      "spoken": "CREDIT HP T I M E R is 5000 microseconds."
+    },
+    {
+      "start": 297.95,
+      "end": 305.856,
+      "subtitle": "A SuperSpeed port that gets a header packet must answer LGOOD_n or LBAD within 3.0 microseconds.",
+      "spoken": "A Super Speed port that gets a header packet must answer LGOOD n or LBAD within 3.0 microseconds."
+    },
+    {
+      "start": 306.116,
+      "end": 310.168,
+      "subtitle": "For SuperSpeedPlus it is 1.5 microseconds.",
+      "spoken": "For Super Speed Plus it is 1.5 microseconds."
+    },
+    {
+      "start": 310.428,
+      "end": 315.82,
+      "subtitle": "That limit allows for the worst case: a maximum-payload data packet may be queued ahead of it.",
+      "spoken": "That limit allows for the worst case: a maximum-payload data packet may be queued ahead of it."
+    },
+    {
+      "start": 316.08,
+      "end": 321.028,
+      "subtitle": "After a link command arrives, it must be processed within 200 nanoseconds.",
+      "spoken": "After a link command arrives, it must be processed within 200 nanoseconds."
+    },
+    {
+      "start": 321.288,
+      "end": 326.137,
+      "subtitle": "When a header packet is deferred, a hub must set the DL bit in the link control word.",
+      "spoken": "When a header packet is deferred, a hub must set the DL bit in the link control word."
+    },
+    {
+      "start": 326.397,
+      "end": 329.607,
+      "subtitle": "A device or host may set it, but does not have to.",
+      "spoken": "A device or host may set it, but does not have to."
+    },
+    {
+      "start": 329.867,
+      "end": 336.612,
+      "subtitle": "A retry, a link in Recovery, zero partner credit, or a busy transmit buffer can all defer it.",
+      "spoken": "A retry, a link in Recovery, zero partner credit, or a busy transmit buffer can all defer it."
+    },
+    {
+      "start": 336.872,
+      "end": 341.627,
+      "subtitle": "Section 7.2.4 says DL only has meaning on an ITP.",
+      "spoken": "Section 7.2.4 says DL only has meaning on an ITP."
+    },
+    {
+      "start": 341.887,
+      "end": 346.628,
+      "subtitle": "A device that syncs its clock from ITPs should ignore timestamps with DL set.",
+      "spoken": "A device that syncs its clock from ITPs should ignore timestamps with DL set."
+    },
+    {
+      "start": 346.888,
+      "end": 353.265,
+      "subtitle": "A retry does not change the 12 bytes of header information, so the CRC-16 stays the same.",
+      "spoken": "A retry does not change the 12 bytes of header information, so the CRC-16 stays the same."
+    },
+    {
+      "start": 353.525,
+      "end": 357.83,
+      "subtitle": "What changes is the link control word and its own CRC-5.",
+      "spoken": "What changes is the link control word and its own CRC-5."
+    },
+    {
+      "start": 358.68,
+      "end": 366.543,
+      "subtitle": "A 16-byte header is 12 bytes of info, a CRC-16, and the link control word. Framing is extra.",
+      "spoken": "A 16-byte header is 12 bytes of info, a CRC-16, and the link control word. Framing is extra."
+    },
+    {
+      "start": 366.803,
+      "end": 372.094,
+      "subtitle": "Payloads are at most 1024 bytes, plus a CRC-32.",
+      "spoken": "Payloads are at most 1024 bytes, plus a CRC-32."
+    },
+    {
+      "start": 372.354,
+      "end": 376.294,
+      "subtitle": "NRDY and ERDY replace NAK on the bus.",
+      "spoken": "NRDY and ERDY replace NAK on the bus."
+    },
+    {
+      "start": 376.554,
+      "end": 383.433,
+      "subtitle": "Sequence numbers wrap at 8 or 16. Credits are split by traffic class. They are separate counts.",
+      "spoken": "Sequence numbers wrap at 8 or 16. Credits are split by traffic class. They are separate counts."
+    },
+    {
+      "start": 383.693,
+      "end": 391.632,
+      "subtitle": "Answer LGOOD or LBAD within 3.0 microseconds for SuperSpeed, 1.5 for SuperSpeedPlus.",
+      "spoken": "Answer LGOOD or LBAD within 3.0 microseconds for Super Speed, 1.5 for Super Speed Plus."
+    },
+    {
+      "start": 391.892,
+      "end": 397.223,
+      "subtitle": "DL means a header was deferred. When syncing a clock, drop ITPs with DL set.",
+      "spoken": "DL means a header was deferred. When syncing a clock, drop ITPs with DL set."
+    },
+    {
+      "start": 398.073,
+      "end": 400.337,
+      "subtitle": "Next episode is the link state machine.",
+      "spoken": "Next episode is the link state machine."
+    },
+    {
+      "start": 400.597,
+      "end": 406.263,
+      "subtitle": "Rx.Detect finds the partner, Polling trains the link, and then it enters U0.",
+      "spoken": "Rx.Detect finds the partner, Polling trains the link, and then it enters U0."
+    },
+    {
+      "start": 406.523,
+      "end": 413.3,
+      "subtitle": "The Polling.LFPS timeout is 360 milliseconds. A failed training never lands in U0.",
+      "spoken": "The Polling.LFPS timeout is 360 milliseconds. A failed training never lands in U0."
     }
   ]
 }

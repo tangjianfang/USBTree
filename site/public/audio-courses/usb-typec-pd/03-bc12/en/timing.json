@@ -1,0 +1,430 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 414.379,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 13.605,
+      "subtitle": "This album is Type-C and USB PD. This is episode three.",
+      "spoken": "This album is Type-C and USB PD. This is episode three."
+    },
+    {
+      "start": 13.865,
+      "end": 18.83,
+      "subtitle": "Type-C advertises current on CC. Older Type-A ports have no CC.",
+      "spoken": "Type-C advertises current on CC. Older Type-A ports have no CC."
+    },
+    {
+      "start": 19.09,
+      "end": 27.251,
+      "subtitle": "BC 1.2 puts charger advertising on D+ and D−. This episode covers only its three port types.",
+      "spoken": "BC 1.2 puts charger advertising on D plus and D minus. This episode covers only its three port types."
+    },
+    {
+      "start": 28.101,
+      "end": 33.79,
+      "subtitle": "Standard downstream, charging downstream, and dedicated charging ports have different limits.",
+      "spoken": "Standard downstream, charging downstream, and dedicated charging ports have different limits."
+    },
+    {
+      "start": 34.05,
+      "end": 40.093,
+      "subtitle": "Primary detection: the device puts 0.5 to 0.7 volts on D+,",
+      "spoken": "Primary detection: the device puts 0.5 to 0.7 volts on D plus,"
+    },
+    {
+      "start": 40.353,
+      "end": 45.638,
+      "subtitle": "and checks whether D− rises above 0.25 to 0.4 volts.",
+      "spoken": "and checks whether D minus rises above 0.25 to 0.4 volts."
+    },
+    {
+      "start": 45.898,
+      "end": 53.664,
+      "subtitle": "A dedicated charging port joins D+ and D− through at most 200 ohms, so D− follows D+ up.",
+      "spoken": "A dedicated charging port joins D plus and D minus through at most 200 ohms, so D minus follows D plus up."
+    },
+    {
+      "start": 53.924,
+      "end": 58.883,
+      "subtitle": "Only secondary detection tells a dedicated charging port from a charging downstream port.",
+      "spoken": "Only secondary detection tells a dedicated charging port from a charging downstream port."
+    },
+    {
+      "start": 59.143,
+      "end": 66.028,
+      "subtitle": "A device may draw up to 1.5 amps from a charger port. The port itself may be rated up to 5 amps.",
+      "spoken": "A device may draw up to 1.5 amps from a charger port. The port itself may be rated up to 5 amps."
+    },
+    {
+      "start": 66.878,
+      "end": 70.6,
+      "subtitle": "A standard downstream port is an ordinary host or hub port.",
+      "spoken": "A standard downstream port is an ordinary host or hub port."
+    },
+    {
+      "start": 70.86,
+      "end": 79.05,
+      "subtitle": "Once configured and not suspended, a device may draw up to 500 milliamps: ICFG_MAX in Table 5-2.",
+      "spoken": "Once configured and not suspended, a device may draw up to 500 milliamps: I config max in Table 5 dash 2."
+    },
+    {
+      "start": 79.31,
+      "end": 83.49,
+      "subtitle": "On a SuperSpeed port, that limit becomes 900 milliamps.",
+      "spoken": "On a Super Speed port, that limit becomes 900 milliamps."
+    },
+    {
+      "start": 83.75,
+      "end": 88.364,
+      "subtitle": "The unit load also changes from 100 milliamps to 150 milliamps.",
+      "spoken": "The unit load also changes from 100 milliamps to 150 milliamps."
+    },
+    {
+      "start": 88.624,
+      "end": 94.194,
+      "subtitle": "A charging downstream port is still a host or hub port, but it also charges under this spec.",
+      "spoken": "A charging downstream port is still a host or hub port, but it also charges under this spec."
+    },
+    {
+      "start": 94.454,
+      "end": 102.408,
+      "subtitle": "Its rated current, ICDP, is 1.5 to 5.0 amps. The 5 amps is a safety limit",
+      "spoken": "Its rated current, I C D P, is 1.5 to 5.0 amps. The 5 amps is a safety limit"
+    },
+    {
+      "start": 102.668,
+      "end": 104.955,
+      "subtitle": "taken from USB 2.0.",
+      "spoken": "taken from USB 2.0."
+    },
+    {
+      "start": 105.215,
+      "end": 113.924,
+      "subtitle": "A dedicated charging port does not act as a host. Its rated current, IDCP, is 0.5 to 5.0 amps.",
+      "spoken": "A dedicated charging port does not act as a host. Its rated current, I D C P, is 0.5 to 5.0 amps."
+    },
+    {
+      "start": 114.184,
+      "end": 120.77,
+      "subtitle": "A portable device drawing from a charger port is limited by IDEV_CHG, at most 1.5 amps.",
+      "spoken": "A portable device drawing from a charger port is limited by I dev charge, at most 1.5 amps."
+    },
+    {
+      "start": 121.03,
+      "end": 128.127,
+      "subtitle": "A port that can supply 5 amps does not mean every device may draw 5. The device limit is 1.5.",
+      "spoken": "A port that can supply 5 amps does not mean every device may draw 5. The device limit is 1.5."
+    },
+    {
+      "start": 128.977,
+      "end": 135.334,
+      "subtitle": "Section 3.2.4: during primary detection, the device turns on VDP_SRC,",
+      "spoken": "Section 3.2.4: during primary detection, the device turns on V D P source,"
+    },
+    {
+      "start": 135.594,
+      "end": 138.413,
+      "subtitle": "and compares D− against VDAT_REF.",
+      "spoken": "and compares D minus against V dat ref."
+    },
+    {
+      "start": 138.673,
+      "end": 145.767,
+      "subtitle": "VDP_SRC and VDM_SRC are both 0.5 to 0.7 volts, Table 5-1.",
+      "spoken": "V D P source and V D M source are both 0.5 to 0.7 volts, Table 5 dash 1."
+    },
+    {
+      "start": 146.027,
+      "end": 150.178,
+      "subtitle": "VDAT_REF is 0.25 to 0.4 volts.",
+      "spoken": "V dat ref is 0.25 to 0.4 volts."
+    },
+    {
+      "start": 150.438,
+      "end": 156.042,
+      "subtitle": "A dedicated charging port must join D+ and D− through RDCP_DAT.",
+      "spoken": "A dedicated charging port must join D plus and D minus through R D C P dat."
+    },
+    {
+      "start": 156.302,
+      "end": 160.58,
+      "subtitle": "That resistance is at most 200 ohms, Table 5-3.",
+      "spoken": "That resistance is at most 200 ohms, Table 5 dash 3."
+    },
+    {
+      "start": 160.84,
+      "end": 166.801,
+      "subtitle": "So the voltage on D− comes close to the 0.5 to 0.7 volts on D+,",
+      "spoken": "So the voltage on D minus comes close to the 0.5 to 0.7 volts on D plus,"
+    },
+    {
+      "start": 167.061,
+      "end": 169.457,
+      "subtitle": "and rises above VDAT_REF.",
+      "spoken": "and rises above V dat ref."
+    },
+    {
+      "start": 169.717,
+      "end": 178.2,
+      "subtitle": "A standard downstream port has a 14.25 to 24.8 kilohm pull-down on D−, so D− cannot rise.",
+      "spoken": "A standard downstream port has a 14.25 to 24.8 kilohm pull-down on D minus, so D minus cannot rise."
+    },
+    {
+      "start": 178.46,
+      "end": 184.186,
+      "subtitle": "If primary detection fails, it is a standard downstream port, with normal configured current.",
+      "spoken": "If primary detection fails, it is a standard downstream port, with normal configured current."
+    },
+    {
+      "start": 184.446,
+      "end": 191.507,
+      "subtitle": "The device may also compare D− against VLGC, so it does not mistake a PS/2 port for a charger.",
+      "spoken": "The device may also compare D minus against V L G C, so it does not mistake a P S 2 port for a charger."
+    },
+    {
+      "start": 191.767,
+      "end": 199.758,
+      "subtitle": "VLGC is 0.8 to 2.0 volts. Below 0.8 volts is VLGC_LOW.",
+      "spoken": "V L G C is 0.8 to 2.0 volts. Below 0.8 volts is V L G C low."
+    },
+    {
+      "start": 200.018,
+      "end": 204.394,
+      "subtitle": "\"Check whether the two wires are shorted\" describes how a dedicated port is built.",
+      "spoken": "\"Check whether the two wires are shorted\" describes how a dedicated port is built."
+    },
+    {
+      "start": 204.654,
+      "end": 209.043,
+      "subtitle": "The device's actual test is whether D− crosses VDAT_REF.",
+      "spoken": "The device's actual test is whether D minus crosses V dat ref."
+    },
+    {
+      "start": 209.893,
+      "end": 215.714,
+      "subtitle": "Primary detection can only say: this is a dedicated port or a charging downstream port.",
+      "spoken": "Primary detection can only say: this is a dedicated port or a charging downstream port."
+    },
+    {
+      "start": 215.974,
+      "end": 220.93,
+      "subtitle": "If the device is not ready to be enumerated yet, it must run secondary detection.",
+      "spoken": "If the device is not ready to be enumerated yet, it must run secondary detection."
+    },
+    {
+      "start": 221.19,
+      "end": 227.624,
+      "subtitle": "Secondary detection turns off the source on D+, puts VDM_SRC on D− instead,",
+      "spoken": "Secondary detection turns off the source on D plus, puts V D M source on D minus instead,"
+    },
+    {
+      "start": 227.884,
+      "end": 231.033,
+      "subtitle": "and compares D+ against VDAT_REF.",
+      "spoken": "and compares D plus against V dat ref."
+    },
+    {
+      "start": 231.293,
+      "end": 237.949,
+      "subtitle": "D+ above the threshold means a dedicated port: the short carries D−'s voltage back to D+.",
+      "spoken": "D plus above the threshold means a dedicated port: the short carries D minus's voltage back to D plus."
+    },
+    {
+      "start": 238.209,
+      "end": 243.83,
+      "subtitle": "D+ below the threshold means a charging downstream port, which does not short the two lines.",
+      "spoken": "D plus below the threshold means a charging downstream port, which does not short the two lines."
+    },
+    {
+      "start": 244.09,
+      "end": 250.195,
+      "subtitle": "Section 1.4.4: when no peripheral is connected yet, a charging downstream port",
+      "spoken": "Section 1.4.4: when no peripheral is connected yet, a charging downstream port"
+    },
+    {
+      "start": 250.455,
+      "end": 254.722,
+      "subtitle": "that sees D+ above VDAT_REF and below VLGC",
+      "spoken": "that sees D plus above V dat ref and below V L G C"
+    },
+    {
+      "start": 254.982,
+      "end": 257.983,
+      "subtitle": "must output VDM_SRC on D−.",
+      "spoken": "must output V D M source on D minus."
+    },
+    {
+      "start": 258.243,
+      "end": 263.643,
+      "subtitle": "Once a peripheral connects, until it disconnects, the port must not drive that voltage again.",
+      "spoken": "Once a peripheral connects, until it disconnects, the port must not drive that voltage again."
+    },
+    {
+      "start": 263.903,
+      "end": 271.551,
+      "subtitle": "So read a capture by phase. After enumeration starts, the 0.6 volts on D− should be gone.",
+      "spoken": "So read a capture by phase. After enumeration starts, the 0.6 volts on D minus should be gone."
+    },
+    {
+      "start": 271.811,
+      "end": 276.851,
+      "subtitle": "Data contact detect uses IDP_SRC, 7 to 13 microamps.",
+      "spoken": "Data contact detect uses I D P source, 7 to 13 microamps."
+    },
+    {
+      "start": 277.111,
+      "end": 284.753,
+      "subtitle": "The sink currents for comparison, IDP_SINK and IDM_SINK, are 25 to 175 microamps.",
+      "spoken": "The sink currents for comparison, I D P sink and I D M sink, are 25 to 175 microamps."
+    },
+    {
+      "start": 285.013,
+      "end": 291.835,
+      "subtitle": "Too much sink current drags the charger's 0.5 volts below threshold, and detection always fails.",
+      "spoken": "Too much sink current drags the charger's 0.5 volts below threshold, and detection always fails."
+    },
+    {
+      "start": 292.685,
+      "end": 299.259,
+      "subtitle": "If a Type-C port also implements BC 1.2, and can supply at least 1.5 amps,",
+      "spoken": "If a Type-C port also implements BC 1.2, and can supply at least 1.5 amps,"
+    },
+    {
+      "start": 299.519,
+      "end": 303.468,
+      "subtitle": "it must advertise Type-C 1.5 amp current.",
+      "spoken": "it must advertise Type-C 1.5 amp current."
+    },
+    {
+      "start": 303.728,
+      "end": 311.734,
+      "subtitle": "Section 4.6.2.2: after entering the attached source state, it must advertise within tVBUSON.",
+      "spoken": "Section 4.6.2.2: after entering the attached source state, it must advertise within t V bus on."
+    },
+    {
+      "start": 311.994,
+      "end": 319.294,
+      "subtitle": "tVBUSON is 0 to 275 milliseconds. Miss it, and only default current may be advertised.",
+      "spoken": "t V bus on is 0 to 275 milliseconds. Miss it, and only default current may be advertised."
+    },
+    {
+      "start": 319.554,
+      "end": 324.842,
+      "subtitle": "Doing only BC, without advertising on CC, is not enough on Type-C.",
+      "spoken": "Doing only BC, without advertising on CC, is not enough on Type-C."
+    },
+    {
+      "start": 325.102,
+      "end": 331.919,
+      "subtitle": "Proprietary fast charging pulls D+ and D− to other voltages, or runs signaling over them.",
+      "spoken": "Proprietary fast charging pulls D plus and D minus to other voltages, or runs signaling over them."
+    },
+    {
+      "start": 332.179,
+      "end": 339.771,
+      "subtitle": "Those voltages are not in BC 1.2 Table 5-1. They belong to each vendor's private protocol.",
+      "spoken": "Those voltages are not in BC 1.2 Table 5 dash 1. They belong to each vendor's private protocol."
+    },
+    {
+      "start": 340.031,
+      "end": 343.291,
+      "subtitle": "If an analyzer shows D+ sitting near 2 volts,",
+      "spoken": "If an analyzer shows D plus sitting near 2 volts,"
+    },
+    {
+      "start": 343.551,
+      "end": 348.796,
+      "subtitle": "it has already left VDP_SRC's 0.5 to 0.7 volts.",
+      "spoken": "it has already left V D P source's 0.5 to 0.7 volts."
+    },
+    {
+      "start": 349.056,
+      "end": 354.705,
+      "subtitle": "First confirm you are still in BC primary detection, then look into proprietary protocols.",
+      "spoken": "First confirm you are still in BC primary detection, then look into proprietary protocols."
+    },
+    {
+      "start": 355.555,
+      "end": 363.688,
+      "subtitle": "A standard port allows 500 or 900 milliamps. A charging downstream port is rated 1.5 to 5 amps.",
+      "spoken": "A standard port allows 500 or 900 milliamps. A charging downstream port is rated 1.5 to 5 amps."
+    },
+    {
+      "start": 363.948,
+      "end": 368.391,
+      "subtitle": "A dedicated charging port is rated 0.5 to 5 amps.",
+      "spoken": "A dedicated charging port is rated 0.5 to 5 amps."
+    },
+    {
+      "start": 368.651,
+      "end": 374.462,
+      "subtitle": "The device draw limit is 1.5 amps, which is not the same number as the port's 5 amps.",
+      "spoken": "The device draw limit is 1.5 amps, which is not the same number as the port's 5 amps."
+    },
+    {
+      "start": 374.722,
+      "end": 380.94,
+      "subtitle": "Primary detection checks whether D− rises above 0.25 to 0.4 volts.",
+      "spoken": "Primary detection checks whether D minus rises above 0.25 to 0.4 volts."
+    },
+    {
+      "start": 381.2,
+      "end": 385.76,
+      "subtitle": "A dedicated charging port lifts it through a link of at most 200 ohms.",
+      "spoken": "A dedicated charging port lifts it through a link of at most 200 ohms."
+    },
+    {
+      "start": 386.02,
+      "end": 393.342,
+      "subtitle": "Secondary detection watches D+. High is a dedicated port, low is a charging downstream port.",
+      "spoken": "Secondary detection watches D plus. High is a dedicated port, low is a charging downstream port."
+    },
+    {
+      "start": 393.602,
+      "end": 397.033,
+      "subtitle": "Proprietary protocol voltages are not in this table.",
+      "spoken": "Proprietary protocol voltages are not in this table."
+    },
+    {
+      "start": 397.883,
+      "end": 400.092,
+      "subtitle": "Next episode is the PD contract.",
+      "spoken": "Next episode is the PD contract."
+    },
+    {
+      "start": 400.352,
+      "end": 404.012,
+      "subtitle": "The source repeatedly sends Source Capabilities on CC,",
+      "spoken": "The source repeatedly sends Source Capabilities on CC,"
+    },
+    {
+      "start": 404.272,
+      "end": 406.593,
+      "subtitle": "every 100 to 200 milliseconds.",
+      "spoken": "every 100 to 200 milliseconds."
+    },
+    {
+      "start": 406.853,
+      "end": 413.579,
+      "subtitle": "The first power object must be the 5 volt fixed supply. An explicit contract waits for PS_RDY.",
+      "spoken": "The first power object must be the 5 volt fixed supply. An explicit contract waits for PS RDY."
+    }
+  ]
+}

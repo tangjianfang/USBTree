@@ -1,0 +1,245 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.567
+Numbers follow the spec-check table in the show notes.
+
+00:00:08.827 --> 00:00:11.928
+A device introduces itself with a stack of descriptors.
+
+00:00:12.778 --> 00:00:16.995
+Device, configuration, interface, endpoint: four nested types.
+
+00:00:17.255 --> 00:00:21.940
+In USB 2.0, endpoint zero's max packet is a byte count.
+
+00:00:22.200 --> 00:00:28.046
+Bits 12 and 11 of wMaxPacketSize apply to high-speed isochronous and interrupt.
+
+00:00:28.896 --> 00:00:34.847
+The outside is the device descriptor. Type hex 01. Length 18 bytes.
+
+00:00:35.107 --> 00:00:39.708
+It says how many configurations, how big endpoint zero is, and who made it.
+
+00:00:39.968 --> 00:00:45.474
+The configuration descriptor is type hex 02. The header is 9 bytes.
+
+00:00:45.734 --> 00:00:50.788
+The host reads those 9 bytes, takes the total length, then reads the whole bundle.
+
+00:00:51.048 --> 00:00:55.559
+An interface descriptor is type hex 04, also 9 bytes.
+
+00:00:55.819 --> 00:01:00.238
+An endpoint descriptor is type hex 05, 7 bytes.
+
+00:01:00.498 --> 00:01:07.046
+A string is type hex 03. It is fetched by index, not embedded in the configuration bundle.
+
+00:01:07.896 --> 00:01:11.954
+The device descriptor therefore starts with 18 and type 01.
+
+00:01:12.214 --> 00:01:17.053
+bcdUSB 0200 means USB 2.0.
+
+00:01:17.313 --> 00:01:24.344
+0210 is tied to link power management. 0300 enters USB 3.x.
+
+00:01:24.604 --> 00:01:28.447
+Many devices put zero in class, subclass, and protocol.
+
+00:01:28.707 --> 00:01:33.713
+Zero means: read the class from the interface. That is the common case.
+
+00:01:33.972 --> 00:01:36.595
+A hub puts hex 09 at device level.
+
+00:01:36.855 --> 00:01:42.596
+CDC is an exception. Its class can appear at device level, code hex 02.
+
+00:01:42.856 --> 00:01:46.423
+The endpoint-zero field is bMaxPacketSize0.
+
+00:01:46.683 --> 00:01:51.646
+In USB 2.0 and earlier it is a byte count, not a power of two.
+
+00:01:51.906 --> 00:01:58.897
+Legal values are only 8, 16, 32, and 64. High speed must be 64.
+
+00:01:59.157 --> 00:02:03.213
+In USB 3.2 the legal exponent is hex 09.
+
+00:02:03.473 --> 00:02:06.432
+That is 2 to the 9th, 512 bytes.
+
+00:02:06.692 --> 00:02:12.740
+If you see 64, read 64 bytes. Do not read 2 to the 64th.
+
+00:02:13.000 --> 00:02:18.293
+Three string indexes point at vendor, product, and serial. Zero means absent.
+
+00:02:18.553 --> 00:02:22.756
+A non-zero serial separates two devices of the same model.
+
+00:02:23.016 --> 00:02:27.568
+The last byte is the number of configurations. Most devices have one.
+
+00:02:28.418 --> 00:02:33.990
+Configuration value 0 is not a normal configuration. It unconfigures the device.
+
+00:02:34.250 --> 00:02:39.158
+In the attributes byte, bit 7 must be 1. That bit is historical.
+
+00:02:39.418 --> 00:02:43.613
+Bit 6 means self-powered. Bit 5 means remote wake.
+
+00:02:43.873 --> 00:02:47.668
+The low five bits are reserved. Do not hide a private flag there.
+
+00:02:47.929 --> 00:02:51.465
+Max power is in units of 2 milliamps, not 1.
+
+00:02:51.725 --> 00:02:56.261
+500 milliamps is written as 250, which is hex FA.
+
+00:02:56.521 --> 00:03:01.772
+Interface numbers start at 0. Alternate settings prepare several endpoint sets.
+
+00:03:02.032 --> 00:03:06.977
+Video often uses alternate setting 0 with no bandwidth, and setting 1 to stream.
+
+00:03:07.237 --> 00:03:10.707
+The interface's endpoint count does not include endpoint zero.
+
+00:03:10.967 --> 00:03:18.506
+Three class codes are enough for now: hex 03 human interface, 08 mass storage, 01 audio.
+
+00:03:18.766 --> 00:03:24.476
+The full class table stays in the notes. This episode does not read from 01 to FF.
+
+00:03:25.326 --> 00:03:28.728
+In the endpoint address byte, bit 7 is direction.
+
+00:03:28.988 --> 00:03:32.685
+IN sets that bit, so the address often carries hex 80.
+
+00:03:32.945 --> 00:03:35.254
+The low four bits are the endpoint number.
+
+00:03:35.514 --> 00:03:38.949
+The low two bits of the attributes choose the transfer type.
+
+00:03:39.209 --> 00:03:44.901
+00 is control, 01 isochronous, 10 bulk, 11 interrupt.
+
+00:03:45.161 --> 00:03:47.832
+wMaxPacketSize is not a plain integer.
+
+00:03:48.092 --> 00:03:52.539
+The low 11 bits, bit 10 through bit 0, are the packet size.
+
+00:03:52.799 --> 00:03:57.229
+Bits 12 and 11 are for high-speed isochronous and high-speed interrupt.
+
+00:03:57.489 --> 00:04:01.917
+Those two bits are additional transactions: 0, 1, or 2.
+
+00:04:02.177 --> 00:04:06.972
+Together that is 1, 2, or 3 transactions per microframe.
+
+00:04:07.232 --> 00:04:14.333
+The field is section 9.6.6. The microframe relationship is section 5.7.4.
+
+00:04:14.593 --> 00:04:18.716
+It is not isochronous only. Interrupt uses the same bits.
+
+00:04:18.976 --> 00:04:23.143
+It does not turn 125 microseconds into 1 millisecond.
+
+00:04:23.403 --> 00:04:27.372
+A high-bandwidth endpoint must also set the polling interval to 1.
+
+00:04:27.632 --> 00:04:33.487
+The last byte is bInterval. Without speed and transfer type, it has no fixed unit.
+
+00:04:34.337 --> 00:04:40.568
+Strings are little-endian UTF-16. Index 0 is the language table, not a sentence.
+
+00:04:40.828 --> 00:04:44.436
+The interface association descriptor type is hex 0B.
+
+00:04:44.696 --> 00:04:46.355
+BOS type is hex 0F.
+
+00:04:46.615 --> 00:04:54.870
+The lesson says BOS is required when bcdUSB reaches 0201, or the device is USB 3.x.
+
+00:04:55.720 --> 00:05:00.620
+The first GET_DESCRIPTOR may ask for only 64 bytes, or even 8.
+
+00:05:00.880 --> 00:05:05.910
+The device must truncate. It must not insist on pushing all 18 bytes.
+
+00:05:06.760 --> 00:05:10.048
+The first byte is 18, the length of this descriptor.
+
+00:05:10.308 --> 00:05:15.546
+The next two bytes are little-endian 0200, meaning USB 2.0.
+
+00:05:15.806 --> 00:05:20.012
+Low byte first, so the stream shows 00 and then 02.
+
+00:05:20.272 --> 00:05:25.880
+Class, subclass, and protocol are zero. The class code is on the interface.
+
+00:05:26.140 --> 00:05:31.240
+The next byte is 64. Endpoint zero takes at most 64 bytes.
+
+00:05:31.500 --> 00:05:35.571
+The lesson's example vendor id is hex 2341.
+
+00:05:35.831 --> 00:05:41.914
+The example product id is 0001. That is this mouse, not every mouse.
+
+00:05:42.174 --> 00:05:44.821
+The example device release is 0100.
+
+00:05:45.081 --> 00:05:48.750
+The example serial index is 0, so there is no serial number.
+
+00:05:49.010 --> 00:05:52.210
+The last byte is 1. One configuration.
+
+00:05:52.470 --> 00:05:56.680
+Those 18 bytes do not yet tell you the interfaces and endpoints.
+
+00:05:56.940 --> 00:06:01.904
+If that 64 is wrong, and the endpoint sends another length, the next step fails.
+
+00:06:02.754 --> 00:06:11.109
+Device, configuration, interface, endpoint: types 01, 02, 04, and 05.
+
+00:06:11.369 --> 00:06:16.395
+The class code is usually on the interface. Device-level zero means that.
+
+00:06:16.655 --> 00:06:25.643
+USB 2.0 endpoint zero is 8, 16, 32, or 64 bytes. High speed must be 64.
+
+00:06:25.903 --> 00:06:32.286
+Exponent 09 means 512. That is SuperSpeed, not USB 2.0.
+
+00:06:32.546 --> 00:06:39.001
+Max power is in units of 2 milliamps. 500 milliamps is written 250.
+
+00:06:39.261 --> 00:06:44.016
+Bits 12 and 11 serve high-speed isochronous and high-speed interrupt.
+
+00:06:44.276 --> 00:06:51.035
+Additional 0, 1, or 2 means 1, 2, or 3 transactions per microframe.
+
+00:06:51.885 --> 00:06:54.933
+Next episode chooses among the four transfer types.
+

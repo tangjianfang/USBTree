@@ -1,0 +1,352 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 339.638,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 12.95,
+      "subtitle": "This album is USB Advanced. This is episode three.",
+      "spoken": "This album is USB Advanced. This is episode three."
+    },
+    {
+      "start": 13.21,
+      "end": 17.452,
+      "subtitle": "Intermediate episode four already set the bit times for transaction timeouts.",
+      "spoken": "Intermediate episode four already set the bit times for transaction timeouts."
+    },
+    {
+      "start": 17.712,
+      "end": 23.995,
+      "subtitle": "This one covers the gaps required between packets, and why connect debounce is 100 ms.",
+      "spoken": "This one covers the gaps required between packets, and why connect debounce is 100 milliseconds."
+    },
+    {
+      "start": 24.255,
+      "end": 28.254,
+      "subtitle": "Both kinds of timing get called \"timeouts\", but they measure different things.",
+      "spoken": "Both kinds of timing get called \"timeouts\", but they measure different things."
+    },
+    {
+      "start": 29.104,
+      "end": 35.606,
+      "subtitle": "High-speed packets in the same direction are 88 bit times apart or more. Opposite: at least 8.",
+      "spoken": "High-speed packets in the same direction are 88 bit times apart or more. Opposite: at least 8."
+    },
+    {
+      "start": 35.866,
+      "end": 40.414,
+      "subtitle": "The host's reply to a device comes at most 192 bit times later.",
+      "spoken": "The host's reply to a device comes at most 192 bit times later."
+    },
+    {
+      "start": 40.674,
+      "end": 46.977,
+      "subtitle": "That 192 only limits answers within one transaction, not two unrelated ones.",
+      "spoken": "That 192 only limits answers within one transaction, not two unrelated ones."
+    },
+    {
+      "start": 47.237,
+      "end": 52.926,
+      "subtitle": "Connect debounce is at least 100 ms, and restarts if the line drops midway.",
+      "spoken": "Connect debounce is at least 100 milliseconds, and restarts if the line drops midway."
+    },
+    {
+      "start": 53.186,
+      "end": 59.655,
+      "subtitle": "A hub sees a downstream connect within 2 ms when awake, and up to 12 ms when suspended.",
+      "spoken": "A hub sees a downstream connect within 2 milliseconds when awake, and up to 12 milliseconds when suspended."
+    },
+    {
+      "start": 60.505,
+      "end": 64.686,
+      "subtitle": "A transaction timeout answers: did the expected handshake arrive?",
+      "spoken": "A transaction timeout answers: did the expected handshake arrive?"
+    },
+    {
+      "start": 64.946,
+      "end": 72.402,
+      "subtitle": "Full- and low-speed use 16 to 18 bit times. High-speed uses 736 to 816.",
+      "spoken": "Full- and low-speed use 16 to 18 bit times. High-speed uses 736 to 816."
+    },
+    {
+      "start": 72.662,
+      "end": 78.508,
+      "subtitle": "The Intermediate course covered that from section 7.1.19. Here it is just the first clock.",
+      "spoken": "The Intermediate course covered that from section 7.1.19. Here it is just the first clock."
+    },
+    {
+      "start": 78.768,
+      "end": 84.533,
+      "subtitle": "The second clock is the inter-packet gap. The packet did arrive; how long between two packets?",
+      "spoken": "The second clock is the inter-packet gap. The packet did arrive; how long between two packets?"
+    },
+    {
+      "start": 84.793,
+      "end": 90.061,
+      "subtitle": "The third is connect debounce. No transactions yet, just plug contacts bouncing.",
+      "spoken": "The third is connect debounce. No transactions yet, just plug contacts bouncing."
+    },
+    {
+      "start": 90.321,
+      "end": 96.317,
+      "subtitle": "Wait 100 ms of debounce for one NAK, and the device would long since have timed out.",
+      "spoken": "Wait 100 milliseconds of debounce for one NAK, and the device would long since have timed out."
+    },
+    {
+      "start": 96.577,
+      "end": 101.771,
+      "subtitle": "Use 18 bit times to filter connect bounce, and a plug-in looks like a string of errors.",
+      "spoken": "Use 18 bit times to filter connect bounce, and a plug-in looks like a string of errors."
+    },
+    {
+      "start": 102.621,
+      "end": 107.599,
+      "subtitle": "Section 7.1.18.2, Table 7-13.",
+      "spoken": "Section 7.1.18.2, Table 7 dash 13."
+    },
+    {
+      "start": 107.859,
+      "end": 115.726,
+      "subtitle": "Two packets in the same direction are at least 88 high-speed bit times apart. That is THSIPDSD.",
+      "spoken": "Two packets in the same direction are at least 88 high-speed bit times apart. That is T H S I P D S D."
+    },
+    {
+      "start": 115.986,
+      "end": 122.373,
+      "subtitle": "Packets in opposite directions are at least 8 apart. That is THSIPDOD.",
+      "spoken": "Packets in opposite directions are at least 8 apart. That is T H S I P D O D."
+    },
+    {
+      "start": 122.633,
+      "end": 127.076,
+      "subtitle": "The opposite gap is shorter because the answer turns around right away on the same pair.",
+      "spoken": "The opposite gap is shorter because the answer turns around right away on the same pair."
+    },
+    {
+      "start": 127.336,
+      "end": 133.289,
+      "subtitle": "After the host sends a token, the device's response gap is at most 192 bit times.",
+      "spoken": "After the host sends a token, the device's response gap is at most 192 bit times."
+    },
+    {
+      "start": 133.549,
+      "end": 142.693,
+      "subtitle": "The host's own reply to a device data packet is also at most 192. That is THSRSPIPD1.",
+      "spoken": "The host's own reply to a device data packet is also at most 192. That is T H S R S P I P D 1."
+    },
+    {
+      "start": 142.953,
+      "end": 148.805,
+      "subtitle": "The spec says: between two transactions with no causal link, there is no such maximum.",
+      "spoken": "The spec says: between two transactions with no causal link, there is no such maximum."
+    },
+    {
+      "start": 149.065,
+      "end": 153.215,
+      "subtitle": "So 200 idle bit times on the bus is not necessarily a timeout.",
+      "spoken": "So 200 idle bit times on the bus is not necessarily a timeout."
+    },
+    {
+      "start": 153.475,
+      "end": 158.569,
+      "subtitle": "First check whether the two sides of the gap are the question and answer of one transaction.",
+      "spoken": "First check whether the two sides of the gap are the question and answer of one transaction."
+    },
+    {
+      "start": 158.829,
+      "end": 164.157,
+      "subtitle": "If a device fires its handshake back within 8 bit times, the opposite-direction gap fails.",
+      "spoken": "If a device fires its handshake back within 8 bit times, the opposite-direction gap fails."
+    },
+    {
+      "start": 164.417,
+      "end": 170.043,
+      "subtitle": "If the host leaves only a few dozen bit times between two OUTs, the 88 minimum fails too.",
+      "spoken": "If the host leaves only a few dozen bit times between two OUTs, the 88 minimum fails too."
+    },
+    {
+      "start": 170.893,
+      "end": 179.628,
+      "subtitle": "Section 7.1.7.3: connect debounce is at least 100 ms. That is TATTDB.",
+      "spoken": "Section 7.1.7.3: connect debounce is at least 100 milliseconds. That is T A T T D B."
+    },
+    {
+      "start": 179.888,
+      "end": 184.214,
+      "subtitle": "That time lets the contacts settle. It is not waiting for the device to answer.",
+      "spoken": "That time lets the contacts settle. It is not waiting for the device to answer."
+    },
+    {
+      "start": 184.474,
+      "end": 188.318,
+      "subtitle": "If the line disconnects during debounce, the interval starts over.",
+      "spoken": "If the line disconnects during debounce, the interval starts over."
+    },
+    {
+      "start": 188.578,
+      "end": 193.193,
+      "subtitle": "When debounce ends, the device should already have its upstream port idle.",
+      "spoken": "When debounce ends, the device should already have its upstream port idle."
+    },
+    {
+      "start": 193.453,
+      "end": 197.275,
+      "subtitle": "How fast a hub detects a downstream connect is a separate column.",
+      "spoken": "How fast a hub detects a downstream connect is a separate column."
+    },
+    {
+      "start": 197.535,
+      "end": 205.709,
+      "subtitle": "Table 7-13: for an awake hub, TDCNN is 2.5 µs to 2 ms.",
+      "spoken": "Table 7 dash 13: for an awake hub, T D C N N is 2.5 microseconds to 2 milliseconds."
+    },
+    {
+      "start": 205.969,
+      "end": 210.473,
+      "subtitle": "For a suspended hub, the same detection may take up to 12 ms.",
+      "spoken": "For a suspended hub, the same detection may take up to 12 milliseconds."
+    },
+    {
+      "start": 210.733,
+      "end": 219.027,
+      "subtitle": "Disconnect detection, TDDIS, is 2 to 2.5 µs. Disconnect is far faster than connect.",
+      "spoken": "Disconnect detection, T D D I S, is 2 to 2.5 microseconds. Disconnect is far faster than connect."
+    },
+    {
+      "start": 219.287,
+      "end": 225.347,
+      "subtitle": "So \"unplug is instant, plug-in takes a moment\" comes from two detectors, not software mood.",
+      "spoken": "So \"unplug is instant, plug-in takes a moment\" comes from two detectors, not software mood."
+    },
+    {
+      "start": 225.607,
+      "end": 230.662,
+      "subtitle": "The 100 ms is debounce that software waits after those detections finish.",
+      "spoken": "The 100 milliseconds is debounce that software waits after those detections finish."
+    },
+    {
+      "start": 230.922,
+      "end": 237.163,
+      "subtitle": "Do not add 12 and 100 to make 112 and call it a rule. The spec does no such sum.",
+      "spoken": "Do not add 12 and 100 to make 112 and call it a rule. The spec does no such sum."
+    },
+    {
+      "start": 238.013,
+      "end": 246.231,
+      "subtitle": "Section 7.1.19.1: the host waits 18 full- or low-speed bit times or more before the next one.",
+      "spoken": "Section 7.1.19.1: the host waits 18 full- or low-speed bit times or more before the next one."
+    },
+    {
+      "start": 246.491,
+      "end": 251.712,
+      "subtitle": "With no answer, that transaction is void. The data toggle does not advance.",
+      "spoken": "With no answer, that transaction is void. The data toggle does not advance."
+    },
+    {
+      "start": 251.972,
+      "end": 256.006,
+      "subtitle": "That is like a bad CRC: this transaction did not succeed.",
+      "spoken": "That is like a bad CRC: this transaction did not succeed."
+    },
+    {
+      "start": 256.266,
+      "end": 263.093,
+      "subtitle": "It differs from a halt under section 5.7.5. A halt means the endpoint clearly answered STALL.",
+      "spoken": "It differs from a halt under section 5.7.5. A halt means the endpoint clearly answered STALL."
+    },
+    {
+      "start": 263.353,
+      "end": 267.686,
+      "subtitle": "A timeout has no handshake. The port usually stays enabled.",
+      "spoken": "A timeout has no handshake. The port usually stays enabled."
+    },
+    {
+      "start": 267.946,
+      "end": 274.515,
+      "subtitle": "Only Babble makes the nearest hub turn the port off. That is section 8.7.4, not this timeout.",
+      "spoken": "Only Babble makes the nearest hub turn the port off. That is section 8.7.4, not this timeout."
+    },
+    {
+      "start": 274.775,
+      "end": 279.038,
+      "subtitle": "On an analyzer, a timeout is a question followed by a stretch of idle.",
+      "spoken": "On an analyzer, a timeout is a question followed by a stretch of idle."
+    },
+    {
+      "start": 279.298,
+      "end": 284.484,
+      "subtitle": "Babble is the line still moving after the frame has ended, then the port's enable bit dropping.",
+      "spoken": "Babble is the line still moving after the frame has ended, then the port's enable bit dropping."
+    },
+    {
+      "start": 284.744,
+      "end": 291.479,
+      "subtitle": "Debounce is the connect change bit, then 100 ms of software silence, no SOF to the new device.",
+      "spoken": "Debounce is the connect change bit, then 100 milliseconds of software silence, no SOF to the new device."
+    },
+    {
+      "start": 292.329,
+      "end": 297.565,
+      "subtitle": "Transaction timeout, inter-packet gap, and connect debounce are three clocks.",
+      "spoken": "Transaction timeout, inter-packet gap, and connect debounce are three clocks."
+    },
+    {
+      "start": 297.825,
+      "end": 306.04,
+      "subtitle": "High-speed: at least 88 bit times same direction, at least 8 opposite, at most 192 for a reply.",
+      "spoken": "High-speed: at least 88 bit times same direction, at least 8 opposite, at most 192 for a reply."
+    },
+    {
+      "start": 306.3,
+      "end": 310.69,
+      "subtitle": "192 does not limit two unrelated transactions.",
+      "spoken": "192 does not limit two unrelated transactions."
+    },
+    {
+      "start": 310.95,
+      "end": 316.499,
+      "subtitle": "Connect debounce is at least 100 ms, and restarts on a midway disconnect.",
+      "spoken": "Connect debounce is at least 100 milliseconds, and restarts on a midway disconnect."
+    },
+    {
+      "start": 316.759,
+      "end": 325.148,
+      "subtitle": "A suspended hub may take 12 ms to detect a connect. Disconnect detection is only 2 to 2.5 µs.",
+      "spoken": "A suspended hub may take 12 milliseconds to detect a connect. Disconnect detection is only 2 to 2.5 microseconds."
+    },
+    {
+      "start": 325.998,
+      "end": 327.843,
+      "subtitle": "Next episode is test mode.",
+      "spoken": "Next episode is test mode."
+    },
+    {
+      "start": 328.103,
+      "end": 333.17,
+      "subtitle": "A device must enter test mode within 3 ms after the status stage completes.",
+      "spoken": "A device must enter test mode within 3 milliseconds after the status stage completes."
+    },
+    {
+      "start": 333.43,
+      "end": 338.838,
+      "subtitle": "It may not switch early. Leaving test mode on an upstream port needs a power cycle.",
+      "spoken": "It may not switch early. Leaving test mode on an upstream port needs a power cycle."
+    }
+  ]
+}

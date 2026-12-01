@@ -1,0 +1,230 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.567
+Numbers follow the spec-check table in the show notes.
+
+00:00:08.827 --> 00:00:13.658
+This episode names packets, transactions, and the DATA toggle.
+
+00:00:14.508 --> 00:00:17.983
+A PID is four type bits plus four inverted bits.
+
+00:00:18.243 --> 00:00:22.515
+DATA0 and DATA1 stop a payload from being delivered twice.
+
+00:00:22.775 --> 00:00:27.047
+A PING is answered with ACK or NAK, not NYET.
+
+00:00:27.896 --> 00:00:30.224
+A packet is one frame on the wire.
+
+00:00:30.484 --> 00:00:34.140
+A transaction is token, then data, then handshake.
+
+00:00:34.400 --> 00:00:40.310
+A transfer is the whole job: control, bulk, interrupt, or isochronous.
+
+00:00:41.160 --> 00:00:44.241
+After sync, every packet has an 8-bit PID.
+
+00:00:44.501 --> 00:00:48.699
+The low four bits are the type. The high four bits are their inverse.
+
+00:00:48.959 --> 00:00:51.568
+If they do not match, the packet is dropped.
+
+00:00:51.828 --> 00:00:56.178
+A handshake can omit CRC. The eight PID bits are its check.
+
+00:00:56.438 --> 00:01:06.175
+OUT is 0001. IN is 1001. SOF is 0101. SETUP is 1101.
+
+00:01:06.435 --> 00:01:11.714
+DATA0 is 0011. DATA1 is 1011.
+
+00:01:11.974 --> 00:01:16.621
+High speed also has DATA2 and MDATA, for high-bandwidth isochronous.
+
+00:01:16.881 --> 00:01:24.395
+ACK is 0010. NAK is 1010. STALL is 1110.
+
+00:01:24.655 --> 00:01:30.123
+High speed also has NYET. Its low four bits are 0110.
+
+00:01:30.383 --> 00:01:35.006
+PING is in the special group. Its low four bits are 0100.
+
+00:01:35.266 --> 00:01:38.654
+This episode does not invent a whole-byte hex PID.
+
+00:01:38.914 --> 00:01:41.776
+That number is easy to mix up with the low four bits.
+
+00:01:42.626 --> 00:01:49.171
+A token is PID, a 7-bit address, a 4-bit endpoint, and a 5-bit CRC.
+
+00:01:49.431 --> 00:01:52.874
+Address 0 is still the default address during enumeration.
+
+00:01:53.134 --> 00:01:57.431
+CRC5 covers the address and endpoint, not the PID.
+
+00:01:57.691 --> 00:02:02.110
+The polynomial is x to the fifth, plus x squared, plus 1.
+
+00:02:02.370 --> 00:02:07.356
+SETUP goes only to endpoint zero. It is the first beat of a control transfer.
+
+00:02:07.616 --> 00:02:13.224
+SOF replaces the address with an 11-bit frame number. It does not carry application data.
+
+00:02:13.484 --> 00:02:18.921
+A data packet is PID, payload, 16-bit CRC, then end of packet.
+
+00:02:19.181 --> 00:02:24.876
+A payload may be zero bytes. An empty packet is legal. The status stage uses it.
+
+00:02:25.136 --> 00:02:29.766
+Maximum payload depends on speed. The section is 8.4.4.
+
+00:02:30.026 --> 00:02:37.850
+Low speed is at most 8 bytes. Full speed is at most 1023. High speed is at most 1024.
+
+00:02:38.110 --> 00:02:43.874
+Do not remember 1024 for every speed. Low speed is not 1023.
+
+00:02:44.134 --> 00:02:46.743
+CRC16 covers the whole payload.
+
+00:02:47.003 --> 00:02:53.603
+Its polynomial is x to the 16th, plus x to the 15th, plus x squared, plus 1.
+
+00:02:53.863 --> 00:02:58.736
+DATA0 and DATA1 are for duplicates, not two grades of reliability.
+
+00:02:58.996 --> 00:03:03.720
+DATA2 and MDATA are only for high-speed, high-bandwidth isochronous.
+
+00:03:03.980 --> 00:03:07.133
+They mark several packets inside one microframe.
+
+00:03:07.983 --> 00:03:10.026
+ACK means accepted.
+
+00:03:10.286 --> 00:03:14.565
+NAK means busy. Try again. It is not a fatal error.
+
+00:03:14.825 --> 00:03:18.593
+STALL means the request is refused, or the endpoint is halted.
+
+00:03:18.853 --> 00:03:24.039
+NYET is not the answer to PING. It tells an OUT that next time the host should ask first.
+
+00:03:24.889 --> 00:03:29.514
+An IN transaction: the host sends IN with address and endpoint.
+
+00:03:29.774 --> 00:03:35.062
+If the device has data, it returns a data packet, and the host answers ACK.
+
+00:03:35.322 --> 00:03:42.527
+If the device has nothing yet, it returns NAK. The host retries. That is not an error count.
+
+00:03:42.787 --> 00:03:47.000
+An OUT transaction is the other way. The host sends OUT, then data.
+
+00:03:47.260 --> 00:03:53.438
+The device ACKs if it keeps the data. If it is busy, it NAKs and discards the packet.
+
+00:03:53.698 --> 00:03:56.117
+The host sends the same packet again later.
+
+00:03:56.377 --> 00:03:59.843
+A SETUP transaction is SETUP plus one DATA0.
+
+00:04:00.103 --> 00:04:04.084
+That payload is fixed at 8 bytes, and the device ACKs.
+
+00:04:04.344 --> 00:04:07.907
+Those 8 bytes are the Setup packet in the enumeration episode.
+
+00:04:08.167 --> 00:04:11.364
+Today, remember that packet must be DATA0.
+
+00:04:11.624 --> 00:04:16.951
+The device must accept SETUP. It cannot NAK it, and it cannot STALL it.
+
+00:04:17.211 --> 00:04:25.215
+USB 2.0 section 8.4.6.4 says the function shall not STALL or NAK a SETUP token.
+
+00:04:25.475 --> 00:04:29.734
+A later data stage or status stage may STALL an unknown request.
+
+00:04:29.994 --> 00:04:34.086
+Do not collapse that into: a control transfer can never STALL.
+
+00:04:34.936 --> 00:04:38.032
+High-speed bulk OUT can ask before it sends a large packet.
+
+00:04:38.292 --> 00:04:41.324
+The host sends PING to ask whether the endpoint has room.
+
+00:04:41.584 --> 00:04:45.877
+Room means ACK. Then the host sends the real OUT and data.
+
+00:04:46.137 --> 00:04:51.539
+Still busy means NAK. The host keeps asking, and holds the large packet.
+
+00:04:51.799 --> 00:04:57.071
+The answers are those two: ACK or NAK. Not NYET.
+
+00:04:57.331 --> 00:05:01.283
+The section is USB 2.0 8.5.1.
+
+00:05:01.543 --> 00:05:05.274
+The packet lesson and the transfer lesson say the same sentence.
+
+00:05:06.124 --> 00:05:10.950
+A full-speed or low-speed frame is 1 millisecond, opened by SOF.
+
+00:05:11.210 --> 00:05:18.183
+High speed splits that millisecond into 8 microframes of 125 microseconds, each with SOF.
+
+00:05:18.443 --> 00:05:23.337
+After a successful transfer, the toggle moves between DATA0 and DATA1.
+
+00:05:23.597 --> 00:05:27.773
+A control transfer does not start its data stage on DATA0.
+
+00:05:28.033 --> 00:05:32.370
+The data stage starts on DATA1. The status stage is DATA1.
+
+00:05:32.630 --> 00:05:36.889
+When the endpoint halt is cleared, the toggle returns to DATA0.
+
+00:05:37.739 --> 00:05:42.510
+After a token, expect a data packet, DATA0 or DATA1.
+
+00:05:42.770 --> 00:05:48.359
+On address 0, SETUP carries 8 bytes, and the PID must be DATA0.
+
+00:05:48.619 --> 00:05:52.901
+An unknown PID: match the low four bits against the four groups.
+
+00:05:53.751 --> 00:05:58.468
+PID low four bits are the type. High four bits are the inverse.
+
+00:05:58.728 --> 00:06:05.247
+Payload caps: 8 bytes low speed, 1023 full speed, 1024 high speed.
+
+00:06:05.507 --> 00:06:12.330
+A frame is 1 millisecond. High speed also has a 125 microsecond microframe.
+
+00:06:12.590 --> 00:06:17.535
+PING answers ACK or NAK. NYET is a different handshake.
+
+00:06:18.385 --> 00:06:25.611
+Next episode: in the device descriptor, endpoint zero's max packet is a byte count in USB 2.0.
+

@@ -95,13 +95,81 @@ def spoken(text: str) -> str:
     return s
 
 
+EN_RULES: list[tuple[str, object]] = [
+    (r"https?://[\w./%#?=&:~+-]+", "(link)"),
+    (r"§\s*([\d.]+)", r"section \1"),
+    (r"§", "section "),
+    (r"\b0x([0-9A-Fa-f]+)\b", lambda m: "hex " + " ".join(m.group(1).upper())),
+    (r"\bV(DP|DM)_SRC\b", lambda m: "V " + " ".join(m.group(1)) + " source"),
+    (r"\bI(DP|DM)_(SRC|SINK)\b", lambda m: "I " + " ".join(m.group(1)) + (" source" if m.group(2) == "SRC" else " sink")),
+    (r"\bVDAT_REF\b", "V dat ref"),
+    (r"\bVLGC(_LOW)?\b", lambda m: "V L G C" + (" low" if m.group(1) else "")),
+    (r"\bRDCP_DAT\b", "R D C P dat"),
+    (r"\bIDEV_CHG\b", "I dev charge"),
+    (r"\bICFG_MAX\b", "I config max"),
+    (r"\bR(DP|DM)_DWN\b", lambda m: "R " + " ".join(m.group(1)) + " down"),
+    (r"(?<=[A-Za-z0-9])_(?=[A-Za-z0-9])", " "),
+    (r"bit\s*(\d+)\s*[:–-]\s*(\d+)", r"bits \1 to \2"),
+    (r"\bD\+", "D plus"),
+    (r"\bD[−-](?![\w])", "D minus"),
+    (r"\bVBUS\b", "V bus"),
+    (r"\bVCONN\b", "V conn"),
+    (r"\bSE0\b", "S E zero"),
+    (r"\bSE1\b", "S E one"),
+    (r"\bEP0\b", "endpoint zero"),
+    (r"(?<![\d.])(\d+(?:\.\d+)?)\s*[–~]\s*(\d+(?:\.\d+)?)", r"\1 to \2"),
+    (r"(\d+(?:\.\d+)?)\s*kΩ", r"\1 kilohms"),
+    (r"(\d+(?:\.\d+)?)\s*Ω", r"\1 ohms"),
+    (r"(\d+(?:\.\d+)?)\s*[µμ]s\b", r"\1 microseconds"),
+    (r"(\d+(?:\.\d+)?)\s*ms\b", r"\1 milliseconds"),
+    (r"(\d+(?:\.\d+)?)\s*ns\b", r"\1 nanoseconds"),
+    (r"(\d+(?:\.\d+)?)\s*mA\b", r"\1 milliamps"),
+    (r"(\d+(?:\.\d+)?)\s*mV\b", r"\1 millivolts"),
+    (r"(\d+(?:\.\d+)?)\s*V\b", r"\1 volts"),
+    (r"(\d+(?:\.\d+)?)\s*A\b", r"\1 amps"),
+    (r"(\d+(?:\.\d+)?)\s*W\b", r"\1 watts"),
+    (r"(\d+(?:\.\d+)?)\s*Gbit/s\b", r"\1 gigabits per second"),
+    (r"(\d+(?:\.\d+)?)\s*Gbps\b", r"\1 gigabits per second"),
+    (r"(\d+(?:\.\d+)?)\s*Mbps\b", r"\1 megabits per second"),
+    (r"(\d+(?:\.\d+)?)\s*GB/s\b", r"\1 gigabytes per second"),
+    (r"(\d+(?:\.\d+)?)\s*MB/s\b", r"\1 megabytes per second"),
+    (r"\b(\d+)b/(\d+)b\b", r"\1 b \2 b"),
+    (r"\bGen\s*(\d)x(\d)\b", r"Gen \1 by \2"),
+    (r"\bT(?!EST\b|YPE\b|OKEN\b)[A-Z]{3,}[0-9]*\b", lambda m: " ".join(m.group(0))),
+    (r"(\d+(?:\.\d+)?)\s*kbps\b", r"\1 kilobits per second"),
+    (r"\b4b5b\b", "4 b 5 b"),
+    (r"\b(Table|Figure|table|figure)\s+(\d+)-(\d+)\b", r"\1 \2 dash \3"),
+    (r"\bx([12])\b", r"by \1"),
+    (r"(\d+(?:\.\d+)?)\s*Mbit/s\b", r"\1 megabits per second"),
+    (r"(\d+(?:\.\d+)?)\s*kbit/s\b", r"\1 kilobits per second"),
+    (r"(\d+(?:\.\d+)?)\s*MHz\b", r"\1 megahertz"),
+    (r"(\d+(?:\.\d+)?)\s*GHz\b", r"\1 gigahertz"),
+    (r"(\d+(?:\.\d+)?)\s*kHz\b", r"\1 kilohertz"),
+    (r"\s*≥\s*", " at least "),
+    (r"\s*≤\s*", " at most "),
+    (r"\s*≈\s*", " about "),
+    (r"\s*±\s*", " plus or minus "),
+    (r"\s*[→⇒]\s*", ", then "),
+    (r"–", " to "),
+    (r"—", ", "),
+    (r"[`*#>]", ""),
+]
+
+
 def spoken_en(text: str) -> str:
-    """英文口播的读法。不要套中文规则，否则 § 会被念成「第」。"""
+    """英文口播的读法。不要套中文规则，否则 § 会被念成「第」。只改读法，不改字幕。"""
     s = text.strip()
-    s = s.replace("§", "section ")
-    s = re.sub(r"\b0x([0-9A-Fa-f]+)\b", lambda m: "hex " + " ".join(m.group(1).upper()), s)
-    s = s.replace("≥", " at least ").replace("≤", " at most ")
-    s = s.replace("–", " to ").replace("—", ", ")
+    for pat, rep in EN_RULES:
+        s = re.sub(pat, rep, s)
+
+    def _split(m: re.Match) -> str:
+        w = m.group(0)
+        for pat, rep in CAMEL:
+            w = re.sub(pat, rep, w)
+        return w
+
+    s = re.sub(r"\b[bwi][A-Z][A-Za-z0-9]*|\bbm[A-Z][A-Za-z0-9]*|\b[A-Z]?[a-z]+[A-Z][A-Za-z0-9]*", _split, s)
+    s = re.sub(r"\bbm(?= ?[A-Z])", "b m", s)
     s = re.sub(r"\s{2,}", " ", s).strip()
     return s
 
@@ -125,6 +193,24 @@ def self_test() -> list[str]:
         "125 µs": "125 微秒",
     }
     bad = []
+    en_cases = {
+        "§9.4.6": "section 9.4.6",
+        "0x22": "hex 2 2",
+        "SET_PROTOCOL": "SET PROTOCOL",
+        "2.5 mA": "2.5 milliamps",
+        "bInterval": "b Interval",
+        "bmRequestType": "b m Request Type",
+        "4.75–5.25 V": "4.75 to 5.25 volts",
+        "Gen 2x2 at 10 Gbps": "Gen 2 by 2 at 10 gigabits per second",
+        "128b/132b": "128 b 132 b",
+        "VDP_SRC and VDAT_REF": "V D P source and V dat ref",
+        "tTypeCSendSourceCap": "t Type C Send Source Cap",
+        "TDCHSE0 and TT": "T D C H S E 0 and TT",
+    }
+    for src, expect in en_cases.items():
+        got = spoken_en(src)
+        if got != expect:
+            bad.append(f"spoken_en({src!r}) = {got!r}，期望 {expect!r}")
     for src, expect in cases.items():
         got = spoken(src)
         if got != expect:

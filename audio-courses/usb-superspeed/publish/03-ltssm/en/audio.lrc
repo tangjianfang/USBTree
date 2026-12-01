@@ -1,0 +1,79 @@
+[00:00.40]This voice is Azure Ava, a synthesized voice, not a human host.
+[00:05.79]Every number follows the spec-check table in the show notes.
+[00:09.03]This album is USB 3.x and the LTSSM. This is episode three, the last one.
+[00:15.54]The LGOOD and credits from last time only run in U0.
+[00:19.59]This time: how the link gets into U0, and where it lands when it cannot.
+[00:24.85]Twelve link states fall into four groups: operational, training, test, and error or disabled.
+[00:31.53]Only U0 can carry packets. U1, U2, and U3 are deeper and deeper power saving.
+[00:38.20]The Polling.LFPS timeout is 360 milliseconds.
+[00:42.54]The Polling.Idle timeout is 2 milliseconds.
+[00:45.71]These timers may run up to 50 percent longer than the table, never shorter.
+[00:50.24]eSS.Inactive needs software to step in. eSS.Disabled can turn SuperSpeed off,
+[00:57.16]leaving only USB 2.0.
+[01:00.33]Section 7.5: the link training and status state machine has twelve link states.
+[01:06.39]The four operational ones are U0, U1, U2, and U3.
+[01:11.13]In U0 the link is enabled. It may be moving packets, or it may be idle.
+[01:17.13]U1 moves no packets, and the link connection can be shut off to save power.
+[01:21.83]U2 saves more than U1, and takes longer to exit.
+[01:25.91]U3 is link suspend, the deepest power saving.
+[01:29.64]The four training states are Rx.Detect, Polling, Recovery,
+[01:34.14]and Hot Reset.
+[01:35.61]The two test states are Loopback and Compliance.
+[01:38.65]That leaves two. eSS.Inactive is an error state that needs software.
+[01:43.87]eSS.Disabled shuts off the SuperSpeed connection, and the link can work on USB 2.0 instead.
+[01:51.00]Version 3.0 called it SS.Inactive. Version 3.2 renamed it eSS.Inactive.
+[01:58.51]Both names mean the same error state.
+[02:02.04]After power-up, the starting point is Rx.Detect. Here the port checks for a SuperSpeed partner.
+[02:08.63]Table 7-12: a downstream port's quiet timeout is 12 to 120 milliseconds, then it detects again.
+[02:16.84]For an upstream port, that quiet timeout is just 12 milliseconds.
+[02:21.59]Once a partner is found, the link enters Polling. Both sides train, align, and get ready.
+[02:27.94]The Polling.LFPS timeout is 360 milliseconds.
+[02:32.28]On timeout the link can go to Compliance, back to Rx.Detect,
+[02:36.52]into eSS.Disabled, or into eSS.Inactive.
+[02:41.50]SuperSpeedPlus also has a shorter step:
+[02:44.62]the timeout from Polling.LFPS to Polling.RxEQ is 60 microseconds.
+[02:50.63]Polling.Active and Polling.Configuration take
+[02:54.41]12 milliseconds on a single lane, and 24 on dual lanes.
+[02:58.90]Polling.Idle is 2 milliseconds.
+[03:01.66]Only a trained link reaches U0. Failure never parks "half trained"; it goes to those states.
+[03:08.25]If an analyzer shows LFPS for over 300 milliseconds with no training, that is this 360,
+[03:15.06]not a USB 2.0 reset.
+[03:18.55]Once in U0, link commands and header packets follow last episode's rules.
+[03:23.79]Table 7-12: tU0LTimeout is 10 microseconds, and on timeout the link stays in U0.
+[03:31.58]It is 10 microseconds, like last episode's PENDING_HP_TIMER,
+[03:37.19]but it is a different entry in this link-layer table.
+[03:40.40]tU0RecoveryTimeout is 1 millisecond. If something goes wrong in U0,
+[03:46.29]the link goes to Recovery and retrains.
+[03:48.89]Recovery is also used on exit from U1 or U2, or when the partner changes its operating mode.
+[03:55.58]Recovery.Active times out after 12 milliseconds,
+[03:59.12]Recovery.Configuration after 6.
+[04:01.68]Recovery.Idle after 2.
+[04:03.83]From there the link goes to eSS.Inactive or Rx.Detect.
+[04:08.75]Hot Reset lets a downstream port reset its upstream port. Its active timeout is 12 milliseconds,
+[04:15.64]and its exit timeout is 2 milliseconds.
+[04:18.81]All of those milliseconds are in Table 7-12. The script adds none from outside it.
+[04:25.37]Section 7.5: except the U2 inactivity timer, link timer tolerance is 0 to plus 50 percent.
+[04:33.52]A timer may run longer than the table, by up to half. It may not run shorter.
+[04:38.88]So a 360 millisecond timer may reach 540. Seeing 370 is not a device violation.
+[04:46.45]The U2 inactivity timer has its own tolerance, in section 10.4.1. The 50 percent rule skips it.
+[04:53.89]If waking from U1 gets no LFPS response, the link enters eSS.Inactive after 2 milliseconds.
+[05:01.44]U2 is also 2 milliseconds.
+[05:04.44]The ping timeout in U1 is 300 milliseconds, and it leads to Rx.Detect.
+[05:09.93]In U3, the timeout waiting for an LFPS response is 10 milliseconds, and the link stays in U3.
+[05:16.71]The wake retry delay, and the receiver detect delay in U2 and U3, are 100 milliseconds.
+[05:23.40]From eSS.Inactive.Quiet to disconnect detect is 12 milliseconds.
+[05:29.00]Software must step in. The device cannot just chirp again to leave this state.
+[05:34.02]A downstream port can be directed into eSS.Disabled from any state by the layer above.
+[05:40.03]A self-powered upstream port also enters it when VBUS is not valid.
+[05:44.81]Then USB 2.0 on D+ and D− can still work on its own. The parallel buses from episode one
+[05:53.30]show their result right here.
+[05:55.75]U0 moves packets. U1, U2, and U3 save power step by step. Training is detect, Polling,
+[06:03.90]Recovery, and Hot Reset.
+[06:05.87]Polling.LFPS is 360 milliseconds. Polling.Idle is 2 milliseconds.
+[06:12.62]Training takes 12 milliseconds on one lane, 24 on two.
+[06:16.94]The U0 to Recovery timeout is 1 millisecond. The link command timer is 10 microseconds.
+[06:23.81]Timers may run 50 percent longer, never shorter. The U2 inactivity timer is the exception.
+[06:30.50]The error state waits for software. The disabled state can leave only USB 2.0 running.
+[06:37.32]These three SuperSpeed episodes end here.
+[06:40.24]The next album is Type-C and power. Rp and Rd on the CC pin decide who is source and sink.
+[06:47.26]Before SuperSpeed trains, the connector first settles orientation and current level.

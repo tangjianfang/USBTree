@@ -1,0 +1,320 @@
+1
+00:00:00,400 --> 00:00:05,529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+2
+00:00:05,789 --> 00:00:08,771
+Every number follows the spec-check table in the show notes.
+
+3
+00:00:09,031 --> 00:00:12,325
+This is the Human Interface Device album, episode four.
+
+4
+00:00:12,585 --> 00:00:15,141
+Last time we learned to split short items.
+
+5
+00:00:15,401 --> 00:00:18,928
+This time: which control each of those numbers stands for.
+
+6
+00:00:19,188 --> 00:00:24,007
+Usage page numbers follow HID Usage Tables version 1.3.
+
+7
+00:00:24,857 --> 00:00:31,697
+A usage is 32 bits: the high 16 bits are the page, the low 16 bits are the ID.
+
+8
+00:00:31,957 --> 00:00:37,417
+The keyboard application is on the desktop page. Key codes are on the keyboard page.
+
+9
+00:00:37,677 --> 00:00:43,051
+Collection types 0, 1, and 2 are physical, application, and logical.
+
+10
+00:00:43,311 --> 00:00:46,647
+The top-level collection must be an application collection.
+
+11
+00:00:46,907 --> 00:00:52,228
+Nested collections are allowed. The spec does not forbid an application inside an application.
+
+12
+00:00:53,078 --> 00:00:58,682
+"Usage 06" on its own, with no page, tells you almost nothing.
+
+13
+00:00:58,942 --> 00:01:05,913
+HID 1.11, section 5.5, defines a usage as a 32-bit unsigned number.
+
+14
+00:01:06,173 --> 00:01:12,648
+The high 16 bits are the usage page. The low 16 bits are the usage ID within that page.
+
+15
+00:01:12,908 --> 00:01:18,662
+A descriptor usually writes them in two steps: a global usage page, then a local usage.
+
+16
+00:01:18,922 --> 00:01:24,119
+In Usage Tables 1.3, page 0x01 is Generic Desktop.
+
+17
+00:01:24,379 --> 00:01:32,733
+Page 0x07 is Keyboard and Keypad. Page 0x08 is LEDs. Page 0x09 is Button.
+
+18
+00:01:32,993 --> 00:01:36,815
+Page 0x0C is Consumer, where the media keys live.
+
+19
+00:01:37,075 --> 00:01:42,636
+Vendor-defined pages run from 0xFF00 to 0xFFFF.
+
+20
+00:01:42,896 --> 00:01:48,189
+Those page numbers are not repeated in every section of HID 1.11.
+
+21
+00:01:48,449 --> 00:01:53,659
+They live in the index of the usage tables. This script follows version 1.3.
+
+22
+00:01:54,509 --> 00:01:59,306
+On the Generic Desktop page, usage 0x06 is named Keyboard.
+
+23
+00:01:59,566 --> 00:02:03,279
+It goes on the application collection and says: this is a keyboard.
+
+24
+00:02:03,539 --> 00:02:06,720
+The key codes themselves are usages on the Keyboard page.
+
+25
+00:02:06,980 --> 00:02:12,434
+Left Control is 0xE0 on the Keyboard page. Left Shift is 0xE1.
+
+26
+00:02:12,694 --> 00:02:17,012
+Left Alt is 0xE2. Left GUI is 0xE3.
+
+27
+00:02:17,272 --> 00:02:24,368
+The right-hand four are 0xE4 to 0xE7, in the same order: Control, Shift, Alt, GUI.
+
+28
+00:02:24,628 --> 00:02:26,954
+Do not put these codes into the key-code array.
+
+29
+00:02:27,214 --> 00:02:32,307
+HID 1.11, section 8.3, requires them to be a bitmap.
+
+30
+00:02:32,567 --> 00:02:37,937
+One array entry can report only one key, and modifiers must work at the same time.
+
+31
+00:02:38,197 --> 00:02:42,999
+Desktop usage 0x02 is Mouse, another application-collection usage.
+
+32
+00:02:43,259 --> 00:02:47,112
+0x01 is Pointer, usually on the physical collection inside it.
+
+33
+00:02:47,372 --> 00:02:55,841
+On the desktop page, 0x30 is X, 0x31 is Y, 0x32 is Z, and 0x38 is Wheel.
+
+34
+00:02:56,101 --> 00:03:02,732
+Do not use 0x08 as X. On this page, 0x08 is a multi-axis controller.
+
+35
+00:03:02,992 --> 00:03:08,196
+The wheel is 0x38. It is not a convention added to the three boot-mouse bytes.
+
+36
+00:03:09,046 --> 00:03:13,530
+A collection is a main item. Its type code follows 0xA1.
+
+37
+00:03:13,790 --> 00:03:20,995
+0 is a physical collection: data from one geometric point, like a pointer's X, Y, and buttons.
+
+38
+00:03:21,255 --> 00:03:25,896
+1 is an application collection: the one function that software opens.
+
+39
+00:03:26,156 --> 00:03:31,886
+2 is a logical collection: it binds related usages, but is not a new application.
+
+40
+00:03:32,146 --> 00:03:38,191
+03 through 06 are report, named array, usage switch, and usage modifier.
+
+41
+00:03:38,451 --> 00:03:40,820
+This episode does not cover those last four.
+
+42
+00:03:41,080 --> 00:03:46,351
+A collection produces no report bits. But every collection needs a usage first.
+
+43
+00:03:46,611 --> 00:03:53,146
+HID 1.11, section 6.2.2.6: collections may be nested.
+
+44
+00:03:53,406 --> 00:03:55,412
+Nested collections are optional.
+
+45
+00:03:55,672 --> 00:03:59,435
+The only thing you cannot leave out is the top-level application collection.
+
+46
+00:03:59,695 --> 00:04:05,731
+Section 8.4 says it again: every top-level collection must be an application collection.
+
+47
+00:04:05,991 --> 00:04:09,529
+A single report cannot span two top-level collections.
+
+48
+00:04:09,789 --> 00:04:16,422
+An application collection inside another application is not forbidden by section 6.2.2.6.
+
+49
+00:04:17,272 --> 00:04:22,361
+A top-level application collection is the boundary the class driver uses to route reports.
+
+50
+00:04:22,621 --> 00:04:27,558
+The keyboard is one top-level collection, the mouse another, and media keys a third.
+
+51
+00:04:27,818 --> 00:04:31,555
+They can share one interface, separated by report IDs.
+
+52
+00:04:31,815 --> 00:04:34,669
+Or they can be split across several interfaces.
+
+53
+00:04:34,929 --> 00:04:39,530
+Windows creates one HID device for each top-level application collection.
+
+54
+00:04:39,790 --> 00:04:45,552
+That is operating-system behavior. Neither HID 1.11 nor the usage tables say it.
+
+55
+00:04:45,812 --> 00:04:49,703
+If media keys are placed inside the keyboard's top-level collection,
+
+56
+00:04:49,963 --> 00:04:53,074
+some systems will not treat them as consumer controls.
+
+57
+00:04:53,334 --> 00:04:56,668
+The system volume bar or media-key overlay will not appear.
+
+58
+00:04:56,928 --> 00:05:01,687
+The fix is a separate application collection, with usage page 0x0C.
+
+59
+00:05:01,947 --> 00:05:07,407
+The Consumer Control application usage is usage 0x01 on page 0x0C.
+
+60
+00:05:07,667 --> 00:05:11,380
+The exact play and volume codes are matched up in episode six.
+
+61
+00:05:12,230 --> 00:05:15,873
+An array item reports an index into a range of usages.
+
+62
+00:05:16,133 --> 00:05:20,448
+Its logical value must fall between usage minimum and usage maximum.
+
+63
+00:05:20,708 --> 00:05:25,282
+If the range does not cover it, the host cannot map the index back to a key name.
+
+64
+00:05:25,542 --> 00:05:29,781
+Keys that are not mutually exclusive cannot share one array field.
+
+65
+00:05:30,041 --> 00:05:34,363
+Section 8.3's example is a function key used like a modifier.
+
+66
+00:05:34,623 --> 00:05:38,656
+Then you need at least two array fields, with report count set to 2.
+
+67
+00:05:38,916 --> 00:05:41,722
+Or switch to a bitmap, one bit per usage.
+
+68
+00:05:41,982 --> 00:05:47,662
+A bitmap uses logical minimum 0, logical maximum 1, and report size 1.
+
+69
+00:05:47,922 --> 00:05:50,211
+Report count equals the number of keys.
+
+70
+00:05:50,471 --> 00:05:53,644
+The eight modifier bits are exactly that kind of bitmap.
+
+71
+00:05:53,904 --> 00:05:57,597
+The six slots for ordinary keys are an array, not a bitmap.
+
+72
+00:05:57,857 --> 00:06:01,732
+Next episode puts both parts side by side inside the eight bytes.
+
+73
+00:06:02,582 --> 00:06:09,135
+A usage is page plus ID. Desktop 0x06 is the keyboard application, not a key code.
+
+74
+00:06:09,395 --> 00:06:18,303
+Key codes are on page 0x07. X, Y, and Wheel are desktop 0x30, 0x31, and 0x38.
+
+75
+00:06:18,562 --> 00:06:22,902
+The top level must be an application collection. Collections may nest.
+
+76
+00:06:23,162 --> 00:06:26,337
+One report never spans two top-level collections.
+
+77
+00:06:26,597 --> 00:06:32,340
+An application inside an application is not forbidden. Do not memorize that as a rule.
+
+78
+00:06:33,190 --> 00:06:37,908
+Next episode walks the eight bytes of a boot keyboard, following Appendix B.
+
+79
+00:06:38,168 --> 00:06:44,009
+That covers modifiers, the reserved byte, the six key slots, and the LED output byte.
+
+80
+00:06:44,269 --> 00:06:49,754
+When more than six non-modifier keys are down, the array is filled with ErrorRollOver.
+

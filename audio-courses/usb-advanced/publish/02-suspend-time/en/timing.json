@@ -1,220 +1,376 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "en-US-AvaMultilingualNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 360.357,
   "cues": [
     {
+      "start": 0.4,
+      "end": 5.529,
       "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "start": null,
-      "end": null
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
     },
     {
-      "subtitle": "Numbers follow the spec-check table in the show notes.",
-      "spoken": "Numbers follow the spec-check table in the show notes.",
-      "start": null,
-      "end": null
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
     },
     {
-      "subtitle": "Suspend was named in the last album.",
-      "spoken": "Suspend was named in the last album.",
-      "start": null,
-      "end": null
+      "start": 9.031,
+      "end": 12.911,
+      "subtitle": "This album is USB Advanced. This is episode two.",
+      "spoken": "This album is USB Advanced. This is episode two."
     },
     {
-      "subtitle": "This episode puts the milliseconds back on the table.",
-      "spoken": "This episode puts the milliseconds back on the table.",
-      "start": null,
-      "end": null
+      "start": 13.171,
+      "end": 17.891,
+      "subtitle": "The Intermediate course already separated suspend current from the remote-wake conditions.",
+      "spoken": "The Intermediate course already separated suspend current from the remote-wake conditions."
     },
     {
-      "subtitle": "A frame and a microframe have a tolerance, not only a typical value.",
-      "spoken": "A frame and a microframe have a tolerance, not only a typical value.",
-      "start": null,
-      "end": null
+      "start": 18.151,
+      "end": 23.341,
+      "subtitle": "This one adds how a high-speed device tells suspend from reset, and how resume ends.",
+      "spoken": "This one adds how a high-speed device tells suspend from reset, and how resume ends."
     },
     {
-      "subtitle": "Three different 10 millisecond limits are not one number.",
-      "spoken": "Three different 10 millisecond limits are not one number.",
-      "start": null,
-      "end": null
+      "start": 24.191,
+      "end": 33.101,
+      "subtitle": "After 3.0 ms of high-speed idle, a device reverts to full-speed termination by 3.125 ms.",
+      "spoken": "After 3.0 milliseconds of high-speed idle, a device reverts to full-speed termination by 3.125 milliseconds."
     },
     {
-      "subtitle": "Resume K, the first frame, and remote wake each have a bound.",
-      "spoken": "Resume K, the first frame, and remote wake each have a bound.",
-      "start": null,
-      "end": null
+      "start": 33.361,
+      "end": 38.515,
+      "subtitle": "Then it samples: J means suspend, SE0 means reset.",
+      "spoken": "Then it samples: J means suspend, S E zero means reset."
     },
     {
-      "subtitle": "A full-speed frame is typically 1.000 milliseconds.",
-      "spoken": "A full-speed frame is typically 1.000 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 38.775,
+      "end": 44.674,
+      "subtitle": "Full- and low-speed resume ends with a low-speed EOP. High-speed resume goes straight to idle.",
+      "spoken": "Full- and low-speed resume ends with a low-speed EOP. High-speed resume goes straight to idle."
     },
     {
-      "subtitle": "The allowed range is 0.9995 to 1.0005 milliseconds.",
-      "spoken": "The allowed range is 0.9995 to 1.0005 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 44.934,
+      "end": 50.465,
+      "subtitle": "After resume, software must leave the freshly woken device alone for 10 milliseconds.",
+      "spoken": "After resume, software must leave the freshly woken device alone for 10 milliseconds."
     },
     {
-      "subtitle": "The section is USB 2.0 7.1.12.",
-      "spoken": "The section is USB 2.0 7.1.12.",
-      "start": null,
-      "end": null
+      "start": 50.725,
+      "end": 56.575,
+      "subtitle": "A device doing remote wakeup lets go into high impedance. It does not drive J itself.",
+      "spoken": "A device doing remote wakeup lets go into high impedance. It does not drive J itself."
     },
     {
-      "subtitle": "A high-speed microframe is typically 125.0 microseconds.",
-      "spoken": "A high-speed microframe is typically 125.0 microseconds.",
-      "start": null,
-      "end": null
+      "start": 57.425,
+      "end": 62.352,
+      "subtitle": "At first, the idle a high-speed device sees cannot be told apart from reset.",
+      "spoken": "At first, the idle a high-speed device sees cannot be told apart from reset."
     },
     {
-      "subtitle": "The range is 124.9375 to 125.0625 microseconds. Same section.",
-      "spoken": "The range is 124.9375 to 125.0625 microseconds. Same section.",
-      "start": null,
-      "end": null
+      "start": 62.612,
+      "end": 71.802,
+      "subtitle": "Section 7.1.7.6: after 3.0 ms or more of high-speed idle, it must start reverting to full-speed.",
+      "spoken": "Section 7.1.7.6: after 3.0 milliseconds or more of high-speed idle, it must start reverting to full-speed."
     },
     {
-      "subtitle": "A hub also has a full-speed frame-timer tracking range.",
-      "spoken": "A hub also has a full-speed frame-timer tracking range.",
-      "start": null,
-      "end": null
+      "start": 72.062,
+      "end": 80.914,
+      "subtitle": "It must finish by 3.125 milliseconds. That is TWTREV, the same window as in the reset episode.",
+      "spoken": "It must finish by 3.125 milliseconds. That is T W T R E V, the same window as in the reset episode."
     },
     {
-      "subtitle": "That range is not the frame interval.",
-      "spoken": "That range is not the frame interval.",
-      "start": null,
-      "end": null
+      "start": 81.174,
+      "end": 86.116,
+      "subtitle": "To revert, it disconnects high-speed termination and connects the D+ pull-up.",
+      "spoken": "To revert, it disconnects high-speed termination and connects the D plus pull-up."
     },
     {
-      "subtitle": "This episode does not call 12000 the number of bits in a frame.",
-      "spoken": "This episode does not call 12000 the number of bits in a frame.",
-      "start": null,
-      "end": null
+      "start": 86.376,
+      "end": 94.229,
+      "subtitle": "Then it samples within 100 to 875 microseconds. That is TWTRSTHS.",
+      "spoken": "Then it samples within 100 to 875 microseconds. That is T W T R S T H S."
     },
     {
-      "subtitle": "Idle longer than 3.0 milliseconds starts suspend. Section 7.1.7.6.",
-      "spoken": "Idle longer than 3.0 milliseconds starts suspend. Section 7.1.7.6.",
-      "start": null,
-      "end": null
+      "start": 94.489,
+      "end": 97.536,
+      "subtitle": "If it sees full-speed J, it stays in suspend.",
+      "spoken": "If it sees full-speed J, it stays in suspend."
     },
     {
-      "subtitle": "Suspend current only, within 10 milliseconds. Same section.",
-      "spoken": "Suspend current only, within 10 milliseconds. Same section.",
-      "start": null,
-      "end": null
+      "start": 97.796,
+      "end": 104.312,
+      "subtitle": "If it sees SE0, the port is driving reset, and it goes on to the high-speed detection handshake.",
+      "spoken": "If it sees S E zero, the port is driving reset, and it goes on to the high-speed detection handshake."
     },
     {
-      "subtitle": "That 10 milliseconds is not the software-must-wait limit after reset.",
-      "spoken": "That 10 milliseconds is not the software-must-wait limit after reset.",
-      "start": null,
-      "end": null
+      "start": 104.572,
+      "end": 110.223,
+      "subtitle": "So chirp is not a step in suspend. It only happens when the sample shows SE0.",
+      "spoken": "So chirp is not a step in suspend. It only happens when the sample shows S E zero."
     },
     {
-      "subtitle": "Recovery after resume also has a 10 millisecond minimum, TRSMRCY, section 7.1.7.7.",
-      "spoken": "Recovery after resume also has a 10 millisecond minimum, TRSMRCY, section 7.1.7.7.",
-      "start": null,
-      "end": null
+      "start": 110.483,
+      "end": 116.358,
+      "subtitle": "The device must remember it was high-speed before suspend. On resume, there is no new handshake.",
+      "spoken": "The device must remember it was high-speed before suspend. On resume, there is no new handshake."
     },
     {
-      "subtitle": "Reset has another 10 milliseconds, TRSTRCY, section 7.1.7.5.",
-      "spoken": "Reset has another 10 milliseconds, TRSTRCY, section 7.1.7.5.",
-      "start": null,
-      "end": null
+      "start": 117.208,
+      "end": 124.288,
+      "subtitle": "In global suspend, a high-speed downstream port goes to full-speed idle after 3.0 ms idle.",
+      "spoken": "In global suspend, a high-speed downstream port goes to full-speed idle after 3.0 milliseconds idle."
     },
     {
-      "subtitle": "Three limits of 10 milliseconds. Ask which one before you use the number.",
-      "spoken": "Three limits of 10 milliseconds. Ask which one before you use the number.",
-      "start": null,
-      "end": null
+      "start": 124.548,
+      "end": 129.686,
+      "subtitle": "Full-speed disconnect detection waits another 1.0 millisecond before it is enabled.",
+      "spoken": "Full-speed disconnect detection waits another 1.0 millisecond before it is enabled."
     },
     {
-      "subtitle": "Downstream resume K is at least 20 milliseconds. TDRSMDN, section 7.1.7.7.",
-      "spoken": "Downstream resume K is at least 20 milliseconds. TDRSMDN, section 7.1.7.7.",
-      "start": null,
-      "end": null
+      "start": 129.946,
+      "end": 138.516,
+      "subtitle": "Section 7.1.7.6.1: first be sure the device is in full-speed idle, to avoid a false disconnect.",
+      "spoken": "Section 7.1.7.6.1: first be sure the device is in full-speed idle, to avoid a false disconnect."
     },
     {
-      "subtitle": "The first start-of-frame is due within 3 milliseconds. Same section.",
-      "spoken": "The first start-of-frame is due within 3 milliseconds. Same section.",
-      "start": null,
-      "end": null
+      "start": 138.776,
+      "end": 140.376,
+      "subtitle": "Selective suspend is different.",
+      "spoken": "Selective suspend is different."
     },
     {
-      "subtitle": "Before remote wake, the bus must have been idle at least 5 milliseconds. TWTRSM.",
-      "spoken": "Before remote wake, the bus must have been idle at least 5 milliseconds. TWTRSM.",
-      "start": null,
-      "end": null
+      "start": 140.636,
+      "end": 144.216,
+      "subtitle": "As soon as the port receives SetPortFeature PORT_SUSPEND,",
+      "spoken": "As soon as the port receives Set Port Feature, port suspend,"
     },
     {
-      "subtitle": "The device drives K for 1 to 15 milliseconds. TDRSMUP.",
-      "spoken": "The device drives K for 1 to 15 milliseconds. TDRSMUP.",
-      "start": null,
-      "end": null
+      "start": 144.476,
+      "end": 148.568,
+      "subtitle": "it goes to full-speed idle at once, and blocks downstream activity.",
+      "spoken": "it goes to full-speed idle at once, and blocks downstream activity."
     },
     {
-      "subtitle": "The hub reflects or replays that resume within 1 millisecond. TURSM.",
-      "spoken": "The hub reflects or replays that resume within 1 millisecond. TURSM.",
-      "start": null,
-      "end": null
+      "start": 148.828,
+      "end": 155.362,
+      "subtitle": "Full-speed disconnect detection waits until that port has sat in full-speed idle for 4.0 ms.",
+      "spoken": "Full-speed disconnect detection waits until that port has sat in full-speed idle for 4.0 milliseconds."
     },
     {
-      "subtitle": "An intermediate hub drives resume upstream for 1 to 15 milliseconds as well.",
-      "spoken": "An intermediate hub drives resume upstream for 1 to 15 milliseconds as well.",
-      "start": null,
-      "end": null
+      "start": 155.622,
+      "end": 159.568,
+      "subtitle": "That is section 7.1.7.6.2.",
+      "spoken": "That is section 7.1.7.6.2."
     },
     {
-      "subtitle": "The power page said about 10 milliseconds until the device can talk.",
-      "spoken": "The power page said about 10 milliseconds until the device can talk.",
-      "start": null,
-      "end": null
+      "start": 159.828,
+      "end": 166.663,
+      "subtitle": "Global is \"after 3 milliseconds, wait 1 more\". Selective is \"switch at once, then wait 4\".",
+      "spoken": "Global is \"after 3 milliseconds, wait 1 more\". Selective is \"switch at once, then wait 4\"."
     },
     {
-      "subtitle": "The table's communication limit is the first frame, within 3 milliseconds.",
-      "spoken": "The table's communication limit is the first frame, within 3 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 166.923,
+      "end": 172.859,
+      "subtitle": "If an analyzer shows a disconnect as suspend begins, check if detection was enabled too early.",
+      "spoken": "If an analyzer shows a disconnect as suspend begins, check if detection was enabled too early."
     },
     {
-      "subtitle": "The about-10 sentence is not spoken.",
-      "spoken": "The about-10 sentence is not spoken.",
-      "start": null,
-      "end": null
+      "start": 173.709,
+      "end": 182.143,
+      "subtitle": "Section 7.1.7.7: the resume signal is still K, driven by the host for at least 20 milliseconds.",
+      "spoken": "Section 7.1.7.7: the resume signal is still K, driven by the host for at least 20 milliseconds."
     },
     {
-      "subtitle": "Frame 1 millisecond. Microframe 125 microseconds. Both in 7.1.12.",
-      "spoken": "Frame 1 millisecond. Microframe 125 microseconds. Both in 7.1.12.",
-      "start": null,
-      "end": null
+      "start": 182.403,
+      "end": 183.853,
+      "subtitle": "It can end in two ways.",
+      "spoken": "It can end in two ways."
     },
     {
-      "subtitle": "Suspend starts past 3.0 milliseconds and is in effect within 10.",
-      "spoken": "Suspend starts past 3.0 milliseconds and is in effect within 10.",
-      "start": null,
-      "end": null
+      "start": 184.113,
+      "end": 189.652,
+      "subtitle": "If the link was low- or full-speed before suspend, it ends with a low-speed end of packet.",
+      "spoken": "If the link was low- or full-speed before suspend, it ends with a low-speed end of packet."
     },
     {
-      "subtitle": "Resume K is at least 20 milliseconds. The frame returns within 3.",
-      "spoken": "Resume K is at least 20 milliseconds. The frame returns within 3.",
-      "start": null,
-      "end": null
+      "start": 189.912,
+      "end": 193.973,
+      "subtitle": "That is two low-speed bit times of SE0, then J.",
+      "spoken": "That is two low-speed bit times of S E zero, then J."
     },
     {
-      "subtitle": "Remote wake waits 5 milliseconds, then drives K for 1 to 15.",
-      "spoken": "Remote wake waits 5 milliseconds, then drives K for 1 to 15.",
-      "start": null,
-      "end": null
+      "start": 194.233,
+      "end": 198.211,
+      "subtitle": "If it was high-speed before suspend, it goes straight to high-speed idle.",
+      "spoken": "If it was high-speed before suspend, it goes straight to high-speed idle."
     },
     {
-      "subtitle": "Next is the transaction timeout, in bit times, and the gap between packets.",
-      "spoken": "Next is the transaction timeout, in bit times, and the gap between packets.",
-      "start": null,
-      "end": null
+      "start": 198.471,
+      "end": 204.067,
+      "subtitle": "The SE0-to-J edge at the end of a full-speed resume is left out on a high-speed link.",
+      "spoken": "The S E zero-to-J edge at the end of a full-speed resume is left out on a high-speed link."
+    },
+    {
+      "start": 204.327,
+      "end": 210.179,
+      "subtitle": "Within two low-speed bit times after K turns to SE0, the device is back in high-speed.",
+      "spoken": "Within two low-speed bit times after K turns to S E zero, the device is back in high-speed."
+    },
+    {
+      "start": 210.439,
+      "end": 212.402,
+      "subtitle": "There is no new negotiation.",
+      "spoken": "There is no new negotiation."
+    },
+    {
+      "start": 212.662,
+      "end": 216.397,
+      "subtitle": "The inactivity timer starts only after those two bit times.",
+      "spoken": "The inactivity timer starts only after those two bit times."
+    },
+    {
+      "start": 216.657,
+      "end": 223.152,
+      "subtitle": "The host must then send SOF within 3 ms of idle, or the whole high-speed tree suspends again.",
+      "spoken": "The host must then send SOF within 3 milliseconds of idle, or the whole high-speed tree suspends again."
+    },
+    {
+      "start": 223.412,
+      "end": 229.888,
+      "subtitle": "One more layer for software: for 10 ms after resume, do not access the bus segment just woken.",
+      "spoken": "One more layer for software: for 10 milliseconds after resume, do not access the bus segment just woken."
+    },
+    {
+      "start": 230.148,
+      "end": 237.676,
+      "subtitle": "That 10 milliseconds is TRSMRCY. It is software recovery time, not the length of K.",
+      "spoken": "That 10 milliseconds is T R S M R C Y. It is software recovery time, not the length of K."
+    },
+    {
+      "start": 237.936,
+      "end": 244.657,
+      "subtitle": "If firmware starts a control transfer at 3 ms, it breaks this rule, not the 20 ms one.",
+      "spoken": "If firmware starts a control transfer at 3 milliseconds, it breaks this rule, not the 20 milliseconds one."
+    },
+    {
+      "start": 245.507,
+      "end": 251.025,
+      "subtitle": "Before a device starts a wakeup, the bus must have been continuously idle for 5 milliseconds.",
+      "spoken": "Before a device starts a wakeup, the bus must have been continuously idle for 5 milliseconds."
+    },
+    {
+      "start": 251.285,
+      "end": 255.987,
+      "subtitle": "Then the device drives K for at least 1 and at most 15 milliseconds.",
+      "spoken": "Then the device drives K for at least 1 and at most 15 milliseconds."
+    },
+    {
+      "start": 256.247,
+      "end": 262.07,
+      "subtitle": "To finish, the device puts its driver into high impedance. It does not drive the bus to J.",
+      "spoken": "To finish, the device puts its driver into high impedance. It does not drive the bus to J."
+    },
+    {
+      "start": 262.33,
+      "end": 269.582,
+      "subtitle": "Section 7.1.7.7 says \"stop driving\". It does not say send an end of packet.",
+      "spoken": "Section 7.1.7.7 says \"stop driving\". It does not say send an end of packet."
+    },
+    {
+      "start": 269.842,
+      "end": 275.757,
+      "subtitle": "The upstream hub starts repeating it within 1 millisecond. That is TURSM.",
+      "spoken": "The upstream hub starts repeating it within 1 millisecond. That is T U R S M."
+    },
+    {
+      "start": 276.017,
+      "end": 282.008,
+      "subtitle": "An intermediate hub drives upstream for at least 1 ms, while its downstream port keeps driving.",
+      "spoken": "An intermediate hub drives upstream for at least 1 milliseconds, while its downstream port keeps driving."
+    },
+    {
+      "start": 282.268,
+      "end": 288.656,
+      "subtitle": "Within 15 ms of first driving upstream, it must stop, and reverse to drive downstream instead.",
+      "spoken": "Within 15 milliseconds of first driving upstream, it must stop, and reverse to drive downstream instead."
+    },
+    {
+      "start": 288.916,
+      "end": 295.113,
+      "subtitle": "The controlling hub really owns the timing. It makes sure K lasts at least 20 ms in total,",
+      "spoken": "The controlling hub really owns the timing. It makes sure K lasts at least 20 milliseconds in total,"
+    },
+    {
+      "start": 295.373,
+      "end": 297.361,
+      "subtitle": "then ends it by the rules above.",
+      "spoken": "then ends it by the rules above."
+    },
+    {
+      "start": 297.621,
+      "end": 303.015,
+      "subtitle": "So the device's 15 milliseconds means \"I let go\", not \"the whole resume is over\".",
+      "spoken": "So the device's 15 milliseconds means \"I let go\", not \"the whole resume is over\"."
+    },
+    {
+      "start": 303.275,
+      "end": 309.119,
+      "subtitle": "Connect or disconnect can make a hub send a resume, if it is enabled as a remote-wake source.",
+      "spoken": "Connect or disconnect can make a hub send a resume, if it is enabled as a remote-wake source."
+    },
+    {
+      "start": 309.969,
+      "end": 318.852,
+      "subtitle": "After 3 ms of high-speed idle, revert to full-speed. Sampling J means suspend, SE0 means reset.",
+      "spoken": "After 3 milliseconds of high-speed idle, revert to full-speed. Sampling J means suspend, S E zero means reset."
+    },
+    {
+      "start": 319.112,
+      "end": 325.1,
+      "subtitle": "Global suspend enables disconnect detection 1 millisecond later. Selective suspend waits 4.",
+      "spoken": "Global suspend enables disconnect detection 1 millisecond later. Selective suspend waits 4."
+    },
+    {
+      "start": 325.36,
+      "end": 332.614,
+      "subtitle": "Low- and full-speed end with a low-speed EOP. High-speed skips the J, back in two LS bit times.",
+      "spoken": "Low- and full-speed end with a low-speed EOP. High-speed skips the J, back in two LS bit times."
+    },
+    {
+      "start": 332.874,
+      "end": 336.358,
+      "subtitle": "Software then leaves the device alone for 10 more milliseconds.",
+      "spoken": "Software then leaves the device alone for 10 more milliseconds."
+    },
+    {
+      "start": 336.618,
+      "end": 342.722,
+      "subtitle": "A remote-waking device ends in high impedance. The controlling hub fills out the 20 ms.",
+      "spoken": "A remote-waking device ends in high impedance. The controlling hub fills out the 20 milliseconds."
+    },
+    {
+      "start": 343.572,
+      "end": 346.457,
+      "subtitle": "Next episode covers transaction timeouts.",
+      "spoken": "Next episode covers transaction timeouts."
+    },
+    {
+      "start": 346.717,
+      "end": 352.792,
+      "subtitle": "The Intermediate course already separated 16 and 18 from 736 and 816.",
+      "spoken": "The Intermediate course already separated 16 and 18 from 736 and 816."
+    },
+    {
+      "start": 353.052,
+      "end": 359.557,
+      "subtitle": "This one adds packet gaps in the same and opposite directions, and the 100 ms connect debounce.",
+      "spoken": "This one adds packet gaps in the same and opposite directions, and the 100 milliseconds connect debounce."
     }
   ]
 }

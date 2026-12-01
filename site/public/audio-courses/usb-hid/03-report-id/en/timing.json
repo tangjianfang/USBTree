@@ -1,0 +1,586 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 460.094,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 12.564,
+      "subtitle": "This is the Human Interface Device album, episode three.",
+      "spoken": "This is the Human Interface Device album, episode three."
+    },
+    {
+      "start": 12.824,
+      "end": 15.861,
+      "subtitle": "Last time, the host read the report descriptor.",
+      "spoken": "Last time, the host read the report descriptor."
+    },
+    {
+      "start": 16.121,
+      "end": 19.963,
+      "subtitle": "This time: how the host splits that string of bytes into items.",
+      "spoken": "This time: how the host splits that string of bytes into items."
+    },
+    {
+      "start": 20.223,
+      "end": 24.223,
+      "subtitle": "And why a report ID cannot be used on just one of your reports.",
+      "spoken": "And why a report ID cannot be used on just one of your reports."
+    },
+    {
+      "start": 25.073,
+      "end": 30.0,
+      "subtitle": "A short-item prefix splits into three fields: tag, type, and size.",
+      "spoken": "A short-item prefix splits into three fields: tag, type, and size."
+    },
+    {
+      "start": 30.26,
+      "end": 34.014,
+      "subtitle": "There are only three types: main, global, and local.",
+      "spoken": "There are only three types: main, global, and local."
+    },
+    {
+      "start": 34.274,
+      "end": 38.999,
+      "subtitle": "Global items stay in effect. Local items are cleared by the next main item.",
+      "spoken": "Global items stay in effect. Local items are cleared by the next main item."
+    },
+    {
+      "start": 39.259,
+      "end": 46.35,
+      "subtitle": "Data is signed and little-endian, so 0x15 0x81 means minus 127.",
+      "spoken": "Data is signed and little-endian, so hex 1 5 hex 8 1 means minus 127."
+    },
+    {
+      "start": 46.61,
+      "end": 51.132,
+      "subtitle": "Once you use report IDs, the first byte of every report is the ID.",
+      "spoken": "Once you use report IDs, the first byte of every report is the ID."
+    },
+    {
+      "start": 51.982,
+      "end": 56.215,
+      "subtitle": "A report descriptor is not a struct. It is a string of short items.",
+      "spoken": "A report descriptor is not a struct. It is a string of short items."
+    },
+    {
+      "start": 56.475,
+      "end": 59.318,
+      "subtitle": "Each short item starts with one prefix byte.",
+      "spoken": "Each short item starts with one prefix byte."
+    },
+    {
+      "start": 59.578,
+      "end": 63.357,
+      "subtitle": "The top four bits are the tag. They say what kind of item this is.",
+      "spoken": "The top four bits are the tag. They say what kind of item this is."
+    },
+    {
+      "start": 63.617,
+      "end": 68.254,
+      "subtitle": "The middle two bits are the type. The bottom two bits are the data size.",
+      "spoken": "The middle two bits are the type. The bottom two bits are the data size."
+    },
+    {
+      "start": 68.514,
+      "end": 72.066,
+      "subtitle": "Size code 00 means no data follows.",
+      "spoken": "Size code zero zero means no data follows."
+    },
+    {
+      "start": 72.326,
+      "end": 76.701,
+      "subtitle": "01 means 1 byte. 10 means 2 bytes.",
+      "spoken": "Zero one means 1 byte. One zero means 2 bytes."
+    },
+    {
+      "start": 76.961,
+      "end": 79.46,
+      "subtitle": "11 means 4 bytes, not 3.",
+      "spoken": "One one means 4 bytes, not 3."
+    },
+    {
+      "start": 79.72,
+      "end": 84.871,
+      "subtitle": "Type 00 is main, 01 is global, 10 is local.",
+      "spoken": "Type zero zero is main, zero one is global, one zero is local."
+    },
+    {
+      "start": 85.131,
+      "end": 89.236,
+      "subtitle": "The data itself is little-endian, and it is read as a signed number.",
+      "spoken": "The data itself is little-endian, and it is read as a signed number."
+    },
+    {
+      "start": 89.496,
+      "end": 96.586,
+      "subtitle": "So prefix 0x15 followed by 0x81 sets a logical minimum of minus 127.",
+      "spoken": "So prefix hex 1 5 followed by hex 8 1 sets a logical minimum of minus 127."
+    },
+    {
+      "start": 96.846,
+      "end": 99.348,
+      "subtitle": "Not unsigned 129.",
+      "spoken": "Not unsigned 129."
+    },
+    {
+      "start": 99.608,
+      "end": 104.921,
+      "subtitle": "Two bytes of all ones means minus 1, not 65535.",
+      "spoken": "Two bytes of all ones means minus 1, not 65535."
+    },
+    {
+      "start": 105.181,
+      "end": 110.312,
+      "subtitle": "Get the sign wrong, and a mouse's negative motion turns into a huge positive number.",
+      "spoken": "Get the sign wrong, and a mouse's negative motion turns into a huge positive number."
+    },
+    {
+      "start": 110.572,
+      "end": 113.342,
+      "subtitle": "A long item's prefix is 0xFE.",
+      "spoken": "A long item's prefix is hex F E."
+    },
+    {
+      "start": 113.602,
+      "end": 119.701,
+      "subtitle": "HID 1.11 defines no actual long items. They should not appear in a normal descriptor.",
+      "spoken": "HID 1.11 defines no actual long items. They should not appear in a normal descriptor."
+    },
+    {
+      "start": 120.55,
+      "end": 122.974,
+      "subtitle": "There are five common main-item prefixes.",
+      "spoken": "There are five common main-item prefixes."
+    },
+    {
+      "start": 123.234,
+      "end": 130.082,
+      "subtitle": "Input has base value 0x80. Output is 0x90. Feature is 0xB0.",
+      "spoken": "Input has base value hex 8 0. Output is hex 9 0. Feature is hex B 0."
+    },
+    {
+      "start": 130.342,
+      "end": 136.145,
+      "subtitle": "Collection is 0xA1, followed by a type byte. End Collection is 0xC0.",
+      "spoken": "Collection is hex A 1, followed by a type byte. End Collection is hex C 0."
+    },
+    {
+      "start": 136.405,
+      "end": 140.208,
+      "subtitle": "Only Input, Output, and Feature take up bits in the report.",
+      "spoken": "Only Input, Output, and Feature take up bits in the report."
+    },
+    {
+      "start": 140.468,
+      "end": 143.35,
+      "subtitle": "A collection produces no data by itself.",
+      "spoken": "A collection produces no data by itself."
+    },
+    {
+      "start": 143.61,
+      "end": 148.246,
+      "subtitle": "If the prefix's last two bits are 01, a flags byte follows.",
+      "spoken": "If the prefix's last two bits are zero one, a flags byte follows."
+    },
+    {
+      "start": 148.506,
+      "end": 152.465,
+      "subtitle": "That is why you usually see 0x81, not a bare 0x80.",
+      "spoken": "That is why you usually see hex 8 1, not a bare hex 8 0."
+    },
+    {
+      "start": 152.725,
+      "end": 155.893,
+      "subtitle": "The low bits of that flags byte decide how the bits are read.",
+      "spoken": "The low bits of that flags byte decide how the bits are read."
+    },
+    {
+      "start": 156.153,
+      "end": 163.392,
+      "subtitle": "0x81 0x02: data, variable, absolute. Good for modifier keys, one bit each.",
+      "spoken": "hex 8 1 hex 0 2: data, variable, absolute. Good for modifier keys, one bit each."
+    },
+    {
+      "start": 163.652,
+      "end": 170.408,
+      "subtitle": "0x81 0x00: data, array, absolute. Good for ordinary key codes.",
+      "spoken": "hex 8 1 hex 0 0: data, array, absolute. Good for ordinary key codes."
+    },
+    {
+      "start": 170.668,
+      "end": 177.444,
+      "subtitle": "0x81 0x06: data, variable, relative. Good for mouse X and Y.",
+      "spoken": "hex 8 1 hex 0 6: data, variable, relative. Good for mouse X and Y."
+    },
+    {
+      "start": 177.704,
+      "end": 184.086,
+      "subtitle": "0x81 0x03: constant padding. These bits hold space but carry nothing.",
+      "spoken": "hex 8 1 hex 0 3: constant padding. These bits hold space but carry nothing."
+    },
+    {
+      "start": 184.346,
+      "end": 186.497,
+      "subtitle": "Bits are packed from the low end upward.",
+      "spoken": "Bits are packed from the low end upward."
+    },
+    {
+      "start": 186.757,
+      "end": 191.271,
+      "subtitle": "If a group of variable bits does not fill a byte, pad it with constant bits.",
+      "spoken": "If a group of variable bits does not fill a byte, pad it with constant bits."
+    },
+    {
+      "start": 191.531,
+      "end": 195.005,
+      "subtitle": "Otherwise the lowest bit of the next group lands in the middle of this byte.",
+      "spoken": "Otherwise the lowest bit of the next group lands in the middle of this byte."
+    },
+    {
+      "start": 195.265,
+      "end": 200.442,
+      "subtitle": "The whole report is shifted from then on, and the host may still say the device is ready.",
+      "spoken": "The whole report is shifted from then on, and the host may still say the device is ready."
+    },
+    {
+      "start": 201.292,
+      "end": 205.001,
+      "subtitle": "A global item stays in effect when the next main item arrives.",
+      "spoken": "A global item stays in effect when the next main item arrives."
+    },
+    {
+      "start": 205.261,
+      "end": 209.909,
+      "subtitle": "Usage page, logical minimum, and logical maximum are global items.",
+      "spoken": "Usage page, logical minimum, and logical maximum are global items."
+    },
+    {
+      "start": 210.169,
+      "end": 214.731,
+      "subtitle": "Report size, report count, and report ID are global items too.",
+      "spoken": "Report size, report count, and report ID are global items too."
+    },
+    {
+      "start": 214.991,
+      "end": 219.665,
+      "subtitle": "The usage page prefix is usually 0x05, with one byte after it.",
+      "spoken": "The usage page prefix is usually hex 0 5, with one byte after it."
+    },
+    {
+      "start": 219.925,
+      "end": 225.145,
+      "subtitle": "Logical minimum is usually 0x15, logical maximum 0x25.",
+      "spoken": "Logical minimum is usually hex 1 5, logical maximum hex 2 5."
+    },
+    {
+      "start": 225.405,
+      "end": 230.822,
+      "subtitle": "A two-byte logical maximum uses 0x26, followed by two little-endian bytes.",
+      "spoken": "A two-byte logical maximum uses hex 2 6, followed by two little-endian bytes."
+    },
+    {
+      "start": 231.082,
+      "end": 236.186,
+      "subtitle": "Report size has prefix 0x75, and its unit is bits, not bytes.",
+      "spoken": "Report size has prefix hex 7 5, and its unit is bits, not bytes."
+    },
+    {
+      "start": 236.446,
+      "end": 239.136,
+      "subtitle": "Report count has prefix 0x95.",
+      "spoken": "Report count has prefix hex 9 5."
+    },
+    {
+      "start": 239.396,
+      "end": 242.284,
+      "subtitle": "The number of bits in the report is size times count.",
+      "spoken": "The number of bits in the report is size times count."
+    },
+    {
+      "start": 242.544,
+      "end": 246.551,
+      "subtitle": "Swapping those two numbers is another common cause of a shifted descriptor.",
+      "spoken": "Swapping those two numbers is another common cause of a shifted descriptor."
+    },
+    {
+      "start": 246.811,
+      "end": 253.043,
+      "subtitle": "A local item only serves the next main item. When a main item appears, locals are cleared.",
+      "spoken": "A local item only serves the next main item. When a main item appears, locals are cleared."
+    },
+    {
+      "start": 253.303,
+      "end": 257.372,
+      "subtitle": "Usage, usage minimum, and usage maximum are local items.",
+      "spoken": "Usage, usage minimum, and usage maximum are local items."
+    },
+    {
+      "start": 257.632,
+      "end": 262.84,
+      "subtitle": "Their prefixes are usually written 0x09, 0x19, and 0x29.",
+      "spoken": "Their prefixes are usually written hex 0 9, hex 1 9, and hex 2 9."
+    },
+    {
+      "start": 263.1,
+      "end": 268.431,
+      "subtitle": "So eight modifier keys on one page can use a single usage minimum and maximum.",
+      "spoken": "So eight modifier keys on one page can use a single usage minimum and maximum."
+    },
+    {
+      "start": 268.691,
+      "end": 271.032,
+      "subtitle": "The next Input item will not inherit them.",
+      "spoken": "The next Input item will not inherit them."
+    },
+    {
+      "start": 271.292,
+      "end": 274.931,
+      "subtitle": "To change pages, you must write the global usage page again.",
+      "spoken": "To change pages, you must write the global usage page again."
+    },
+    {
+      "start": 275.191,
+      "end": 279.784,
+      "subtitle": "Forget it, and the lights that follow are still read as keyboard-page usages.",
+      "spoken": "Forget it, and the lights that follow are still read as keyboard-page usages."
+    },
+    {
+      "start": 280.634,
+      "end": 286.868,
+      "subtitle": "Report ID is a global item. Its prefix is usually 0x85, with one byte after it.",
+      "spoken": "Report ID is a global item. Its prefix is usually hex 8 5, with one byte after it."
+    },
+    {
+      "start": 287.128,
+      "end": 292.702,
+      "subtitle": "Values run from 1 to 255. 0 is never used as a report ID.",
+      "spoken": "Values run from 1 to 255. 0 is never used as a report ID."
+    },
+    {
+      "start": 292.962,
+      "end": 296.378,
+      "subtitle": "0 means this descriptor does not use report IDs at all.",
+      "spoken": "0 means this descriptor does not use report IDs at all."
+    },
+    {
+      "start": 296.638,
+      "end": 301.078,
+      "subtitle": "Once any report declares a report ID, every report must have one.",
+      "spoken": "Once any report declares a report ID, every report must have one."
+    },
+    {
+      "start": 301.338,
+      "end": 305.102,
+      "subtitle": "Input, output, and feature share the same set of IDs.",
+      "spoken": "Input, output, and feature share the same set of IDs."
+    },
+    {
+      "start": 305.362,
+      "end": 309.315,
+      "subtitle": "On the wire, the first byte of every transfer is that ID.",
+      "spoken": "On the wire, the first byte of every transfer is that ID."
+    },
+    {
+      "start": 309.575,
+      "end": 316.651,
+      "subtitle": "HID 1.11, section 8.2: without a report ID item, that prefix byte is left out.",
+      "spoken": "HID 1.11, section 8.2: without a report ID item, that prefix byte is left out."
+    },
+    {
+      "start": 316.911,
+      "end": 319.378,
+      "subtitle": "Boot protocol reports never contain that byte.",
+      "spoken": "Boot protocol reports never contain that byte."
+    },
+    {
+      "start": 319.638,
+      "end": 326.407,
+      "subtitle": "The BIOS reads keys at fixed offsets. One extra byte, and the reserved byte becomes a key code.",
+      "spoken": "The BIOS reads keys at fixed offsets. One extra byte, and the reserved byte becomes a key code."
+    },
+    {
+      "start": 326.667,
+      "end": 329.592,
+      "subtitle": "A single field may not span more than 4 bytes.",
+      "spoken": "A single field may not span more than 4 bytes."
+    },
+    {
+      "start": 329.852,
+      "end": 332.791,
+      "subtitle": "A 32-bit item must start on a byte boundary.",
+      "spoken": "A 32-bit item must start on a byte boundary."
+    },
+    {
+      "start": 333.051,
+      "end": 336.605,
+      "subtitle": "One USB transfer carries exactly one report.",
+      "spoken": "One USB transfer carries exactly one report."
+    },
+    {
+      "start": 336.865,
+      "end": 341.373,
+      "subtitle": "A report may span several transactions, but it is still one report.",
+      "spoken": "A report may span several transactions, but it is still one report."
+    },
+    {
+      "start": 341.633,
+      "end": 347.396,
+      "subtitle": "Except for the longest report, a report longer than the max packet must end with a short packet.",
+      "spoken": "Except for the longest report, a report longer than the max packet must end with a short packet."
+    },
+    {
+      "start": 347.656,
+      "end": 352.754,
+      "subtitle": "Reports are byte-aligned. Any leftover bits are padded with 0 to the next byte.",
+      "spoken": "Reports are byte-aligned. Any leftover bits are padded with 0 to the next byte."
+    },
+    {
+      "start": 353.604,
+      "end": 360.301,
+      "subtitle": "HID 1.11, section 8.5, has an example whose report ID is 0x0A.",
+      "spoken": "HID 1.11, section 8.5, has an example whose report ID is hex 0 amps."
+    },
+    {
+      "start": 360.561,
+      "end": 365.801,
+      "subtitle": "First the usage page and usage, then an application collection and a physical collection.",
+      "spoken": "First the usage page and usage, then an application collection and a physical collection."
+    },
+    {
+      "start": 366.061,
+      "end": 368.477,
+      "subtitle": "Then report ID 0x0A.",
+      "spoken": "Then report ID hex 0 amps."
+    },
+    {
+      "start": 368.737,
+      "end": 376.049,
+      "subtitle": "Usages X and Y, logical minimum minus 127, logical maximum 127.",
+      "spoken": "Usages X and Y, logical minimum minus 127, logical maximum 127."
+    },
+    {
+      "start": 376.309,
+      "end": 379.022,
+      "subtitle": "Report size 8, report count 2.",
+      "spoken": "Report size 8, report count 2."
+    },
+    {
+      "start": 379.282,
+      "end": 382.79,
+      "subtitle": "The Input flags are data, variable, relative.",
+      "spoken": "The Input flags are data, variable, relative."
+    },
+    {
+      "start": 383.05,
+      "end": 387.169,
+      "subtitle": "That step puts two signed bytes into the report, X first, then Y.",
+      "spoken": "That step puts two signed bytes into the report, X first, then Y."
+    },
+    {
+      "start": 387.429,
+      "end": 391.551,
+      "subtitle": "Next, logical minimum changes to 0 and maximum to 1.",
+      "spoken": "Next, logical minimum changes to 0 and maximum to 1."
+    },
+    {
+      "start": 391.811,
+      "end": 396.602,
+      "subtitle": "Report count 3, size 1. The usage page changes to the button page.",
+      "spoken": "Report count 3, size 1. The usage page changes to the button page."
+    },
+    {
+      "start": 396.862,
+      "end": 400.987,
+      "subtitle": "Usages 1 through 3. Those are the bits for three buttons.",
+      "spoken": "Usages 1 through 3. Those are the bits for three buttons."
+    },
+    {
+      "start": 401.247,
+      "end": 405.096,
+      "subtitle": "Without 5 constant bits here, the next byte would start at bit 3.",
+      "spoken": "Without 5 constant bits here, the next byte would start at bit 3."
+    },
+    {
+      "start": 405.356,
+      "end": 408.831,
+      "subtitle": "The example pads them later. Listen for that padding step.",
+      "spoken": "The example pads them later. Listen for that padding step."
+    },
+    {
+      "start": 409.091,
+      "end": 414.103,
+      "subtitle": "Report ID 0x0A appears as the first byte of every transfer.",
+      "spoken": "Report ID hex 0 amps appears as the first byte of every transfer."
+    },
+    {
+      "start": 414.363,
+      "end": 417.552,
+      "subtitle": "Without that byte, the host could not tell which report this is.",
+      "spoken": "Without that byte, the host could not tell which report this is."
+    },
+    {
+      "start": 418.402,
+      "end": 422.227,
+      "subtitle": "The last two prefix bits are the size, and 11 means 4 bytes.",
+      "spoken": "The last two prefix bits are the size, and one one means 4 bytes."
+    },
+    {
+      "start": 422.487,
+      "end": 429.65,
+      "subtitle": "0x15 0x81 is minus 127. Constant bits pad to a byte boundary.",
+      "spoken": "hex 1 5 hex 8 1 is minus 127. Constant bits pad to a byte boundary."
+    },
+    {
+      "start": 429.91,
+      "end": 434.358,
+      "subtitle": "Global items persist. Local items are cleared after a main item.",
+      "spoken": "Global items persist. Local items are cleared after a main item."
+    },
+    {
+      "start": 434.618,
+      "end": 440.872,
+      "subtitle": "Report IDs start at 1. Use them once and every report needs one, as its first byte.",
+      "spoken": "Report IDs start at 1. Use them once and every report needs one, as its first byte."
+    },
+    {
+      "start": 441.132,
+      "end": 443.713,
+      "subtitle": "Boot protocol reports do not have that byte.",
+      "spoken": "Boot protocol reports do not have that byte."
+    },
+    {
+      "start": 444.563,
+      "end": 447.967,
+      "subtitle": "Next episode covers usage pages and collections.",
+      "spoken": "Next episode covers usage pages and collections."
+    },
+    {
+      "start": 448.227,
+      "end": 453.924,
+      "subtitle": "A keyboard's application usage is on Generic Desktop; its key codes are on the Keyboard page.",
+      "spoken": "A keyboard's application usage is on Generic Desktop; its key codes are on the Keyboard page."
+    },
+    {
+      "start": 454.184,
+      "end": 459.294,
+      "subtitle": "Mixing those two pages is why a descriptor parses, yet every key name is wrong.",
+      "spoken": "Mixing those two pages is why a descriptor parses, yet every key name is wrong."
+    }
+  ]
+}

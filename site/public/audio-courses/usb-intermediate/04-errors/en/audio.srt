@@ -1,0 +1,276 @@
+1
+00:00:00,400 --> 00:00:05,529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+2
+00:00:05,789 --> 00:00:08,771
+Every number follows the spec-check table in the show notes.
+
+3
+00:00:09,031 --> 00:00:13,093
+This album is USB Intermediate. This is episode four.
+
+4
+00:00:13,353 --> 00:00:16,301
+Last time we separated the suspend milliseconds.
+
+5
+00:00:16,561 --> 00:00:21,053
+This time we separate timeouts, Babble, STALL, and NAK.
+
+6
+00:00:21,903 --> 00:00:27,649
+Full- and low-speed: a response must start after 16 bit times and before 18.
+
+7
+00:00:27,909 --> 00:00:35,184
+High-speed: no timeout before 736 bit times, and a timeout is required by 816.
+
+8
+00:00:35,444 --> 00:00:38,588
+On Babble, the nearest hub shuts the port off.
+
+9
+00:00:38,848 --> 00:00:44,200
+NAK means come back later. STALL needs software to clear it, or the next SETUP.
+
+10
+00:00:44,460 --> 00:00:50,673
+Isochronous errors are not retransmitted. Only control, bulk, and interrupt retry.
+
+11
+00:00:51,523 --> 00:00:56,430
+Section 7.1.19.1 covers low-speed and full-speed.
+
+12
+00:00:56,690 --> 00:01:01,881
+The side waiting for an answer counts from the end-of-packet SE0 going back to J.
+
+13
+00:01:02,141 --> 00:01:05,899
+Before 16 bit times, it must not declare a timeout.
+
+14
+00:01:06,159 --> 00:01:10,805
+If no next packet has started by 18 bit times, it must declare a timeout.
+
+15
+00:01:11,065 --> 00:01:15,247
+The host waits at least 18 bit times before starting the next transaction.
+
+16
+00:01:15,507 --> 00:01:21,101
+These are bit times, not milliseconds. A full-speed bit is shorter than a low-speed bit.
+
+17
+00:01:21,361 --> 00:01:24,755
+High-speed is section 7.1.19.2.
+
+18
+00:01:25,015 --> 00:01:30,955
+If the inter-packet delay is under 736 high-speed bit times, it must not time out.
+
+19
+00:01:31,215 --> 00:01:36,209
+If there is still no signal by 816 high-speed bit times, it must time out.
+
+20
+00:01:36,469 --> 00:01:40,274
+The span in between is a window where implementations may choose.
+
+21
+00:01:40,534 --> 00:01:47,962
+On an analyzer, check the speed first, then pick 16 to 18, or 736 to 816.
+
+22
+00:01:48,812 --> 00:01:54,823
+At high-speed, between packets the host sends back to back, it leaves at least 88 bit times.
+
+23
+00:01:55,083 --> 00:02:00,734
+That is THSIPDSD, section 7.1.18.2.
+
+24
+00:02:00,994 --> 00:02:09,644
+When a device answers the host, the gap is at most 192 bit times. That is THSRSPIPD1.
+
+25
+00:02:09,904 --> 00:02:14,257
+Between two unrelated transactions there is no such maximum gap.
+
+26
+00:02:14,517 --> 00:02:19,568
+So 192 does not mean "the bus may idle that long and no longer".
+
+27
+00:02:19,828 --> 00:02:22,767
+It is the limit for a reply within one transaction.
+
+28
+00:02:23,027 --> 00:02:28,981
+Next to the timeout window: one says when an answer is due, the other how wide gaps may be.
+
+29
+00:02:29,831 --> 00:02:37,857
+Section 8.7.4: if activity runs past a frame's end, or no end of packet comes, none may wait.
+
+30
+00:02:38,117 --> 00:02:42,350
+Full- and low-speed Babble is a packet still running when the frame has ended.
+
+31
+00:02:42,610 --> 00:02:47,546
+At high-speed, it is the data lines still not squelched at the end of a microframe.
+
+32
+00:02:47,806 --> 00:02:49,967
+The hub is the one that disconnects.
+
+33
+00:02:50,227 --> 00:02:53,610
+The nearest hub disables the port where the offending device sits.
+
+34
+00:02:53,870 --> 00:02:56,958
+Details are in section 11.2.5.
+
+35
+00:02:57,218 --> 00:03:01,710
+Once disabled, the port's enable bit drops, and its change bit is set.
+
+36
+00:03:01,970 --> 00:03:07,364
+If the host just retries the same address, the port is already off, and retries will fail.
+
+37
+00:03:07,624 --> 00:03:11,726
+Handle the hub's port change first, then decide whether to reset that port.
+
+38
+00:03:11,986 --> 00:03:17,990
+A CRC error is different. Usually just that transaction is lost, and the port stays open.
+
+39
+00:03:18,840 --> 00:03:23,425
+NAK means the endpoint has no data right now, or cannot accept data yet.
+
+40
+00:03:23,685 --> 00:03:28,943
+The host may ask again. It is not an error, and it does not advance the data toggle.
+
+41
+00:03:29,203 --> 00:03:33,603
+STALL means the endpoint has halted, or a control request was not valid.
+
+42
+00:03:33,863 --> 00:03:40,076
+Section 5.7.5: once an interrupt pipe halts, all pending requests are ended.
+
+43
+00:03:40,336 --> 00:03:45,468
+Clearing it goes through the control pipe, and that resets the toggle on both ends to DATA0.
+
+44
+00:03:45,728 --> 00:03:49,504
+Recovering a bulk pipe also resets the toggle to DATA0.
+
+45
+00:03:49,764 --> 00:03:53,771
+A protocol STALL on a control transfer is cleared by the next SETUP.
+
+46
+00:03:54,031 --> 00:03:59,251
+A functional STALL is not. You still need ClearFeature with the endpoint halt feature.
+
+47
+00:03:59,511 --> 00:04:05,935
+When toggles disagree, the receiver treats it as a replay: it drops the payload but still ACKs.
+
+48
+00:04:06,195 --> 00:04:09,774
+So the host thinks it worked, but the device has no new data.
+
+49
+00:04:10,034 --> 00:04:15,297
+If the first transfer after a driver reload fails, check the toggle was reset with the halt.
+
+50
+00:04:15,557 --> 00:04:20,217
+The spec only requires bus errors to be retried. It does not set a count.
+
+51
+00:04:20,477 --> 00:04:25,928
+Common host controllers report after three errors in a row. That is the controller's choice.
+
+52
+00:04:26,188 --> 00:04:29,513
+The count is a policy of the host controller and driver.
+
+53
+00:04:30,363 --> 00:04:35,700
+Section 5.6: if a transfer is lost to an error, it is not retransmitted.
+
+54
+00:04:35,960 --> 00:04:40,353
+An isochronous endpoint also never halts for lack of a handshake.
+
+55
+00:04:40,613 --> 00:04:45,085
+Section 5.6 says there is no handshake that could report a halt.
+
+56
+00:04:45,345 --> 00:04:49,764
+A dropped audio frame sounds like a click. It does not STALL the endpoint.
+
+57
+00:04:50,024 --> 00:04:53,662
+Clearing an endpoint halt means nothing for an isochronous pipe.
+
+58
+00:04:53,922 --> 00:04:59,867
+High-speed bulk OUT also has PING. The device uses NYET to say it has no buffer left.
+
+59
+00:05:00,127 --> 00:05:04,845
+The host switches to PING, and waits for ACK before sending the real data packet.
+
+60
+00:05:05,105 --> 00:05:10,210
+PING is still answered ACK or NAK. Do not wait for a NYET there.
+
+61
+00:05:10,470 --> 00:05:16,943
+That NYET follows a data packet, or it is the split-transaction NYET from episode two.
+
+62
+00:05:17,793 --> 00:05:25,420
+Full- and low-speed timeout is 16 to 18 bit times. High-speed is 736 to 816.
+
+63
+00:05:25,680 --> 00:05:28,602
+On Babble, the nearest hub disables the port.
+
+64
+00:05:28,862 --> 00:05:34,553
+NAK can be retried. STALL must be cleared, and the toggle goes back to DATA0.
+
+65
+00:05:34,813 --> 00:05:40,026
+Isochronous errors are not retransmitted, and the endpoint does not halt by handshake.
+
+66
+00:05:40,286 --> 00:05:43,291
+Three retries is a driver policy, not a clause.
+
+67
+00:05:44,141 --> 00:05:46,555
+These four Intermediate episodes end here.
+
+68
+00:05:46,815 --> 00:05:52,472
+The Advanced album walks reset, chirp, and test modes along the same timing table.
+
+69
+00:05:52,732 --> 00:05:59,966
+The 16, 18, 736, and 816 from this episode are not derived again there.
+

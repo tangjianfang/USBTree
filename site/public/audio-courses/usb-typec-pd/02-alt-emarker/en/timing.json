@@ -1,0 +1,358 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 324.038,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 13.534,
+      "subtitle": "This album is Type-C and USB PD. This is episode two.",
+      "spoken": "This album is Type-C and USB PD. This is episode two."
+    },
+    {
+      "start": 13.794,
+      "end": 17.277,
+      "subtitle": "Last time, Rp could advertise at most 3 amps.",
+      "spoken": "Last time, Rp could advertise at most 3 amps."
+    },
+    {
+      "start": 17.538,
+      "end": 23.397,
+      "subtitle": "If a cable must carry more, or is full-featured, its plug needs a chip that answers questions.",
+      "spoken": "If a cable must carry more, or is full-featured, its plug needs a chip that answers questions."
+    },
+    {
+      "start": 24.247,
+      "end": 29.199,
+      "subtitle": "Full-featured cables, and cables rated above 3 amps, are electronically marked.",
+      "spoken": "Full-featured cables, and cables rated above 3 amps, are electronically marked."
+    },
+    {
+      "start": 29.459,
+      "end": 37.585,
+      "subtitle": "The marker chip answers on SOP prime. Ports use SOP. The far cable end uses SOP double prime.",
+      "spoken": "The marker chip answers on SOP prime. Ports use SOP. The far cable end uses SOP double prime."
+    },
+    {
+      "start": 37.845,
+      "end": 44.587,
+      "subtitle": "Before an explicit contract, the source may query the cable. After it, only the VCONN source.",
+      "spoken": "Before an explicit contract, the source may query the cable. After it, only the V conn source."
+    },
+    {
+      "start": 44.847,
+      "end": 50.59,
+      "subtitle": "Alternate modes use vendor-defined messages: discover identity and modes first, then enter.",
+      "spoken": "Alternate modes use vendor-defined messages: discover identity and modes first, then enter."
+    },
+    {
+      "start": 50.849,
+      "end": 56.886,
+      "subtitle": "Standard Power 5 amp cables are deprecated, replaced by Extended Power capable cables.",
+      "spoken": "Standard Power 5 amp cables are deprecated, replaced by Extended Power capable cables."
+    },
+    {
+      "start": 57.736,
+      "end": 63.382,
+      "subtitle": "Section 4.9: every full-featured Type-C cable must be electronically marked.",
+      "spoken": "Section 4.9: every full-featured Type-C cable must be electronically marked."
+    },
+    {
+      "start": 63.642,
+      "end": 68.401,
+      "subtitle": "A USB 2.0 Type-C cable may have a marker, but does not have to.",
+      "spoken": "A USB 2.0 Type-C cable may have a marker, but does not have to."
+    },
+    {
+      "start": 68.661,
+      "end": 74.712,
+      "subtitle": "The introduction adds: full-featured, or rated above 3 amps, means electronically marked.",
+      "spoken": "The introduction adds: full-featured, or rated above 3 amps, means electronically marked."
+    },
+    {
+      "start": 74.972,
+      "end": 80.215,
+      "subtitle": "So \"up to 3 amps needs no chip\" is only true for cables that are not full-featured.",
+      "spoken": "So \"up to 3 amps needs no chip\" is only true for cables that are not full-featured."
+    },
+    {
+      "start": 80.475,
+      "end": 85.974,
+      "subtitle": "A SuperSpeed cable is full-featured, so it needs a marker even below 3 amps.",
+      "spoken": "A Super Speed cable is full-featured, so it needs a marker even below 3 amps."
+    },
+    {
+      "start": 86.234,
+      "end": 90.352,
+      "subtitle": "The marker chip answers a Discover Identity sent to SOP prime.",
+      "spoken": "The marker chip answers a Discover Identity sent to SOP prime."
+    },
+    {
+      "start": 90.612,
+      "end": 93.846,
+      "subtitle": "It reports current capability, performance, and vendor.",
+      "spoken": "It reports current capability, performance, and vendor."
+    },
+    {
+      "start": 94.106,
+      "end": 100.175,
+      "subtitle": "Existing Standard Power 5 amp cables are deprecated, replaced by Extended Power cables.",
+      "spoken": "Existing Standard Power 5 amp cables are deprecated, replaced by Extended Power cables."
+    },
+    {
+      "start": 100.435,
+      "end": 106.331,
+      "subtitle": "A note says the intent is that every 5 amp cable is an Extended Power capable version.",
+      "spoken": "A note says the intent is that every 5 amp cable is an Extended Power capable version."
+    },
+    {
+      "start": 106.591,
+      "end": 113.017,
+      "subtitle": "If an analyzer shows SOP but no SOP prime, nobody asked the cable, or it has no chip.",
+      "spoken": "If an analyzer shows SOP but no SOP prime, nobody asked the cable, or it has no chip."
+    },
+    {
+      "start": 113.867,
+      "end": 119.53,
+      "subtitle": "Before an explicit contract, the power source may use SOP prime to discover the cable.",
+      "spoken": "Before an explicit contract, the power source may use SOP prime to discover the cable."
+    },
+    {
+      "start": 119.79,
+      "end": 125.773,
+      "subtitle": "After the contract, only the VCONN source may talk to SOP prime and SOP double prime.",
+      "spoken": "After the contract, only the V conn source may talk to SOP prime and SOP double prime."
+    },
+    {
+      "start": 126.033,
+      "end": 130.667,
+      "subtitle": "That is section 4.9, which points to section 6.1.1.",
+      "spoken": "That is section 4.9, which points to section 6.1.1."
+    },
+    {
+      "start": 130.927,
+      "end": 135.525,
+      "subtitle": "Becoming the downstream-facing data role does not grant the right to query the cable.",
+      "spoken": "Becoming the downstream-facing data role does not grant the right to query the cable."
+    },
+    {
+      "start": 135.785,
+      "end": 141.432,
+      "subtitle": "To query the cable, become the VCONN source first. VCONN swap is a separate message.",
+      "spoken": "To query the cable, become the V conn source first. V conn swap is a separate message."
+    },
+    {
+      "start": 141.692,
+      "end": 146.991,
+      "subtitle": "Once a cable can use VCONN, it must run only from VCONN, not keep relying on VBUS.",
+      "spoken": "Once a cable can use V conn, it must run only from V conn, not keep relying on V bus."
+    },
+    {
+      "start": 147.251,
+      "end": 152.818,
+      "subtitle": "If VCONN arrives later than VBUS, the cable must switch over within tVCONNSwitch.",
+      "spoken": "If V conn arrives later than V bus, the cable must switch over within t V conn Switch."
+    },
+    {
+      "start": 153.078,
+      "end": 158.925,
+      "subtitle": "We will not give a millisecond value for tVCONNSwitch. Its table is not in that section.",
+      "spoken": "We will not give a millisecond value for t V conn Switch. Its table is not in that section."
+    },
+    {
+      "start": 159.185,
+      "end": 165.931,
+      "subtitle": "Without VCONN, a cable must not disturb sink detection, current advertising, or PD on CC.",
+      "spoken": "Without V conn, a cable must not disturb sink detection, current advertising, or PD on CC."
+    },
+    {
+      "start": 166.781,
+      "end": 171.236,
+      "subtitle": "An alternate mode lets the SuperSpeed pin pairs carry a different protocol.",
+      "spoken": "An alternate mode lets the Super Speed pin pairs carry a different protocol."
+    },
+    {
+      "start": 171.496,
+      "end": 176.804,
+      "subtitle": "USB 2.0 D+ and D− stay in place, so without an alternate mode,",
+      "spoken": "USB 2.0 D plus and D minus stay in place, so without an alternate mode,"
+    },
+    {
+      "start": 177.064,
+      "end": 180.103,
+      "subtitle": "the device can still be used as ordinary USB.",
+      "spoken": "the device can still be used as ordinary USB."
+    },
+    {
+      "start": 180.363,
+      "end": 187.133,
+      "subtitle": "Entry uses vendor-defined messages, type value 15. The power episodes recheck the message table.",
+      "spoken": "Entry uses vendor-defined messages, type value 15. The power episodes recheck the message table."
+    },
+    {
+      "start": 187.393,
+      "end": 192.957,
+      "subtitle": "The usual commands are Discover Identity, Discover SVIDs, Discover Modes, and Enter Mode.",
+      "spoken": "The usual commands are Discover Identity, Discover SVIDs, Discover Modes, and Enter Mode."
+    },
+    {
+      "start": 193.217,
+      "end": 197.454,
+      "subtitle": "Query the cable with SOP prime. Query the port with SOP.",
+      "spoken": "Query the cable with SOP prime. Query the port with SOP."
+    },
+    {
+      "start": 197.714,
+      "end": 202.719,
+      "subtitle": "Only after the port accepts Enter Mode do both sides flip their switches to the new protocol.",
+      "spoken": "Only after the port accepts Enter Mode do both sides flip their switches to the new protocol."
+    },
+    {
+      "start": 202.979,
+      "end": 209.044,
+      "subtitle": "Flip before the ACK, and the partner still waits for SuperSpeed training. The link errors out.",
+      "spoken": "Flip before the ACK, and the partner still waits for Super Speed training. The link errors out."
+    },
+    {
+      "start": 209.304,
+      "end": 214.696,
+      "subtitle": "In a capture, the DisplayPort alternate mode ID is 0xFF01.",
+      "spoken": "In a capture, the Display Port alternate mode ID is hex F F 0 1."
+    },
+    {
+      "start": 214.956,
+      "end": 219.643,
+      "subtitle": "The Type-C spec body only uses DisplayPort as an example in an appendix,",
+      "spoken": "The Type-C spec body only uses Display Port as an example in an appendix,"
+    },
+    {
+      "start": 219.903,
+      "end": 223.156,
+      "subtitle": "and does not define that hex value in its main text.",
+      "spoken": "and does not define that hex value in its main text."
+    },
+    {
+      "start": 224.006,
+      "end": 230.299,
+      "subtitle": "Rp's 3 amps is the top of Type-C current advertising. Above that come PD power objects.",
+      "spoken": "Rp's 3 amps is the top of Type-C current advertising. Above that come PD power objects."
+    },
+    {
+      "start": 230.559,
+      "end": 235.973,
+      "subtitle": "If a power object offers more than 3 amps, the source must first know the cable allows it.",
+      "spoken": "If a power object offers more than 3 amps, the source must first know the cable allows it."
+    },
+    {
+      "start": 236.233,
+      "end": 241.305,
+      "subtitle": "Sending 5 amps without knowing the cable's capability overloads an unmarked cable.",
+      "spoken": "Sending 5 amps without knowing the cable's capability overloads an unmarked cable."
+    },
+    {
+      "start": 241.565,
+      "end": 247.398,
+      "subtitle": "After its first contract, an Extended Power source must also discover the cable plug in time.",
+      "spoken": "After its first contract, an Extended Power source must also discover the cable plug in time."
+    },
+    {
+      "start": 247.658,
+      "end": 251.037,
+      "subtitle": "That limit is in the PD timers: 2 seconds.",
+      "spoken": "That limit is in the PD timers: 2 seconds."
+    },
+    {
+      "start": 251.297,
+      "end": 254.659,
+      "subtitle": "Its name is tEPRSourceCableDiscovery.",
+      "spoken": "Its name is t E P R Source Cable Discovery."
+    },
+    {
+      "start": 254.919,
+      "end": 258.92,
+      "subtitle": "It is counted from the GoodCRC that acknowledges PS_RDY.",
+      "spoken": "It is counted from the Good CRC that acknowledges PS RDY."
+    },
+    {
+      "start": 259.18,
+      "end": 263.255,
+      "subtitle": "That is PD spec section 7.31.18.4.",
+      "spoken": "That is PD spec section 7.31.18.4."
+    },
+    {
+      "start": 263.515,
+      "end": 269.544,
+      "subtitle": "So the e-marker is not asked once and forgotten. An Extended Power contract asks again.",
+      "spoken": "So the e-marker is not asked once and forgotten. An Extended Power contract asks again."
+    },
+    {
+      "start": 270.394,
+      "end": 276.235,
+      "subtitle": "Full-featured cables, or cables rated above 3 amps, must be electronically marked.",
+      "spoken": "Full-featured cables, or cables rated above 3 amps, must be electronically marked."
+    },
+    {
+      "start": 276.495,
+      "end": 283.101,
+      "subtitle": "SOP is for ports, SOP prime for the cable. After a contract, only the VCONN source asks it.",
+      "spoken": "SOP is for ports, SOP prime for the cable. After a contract, only the V conn source asks it."
+    },
+    {
+      "start": 283.361,
+      "end": 289.732,
+      "subtitle": "Alternate modes discover identity, SVIDs, and modes, and rewire the pins only after acceptance.",
+      "spoken": "Alternate modes discover identity, SVIDs, and modes, and rewire the pins only after acceptance."
+    },
+    {
+      "start": 289.992,
+      "end": 293.921,
+      "subtitle": "DisplayPort's FF01 is a value from the knowledge base.",
+      "spoken": "DisplayPort's F F 0 1 is a value from the knowledge base."
+    },
+    {
+      "start": 294.182,
+      "end": 301.236,
+      "subtitle": "Standard Power 5 amp cables are deprecated. Extended Power cable discovery has a 2 second limit.",
+      "spoken": "Standard Power 5 amp cables are deprecated. Extended Power cable discovery has a 2 second limit."
+    },
+    {
+      "start": 302.086,
+      "end": 307.472,
+      "subtitle": "Next episode leaves Type-C's CC and goes back to charging on older Type-A ports.",
+      "spoken": "Next episode leaves Type-C's CC and goes back to charging on older Type-A ports."
+    },
+    {
+      "start": 307.732,
+      "end": 313.186,
+      "subtitle": "BC 1.2 primary detection is not just \"check whether D+ and D− are shorted\".",
+      "spoken": "BC 1.2 primary detection is not just \"check whether D plus and D minus are shorted\"."
+    },
+    {
+      "start": 313.446,
+      "end": 317.833,
+      "subtitle": "The device puts 0.5 to 0.7 volts on D+,",
+      "spoken": "The device puts 0.5 to 0.7 volts on D plus,"
+    },
+    {
+      "start": 318.093,
+      "end": 323.238,
+      "subtitle": "then compares D− against 0.25 to 0.4 volts.",
+      "spoken": "then compares D minus against 0.25 to 0.4 volts."
+    }
+  ]
+}

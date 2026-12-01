@@ -1,202 +1,412 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "en-US-AvaMultilingualNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 395.521,
   "cues": [
     {
+      "start": 0.4,
+      "end": 5.529,
       "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "start": null,
-      "end": null
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
     },
     {
-      "subtitle": "Numbers follow the spec-check table in the show notes.",
-      "spoken": "Numbers follow the spec-check table in the show notes.",
-      "start": null,
-      "end": null
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
     },
     {
-      "subtitle": "This album reads the timing table.",
-      "spoken": "This album reads the timing table.",
-      "start": null,
-      "end": null
+      "start": 9.031,
+      "end": 12.012,
+      "subtitle": "This album is USB Advanced, four episodes.",
+      "spoken": "This album is USB Advanced, four episodes."
     },
     {
-      "subtitle": "This episode is how wide a reset is, and the chirp window.",
-      "spoken": "This episode is how wide a reset is, and the chirp window.",
-      "start": null,
-      "end": null
+      "start": 12.272,
+      "end": 15.711,
+      "subtitle": "The Intermediate course already covered port reset and suspend.",
+      "spoken": "The Intermediate course already covered port reset and suspend."
     },
     {
-      "subtitle": "A downstream reset and a root-port reset do not share one minimum.",
-      "spoken": "A downstream reset and a root-port reset do not share one minimum.",
-      "start": null,
-      "end": null
+      "start": 15.971,
+      "end": 22.442,
+      "subtitle": "This episode walks the reset and high-speed handshake windows through section 7.1.7.5.",
+      "spoken": "This episode walks the reset and high-speed handshake windows through section 7.1.7.5."
     },
     {
-      "subtitle": "The device detects reset on a much shorter SE0.",
-      "spoken": "The device detects reset on a much shorter SE0.",
-      "start": null,
-      "end": null
+      "start": 23.292,
+      "end": 29.117,
+      "subtitle": "A hub's downstream reset is 10 to 20 milliseconds. A root port's is at least 50.",
+      "spoken": "A hub's downstream reset is 10 to 20 milliseconds. A root port's is at least 50."
     },
     {
-      "subtitle": "Chirp K has a window. Longer is not better.",
-      "spoken": "Chirp K has a window. Longer is not better.",
-      "start": null,
-      "end": null
+      "start": 29.377,
+      "end": 35.576,
+      "subtitle": "A device decides it is being reset after seeing just 2.5 microseconds of SE0.",
+      "spoken": "A device decides it is being reset after seeing just 2.5 microseconds of S E zero."
     },
     {
-      "subtitle": "With no alternating K and J, the device stays at full speed.",
-      "spoken": "With no alternating K and J, the device stays at full speed.",
-      "start": null,
-      "end": null
+      "start": 35.836,
+      "end": 42.344,
+      "subtitle": "The device's chirp K is 1 to 7 milliseconds. Each host chirp is 40 to 60 microseconds.",
+      "spoken": "The device's chirp K is 1 to 7 milliseconds. Each host chirp is 40 to 60 microseconds."
     },
     {
-      "subtitle": "A hub downstream reset is at least 10 milliseconds. The name is TDRST.",
-      "spoken": "A hub downstream reset is at least 10 milliseconds. The name is TDRST.",
-      "start": null,
-      "end": null
+      "start": 42.604,
+      "end": 49.538,
+      "subtitle": "With no K-J alternation seen, the device falls back to full-speed within 1 to 2.5 milliseconds.",
+      "spoken": "With no K-J alternation seen, the device falls back to full-speed within 1 to 2.5 milliseconds."
     },
     {
-      "subtitle": "The section is USB 2.0 7.1.7.5.",
-      "spoken": "The section is USB 2.0 7.1.7.5.",
-      "start": null,
-      "end": null
+      "start": 49.798,
+      "end": 53.985,
+      "subtitle": "These windows are steps in order, not interchangeable \"few milliseconds\".",
+      "spoken": "These windows are steps in order, not interchangeable \"few milliseconds\"."
     },
     {
-      "subtitle": "A root-port reset is wider. The minimum is 50 milliseconds. The name is TDRSTR.",
-      "spoken": "A root-port reset is wider. The minimum is 50 milliseconds. The name is TDRSTR.",
-      "start": null,
-      "end": null
+      "start": 54.835,
+      "end": 61.211,
+      "subtitle": "A hub drives its downstream port to SE0. That reset is called TDRST.",
+      "spoken": "A hub drives its downstream port to S E zero. That reset is called T D R S T."
     },
     {
-      "subtitle": "A root port may reset in pieces. The gap between pieces is under 3 milliseconds.",
-      "spoken": "A root port may reset in pieces. The gap between pieces is under 3 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 61.471,
+      "end": 67.115,
+      "subtitle": "In response to SetPortFeature, it lasts at least 10 and at most 20 milliseconds.",
+      "spoken": "In response to Set Port Feature, it lasts at least 10 and at most 20 milliseconds."
     },
     {
-      "subtitle": "That gap is TRHRSI. Each piece of SE0 is still at least 10 milliseconds.",
-      "spoken": "That gap is TRHRSI. Each piece of SE0 is still at least 10 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 67.375,
+      "end": 72.573,
+      "subtitle": "That is section 7.1.7.5, Table 7-13.",
+      "spoken": "That is section 7.1.7.5, Table 7 dash 13."
     },
     {
-      "subtitle": "The device detects reset from upstream SE0 of at least 2.5 microseconds.",
-      "spoken": "The device detects reset from upstream SE0 of at least 2.5 microseconds.",
-      "start": null,
-      "end": null
+      "start": 72.833,
+      "end": 80.532,
+      "subtitle": "A root port drives it wider, at least 50 milliseconds: TDRSTR. The table gives no upper limit.",
+      "spoken": "A root port drives it wider, at least 50 milliseconds: T D R S T R. The table gives no upper limit."
     },
     {
-      "subtitle": "The name is TDETRST. Do not merge it with the host's 10 milliseconds.",
-      "spoken": "The name is TDETRST. Do not merge it with the host's 10 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 80.792,
+      "end": 83.128,
+      "subtitle": "A root port may do it in several pieces.",
+      "spoken": "A root port may do it in several pieces."
     },
     {
-      "subtitle": "From full speed, the high-speed handshake window is 2.5 microseconds to 3.0 milliseconds.",
-      "spoken": "From full speed, the high-speed handshake window is 2.5 microseconds to 3.0 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 83.388,
+      "end": 87.114,
+      "subtitle": "Each piece of SE0 is still at least 10 milliseconds.",
+      "spoken": "Each piece of S E zero is still at least 10 milliseconds."
     },
     {
-      "subtitle": "The name is TWTRSTFS, still section 7.1.7.5.",
-      "spoken": "The name is TWTRSTFS, still section 7.1.7.5.",
-      "start": null,
-      "end": null
+      "start": 87.374,
+      "end": 93.202,
+      "subtitle": "The gap between pieces must be under 3 milliseconds. That is TRHRSI.",
+      "spoken": "The gap between pieces must be under 3 milliseconds. That is T R H R S I."
     },
     {
-      "subtitle": "A device already at high speed falls back in a window of 3.0 to 3.125 milliseconds.",
-      "spoken": "A device already at high speed falls back in a window of 3.0 to 3.125 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 93.462,
+      "end": 98.291,
+      "subtitle": "If a gap grows long enough to look like suspend, the device goes to the wrong state.",
+      "spoken": "If a gap grows long enough to look like suspend, the device goes to the wrong state."
     },
     {
-      "subtitle": "After the fallback, it samples the bus for 100 to 875 microseconds.",
-      "spoken": "After the fallback, it samples the bus for 100 to 875 microseconds.",
-      "start": null,
-      "end": null
+      "start": 98.551,
+      "end": 105.808,
+      "subtitle": "The device itself detects reset from upstream SE0, with a minimum of only 2.5 microseconds.",
+      "spoken": "The device itself detects reset from upstream S E zero, with a minimum of only 2.5 microseconds."
     },
     {
-      "subtitle": "These are windows in the procedure, not a vague wait.",
-      "spoken": "These are windows in the procedure, not a vague wait.",
-      "start": null,
-      "end": null
+      "start": 106.068,
+      "end": 109.397,
+      "subtitle": "That one is TDETRST.",
+      "spoken": "That one is T D E T R S T."
     },
     {
-      "subtitle": "Device chirp K lasts 1.0 to 7.0 milliseconds.",
-      "spoken": "Device chirp K lasts 1.0 to 7.0 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 109.657,
+      "end": 115.517,
+      "subtitle": "Do not file the device's 2.5 microseconds and the host's 10 milliseconds as one action.",
+      "spoken": "Do not file the device's 2.5 microseconds and the host's 10 milliseconds as one action."
     },
     {
-      "subtitle": "The hub ignores a glitch shorter than 2.5 microseconds.",
-      "spoken": "The hub ignores a glitch shorter than 2.5 microseconds.",
-      "start": null,
-      "end": null
+      "start": 115.777,
+      "end": 120.843,
+      "subtitle": "The host drives it that long so every device on the path sees it, and finishes the handshake.",
+      "spoken": "The host drives it that long so every device on the path sees it, and finishes the handshake."
     },
     {
-      "subtitle": "The hub starts its K and J reply within 100 microseconds.",
-      "spoken": "The hub starts its K and J reply within 100 microseconds.",
-      "start": null,
-      "end": null
+      "start": 121.103,
+      "end": 124.983,
+      "subtitle": "The device only needs to confirm it is not a burst of short glitches.",
+      "spoken": "The device only needs to confirm it is not a burst of short glitches."
     },
     {
-      "subtitle": "Each chirp bit is 40 to 60 microseconds.",
-      "spoken": "Each chirp bit is 40 to 60 microseconds.",
-      "start": null,
-      "end": null
+      "start": 125.833,
+      "end": 130.907,
+      "subtitle": "A high-speed-capable device starts reset still looking full-speed, with its pull-up on.",
+      "spoken": "A high-speed-capable device starts reset still looking full-speed, with its pull-up on."
     },
     {
-      "subtitle": "The sequence stops 100 to 500 microseconds before reset ends.",
-      "spoken": "The sequence stops 100 to 500 microseconds before reset ends.",
-      "start": null,
-      "end": null
+      "start": 131.167,
+      "end": 134.324,
+      "subtitle": "It must begin the high-speed handshake inside a window.",
+      "spoken": "It must begin the high-speed handshake inside a window."
     },
     {
-      "subtitle": "After enough alternation, the device moves to high speed within 500 microseconds.",
-      "spoken": "After enough alternation, the device moves to high speed within 500 microseconds.",
-      "start": null,
-      "end": null
+      "start": 134.584,
+      "end": 139.6,
+      "subtitle": "Starting from full-speed, that window is TWTRSTFS.",
+      "spoken": "Starting from full-speed, that window is T W T R S T F S."
     },
     {
-      "subtitle": "If 1.0 to 2.5 milliseconds pass with no KJKJKJ, it stays at full speed.",
-      "spoken": "If 1.0 to 2.5 milliseconds pass with no KJKJKJ, it stays at full speed.",
-      "start": null,
-      "end": null
+      "start": 139.86,
+      "end": 145.743,
+      "subtitle": "At the earliest 2.5 microseconds, at the latest 3.0 milliseconds.",
+      "spoken": "At the earliest 2.5 microseconds, at the latest 3.0 milliseconds."
     },
     {
-      "subtitle": "Only the bounds in the timing table are spoken. Older corrected numbers are not.",
-      "spoken": "Only the bounds in the timing table are spoken. Older corrected numbers are not.",
-      "start": null,
-      "end": null
+      "start": 146.003,
+      "end": 152.539,
+      "subtitle": "Too early, and reset has not been recognized yet. Too late, and the host is ready to end reset.",
+      "spoken": "Too early, and reset has not been recognized yet. Too late, and the host is ready to end reset."
     },
     {
-      "subtitle": "Downstream reset at least 10 milliseconds. Root port at least 50.",
-      "spoken": "Downstream reset at least 10 milliseconds. Root port at least 50.",
-      "start": null,
-      "end": null
+      "start": 152.799,
+      "end": 160.195,
+      "subtitle": "A device already in high-speed first reverts to full-speed, in 3.0 to 3.125 milliseconds.",
+      "spoken": "A device already in high-speed first reverts to full-speed, in 3.0 to 3.125 milliseconds."
     },
     {
-      "subtitle": "Device chirp K is 1 to 7 milliseconds. Each bit is 40 to 60 microseconds.",
-      "spoken": "Device chirp K is 1 to 7 milliseconds. Each bit is 40 to 60 microseconds.",
-      "start": null,
-      "end": null
+      "start": 160.455,
+      "end": 163.545,
+      "subtitle": "That one is TWTREV.",
+      "spoken": "That one is T W T R E V."
     },
     {
-      "subtitle": "No alternating sequence, and it falls back inside 1.0 to 2.5 milliseconds.",
-      "spoken": "No alternating sequence, and it falls back inside 1.0 to 2.5 milliseconds.",
-      "start": null,
-      "end": null
+      "start": 163.805,
+      "end": 173.344,
+      "subtitle": "After reverting, it samples the bus in a window of 100 to 875 microseconds, called TWTRSTHS.",
+      "spoken": "After reverting, it samples the bus in a window of 100 to 875 microseconds, called T W T R S T H S."
     },
     {
-      "subtitle": "Next matches suspend and resume to the same table.",
-      "spoken": "Next matches suspend and resume to the same table.",
-      "start": null,
-      "end": null
+      "start": 173.603,
+      "end": 179.346,
+      "subtitle": "These are step 3 timings. On an analyzer, pick the window by the device's previous speed.",
+      "spoken": "These are step 3 timings. On an analyzer, pick the window by the device's previous speed."
+    },
+    {
+      "start": 179.606,
+      "end": 184.596,
+      "subtitle": "A full-speed-only device does no chirp. It simply waits out those 10 milliseconds.",
+      "spoken": "A full-speed-only device does no chirp. It simply waits out those 10 milliseconds."
+    },
+    {
+      "start": 185.446,
+      "end": 190.693,
+      "subtitle": "The chirp K the device sends lasts 1.0 to 7.0 milliseconds.",
+      "spoken": "The chirp K the device sends lasts 1.0 to 7.0 milliseconds."
+    },
+    {
+      "start": 190.953,
+      "end": 198.499,
+      "subtitle": "Those are TUCH and TUCHEND, still step 4 of section 7.1.7.5.",
+      "spoken": "Those are T U C H and T U C H E N D, still step 4 of section 7.1.7.5."
+    },
+    {
+      "start": 198.759,
+      "end": 204.312,
+      "subtitle": "A hub must filter out glitches shorter than 2.5 microseconds before it accepts a chirp.",
+      "spoken": "A hub must filter out glitches shorter than 2.5 microseconds before it accepts a chirp."
+    },
+    {
+      "start": 204.572,
+      "end": 207.462,
+      "subtitle": "That filter is TFILT.",
+      "spoken": "That filter is T F I L T."
+    },
+    {
+      "start": 207.722,
+      "end": 213.437,
+      "subtitle": "It is the same size as the 2.5 microsecond reset detection, but it is not the same step.",
+      "spoken": "It is the same size as the 2.5 microsecond reset detection, but it is not the same step."
+    },
+    {
+      "start": 213.697,
+      "end": 221.154,
+      "subtitle": "The hub must begin alternating K and J within 100 microseconds. That is TWTDCH.",
+      "spoken": "The hub must begin alternating K and J within 100 microseconds. That is T W T D C H."
+    },
+    {
+      "start": 221.414,
+      "end": 227.739,
+      "subtitle": "Each chirp is 40 to 60 microseconds wide. That is TDCHBIT.",
+      "spoken": "Each chirp is 40 to 60 microseconds wide. That is T D C H B I T."
+    },
+    {
+      "start": 227.999,
+      "end": 234.129,
+      "subtitle": "The unit is microseconds. Call each chirp a millisecond, and they no longer fit inside reset.",
+      "spoken": "The unit is microseconds. Call each chirp a millisecond, and they no longer fit inside reset."
+    },
+    {
+      "start": 234.389,
+      "end": 242.059,
+      "subtitle": "The alternation must stop 100 to 500 microseconds before reset ends. That is TDCHSE0.",
+      "spoken": "The alternation must stop 100 to 500 microseconds before reset ends. That is T D C H S E 0."
+    },
+    {
+      "start": 242.319,
+      "end": 247.1,
+      "subtitle": "Once the device sees chirp K, J, K, J, K, J,",
+      "spoken": "Once the device sees chirp K, J, K, J, K, J,"
+    },
+    {
+      "start": 247.36,
+      "end": 253.216,
+      "subtitle": "within 500 microseconds it drops its full-speed pull-up and enables high-speed termination.",
+      "spoken": "within 500 microseconds it drops its full-speed pull-up and enables high-speed termination."
+    },
+    {
+      "start": 253.476,
+      "end": 263.923,
+      "subtitle": "That 500 microseconds is TWTHS. Step 8a of section 7.1.7.5 describes exactly this sequence.",
+      "spoken": "That 500 microseconds is T W T H S. Step 8a of section 7.1.7.5 describes exactly this sequence."
+    },
+    {
+      "start": 264.183,
+      "end": 270.01,
+      "subtitle": "If, at least 1.0 and at most 2.5 milliseconds after its own chirp ends,",
+      "spoken": "If, at least 1.0 and at most 2.5 milliseconds after its own chirp ends,"
+    },
+    {
+      "start": 270.27,
+      "end": 272.32,
+      "subtitle": "it still has not seen that sequence,",
+      "spoken": "it still has not seen that sequence,"
+    },
+    {
+      "start": 272.58,
+      "end": 279.608,
+      "subtitle": "the device must revert to full-speed default and wait for reset to end. That window is TWTFS.",
+      "spoken": "the device must revert to full-speed default and wait for reset to end. That window is T W T F S."
+    },
+    {
+      "start": 279.868,
+      "end": 286.284,
+      "subtitle": "So failure is not \"chirp again\". It is back to full-speed, and enumeration goes on from there.",
+      "spoken": "So failure is not \"chirp again\". It is back to full-speed, and enumeration goes on from there."
+    },
+    {
+      "start": 287.134,
+      "end": 293.74,
+      "subtitle": "First measure the total length of SE0. On a hub port, it should be 10 to 20 milliseconds.",
+      "spoken": "First measure the total length of S E zero. On a hub port, it should be 10 to 20 milliseconds."
+    },
+    {
+      "start": 294.0,
+      "end": 297.684,
+      "subtitle": "Shorter than 10, or longer than 20, fails.",
+      "spoken": "Shorter than 10, or longer than 20, fails."
+    },
+    {
+      "start": 297.944,
+      "end": 303.938,
+      "subtitle": "A root port under 50 milliseconds fails too. If it is split, check every piece reaches 10.",
+      "spoken": "A root port under 50 milliseconds fails too. If it is split, check every piece reaches 10."
+    },
+    {
+      "start": 304.198,
+      "end": 310.76,
+      "subtitle": "Then look inside SE0 for the device's long K. It should be one long millisecond-scale stretch.",
+      "spoken": "Then look inside S E zero for the device's long K. It should be one long millisecond-scale stretch."
+    },
+    {
+      "start": 311.02,
+      "end": 315.565,
+      "subtitle": "The short tens-of-microseconds pieces are the hub's alternation that follows.",
+      "spoken": "The short tens-of-microseconds pieces are the hub's alternation that follows."
+    },
+    {
+      "start": 315.825,
+      "end": 322.033,
+      "subtitle": "A long K with no alternation means the device gives up high-speed within TWTFS.",
+      "spoken": "A long K with no alternation means the device gives up high-speed within T W T F S."
+    },
+    {
+      "start": 322.293,
+      "end": 328.84,
+      "subtitle": "Port status then ends at full-speed: bits 9 and 10 both 0, as the Intermediate course explained.",
+      "spoken": "Port status then ends at full-speed: bits 9 and 10 both 0, as the Intermediate course explained."
+    },
+    {
+      "start": 329.1,
+      "end": 335.023,
+      "subtitle": "If alternation is there but the device misses high-speed termination within 500 microseconds,",
+      "spoken": "If alternation is there but the device misses high-speed termination within 500 microseconds,"
+    },
+    {
+      "start": 335.283,
+      "end": 337.338,
+      "subtitle": "the device violates step 8a.",
+      "spoken": "the device violates step 8a."
+    },
+    {
+      "start": 337.598,
+      "end": 343.046,
+      "subtitle": "Then the two sides may disagree on speed when reset ends, and enumeration will go wrong.",
+      "spoken": "Then the two sides may disagree on speed when reset ends, and enumeration will go wrong."
+    },
+    {
+      "start": 343.896,
+      "end": 351.526,
+      "subtitle": "Reset lasts 10 milliseconds or more, 50 at a root port. A device detects it in 2.5 microseconds.",
+      "spoken": "Reset lasts 10 milliseconds or more, 50 at a root port. A device detects it in 2.5 microseconds."
+    },
+    {
+      "start": 351.786,
+      "end": 357.645,
+      "subtitle": "Chirp K is 1 to 7 milliseconds. Each hub chirp is 40 to 60 microseconds.",
+      "spoken": "Chirp K is 1 to 7 milliseconds. Each hub chirp is 40 to 60 microseconds."
+    },
+    {
+      "start": 357.905,
+      "end": 363.634,
+      "subtitle": "After six alternating chirps, the device enters high-speed within 500 microseconds.",
+      "spoken": "After six alternating chirps, the device enters high-speed within 500 microseconds."
+    },
+    {
+      "start": 363.894,
+      "end": 368.908,
+      "subtitle": "If it sees none, it reverts to full-speed within 1 to 2.5 milliseconds.",
+      "spoken": "If it sees none, it reverts to full-speed within 1 to 2.5 milliseconds."
+    },
+    {
+      "start": 369.168,
+      "end": 375.026,
+      "subtitle": "Chirps are in microseconds. The whole handshake fits inside those few milliseconds of reset.",
+      "spoken": "Chirps are in microseconds. The whole handshake fits inside those few milliseconds of reset."
+    },
+    {
+      "start": 375.876,
+      "end": 385.255,
+      "subtitle": "Next episode goes over suspend and resume again, against sections 7.1.7.6 and 7.1.7.7.",
+      "spoken": "Next episode goes over suspend and resume again, against sections 7.1.7.6 and 7.1.7.7."
+    },
+    {
+      "start": 385.515,
+      "end": 389.488,
+      "subtitle": "The Intermediate course already separated 3 milliseconds from 10.",
+      "spoken": "The Intermediate course already separated 3 milliseconds from 10."
+    },
+    {
+      "start": 389.748,
+      "end": 394.721,
+      "subtitle": "Here the 20 millisecond resume and the 5 millisecond remote-wake wait share one timeline.",
+      "spoken": "Here the 20 millisecond resume and the 5 millisecond remote-wake wait share one timeline."
     }
   ]
 }

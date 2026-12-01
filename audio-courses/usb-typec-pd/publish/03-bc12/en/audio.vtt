@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.771
+Every number follows the spec-check table in the show notes.
+
+00:00:09.031 --> 00:00:13.605
+This album is Type-C and USB PD. This is episode three.
+
+00:00:13.865 --> 00:00:18.830
+Type-C advertises current on CC. Older Type-A ports have no CC.
+
+00:00:19.090 --> 00:00:27.251
+BC 1.2 puts charger advertising on D+ and D−. This episode covers only its three port types.
+
+00:00:28.101 --> 00:00:33.790
+Standard downstream, charging downstream, and dedicated charging ports have different limits.
+
+00:00:34.050 --> 00:00:40.093
+Primary detection: the device puts 0.5 to 0.7 volts on D+,
+
+00:00:40.353 --> 00:00:45.638
+and checks whether D− rises above 0.25 to 0.4 volts.
+
+00:00:45.898 --> 00:00:53.664
+A dedicated charging port joins D+ and D− through at most 200 ohms, so D− follows D+ up.
+
+00:00:53.924 --> 00:00:58.883
+Only secondary detection tells a dedicated charging port from a charging downstream port.
+
+00:00:59.143 --> 00:01:06.028
+A device may draw up to 1.5 amps from a charger port. The port itself may be rated up to 5 amps.
+
+00:01:06.878 --> 00:01:10.600
+A standard downstream port is an ordinary host or hub port.
+
+00:01:10.860 --> 00:01:19.050
+Once configured and not suspended, a device may draw up to 500 milliamps: ICFG_MAX in Table 5-2.
+
+00:01:19.310 --> 00:01:23.490
+On a SuperSpeed port, that limit becomes 900 milliamps.
+
+00:01:23.750 --> 00:01:28.364
+The unit load also changes from 100 milliamps to 150 milliamps.
+
+00:01:28.624 --> 00:01:34.194
+A charging downstream port is still a host or hub port, but it also charges under this spec.
+
+00:01:34.454 --> 00:01:42.408
+Its rated current, ICDP, is 1.5 to 5.0 amps. The 5 amps is a safety limit
+
+00:01:42.668 --> 00:01:44.955
+taken from USB 2.0.
+
+00:01:45.215 --> 00:01:53.924
+A dedicated charging port does not act as a host. Its rated current, IDCP, is 0.5 to 5.0 amps.
+
+00:01:54.184 --> 00:02:00.770
+A portable device drawing from a charger port is limited by IDEV_CHG, at most 1.5 amps.
+
+00:02:01.030 --> 00:02:08.127
+A port that can supply 5 amps does not mean every device may draw 5. The device limit is 1.5.
+
+00:02:08.977 --> 00:02:15.334
+Section 3.2.4: during primary detection, the device turns on VDP_SRC,
+
+00:02:15.594 --> 00:02:18.413
+and compares D− against VDAT_REF.
+
+00:02:18.673 --> 00:02:25.767
+VDP_SRC and VDM_SRC are both 0.5 to 0.7 volts, Table 5-1.
+
+00:02:26.027 --> 00:02:30.178
+VDAT_REF is 0.25 to 0.4 volts.
+
+00:02:30.438 --> 00:02:36.042
+A dedicated charging port must join D+ and D− through RDCP_DAT.
+
+00:02:36.302 --> 00:02:40.580
+That resistance is at most 200 ohms, Table 5-3.
+
+00:02:40.840 --> 00:02:46.801
+So the voltage on D− comes close to the 0.5 to 0.7 volts on D+,
+
+00:02:47.061 --> 00:02:49.457
+and rises above VDAT_REF.
+
+00:02:49.717 --> 00:02:58.200
+A standard downstream port has a 14.25 to 24.8 kilohm pull-down on D−, so D− cannot rise.
+
+00:02:58.460 --> 00:03:04.186
+If primary detection fails, it is a standard downstream port, with normal configured current.
+
+00:03:04.446 --> 00:03:11.507
+The device may also compare D− against VLGC, so it does not mistake a PS/2 port for a charger.
+
+00:03:11.767 --> 00:03:19.758
+VLGC is 0.8 to 2.0 volts. Below 0.8 volts is VLGC_LOW.
+
+00:03:20.018 --> 00:03:24.394
+"Check whether the two wires are shorted" describes how a dedicated port is built.
+
+00:03:24.654 --> 00:03:29.043
+The device's actual test is whether D− crosses VDAT_REF.
+
+00:03:29.893 --> 00:03:35.714
+Primary detection can only say: this is a dedicated port or a charging downstream port.
+
+00:03:35.974 --> 00:03:40.930
+If the device is not ready to be enumerated yet, it must run secondary detection.
+
+00:03:41.190 --> 00:03:47.624
+Secondary detection turns off the source on D+, puts VDM_SRC on D− instead,
+
+00:03:47.884 --> 00:03:51.033
+and compares D+ against VDAT_REF.
+
+00:03:51.293 --> 00:03:57.949
+D+ above the threshold means a dedicated port: the short carries D−'s voltage back to D+.
+
+00:03:58.209 --> 00:04:03.830
+D+ below the threshold means a charging downstream port, which does not short the two lines.
+
+00:04:04.090 --> 00:04:10.195
+Section 1.4.4: when no peripheral is connected yet, a charging downstream port
+
+00:04:10.455 --> 00:04:14.722
+that sees D+ above VDAT_REF and below VLGC
+
+00:04:14.982 --> 00:04:17.983
+must output VDM_SRC on D−.
+
+00:04:18.243 --> 00:04:23.643
+Once a peripheral connects, until it disconnects, the port must not drive that voltage again.
+
+00:04:23.903 --> 00:04:31.551
+So read a capture by phase. After enumeration starts, the 0.6 volts on D− should be gone.
+
+00:04:31.811 --> 00:04:36.851
+Data contact detect uses IDP_SRC, 7 to 13 microamps.
+
+00:04:37.111 --> 00:04:44.753
+The sink currents for comparison, IDP_SINK and IDM_SINK, are 25 to 175 microamps.
+
+00:04:45.013 --> 00:04:51.835
+Too much sink current drags the charger's 0.5 volts below threshold, and detection always fails.
+
+00:04:52.685 --> 00:04:59.259
+If a Type-C port also implements BC 1.2, and can supply at least 1.5 amps,
+
+00:04:59.519 --> 00:05:03.468
+it must advertise Type-C 1.5 amp current.
+
+00:05:03.728 --> 00:05:11.734
+Section 4.6.2.2: after entering the attached source state, it must advertise within tVBUSON.
+
+00:05:11.994 --> 00:05:19.294
+tVBUSON is 0 to 275 milliseconds. Miss it, and only default current may be advertised.
+
+00:05:19.554 --> 00:05:24.842
+Doing only BC, without advertising on CC, is not enough on Type-C.
+
+00:05:25.102 --> 00:05:31.919
+Proprietary fast charging pulls D+ and D− to other voltages, or runs signaling over them.
+
+00:05:32.179 --> 00:05:39.771
+Those voltages are not in BC 1.2 Table 5-1. They belong to each vendor's private protocol.
+
+00:05:40.031 --> 00:05:43.291
+If an analyzer shows D+ sitting near 2 volts,
+
+00:05:43.551 --> 00:05:48.796
+it has already left VDP_SRC's 0.5 to 0.7 volts.
+
+00:05:49.056 --> 00:05:54.705
+First confirm you are still in BC primary detection, then look into proprietary protocols.
+
+00:05:55.555 --> 00:06:03.688
+A standard port allows 500 or 900 milliamps. A charging downstream port is rated 1.5 to 5 amps.
+
+00:06:03.948 --> 00:06:08.391
+A dedicated charging port is rated 0.5 to 5 amps.
+
+00:06:08.651 --> 00:06:14.462
+The device draw limit is 1.5 amps, which is not the same number as the port's 5 amps.
+
+00:06:14.722 --> 00:06:20.940
+Primary detection checks whether D− rises above 0.25 to 0.4 volts.
+
+00:06:21.200 --> 00:06:25.760
+A dedicated charging port lifts it through a link of at most 200 ohms.
+
+00:06:26.020 --> 00:06:33.342
+Secondary detection watches D+. High is a dedicated port, low is a charging downstream port.
+
+00:06:33.602 --> 00:06:37.033
+Proprietary protocol voltages are not in this table.
+
+00:06:37.883 --> 00:06:40.092
+Next episode is the PD contract.
+
+00:06:40.352 --> 00:06:44.012
+The source repeatedly sends Source Capabilities on CC,
+
+00:06:44.272 --> 00:06:46.593
+every 100 to 200 milliseconds.
+
+00:06:46.853 --> 00:06:53.579
+The first power object must be the 5 volt fixed supply. An explicit contract waits for PS_RDY.
+

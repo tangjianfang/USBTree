@@ -1,0 +1,360 @@
+1
+00:00:00,400 --> 00:00:05,529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+2
+00:00:05,789 --> 00:00:08,771
+Every number follows the spec-check table in the show notes.
+
+3
+00:00:09,031 --> 00:00:12,449
+This album is USB Intermediate, four episodes.
+
+4
+00:00:12,709 --> 00:00:16,980
+The beginner course stopped at enumeration. This album picks up with hubs.
+
+5
+00:00:17,240 --> 00:00:22,644
+This episode covers only ports and hot-plug. Split transactions come next time.
+
+6
+00:00:23,494 --> 00:00:27,795
+A hub is itself a device, with interface class 0x09.
+
+7
+00:00:28,055 --> 00:00:32,324
+A downstream port sees a device's pull-up through 15 kilohm pull-downs.
+
+8
+00:00:32,584 --> 00:00:37,346
+In the change bitmap, bit 0 is the hub. Ports start at bit 1.
+
+9
+00:00:37,606 --> 00:00:42,367
+Clear a change with ClearPortFeature, not by writing 0 into the status word.
+
+10
+00:00:42,627 --> 00:00:47,206
+With ganged power, overcurrent on one port powers off the whole gang.
+
+11
+00:00:48,056 --> 00:00:51,770
+A hub turns one upstream port into several downstream ports.
+
+12
+00:00:52,030 --> 00:00:55,578
+The repeater handles electrical forwarding and connect detection.
+
+13
+00:00:55,838 --> 00:00:59,381
+The controller is the device that the protocol actually talks to.
+
+14
+00:00:59,641 --> 00:01:04,149
+It is enumerated from address 0, and it has endpoint 0 too.
+
+15
+00:01:04,409 --> 00:01:12,156
+USB 2.0, section 11.23.1: the interface class code is 09H.
+
+16
+00:01:12,416 --> 00:01:18,328
+A high-speed hub also has a transaction translator. How slow devices cross it is next episode.
+
+17
+00:01:18,588 --> 00:01:21,324
+Function drivers cannot see the hubs in between.
+
+18
+00:01:21,584 --> 00:01:26,865
+Whoever debugs must see them. The Windows hub driver revolves around port status.
+
+19
+00:01:27,715 --> 00:01:32,207
+A device uses a pull-up resistor to tell the downstream port: I am here.
+
+20
+00:01:32,467 --> 00:01:36,980
+The downstream port has one pull-down on D+ and one on D−.
+
+21
+00:01:37,240 --> 00:01:43,432
+USB 2.0 specifies 15 kilohms, plus or minus five percent, to ground.
+
+22
+00:01:43,692 --> 00:01:47,500
+When the voltage changes, the connect bit in port status is set.
+
+23
+00:01:47,760 --> 00:01:51,238
+At the same time, the change bit C_PORT_CONNECTION is set.
+
+24
+00:01:51,498 --> 00:01:55,802
+A hub also has an interrupt endpoint just for the status-change bitmap.
+
+25
+00:01:56,062 --> 00:02:01,836
+Section 11.12.4: bit 0 is a change on the hub itself.
+
+26
+00:02:02,096 --> 00:02:05,220
+Bit 1 is port 1, bit 2 is port 2, and so on.
+
+27
+00:02:05,480 --> 00:02:09,910
+A six-port hub still reports whole bytes. Unused bits are 0.
+
+28
+00:02:10,170 --> 00:02:14,836
+When the host polls and sees a bit set, it sends GET_STATUS to that port.
+
+29
+00:02:15,096 --> 00:02:18,528
+Hot-plug is not the device interrupting the host on the bus.
+
+30
+00:02:18,788 --> 00:02:23,349
+It is this polling chain. If nobody asks, the change just sits in the hub.
+
+31
+00:02:24,199 --> 00:02:27,427
+GET_STATUS on a port returns status and change.
+
+32
+00:02:27,687 --> 00:02:33,662
+Bit 0 is connect. Bit 1 is enable. Only host software can enable a port.
+
+33
+00:02:33,922 --> 00:02:36,255
+A disconnect or fault clears enable.
+
+34
+00:02:36,515 --> 00:02:42,332
+Bit 2 is suspend. Bit 3 is overcurrent. Bit 4 is reset in progress.
+
+35
+00:02:42,592 --> 00:02:45,731
+Bits 5 to 7 are reserved and read as 0.
+
+36
+00:02:45,991 --> 00:02:51,123
+Bit 8 is the logical port power state. It does not prove 5 volts are on the pin.
+
+37
+00:02:51,383 --> 00:02:54,054
+Bit 9 means a low-speed device is attached.
+
+38
+00:02:54,314 --> 00:03:00,559
+Bit 10 means a high-speed device is attached. Bits 9 and 10 both 0 means full-speed.
+
+39
+00:03:00,819 --> 00:03:05,950
+Bit 11 is test mode. Bit 12 means the indicator is under software control.
+
+40
+00:03:06,210 --> 00:03:12,719
+Change bits are a separate set: connect, enable, suspend, overcurrent, and reset.
+
+41
+00:03:12,979 --> 00:03:16,549
+Feature selectors are not numbered the same as the status bits.
+
+42
+00:03:16,809 --> 00:03:21,421
+The connect status feature is 0. The connect change feature is 16.
+
+43
+00:03:21,681 --> 00:03:26,481
+Enable is 1, suspend 2, overcurrent 3, reset 4.
+
+44
+00:03:26,741 --> 00:03:29,397
+Power is 8. Low speed is 9.
+
+45
+00:03:29,657 --> 00:03:36,525
+Enable change is 17, suspend change 18, overcurrent change 19, reset change 20.
+
+46
+00:03:36,785 --> 00:03:40,819
+Test mode is 21. Indicator is 22.
+
+47
+00:03:41,079 --> 00:03:47,338
+Those numbers are in Table 11-17. In a capture, they are what wValue holds.
+
+48
+00:03:48,188 --> 00:03:50,480
+After seeing C_PORT_CONNECTION,
+
+49
+00:03:50,740 --> 00:03:52,726
+the host sends ClearPortFeature.
+
+50
+00:03:52,986 --> 00:03:58,737
+wValue is 16. The low byte of wIndex is the port number, starting from 1.
+
+51
+00:03:58,997 --> 00:04:06,158
+Section 11.24.2.7.2.1: this request is what clears that bit to 0.
+
+52
+00:04:06,418 --> 00:04:10,645
+Writing 0 into the data returned by GET_STATUS clears nothing.
+
+53
+00:04:10,905 --> 00:04:14,965
+If it is not cleared, the next interrupt reports the same port again.
+
+54
+00:04:15,225 --> 00:04:19,297
+Then the host sends SetPortFeature with feature 4, which is PORT_RESET.
+
+55
+00:04:19,557 --> 00:04:25,137
+The hub drives reset on that port. When reset finishes, C_PORT_RESET is set.
+
+56
+00:04:25,397 --> 00:04:30,705
+The host clears that change too, and only then is the port enabled and ready to enumerate.
+
+57
+00:04:30,965 --> 00:04:34,913
+If reset fails, the host tries a few more times, then gives up.
+
+58
+00:04:35,173 --> 00:04:39,605
+A device that seems frozen is sometimes stuck between reset and enable.
+
+59
+00:04:39,865 --> 00:04:45,959
+A downstream reset lasts at least 10 milliseconds. A root port reset lasts at least 50.
+
+60
+00:04:46,219 --> 00:04:52,542
+The timing episode connects this to chirp. For now: reset is a port request, not a replug.
+
+61
+00:04:53,392 --> 00:04:58,226
+Section 11.11: a bus-powered hub must have power switches.
+
+62
+00:04:58,486 --> 00:05:01,567
+A self-powered hub may have them, but it is not required.
+
+63
+00:05:01,827 --> 00:05:06,571
+Ports can be switched all together, one by one, or in several gangs.
+
+64
+00:05:06,831 --> 00:05:12,014
+With per-port switching, PORT_POWER in SetPortFeature only powers the named port.
+
+65
+00:05:12,274 --> 00:05:17,308
+With ganged switching, that request on any port in a gang powers the whole gang.
+
+66
+00:05:17,568 --> 00:05:22,443
+To power a gang off, every port in it must be powered off or not configured.
+
+67
+00:05:22,703 --> 00:05:28,649
+On overcurrent, every port in the gang powers off, and each sets its overcurrent change bit.
+
+68
+00:05:28,909 --> 00:05:34,447
+So one shorted port makes its neighbors vanish too. That is not a flaky driver.
+
+69
+00:05:34,707 --> 00:05:39,421
+A hub with no switches must report bPwrOn2PwrGood as 0.
+
+70
+00:05:39,681 --> 00:05:45,426
+It still has to support the powered-off state, and its PortPwrCtrlMask bits must still be set.
+
+71
+00:05:45,686 --> 00:05:49,477
+When reading bit 8, remember it is the logical power state.
+
+72
+00:05:49,737 --> 00:05:53,962
+Whether a meter shows 5 volts depends on whether the hub really has a switch.
+
+73
+00:05:54,812 --> 00:06:00,577
+The physical topology is a tiered star. Section 4.1.1 sets the limits.
+
+74
+00:06:00,837 --> 00:06:03,141
+At most seven tiers, counting the root hub.
+
+75
+00:06:03,401 --> 00:06:06,772
+Within those seven, at most five non-root hubs in a chain.
+
+76
+00:06:07,032 --> 00:06:12,193
+A compound device takes two tiers. A hub on tier seven cannot be enabled.
+
+77
+00:06:12,453 --> 00:06:14,702
+Tier seven can only hold a function.
+
+78
+00:06:14,962 --> 00:06:22,017
+The limit comes from cable and hub delay. Figure 7-41 draws the worst case as six cables.
+
+79
+00:06:22,277 --> 00:06:27,853
+Addresses are 7 bits. 0 is kept for devices that have no address yet.
+
+80
+00:06:28,113 --> 00:06:33,269
+So there are at most 127 addressable devices, counting the hubs along the way.
+
+81
+00:06:33,529 --> 00:06:40,165
+Past a limit, the extra device often just fails to enumerate. The spec defines no error text.
+
+82
+00:06:40,425 --> 00:06:44,379
+Count tiers first, then addresses, and only then look at descriptors.
+
+83
+00:06:45,229 --> 00:06:50,501
+Class code 09H. Downstream ports use 15 kilohm pull-downs.
+
+84
+00:06:50,761 --> 00:06:55,244
+In the change bitmap, bit 0 is the hub, and ports start at bit 1.
+
+85
+00:06:55,504 --> 00:06:59,491
+The connect change feature is 16, cleared with ClearPortFeature.
+
+86
+00:06:59,751 --> 00:07:04,567
+The reset feature is 4. A ganged overcurrent powers off the whole gang.
+
+87
+00:07:04,827 --> 00:07:11,837
+Seven tiers, five non-root hubs, 127 addresses: count all three limits together.
+
+88
+00:07:12,687 --> 00:07:15,337
+Next episode is the transaction translator.
+
+89
+00:07:15,597 --> 00:07:20,344
+A full-speed device under a high-speed hub cannot tie up the whole high-speed bus.
+
+90
+00:07:20,604 --> 00:07:27,219
+The host's answer is the split transaction. Single-TT and multi-TT are different protocol codes.
+

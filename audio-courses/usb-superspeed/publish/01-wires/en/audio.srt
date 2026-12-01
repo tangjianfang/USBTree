@@ -1,0 +1,244 @@
+1
+00:00:00,400 --> 00:00:05,529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+2
+00:00:05,789 --> 00:00:08,771
+Every number follows the spec-check table in the show notes.
+
+3
+00:00:09,031 --> 00:00:14,544
+This album is USB 3.x and the LTSSM. This is episode one.
+
+4
+00:00:14,804 --> 00:00:18,987
+The advanced course stopped at the test modes on D+ and D−.
+
+5
+00:00:19,247 --> 00:00:25,413
+SuperSpeed did not replace those two wires. It added a transmit pair and a receive pair.
+
+6
+00:00:26,263 --> 00:00:33,315
+A USB 3.2 host carries a SuperSpeed bus and a USB 2.0 bus at the same time.
+
+7
+00:00:33,575 --> 00:00:38,362
+At the physical layer, transmit and receive are separate and can run at once.
+
+8
+00:00:38,622 --> 00:00:46,774
+Gen 1 signals at 5 Gbps. After 8b/10b, the raw throughput is 500 MB/s.
+
+9
+00:00:47,034 --> 00:00:57,288
+Gen 2 signals at 10 Gbps. After 128b/132b, the raw throughput is about 1.2 GB/s.
+
+10
+00:00:57,548 --> 00:01:02,825
+Dual-lane doubles that bandwidth. The x1 and x2 in the names are the lane count.
+
+11
+00:01:03,675 --> 00:01:12,815
+Section 3.1: a USB 3.2 host has both an Enhanced SuperSpeed interface and a USB 2.0 interface.
+
+12
+00:01:13,075 --> 00:01:16,726
+They are parallel buses, and both can be active at the same time.
+
+13
+00:01:16,986 --> 00:01:20,805
+A peripheral that wants backward compatibility has to implement both.
+
+14
+00:01:21,065 --> 00:01:28,949
+So a SuperSpeed device in a USB 2.0-only port can still show up as high-, full-, or low-speed.
+
+15
+00:01:29,209 --> 00:01:35,083
+Reset, chirp, and suspend on D+ and D− are not repealed by this chapter.
+
+16
+00:01:35,343 --> 00:01:41,959
+If the SuperSpeed link fails, the port can fall back to USB 2.0. That is the Disabled state,
+
+17
+00:01:42,219 --> 00:01:44,211
+which we cover two episodes from now.
+
+18
+00:01:44,471 --> 00:01:50,802
+An analyzer clipped only on D+ and D− sees enumeration, but no SuperSpeed packets.
+
+19
+00:01:51,062 --> 00:01:55,372
+To see SuperSpeed, the probe must sit on the transmit and receive pairs.
+
+20
+00:01:56,222 --> 00:02:02,040
+Chapter 3 describes the link layer: the physical layer has separate transmit and receive links.
+
+21
+00:02:02,300 --> 00:02:05,832
+So one port can transmit and receive at the same time.
+
+22
+00:02:06,092 --> 00:02:10,359
+Section 4.3.1.1 calls this dual-simplex.
+
+23
+00:02:10,619 --> 00:02:15,284
+USB 2.0 shares one pair, and question and answer take turns on it.
+
+24
+00:02:15,544 --> 00:02:19,788
+SuperSpeed does not wait for one packet's handshake before sending the next.
+
+25
+00:02:20,048 --> 00:02:25,353
+On one SuperSpeed bus, at most one IN transaction is in progress at a time.
+
+26
+00:02:25,613 --> 00:02:30,858
+That is the limit in section 4.4. The OUT direction can have several outstanding.
+
+27
+00:02:31,118 --> 00:02:37,329
+An endpoint answers in the order packets arrived. Across endpoints, the device picks the order.
+
+28
+00:02:37,589 --> 00:02:44,448
+So ACKs interleaved with data in a capture are two directions overlapping, not a confused host.
+
+29
+00:02:45,298 --> 00:02:52,743
+Table 3-1: Gen 1 is 5.0 Gbps, Gen 2 is 10 Gbps.
+
+30
+00:02:53,003 --> 00:02:57,124
+Section 4.4.11 writes out the throughput after coding.
+
+31
+00:02:57,384 --> 00:03:05,267
+Gen 1 single-lane uses 8b/10b. Of every 10 bits at 5 Gbps, only 8 are data.
+
+32
+00:03:05,527 --> 00:03:08,589
+The raw throughput is 500 MB/s.
+
+33
+00:03:08,849 --> 00:03:16,464
+After flow control, framing, and protocol, the useful bandwidth to the app is 450 MB/s or less.
+
+34
+00:03:16,724 --> 00:03:19,407
+Gen 1 dual-lane doubles that useful bandwidth.
+
+35
+00:03:19,667 --> 00:03:27,897
+Gen 2 single-lane uses 128b/132b. The raw throughput is about 1.2 GB/s.
+
+36
+00:03:28,157 --> 00:03:33,906
+At best, about 1.1 GB/s or less reaches the application.
+
+37
+00:03:34,166 --> 00:03:36,363
+Gen 2 dual-lane doubles that again.
+
+38
+00:03:36,623 --> 00:03:42,584
+The spec says "approximately". This script does not turn 1.2 into a more precise bit rate.
+
+39
+00:03:42,844 --> 00:03:49,612
+Names: Gen 1x1 is Gen 1 single-lane. Gen 2x2 is Gen 2 dual-lane.
+
+40
+00:03:49,872 --> 00:03:53,617
+Figure 3-2 calls the Gen 1 architecture SuperSpeed,
+
+41
+00:03:53,877 --> 00:03:56,705
+and the Gen 2 architecture SuperSpeedPlus.
+
+42
+00:03:56,965 --> 00:03:59,517
+Together they are called Enhanced SuperSpeed.
+
+43
+00:03:59,777 --> 00:04:03,859
+Casual "USB 3" talk cannot tell those three layers apart.
+
+44
+00:04:04,709 --> 00:04:12,022
+Section 3.1.2: the power budget on a SuperSpeed bus is higher than on USB 2.0.
+
+45
+00:04:12,282 --> 00:04:15,511
+Single-lane and dual-lane have to be considered separately too.
+
+46
+00:04:15,771 --> 00:04:21,400
+We skip the milliamp figures here. The power album covers them by descriptor and port type.
+
+47
+00:04:21,660 --> 00:04:26,133
+The extra power levels on Type-C are not in the USB 3.2 spec,
+
+48
+00:04:26,393 --> 00:04:28,587
+but in the Type-C and PD specs.
+
+49
+00:04:28,847 --> 00:04:33,190
+Link power saving is another matter: U1, U2, and U3.
+
+50
+00:04:33,450 --> 00:04:39,603
+They pause the SuperSpeed link. They do not rerun the suspend timers on D+ and D−.
+
+51
+00:04:39,863 --> 00:04:43,835
+Episode three places those three states inside the state machine.
+
+52
+00:04:44,685 --> 00:04:51,013
+SuperSpeed and USB 2.0 are two parallel buses, and D+ and D− are still there.
+
+53
+00:04:51,273 --> 00:04:55,361
+Transmit and receive are separate, and can run at the same time.
+
+54
+00:04:55,621 --> 00:05:01,228
+5 Gbps after 8b/10b is 500 MB/s.
+
+55
+00:05:01,488 --> 00:05:08,501
+10 Gbps after 128b/132b is about 1.2 GB/s.
+
+56
+00:05:08,761 --> 00:05:17,722
+Dual-lane doubles both. Useful numbers are lower: 450 MB/s and about 1.1 GB/s in the spec.
+
+57
+00:05:17,982 --> 00:05:22,810
+For power milliamps and U states, this episode only points to their chapters.
+
+58
+00:05:23,660 --> 00:05:25,604
+Next episode is about packets.
+
+59
+00:05:25,864 --> 00:05:32,706
+A packet starts with a 16-byte header: 12 bytes of information, a 2-byte CRC-16,
+
+60
+00:05:32,966 --> 00:05:35,124
+and a 2-byte link control word.
+
+61
+00:05:35,384 --> 00:05:38,642
+Framing symbols are not counted in those 16 bytes.
+

@@ -1,0 +1,284 @@
+1
+00:00:00,400 --> 00:00:05,529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+2
+00:00:05,789 --> 00:00:08,771
+Every number follows the spec-check table in the show notes.
+
+3
+00:00:09,031 --> 00:00:14,480
+This album is USB 3.x and the LTSSM. This is episode two.
+
+4
+00:00:14,740 --> 00:00:18,321
+Last time we split the wires into transmit and receive.
+
+5
+00:00:18,581 --> 00:00:25,001
+This time: the header on those wires. Which of the 16 bytes is protocol, and which is link.
+
+6
+00:00:25,851 --> 00:00:32,930
+A header is 12 bytes of information plus a 2-byte CRC-16, plus a 2-byte link control word.
+
+7
+00:00:33,190 --> 00:00:39,624
+There are four packet types: link management, transaction, data, and isochronous timestamp.
+
+8
+00:00:39,884 --> 00:00:45,799
+A data payload is 0 to 1024 bytes, followed by a CRC-32.
+
+9
+00:00:46,059 --> 00:00:51,291
+SuperSpeed sequence numbers wrap at 8. SuperSpeedPlus wraps at 16.
+
+10
+00:00:51,551 --> 00:00:59,151
+After a header arrives, SuperSpeed must answer LGOOD or LBAD within 3.0 microseconds.
+
+11
+00:00:59,411 --> 00:01:03,463
+For SuperSpeedPlus it is 1.5 microseconds.
+
+12
+00:01:04,313 --> 00:01:11,465
+Section 4.3.1.2: an Enhanced SuperSpeed packet starts with a 16-byte header.
+
+13
+00:01:11,725 --> 00:01:19,181
+Section 7.2.1.1.2 writes the packet header part as 14 bytes.
+
+14
+00:01:19,441 --> 00:01:25,929
+14 bytes is the 12 bytes of header information, plus the CRC-16 that protects them.
+
+15
+00:01:26,189 --> 00:01:34,332
+The last 2 bytes are the link control word. It has its own 5-bit CRC-5, outside the CRC-16.
+
+16
+00:01:34,592 --> 00:01:41,407
+There is framing on the wire too. A Gen 1 header packet is 20 symbols, with a 4-symbol HPSTART.
+
+17
+00:01:41,667 --> 00:01:48,565
+That is section 7.2.1.1. Twenty symbols is not a 20-byte protocol header.
+
+18
+00:01:48,825 --> 00:01:54,348
+A non-deferred Gen 2 data header uses DPHSTART, and copies the length after the link word.
+
+19
+00:01:54,608 --> 00:01:59,856
+A deferred Gen 2 data packet header still uses HPSTART, and carries no such copy.
+
+20
+00:02:00,116 --> 00:02:05,436
+If an analyzer counts framing symbols in the "header length", it will not match 16 bytes.
+
+21
+00:02:05,697 --> 00:02:07,904
+Strip the HPSTART first, then count.
+
+22
+00:02:08,754 --> 00:02:13,328
+A link management packet only travels between two directly connected ports.
+
+23
+00:02:13,588 --> 00:02:19,366
+A transaction packet has no payload. It crosses every link on the path from host to device.
+
+24
+00:02:19,626 --> 00:02:26,092
+A data packet is a data packet header plus a payload. The payload is 0 to 1024 bytes,
+
+25
+00:02:26,352 --> 00:02:29,177
+plus a 4-byte CRC-32.
+
+26
+00:02:29,437 --> 00:02:37,221
+That is section 7.2.1.2.2. The polynomial is 04C11DB7.
+
+27
+00:02:37,481 --> 00:02:41,114
+The initial value is all ones, and the remainder is inverted.
+
+28
+00:02:41,374 --> 00:02:47,163
+An isochronous timestamp packet is multicast by the host or hub to every active link.
+
+29
+00:02:47,423 --> 00:02:52,630
+Every other packet from the host carries a route string and travels unicast along that path.
+
+30
+00:02:52,890 --> 00:02:58,760
+Device packets need no route. A hub forwards what it sees downstream to its upstream port.
+
+31
+00:02:59,020 --> 00:03:03,268
+The broadcast tokens of USB 2.0 have no equivalent here.
+
+32
+00:03:03,528 --> 00:03:09,851
+When an endpoint is not ready, the device sends NRDY, instead of answering NAK on the bus.
+
+33
+00:03:10,111 --> 00:03:18,111
+Section 8.5.2: NRDY is only for non-isochronous endpoints. For OUT it means no buffer,
+
+34
+00:03:18,371 --> 00:03:22,305
+and for IN it means no data packet can be given right now.
+
+35
+00:03:22,565 --> 00:03:28,096
+When ready, the device sends ERDY. That is section 8.5.3.
+
+36
+00:03:28,356 --> 00:03:33,237
+The host does not have to keep asking in vain, the way it does on USB 2.0.
+
+37
+00:03:34,087 --> 00:03:41,036
+The link control word has a header sequence number. SuperSpeed uses 3 bits: 0 to 7, then 0.
+
+38
+00:03:41,296 --> 00:03:47,564
+SuperSpeedPlus uses 4 bits and wraps at 16. That is section 7.2.4.
+
+39
+00:03:47,824 --> 00:03:53,885
+The partner confirms header n with LGOOD_n. Out of order, and the link enters Recovery.
+
+40
+00:03:54,145 --> 00:03:59,139
+Credit is a separate system. It says whether the partner still has an empty receive buffer.
+
+41
+00:03:59,399 --> 00:04:06,002
+SuperSpeed uses LCRD_x. SuperSpeedPlus splits traffic into two classes, each with credits.
+
+42
+00:04:06,262 --> 00:04:12,380
+Class one is periodic data packets, plus transaction, timestamp, and link management packets.
+
+43
+00:04:12,640 --> 00:04:15,744
+Class two is asynchronous data packets only.
+
+44
+00:04:16,004 --> 00:04:21,887
+The credits are LCRD1_x and LCRD2_x. The letters must arrive in order.
+
+45
+00:04:22,147 --> 00:04:25,283
+Out of order, the link enters Recovery as well.
+
+46
+00:04:25,543 --> 00:04:32,257
+Gen 2 dual-lane gives each class three extra credits, E, F, and G, to absorb bursts.
+
+47
+00:04:32,517 --> 00:04:38,174
+A sequence number answers "did you get this header". Credit answers "how many more may I send".
+
+48
+00:04:38,434 --> 00:04:43,267
+Treat LGOOD as credit, and a sender keeps going after the buffer is full,
+
+49
+00:04:43,527 --> 00:04:47,191
+until CREDIT_HP_TIMER expires.
+
+50
+00:04:48,041 --> 00:04:52,971
+Table 7-7: PENDING_HP_TIMER is 10 microseconds.
+
+51
+00:04:53,231 --> 00:04:57,690
+CREDIT_HP_TIMER is 5000 microseconds.
+
+52
+00:04:57,950 --> 00:05:05,856
+A SuperSpeed port that gets a header packet must answer LGOOD_n or LBAD within 3.0 microseconds.
+
+53
+00:05:06,116 --> 00:05:10,168
+For SuperSpeedPlus it is 1.5 microseconds.
+
+54
+00:05:10,428 --> 00:05:15,820
+That limit allows for the worst case: a maximum-payload data packet may be queued ahead of it.
+
+55
+00:05:16,080 --> 00:05:21,028
+After a link command arrives, it must be processed within 200 nanoseconds.
+
+56
+00:05:21,288 --> 00:05:26,137
+When a header packet is deferred, a hub must set the DL bit in the link control word.
+
+57
+00:05:26,397 --> 00:05:29,607
+A device or host may set it, but does not have to.
+
+58
+00:05:29,867 --> 00:05:36,612
+A retry, a link in Recovery, zero partner credit, or a busy transmit buffer can all defer it.
+
+59
+00:05:36,872 --> 00:05:41,627
+Section 7.2.4 says DL only has meaning on an ITP.
+
+60
+00:05:41,887 --> 00:05:46,628
+A device that syncs its clock from ITPs should ignore timestamps with DL set.
+
+61
+00:05:46,888 --> 00:05:53,265
+A retry does not change the 12 bytes of header information, so the CRC-16 stays the same.
+
+62
+00:05:53,525 --> 00:05:57,830
+What changes is the link control word and its own CRC-5.
+
+63
+00:05:58,680 --> 00:06:06,543
+A 16-byte header is 12 bytes of info, a CRC-16, and the link control word. Framing is extra.
+
+64
+00:06:06,803 --> 00:06:12,094
+Payloads are at most 1024 bytes, plus a CRC-32.
+
+65
+00:06:12,354 --> 00:06:16,294
+NRDY and ERDY replace NAK on the bus.
+
+66
+00:06:16,554 --> 00:06:23,433
+Sequence numbers wrap at 8 or 16. Credits are split by traffic class. They are separate counts.
+
+67
+00:06:23,693 --> 00:06:31,632
+Answer LGOOD or LBAD within 3.0 microseconds for SuperSpeed, 1.5 for SuperSpeedPlus.
+
+68
+00:06:31,892 --> 00:06:37,223
+DL means a header was deferred. When syncing a clock, drop ITPs with DL set.
+
+69
+00:06:38,073 --> 00:06:40,337
+Next episode is the link state machine.
+
+70
+00:06:40,597 --> 00:06:46,263
+Rx.Detect finds the partner, Polling trains the link, and then it enters U0.
+
+71
+00:06:46,523 --> 00:06:53,300
+The Polling.LFPS timeout is 360 milliseconds. A failed training never lands in U0.
+

@@ -1,0 +1,544 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 481.514,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 13.152,
+      "subtitle": "This is the Human Interface Device album, episode six, the last one.",
+      "spoken": "This is the Human Interface Device album, episode six, the last one."
+    },
+    {
+      "start": 13.412,
+      "end": 16.289,
+      "subtitle": "Last time, the keyboard was an eight-byte array.",
+      "spoken": "Last time, the keyboard was an eight-byte array."
+    },
+    {
+      "start": 16.549,
+      "end": 21.16,
+      "subtitle": "A mouse is three bytes of relative motion, plus optional extensions.",
+      "spoken": "A mouse is three bytes of relative motion, plus optional extensions."
+    },
+    {
+      "start": 21.419,
+      "end": 25.126,
+      "subtitle": "And media keys do not belong in the keyboard's top-level collection.",
+      "spoken": "And media keys do not belong in the keyboard's top-level collection."
+    },
+    {
+      "start": 25.976,
+      "end": 32.127,
+      "subtitle": "The first three bytes of a boot mouse: buttons, X, Y. The BIOS only knows those three.",
+      "spoken": "The first three bytes of a boot mouse: buttons, X, Y. The BIOS only knows those three."
+    },
+    {
+      "start": 32.387,
+      "end": 36.745,
+      "subtitle": "The wheel is not in the boot descriptor. It is desktop usage 0x38.",
+      "spoken": "The wheel is not in the boot descriptor. It is desktop usage hex 3 8."
+    },
+    {
+      "start": 37.005,
+      "end": 43.597,
+      "subtitle": "Horizontal scroll is AC Pan on the consumer page, 0x0238, and needs two bytes.",
+      "spoken": "Horizontal scroll is AC Pan on the consumer page, hex 0 2 3 8, and needs two bytes."
+    },
+    {
+      "start": 43.857,
+      "end": 50.543,
+      "subtitle": "How to turn a polling interval into reports per second, using the USB 2.0 formula, not the box.",
+      "spoken": "How to turn a polling interval into reports per second, using the USB 2.0 formula, not the box."
+    },
+    {
+      "start": 50.803,
+      "end": 55.713,
+      "subtitle": "How report IDs divide the work when one interface has several top-level collections.",
+      "spoken": "How report IDs divide the work when one interface has several top-level collections."
+    },
+    {
+      "start": 56.563,
+      "end": 60.864,
+      "subtitle": "In the Appendix B.2 input report, the first three bytes are fixed.",
+      "spoken": "In the Appendix B.2 input report, the first three bytes are fixed."
+    },
+    {
+      "start": 61.124,
+      "end": 66.071,
+      "subtitle": "In byte 0, bits 0, 1, and 2 are Button 1, 2, and 3.",
+      "spoken": "In byte 0, bits 0, 1, and 2 are Button 1, 2, and 3."
+    },
+    {
+      "start": 66.331,
+      "end": 70.946,
+      "subtitle": "In the descriptor, those three bits come from the button page, usages 1 to 3.",
+      "spoken": "In the descriptor, those three bits come from the button page, usages 1 to 3."
+    },
+    {
+      "start": 71.206,
+      "end": 75.346,
+      "subtitle": "They usually mean left, right, and middle, but the clause just says Button 1 to 3.",
+      "spoken": "They usually mean left, right, and middle, but the clause just says Button 1 to 3."
+    },
+    {
+      "start": 75.606,
+      "end": 80.772,
+      "subtitle": "The other five bits are constant padding. Do not treat bit 3 as a fourth standard button.",
+      "spoken": "The other five bits are constant padding. Do not treat bit 3 as a fourth standard button."
+    },
+    {
+      "start": 81.032,
+      "end": 84.688,
+      "subtitle": "Byte 1 is the relative X motion. Byte 2 is Y.",
+      "spoken": "Byte 1 is the relative X motion. Byte 2 is Y."
+    },
+    {
+      "start": 84.948,
+      "end": 90.312,
+      "subtitle": "The logical range is minus 127 to 127, signed.",
+      "spoken": "The logical range is minus 127 to 127, signed."
+    },
+    {
+      "start": 90.572,
+      "end": 96.925,
+      "subtitle": "Example: 01, 0A, FC. The low bits say Button 1 is down.",
+      "spoken": "Example: zero one, zero A, F C. The low bits say Button 1 is down."
+    },
+    {
+      "start": 97.185,
+      "end": 104.404,
+      "subtitle": "0x0A means X is plus 10. 0xFC is minus 4, not plus 252.",
+      "spoken": "hex 0 amps means X is plus 10. hex F C is minus 4, not plus 252."
+    },
+    {
+      "start": 104.664,
+      "end": 109.152,
+      "subtitle": "The sign follows the same rule as 0x15 0x81 in episode three.",
+      "spoken": "The sign follows the same rule as hex 1 5 hex 8 1 in episode three."
+    },
+    {
+      "start": 109.412,
+      "end": 113.9,
+      "subtitle": "Byte 3 and beyond are device-specific and optional, the appendix says.",
+      "spoken": "Byte 3 and beyond are device-specific and optional, the appendix says."
+    },
+    {
+      "start": 114.16,
+      "end": 119.94,
+      "subtitle": "The BIOS ignores those extensions. A wheel in byte 3 usually does nothing in firmware.",
+      "spoken": "The BIOS ignores those extensions. A wheel in byte 3 usually does nothing in firmware."
+    },
+    {
+      "start": 120.2,
+      "end": 122.377,
+      "subtitle": "The boot descriptor has no Wheel usage.",
+      "spoken": "The boot descriptor has no Wheel usage."
+    },
+    {
+      "start": 122.637,
+      "end": 128.805,
+      "subtitle": "So \"no scroll wheel in the BIOS\" matches the appendix. It is not a driver losing data.",
+      "spoken": "So \"no scroll wheel in the BIOS\" matches the appendix. It is not a driver losing data."
+    },
+    {
+      "start": 129.655,
+      "end": 134.436,
+      "subtitle": "The wheel usage is on the Generic Desktop page, ID 0x38.",
+      "spoken": "The wheel usage is on the Generic Desktop page, ID hex 3 8."
+    },
+    {
+      "start": 134.696,
+      "end": 139.1,
+      "subtitle": "It is relative. One notch usually reports 1 or minus 1.",
+      "spoken": "It is relative. One notch usually reports 1 or minus 1."
+    },
+    {
+      "start": 139.36,
+      "end": 143.903,
+      "subtitle": "The usage tables define Wheel as a rotary control, not a boot-protocol field.",
+      "spoken": "The usage tables define Wheel as a rotary control, not a boot-protocol field."
+    },
+    {
+      "start": 144.163,
+      "end": 149.372,
+      "subtitle": "To scroll in the operating system, the descriptor must add that usage in report protocol.",
+      "spoken": "To scroll in the operating system, the descriptor must add that usage in report protocol."
+    },
+    {
+      "start": 149.632,
+      "end": 153.795,
+      "subtitle": "A common approach keeps the first three bytes identical to the boot layout.",
+      "spoken": "A common approach keeps the first three bytes identical to the boot layout."
+    },
+    {
+      "start": 154.055,
+      "end": 160.707,
+      "subtitle": "The wheel goes in byte 4. Then after SET_PROTOCOL to boot, the first three bytes still work.",
+      "spoken": "The wheel goes in the fourth byte. Then after SET PROTOCOL to boot, the first three bytes still work."
+    },
+    {
+      "start": 160.967,
+      "end": 166.599,
+      "subtitle": "For horizontal scroll, do not use desktop 0x38. That is the vertical Wheel.",
+      "spoken": "For horizontal scroll, do not use desktop hex 3 8. That is the vertical Wheel."
+    },
+    {
+      "start": 166.859,
+      "end": 172.836,
+      "subtitle": "In the usage tables, AC Pan is 0x0238 on page 0x0C.",
+      "spoken": "In the usage tables, AC Pan is hex 0 2 3 8 on page hex 0 C."
+    },
+    {
+      "start": 173.096,
+      "end": 179.204,
+      "subtitle": "0x0238 does not fit in one byte, so the local usage item needs its two-byte form.",
+      "spoken": "hex 0 2 3 8 does not fit in one byte, so the local usage item needs its two-byte form."
+    },
+    {
+      "start": 179.464,
+      "end": 186.135,
+      "subtitle": "The prefix is 0x0A, and the data is little-endian: 0x38, 0x02.",
+      "spoken": "The prefix is hex 0 amps, and the data is little-endian: hex 3 8, hex 0 2."
+    },
+    {
+      "start": 186.394,
+      "end": 193.456,
+      "subtitle": "Write it as 0x09 0x38, and the host reads usage 0x38 on that page, which is something else.",
+      "spoken": "Write it as hex 0 9 hex 3 8, and the host reads usage hex 3 8 on that page, which is something else."
+    },
+    {
+      "start": 193.716,
+      "end": 198.552,
+      "subtitle": "If you send a wheel step but never the report that returns to 0, scrolling stalls.",
+      "spoken": "If you send a wheel step but never the report that returns to zero, scrolling stalls."
+    },
+    {
+      "start": 198.812,
+      "end": 203.907,
+      "subtitle": "Relative values have no \"release\". Each report is the change since the last one.",
+      "spoken": "Relative values have no \"release\". Each report is the change since the last one."
+    },
+    {
+      "start": 204.167,
+      "end": 209.433,
+      "subtitle": "You may skip reports whose change is 0, but do not leave the last 1 in the endpoint to repeat.",
+      "spoken": "You may skip reports whose change is 0, but do not leave the last 1 in the endpoint to repeat."
+    },
+    {
+      "start": 210.283,
+      "end": 218.238,
+      "subtitle": "At full-speed and low-speed, bInterval is in milliseconds, USB 2.0 section 5.7.4.",
+      "spoken": "At full-speed and low-speed, b Interval is in milliseconds, USB 2.0 section 5.7.4."
+    },
+    {
+      "start": 218.498,
+      "end": 222.94,
+      "subtitle": "With a 10 millisecond interval, the host asks about 100 times a second.",
+      "spoken": "With a 10 millisecond interval, the host asks about 100 times a second."
+    },
+    {
+      "start": 223.2,
+      "end": 229.625,
+      "subtitle": "With 1 millisecond, about 1000 times a second. That is 1000 divided by the milliseconds.",
+      "spoken": "With 1 millisecond, about 1000 times a second. That is 1000 divided by the milliseconds."
+    },
+    {
+      "start": 229.885,
+      "end": 235.868,
+      "subtitle": "Low-speed's minimum is 10 milliseconds, so a low-speed mouse cannot reach 1000 per second.",
+      "spoken": "Low-speed's minimum is 10 milliseconds, so a low-speed mouse cannot reach 1000 per second."
+    },
+    {
+      "start": 236.128,
+      "end": 241.094,
+      "subtitle": "At high-speed, the unit is a 125 microsecond microframe.",
+      "spoken": "At high-speed, the unit is a 125 microsecond microframe."
+    },
+    {
+      "start": 241.354,
+      "end": 247.868,
+      "subtitle": "The period is 2 to the power of bInterval minus 1, times 125 microseconds.",
+      "spoken": "The period is 2 to the power of b Interval minus 1, times 125 microseconds."
+    },
+    {
+      "start": 248.128,
+      "end": 252.697,
+      "subtitle": "With bInterval 4, the exponent is 3, and 2 to the 3rd is 8.",
+      "spoken": "With b Interval 4, the exponent is 3, and 2 to the 3rd is 8."
+    },
+    {
+      "start": 252.957,
+      "end": 257.082,
+      "subtitle": "8 times 125 microseconds is 1 millisecond.",
+      "spoken": "8 times 125 microseconds is 1 millisecond."
+    },
+    {
+      "start": 257.342,
+      "end": 263.926,
+      "subtitle": "With bInterval 1, the exponent is 0, and the period is just 125 microseconds.",
+      "spoken": "With b Interval 1, the exponent is 0, and the period is just 125 microseconds."
+    },
+    {
+      "start": 264.186,
+      "end": 271.478,
+      "subtitle": "125 microseconds means 8000 per second. That comes from the formula, not a marketing tier.",
+      "spoken": "125 microseconds means 8000 per second. That comes from the formula, not a marketing tier."
+    },
+    {
+      "start": 271.738,
+      "end": 277.897,
+      "subtitle": "Suppose a device writes bInterval 1, but its firmware only updates motion once a millisecond.",
+      "spoken": "Suppose a device writes b Interval 1, but its firmware only updates motion once a millisecond."
+    },
+    {
+      "start": 278.157,
+      "end": 282.759,
+      "subtitle": "An analyzer will show many identical reports, or many NAKs.",
+      "spoken": "An analyzer will show many identical reports, or many NAKs."
+    },
+    {
+      "start": 283.019,
+      "end": 288.063,
+      "subtitle": "That is not the host asking too slowly. The device simply has no new data.",
+      "spoken": "That is not the host asking too slowly. The device simply has no new data."
+    },
+    {
+      "start": 288.913,
+      "end": 293.769,
+      "subtitle": "Play, Mute, Volume Up and Volume Down live on consumer page 0x0C.",
+      "spoken": "Play, Mute, Volume Up and Volume Down live on consumer page hex 0 C."
+    },
+    {
+      "start": 294.029,
+      "end": 300.848,
+      "subtitle": "In Usage Tables 1.3, 0xCD is Play/Pause. 0xE2 is Mute.",
+      "spoken": "In Usage Tables 1.3, hex C D is Play/Pause. hex E 2 is Mute."
+    },
+    {
+      "start": 301.108,
+      "end": 305.76,
+      "subtitle": "0xE9 is Volume Increment. 0xEA is Volume Decrement.",
+      "spoken": "hex E 9 is Volume Increment. hex E A is Volume Decrement."
+    },
+    {
+      "start": 306.02,
+      "end": 311.298,
+      "subtitle": "The application collection usage is 0x01 on that page, named Consumer Control.",
+      "spoken": "The application collection usage is hex 0 1 on that page, named Consumer Control."
+    },
+    {
+      "start": 311.558,
+      "end": 316.103,
+      "subtitle": "These keys are usually a bitmap: 1 when pressed, 0 when released.",
+      "spoken": "These keys are usually a bitmap: 1 when pressed, 0 when released."
+    },
+    {
+      "start": 316.363,
+      "end": 320.682,
+      "subtitle": "Send the press but not the release, and the system thinks the key is still held.",
+      "spoken": "Send the press but not the release, and the system thinks the key is still held."
+    },
+    {
+      "start": 320.942,
+      "end": 324.001,
+      "subtitle": "Volume keeps climbing, or the media key gets stuck on play.",
+      "spoken": "Volume keeps climbing, or the media key gets stuck on play."
+    },
+    {
+      "start": 324.261,
+      "end": 328.968,
+      "subtitle": "The device should not auto-repeat while held. Repeat is the host's decision.",
+      "spoken": "The device should not auto-repeat while held. Repeat is the host's decision."
+    },
+    {
+      "start": 329.228,
+      "end": 335.268,
+      "subtitle": "If the device repeats too, it stacks on the system's repeat, and the volume jumps very fast.",
+      "spoken": "If the device repeats too, it stacks on the system's repeat, and the volume jumps very fast."
+    },
+    {
+      "start": 335.528,
+      "end": 340.921,
+      "subtitle": "Put them in the keyboard's top-level collection, and some systems miss the consumer controls.",
+      "spoken": "Put them in the keyboard's top-level collection, and some systems miss the consumer controls."
+    },
+    {
+      "start": 341.181,
+      "end": 345.092,
+      "subtitle": "Give them their own application collection, with their own report ID.",
+      "spoken": "Give them their own application collection, with their own report ID."
+    },
+    {
+      "start": 345.352,
+      "end": 349.639,
+      "subtitle": "One common numbering: 1 for keyboard input, 2 for the lights.",
+      "spoken": "One common numbering: 1 for keyboard input, 2 for the lights."
+    },
+    {
+      "start": 349.899,
+      "end": 354.001,
+      "subtitle": "3 for the mouse, 4 for consumer controls, 5 for system control.",
+      "spoken": "3 for the mouse, 4 for consumer controls, 5 for system control."
+    },
+    {
+      "start": 354.261,
+      "end": 357.604,
+      "subtitle": "That is an example plan, not numbers the spec assigns.",
+      "spoken": "That is an example plan, not numbers the spec assigns."
+    },
+    {
+      "start": 357.864,
+      "end": 363.901,
+      "subtitle": "System power, sleep, and wake are on the desktop page, not the keyboard page's Power key.",
+      "spoken": "System power, sleep, and wake are on the desktop page, not the keyboard page's Power key."
+    },
+    {
+      "start": 364.161,
+      "end": 369.53,
+      "subtitle": "Those exact IDs come from the usage tables. This episode does not read the whole table.",
+      "spoken": "Those exact IDs come from the usage tables. This episode does not read the whole table."
+    },
+    {
+      "start": 370.38,
+      "end": 375.759,
+      "subtitle": "One interface with one interrupt IN endpoint can carry several top-level collections.",
+      "spoken": "One interface with one interrupt IN endpoint can carry several top-level collections."
+    },
+    {
+      "start": 376.019,
+      "end": 380.477,
+      "subtitle": "Each top-level collection is one report, told apart by report ID.",
+      "spoken": "Each top-level collection is one report, told apart by report ID."
+    },
+    {
+      "start": 380.737,
+      "end": 385.859,
+      "subtitle": "If the keyboard report must stay boot-compatible, the order of its eight bytes cannot change.",
+      "spoken": "If the keyboard report must stay boot-compatible, the order of its eight bytes cannot change."
+    },
+    {
+      "start": 386.119,
+      "end": 390.763,
+      "subtitle": "Add a report ID in front, and that ID must disappear in boot protocol.",
+      "spoken": "Add a report ID in front, and that ID must disappear in boot protocol."
+    },
+    {
+      "start": 391.023,
+      "end": 395.985,
+      "subtitle": "So devices that need both boot and several reports often split into two interfaces.",
+      "spoken": "So devices that need both boot and several reports often split into two interfaces."
+    },
+    {
+      "start": 396.245,
+      "end": 399.933,
+      "subtitle": "One interface is the boot keyboard, with no report ID.",
+      "spoken": "One interface is the boot keyboard, with no report ID."
+    },
+    {
+      "start": 400.193,
+      "end": 404.207,
+      "subtitle": "The other carries the mouse and consumer controls, with report IDs.",
+      "spoken": "The other carries the mouse and consumer controls, with report IDs."
+    },
+    {
+      "start": 404.467,
+      "end": 410.447,
+      "subtitle": "Report size times count, plus the report ID, must not exceed the endpoint's max packet.",
+      "spoken": "Report size times count, plus the report ID, must not exceed the endpoint's max packet."
+    },
+    {
+      "start": 410.707,
+      "end": 415.791,
+      "subtitle": "Miss one End Collection, 0xC0, and the parser fails partway through.",
+      "spoken": "Miss one End Collection, hex C 0, and the parser fails partway through."
+    },
+    {
+      "start": 416.051,
+      "end": 421.001,
+      "subtitle": "The device enumerates, yet Device Manager shows no usable keys or pointer.",
+      "spoken": "The device enumerates, yet Device Manager shows no usable keys or pointer."
+    },
+    {
+      "start": 421.261,
+      "end": 426.502,
+      "subtitle": "Use usbhid-dump, or save the transfer that reads descriptor type 0x22.",
+      "spoken": "Use usbhid-dump, or save the transfer that reads descriptor type hex 2 2."
+    },
+    {
+      "start": 426.762,
+      "end": 432.247,
+      "subtitle": "Check that logical minimum is treated as signed, then check each section is padded to a byte.",
+      "spoken": "Check that logical minimum is treated as signed, then check each section is padded to a byte."
+    },
+    {
+      "start": 432.507,
+      "end": 436.696,
+      "subtitle": "Every debugging story in these six episodes comes back to those two checks.",
+      "spoken": "Every debugging story in these six episodes comes back to those two checks."
+    },
+    {
+      "start": 437.546,
+      "end": 441.831,
+      "subtitle": "A boot mouse is the low three button bits, plus signed X and Y.",
+      "spoken": "A boot mouse is the low three button bits, plus signed X and Y."
+    },
+    {
+      "start": 442.091,
+      "end": 449.709,
+      "subtitle": "The wheel is desktop 0x38. Horizontal is consumer 0x0238, with a two-byte item.",
+      "spoken": "The wheel is desktop hex 3 8. Horizontal is consumer hex 0 2 3 8, with a two-byte item."
+    },
+    {
+      "start": 449.969,
+      "end": 457.251,
+      "subtitle": "Rate follows bInterval and speed. High-speed uses a power of two times 125 microseconds.",
+      "spoken": "Rate follows b Interval and speed. High-speed uses a power of two times 125 microseconds."
+    },
+    {
+      "start": 457.511,
+      "end": 462.37,
+      "subtitle": "Media keys are a consumer-page bitmap, and a release must send 0 again.",
+      "spoken": "Media keys are a consumer-page bitmap, and a release must send 0 again."
+    },
+    {
+      "start": 462.63,
+      "end": 468.391,
+      "subtitle": "Several collections need report IDs. With a boot keyboard too, split into two interfaces.",
+      "spoken": "Several collections need report IDs. With a boot keyboard too, split into two interfaces."
+    },
+    {
+      "start": 469.241,
+      "end": 470.735,
+      "subtitle": "This album ends here.",
+      "spoken": "This album ends here."
+    },
+    {
+      "start": 470.995,
+      "end": 476.156,
+      "subtitle": "If the next album starts with hubs, port status and split transactions are another thread.",
+      "spoken": "If the next album starts with hubs, port status and split transactions are another thread."
+    },
+    {
+      "start": 476.416,
+      "end": 480.714,
+      "subtitle": "Human interface bytes still grow out of the descriptors from these six episodes.",
+      "spoken": "Human interface bytes still grow out of the descriptors from these six episodes."
+    }
+  ]
+}

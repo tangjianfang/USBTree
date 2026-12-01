@@ -1,0 +1,430 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 382.809,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 13.166,
+      "subtitle": "This album is USB Intermediate. This is episode three.",
+      "spoken": "This album is USB Intermediate. This is episode three."
+    },
+    {
+      "start": 13.426,
+      "end": 17.917,
+      "subtitle": "Last episode's split transactions still forward traffic in the working state.",
+      "spoken": "Last episode's split transactions still forward traffic in the working state."
+    },
+    {
+      "start": 18.177,
+      "end": 22.869,
+      "subtitle": "This time: what devices and hubs must do once the bus goes quiet.",
+      "spoken": "This time: what devices and hubs must do once the bus goes quiet."
+    },
+    {
+      "start": 23.129,
+      "end": 27.965,
+      "subtitle": "3, 10, 20, and 5 milliseconds each govern a different thing.",
+      "spoken": "3, 10, 20, and 5 milliseconds each govern a different thing."
+    },
+    {
+      "start": 28.815,
+      "end": 34.326,
+      "subtitle": "After more than 3.0 milliseconds of idle, a device begins entering suspend.",
+      "spoken": "After more than 3.0 milliseconds of idle, a device begins entering suspend."
+    },
+    {
+      "start": 34.586,
+      "end": 39.578,
+      "subtitle": "A little later, by 10 milliseconds at most, it may only draw suspend current.",
+      "spoken": "A little later, by 10 milliseconds at most, it may only draw suspend current."
+    },
+    {
+      "start": 39.838,
+      "end": 44.128,
+      "subtitle": "When the host resumes, it drives K for at least 20 milliseconds.",
+      "spoken": "When the host resumes, it drives K for at least 20 milliseconds."
+    },
+    {
+      "start": 44.388,
+      "end": 50.487,
+      "subtitle": "To wake on its own, a device must first stay quietly suspended for a full 5 milliseconds.",
+      "spoken": "To wake on its own, a device must first stay quietly suspended for a full 5 milliseconds."
+    },
+    {
+      "start": 50.747,
+      "end": 56.935,
+      "subtitle": "Suspend current is now 2.5 milliamps for everyone, except a configured bus-powered hub.",
+      "spoken": "Suspend current is now 2.5 milliamps for everyone, except a configured bus-powered hub."
+    },
+    {
+      "start": 57.785,
+      "end": 61.911,
+      "subtitle": "USB 2.0 suspend is not a new command packet.",
+      "spoken": "USB 2.0 suspend is not a new command packet."
+    },
+    {
+      "start": 62.171,
+      "end": 69.139,
+      "subtitle": "Section 7.1.7.6: a device may enter suspend from any powered state.",
+      "spoken": "Section 7.1.7.6: a device may enter suspend from any powered state."
+    },
+    {
+      "start": 69.399,
+      "end": 75.57,
+      "subtitle": "When a device sees the upstream bus idle for more than 3.0 milliseconds, it starts the change.",
+      "spoken": "When a device sees the upstream bus idle for more than 3.0 milliseconds, it starts the change."
+    },
+    {
+      "start": 75.83,
+      "end": 79.126,
+      "subtitle": "On the host side, the way to do it is to stop sending SOF.",
+      "spoken": "On the host side, the way to do it is to stop sending SOF."
+    },
+    {
+      "start": 79.386,
+      "end": 82.882,
+      "subtitle": "There is no \"please suspend\" request that a device could refuse.",
+      "spoken": "There is no \"please suspend\" request that a device could refuse."
+    },
+    {
+      "start": 83.142,
+      "end": 88.311,
+      "subtitle": "Within 10 milliseconds of the last bus activity, it must really be suspended.",
+      "spoken": "Within 10 milliseconds of the last bus activity, it must really be suspended."
+    },
+    {
+      "start": 88.571,
+      "end": 92.928,
+      "subtitle": "Really suspended means: drawing only suspend current from the bus.",
+      "spoken": "Really suspended means: drawing only suspend current from the bus."
+    },
+    {
+      "start": 93.188,
+      "end": 98.826,
+      "subtitle": "3.0 milliseconds is when you start. 10 milliseconds is when you must be done.",
+      "spoken": "3.0 milliseconds is when you start. 10 milliseconds is when you must be done."
+    },
+    {
+      "start": 99.086,
+      "end": 104.423,
+      "subtitle": "If firmware treats those two numbers as one deadline, wakeup becomes unreliable.",
+      "spoken": "If firmware treats those two numbers as one deadline, wakeup becomes unreliable."
+    },
+    {
+      "start": 105.273,
+      "end": 113.805,
+      "subtitle": "The original USB 2.0 text, section 7.2.3, had two levels: 500 microamps for low-power.",
+      "spoken": "The original USB 2.0 text, section 7.2.3, had two levels: 500 microamps for low-power."
+    },
+    {
+      "start": 114.065,
+      "end": 119.098,
+      "subtitle": "Only high-power devices with remote wakeup enabled could draw 2.5 milliamps.",
+      "spoken": "Only high-power devices with remote wakeup enabled could draw 2.5 milliamps."
+    },
+    {
+      "start": 119.358,
+      "end": 122.409,
+      "subtitle": "The later Suspend Current ECN merged those two levels.",
+      "spoken": "The later Suspend Current ECN merged those two levels."
+    },
+    {
+      "start": 122.669,
+      "end": 128.786,
+      "subtitle": "Now every device except Inter-Chip USB has a suspend limit of 2.5 milliamps.",
+      "spoken": "Now every device except Inter-Chip USB has a suspend limit of 2.5 milliamps."
+    },
+    {
+      "start": 129.046,
+      "end": 133.428,
+      "subtitle": "High-power or low-power, wakeup enabled or not, no longer matters.",
+      "spoken": "High-power or low-power, wakeup enabled or not, no longer matters."
+    },
+    {
+      "start": 133.688,
+      "end": 138.186,
+      "subtitle": "A configured bus-powered hub may draw up to 12.5 milliamps.",
+      "spoken": "A configured bus-powered hub may draw up to 12.5 milliamps."
+    },
+    {
+      "start": 138.446,
+      "end": 143.19,
+      "subtitle": "That includes 2.5 milliamps set aside for each external downstream port.",
+      "spoken": "That includes 2.5 milliamps set aside for each external downstream port."
+    },
+    {
+      "start": 143.45,
+      "end": 148.909,
+      "subtitle": "An unconfigured hub counts as a low-power device, so it is still 2.5 milliamps.",
+      "spoken": "An unconfigured hub counts as a low-power device, so it is still 2.5 milliamps."
+    },
+    {
+      "start": 149.169,
+      "end": 153.558,
+      "subtitle": "The calculation must include current flowing through the pull-up and pull-down resistors.",
+      "spoken": "The calculation must include current flowing through the pull-up and pull-down resistors."
+    },
+    {
+      "start": 153.818,
+      "end": 159.36,
+      "subtitle": "Short spikes are allowed during suspend, but no one-second average may exceed the limit.",
+      "spoken": "Short spikes are allowed during suspend, but no one-second average may exceed the limit."
+    },
+    {
+      "start": 159.62,
+      "end": 163.664,
+      "subtitle": "A spike may not rise faster than 100 milliamps per microsecond.",
+      "spoken": "A spike may not rise faster than 100 milliamps per microsecond."
+    },
+    {
+      "start": 163.924,
+      "end": 169.762,
+      "subtitle": "Where older material says 500 microamps, read 2.5 milliamps under this ECN.",
+      "spoken": "Where older material says 500 microamps, read 2.5 milliamps under this ECN."
+    },
+    {
+      "start": 170.612,
+      "end": 173.401,
+      "subtitle": "The resume signal is the host driving the bus to K.",
+      "spoken": "The resume signal is the host driving the bus to K."
+    },
+    {
+      "start": 173.661,
+      "end": 183.185,
+      "subtitle": "Section 7.1.7.7: that K lasts at least 20 milliseconds. Its name is TDRSMDN.",
+      "spoken": "Section 7.1.7.7: that K lasts at least 20 milliseconds. Its name is T D R S M D N."
+    },
+    {
+      "start": 183.445,
+      "end": 185.891,
+      "subtitle": "It is followed by a low-speed end of packet.",
+      "spoken": "It is followed by a low-speed end of packet."
+    },
+    {
+      "start": 186.151,
+      "end": 191.735,
+      "subtitle": "After resume ends, the host must send the first SOF within 3 milliseconds.",
+      "spoken": "After resume ends, the host must send the first SOF within 3 milliseconds."
+    },
+    {
+      "start": 191.995,
+      "end": 196.228,
+      "subtitle": "In that window, the device must get its clocks and endpoints ready.",
+      "spoken": "In that window, the device must get its clocks and endpoints ready."
+    },
+    {
+      "start": 196.488,
+      "end": 200.269,
+      "subtitle": "A common symptom: the first IN after resume times out.",
+      "spoken": "A common symptom: the first IN after resume times out."
+    },
+    {
+      "start": 200.529,
+      "end": 205.188,
+      "subtitle": "Often the PLL has not locked yet, and the serial engine drops the first packet.",
+      "spoken": "Often the PLL has not locked yet, and the serial engine drops the first packet."
+    },
+    {
+      "start": 205.448,
+      "end": 211.475,
+      "subtitle": "The host retries. With too short a retry window, the device seems to drop off as it wakes.",
+      "spoken": "The host retries. With too short a retry window, the device seems to drop off as it wakes."
+    },
+    {
+      "start": 211.735,
+      "end": 217.931,
+      "subtitle": "A hub must repeat the resume downstream within 1 millisecond. That is TURSM.",
+      "spoken": "A hub must repeat the resume downstream within 1 millisecond. That is T U R S M."
+    },
+    {
+      "start": 218.191,
+      "end": 223.018,
+      "subtitle": "Selective suspend stops just one port: SetPortFeature, feature 2.",
+      "spoken": "Selective suspend stops just one port: Set Port Feature, feature 2."
+    },
+    {
+      "start": 223.278,
+      "end": 229.252,
+      "subtitle": "SOF continues on the other ports, so the bus as a whole never sits idle for 3 milliseconds.",
+      "spoken": "SOF continues on the other ports, so the bus as a whole never sits idle for 3 milliseconds."
+    },
+    {
+      "start": 229.512,
+      "end": 232.659,
+      "subtitle": "The suspended device still counts idle on its own port.",
+      "spoken": "The suspended device still counts idle on its own port."
+    },
+    {
+      "start": 233.509,
+      "end": 238.413,
+      "subtitle": "After suspending, a device may drive the bus to K to ask the host to resume.",
+      "spoken": "After suspending, a device may drive the bus to K to ask the host to resume."
+    },
+    {
+      "start": 238.673,
+      "end": 240.598,
+      "subtitle": "It cannot do that whenever it likes.",
+      "spoken": "It cannot do that whenever it likes."
+    },
+    {
+      "start": 240.858,
+      "end": 250.712,
+      "subtitle": "Section 7.1.7.7: first stay suspended for at least 5 milliseconds. That is TWTRSM.",
+      "spoken": "Section 7.1.7.7: first stay suspended for at least 5 milliseconds. That is T W T R S M."
+    },
+    {
+      "start": 250.972,
+      "end": 257.605,
+      "subtitle": "Then the device drives K for 1 to 15 milliseconds. That is TDRSMUP.",
+      "spoken": "Then the device drives K for 1 to 15 milliseconds. That is T D R S M U P."
+    },
+    {
+      "start": 257.865,
+      "end": 264.744,
+      "subtitle": "Hubs relay that K upstream. A resume driven by an intermediate hub is also 1 to 15 milliseconds.",
+      "spoken": "Hubs relay that K upstream. A resume driven by an intermediate hub is also 1 to 15 milliseconds."
+    },
+    {
+      "start": 265.004,
+      "end": 270.213,
+      "subtitle": "The descriptor must declare remote wakeup, and the host must authorize it with SET_FEATURE.",
+      "spoken": "The descriptor must declare remote wakeup, and the host must authorize it with SET FEATURE."
+    },
+    {
+      "start": 270.473,
+      "end": 276.7,
+      "subtitle": "Driving K without authorization is a firmware bug. A hub should not treat it as a valid resume.",
+      "spoken": "Driving K without authorization is a firmware bug. A hub should not treat it as a valid resume."
+    },
+    {
+      "start": 276.96,
+      "end": 282.181,
+      "subtitle": "Authorization, the descriptor, and those 5 milliseconds: you need all three.",
+      "spoken": "Authorization, the descriptor, and those 5 milliseconds: you need all three."
+    },
+    {
+      "start": 282.441,
+      "end": 285.424,
+      "subtitle": "If you only wire up a wake pin without SET_FEATURE,",
+      "spoken": "If you only wire up a wake pin without SET FEATURE,"
+    },
+    {
+      "start": 285.684,
+      "end": 288.886,
+      "subtitle": "an analyzer shows a K that nobody accepts.",
+      "spoken": "an analyzer shows a K that nobody accepts."
+    },
+    {
+      "start": 289.736,
+      "end": 296.356,
+      "subtitle": "Everything above is USB 2.0 suspend from the main spec, with entry and exit in milliseconds.",
+      "spoken": "Everything above is USB 2.0 suspend from the main spec, with entry and exit in milliseconds."
+    },
+    {
+      "start": 296.616,
+      "end": 300.454,
+      "subtitle": "Link Power Management later added a lighter state, L1.",
+      "spoken": "Link Power Management later added a lighter state, L1."
+    },
+    {
+      "start": 300.714,
+      "end": 305.145,
+      "subtitle": "It uses an extended token, instead of stopping SOF for that long.",
+      "spoken": "It uses an extended token, instead of stopping SOF for that long."
+    },
+    {
+      "start": 305.405,
+      "end": 313.287,
+      "subtitle": "L1 timing lives in the LPM supplement, not section 7.1.7. This episode does not go into it.",
+      "spoken": "L1 timing lives in the LPM supplement, not section 7.1.7. This episode does not go into it."
+    },
+    {
+      "start": 313.547,
+      "end": 320.104,
+      "subtitle": "To support L1, a device must declare the USB 2.0 Extension capability in its BOS.",
+      "spoken": "To support L1, a device must declare the USB 2.0 Extension capability in its BOS."
+    },
+    {
+      "start": 320.364,
+      "end": 324.481,
+      "subtitle": "Without that descriptor, the host should not send LPM tokens.",
+      "spoken": "Without that descriptor, the host should not send LPM tokens."
+    },
+    {
+      "start": 324.741,
+      "end": 331.131,
+      "subtitle": "USB 3's U1, U2, and U3 are a different set of link states, in the SuperSpeed album.",
+      "spoken": "USB 3's U1, U2, and U3 are a different set of link states, in the Super Speed album."
+    },
+    {
+      "start": 331.391,
+      "end": 336.515,
+      "subtitle": "Do not treat U3 and this 3.0 millisecond suspend as the same timer.",
+      "spoken": "Do not treat U3 and this 3.0 millisecond suspend as the same timer."
+    },
+    {
+      "start": 337.365,
+      "end": 344.271,
+      "subtitle": "Idle over 3.0 milliseconds starts suspend. Within 10, only suspend current may flow.",
+      "spoken": "Idle over 3.0 milliseconds starts suspend. Within 10, only suspend current may flow."
+    },
+    {
+      "start": 344.531,
+      "end": 351.392,
+      "subtitle": "The suspend limit is 2.5 milliamps for all. A configured bus-powered hub gets 12.5.",
+      "spoken": "The suspend limit is 2.5 milliamps for all. A configured bus-powered hub gets 12.5."
+    },
+    {
+      "start": 351.652,
+      "end": 357.075,
+      "subtitle": "Host resume drives K for at least 20 milliseconds, followed by SOF within 3.",
+      "spoken": "Host resume drives K for at least 20 milliseconds, followed by SOF within 3."
+    },
+    {
+      "start": 357.335,
+      "end": 364.235,
+      "subtitle": "A device must be suspended a full 5 milliseconds before waking. Its own K is 1 to 15.",
+      "spoken": "A device must be suspended a full 5 milliseconds before waking. Its own K is 1 to 15."
+    },
+    {
+      "start": 364.495,
+      "end": 368.815,
+      "subtitle": "Microsecond figures for L1 are not treated as a clause in this episode.",
+      "spoken": "Microsecond figures for L1 are not treated as a clause in this episode."
+    },
+    {
+      "start": 369.665,
+      "end": 371.565,
+      "subtitle": "Next episode is about errors.",
+      "spoken": "Next episode is about errors."
+    },
+    {
+      "start": 371.825,
+      "end": 376.467,
+      "subtitle": "The full- and low-speed transaction timeout is 16 to 18 bit times.",
+      "spoken": "The full- and low-speed transaction timeout is 16 to 18 bit times."
+    },
+    {
+      "start": 376.727,
+      "end": 382.009,
+      "subtitle": "816 bit times is the high-speed limit. Do not apply it to full-speed.",
+      "spoken": "816 bit times is the high-speed limit. Do not apply it to full-speed."
+    }
+  ]
+}

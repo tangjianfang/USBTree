@@ -1,0 +1,67 @@
+[00:00.40]This voice is Azure Ava, a synthesized voice, not a human host.
+[00:05.79]Every number follows the spec-check table in the show notes.
+[00:09.03]This album is USB Advanced, four episodes.
+[00:12.27]The Intermediate course already covered port reset and suspend.
+[00:15.97]This episode walks the reset and high-speed handshake windows through section 7.1.7.5.
+[00:23.29]A hub's downstream reset is 10 to 20 milliseconds. A root port's is at least 50.
+[00:29.38]A device decides it is being reset after seeing just 2.5 microseconds of SE0.
+[00:35.84]The device's chirp K is 1 to 7 milliseconds. Each host chirp is 40 to 60 microseconds.
+[00:42.60]With no K-J alternation seen, the device falls back to full-speed within 1 to 2.5 milliseconds.
+[00:49.80]These windows are steps in order, not interchangeable "few milliseconds".
+[00:54.84]A hub drives its downstream port to SE0. That reset is called TDRST.
+[01:01.47]In response to SetPortFeature, it lasts at least 10 and at most 20 milliseconds.
+[01:07.38]That is section 7.1.7.5, Table 7-13.
+[01:12.83]A root port drives it wider, at least 50 milliseconds: TDRSTR. The table gives no upper limit.
+[01:20.79]A root port may do it in several pieces.
+[01:23.39]Each piece of SE0 is still at least 10 milliseconds.
+[01:27.37]The gap between pieces must be under 3 milliseconds. That is TRHRSI.
+[01:33.46]If a gap grows long enough to look like suspend, the device goes to the wrong state.
+[01:38.55]The device itself detects reset from upstream SE0, with a minimum of only 2.5 microseconds.
+[01:46.07]That one is TDETRST.
+[01:49.66]Do not file the device's 2.5 microseconds and the host's 10 milliseconds as one action.
+[01:55.78]The host drives it that long so every device on the path sees it, and finishes the handshake.
+[02:01.10]The device only needs to confirm it is not a burst of short glitches.
+[02:05.83]A high-speed-capable device starts reset still looking full-speed, with its pull-up on.
+[02:11.17]It must begin the high-speed handshake inside a window.
+[02:14.58]Starting from full-speed, that window is TWTRSTFS.
+[02:19.86]At the earliest 2.5 microseconds, at the latest 3.0 milliseconds.
+[02:26.00]Too early, and reset has not been recognized yet. Too late, and the host is ready to end reset.
+[02:32.80]A device already in high-speed first reverts to full-speed, in 3.0 to 3.125 milliseconds.
+[02:40.46]That one is TWTREV.
+[02:43.81]After reverting, it samples the bus in a window of 100 to 875 microseconds, called TWTRSTHS.
+[02:53.60]These are step 3 timings. On an analyzer, pick the window by the device's previous speed.
+[02:59.61]A full-speed-only device does no chirp. It simply waits out those 10 milliseconds.
+[03:05.45]The chirp K the device sends lasts 1.0 to 7.0 milliseconds.
+[03:10.95]Those are TUCH and TUCHEND, still step 4 of section 7.1.7.5.
+[03:18.76]A hub must filter out glitches shorter than 2.5 microseconds before it accepts a chirp.
+[03:24.57]That filter is TFILT.
+[03:27.72]It is the same size as the 2.5 microsecond reset detection, but it is not the same step.
+[03:33.70]The hub must begin alternating K and J within 100 microseconds. That is TWTDCH.
+[03:41.41]Each chirp is 40 to 60 microseconds wide. That is TDCHBIT.
+[03:48.00]The unit is microseconds. Call each chirp a millisecond, and they no longer fit inside reset.
+[03:54.39]The alternation must stop 100 to 500 microseconds before reset ends. That is TDCHSE0.
+[04:02.32]Once the device sees chirp K, J, K, J, K, J,
+[04:07.36]within 500 microseconds it drops its full-speed pull-up and enables high-speed termination.
+[04:13.48]That 500 microseconds is TWTHS. Step 8a of section 7.1.7.5 describes exactly this sequence.
+[04:24.18]If, at least 1.0 and at most 2.5 milliseconds after its own chirp ends,
+[04:30.27]it still has not seen that sequence,
+[04:32.58]the device must revert to full-speed default and wait for reset to end. That window is TWTFS.
+[04:39.87]So failure is not "chirp again". It is back to full-speed, and enumeration goes on from there.
+[04:47.13]First measure the total length of SE0. On a hub port, it should be 10 to 20 milliseconds.
+[04:54.00]Shorter than 10, or longer than 20, fails.
+[04:57.94]A root port under 50 milliseconds fails too. If it is split, check every piece reaches 10.
+[05:04.20]Then look inside SE0 for the device's long K. It should be one long millisecond-scale stretch.
+[05:11.02]The short tens-of-microseconds pieces are the hub's alternation that follows.
+[05:15.82]A long K with no alternation means the device gives up high-speed within TWTFS.
+[05:22.29]Port status then ends at full-speed: bits 9 and 10 both 0, as the Intermediate course explained.
+[05:29.10]If alternation is there but the device misses high-speed termination within 500 microseconds,
+[05:35.28]the device violates step 8a.
+[05:37.60]Then the two sides may disagree on speed when reset ends, and enumeration will go wrong.
+[05:43.90]Reset lasts 10 milliseconds or more, 50 at a root port. A device detects it in 2.5 microseconds.
+[05:51.79]Chirp K is 1 to 7 milliseconds. Each hub chirp is 40 to 60 microseconds.
+[05:57.90]After six alternating chirps, the device enters high-speed within 500 microseconds.
+[06:03.89]If it sees none, it reverts to full-speed within 1 to 2.5 milliseconds.
+[06:09.17]Chirps are in microseconds. The whole handshake fits inside those few milliseconds of reset.
+[06:15.88]Next episode goes over suspend and resume again, against sections 7.1.7.6 and 7.1.7.7.
+[06:25.51]The Intermediate course already separated 3 milliseconds from 10.
+[06:29.75]Here the 20 millisecond resume and the 5 millisecond remote-wake wait share one timeline.

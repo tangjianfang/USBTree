@@ -1,0 +1,10 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "region": "southeastasia",
+  "requested": "riff-48khz-16bit-mono-pcm",
+  "used": "riff-48khz-16bit-mono-pcm",
+  "sample_rate_hz": 48000,
+  "fallback": false,
+  "reason": null,
+  "word_boundary": false
+}

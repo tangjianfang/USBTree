@@ -1,0 +1,232 @@
+1
+00:00:00,400 --> 00:00:05,529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+2
+00:00:05,789 --> 00:00:08,771
+Every number follows the spec-check table in the show notes.
+
+3
+00:00:09,031 --> 00:00:13,534
+This album is Type-C and USB PD. This is episode two.
+
+4
+00:00:13,794 --> 00:00:17,277
+Last time, Rp could advertise at most 3 amps.
+
+5
+00:00:17,538 --> 00:00:23,397
+If a cable must carry more, or is full-featured, its plug needs a chip that answers questions.
+
+6
+00:00:24,247 --> 00:00:29,199
+Full-featured cables, and cables rated above 3 amps, are electronically marked.
+
+7
+00:00:29,459 --> 00:00:37,585
+The marker chip answers on SOP prime. Ports use SOP. The far cable end uses SOP double prime.
+
+8
+00:00:37,845 --> 00:00:44,587
+Before an explicit contract, the source may query the cable. After it, only the VCONN source.
+
+9
+00:00:44,847 --> 00:00:50,590
+Alternate modes use vendor-defined messages: discover identity and modes first, then enter.
+
+10
+00:00:50,849 --> 00:00:56,886
+Standard Power 5 amp cables are deprecated, replaced by Extended Power capable cables.
+
+11
+00:00:57,736 --> 00:01:03,382
+Section 4.9: every full-featured Type-C cable must be electronically marked.
+
+12
+00:01:03,642 --> 00:01:08,401
+A USB 2.0 Type-C cable may have a marker, but does not have to.
+
+13
+00:01:08,661 --> 00:01:14,712
+The introduction adds: full-featured, or rated above 3 amps, means electronically marked.
+
+14
+00:01:14,972 --> 00:01:20,215
+So "up to 3 amps needs no chip" is only true for cables that are not full-featured.
+
+15
+00:01:20,475 --> 00:01:25,974
+A SuperSpeed cable is full-featured, so it needs a marker even below 3 amps.
+
+16
+00:01:26,234 --> 00:01:30,352
+The marker chip answers a Discover Identity sent to SOP prime.
+
+17
+00:01:30,612 --> 00:01:33,846
+It reports current capability, performance, and vendor.
+
+18
+00:01:34,106 --> 00:01:40,175
+Existing Standard Power 5 amp cables are deprecated, replaced by Extended Power cables.
+
+19
+00:01:40,435 --> 00:01:46,331
+A note says the intent is that every 5 amp cable is an Extended Power capable version.
+
+20
+00:01:46,591 --> 00:01:53,017
+If an analyzer shows SOP but no SOP prime, nobody asked the cable, or it has no chip.
+
+21
+00:01:53,867 --> 00:01:59,530
+Before an explicit contract, the power source may use SOP prime to discover the cable.
+
+22
+00:01:59,790 --> 00:02:05,773
+After the contract, only the VCONN source may talk to SOP prime and SOP double prime.
+
+23
+00:02:06,033 --> 00:02:10,667
+That is section 4.9, which points to section 6.1.1.
+
+24
+00:02:10,927 --> 00:02:15,525
+Becoming the downstream-facing data role does not grant the right to query the cable.
+
+25
+00:02:15,785 --> 00:02:21,432
+To query the cable, become the VCONN source first. VCONN swap is a separate message.
+
+26
+00:02:21,692 --> 00:02:26,991
+Once a cable can use VCONN, it must run only from VCONN, not keep relying on VBUS.
+
+27
+00:02:27,251 --> 00:02:32,818
+If VCONN arrives later than VBUS, the cable must switch over within tVCONNSwitch.
+
+28
+00:02:33,078 --> 00:02:38,925
+We will not give a millisecond value for tVCONNSwitch. Its table is not in that section.
+
+29
+00:02:39,185 --> 00:02:45,931
+Without VCONN, a cable must not disturb sink detection, current advertising, or PD on CC.
+
+30
+00:02:46,781 --> 00:02:51,236
+An alternate mode lets the SuperSpeed pin pairs carry a different protocol.
+
+31
+00:02:51,496 --> 00:02:56,804
+USB 2.0 D+ and D− stay in place, so without an alternate mode,
+
+32
+00:02:57,064 --> 00:03:00,103
+the device can still be used as ordinary USB.
+
+33
+00:03:00,363 --> 00:03:07,133
+Entry uses vendor-defined messages, type value 15. The power episodes recheck the message table.
+
+34
+00:03:07,393 --> 00:03:12,957
+The usual commands are Discover Identity, Discover SVIDs, Discover Modes, and Enter Mode.
+
+35
+00:03:13,217 --> 00:03:17,454
+Query the cable with SOP prime. Query the port with SOP.
+
+36
+00:03:17,714 --> 00:03:22,719
+Only after the port accepts Enter Mode do both sides flip their switches to the new protocol.
+
+37
+00:03:22,979 --> 00:03:29,044
+Flip before the ACK, and the partner still waits for SuperSpeed training. The link errors out.
+
+38
+00:03:29,304 --> 00:03:34,696
+In a capture, the DisplayPort alternate mode ID is 0xFF01.
+
+39
+00:03:34,956 --> 00:03:39,643
+The Type-C spec body only uses DisplayPort as an example in an appendix,
+
+40
+00:03:39,903 --> 00:03:43,156
+and does not define that hex value in its main text.
+
+41
+00:03:44,006 --> 00:03:50,299
+Rp's 3 amps is the top of Type-C current advertising. Above that come PD power objects.
+
+42
+00:03:50,559 --> 00:03:55,973
+If a power object offers more than 3 amps, the source must first know the cable allows it.
+
+43
+00:03:56,233 --> 00:04:01,305
+Sending 5 amps without knowing the cable's capability overloads an unmarked cable.
+
+44
+00:04:01,565 --> 00:04:07,398
+After its first contract, an Extended Power source must also discover the cable plug in time.
+
+45
+00:04:07,658 --> 00:04:11,037
+That limit is in the PD timers: 2 seconds.
+
+46
+00:04:11,297 --> 00:04:14,659
+Its name is tEPRSourceCableDiscovery.
+
+47
+00:04:14,919 --> 00:04:18,920
+It is counted from the GoodCRC that acknowledges PS_RDY.
+
+48
+00:04:19,180 --> 00:04:23,255
+That is PD spec section 7.31.18.4.
+
+49
+00:04:23,515 --> 00:04:29,544
+So the e-marker is not asked once and forgotten. An Extended Power contract asks again.
+
+50
+00:04:30,394 --> 00:04:36,235
+Full-featured cables, or cables rated above 3 amps, must be electronically marked.
+
+51
+00:04:36,495 --> 00:04:43,101
+SOP is for ports, SOP prime for the cable. After a contract, only the VCONN source asks it.
+
+52
+00:04:43,361 --> 00:04:49,732
+Alternate modes discover identity, SVIDs, and modes, and rewire the pins only after acceptance.
+
+53
+00:04:49,992 --> 00:04:53,921
+DisplayPort's FF01 is a value from the knowledge base.
+
+54
+00:04:54,182 --> 00:05:01,236
+Standard Power 5 amp cables are deprecated. Extended Power cable discovery has a 2 second limit.
+
+55
+00:05:02,086 --> 00:05:07,472
+Next episode leaves Type-C's CC and goes back to charging on older Type-A ports.
+
+56
+00:05:07,732 --> 00:05:13,186
+BC 1.2 primary detection is not just "check whether D+ and D− are shorted".
+
+57
+00:05:13,446 --> 00:05:17,833
+The device puts 0.5 to 0.7 volts on D+,
+
+58
+00:05:18,093 --> 00:05:23,238
+then compares D− against 0.25 to 0.4 volts.
+

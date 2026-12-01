@@ -1,0 +1,290 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.771
+Every number follows the spec-check table in the show notes.
+
+00:00:09.031 --> 00:00:12.564
+This is the Human Interface Device album, episode three.
+
+00:00:12.824 --> 00:00:15.861
+Last time, the host read the report descriptor.
+
+00:00:16.121 --> 00:00:19.963
+This time: how the host splits that string of bytes into items.
+
+00:00:20.223 --> 00:00:24.223
+And why a report ID cannot be used on just one of your reports.
+
+00:00:25.073 --> 00:00:30.000
+A short-item prefix splits into three fields: tag, type, and size.
+
+00:00:30.260 --> 00:00:34.014
+There are only three types: main, global, and local.
+
+00:00:34.274 --> 00:00:38.999
+Global items stay in effect. Local items are cleared by the next main item.
+
+00:00:39.259 --> 00:00:46.350
+Data is signed and little-endian, so 0x15 0x81 means minus 127.
+
+00:00:46.610 --> 00:00:51.132
+Once you use report IDs, the first byte of every report is the ID.
+
+00:00:51.982 --> 00:00:56.215
+A report descriptor is not a struct. It is a string of short items.
+
+00:00:56.475 --> 00:00:59.318
+Each short item starts with one prefix byte.
+
+00:00:59.578 --> 00:01:03.357
+The top four bits are the tag. They say what kind of item this is.
+
+00:01:03.617 --> 00:01:08.254
+The middle two bits are the type. The bottom two bits are the data size.
+
+00:01:08.514 --> 00:01:12.066
+Size code 00 means no data follows.
+
+00:01:12.326 --> 00:01:16.701
+01 means 1 byte. 10 means 2 bytes.
+
+00:01:16.961 --> 00:01:19.460
+11 means 4 bytes, not 3.
+
+00:01:19.720 --> 00:01:24.871
+Type 00 is main, 01 is global, 10 is local.
+
+00:01:25.131 --> 00:01:29.236
+The data itself is little-endian, and it is read as a signed number.
+
+00:01:29.496 --> 00:01:36.586
+So prefix 0x15 followed by 0x81 sets a logical minimum of minus 127.
+
+00:01:36.846 --> 00:01:39.348
+Not unsigned 129.
+
+00:01:39.608 --> 00:01:44.921
+Two bytes of all ones means minus 1, not 65535.
+
+00:01:45.181 --> 00:01:50.312
+Get the sign wrong, and a mouse's negative motion turns into a huge positive number.
+
+00:01:50.572 --> 00:01:53.342
+A long item's prefix is 0xFE.
+
+00:01:53.602 --> 00:01:59.701
+HID 1.11 defines no actual long items. They should not appear in a normal descriptor.
+
+00:02:00.550 --> 00:02:02.974
+There are five common main-item prefixes.
+
+00:02:03.234 --> 00:02:10.082
+Input has base value 0x80. Output is 0x90. Feature is 0xB0.
+
+00:02:10.342 --> 00:02:16.145
+Collection is 0xA1, followed by a type byte. End Collection is 0xC0.
+
+00:02:16.405 --> 00:02:20.208
+Only Input, Output, and Feature take up bits in the report.
+
+00:02:20.468 --> 00:02:23.350
+A collection produces no data by itself.
+
+00:02:23.610 --> 00:02:28.246
+If the prefix's last two bits are 01, a flags byte follows.
+
+00:02:28.506 --> 00:02:32.465
+That is why you usually see 0x81, not a bare 0x80.
+
+00:02:32.725 --> 00:02:35.893
+The low bits of that flags byte decide how the bits are read.
+
+00:02:36.153 --> 00:02:43.392
+0x81 0x02: data, variable, absolute. Good for modifier keys, one bit each.
+
+00:02:43.652 --> 00:02:50.408
+0x81 0x00: data, array, absolute. Good for ordinary key codes.
+
+00:02:50.668 --> 00:02:57.444
+0x81 0x06: data, variable, relative. Good for mouse X and Y.
+
+00:02:57.704 --> 00:03:04.086
+0x81 0x03: constant padding. These bits hold space but carry nothing.
+
+00:03:04.346 --> 00:03:06.497
+Bits are packed from the low end upward.
+
+00:03:06.757 --> 00:03:11.271
+If a group of variable bits does not fill a byte, pad it with constant bits.
+
+00:03:11.531 --> 00:03:15.005
+Otherwise the lowest bit of the next group lands in the middle of this byte.
+
+00:03:15.265 --> 00:03:20.442
+The whole report is shifted from then on, and the host may still say the device is ready.
+
+00:03:21.292 --> 00:03:25.001
+A global item stays in effect when the next main item arrives.
+
+00:03:25.261 --> 00:03:29.909
+Usage page, logical minimum, and logical maximum are global items.
+
+00:03:30.169 --> 00:03:34.731
+Report size, report count, and report ID are global items too.
+
+00:03:34.991 --> 00:03:39.665
+The usage page prefix is usually 0x05, with one byte after it.
+
+00:03:39.925 --> 00:03:45.145
+Logical minimum is usually 0x15, logical maximum 0x25.
+
+00:03:45.405 --> 00:03:50.822
+A two-byte logical maximum uses 0x26, followed by two little-endian bytes.
+
+00:03:51.082 --> 00:03:56.186
+Report size has prefix 0x75, and its unit is bits, not bytes.
+
+00:03:56.446 --> 00:03:59.136
+Report count has prefix 0x95.
+
+00:03:59.396 --> 00:04:02.284
+The number of bits in the report is size times count.
+
+00:04:02.544 --> 00:04:06.551
+Swapping those two numbers is another common cause of a shifted descriptor.
+
+00:04:06.811 --> 00:04:13.043
+A local item only serves the next main item. When a main item appears, locals are cleared.
+
+00:04:13.303 --> 00:04:17.372
+Usage, usage minimum, and usage maximum are local items.
+
+00:04:17.632 --> 00:04:22.840
+Their prefixes are usually written 0x09, 0x19, and 0x29.
+
+00:04:23.100 --> 00:04:28.431
+So eight modifier keys on one page can use a single usage minimum and maximum.
+
+00:04:28.691 --> 00:04:31.032
+The next Input item will not inherit them.
+
+00:04:31.292 --> 00:04:34.931
+To change pages, you must write the global usage page again.
+
+00:04:35.191 --> 00:04:39.784
+Forget it, and the lights that follow are still read as keyboard-page usages.
+
+00:04:40.634 --> 00:04:46.868
+Report ID is a global item. Its prefix is usually 0x85, with one byte after it.
+
+00:04:47.128 --> 00:04:52.702
+Values run from 1 to 255. 0 is never used as a report ID.
+
+00:04:52.962 --> 00:04:56.378
+0 means this descriptor does not use report IDs at all.
+
+00:04:56.638 --> 00:05:01.078
+Once any report declares a report ID, every report must have one.
+
+00:05:01.338 --> 00:05:05.102
+Input, output, and feature share the same set of IDs.
+
+00:05:05.362 --> 00:05:09.315
+On the wire, the first byte of every transfer is that ID.
+
+00:05:09.575 --> 00:05:16.651
+HID 1.11, section 8.2: without a report ID item, that prefix byte is left out.
+
+00:05:16.911 --> 00:05:19.378
+Boot protocol reports never contain that byte.
+
+00:05:19.638 --> 00:05:26.407
+The BIOS reads keys at fixed offsets. One extra byte, and the reserved byte becomes a key code.
+
+00:05:26.667 --> 00:05:29.592
+A single field may not span more than 4 bytes.
+
+00:05:29.852 --> 00:05:32.791
+A 32-bit item must start on a byte boundary.
+
+00:05:33.051 --> 00:05:36.605
+One USB transfer carries exactly one report.
+
+00:05:36.865 --> 00:05:41.373
+A report may span several transactions, but it is still one report.
+
+00:05:41.633 --> 00:05:47.396
+Except for the longest report, a report longer than the max packet must end with a short packet.
+
+00:05:47.656 --> 00:05:52.754
+Reports are byte-aligned. Any leftover bits are padded with 0 to the next byte.
+
+00:05:53.604 --> 00:06:00.301
+HID 1.11, section 8.5, has an example whose report ID is 0x0A.
+
+00:06:00.561 --> 00:06:05.801
+First the usage page and usage, then an application collection and a physical collection.
+
+00:06:06.061 --> 00:06:08.477
+Then report ID 0x0A.
+
+00:06:08.737 --> 00:06:16.049
+Usages X and Y, logical minimum minus 127, logical maximum 127.
+
+00:06:16.309 --> 00:06:19.022
+Report size 8, report count 2.
+
+00:06:19.282 --> 00:06:22.790
+The Input flags are data, variable, relative.
+
+00:06:23.050 --> 00:06:27.169
+That step puts two signed bytes into the report, X first, then Y.
+
+00:06:27.429 --> 00:06:31.551
+Next, logical minimum changes to 0 and maximum to 1.
+
+00:06:31.811 --> 00:06:36.602
+Report count 3, size 1. The usage page changes to the button page.
+
+00:06:36.862 --> 00:06:40.987
+Usages 1 through 3. Those are the bits for three buttons.
+
+00:06:41.247 --> 00:06:45.096
+Without 5 constant bits here, the next byte would start at bit 3.
+
+00:06:45.356 --> 00:06:48.831
+The example pads them later. Listen for that padding step.
+
+00:06:49.091 --> 00:06:54.103
+Report ID 0x0A appears as the first byte of every transfer.
+
+00:06:54.363 --> 00:06:57.552
+Without that byte, the host could not tell which report this is.
+
+00:06:58.402 --> 00:07:02.227
+The last two prefix bits are the size, and 11 means 4 bytes.
+
+00:07:02.487 --> 00:07:09.650
+0x15 0x81 is minus 127. Constant bits pad to a byte boundary.
+
+00:07:09.910 --> 00:07:14.358
+Global items persist. Local items are cleared after a main item.
+
+00:07:14.618 --> 00:07:20.872
+Report IDs start at 1. Use them once and every report needs one, as its first byte.
+
+00:07:21.132 --> 00:07:23.713
+Boot protocol reports do not have that byte.
+
+00:07:24.563 --> 00:07:27.967
+Next episode covers usage pages and collections.
+
+00:07:28.227 --> 00:07:33.924
+A keyboard's application usage is on Generic Desktop; its key codes are on the Keyboard page.
+
+00:07:34.184 --> 00:07:39.294
+Mixing those two pages is why a descriptor parses, yet every key name is wrong.
+

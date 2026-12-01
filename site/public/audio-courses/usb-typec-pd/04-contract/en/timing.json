@@ -1,0 +1,460 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 417.4,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 13.561,
+      "subtitle": "This album is Type-C and USB PD. This is episode four.",
+      "spoken": "This album is Type-C and USB PD. This is episode four."
+    },
+    {
+      "start": 13.821,
+      "end": 17.741,
+      "subtitle": "Last episode's charger ports only offered current at 5 volts.",
+      "spoken": "Last episode's charger ports only offered current at 5 volts."
+    },
+    {
+      "start": 18.001,
+      "end": 25.449,
+      "subtitle": "PD negotiates voltage and current on CC. Until then, the sink stays at Type-C's 5 volt default.",
+      "spoken": "PD negotiates voltage and current on CC. Until then, the sink stays at Type-C's 5 volt default."
+    },
+    {
+      "start": 26.299,
+      "end": 32.931,
+      "subtitle": "The bit rate is nominally 300 kbps, allowed from 270 to 330.",
+      "spoken": "The bit rate is nominally 300 kilobits per second, allowed from 270 to 330."
+    },
+    {
+      "start": 33.191,
+      "end": 39.016,
+      "subtitle": "The preamble is 64 alternating zeros and ones, without 4b5b coding.",
+      "spoken": "The preamble is 64 alternating zeros and ones, without 4 b 5 b coding."
+    },
+    {
+      "start": 39.276,
+      "end": 48.174,
+      "subtitle": "A 16-bit header: extended, object count, message ID, power role, spec revision, data role, type.",
+      "spoken": "A 16-bit header: extended, object count, message ID, power role, spec revision, data role, type."
+    },
+    {
+      "start": 48.434,
+      "end": 55.184,
+      "subtitle": "GoodCRC copies the ID of the message just received. Without a GoodCRC, the sender retries.",
+      "spoken": "Good CRC copies the ID of the message just received. Without a Good CRC, the sender retries."
+    },
+    {
+      "start": 55.444,
+      "end": 61.307,
+      "subtitle": "The first power object must be the 5 volt fixed supply, with current in 10 milliamp units.",
+      "spoken": "The first power object must be the 5 volt fixed supply, with current in 10 milliamp units."
+    },
+    {
+      "start": 61.567,
+      "end": 68.06,
+      "subtitle": "An explicit contract exists only after PS_RDY. Standard Power Range goes up to 100 watts,",
+      "spoken": "An explicit contract exists only after PS RDY. Standard Power Range goes up to 100 watts,"
+    },
+    {
+      "start": 68.32,
+      "end": 71.573,
+      "subtitle": "and Extended Power Range to 240 watts.",
+      "spoken": "and Extended Power Range to 240 watts."
+    },
+    {
+      "start": 72.423,
+      "end": 75.985,
+      "subtitle": "PD uses BMC on CC, half-duplex.",
+      "spoken": "PD uses BMC on CC, half-duplex."
+    },
+    {
+      "start": 76.245,
+      "end": 83.843,
+      "subtitle": "The table's bit rate, fBitRate, is 270 minimum, 300 nominal, 330 maximum,",
+      "spoken": "The table's bit rate, f Bit Rate, is 270 minimum, 300 nominal, 330 maximum,"
+    },
+    {
+      "start": 84.103,
+      "end": 85.479,
+      "subtitle": "in kilobits per second.",
+      "spoken": "in kilobits per second."
+    },
+    {
+      "start": 85.739,
+      "end": 93.291,
+      "subtitle": "The preamble is 64 alternating bits, starting with 0. Chapter 5 says it is not 4b5b coded.",
+      "spoken": "The preamble is 64 alternating bits, starting with 0. Chapter 5 says it is not 4 b 5 b coded."
+    },
+    {
+      "start": 93.551,
+      "end": 98.086,
+      "subtitle": "After the preamble come 4b5b symbols, which form the SOP.",
+      "spoken": "After the preamble come 4 b 5 b symbols, which form the SOP."
+    },
+    {
+      "start": 98.346,
+      "end": 102.375,
+      "subtitle": "The message header is 16 bits. Table 6.2.",
+      "spoken": "The message header is 16 bits. Table 6.2."
+    },
+    {
+      "start": 102.635,
+      "end": 109.078,
+      "subtitle": "Bit 15 is Extended. 0 means a control or data message, 1 means an extended message.",
+      "spoken": "Bit 15 is Extended. 0 means a control or data message, 1 means an extended message."
+    },
+    {
+      "start": 109.338,
+      "end": 113.67,
+      "subtitle": "Bits 14 to 12 are the number of 32-bit data objects.",
+      "spoken": "Bits 14 to 12 are the number of 32-bit data objects."
+    },
+    {
+      "start": 113.93,
+      "end": 118.223,
+      "subtitle": "Bits 11 to 9 are the message ID, the sender's own rolling counter.",
+      "spoken": "Bits 11 to 9 are the message ID, the sender's own rolling counter."
+    },
+    {
+      "start": 118.483,
+      "end": 126.178,
+      "subtitle": "Bit 8 is the power role: 0 sink, 1 source. A receiver must not soft reset over a wrong bit here.",
+      "spoken": "Bit 8 is the power role: 0 sink, 1 source. A receiver must not soft reset over a wrong bit here."
+    },
+    {
+      "start": 126.438,
+      "end": 133.864,
+      "subtitle": "Bits 7 and 6 are the spec revision. Binary 10 means 3.x. 00 is deprecated,",
+      "spoken": "Bits 7 and 6 are the spec revision. Binary one zero means 3 point x. Zero zero is deprecated,"
+    },
+    {
+      "start": 134.124,
+      "end": 137.197,
+      "subtitle": "and is read as 2.0 when received.",
+      "spoken": "and is read as 2.0 when received."
+    },
+    {
+      "start": 137.457,
+      "end": 141.662,
+      "subtitle": "Bit 5 is the data role: 0 upstream, 1 downstream.",
+      "spoken": "Bit 5 is the data role: 0 upstream, 1 downstream."
+    },
+    {
+      "start": 141.922,
+      "end": 147.309,
+      "subtitle": "If a received data role equals your own current role, and the message is not GoodCRC,",
+      "spoken": "If a received data role equals your own current role, and the message is not Good CRC,"
+    },
+    {
+      "start": 147.569,
+      "end": 149.647,
+      "subtitle": "perform Type-C error recovery.",
+      "spoken": "perform Type-C error recovery."
+    },
+    {
+      "start": 149.907,
+      "end": 156.119,
+      "subtitle": "Bits 4 to 0 are the message type. Extended and the object count decide which table to read.",
+      "spoken": "Bits 4 to 0 are the message type. Extended and the object count decide which table to read."
+    },
+    {
+      "start": 156.969,
+      "end": 160.571,
+      "subtitle": "With an object count of 0, read Table 6.4.",
+      "spoken": "With an object count of 0, read Table 6.4."
+    },
+    {
+      "start": 160.831,
+      "end": 165.097,
+      "subtitle": "GoodCRC is 1. Accept is 3. Reject is 4.",
+      "spoken": "Good CRC is 1. Accept is 3. Reject is 4."
+    },
+    {
+      "start": 165.357,
+      "end": 166.862,
+      "subtitle": "PS_RDY is 6.",
+      "spoken": "P S ready is 6."
+    },
+    {
+      "start": 167.122,
+      "end": 175.822,
+      "subtitle": "GoodCRC means the last message arrived intact. Its ID copies the received one. Section 6.3.1.",
+      "spoken": "Good CRC means the last message arrived intact. Its ID copies the received one. Section 6.3.1."
+    },
+    {
+      "start": 176.082,
+      "end": 180.017,
+      "subtitle": "The sender starts waiting for GoodCRC at the end of its own packet.",
+      "spoken": "The sender starts waiting for Good CRC at the end of its own packet."
+    },
+    {
+      "start": 180.277,
+      "end": 183.839,
+      "subtitle": "The receiver must start sending the preamble within tTransmit.",
+      "spoken": "The receiver must start sending the preamble within t Transmit."
+    },
+    {
+      "start": 184.099,
+      "end": 189.904,
+      "subtitle": "Cable plugs do not retry. Large unchunked extended messages do not retry either.",
+      "spoken": "Cable plugs do not retry. Large unchunked extended messages do not retry either."
+    },
+    {
+      "start": 190.164,
+      "end": 194.516,
+      "subtitle": "Other messages may be retried. The retry counter limit is 2.",
+      "spoken": "Other messages may be retried. The retry counter limit is 2."
+    },
+    {
+      "start": 194.776,
+      "end": 197.974,
+      "subtitle": "That is nRetryCount in Table 7.12.",
+      "spoken": "That is n Retry Count in Table 7.12."
+    },
+    {
+      "start": 198.234,
+      "end": 203.297,
+      "subtitle": "With an object count above 0 and not extended, read Table 6.5.",
+      "spoken": "With an object count above 0 and not extended, read Table 6.5."
+    },
+    {
+      "start": 203.557,
+      "end": 206.772,
+      "subtitle": "Source_Capabilities is 1. Request is 2.",
+      "spoken": "Source Capabilities is 1. Request is 2."
+    },
+    {
+      "start": 207.032,
+      "end": 208.817,
+      "subtitle": "Vendor_Defined is 15.",
+      "spoken": "Vendor Defined is 15."
+    },
+    {
+      "start": 209.077,
+      "end": 215.739,
+      "subtitle": "Section 6.4.1: the first power object must be a vSafe5V fixed supply.",
+      "spoken": "Section 6.4.1: the first power object must be a v Safe 5 V fixed supply."
+    },
+    {
+      "start": 215.999,
+      "end": 223.132,
+      "subtitle": "Fixed-supply maximum current is in 10 milliamp units. See the field table in section 6.4.1.",
+      "spoken": "Fixed-supply maximum current is in 10 milliamp units. See the field table in section 6.4.1."
+    },
+    {
+      "start": 223.392,
+      "end": 230.084,
+      "subtitle": "Per the glossary, Standard Power Range tops out at 100 watts, Extended Power Range at 240.",
+      "spoken": "Per the glossary, Standard Power Range tops out at 100 watts, Extended Power Range at 240."
+    },
+    {
+      "start": 230.344,
+      "end": 237.259,
+      "subtitle": "If a port can exceed 100 watts but the cable is not EPR rated, it must offer at most 100 watts.",
+      "spoken": "If a port can exceed 100 watts but the cable is not EPR rated, it must offer at most 100 watts."
+    },
+    {
+      "start": 238.109,
+      "end": 243.857,
+      "subtitle": "Before the first explicit contract, the source sends capabilities on its SourceCapabilityTimer.",
+      "spoken": "Before the first explicit contract, the source sends capabilities on its Source Capability Timer."
+    },
+    {
+      "start": 244.117,
+      "end": 249.505,
+      "subtitle": "The interval is tTypeCSendSourceCap: 100 minimum, 150 nominal,",
+      "spoken": "The interval is t Type C Send Source Cap: 100 minimum, 150 nominal,"
+    },
+    {
+      "start": 249.765,
+      "end": 251.834,
+      "subtitle": "200 milliseconds maximum.",
+      "spoken": "200 milliseconds maximum."
+    },
+    {
+      "start": 252.094,
+      "end": 257.675,
+      "subtitle": "When GoodCRC for those capabilities arrives, the timer stops and the source waits for Request.",
+      "spoken": "When Good CRC for those capabilities arrives, the timer stops and the source waits for Request."
+    },
+    {
+      "start": 257.935,
+      "end": 261.499,
+      "subtitle": "After 50 attempts in a row with no GoodCRC,",
+      "spoken": "After 50 attempts in a row with no Good CRC,"
+    },
+    {
+      "start": 261.759,
+      "end": 265.536,
+      "subtitle": "the source may switch to tTypeCSendSourceCapIdle.",
+      "spoken": "the source may switch to t Type C Send Source Cap Idle."
+    },
+    {
+      "start": 265.796,
+      "end": 272.785,
+      "subtitle": "That idle interval is 100 milliseconds minimum, 5 seconds maximum. nCapsCount is the 50.",
+      "spoken": "That idle interval is 100 milliseconds minimum, 5 seconds maximum. n Caps Count is the 50."
+    },
+    {
+      "start": 273.045,
+      "end": 276.38,
+      "subtitle": "Messages that need an answer use the SenderResponseTimer.",
+      "spoken": "Messages that need an answer use the Sender Response Timer."
+    },
+    {
+      "start": 276.64,
+      "end": 282.218,
+      "subtitle": "tSenderResponse is 27 milliseconds minimum, 50 milliseconds maximum.",
+      "spoken": "t Sender Response is 27 milliseconds minimum, 50 milliseconds maximum."
+    },
+    {
+      "start": 282.478,
+      "end": 284.788,
+      "subtitle": "The spec's example is Get_Source_Cap.",
+      "spoken": "The spec's example is Get Source Cap."
+    },
+    {
+      "start": 285.048,
+      "end": 290.863,
+      "subtitle": "That window is not the PPS keep-alive. The keep-alive is in seconds, next episode.",
+      "spoken": "That window is not the PPS keep-alive. The keep-alive is in seconds, next episode."
+    },
+    {
+      "start": 291.123,
+      "end": 297.057,
+      "subtitle": "After the source accepts a new request, PS_RDY must arrive within tPSTransition.",
+      "spoken": "After the source accepts a new request, PS RDY must arrive within t PS Transition."
+    },
+    {
+      "start": 297.317,
+      "end": 304.263,
+      "subtitle": "Standard Power: 450 minimum, 500 nominal, 550 milliseconds maximum.",
+      "spoken": "Standard Power: 450 minimum, 500 nominal, 550 milliseconds maximum."
+    },
+    {
+      "start": 304.523,
+      "end": 309.313,
+      "subtitle": "Timing starts at the end of the GoodCRC packet that acknowledges Accept.",
+      "spoken": "Timing starts at the end of the Good CRC packet that acknowledges Accept."
+    },
+    {
+      "start": 309.573,
+      "end": 317.685,
+      "subtitle": "It stops at the end of the GoodCRC packet that acknowledges PS_RDY. Section 7.31.5.1.",
+      "spoken": "It stops at the end of the Good CRC packet that acknowledges PS RDY. Section 7.31.5.1."
+    },
+    {
+      "start": 317.945,
+      "end": 322.927,
+      "subtitle": "On timeout, a hard reset follows, back to USB default operation.",
+      "spoken": "On timeout, a hard reset follows, back to USB default operation."
+    },
+    {
+      "start": 323.187,
+      "end": 327.97,
+      "subtitle": "Hard reset is retried at most nHardResetCount times, which is 2.",
+      "spoken": "Hard reset is retried at most n Hard Reset Count times, which is 2."
+    },
+    {
+      "start": 328.23,
+      "end": 333.833,
+      "subtitle": "The no-response timer is 4.5 to 5.5 seconds, 5 seconds nominal.",
+      "spoken": "The no-response timer is 4.5 to 5.5 seconds, 5 seconds nominal."
+    },
+    {
+      "start": 334.093,
+      "end": 340.043,
+      "subtitle": "An explicit contract is only established after PS_RDY is acknowledged. Before that,",
+      "spoken": "An explicit contract is only established after PS RDY is acknowledged. Before that,"
+    },
+    {
+      "start": 340.303,
+      "end": 343.755,
+      "subtitle": "the sink uses the 5 volt current advertised by Type-C.",
+      "spoken": "the sink uses the 5 volt current advertised by Type-C."
+    },
+    {
+      "start": 344.015,
+      "end": 348.11,
+      "subtitle": "If an analyzer shows only Source Capabilities and GoodCRC,",
+      "spoken": "If an analyzer shows only Source Capabilities and Good CRC,"
+    },
+    {
+      "start": 348.37,
+      "end": 351.329,
+      "subtitle": "with no Request, the contract has not started.",
+      "spoken": "with no Request, the contract has not started."
+    },
+    {
+      "start": 351.589,
+      "end": 357.354,
+      "subtitle": "With Accept but no PS_RDY, the voltage should not have jumped to 9 or 15 volts yet.",
+      "spoken": "With Accept but no PS RDY, the voltage should not have jumped to 9 or 15 volts yet."
+    },
+    {
+      "start": 358.204,
+      "end": 366.188,
+      "subtitle": "Bit rate 270 to 330 kbps. A 64-bit preamble, not 4b5b coded.",
+      "spoken": "Bit rate 270 to 330 kilobits per second. A 64-bit preamble, not 4 b 5 b coded."
+    },
+    {
+      "start": 366.448,
+      "end": 374.185,
+      "subtitle": "GoodCRC copies the ID. Fixed current is in 10 milliamp units. The first PDO must be 5 volts.",
+      "spoken": "Good CRC copies the ID. Fixed current is in 10 milliamp units. The first PDO must be 5 volts."
+    },
+    {
+      "start": 374.445,
+      "end": 382.489,
+      "subtitle": "Capabilities repeat every 100 to 200 milliseconds. After 50 unanswered, as slow as 5 seconds.",
+      "spoken": "Capabilities repeat every 100 to 200 milliseconds. After 50 unanswered, as slow as 5 seconds."
+    },
+    {
+      "start": 382.749,
+      "end": 390.815,
+      "subtitle": "The answer window is 27 to 50 milliseconds. The power transition window is 450 to 550.",
+      "spoken": "The answer window is 27 to 50 milliseconds. The power transition window is 450 to 550."
+    },
+    {
+      "start": 391.075,
+      "end": 399.042,
+      "subtitle": "No PS_RDY, no explicit contract. Standard Power is 100 watts, Extended is 240.",
+      "spoken": "No PS RDY, no explicit contract. Standard Power is 100 watts, Extended is 240."
+    },
+    {
+      "start": 399.892,
+      "end": 401.716,
+      "subtitle": "Next episode is PPS.",
+      "spoken": "Next episode is PPS."
+    },
+    {
+      "start": 401.976,
+      "end": 408.712,
+      "subtitle": "A sink requests voltage in 20 millivolt steps. A source advertises in 100 millivolt steps.",
+      "spoken": "A sink requests voltage in 20 millivolt steps. A source advertises in 100 millivolt steps."
+    },
+    {
+      "start": 408.972,
+      "end": 416.6,
+      "subtitle": "Keep-alive: request again within 10 seconds. After 12 to 15 silent seconds, the source resets.",
+      "spoken": "Keep-alive: request again within 10 seconds. After 12 to 15 silent seconds, the source resets."
+    }
+  ]
+}

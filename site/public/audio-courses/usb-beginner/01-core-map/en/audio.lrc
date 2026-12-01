@@ -1,0 +1,93 @@
+[00:00.40]This voice is Azure Ava, a synthesized voice, not a human host.
+[00:05.79]Numbers follow the spec-check table in the show notes.
+[00:08.83]This album is a first pass through USB, in six episodes.
+[00:13.16]This episode draws the map. It does not ask you to memorize tables.
+[00:18.17]On this bus, the host speaks first.
+[00:20.72]Read the speed, not only the version number.
+[00:23.39]There are three roles, and a limit on how many devices fit.
+[00:27.36]Host and device each have three layers, lined up.
+[00:31.56]USB is a polled bus. A device does not grab the wire.
+[00:35.70]Every transaction starts with a token from the host.
+[00:39.27]A keyboard looks like it interrupts the computer.
+[00:41.94]The computer is asking it, on a schedule.
+[00:44.37]The device is more active only for remote wake after suspend.
+[00:48.05]NAK, interrupt transfers, and PING still follow this rule.
+[00:52.52]When something fails, ask first whether the host asked.
+[00:56.63]The back of an old PC had a row of ports.
+[00:59.76]Serial, parallel, PS/2, and a game port.
+[01:03.92]USB wanted one plug, hot-plug, and power on the cable.
+[01:08.03]Several devices can share the bus through a hub.
+[01:10.97]Type-C and USB PD later raise the power.
+[01:14.19]Alternate modes can carry other protocols.
+[01:16.82]Display and PCIe can use the cable. That is a later course.
+[01:21.42]Data and power are not the same version number.
+[01:25.06]Low speed is about 1.5 megabits per second. Full speed is about 12.
+[01:30.89]Both were already common in USB 1.1.
+[01:34.72]USB 2.0 adds high speed, nominally 480 megabits per second.
+[01:40.55]High speed still uses NRZI and bit stuffing, not 8b/10b.
+[01:45.19]8b/10b starts with SuperSpeed.
+[01:47.99]USB 3.0 line rate is 5 gigabits per second.
+[01:52.02]After encoding, the lesson puts the payload near 4 gigabits per second.
+[01:57.03]Later rates include 10, 20, 40, and 80.
+[02:01.22]A box that says USB 3.2 may be 5, 10, or 20.
+[02:06.23]Marketing names became USB 5Gbps and USB 10Gbps.
+[02:11.97]Old Gen 1 and Gen 2 names have to be mapped back to a rate.
+[02:16.54]The plug shape has changed across generations.
+[02:19.53]USB 2.0 data is still the D+ and D- pair.
+[02:24.88]One bus has one host.
+[02:26.77]The host assigns addresses, starts transactions, and budgets power.
+[02:31.19]A device answers requests and delivers its function.
+[02:34.50]A hub is an expander: one upstream port, many downstream ports.
+[02:39.39]In the protocol, a hub is also a device.
+[02:42.52]Its class code is hex 0 9.
+[02:45.18]Physically this is a tree, rooted at the host.
+[02:48.53]Logically the host treats each device as point to point.
+[02:52.16]Function software does not see the hubs in between.
+[02:55.34]The address is 7 bits. Zero is for a device that has no address yet.
+[03:00.48]That allows 127 addressable devices, and hubs count.
+[03:05.05]Including the root hub, the tree is at most 7 tiers.
+[03:08.69]Between host and device, at most 5 external hubs in a chain.
+[03:13.30]That limit is about propagation delay, not a product slogan.
+[03:16.98]USB 3 later uses a route string. High-speed packets are not broadcast.
+[03:22.26]For USB 2.0, remember the tree and 127.
+[03:27.77]Host and device each have three layers, lined up.
+[03:31.38]Only the bottom layer is actually on the wire.
+[03:34.35]The upper two are peers in logic, not extra cables.
+[03:38.31]The top is the function layer.
+[03:40.32]On the host, that is the class driver and the application.
+[03:44.10]On the device, that is an interface and its endpoints.
+[03:47.49]The middle is the device layer.
+[03:49.36]The host enumerates, sends standard requests, and sets address and configuration.
+[03:54.97]The device side is endpoint zero, descriptors, and the default pipe.
+[03:59.48]The bottom is the bus interface.
+[04:01.57]On the host, that is the host controller and the root hub.
+[04:05.02]On the device, that is the serial interface engine and the transceiver.
+[04:09.46]The engine handles NRZI, bit stuffing, sync, end of packet, CRC, address, and PID.
+[04:17.38]Firmware usually sees data only after the checks pass.
+[04:20.94]Clock and bit-stuffing faults often leave an empty firmware log.
+[04:25.52]An endpoint number is 4 bits, 0 to 15, plus a direction.
+[04:30.69]Every device has endpoint zero. It is bidirectional and uses control.
+[04:35.88]Endpoint zero is a message pipe. The format is fixed.
+[04:39.80]After reset the device uses default address 0. That is the default state.
+[04:44.95]In USB 2.0 a unit load is 100 milliamps.
+[04:49.45]After configuration, the high-power cap is 500 milliamps.
+[04:54.07]About 3 milliseconds of idle, and the device should be ready to suspend.
+[04:58.83]Do not glue those power numbers to a speed name.
+[05:01.49]USB 3 changes the unit load to 150 milliamps, and 900 after configuration.
+[05:07.96]The lesson calls that 4.5 watts, still in the 5 volt world.
+[05:12.47]BC 1.2 lets a device draw more. The lesson states a charge up to 1.5 amps.
+[05:19.73]Type-C advertises current with resistors. One common step is 5 volts at 3 amps, 15 watts.
+[05:27.13]USB PD negotiates on CC. In the 2.0 and 3.0 era that reached 100 watts.
+[05:34.64]PD 3.1 extended power range is written as 240 watts, 48 volts times 5 amps.
+[05:42.19]480 megabits per second is a data rate.
+[05:45.55]100 watts or 240 watts is a different negotiation.
+[05:50.18]A cable marked 240 watts is not automatically USB4.
+[05:55.42]The host resets the port. The device returns to address 0.
+[05:59.81]Address 0 is not reserved for your keyboard. It is the temporary door for every new device.
+[06:05.59]The host reads the device descriptor on endpoint zero.
+[06:09.19]Then it assigns an address from 1 to 127.
+[06:13.52]The host speaks first.
+[06:15.07]USB 2.0 on the wire is not 8b/10b.
+[06:19.10]One host, at most 127 addresses, and a limit on tiers.
+[06:24.93]Endpoint zero is the default control pipe.
+[06:28.14]Next episode is the four wires, the pull-up that announces speed, and NRZI.

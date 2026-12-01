@@ -1,0 +1,314 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.771
+Every number follows the spec-check table in the show notes.
+
+00:00:09.031 --> 00:00:14.252
+This album is about the Human Interface Device class, HID. It has six episodes.
+
+00:00:14.512 --> 00:00:18.078
+The beginner course stopped at enumeration and the standard requests.
+
+00:00:18.338 --> 00:00:23.801
+This episode answers one question: why a keyboard does not need a brand-new class driver.
+
+00:00:24.061 --> 00:00:29.280
+It does not cover Bluetooth, and it does not take the report descriptor apart item by item.
+
+00:00:30.130 --> 00:00:34.675
+HID is a class declared on an interface. It is not another kind of plug.
+
+00:00:34.935 --> 00:00:40.435
+The class code is 0x03. At the device level, the class is often still 0.
+
+00:00:40.695 --> 00:00:44.341
+Only subclass 1 talks about a boot keyboard or a boot mouse.
+
+00:00:44.601 --> 00:00:48.736
+Input, output, and feature reports travel on different pipes.
+
+00:00:48.996 --> 00:00:54.098
+An interrupt endpoint is still polled by the host. The device never cuts in line.
+
+00:00:54.948 --> 00:00:59.223
+Keyboards, mice, and gamepads give their buttons very different meanings.
+
+00:00:59.483 --> 00:01:03.438
+If every new shape needed its own driver, the host side would explode.
+
+00:01:03.698 --> 00:01:07.895
+HID's answer is simple: the device carries its own instruction sheet.
+
+00:01:08.155 --> 00:01:10.320
+That sheet is called the report descriptor.
+
+00:01:10.580 --> 00:01:15.131
+It tells the host which bits in the coming bytes are keys, and which bits are motion.
+
+00:01:15.391 --> 00:01:20.706
+The HID class driver on the host reads that sheet, then hands reports up the stack.
+
+00:01:20.966 --> 00:01:24.576
+So the firmware's job is not to invent a new kind of transfer.
+
+00:01:24.836 --> 00:01:28.680
+Its job is to make the report descriptor and the report bytes agree.
+
+00:01:28.940 --> 00:01:33.393
+When they disagree, the device still enumerates, but the keys do nothing.
+
+00:01:33.653 --> 00:01:37.537
+You will meet that symptom again and again in the later episodes.
+
+00:01:38.387 --> 00:01:40.965
+The order of enumeration does not change.
+
+00:01:41.225 --> 00:01:46.050
+It is still the device descriptor first, then the configuration, and only then interfaces.
+
+00:01:46.310 --> 00:01:49.724
+Many composite devices put 0 in the device class field.
+
+00:01:49.984 --> 00:01:55.105
+That means: do not guess who I am at the device level. Look at each interface.
+
+00:01:55.365 --> 00:01:58.670
+HID is written in the class field of the interface descriptor.
+
+00:01:58.930 --> 00:02:01.071
+That value is 0x03.
+
+00:02:01.331 --> 00:02:05.070
+A keyboard-and-mouse combo is often two HID interfaces.
+
+00:02:05.330 --> 00:02:08.670
+One interface for the keyboard, one interface for the mouse.
+
+00:02:08.930 --> 00:02:12.222
+Do not look for a "keyboard" class code in the device descriptor.
+
+00:02:12.482 --> 00:02:16.941
+In a capture, expand the interface first, then read bInterfaceClass.
+
+00:02:17.791 --> 00:02:21.645
+Interface subclass 0 means the boot protocol is not supported.
+
+00:02:21.905 --> 00:02:25.654
+Most gamepads, touchpads, and custom keypads use 0.
+
+00:02:25.914 --> 00:02:29.774
+Only subclass 1 says this interface supports the boot protocol.
+
+00:02:30.034 --> 00:02:33.986
+Protocol 0 carries no boot meaning when the subclass is 0.
+
+00:02:34.246 --> 00:02:36.133
+Protocol 1 is a boot keyboard.
+
+00:02:36.393 --> 00:02:38.495
+Protocol 2 is a boot mouse.
+
+00:02:38.755 --> 00:02:42.751
+Those two numbers only have their spec meaning when the subclass is 1.
+
+00:02:43.011 --> 00:02:48.165
+If the subclass is 0 but the protocol says 1, the host should not treat it as a boot keyboard.
+
+00:02:48.425 --> 00:02:51.728
+The BIOS needs the keyboard before any class driver is loaded.
+
+00:02:51.988 --> 00:02:54.651
+It cannot parse an arbitrary report descriptor.
+
+00:02:54.911 --> 00:02:58.326
+So the boot protocol fixes one report layout in advance.
+
+00:02:58.586 --> 00:03:03.651
+The keyboard gets eight bytes. The first three bytes of a mouse report are fixed too.
+
+00:03:03.911 --> 00:03:07.473
+Episodes five and six take those two layouts apart.
+
+00:03:07.733 --> 00:03:13.139
+For now, remember: the fixed layout is for the BIOS, not the final form Windows uses.
+
+00:03:13.989 --> 00:03:18.013
+After power-up, a device uses the report protocol by default.
+
+00:03:18.273 --> 00:03:21.314
+That means bytes are read according to the report descriptor.
+
+00:03:21.574 --> 00:03:24.660
+A boot-subclass device must support SET_PROTOCOL.
+
+00:03:24.920 --> 00:03:29.331
+Its request code is 0x0B, and it goes from host to device.
+
+00:03:29.591 --> 00:03:32.339
+wValue 0 switches to the boot protocol.
+
+00:03:32.599 --> 00:03:36.022
+wValue 1 switches back to the report protocol.
+
+00:03:36.282 --> 00:03:43.167
+HID 1.11, section 7.2.6, says the host should not assume which one is active.
+
+00:03:43.427 --> 00:03:46.240
+During setup, it should set the protocol it wants.
+
+00:03:46.500 --> 00:03:49.507
+A non-boot device that receives this request should STALL.
+
+00:03:49.767 --> 00:03:52.845
+So if an analyzer shows SET_PROTOCOL being stalled,
+
+00:03:53.105 --> 00:03:56.513
+check whether the subclass is 0 before you blame the firmware.
+
+00:03:56.773 --> 00:04:00.344
+GET_PROTOCOL reads the current value back, in one data byte.
+
+00:04:00.604 --> 00:04:06.046
+0 means boot, 1 means report. Its request code is 0x03.
+
+00:04:06.896 --> 00:04:12.153
+There are three kinds of report. Their number goes in the wValue of the class request.
+
+00:04:12.413 --> 00:04:15.645
+1 is input: state the device hands to the host.
+
+00:04:15.905 --> 00:04:20.558
+2 is output: state the host hands to the device, such as keyboard lights.
+
+00:04:20.818 --> 00:04:25.764
+3 is feature: used to read and write settings, not a stream of key presses.
+
+00:04:26.024 --> 00:04:30.204
+The normal path for an input report is the interrupt IN endpoint.
+
+00:04:30.464 --> 00:04:36.897
+In the table in HID 1.11, section 4.4, interrupt IN is required.
+
+00:04:37.157 --> 00:04:42.145
+The same section lists the control pipe as the other one. Interrupt OUT is optional.
+
+00:04:42.405 --> 00:04:45.368
+The table has no bulk, and no isochronous.
+
+00:04:45.628 --> 00:04:49.539
+Output can use interrupt OUT, or SET_REPORT on the control pipe.
+
+00:04:49.799 --> 00:04:54.198
+Interrupt OUT is optional. Without it, the lights go over control.
+
+00:04:54.458 --> 00:04:56.904
+Feature reports use the control pipe only.
+
+00:04:57.164 --> 00:05:00.975
+They use GET_REPORT and SET_REPORT, with report type 3.
+
+00:05:01.235 --> 00:05:04.388
+Do not wait for a feature report on the interrupt endpoint.
+
+00:05:04.648 --> 00:05:06.378
+It will never show up in that stream.
+
+00:05:07.228 --> 00:05:11.569
+The beginner course said: on the bus, the host always speaks first.
+
+00:05:11.829 --> 00:05:13.392
+HID does not break that rule.
+
+00:05:13.652 --> 00:05:17.646
+Interrupt IN means the host asks at the rate set by bInterval.
+
+00:05:17.906 --> 00:05:21.011
+If the device has a new report, it puts it in a data packet.
+
+00:05:21.271 --> 00:05:25.615
+If it has nothing new, it can answer NAK, meaning nothing right now.
+
+00:05:25.875 --> 00:05:30.966
+When a key press seems to reach the PC instantly, that is the host asking often enough.
+
+00:05:31.226 --> 00:05:33.786
+It is not the keyboard grabbing a frame on the bus.
+
+00:05:34.046 --> 00:05:39.020
+SET_IDLE lets the device keep answering NAK while the report has not changed.
+
+00:05:39.280 --> 00:05:43.960
+When the idle time runs out, it must send a report even without a change.
+
+00:05:44.220 --> 00:05:48.073
+The exact bytes and the 4 millisecond unit come in the next episode.
+
+00:05:48.333 --> 00:05:53.972
+For now, remember: silence is protocol behavior. It does not mean the wire is broken.
+
+00:05:54.232 --> 00:05:58.913
+If an analyzer shows interrupt IN answering NAK all the time,
+
+00:05:59.173 --> 00:06:04.219
+first tell apart "no key was pressed" from "the idle rate suppressed repeat reports".
+
+00:06:05.069 --> 00:06:11.246
+When Device Manager shows a human interface device, that only proves the interface class is 03.
+
+00:06:11.506 --> 00:06:14.246
+It does not prove the report descriptor can be parsed.
+
+00:06:14.506 --> 00:06:18.003
+If parsing fails, key presses never reach the system.
+
+00:06:18.263 --> 00:06:21.922
+Yet the enumeration log may already have reached the configured state.
+
+00:06:22.182 --> 00:06:27.549
+So first note the interface class, subclass, and protocol from the configuration descriptor.
+
+00:06:27.809 --> 00:06:30.885
+Then look separately at the read of the report descriptor.
+
+00:06:31.145 --> 00:06:34.142
+That read is not part of the configuration descriptor.
+
+00:06:34.402 --> 00:06:37.862
+It is a later GET_DESCRIPTOR, with type 0x22.
+
+00:06:38.122 --> 00:06:42.312
+Its length must match the length declared in the HID class descriptor.
+
+00:06:42.572 --> 00:06:47.767
+Too short or too long, and the host parser goes out of step from some item onward.
+
+00:06:48.027 --> 00:06:51.178
+The next episode starts from that nine-byte class descriptor.
+
+00:06:52.028 --> 00:06:57.775
+HID is interface class 0x03, and it describes itself with a report descriptor.
+
+00:06:58.035 --> 00:07:03.740
+Only subclass 1 has the boot protocol. Protocol 1 is keyboard, 2 is mouse.
+
+00:07:04.000 --> 00:07:08.713
+After power-up the default is the report protocol. Only the BIOS switches to boot.
+
+00:07:08.973 --> 00:07:13.571
+Input uses interrupt IN. Feature reports use the control pipe only.
+
+00:07:13.831 --> 00:07:19.014
+Interrupt is still host polling. Constant NAKs are not necessarily a fault.
+
+00:07:19.864 --> 00:07:23.623
+Next episode walks through the nine-byte HID class descriptor.
+
+00:07:23.883 --> 00:07:31.119
+Then it lines up the high and low bytes of wValue for the six class requests against HID 1.11.
+
+00:07:31.379 --> 00:07:35.778
+It also explains why the report descriptor does not arrive with the configuration.
+
