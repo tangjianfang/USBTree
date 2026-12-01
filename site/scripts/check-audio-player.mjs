@@ -99,17 +99,30 @@ if (fs.existsSync(dist)) {
       if (!payload.audio || payload.audio.startsWith('/en/')) fail(`中文音频地址异常: ${payload.audio}`);
     }
   }
+  // 英文轨按 catalog 判断：已合成就要能播（同一个 <audio>、英文按钮、实时字幕、非 /en/ 前缀的媒体地址）；未合成仍是待生成页。
+  const catalog = JSON.parse(read('site/src/data/audio-courses/catalog.json'));
+  const enMeta = catalog.courses.find((c) => c.id === 'usb-beginner')?.episodes.find((e) => e.id === '01-core-map')?.en;
+  const enReady = !!(enMeta && enMeta.status === 'ready' && enMeta.audio);
   if (!fs.existsSync(en)) fail(`构建结果缺少 ${en}`);
   else {
     const html = fs.readFileSync(en, 'utf8');
     const n = countAudio(html);
-    if (n !== 0) fail(`英文未合成的集不应有 audio，实际 ${n}`);
-    if (html.includes('>暂停<') || html.includes('>播放<')) fail('英文待生成页不应出现中文播放按钮');
     const data = html.match(/<script type="application\/json" id="ac-data"[^>]*>([\s\S]*?)<\/script>/);
+    if (html.includes('>暂停<') || html.includes('>播放<')) fail('英文页不应出现中文播放按钮');
     if (!data) fail('英文页缺少 ac-data');
-    else {
-      const payload = JSON.parse(data[1]);
-      if (payload.audio) fail(`英文待生成页不应有音频地址: ${payload.audio}`);
+    if (enReady) {
+      if (n !== 1) fail(`英文已合成的集应恰好 1 个 audio，实际 ${n}`);
+      if (!html.includes('data-cap-now')) fail('构建后的英文页没有实时字幕');
+      if (!html.includes('>Play<')) fail('英文页按钮应是 Play');
+      if (data) {
+        const payload = JSON.parse(data[1]);
+        if (payload.audio !== enMeta.audio || !payload.audio.startsWith('/audio-courses/') || !payload.audio.includes('/en/audio.mp3')) {
+          fail(`英文音频地址异常: ${payload.audio}`);
+        }
+      }
+    } else {
+      if (n !== 0) fail(`英文未合成的集不应有 audio，实际 ${n}`);
+      if (data && JSON.parse(data[1]).audio) fail(`英文待生成页不应有音频地址: ${JSON.parse(data[1]).audio}`);
     }
   }
   const cssHit = fs.readdirSync(path.join(dist, '_astro'), { withFileTypes: true })
