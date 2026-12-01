@@ -1,466 +1,466 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "en-US-AvaMultilingualNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 386.411,
   "cues": [
     {
+      "start": 0.4,
+      "end": 5.529,
       "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "start": null,
-      "end": null
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
     },
     {
+      "start": 5.789,
+      "end": 8.567,
       "subtitle": "Numbers follow the spec-check table in the show notes.",
-      "spoken": "Numbers follow the spec-check table in the show notes.",
-      "start": null,
-      "end": null
+      "spoken": "Numbers follow the spec-check table in the show notes."
     },
     {
+      "start": 8.827,
+      "end": 13.658,
       "subtitle": "This episode names packets, transactions, and the DATA toggle.",
-      "spoken": "This episode names packets, transactions, and the DATA toggle.",
-      "start": null,
-      "end": null
+      "spoken": "This episode names packets, transactions, and the DATA toggle."
     },
     {
+      "start": 14.508,
+      "end": 17.983,
       "subtitle": "A PID is four type bits plus four inverted bits.",
-      "spoken": "A PID is four type bits plus four inverted bits.",
-      "start": null,
-      "end": null
+      "spoken": "A PID is four type bits plus four inverted bits."
     },
     {
+      "start": 18.243,
+      "end": 22.515,
       "subtitle": "DATA0 and DATA1 stop a payload from being delivered twice.",
-      "spoken": "DATA0 and DATA1 stop a payload from being delivered twice.",
-      "start": null,
-      "end": null
+      "spoken": "DATA0 and DATA1 stop a payload from being delivered twice."
     },
     {
+      "start": 22.775,
+      "end": 27.047,
       "subtitle": "A PING is answered with ACK or NAK, not NYET.",
-      "spoken": "A PING is answered with ACK or NAK, not NYET.",
-      "start": null,
-      "end": null
+      "spoken": "A PING is answered with ACK or NAK, not NYET."
     },
     {
+      "start": 27.896,
+      "end": 30.224,
       "subtitle": "A packet is one frame on the wire.",
-      "spoken": "A packet is one frame on the wire.",
-      "start": null,
-      "end": null
+      "spoken": "A packet is one frame on the wire."
     },
     {
+      "start": 30.484,
+      "end": 34.14,
       "subtitle": "A transaction is token, then data, then handshake.",
-      "spoken": "A transaction is token, then data, then handshake.",
-      "start": null,
-      "end": null
+      "spoken": "A transaction is token, then data, then handshake."
     },
     {
+      "start": 34.4,
+      "end": 40.31,
       "subtitle": "A transfer is the whole job: control, bulk, interrupt, or isochronous.",
-      "spoken": "A transfer is the whole job: control, bulk, interrupt, or isochronous.",
-      "start": null,
-      "end": null
+      "spoken": "A transfer is the whole job: control, bulk, interrupt, or isochronous."
     },
     {
+      "start": 41.16,
+      "end": 44.241,
       "subtitle": "After sync, every packet has an 8-bit PID.",
-      "spoken": "After sync, every packet has an 8-bit PID.",
-      "start": null,
-      "end": null
+      "spoken": "After sync, every packet has an 8-bit PID."
     },
     {
+      "start": 44.501,
+      "end": 48.699,
       "subtitle": "The low four bits are the type. The high four bits are their inverse.",
-      "spoken": "The low four bits are the type. The high four bits are their inverse.",
-      "start": null,
-      "end": null
+      "spoken": "The low four bits are the type. The high four bits are their inverse."
     },
     {
+      "start": 48.959,
+      "end": 51.568,
       "subtitle": "If they do not match, the packet is dropped.",
-      "spoken": "If they do not match, the packet is dropped.",
-      "start": null,
-      "end": null
+      "spoken": "If they do not match, the packet is dropped."
     },
     {
+      "start": 51.828,
+      "end": 56.178,
       "subtitle": "A handshake can omit CRC. The eight PID bits are its check.",
-      "spoken": "A handshake can omit CRC. The eight PID bits are its check.",
-      "start": null,
-      "end": null
+      "spoken": "A handshake can omit CRC. The eight PID bits are its check."
     },
     {
+      "start": 56.438,
+      "end": 66.175,
       "subtitle": "OUT is 0001. IN is 1001. SOF is 0101. SETUP is 1101.",
-      "spoken": "OUT is 0001. IN is 1001. SOF is 0101. SETUP is 1101.",
-      "start": null,
-      "end": null
+      "spoken": "OUT is 0001. IN is 1001. SOF is 0101. SETUP is 1101."
     },
     {
+      "start": 66.435,
+      "end": 71.714,
       "subtitle": "DATA0 is 0011. DATA1 is 1011.",
-      "spoken": "DATA0 is 0011. DATA1 is 1011.",
-      "start": null,
-      "end": null
+      "spoken": "DATA0 is 0011. DATA1 is 1011."
     },
     {
+      "start": 71.974,
+      "end": 76.621,
       "subtitle": "High speed also has DATA2 and MDATA, for high-bandwidth isochronous.",
-      "spoken": "High speed also has DATA2 and MDATA, for high-bandwidth isochronous.",
-      "start": null,
-      "end": null
+      "spoken": "High speed also has DATA2 and MDATA, for high-bandwidth isochronous."
     },
     {
+      "start": 76.881,
+      "end": 84.395,
       "subtitle": "ACK is 0010. NAK is 1010. STALL is 1110.",
-      "spoken": "ACK is 0010. NAK is 1010. STALL is 1110.",
-      "start": null,
-      "end": null
+      "spoken": "ACK is 0010. NAK is 1010. STALL is 1110."
     },
     {
+      "start": 84.655,
+      "end": 90.123,
       "subtitle": "High speed also has NYET. Its low four bits are 0110.",
-      "spoken": "High speed also has NYET. Its low four bits are 0110.",
-      "start": null,
-      "end": null
+      "spoken": "High speed also has NYET. Its low four bits are 0110."
     },
     {
+      "start": 90.383,
+      "end": 95.006,
       "subtitle": "PING is in the special group. Its low four bits are 0100.",
-      "spoken": "PING is in the special group. Its low four bits are 0100.",
-      "start": null,
-      "end": null
+      "spoken": "PING is in the special group. Its low four bits are 0100."
     },
     {
+      "start": 95.266,
+      "end": 98.654,
       "subtitle": "This episode does not invent a whole-byte hex PID.",
-      "spoken": "This episode does not invent a whole-byte hex PID.",
-      "start": null,
-      "end": null
+      "spoken": "This episode does not invent a whole-byte hex PID."
     },
     {
+      "start": 98.914,
+      "end": 101.776,
       "subtitle": "That number is easy to mix up with the low four bits.",
-      "spoken": "That number is easy to mix up with the low four bits.",
-      "start": null,
-      "end": null
+      "spoken": "That number is easy to mix up with the low four bits."
     },
     {
+      "start": 102.626,
+      "end": 109.171,
       "subtitle": "A token is PID, a 7-bit address, a 4-bit endpoint, and a 5-bit CRC.",
-      "spoken": "A token is PID, a 7-bit address, a 4-bit endpoint, and a 5-bit CRC.",
-      "start": null,
-      "end": null
+      "spoken": "A token is PID, a 7-bit address, a 4-bit endpoint, and a 5-bit CRC."
     },
     {
+      "start": 109.431,
+      "end": 112.874,
       "subtitle": "Address 0 is still the default address during enumeration.",
-      "spoken": "Address 0 is still the default address during enumeration.",
-      "start": null,
-      "end": null
+      "spoken": "Address 0 is still the default address during enumeration."
     },
     {
+      "start": 113.134,
+      "end": 117.431,
       "subtitle": "CRC5 covers the address and endpoint, not the PID.",
-      "spoken": "CRC5 covers the address and endpoint, not the PID.",
-      "start": null,
-      "end": null
+      "spoken": "CRC5 covers the address and endpoint, not the PID."
     },
     {
+      "start": 117.691,
+      "end": 122.11,
       "subtitle": "The polynomial is x to the fifth, plus x squared, plus 1.",
-      "spoken": "The polynomial is x to the fifth, plus x squared, plus 1.",
-      "start": null,
-      "end": null
+      "spoken": "The polynomial is x to the fifth, plus x squared, plus 1."
     },
     {
+      "start": 122.37,
+      "end": 127.356,
       "subtitle": "SETUP goes only to endpoint zero. It is the first beat of a control transfer.",
-      "spoken": "SETUP goes only to endpoint zero. It is the first beat of a control transfer.",
-      "start": null,
-      "end": null
+      "spoken": "SETUP goes only to endpoint zero. It is the first beat of a control transfer."
     },
     {
+      "start": 127.616,
+      "end": 133.224,
       "subtitle": "SOF replaces the address with an 11-bit frame number. It does not carry application data.",
-      "spoken": "SOF replaces the address with an 11-bit frame number. It does not carry application data.",
-      "start": null,
-      "end": null
+      "spoken": "SOF replaces the address with an 11-bit frame number. It does not carry application data."
     },
     {
+      "start": 133.484,
+      "end": 138.921,
       "subtitle": "A data packet is PID, payload, 16-bit CRC, then end of packet.",
-      "spoken": "A data packet is PID, payload, 16-bit CRC, then end of packet.",
-      "start": null,
-      "end": null
+      "spoken": "A data packet is PID, payload, 16-bit CRC, then end of packet."
     },
     {
+      "start": 139.181,
+      "end": 144.876,
       "subtitle": "A payload may be zero bytes. An empty packet is legal. The status stage uses it.",
-      "spoken": "A payload may be zero bytes. An empty packet is legal. The status stage uses it.",
-      "start": null,
-      "end": null
+      "spoken": "A payload may be zero bytes. An empty packet is legal. The status stage uses it."
     },
     {
+      "start": 145.136,
+      "end": 149.766,
       "subtitle": "Maximum payload depends on speed. The section is 8.4.4.",
-      "spoken": "Maximum payload depends on speed. The section is 8.4.4.",
-      "start": null,
-      "end": null
+      "spoken": "Maximum payload depends on speed. The section is 8.4.4."
     },
     {
+      "start": 150.026,
+      "end": 157.85,
       "subtitle": "Low speed is at most 8 bytes. Full speed is at most 1023. High speed is at most 1024.",
-      "spoken": "Low speed is at most 8 bytes. Full speed is at most 1023. High speed is at most 1024.",
-      "start": null,
-      "end": null
+      "spoken": "Low speed is at most 8 bytes. Full speed is at most 1023. High speed is at most 1024."
     },
     {
+      "start": 158.11,
+      "end": 163.874,
       "subtitle": "Do not remember 1024 for every speed. Low speed is not 1023.",
-      "spoken": "Do not remember 1024 for every speed. Low speed is not 1023.",
-      "start": null,
-      "end": null
+      "spoken": "Do not remember 1024 for every speed. Low speed is not 1023."
     },
     {
+      "start": 164.134,
+      "end": 166.743,
       "subtitle": "CRC16 covers the whole payload.",
-      "spoken": "CRC16 covers the whole payload.",
-      "start": null,
-      "end": null
+      "spoken": "CRC16 covers the whole payload."
     },
     {
+      "start": 167.003,
+      "end": 173.603,
       "subtitle": "Its polynomial is x to the 16th, plus x to the 15th, plus x squared, plus 1.",
-      "spoken": "Its polynomial is x to the 16th, plus x to the 15th, plus x squared, plus 1.",
-      "start": null,
-      "end": null
+      "spoken": "Its polynomial is x to the 16th, plus x to the 15th, plus x squared, plus 1."
     },
     {
+      "start": 173.863,
+      "end": 178.736,
       "subtitle": "DATA0 and DATA1 are for duplicates, not two grades of reliability.",
-      "spoken": "DATA0 and DATA1 are for duplicates, not two grades of reliability.",
-      "start": null,
-      "end": null
+      "spoken": "DATA0 and DATA1 are for duplicates, not two grades of reliability."
     },
     {
+      "start": 178.996,
+      "end": 183.72,
       "subtitle": "DATA2 and MDATA are only for high-speed, high-bandwidth isochronous.",
-      "spoken": "DATA2 and MDATA are only for high-speed, high-bandwidth isochronous.",
-      "start": null,
-      "end": null
+      "spoken": "DATA2 and MDATA are only for high-speed, high-bandwidth isochronous."
     },
     {
+      "start": 183.98,
+      "end": 187.133,
       "subtitle": "They mark several packets inside one microframe.",
-      "spoken": "They mark several packets inside one microframe.",
-      "start": null,
-      "end": null
+      "spoken": "They mark several packets inside one microframe."
     },
     {
+      "start": 187.983,
+      "end": 190.026,
       "subtitle": "ACK means accepted.",
-      "spoken": "ACK means accepted.",
-      "start": null,
-      "end": null
+      "spoken": "ACK means accepted."
     },
     {
+      "start": 190.286,
+      "end": 194.565,
       "subtitle": "NAK means busy. Try again. It is not a fatal error.",
-      "spoken": "NAK means busy. Try again. It is not a fatal error.",
-      "start": null,
-      "end": null
+      "spoken": "NAK means busy. Try again. It is not a fatal error."
     },
     {
+      "start": 194.825,
+      "end": 198.593,
       "subtitle": "STALL means the request is refused, or the endpoint is halted.",
-      "spoken": "STALL means the request is refused, or the endpoint is halted.",
-      "start": null,
-      "end": null
+      "spoken": "STALL means the request is refused, or the endpoint is halted."
     },
     {
+      "start": 198.853,
+      "end": 204.039,
       "subtitle": "NYET is not the answer to PING. It tells an OUT that next time the host should ask first.",
-      "spoken": "NYET is not the answer to PING. It tells an OUT that next time the host should ask first.",
-      "start": null,
-      "end": null
+      "spoken": "NYET is not the answer to PING. It tells an OUT that next time the host should ask first."
     },
     {
+      "start": 204.889,
+      "end": 209.514,
       "subtitle": "An IN transaction: the host sends IN with address and endpoint.",
-      "spoken": "An IN transaction: the host sends IN with address and endpoint.",
-      "start": null,
-      "end": null
+      "spoken": "An IN transaction: the host sends IN with address and endpoint."
     },
     {
+      "start": 209.774,
+      "end": 215.062,
       "subtitle": "If the device has data, it returns a data packet, and the host answers ACK.",
-      "spoken": "If the device has data, it returns a data packet, and the host answers ACK.",
-      "start": null,
-      "end": null
+      "spoken": "If the device has data, it returns a data packet, and the host answers ACK."
     },
     {
+      "start": 215.322,
+      "end": 222.527,
       "subtitle": "If the device has nothing yet, it returns NAK. The host retries. That is not an error count.",
-      "spoken": "If the device has nothing yet, it returns NAK. The host retries. That is not an error count.",
-      "start": null,
-      "end": null
+      "spoken": "If the device has nothing yet, it returns NAK. The host retries. That is not an error count."
     },
     {
+      "start": 222.787,
+      "end": 227.0,
       "subtitle": "An OUT transaction is the other way. The host sends OUT, then data.",
-      "spoken": "An OUT transaction is the other way. The host sends OUT, then data.",
-      "start": null,
-      "end": null
+      "spoken": "An OUT transaction is the other way. The host sends OUT, then data."
     },
     {
+      "start": 227.26,
+      "end": 233.438,
       "subtitle": "The device ACKs if it keeps the data. If it is busy, it NAKs and discards the packet.",
-      "spoken": "The device ACKs if it keeps the data. If it is busy, it NAKs and discards the packet.",
-      "start": null,
-      "end": null
+      "spoken": "The device ACKs if it keeps the data. If it is busy, it NAKs and discards the packet."
     },
     {
+      "start": 233.698,
+      "end": 236.117,
       "subtitle": "The host sends the same packet again later.",
-      "spoken": "The host sends the same packet again later.",
-      "start": null,
-      "end": null
+      "spoken": "The host sends the same packet again later."
     },
     {
+      "start": 236.377,
+      "end": 239.843,
       "subtitle": "A SETUP transaction is SETUP plus one DATA0.",
-      "spoken": "A SETUP transaction is SETUP plus one DATA0.",
-      "start": null,
-      "end": null
+      "spoken": "A SETUP transaction is SETUP plus one DATA0."
     },
     {
+      "start": 240.103,
+      "end": 244.084,
       "subtitle": "That payload is fixed at 8 bytes, and the device ACKs.",
-      "spoken": "That payload is fixed at 8 bytes, and the device ACKs.",
-      "start": null,
-      "end": null
+      "spoken": "That payload is fixed at 8 bytes, and the device ACKs."
     },
     {
+      "start": 244.344,
+      "end": 247.907,
       "subtitle": "Those 8 bytes are the Setup packet in the enumeration episode.",
-      "spoken": "Those 8 bytes are the Setup packet in the enumeration episode.",
-      "start": null,
-      "end": null
+      "spoken": "Those 8 bytes are the Setup packet in the enumeration episode."
     },
     {
+      "start": 248.167,
+      "end": 251.364,
       "subtitle": "Today, remember that packet must be DATA0.",
-      "spoken": "Today, remember that packet must be DATA0.",
-      "start": null,
-      "end": null
+      "spoken": "Today, remember that packet must be DATA0."
     },
     {
+      "start": 251.624,
+      "end": 256.951,
       "subtitle": "The device must accept SETUP. It cannot NAK it, and it cannot STALL it.",
-      "spoken": "The device must accept SETUP. It cannot NAK it, and it cannot STALL it.",
-      "start": null,
-      "end": null
+      "spoken": "The device must accept SETUP. It cannot NAK it, and it cannot STALL it."
     },
     {
+      "start": 257.211,
+      "end": 265.215,
       "subtitle": "USB 2.0 section 8.4.6.4 says the function shall not STALL or NAK a SETUP token.",
-      "spoken": "USB 2.0 section 8.4.6.4 says the function shall not STALL or NAK a SETUP token.",
-      "start": null,
-      "end": null
+      "spoken": "USB 2.0 section 8.4.6.4 says the function shall not STALL or NAK a SETUP token."
     },
     {
+      "start": 265.475,
+      "end": 269.734,
       "subtitle": "A later data stage or status stage may STALL an unknown request.",
-      "spoken": "A later data stage or status stage may STALL an unknown request.",
-      "start": null,
-      "end": null
+      "spoken": "A later data stage or status stage may STALL an unknown request."
     },
     {
+      "start": 269.994,
+      "end": 274.086,
       "subtitle": "Do not collapse that into: a control transfer can never STALL.",
-      "spoken": "Do not collapse that into: a control transfer can never STALL.",
-      "start": null,
-      "end": null
+      "spoken": "Do not collapse that into: a control transfer can never STALL."
     },
     {
+      "start": 274.936,
+      "end": 278.032,
       "subtitle": "High-speed bulk OUT can ask before it sends a large packet.",
-      "spoken": "High-speed bulk OUT can ask before it sends a large packet.",
-      "start": null,
-      "end": null
+      "spoken": "High-speed bulk OUT can ask before it sends a large packet."
     },
     {
+      "start": 278.292,
+      "end": 281.324,
       "subtitle": "The host sends PING to ask whether the endpoint has room.",
-      "spoken": "The host sends PING to ask whether the endpoint has room.",
-      "start": null,
-      "end": null
+      "spoken": "The host sends PING to ask whether the endpoint has room."
     },
     {
+      "start": 281.584,
+      "end": 285.877,
       "subtitle": "Room means ACK. Then the host sends the real OUT and data.",
-      "spoken": "Room means ACK. Then the host sends the real OUT and data.",
-      "start": null,
-      "end": null
+      "spoken": "Room means ACK. Then the host sends the real OUT and data."
     },
     {
+      "start": 286.137,
+      "end": 291.539,
       "subtitle": "Still busy means NAK. The host keeps asking, and holds the large packet.",
-      "spoken": "Still busy means NAK. The host keeps asking, and holds the large packet.",
-      "start": null,
-      "end": null
+      "spoken": "Still busy means NAK. The host keeps asking, and holds the large packet."
     },
     {
+      "start": 291.799,
+      "end": 297.071,
       "subtitle": "The answers are those two: ACK or NAK. Not NYET.",
-      "spoken": "The answers are those two: ACK or NAK. Not NYET.",
-      "start": null,
-      "end": null
+      "spoken": "The answers are those two: ACK or NAK. Not NYET."
     },
     {
+      "start": 297.331,
+      "end": 301.283,
       "subtitle": "The section is USB 2.0 8.5.1.",
-      "spoken": "The section is USB 2.0 8.5.1.",
-      "start": null,
-      "end": null
+      "spoken": "The section is USB 2.0 8.5.1."
     },
     {
+      "start": 301.543,
+      "end": 305.274,
       "subtitle": "The packet lesson and the transfer lesson say the same sentence.",
-      "spoken": "The packet lesson and the transfer lesson say the same sentence.",
-      "start": null,
-      "end": null
+      "spoken": "The packet lesson and the transfer lesson say the same sentence."
     },
     {
+      "start": 306.124,
+      "end": 310.95,
       "subtitle": "A full-speed or low-speed frame is 1 millisecond, opened by SOF.",
-      "spoken": "A full-speed or low-speed frame is 1 millisecond, opened by SOF.",
-      "start": null,
-      "end": null
+      "spoken": "A full-speed or low-speed frame is 1 millisecond, opened by SOF."
     },
     {
+      "start": 311.21,
+      "end": 318.183,
       "subtitle": "High speed splits that millisecond into 8 microframes of 125 microseconds, each with SOF.",
-      "spoken": "High speed splits that millisecond into 8 microframes of 125 microseconds, each with SOF.",
-      "start": null,
-      "end": null
+      "spoken": "High speed splits that millisecond into 8 microframes of 125 microseconds, each with SOF."
     },
     {
+      "start": 318.443,
+      "end": 323.337,
       "subtitle": "After a successful transfer, the toggle moves between DATA0 and DATA1.",
-      "spoken": "After a successful transfer, the toggle moves between DATA0 and DATA1.",
-      "start": null,
-      "end": null
+      "spoken": "After a successful transfer, the toggle moves between DATA0 and DATA1."
     },
     {
+      "start": 323.597,
+      "end": 327.773,
       "subtitle": "A control transfer does not start its data stage on DATA0.",
-      "spoken": "A control transfer does not start its data stage on DATA0.",
-      "start": null,
-      "end": null
+      "spoken": "A control transfer does not start its data stage on DATA0."
     },
     {
+      "start": 328.033,
+      "end": 332.37,
       "subtitle": "The data stage starts on DATA1. The status stage is DATA1.",
-      "spoken": "The data stage starts on DATA1. The status stage is DATA1.",
-      "start": null,
-      "end": null
+      "spoken": "The data stage starts on DATA1. The status stage is DATA1."
     },
     {
+      "start": 332.63,
+      "end": 336.889,
       "subtitle": "When the endpoint halt is cleared, the toggle returns to DATA0.",
-      "spoken": "When the endpoint halt is cleared, the toggle returns to DATA0.",
-      "start": null,
-      "end": null
+      "spoken": "When the endpoint halt is cleared, the toggle returns to DATA0."
     },
     {
+      "start": 337.739,
+      "end": 342.51,
       "subtitle": "After a token, expect a data packet, DATA0 or DATA1.",
-      "spoken": "After a token, expect a data packet, DATA0 or DATA1.",
-      "start": null,
-      "end": null
+      "spoken": "After a token, expect a data packet, DATA0 or DATA1."
     },
     {
+      "start": 342.77,
+      "end": 348.359,
       "subtitle": "On address 0, SETUP carries 8 bytes, and the PID must be DATA0.",
-      "spoken": "On address 0, SETUP carries 8 bytes, and the PID must be DATA0.",
-      "start": null,
-      "end": null
+      "spoken": "On address 0, SETUP carries 8 bytes, and the PID must be DATA0."
     },
     {
+      "start": 348.619,
+      "end": 352.901,
       "subtitle": "An unknown PID: match the low four bits against the four groups.",
-      "spoken": "An unknown PID: match the low four bits against the four groups.",
-      "start": null,
-      "end": null
+      "spoken": "An unknown PID: match the low four bits against the four groups."
     },
     {
+      "start": 353.751,
+      "end": 358.468,
       "subtitle": "PID low four bits are the type. High four bits are the inverse.",
-      "spoken": "PID low four bits are the type. High four bits are the inverse.",
-      "start": null,
-      "end": null
+      "spoken": "PID low four bits are the type. High four bits are the inverse."
     },
     {
+      "start": 358.728,
+      "end": 365.247,
       "subtitle": "Payload caps: 8 bytes low speed, 1023 full speed, 1024 high speed.",
-      "spoken": "Payload caps: 8 bytes low speed, 1023 full speed, 1024 high speed.",
-      "start": null,
-      "end": null
+      "spoken": "Payload caps: 8 bytes low speed, 1023 full speed, 1024 high speed."
     },
     {
+      "start": 365.507,
+      "end": 372.33,
       "subtitle": "A frame is 1 millisecond. High speed also has a 125 microsecond microframe.",
-      "spoken": "A frame is 1 millisecond. High speed also has a 125 microsecond microframe.",
-      "start": null,
-      "end": null
+      "spoken": "A frame is 1 millisecond. High speed also has a 125 microsecond microframe."
     },
     {
+      "start": 372.59,
+      "end": 377.535,
       "subtitle": "PING answers ACK or NAK. NYET is a different handshake.",
-      "spoken": "PING answers ACK or NAK. NYET is a different handshake.",
-      "start": null,
-      "end": null
+      "spoken": "PING answers ACK or NAK. NYET is a different handshake."
     },
     {
+      "start": 378.385,
+      "end": 385.611,
       "subtitle": "Next episode: in the device descriptor, endpoint zero's max packet is a byte count in USB 2.0.",
-      "spoken": "Next episode: in the device descriptor, endpoint zero's max packet is a byte count in USB 2.0.",
-      "start": null,
-      "end": null
+      "spoken": "Next episode: in the device descriptor, endpoint zero's max packet is a byte count in USB 2.0."
     }
   ]
 }

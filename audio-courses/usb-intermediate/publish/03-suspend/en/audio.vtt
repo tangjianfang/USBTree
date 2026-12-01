@@ -1,0 +1,212 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.771
+Every number follows the spec-check table in the show notes.
+
+00:00:09.031 --> 00:00:13.166
+This album is USB Intermediate. This is episode three.
+
+00:00:13.426 --> 00:00:17.917
+Last episode's split transactions still forward traffic in the working state.
+
+00:00:18.177 --> 00:00:22.869
+This time: what devices and hubs must do once the bus goes quiet.
+
+00:00:23.129 --> 00:00:27.965
+3, 10, 20, and 5 milliseconds each govern a different thing.
+
+00:00:28.815 --> 00:00:34.326
+After more than 3.0 milliseconds of idle, a device begins entering suspend.
+
+00:00:34.586 --> 00:00:39.578
+A little later, by 10 milliseconds at most, it may only draw suspend current.
+
+00:00:39.838 --> 00:00:44.128
+When the host resumes, it drives K for at least 20 milliseconds.
+
+00:00:44.388 --> 00:00:50.487
+To wake on its own, a device must first stay quietly suspended for a full 5 milliseconds.
+
+00:00:50.747 --> 00:00:56.935
+Suspend current is now 2.5 milliamps for everyone, except a configured bus-powered hub.
+
+00:00:57.785 --> 00:01:01.911
+USB 2.0 suspend is not a new command packet.
+
+00:01:02.171 --> 00:01:09.139
+Section 7.1.7.6: a device may enter suspend from any powered state.
+
+00:01:09.399 --> 00:01:15.570
+When a device sees the upstream bus idle for more than 3.0 milliseconds, it starts the change.
+
+00:01:15.830 --> 00:01:19.126
+On the host side, the way to do it is to stop sending SOF.
+
+00:01:19.386 --> 00:01:22.882
+There is no "please suspend" request that a device could refuse.
+
+00:01:23.142 --> 00:01:28.311
+Within 10 milliseconds of the last bus activity, it must really be suspended.
+
+00:01:28.571 --> 00:01:32.928
+Really suspended means: drawing only suspend current from the bus.
+
+00:01:33.188 --> 00:01:38.826
+3.0 milliseconds is when you start. 10 milliseconds is when you must be done.
+
+00:01:39.086 --> 00:01:44.423
+If firmware treats those two numbers as one deadline, wakeup becomes unreliable.
+
+00:01:45.273 --> 00:01:53.805
+The original USB 2.0 text, section 7.2.3, had two levels: 500 microamps for low-power.
+
+00:01:54.065 --> 00:01:59.098
+Only high-power devices with remote wakeup enabled could draw 2.5 milliamps.
+
+00:01:59.358 --> 00:02:02.409
+The later Suspend Current ECN merged those two levels.
+
+00:02:02.669 --> 00:02:08.786
+Now every device except Inter-Chip USB has a suspend limit of 2.5 milliamps.
+
+00:02:09.046 --> 00:02:13.428
+High-power or low-power, wakeup enabled or not, no longer matters.
+
+00:02:13.688 --> 00:02:18.186
+A configured bus-powered hub may draw up to 12.5 milliamps.
+
+00:02:18.446 --> 00:02:23.190
+That includes 2.5 milliamps set aside for each external downstream port.
+
+00:02:23.450 --> 00:02:28.909
+An unconfigured hub counts as a low-power device, so it is still 2.5 milliamps.
+
+00:02:29.169 --> 00:02:33.558
+The calculation must include current flowing through the pull-up and pull-down resistors.
+
+00:02:33.818 --> 00:02:39.360
+Short spikes are allowed during suspend, but no one-second average may exceed the limit.
+
+00:02:39.620 --> 00:02:43.664
+A spike may not rise faster than 100 milliamps per microsecond.
+
+00:02:43.924 --> 00:02:49.762
+Where older material says 500 microamps, read 2.5 milliamps under this ECN.
+
+00:02:50.612 --> 00:02:53.401
+The resume signal is the host driving the bus to K.
+
+00:02:53.661 --> 00:03:03.185
+Section 7.1.7.7: that K lasts at least 20 milliseconds. Its name is TDRSMDN.
+
+00:03:03.445 --> 00:03:05.891
+It is followed by a low-speed end of packet.
+
+00:03:06.151 --> 00:03:11.735
+After resume ends, the host must send the first SOF within 3 milliseconds.
+
+00:03:11.995 --> 00:03:16.228
+In that window, the device must get its clocks and endpoints ready.
+
+00:03:16.488 --> 00:03:20.269
+A common symptom: the first IN after resume times out.
+
+00:03:20.529 --> 00:03:25.188
+Often the PLL has not locked yet, and the serial engine drops the first packet.
+
+00:03:25.448 --> 00:03:31.475
+The host retries. With too short a retry window, the device seems to drop off as it wakes.
+
+00:03:31.735 --> 00:03:37.931
+A hub must repeat the resume downstream within 1 millisecond. That is TURSM.
+
+00:03:38.191 --> 00:03:43.018
+Selective suspend stops just one port: SetPortFeature, feature 2.
+
+00:03:43.278 --> 00:03:49.252
+SOF continues on the other ports, so the bus as a whole never sits idle for 3 milliseconds.
+
+00:03:49.512 --> 00:03:52.659
+The suspended device still counts idle on its own port.
+
+00:03:53.509 --> 00:03:58.413
+After suspending, a device may drive the bus to K to ask the host to resume.
+
+00:03:58.673 --> 00:04:00.598
+It cannot do that whenever it likes.
+
+00:04:00.858 --> 00:04:10.712
+Section 7.1.7.7: first stay suspended for at least 5 milliseconds. That is TWTRSM.
+
+00:04:10.972 --> 00:04:17.605
+Then the device drives K for 1 to 15 milliseconds. That is TDRSMUP.
+
+00:04:17.865 --> 00:04:24.744
+Hubs relay that K upstream. A resume driven by an intermediate hub is also 1 to 15 milliseconds.
+
+00:04:25.004 --> 00:04:30.213
+The descriptor must declare remote wakeup, and the host must authorize it with SET_FEATURE.
+
+00:04:30.473 --> 00:04:36.700
+Driving K without authorization is a firmware bug. A hub should not treat it as a valid resume.
+
+00:04:36.960 --> 00:04:42.181
+Authorization, the descriptor, and those 5 milliseconds: you need all three.
+
+00:04:42.441 --> 00:04:45.424
+If you only wire up a wake pin without SET_FEATURE,
+
+00:04:45.684 --> 00:04:48.886
+an analyzer shows a K that nobody accepts.
+
+00:04:49.736 --> 00:04:56.356
+Everything above is USB 2.0 suspend from the main spec, with entry and exit in milliseconds.
+
+00:04:56.616 --> 00:05:00.454
+Link Power Management later added a lighter state, L1.
+
+00:05:00.714 --> 00:05:05.145
+It uses an extended token, instead of stopping SOF for that long.
+
+00:05:05.405 --> 00:05:13.287
+L1 timing lives in the LPM supplement, not section 7.1.7. This episode does not go into it.
+
+00:05:13.547 --> 00:05:20.104
+To support L1, a device must declare the USB 2.0 Extension capability in its BOS.
+
+00:05:20.364 --> 00:05:24.481
+Without that descriptor, the host should not send LPM tokens.
+
+00:05:24.741 --> 00:05:31.131
+USB 3's U1, U2, and U3 are a different set of link states, in the SuperSpeed album.
+
+00:05:31.391 --> 00:05:36.515
+Do not treat U3 and this 3.0 millisecond suspend as the same timer.
+
+00:05:37.365 --> 00:05:44.271
+Idle over 3.0 milliseconds starts suspend. Within 10, only suspend current may flow.
+
+00:05:44.531 --> 00:05:51.392
+The suspend limit is 2.5 milliamps for all. A configured bus-powered hub gets 12.5.
+
+00:05:51.652 --> 00:05:57.075
+Host resume drives K for at least 20 milliseconds, followed by SOF within 3.
+
+00:05:57.335 --> 00:06:04.235
+A device must be suspended a full 5 milliseconds before waking. Its own K is 1 to 15.
+
+00:06:04.495 --> 00:06:08.815
+Microsecond figures for L1 are not treated as a clause in this episode.
+
+00:06:09.665 --> 00:06:11.565
+Next episode is about errors.
+
+00:06:11.825 --> 00:06:16.467
+The full- and low-speed transaction timeout is 16 to 18 bit times.
+
+00:06:16.727 --> 00:06:22.009
+816 bit times is the high-speed limit. Do not apply it to full-speed.
+

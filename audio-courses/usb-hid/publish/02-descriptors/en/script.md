@@ -1,83 +1,248 @@
-# Episode 2. Descriptors and class requests
+# Episode 2. The class descriptor and class requests
 
 ## Opening
 
 This voice is Azure Ava, a synthesized voice, not a human host.
 
-Numbers follow the spec-check table in the show notes.
+Every number follows the spec-check table in the show notes.
 
-The class sits on the interface.
+This is the Human Interface Device album, episode two.
 
-This episode is descriptor types and request numbers.
+Last time we learned that the class code lives on the interface.
+
+This time we line up the class descriptor and the six class requests, field by field.
+
+The class-request fields are read straight from HID 1.11, section 7.2.
 
 ## You will learn
 
-The HID descriptor and the report descriptor are different.
+The configuration descriptor carries a nine-byte HID class descriptor.
 
-The report descriptor is fetched on its own.
+The report descriptor is not in those nine bytes. It needs a separate read.
 
-Six class requests: separate the reads from the writes.
+In GET_REPORT, the high byte is the report type and the low byte is the report ID.
 
-## Chapter: Two descriptors
+In SET_IDLE, the high byte is the duration, in units of 4 milliseconds.
 
-The class descriptor type is hex 21.
+The phrase "high-speed" in HID 1.11 is not USB 2.0 High-Speed.
 
-The report descriptor is fetched on its own, not with the configuration.
+## Chapter: Nine bytes that say an instruction sheet exists
+
+Right after the interface descriptor comes the HID class descriptor.
+
+The class descriptor only names the report descriptor type and its length.
 
 ```mermaid
 flowchart TB
-Cfg["Configuration"]:::state
-Iface["HID interface"]:::device
-Hid["HID descriptor 0x21"]:::note
-Rep["Report descriptor 0x22"]:::host
-Cfg --> Iface --> Hid
-Hid -.->|"separate GET_DESCRIPTOR"| Rep
-classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
+Hid["HID descriptor 0x21"]:::hw
+Len["wDescriptorLength"]:::note
+Get["GET_DESCRIPTOR 0x22"]:::host
+Rep["Report descriptor"]:::device
+Hid --> Len --> Get --> Rep
+classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
 classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
 classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
 ```
 
-It follows the interface and can be read with the configuration.
+Its type is 0x21.
 
-The report descriptor type is hex 22.
+With a single report descriptor, its length is usually 9.
 
-It is not read with the configuration.
+The fields are: length, type, bcdHID, country code, and number of descriptors.
 
-The host sends GET_DESCRIPTOR again.
+Then the type and length of each subordinate descriptor.
 
-The physical descriptor type is hex 23.
+bcdHID is in BCD. HID 1.11 is written as 0x0111.
 
-A device with no physical descriptor can skip it.
+Country code 0 means not specified. In the keyboard appendix, 33 means US.
 
-## Chapter: Six class requests
+We will not memorize the country table. 0 is the most common value.
 
-Get report is request hex 01.
+The number of descriptors is at least 1, because a report descriptor is mandatory.
 
-Get idle is 02. Get protocol is 03.
+Subordinate type 0x22 is the report descriptor.
 
-Set report is 09. Set idle is 0A. Set protocol is 0B.
+The next two bytes are its length, little-endian.
 
-A read uses bmRequestType hex A1.
+In the boot keyboard example, it is 0x3F, which is 63 bytes.
 
-A write uses hex 21.
+Type 0x23 is the physical descriptor. It is optional, and we skip it here.
 
-The recipient is the interface, not the device.
+## Chapter: The report descriptor is read on its own
 
-Report type 1 is input, 2 is output, 3 is feature.
+The configuration read brings up the device, configuration, interfaces, and endpoints in one go.
 
-Which byte of wValue holds the type, and which holds the id, disagrees across two pages.
+The report descriptor is not in that read.
 
-That byte position is left out of the recording.
+Next, the host sends a standard GET_DESCRIPTOR.
+
+bmRequestType is 0x81.
+
+That means: device to host, standard request, recipient is the interface.
+
+bRequest is 06, the same request code used to read the device descriptor.
+
+The difference is in wValue. The high byte is the descriptor type.
+
+For the report descriptor, the high byte is 0x22 and the low byte is index 0.
+
+So wValue is written as 0x2200.
+
+wIndex is the interface number. wLength is the length from the class descriptor.
+
+If an analyzer shows the configuration descriptor but no 0x22 read,
+
+the class driver never got its instruction sheet, and keys will not reach the system.
+
+If the returned length differs from wDescriptorLength, parsing goes out of step.
+
+That is the most common descriptor problem of all.
+
+## Chapter: Six class requests, request codes first
+
+The recipient of a class request is the interface.
+
+For reads, bmRequestType is 0xA1.
+
+In binary that is 10100001: device to host, type class, recipient interface.
+
+For writes it is 0x21, binary 00100001.
+
+There are only six request codes. HID 1.11, section 7.2, lists them in one table.
+
+01 is GET_REPORT. 02 is GET_IDLE.
+
+03 is GET_PROTOCOL. 04 through 08 are reserved.
+
+09 is SET_REPORT. 0A is SET_IDLE.
+
+0B is SET_PROTOCOL.
+
+The table notes say every device must support GET_REPORT.
+
+GET_PROTOCOL and SET_PROTOCOL are only required of boot devices.
+
+Do not treat 05 as GET_PROTOCOL. 05 is in the reserved range.
+
+A device with subclass 0 should STALL a protocol request.
+
+## Chapter: The high and low bytes of wValue
+
+GET_REPORT and SET_REPORT share the same wValue layout.
+
+HID 1.11, section 7.2.1, says the high byte is the report type.
+
+The low byte is the report ID. Without report IDs, the low byte is 0.
+
+Type 1 is input, 2 is output, 3 is feature.
+
+So reading an input report with no report ID gives 0x0100.
+
+High byte 01 is input. Low byte 00 is the report ID.
+
+On the wire, wValue is little-endian. The low byte goes first.
+
+In a capture you see 00 first, then 01. Do not match it in written order.
+
+Put the type in the low byte, and the device will STALL, or send the wrong report.
+
+SET_IDLE goes the other way: the duration is in the high byte.
+
+The low byte is the report ID. Low byte 0 means every input report on this interface.
+
+High byte 0 means an infinite duration. The endpoint only sends data when the report changes.
+
+Polls with no change are held off with NAK.
+
+When the high byte is not 0, the unit is 4 milliseconds.
+
+High byte 1 means 4 milliseconds. High byte 4 means 16 milliseconds.
+
+The range is 4 milliseconds to 1.020 seconds.
+
+The accuracy is plus or minus ten percent, plus 2 milliseconds.
+
+The recommended default idle rate for a keyboard is 500 milliseconds.
+
+For mice and joysticks it is infinite, which means report only on change.
+
+If the duration is shorter than the polling interval, reports follow the polling interval.
+
+A device cannot report more often than the host comes to ask.
+
+## Chapter: Two transactions that match on an analyzer
+
+Turning on the Caps Lock light uses SET_REPORT.
+
+Request code 09, bmRequestType 0x21.
+
+For an output report without a report ID, the wValue high byte is 02 and the low byte is 0.
+
+One data byte. Caps Lock is bit 1 of that byte, so the value is 02.
+
+The light is absolute state. 02 means on. It does not mean "toggle once".
+
+To turn the light off, the host must send that bit as 0.
+
+Reading eight bytes of keyboard input uses GET_REPORT.
+
+bmRequestType 0xA1, request code 01.
+
+wValue is 0x0100, wLength is 8.
+
+This control read returns the same format as the input report on the interrupt endpoint.
+
+It is good for grabbing the current state during setup.
+
+The spec says: do not use it in place of the interrupt endpoint for routine polling.
+
+## Chapter: A wording trap in the endpoint packet size
+
+HID 1.11, section 5.6, puts a limit on the data in one transaction.
+
+For low-speed, it is 8 bytes.
+
+It calls the other tier "high-speed", with a limit of 64 bytes.
+
+The same sentence allows one transaction per USB frame, and a frame is 1 millisecond.
+
+A 1 millisecond frame is full-speed, not the 125 microsecond microframe of High-Speed.
+
+So "high-speed" here only means faster than low-speed.
+
+Do not file it under the 480 megabit tier.
+
+USB 2.0 High-Speed interrupt endpoints have their own limit, up to 1024 bytes.
+
+That is USB 2.0 sections 5.7.4 and 9.6.6 from the beginner course, not this HID 1.11 line.
+
+The example boot keyboard endpoint has a max packet of 8 and a bInterval of 10.
+
+At full-speed, bInterval is in milliseconds.
+
+USB 2.0, section 5.7.4: full-speed can ask for 1 to 255 milliseconds.
+
+Low-speed can only ask for 10 to 255 milliseconds, nothing denser.
+
+The power-of-two meaning for high-speed microframes waits for the mouse episode.
 
 ## Recap
 
-21 is the class descriptor. 22 is the report descriptor.
+The class descriptor is type 0x21. It only declares report descriptor type 0x22 and its length.
 
-Reads use A1. Writes use 21.
+The report descriptor is read with a standard GET_DESCRIPTOR, wValue 0x2200.
 
-Request numbers 01, 02, 03, and 09, 0A, 0B.
+In GET_REPORT the high byte is the type. In SET_IDLE the high byte is the duration.
+
+The duration unit is 4 milliseconds. 0 means report only on change.
+
+The 64 bytes in that section are not USB 2.0 High-Speed.
 
 ## Next
 
-Next is report items, and the rule for report IDs.
+Next episode takes apart the short items in a report descriptor.
+
+Two prefix bits for the type and two for the size decide how many data bytes follow.
+
+It also explains why report IDs are all or nothing.

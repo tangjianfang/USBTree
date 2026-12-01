@@ -14,83 +14,113 @@ sources:
 ### Opening
 
 - This voice is Azure Ava, a synthesized voice, not a human host.
-- Numbers follow the spec-check table in the show notes.
-- A missing reply is a timeout.
-- This episode separates full speed from high speed, in bit times.
+- Every number follows the spec-check table in the show notes.
+- This album is USB Advanced. This is episode three.
+- Intermediate episode four already set the bit times for transaction timeouts.
+- This one covers the gaps required between packets, and why connect debounce is 100 ms.
+- Both kinds of timing get called "timeouts", but they measure different things.
 
 ### You will learn
 
-- Full-speed and low-speed timeout is a dozen bit times, not eight hundred.
-- High speed has a floor, before which you must not time out, and a ceiling.
-- SYNC and end of packet change with speed.
-- Two high-speed gaps are not the same error.
+- High-speed packets in the same direction are 88 bit times apart or more. Opposite: at least 8.
+- The host's reply to a device comes at most 192 bit times later.
+- That 192 only limits answers within one transaction, not two unrelated ones.
+- Connect debounce is at least 100 ms, and restarts if the line drops midway.
+- A hub sees a downstream connect within 2 ms when awake, and up to 12 ms when suspended.
 
-### Chapter: Timeout
+### Chapter: First, tell the three clocks apart
 
 ```diagram
-caption: 主机发出包以后，要在规定的位时间内等到回答
-caption_en: After the host sends, the reply has to arrive inside the timeout.
+caption: 事务超时、包间隔、连接去抖是三套钟
+caption_en: Transaction timeout, inter-packet gap, and connect debounce are three clocks.
 mermaid: |
   flowchart TB
-  Tx["Host sends"]:::host
-  Wait["Wait for reply"]:::state
-  Ok["Reply in time"]:::device
-  Bad["Timeout"]:::error
-  Tx --> Wait
-  Wait --> Ok
-  Wait --> Bad
-  classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+  Tx["Transaction timeout"]:::state
+  Gap["Inter-packet gap"]:::hw
+  Deb["Connect debounce"]:::host
+  Tx --> Gap
+  Gap --> Deb
   classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
-  classDef device fill:#f3e8ff,stroke:#9333ea,color:#581c87
-  classDef error fill:#fff1f2,stroke:#e11d48,color:#881337,stroke-dasharray:4 3
+  classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+  classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
 ```
 
-- At full speed and low speed, 16 to 18 bit times with no reply is a timeout.
-- The section is USB 2.0 7.1.19.1.
-- High speed must not time out before 736 high-speed bit times.
-- By 816 high-speed bit times, it must have timed out. Section 7.1.19.2.
-- 816 is a high-speed bit time. Do not apply it to full speed or low speed.
-- One error page wrote 816 next to full speed. That sentence is not spoken.
-- A NAK is not a timeout. NAK is ordinary flow control.
+- A transaction timeout answers: did the expected handshake arrive?
+- Full- and low-speed use 16 to 18 bit times. High-speed uses 736 to 816.
+- The Intermediate course covered that from section 7.1.19. Here it is just the first clock.
+- The second clock is the inter-packet gap. The packet did arrive; how long between two packets?
+- The third is connect debounce. No transactions yet, just plug contacts bouncing.
+- Wait 100 ms of debounce for one NAK, and the device would long since have timed out.
+- Use 18 bit times to filter connect bounce, and a plug-in looks like a string of errors.
 
-### Chapter: SYNC and end of packet
+### Chapter: High-speed gaps depend on direction
 
-- Full-speed and low-speed SYNC is 8 bits. High speed is 32. Section 8.2.
-- Full-speed end of packet is 2 bit times of SE0, then 1 of J. Section 7.1.7.4.1.
-- Low speed is 1 bit time of SE0, then 1 of J, in low-speed bit times.
-- High-speed end of packet is 8 bits. The table points at Table 5-3 and Table 5-10.
-- Those lengths are packet edges, not the timeout.
+- Section 7.1.18.2, Table 7-13.
+- Two packets in the same direction are at least 88 high-speed bit times apart. That is THSIPDSD.
+- Packets in opposite directions are at least 8 apart. That is THSIPDOD.
+- The opposite gap is shorter because the answer turns around right away on the same pair.
+- After the host sends a token, the device's response gap is at most 192 bit times.
+- The host's own reply to a device data packet is also at most 192. That is THSRSPIPD1.
+- The spec says: between two transactions with no causal link, there is no such maximum.
+- So 200 idle bit times on the bus is not necessarily a timeout.
+- First check whether the two sides of the gap are the question and answer of one transaction.
+- If a device fires its handshake back within 8 bit times, the opposite-direction gap fails.
+- If the host leaves only a few dozen bit times between two OUTs, the 88 minimum fails too.
 
-### Chapter: Between two packets
+### Chapter: Connect debounce is the host's 100 ms
 
-- Back-to-back high-speed packets in one direction wait at least 88 bit times.
-- The name is THSIPDSD. Section 7.1.18.2, Table 7-13.
-- A reply from a device or the root port waits at most 192 high-speed bit times.
-- The name is THSRSPIPD1. Same section, same table.
-- One gap is how long you must leave when you send again.
-- The other is how long the other side may take to answer.
+- Section 7.1.7.3: connect debounce is at least 100 ms. That is TATTDB.
+- That time lets the contacts settle. It is not waiting for the device to answer.
+- If the line disconnects during debounce, the interval starts over.
+- When debounce ends, the device should already have its upstream port idle.
+- How fast a hub detects a downstream connect is a separate column.
+- Table 7-13: for an awake hub, TDCNN is 2.5 µs to 2 ms.
+- For a suspended hub, the same detection may take up to 12 ms.
+- Disconnect detection, TDDIS, is 2 to 2.5 µs. Disconnect is far faster than connect.
+- So "unplug is instant, plug-in takes a moment" comes from two detectors, not software mood.
+- The 100 ms is debounce that software waits after those detections finish.
+- Do not add 12 and 100 to make 112 and call it a rule. The spec does no such sum.
+
+### Chapter: What the host does after a timeout
+
+- Section 7.1.19.1: the host waits 18 full- or low-speed bit times or more before the next one.
+- With no answer, that transaction is void. The data toggle does not advance.
+- That is like a bad CRC: this transaction did not succeed.
+- It differs from a halt under section 5.7.5. A halt means the endpoint clearly answered STALL.
+- A timeout has no handshake. The port usually stays enabled.
+- Only Babble makes the nearest hub turn the port off. That is section 8.7.4, not this timeout.
+- On an analyzer, a timeout is a question followed by a stretch of idle.
+- Babble is the line still moving after the frame has ended, then the port's enable bit dropping.
+- Debounce is the connect change bit, then 100 ms of software silence, no SOF to the new device.
 
 ### Recap
 
-- Full speed and low speed: 16 to 18 bit times.
-- High speed: not before 736, and by 816.
-- SYNC is 8 or 32. Same-direction gap at least 88. A reply at most 192.
+- Transaction timeout, inter-packet gap, and connect debounce are three clocks.
+- High-speed: at least 88 bit times same direction, at least 8 opposite, at most 192 for a reply.
+- 192 does not limit two unrelated transactions.
+- Connect debounce is at least 100 ms, and restarts on a midway disconnect.
+- A suspended hub may take 12 ms to detect a connect. Disconnect detection is only 2 to 2.5 µs.
 
 ### Next
 
-- The last episode is test mode, and its five selectors.
+- Next episode is test mode.
+- A device must enter test mode within 3 ms after the status stage completes.
+- It may not switch early. Leaving test mode on an upstream port needs a power cycle.
 
 ## Spec check
 
 | Claim | Source | Note | Status |
 |---|---|---|---|
-| Full-speed and low-speed timeout 16 to 18 bit times | USB 2.0 section 7.1.19.1 | Not 816 | 已核对 |
-| High speed must not time out before 736 bit times | USB 2.0 section 7.1.19.2 | Must time out by 816 high-speed bit times | 已核对 |
-| 816 next to full speed | Error-page sentence that mixed the speeds | Not spoken | 待核实 |
-| SYNC 8 bits at full and low speed, 32 at high speed | USB 2.0 section 8.2 | EOP lengths are packet edges, not the timeout | 已核对 |
-| Same-direction gap at least 88. Reply at most 192 | USB 2.0 section 7.1.18.2, Table 7-13 | THSIPDSD and THSRSPIPD1 | 已核对 |
+| High-speed same-direction gap at least 88 bit times, opposite at least 8 | USB 2.0 section 7.1.18.2, Table 7-13 | THSIPDSD, THSIPDOD | 已核对 |
+| Host reply gap at most 192 high-speed bit times | Same, THSRSPIPD1 | Only limits causally linked replies | 已核对 |
+| Low- and full-speed host waits at least 18 bit times before the next transaction | USB 2.0 section 7.1.19.1 | Intermediate episode four covers the device-side 16 to 18 | 已核对 |
+| Connect debounce TATTDB at least 100 ms, restarts on disconnect | USB 2.0 section 7.1.7.3 | Device upstream port should be idle when it ends | 已核对 |
+| Awake hub connect detection 2.5 µs to 2 ms; up to 12 ms when suspended | Table 7-13, TDCNN | Disconnect detection TDDIS is 2 to 2.5 µs | 已核对 |
+| A timeout does not advance the toggle; only Babble disables the port | USB 2.0 sections 5.7.5 and 8.7.4 | A halt means STALL was received, unlike a timeout | 已核对 |
 
 ## Show notes
 
-- [Timing appendix](../../../../90-附录/03-时序参数全表.md)
-- [Errors](../../../../10-树干-USB核心/11-错误处理与可靠性.md)
+- [Timing parameter table](../../../../90-附录/03-时序参数全表.md)
+- [Error handling and reliability](../../../../10-树干-USB核心/11-错误处理与可靠性.md)
+
+The derivation of 16 to 18 and 736 to 816 is in Intermediate episode four. This episode treats them as the established first clock.

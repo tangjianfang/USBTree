@@ -1,0 +1,227 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.771
+Every number follows the spec-check table in the show notes.
+
+00:00:09.031 --> 00:00:13.375
+This album is USB Intermediate. This is episode two.
+
+00:00:13.635 --> 00:00:17.912
+Last time, a port could already see a low-speed or full-speed device.
+
+00:00:18.172 --> 00:00:22.712
+This time: how a high-speed hub finishes slow transactions on their behalf.
+
+00:00:22.972 --> 00:00:28.179
+SuperSpeed has no such splitting. Do not treat the two hub generations as one.
+
+00:00:29.029 --> 00:00:34.946
+If a full- or low-speed transaction held the high-speed bus directly, microframes would choke.
+
+00:00:35.206 --> 00:00:38.756
+The host sends a start-split first, and a complete-split later.
+
+00:00:39.016 --> 00:00:43.294
+The slow transaction in between happens at the hub's transaction translator.
+
+00:00:43.554 --> 00:00:48.669
+If a complete-split arrives too early, the high-speed side may answer NYET.
+
+00:00:48.929 --> 00:00:53.826
+Single-TT versus multi-TT is told by bDeviceProtocol: 1 or 2.
+
+00:00:54.676 --> 00:00:58.667
+A high-speed microframe is 125 microseconds.
+
+00:00:58.927 --> 00:01:03.863
+One full-speed transaction, counted in full-speed bit times, takes far longer.
+
+00:01:04.123 --> 00:01:09.081
+If the host waited on the high-speed wires for it, every other high-speed device would wait.
+
+00:01:09.341 --> 00:01:12.148
+The transaction translator takes the job over.
+
+00:01:12.408 --> 00:01:16.087
+Only high-speed hubs have one. Full-speed hubs do not.
+
+00:01:16.347 --> 00:01:20.929
+Between host and translator, the packets are still high-speed.
+
+00:01:21.189 --> 00:01:25.326
+Only between translator and downstream device is it full- or low-speed.
+
+00:01:25.586 --> 00:01:29.613
+So an analyzer between host and hub sees split tokens.
+
+00:01:29.873 --> 00:01:35.019
+Between the hub and a flash drive, it sees an ordinary full-speed transaction.
+
+00:01:35.279 --> 00:01:40.052
+When the two views do not match, it is often because you only probed one side.
+
+00:01:40.902 --> 00:01:45.924
+The split token is in USB 2.0, section 8.4.2.
+
+00:01:46.184 --> 00:01:50.236
+A start-split is called SSPLIT. A complete-split is CSPLIT.
+
+00:01:50.496 --> 00:01:53.205
+Take a bulk or control IN as the example.
+
+00:01:53.465 --> 00:01:56.651
+The host sends a start-split, then the IN token.
+
+00:01:56.911 --> 00:02:01.848
+The translator records the request and asks the device during its own full-speed frame.
+
+00:02:02.108 --> 00:02:05.969
+The data packet the device returns waits inside the translator.
+
+00:02:06.229 --> 00:02:10.223
+Later, the host sends a complete-split, then the same IN token.
+
+00:02:10.483 --> 00:02:15.238
+Only then does the translator hand the data and handshake back to the high-speed bus.
+
+00:02:15.498 --> 00:02:18.870
+For OUT, the data packet rides along with the start-split.
+
+00:02:19.130 --> 00:02:21.958
+The complete-split brings back the downstream handshake.
+
+00:02:22.218 --> 00:02:26.913
+The host never sits idle on the high-speed wires through the slow device's bit times.
+
+00:02:27.173 --> 00:02:31.870
+The scheduler must place the complete-split after the translator has had time to finish.
+
+00:02:32.720 --> 00:02:36.644
+If a complete-split comes too early, the translator has no result yet.
+
+00:02:36.904 --> 00:02:43.947
+The high-speed side may answer NYET. The spec's split state diagram labels this "CS Earlier".
+
+00:02:44.207 --> 00:02:48.344
+The host should send the complete-split again later, not treat it as failure.
+
+00:02:48.604 --> 00:02:53.161
+High-speed bulk OUT also has a NYET, but there it answers an OUT data packet.
+
+00:02:53.421 --> 00:02:59.871
+It means: this packet is taken, but there is no room for the next. The host then asks with PING.
+
+00:03:00.131 --> 00:03:04.677
+PING's own answer is still ACK or NAK, never NYET.
+
+00:03:04.937 --> 00:03:08.097
+Do not file those two NYETs as the same action.
+
+00:03:08.357 --> 00:03:13.537
+If the downstream transaction fails, the high-speed handler can return an ERR handshake.
+
+00:03:13.797 --> 00:03:20.039
+A chapter 11 figure note: on a full-speed transaction error, the high-speed side returns ERR.
+
+00:03:20.299 --> 00:03:25.595
+ERR is a token identifier, listed in the table in section 8.3.1.
+
+00:03:25.855 --> 00:03:30.505
+It is not STALL. STALL is the endpoint itself refusing the request.
+
+00:03:30.765 --> 00:03:36.010
+When you see ERR, first check the downstream segment for CRC errors or timeouts.
+
+00:03:36.270 --> 00:03:38.775
+Do not start by clearing an endpoint halt.
+
+00:03:39.625 --> 00:03:42.737
+Every high-speed hub must support a single translator.
+
+00:03:42.997 --> 00:03:49.867
+Section 11.23.1: with a single translator, bDeviceProtocol is 1.
+
+00:03:50.127 --> 00:03:52.052
+The interface protocol is 0.
+
+00:03:52.312 --> 00:03:55.952
+With multiple translators, the device protocol is 2.
+
+00:03:56.212 --> 00:04:02.788
+It has two interface settings. The first has interface protocol 1, and still works as single-TT.
+
+00:04:03.048 --> 00:04:08.025
+The second has interface protocol 2, and only that one works as multi-TT.
+
+00:04:08.285 --> 00:04:13.744
+The organization must not be changed while full- or low-speed transactions are in progress.
+
+00:04:14.004 --> 00:04:19.538
+On a single-TT hub, full-speed devices on several ports share one full-speed frame.
+
+00:04:19.798 --> 00:04:25.483
+If a camera on one port fills the translator, a flash drive on another port slows down too.
+
+00:04:25.743 --> 00:04:31.625
+Multi-TT gives each port its own time domain. It does not raise the line speed to high-speed.
+
+00:04:31.885 --> 00:04:37.307
+The device is still full-speed. It just no longer fights its neighbors for one translator.
+
+00:04:37.567 --> 00:04:42.054
+In a capture, check the protocol code in the device descriptor before blaming this.
+
+00:04:42.904 --> 00:04:48.843
+When a slow device sits on a high-speed hub, port status bit 9 or bit 10 tells its speed.
+
+00:04:49.103 --> 00:04:52.650
+Reset and chirp decide which speed it finally settles on.
+
+00:04:52.910 --> 00:04:58.806
+If chirp does not succeed, the device stays at full-speed, and every later transaction is split.
+
+00:04:59.066 --> 00:05:03.912
+The host controller's schedule then mixes high-speed transactions with split transactions.
+
+00:05:04.172 --> 00:05:10.279
+Periodic transfers, interrupt and isochronous, reserve time when a configuration is chosen.
+
+00:05:10.539 --> 00:05:15.433
+If the translator's frame cannot fit them, the host rejects the configuration outright.
+
+00:05:15.693 --> 00:05:21.869
+Bulk has no reservation. It queues behind periodic traffic, at full-speed rates at best.
+
+00:05:22.129 --> 00:05:25.459
+Plug the device straight into a root port and try again.
+
+00:05:25.719 --> 00:05:29.577
+If it is slow only through this hub, the translator is worth checking.
+
+00:05:30.427 --> 00:05:34.663
+Split transactions keep slow devices from tying up the high-speed bus.
+
+00:05:34.923 --> 00:05:39.500
+The start-split hands the work to the translator. The complete-split fetches the result.
+
+00:05:39.760 --> 00:05:45.409
+A complete-split that is too early can get NYET. A downstream error can get ERR.
+
+00:05:45.669 --> 00:05:49.951
+Protocol 1 is single-TT. Protocol 2 is multi-TT.
+
+00:05:50.211 --> 00:05:55.867
+On a single-TT hub, one full-speed device can slow down the other slow devices on that hub.
+
+00:05:56.717 --> 00:06:00.395
+Next episode leaves forwarding behind and covers suspend.
+
+00:06:00.655 --> 00:06:06.672
+After more than 3.0 milliseconds of bus idle, a device must begin entering suspend.
+
+00:06:06.932 --> 00:06:11.217
+Remote wakeup cannot be sent in the first 5 milliseconds after suspend.
+

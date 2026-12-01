@@ -1,148 +1,460 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "en-US-AvaMultilingualNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 426.118,
   "cues": [
     {
+      "start": 0.4,
+      "end": 5.529,
       "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "start": null,
-      "end": null
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
     },
     {
-      "subtitle": "Numbers follow the spec-check table in the show notes.",
-      "spoken": "Numbers follow the spec-check table in the show notes.",
-      "start": null,
-      "end": null
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
     },
     {
-      "subtitle": "A fixed contract can sit still.",
-      "spoken": "A fixed contract can sit still.",
-      "start": null,
-      "end": null
+      "start": 9.031,
+      "end": 14.514,
+      "subtitle": "This album is Type-C and USB PD. This is episode five, the last one.",
+      "spoken": "This album is Type-C and USB PD. This is episode five, the last one."
     },
     {
-      "subtitle": "PPS cannot. It has to be renewed.",
-      "spoken": "PPS cannot. It has to be renewed.",
-      "start": null,
-      "end": null
+      "start": 14.774,
+      "end": 22.177,
+      "subtitle": "Last episode's contract stopped at fixed supplies: steps like 5, 9, 15, and 20 volts.",
+      "spoken": "Last episode's contract stopped at fixed supplies: steps like 5, 9, 15, and 20 volts."
     },
     {
-      "subtitle": "The sink must repeat the request inside a limit.",
-      "spoken": "The sink must repeat the request inside a limit.",
-      "start": null,
-      "end": null
+      "start": 22.437,
+      "end": 27.003,
+      "subtitle": "PPS lets a sink name a voltage inside a range, in small steps.",
+      "spoken": "PPS lets a sink name a voltage inside a range, in small steps."
     },
     {
-      "subtitle": "The source has a longer timeout.",
-      "spoken": "The source has a longer timeout.",
-      "start": null,
-      "end": null
+      "start": 27.263,
+      "end": 32.345,
+      "subtitle": "Its keep-alive is measured in seconds, not the 50 millisecond window from last time.",
+      "spoken": "Its keep-alive is measured in seconds, not the 50 millisecond window from last time."
     },
     {
-      "subtitle": "Both numbers are in Table 7.10.",
-      "spoken": "Both numbers are in Table 7.10.",
-      "start": null,
-      "end": null
+      "start": 33.195,
+      "end": 40.445,
+      "subtitle": "A source's PPS object: voltage range in 100 millivolt units, current in 50 milliamp units.",
+      "spoken": "A source's PPS object: voltage range in 100 millivolt units, current in 50 milliamp units."
     },
     {
-      "subtitle": "tPPSRequest is the sink's clock.",
-      "spoken": "tPPSRequest is the sink's clock.",
-      "start": null,
-      "end": null
+      "start": 40.705,
+      "end": 47.669,
+      "subtitle": "The only legal maximum voltages are 11, 16, and 21 volts. The minimum must reach 5 volts.",
+      "spoken": "The only legal maximum voltages are 11, 16, and 21 volts. The minimum must reach 5 volts."
     },
     {
-      "subtitle": "The maximum is 10 seconds. A new request must go out inside that.",
-      "spoken": "The maximum is 10 seconds. A new request must go out inside that.",
-      "start": null,
-      "end": null
+      "start": 47.929,
+      "end": 54.208,
+      "subtitle": "A sink's request: voltage in 20 millivolt units, operating current in 50 milliamp units.",
+      "spoken": "A sink's request: voltage in 20 millivolt units, operating current in 50 milliamp units."
     },
     {
-      "subtitle": "tPPSTimeout is the source's clock.",
-      "spoken": "tPPSTimeout is the source's clock.",
-      "start": null,
-      "end": null
+      "start": 54.468,
+      "end": 61.775,
+      "subtitle": "A sink requests again within 10 seconds. After 12 to 15 silent seconds, the source hard resets.",
+      "spoken": "A sink requests again within 10 seconds. After 12 to 15 silent seconds, the source hard resets."
     },
     {
-      "subtitle": "Minimum 12 seconds, typical 13.5, maximum 15.",
-      "spoken": "Minimum 12 seconds, typical 13.5, maximum 15.",
-      "start": null,
-      "end": null
+      "start": 62.035,
+      "end": 64.921,
+      "subtitle": "Those 10 seconds are not tSenderResponse.",
+      "spoken": "Those 10 seconds are not t Sender Response."
     },
     {
-      "subtitle": "If no new request arrives, PPS ends.",
-      "spoken": "If no new request arrives, PPS ends.",
-      "start": null,
-      "end": null
+      "start": 65.181,
+      "end": 69.594,
+      "subtitle": "The 27 to 50 millisecond window has nothing to do with keep-alive.",
+      "spoken": "The 27 to 50 millisecond window has nothing to do with keep-alive."
     },
     {
-      "subtitle": "The source is PD R3.3 Table 7.10.",
-      "spoken": "The source is PD R3.3 Table 7.10.",
-      "start": null,
-      "end": null
+      "start": 70.444,
+      "end": 76.46,
+      "subtitle": "Table 6.13. Power object type binary 11 means an augmented object.",
+      "spoken": "Table 6.13. Power object type binary one one means an augmented object."
     },
     {
-      "subtitle": "Do not substitute tSenderResponse.",
-      "spoken": "Do not substitute tSenderResponse.",
-      "start": null,
-      "end": null
+      "start": 76.72,
+      "end": 80.711,
+      "subtitle": "Within it, only subtype 00 is PPS.",
+      "spoken": "Within it, only subtype zero zero is P P S."
     },
     {
-      "subtitle": "The source also repeats its capabilities, on a 100 to 200 millisecond step.",
-      "spoken": "The source also repeats its capabilities, on a 100 to 200 millisecond step.",
-      "start": null,
-      "end": null
+      "start": 80.971,
+      "end": 86.986,
+      "subtitle": "Maximum voltage goes in 100 millivolt steps. The table says only three values are legal.",
+      "spoken": "Maximum voltage goes in 100 millivolt steps. The table says only three values are legal."
     },
     {
-      "subtitle": "That timer is tTypeCSendSourceCap. It is not PPS.",
-      "spoken": "That timer is tTypeCSendSourceCap. It is not PPS.",
-      "start": null,
-      "end": null
+      "start": 87.246,
+      "end": 96.635,
+      "subtitle": "110 is 11 volts. 160 is 16 volts. 210 is 21 volts. For any other value,",
+      "spoken": "110 is 11 volts. 160 is 16 volts. 210 is 21 volts. For any other value,"
     },
     {
-      "subtitle": "The names look alike. The windows do not.",
-      "spoken": "The names look alike. The windows do not.",
-      "start": null,
-      "end": null
+      "start": 96.895,
+      "end": 99.471,
+      "subtitle": "the receiver should treat that object as invalid.",
+      "spoken": "the receiver should treat that object as invalid."
     },
     {
-      "subtitle": "If you hear seconds, ask whether it is PPS.",
-      "spoken": "If you hear seconds, ask whether it is PPS.",
-      "start": null,
-      "end": null
+      "start": 99.731,
+      "end": 106.634,
+      "subtitle": "Minimum voltage also goes in 100 millivolt steps. 50, meaning 5 volts, must be supported.",
+      "spoken": "Minimum voltage also goes in 100 millivolt steps. 50, meaning 5 volts, must be supported."
     },
     {
-      "subtitle": "Repeat the request within 10 seconds.",
-      "spoken": "Repeat the request within 10 seconds.",
-      "start": null,
-      "end": null
+      "start": 106.894,
+      "end": 110.844,
+      "subtitle": "33 stands for 3.3 volts, and is deprecated.",
+      "spoken": "33 stands for 3.3 volts, and is deprecated."
     },
     {
-      "subtitle": "If the source still has not heard one between 12 and 15 seconds, PPS ends.",
-      "spoken": "If the source still has not heard one between 12 and 15 seconds, PPS ends.",
-      "start": null,
-      "end": null
+      "start": 111.104,
+      "end": 117.416,
+      "subtitle": "Maximum current is in 50 milliamp units. 0 to 100 means 0 to 5 amps.",
+      "spoken": "Maximum current is in 50 milliamp units. 0 to 100 means 0 to 5 amps."
     },
     {
-      "subtitle": "A millisecond reply is not this clock.",
-      "spoken": "A millisecond reply is not this clock.",
-      "start": null,
-      "end": null
+      "start": 117.676,
+      "end": 119.849,
+      "subtitle": "Anything above 100 is invalid.",
+      "spoken": "Anything above 100 is invalid."
     },
     {
-      "subtitle": "Type-C and PD end here.",
-      "spoken": "Type-C and PD end here.",
-      "start": null,
-      "end": null
+      "start": 120.109,
+      "end": 126.481,
+      "subtitle": "The sink's request is in Table 6.21. Output voltage is in 20 millivolt units.",
+      "spoken": "The sink's request is in Table 6.21. Output voltage is in 20 millivolt units."
     },
     {
-      "subtitle": "The SuperSpeed link is another album.",
-      "spoken": "The SuperSpeed link is another album.",
-      "start": null,
-      "end": null
+      "start": 126.741,
+      "end": 130.9,
+      "subtitle": "That voltage must fall between the minimum and maximum of the chosen object.",
+      "spoken": "That voltage must fall between the minimum and maximum of the chosen object."
+    },
+    {
+      "start": 131.16,
+      "end": 136.667,
+      "subtitle": "Operating current is in 50 milliamp units: the most the sink will draw during the contract.",
+      "spoken": "Operating current is in 50 milliamp units: the most the sink will draw during the contract."
+    },
+    {
+      "start": 136.927,
+      "end": 142.384,
+      "subtitle": "If the need changes, the sink must send a new request, not just change its local load.",
+      "spoken": "If the need changes, the sink must send a new request, not just change its local load."
+    },
+    {
+      "start": 142.644,
+      "end": 146.659,
+      "subtitle": "So \"PPS steps in 20 millivolts\" describes the request.",
+      "spoken": "So \"PPS steps in 20 millivolts\" describes the request."
+    },
+    {
+      "start": 146.919,
+      "end": 152.537,
+      "subtitle": "The source advertises its range in 100 millivolts, with only three legal maximums.",
+      "spoken": "The source advertises its range in 100 millivolts, with only three legal maximums."
+    },
+    {
+      "start": 153.387,
+      "end": 156.825,
+      "subtitle": "Section 7.31.16.1.",
+      "spoken": "Section 7.31.16.1."
+    },
+    {
+      "start": 157.085,
+      "end": 161.684,
+      "subtitle": "In PPS mode, the sink uses the SinkPPSPeriodicTimer.",
+      "spoken": "In PPS mode, the sink uses the Sink PPS Periodic Timer."
+    },
+    {
+      "start": 161.944,
+      "end": 168.077,
+      "subtitle": "With no other traffic, it must periodically send a Request for the PPS object, as a keep-alive.",
+      "spoken": "With no other traffic, it must periodically send a Request for the PPS object, as a keep-alive."
+    },
+    {
+      "start": 168.337,
+      "end": 173.96,
+      "subtitle": "Table 7.10: the maximum for tPPSRequest is 10 seconds.",
+      "spoken": "Table 7.10: the maximum for t P P S Request is 10 seconds."
+    },
+    {
+      "start": 174.22,
+      "end": 180.055,
+      "subtitle": "The timer restarts on entering the ready state, at the end of the matching GoodCRC packet.",
+      "spoken": "The timer restarts on entering the ready state, at the end of the matching Good CRC packet."
+    },
+    {
+      "start": 180.315,
+      "end": 182.897,
+      "subtitle": "It stops when the sink leaves the ready state.",
+      "spoken": "It stops when the sink leaves the ready state."
+    },
+    {
+      "start": 183.157,
+      "end": 190.378,
+      "subtitle": "The source uses the SourcePPSCommTimer. Section 7.31.16.2.",
+      "spoken": "The source uses the Source P P S Comm Timer. Section 7.31.16.2."
+    },
+    {
+      "start": 190.638,
+      "end": 198.545,
+      "subtitle": "It waits for that periodic request. tPPSTimeout is 12.0 seconds minimum, 13.5 nominal,",
+      "spoken": "It waits for that periodic request. t P P S Timeout is 12.0 seconds minimum, 13.5 nominal,"
+    },
+    {
+      "start": 198.805,
+      "end": 201.514,
+      "subtitle": "and 15.0 seconds maximum.",
+      "spoken": "and 15.0 seconds maximum."
+    },
+    {
+      "start": 201.774,
+      "end": 205.379,
+      "subtitle": "On timeout, the source must send a hard reset.",
+      "spoken": "On timeout, the source must send a hard reset."
+    },
+    {
+      "start": 205.639,
+      "end": 212.407,
+      "subtitle": "10 is less than 12. Even at its longest interval, the sink beats the source's shortest timeout.",
+      "spoken": "10 is less than 12. Even at its longest interval, the sink beats the source's shortest timeout."
+    },
+    {
+      "start": 212.667,
+      "end": 218.024,
+      "subtitle": "Set both timers to the same number, and a hard reset can fire by mistake at the edge.",
+      "spoken": "Set both timers to the same number, and a hard reset can fire by mistake at the edge."
+    },
+    {
+      "start": 218.284,
+      "end": 222.163,
+      "subtitle": "tSenderResponse is still 27 to 50 milliseconds.",
+      "spoken": "t Sender Response is still 27 to 50 milliseconds."
+    },
+    {
+      "start": 222.423,
+      "end": 225.514,
+      "subtitle": "It only means: I asked, so you must answer.",
+      "spoken": "It only means: I asked, so you must answer."
+    },
+    {
+      "start": 225.774,
+      "end": 230.731,
+      "subtitle": "It does not restart the PPS keep-alive, and it cannot replace those 10 seconds.",
+      "spoken": "It does not restart the PPS keep-alive, and it cannot replace those 10 seconds."
+    },
+    {
+      "start": 230.991,
+      "end": 237.011,
+      "subtitle": "After a PPS contract, an analyzer should still show a Request about every 10 seconds.",
+      "spoken": "After a PPS contract, an analyzer should still show a Request about every 10 seconds."
+    },
+    {
+      "start": 237.271,
+      "end": 243.142,
+      "subtitle": "Silent for over 15 seconds with no hard reset? Then the source's timer is not running.",
+      "spoken": "Silent for over 15 seconds with no hard reset? Then the source's timer is not running."
+    },
+    {
+      "start": 243.992,
+      "end": 252.592,
+      "subtitle": "Extended Power voltage changes are slower. In EPR mode, tPSTransition is 830, 925,",
+      "spoken": "Extended Power voltage changes are slower. In EPR mode, t PS Transition is 830, 925,"
+    },
+    {
+      "start": 252.852,
+      "end": 254.662,
+      "subtitle": "and 1020 milliseconds.",
+      "spoken": "and 1020 milliseconds."
+    },
+    {
+      "start": 254.922,
+      "end": 263.622,
+      "subtitle": "Standard Power is still last episode's 450 to 550. Do not wait 550 for a change near 48 volts.",
+      "spoken": "Standard Power is still last episode's 450 to 550. Do not wait 550 for a change near 48 volts."
+    },
+    {
+      "start": 263.882,
+      "end": 269.569,
+      "subtitle": "Extended Power has its own keep-alive, in milliseconds, not PPS's 10 seconds.",
+      "spoken": "Extended Power has its own keep-alive, in milliseconds, not PPS's 10 seconds."
+    },
+    {
+      "start": 269.829,
+      "end": 277.299,
+      "subtitle": "On the source side, tSourceEPRKeepAlive is 750 minimum, 875 nominal,",
+      "spoken": "On the source side, t Source E P R Keep Alive is 750 minimum, 875 nominal,"
+    },
+    {
+      "start": 277.559,
+      "end": 279.757,
+      "subtitle": "and 1000 milliseconds maximum.",
+      "spoken": "and 1000 milliseconds maximum."
+    },
+    {
+      "start": 280.017,
+      "end": 287.5,
+      "subtitle": "On the sink side, tSinkEPRKeepAlive is 250 minimum, 375 nominal,",
+      "spoken": "On the sink side, t Sink E P R Keep Alive is 250 minimum, 375 nominal,"
+    },
+    {
+      "start": 287.76,
+      "end": 290.217,
+      "subtitle": "and 500 milliseconds maximum.",
+      "spoken": "and 500 milliseconds maximum."
+    },
+    {
+      "start": 290.477,
+      "end": 298.088,
+      "subtitle": "Neither name contains PPS. In a capture, first check whether the object is fixed, PPS, or EPR.",
+      "spoken": "Neither name contains PPS. In a capture, first check whether the object is fixed, PPS, or EPR."
+    },
+    {
+      "start": 298.348,
+      "end": 304.081,
+      "subtitle": "When reading status, output voltage in the PPS status block is in 20 millivolt units.",
+      "spoken": "When reading status, output voltage in the PPS status block is in 20 millivolt units."
+    },
+    {
+      "start": 304.341,
+      "end": 312.09,
+      "subtitle": "Accuracy is plus or minus 3 percent, rounded to the nearest 20 millivolts. Table 6.67.",
+      "spoken": "Accuracy is plus or minus 3 percent, rounded to the nearest 20 millivolts. Table 6.67."
+    },
+    {
+      "start": 312.35,
+      "end": 314.8,
+      "subtitle": "All ones means the field is not supported.",
+      "spoken": "All ones means the field is not supported."
+    },
+    {
+      "start": 315.06,
+      "end": 319.415,
+      "subtitle": "Output current is measured to plus or minus 150 milliamps.",
+      "spoken": "Output current is measured to plus or minus 150 milliamps."
+    },
+    {
+      "start": 319.675,
+      "end": 325.515,
+      "subtitle": "So a status reading 20 millivolts off the request may be rounding, not a lagging source.",
+      "spoken": "So a status reading 20 millivolts off the request may be rounding, not a lagging source."
+    },
+    {
+      "start": 326.365,
+      "end": 329.654,
+      "subtitle": "Type-C attach takes 100 to 200 milliseconds.",
+      "spoken": "Type-C attach takes 100 to 200 milliseconds."
+    },
+    {
+      "start": 329.914,
+      "end": 334.512,
+      "subtitle": "PD's first capabilities go out once every 100 to 200 milliseconds.",
+      "spoken": "PD's first capabilities go out once every 100 to 200 milliseconds."
+    },
+    {
+      "start": 334.772,
+      "end": 339.9,
+      "subtitle": "Once someone answers, the answer window narrows to 27 to 50 milliseconds.",
+      "spoken": "Once someone answers, the answer window narrows to 27 to 50 milliseconds."
+    },
+    {
+      "start": 340.16,
+      "end": 347.47,
+      "subtitle": "The voltage change gets 550 milliseconds in Standard Power, up to 1.02 seconds in Extended.",
+      "spoken": "The voltage change gets 550 milliseconds in Standard Power, up to 1.02 seconds in Extended."
+    },
+    {
+      "start": 347.73,
+      "end": 353.947,
+      "subtitle": "If the result is PPS, the keep-alive stretches to 10 seconds, and 12 to 15 seconds.",
+      "spoken": "If the result is PPS, the keep-alive stretches to 10 seconds, and 12 to 15 seconds."
+    },
+    {
+      "start": 354.207,
+      "end": 358.353,
+      "subtitle": "All four stages happen on CC, but they are not the same timer.",
+      "spoken": "All four stages happen on CC, but they are not the same timer."
+    },
+    {
+      "start": 358.613,
+      "end": 364.749,
+      "subtitle": "After a hard reset, the port returns to the default 5 volts, and the contract starts over.",
+      "spoken": "After a hard reset, the port returns to the default 5 volts, and the contract starts over."
+    },
+    {
+      "start": 365.009,
+      "end": 368.501,
+      "subtitle": "Last episode's no-response timer is about 5 seconds.",
+      "spoken": "Last episode's no-response timer is about 5 seconds."
+    },
+    {
+      "start": 369.351,
+      "end": 377.731,
+      "subtitle": "A PPS object's voltage range is in 100 millivolts, with maximums of only 11, 16, or 21 volts,",
+      "spoken": "A PPS object's voltage range is in 100 millivolts, with maximums of only 11, 16, or 21 volts,"
+    },
+    {
+      "start": 377.991,
+      "end": 380.33,
+      "subtitle": "and a minimum that reaches 5 volts.",
+      "spoken": "and a minimum that reaches 5 volts."
+    },
+    {
+      "start": 380.59,
+      "end": 387.951,
+      "subtitle": "Requests use 20 millivolts and 50 milliamps. Advertised current also uses 50, up to 5 amps.",
+      "spoken": "Requests use 20 millivolts and 50 milliamps. Advertised current also uses 50, up to 5 amps."
+    },
+    {
+      "start": 388.211,
+      "end": 395.076,
+      "subtitle": "A sink requests again within 10 seconds. A source that waits 12 to 15 seconds hard resets.",
+      "spoken": "A sink requests again within 10 seconds. A source that waits 12 to 15 seconds hard resets."
+    },
+    {
+      "start": 395.336,
+      "end": 399.597,
+      "subtitle": "27 to 50 milliseconds is the answer window for other messages.",
+      "spoken": "27 to 50 milliseconds is the answer window for other messages."
+    },
+    {
+      "start": 399.857,
+      "end": 407.982,
+      "subtitle": "EPR keep-alive is 250 to 1000 milliseconds, and its transition window reaches 1.02 seconds.",
+      "spoken": "EPR keep-alive is 250 to 1000 milliseconds, and its transition window reaches 1.02 seconds."
+    },
+    {
+      "start": 408.832,
+      "end": 411.916,
+      "subtitle": "These five Type-C and power episodes end here.",
+      "spoken": "These five Type-C and power episodes end here."
+    },
+    {
+      "start": 412.176,
+      "end": 418.516,
+      "subtitle": "Back in the SuperSpeed album: link training relies on a stable VBUS once this power is settled.",
+      "spoken": "Back in the Super Speed album: link training relies on a stable V bus once this power is settled."
+    },
+    {
+      "start": 418.776,
+      "end": 425.318,
+      "subtitle": "A PPS hard reset tears down U0 along with it. Power and link are not unrelated threads.",
+      "spoken": "A PPS hard reset tears down U0 along with it. Power and link are not unrelated threads."
     }
   ]
 }

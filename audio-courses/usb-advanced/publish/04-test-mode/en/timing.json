@@ -1,268 +1,478 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "en-US-AvaMultilingualNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 394.427,
   "cues": [
     {
+      "start": 0.4,
+      "end": 5.529,
       "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "start": null,
-      "end": null
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
     },
     {
-      "subtitle": "Numbers follow the spec-check table in the show notes.",
-      "spoken": "Numbers follow the spec-check table in the show notes.",
-      "start": null,
-      "end": null
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
     },
     {
-      "subtitle": "The last episode is a lab mode.",
-      "spoken": "The last episode is a lab mode.",
-      "start": null,
-      "end": null
+      "start": 9.031,
+      "end": 13.662,
+      "subtitle": "This album is USB Advanced. This is episode four, the last one.",
+      "spoken": "This album is USB Advanced. This is episode four, the last one."
     },
     {
-      "subtitle": "Five selectors, one request, and how you leave.",
-      "spoken": "Five selectors, one request, and how you leave.",
-      "start": null,
-      "end": null
+      "start": 13.922,
+      "end": 18.149,
+      "subtitle": "The timing windows of the last three episodes have to be measured with instruments.",
+      "spoken": "The timing windows of the last three episodes have to be measured with instruments."
     },
     {
-      "subtitle": "The selector sits in the high byte of wIndex.",
-      "spoken": "The selector sits in the high byte of wIndex.",
-      "start": null,
-      "end": null
+      "start": 18.409,
+      "end": 23.106,
+      "subtitle": "This episode covers how a high-speed port is commanded to hold a measurable state.",
+      "spoken": "This episode covers how a high-speed port is commanded to hold a measurable state."
     },
     {
-      "subtitle": "A high-speed device must accept the request before it is configured.",
-      "spoken": "A high-speed device must accept the request before it is configured.",
-      "start": null,
-      "end": null
+      "start": 23.366,
+      "end": 29.4,
+      "subtitle": "Only high-speed devices must support it. Full-speed devices treat these requests as unsupported.",
+      "spoken": "Only high-speed devices must support it. Full-speed devices treat these requests as unsupported."
     },
     {
-      "subtitle": "The device port leaves only by removing power.",
-      "spoken": "The device port leaves only by removing power.",
-      "start": null,
-      "end": null
+      "start": 30.25,
+      "end": 35.849,
+      "subtitle": "Five selectors, 01 to 05, in the high byte of wIndex.",
+      "spoken": "Five selectors, 01 to 05, in the high byte of w Index."
     },
     {
-      "subtitle": "SE0_NAK answers a good IN with NAK. That is not PING.",
-      "spoken": "SE0_NAK answers a good IN with NAK. That is not PING.",
-      "start": null,
-      "end": null
+      "start": 36.109,
+      "end": 41.817,
+      "subtitle": "An upstream port uses SetFeature, feature 2, and the recipient must be the device.",
+      "spoken": "An upstream port uses Set Feature, feature 2, and the recipient must be the device."
     },
     {
-      "subtitle": "bmRequestType is 0. Recipient device, host to device, no data stage.",
-      "spoken": "bmRequestType is 0. Recipient device, host to device, no data stage.",
-      "start": null,
-      "end": null
+      "start": 42.077,
+      "end": 47.426,
+      "subtitle": "The switch happens only after the status stage, and must finish within 3 ms.",
+      "spoken": "The switch happens only after the status stage, and must finish within 3 milliseconds."
     },
     {
-      "subtitle": "bRequest is 3, which is SET_FEATURE.",
-      "spoken": "bRequest is 3, which is SET_FEATURE.",
-      "start": null,
-      "end": null
+      "start": 47.686,
+      "end": 54.033,
+      "subtitle": "An upstream port only leaves test mode by a power cycle. A downstream port leaves by hub reset.",
+      "spoken": "An upstream port only leaves test mode by a power cycle. A downstream port leaves by hub reset."
     },
     {
-      "subtitle": "wValue is 2. The feature selector TEST_MODE is 2, Table 9-6.",
-      "spoken": "wValue is 2. The feature selector TEST_MODE is 2, Table 9-6.",
-      "start": null,
-      "end": null
+      "start": 54.293,
+      "end": 60.696,
+      "subtitle": "Test_Packet gaps are no shorter than the normal packet gap, and no longer than 125 µs.",
+      "spoken": "Test Packet gaps are no shorter than the normal packet gap, and no longer than 125 microseconds."
     },
     {
-      "subtitle": "The high byte of wIndex is the test selector. The low byte must be 0.",
-      "spoken": "The high byte of wIndex is the test selector. The low byte must be 0.",
-      "start": null,
-      "end": null
+      "start": 61.546,
+      "end": 67.237,
+      "subtitle": "Section 9.4.9: TEST_MODE is only defined for the device recipient.",
+      "spoken": "Section 9.4.9: TEST MODE is only defined for the device recipient."
     },
     {
-      "subtitle": "wLength is 0. If it is not 0, the behavior is undefined, and this episode does not guess.",
-      "spoken": "wLength is 0. If it is not 0, the behavior is undefined, and this episode does not guess.",
-      "start": null,
-      "end": null
+      "start": 67.497,
+      "end": 72.501,
+      "subtitle": "bmRequestType is 0. The low byte of wIndex must be 0.",
+      "spoken": "b m Request Type is 0. The low byte of w Index must be 0."
     },
     {
-      "subtitle": "Test_J is 1. Test_K is 2. Test_SE0_NAK is 3.",
-      "spoken": "Test_J is 1. Test_K is 2. Test_SE0_NAK is 3.",
-      "start": null,
-      "end": null
+      "start": 72.761,
+      "end": 77.259,
+      "subtitle": "The feature number in wValue is 2, from Table 9-6.",
+      "spoken": "The feature number in w Value is 2, from Table 9 dash 6."
     },
     {
-      "subtitle": "Test_Packet is 4. Test_Force_Enable is 5.",
-      "spoken": "Test_Packet is 4. Test_Force_Enable is 5.",
-      "start": null,
-      "end": null
+      "start": 77.519,
+      "end": 82.003,
+      "subtitle": "The high byte of wIndex is the selector, from Table 9-7.",
+      "spoken": "The high byte of w Index is the selector, from Table 9 dash 7."
     },
     {
-      "subtitle": "Both numbers are written in the high byte of wIndex.",
-      "spoken": "Both numbers are written in the high byte of wIndex.",
-      "start": null,
-      "end": null
+      "start": 82.263,
+      "end": 89.069,
+      "subtitle": "01 is Test_J. 02 is Test_K. 03 is Test_SE0_NAK.",
+      "spoken": "01 is Test J. 02 is Test K. 03 is Test S E zero NAK."
     },
     {
-      "subtitle": "A high-speed device accepts this in the default, addressed, and configured states.",
-      "spoken": "A high-speed device accepts this in the default, addressed, and configured states.",
-      "start": null,
-      "end": null
+      "start": 89.329,
+      "end": 93.995,
+      "subtitle": "04 is Test_Packet. 05 is Test_Force_Enable.",
+      "spoken": "04 is Test Packet. 05 is Test Force Enable."
     },
     {
-      "subtitle": "It does not have to be configured first. Sections 9.4.9 and 7.1.20.",
-      "spoken": "It does not have to be configured first. Sections 9.4.9 and 7.1.20.",
-      "start": null,
-      "end": null
+      "start": 94.255,
+      "end": 104.161,
+      "subtitle": "00 is reserved. 0x06 to 0x3F are reserved for standard selectors. 0xC0 to 0xFF are for vendors.",
+      "spoken": "00 is reserved. hex 0 6 to hex 3 F are reserved for standard selectors. hex C 0 to hex F F are for vendors."
     },
     {
-      "subtitle": "A device that is not high speed should STALL.",
-      "spoken": "A device that is not high speed should STALL.",
-      "start": null,
-      "end": null
+      "start": 104.421,
+      "end": 109.435,
+      "subtitle": "With an invalid selector, the device returns a request error in the status stage.",
+      "spoken": "With an invalid selector, the device returns a request error in the status stage."
     },
     {
-      "subtitle": "A bad selector is a request error, and it also STALLs.",
-      "spoken": "A bad selector is a request error, and it also STALLs.",
-      "start": null,
-      "end": null
+      "start": 109.695,
+      "end": 113.205,
+      "subtitle": "A hub's downstream ports do not use this device request.",
+      "spoken": "A hub's downstream ports do not use this device request."
     },
     {
-      "subtitle": "Enter the mode within 3 milliseconds after the status stage is ACKed. Section 7.1.20.",
-      "spoken": "Enter the mode within 3 milliseconds after the status stage is ACKed. Section 7.1.20.",
-      "start": null,
-      "end": null
+      "start": 113.465,
+      "end": 115.712,
+      "subtitle": "They use SetPortFeature with PORT_TEST.",
+      "spoken": "They use Set Port Feature with port test."
     },
     {
-      "subtitle": "Do not switch before the status stage. The host would think the request failed.",
-      "spoken": "Do not switch before the status stage. The host would think the request failed.",
-      "start": null,
-      "end": null
+      "start": 115.972,
+      "end": 120.065,
+      "subtitle": "Its feature number in Table 11-17 is 21.",
+      "spoken": "Its feature number in Table 11 dash 17 is 21."
     },
     {
-      "subtitle": "The device's own upstream port has no exit-test request.",
-      "spoken": "The device's own upstream port has no exit-test request.",
-      "start": null,
-      "end": null
+      "start": 120.325,
+      "end": 129.991,
+      "subtitle": "Section 11.24.2.13. bmRequestType is 00100011.",
+      "spoken": "Section 11.24.2.13. b m Request Type is 0 0 1 0 0 0 1 1."
     },
     {
-      "subtitle": "It leaves only when power is removed, including an unplug.",
-      "spoken": "It leaves only when power is removed, including an unplug.",
-      "start": null,
-      "end": null
+      "start": 130.251,
+      "end": 133.414,
+      "subtitle": "The port number goes in the low byte of wIndex.",
+      "spoken": "The port number goes in the low byte of w Index."
     },
     {
-      "subtitle": "A hub downstream port uses a class request. PORT_TEST is 21.",
-      "spoken": "A hub downstream port uses a class request. PORT_TEST is 21.",
-      "start": null,
-      "end": null
+      "start": 133.674,
+      "end": 136.778,
+      "subtitle": "Only for this feature does the high byte hold a selector.",
+      "spoken": "Only for this feature does the high byte hold a selector."
     },
     {
-      "subtitle": "The hub bmRequestType is hex 23.",
-      "spoken": "The hub bmRequestType is hex 23.",
-      "start": null,
-      "end": null
+      "start": 137.038,
+      "end": 142.62,
+      "subtitle": "Before this request, every enabled downstream port on that hub must be suspended first.",
+      "spoken": "Before this request, every enabled downstream port on that hub must be suspended first."
     },
     {
-      "subtitle": "Exit by resetting that hub. Section 11.24.2.13.",
-      "spoken": "Exit by resetting that hub. Section 11.24.2.13.",
-      "start": null,
-      "end": null
+      "start": 142.88,
+      "end": 147.075,
+      "subtitle": "Each downstream port must be disabled, disconnected, or suspended.",
+      "spoken": "Each downstream port must be disabled, disconnected, or suspended."
     },
     {
-      "subtitle": "Test_J holds high-speed J, to see the high level on D+.",
-      "spoken": "Test_J holds high-speed J, to see the high level on D+.",
-      "start": null,
-      "end": null
+      "start": 147.335,
+      "end": 150.807,
+      "subtitle": "Only one downstream port may be in test mode at a time.",
+      "spoken": "Only one downstream port may be in test mode at a time."
     },
     {
-      "subtitle": "Test_K holds high-speed K, to see the high level on D-.",
-      "spoken": "Test_K holds high-speed K, to see the high level on D-.",
-      "start": null,
-      "end": null
+      "start": 151.657,
+      "end": 159.522,
+      "subtitle": "Section 7.1.20. Test_J holds the port in high-speed J, to measure the high level on D+.",
+      "spoken": "Section 7.1.20. Test J holds the port in high-speed J, to measure the high level on D plus."
     },
     {
-      "subtitle": "Test_SE0_NAK stays in high-speed receive, and the bus stays at SE0.",
-      "spoken": "Test_SE0_NAK stays in high-speed receive, and the bus stays at SE0.",
-      "start": null,
-      "end": null
+      "start": 159.782,
+      "end": 164.707,
+      "subtitle": "Test_K holds high-speed K, to measure the high level on D−.",
+      "spoken": "Test K holds high-speed K, to measure the high level on D minus."
     },
     {
-      "subtitle": "A CRC-good IN token is answered NAK.",
-      "spoken": "A CRC-good IN token is answered NAK.",
-      "start": null,
-      "end": null
+      "start": 164.967,
+      "end": 169.818,
+      "subtitle": "Test_SE0_NAK enters high-speed receive and stays until exit.",
+      "spoken": "Test S E zero NAK enters high-speed receive and stays until exit."
     },
     {
-      "subtitle": "That measures impedance, the low level, and squelch. It is not the PING protocol.",
-      "spoken": "That measures impedance, the low level, and squelch. It is not the PING protocol.",
-      "start": null,
-      "end": null
+      "start": 170.078,
+      "end": 173.531,
+      "subtitle": "It lets you measure output impedance, low level, and loading.",
+      "spoken": "It lets you measure output impedance, low level, and loading."
     },
     {
-      "subtitle": "Test_Packet repeats one fixed packet, for the eye and for jitter.",
-      "spoken": "Test_Packet repeats one fixed packet, for the eye and for jitter.",
-      "start": null,
-      "end": null
+      "start": 173.791,
+      "end": 178.297,
+      "subtitle": "Only an upstream port, and only for an IN token with a good CRC,",
+      "spoken": "Only an upstream port, and only for an IN token with a good CRC,"
     },
     {
-      "subtitle": "The contents are Table 7-9: SYNC, DATA0, the patterns, CRC, then end of packet.",
-      "spoken": "The contents are Table 7-9: SYNC, DATA0, the patterns, CRC, then end of packet.",
-      "start": null,
-      "end": null
+      "start": 178.557,
+      "end": 181.704,
+      "subtitle": "answers NAK within the normal response time.",
+      "spoken": "answers NAK within the normal response time."
     },
     {
-      "subtitle": "The gap is at least the minimum gap, and at most 125 microseconds. Section 7.1.18.",
-      "spoken": "The gap is at least the minimum gap, and at most 125 microseconds. Section 7.1.18.",
-      "start": null,
-      "end": null
+      "start": 181.964,
+      "end": 184.85,
+      "subtitle": "A downstream port has no such NAK duty.",
+      "spoken": "A downstream port has no such NAK duty."
     },
     {
-      "subtitle": "The lesson says the packet is about 53 bytes. That about is not spoken.",
-      "spoken": "The lesson says the packet is about 53 bytes. That about is not spoken.",
-      "start": null,
-      "end": null
+      "start": 185.11,
+      "end": 189.944,
+      "subtitle": "Test_Packet repeats the one packet assembled in section 7.1.20.",
+      "spoken": "Test Packet repeats the one packet assembled in section 7.1.20."
     },
     {
-      "subtitle": "Test_Force_Enable is the fifth selector. This episode only confirms that it exists.",
-      "spoken": "Test_Force_Enable is the fifth selector. This episode only confirms that it exists.",
-      "start": null,
-      "end": null
+      "start": 190.204,
+      "end": 193.891,
+      "subtitle": "It is used to measure rise and fall, eye diagrams, and jitter.",
+      "spoken": "It is used to measure rise and fall, eye diagrams, and jitter."
     },
     {
-      "subtitle": "The selector is the high byte of wIndex.",
-      "spoken": "The selector is the high byte of wIndex.",
-      "start": null,
-      "end": null
+      "start": 194.151,
+      "end": 201.871,
+      "subtitle": "The gap between packets is at least the section 7.1.18 minimum, and at most 125 µs.",
+      "spoken": "The gap between packets is at least the section 7.1.18 minimum, and at most 125 microseconds."
     },
     {
-      "subtitle": "1 through 5 are J, K, SE0_NAK, Packet, and Force_Enable.",
-      "spoken": "1 through 5 are J, K, SE0_NAK, Packet, and Force_Enable.",
-      "start": null,
-      "end": null
+      "start": 202.131,
+      "end": 207.355,
+      "subtitle": "The script gives no byte count. The length is just the segments in that table added up.",
+      "spoken": "The script gives no byte count. The length is just the segments in that table added up."
     },
     {
-      "subtitle": "Enter within 3 milliseconds. A device port leaves by power. A hub port leaves by hub reset.",
-      "spoken": "Enter within 3 milliseconds. A device port leaves by power. A hub port leaves by hub reset.",
-      "start": null,
-      "end": null
+      "start": 207.615,
+      "end": 210.851,
+      "subtitle": "Test_Force_Enable is only for hub downstream ports.",
+      "spoken": "Test Force Enable is only for hub downstream ports."
     },
     {
-      "subtitle": "SE0_NAK answers a good IN with NAK. The test packet is for the eye.",
-      "spoken": "SE0_NAK answers a good IN with NAK. The test packet is for the eye.",
-      "start": null,
-      "end": null
+      "start": 211.111,
+      "end": 216.798,
+      "subtitle": "With no device attached, the port stays high-speed enabled, and forwards packets from upstream.",
+      "spoken": "With no device attached, the port stays high-speed enabled, and forwards packets from upstream."
     },
     {
-      "subtitle": "USB 3.x compliance and loopback are a different state machine.",
-      "spoken": "USB 3.x compliance and loopback are a different state machine.",
-      "start": null,
-      "end": null
+      "start": 217.058,
+      "end": 221.791,
+      "subtitle": "It lets you read the disconnect bit as the load changes, to measure the disconnect threshold.",
+      "spoken": "It lets you read the disconnect bit as the load changes, to measure the disconnect threshold."
     },
     {
-      "subtitle": "They are not these five selectors.",
-      "spoken": "They are not these five selectors.",
-      "start": null,
-      "end": null
+      "start": 222.051,
+      "end": 225.166,
+      "subtitle": "A device's upstream port does not implement this one.",
+      "spoken": "A device's upstream port does not implement this one."
+    },
+    {
+      "start": 226.016,
+      "end": 232.519,
+      "subtitle": "Section 9.4.9: the switch to test mode must not happen before the status stage completes.",
+      "spoken": "Section 9.4.9: the switch to test mode must not happen before the status stage completes."
+    },
+    {
+      "start": 232.779,
+      "end": 239.65,
+      "subtitle": "And it must happen no later than 3 ms after that. Section 7.1.20 says the same.",
+      "spoken": "And it must happen no later than 3 milliseconds after that. Section 7.1.20 says the same."
+    },
+    {
+      "start": 239.91,
+      "end": 245.829,
+      "subtitle": "Switch early, and the status-stage ACK never goes out. The host thinks the request failed.",
+      "spoken": "Switch early, and the status-stage ACK never goes out. The host thinks the request failed."
+    },
+    {
+      "start": 246.089,
+      "end": 251.596,
+      "subtitle": "Switch after 3 ms, and the fixture has already started sampling plain idle.",
+      "spoken": "Switch after 3 milliseconds, and the fixture has already started sampling plain idle."
+    },
+    {
+      "start": 251.856,
+      "end": 255.992,
+      "subtitle": "An upstream port leaves test mode by a power cycle of the device.",
+      "spoken": "An upstream port leaves test mode by a power cycle of the device."
+    },
+    {
+      "start": 256.252,
+      "end": 258.846,
+      "subtitle": "There is no ClearFeature that clears test mode.",
+      "spoken": "There is no Clear Feature that clears test mode."
+    },
+    {
+      "start": 259.106,
+      "end": 262.488,
+      "subtitle": "A downstream port leaves by resetting the hub under test.",
+      "spoken": "A downstream port leaves by resetting the hub under test."
+    },
+    {
+      "start": 262.748,
+      "end": 268.212,
+      "subtitle": "Do that through the parent hub's port: reset it, or power-cycle it if it has per-port power.",
+      "spoken": "Do that through the parent hub's port: reset it, or power-cycle it if it has per-port power."
+    },
+    {
+      "start": 268.472,
+      "end": 273.538,
+      "subtitle": "Section 11.24.2.13 also allows unplugging.",
+      "spoken": "Section 11.24.2.13 also allows unplugging."
+    },
+    {
+      "start": 273.798,
+      "end": 277.802,
+      "subtitle": "During the test, the host sends no other hub class request.",
+      "spoken": "During the test, the host sends no other hub class request."
+    },
+    {
+      "start": 278.062,
+      "end": 284.312,
+      "subtitle": "Only Get Port Status is allowed. To change tests, reset first; don't just swap the selector.",
+      "spoken": "Only Get Port Status is allowed. To change tests, reset first; don't just swap the selector."
+    },
+    {
+      "start": 284.572,
+      "end": 288.144,
+      "subtitle": "Devices that are not high-speed do not support these requests.",
+      "spoken": "Devices that are not high-speed do not support these requests."
+    },
+    {
+      "start": 288.404,
+      "end": 293.728,
+      "subtitle": "A high-speed device must accept them in the Default, Address, and Configured states.",
+      "spoken": "A high-speed device must accept them in the Default, Address, and Configured states."
+    },
+    {
+      "start": 293.988,
+      "end": 296.933,
+      "subtitle": "Section 9.4.9 lists all three.",
+      "spoken": "Section 9.4.9 lists all three."
+    },
+    {
+      "start": 297.193,
+      "end": 303.57,
+      "subtitle": "So testing does not need Set Configuration first. A selector can be sent in the Default state.",
+      "spoken": "So testing does not need Set Configuration first. A selector can be sent in the Default state."
+    },
+    {
+      "start": 304.42,
+      "end": 310.534,
+      "subtitle": "Test_Packet's 125 µs limit is the length of one high-speed microframe.",
+      "spoken": "Test Packet's 125 microseconds limit is the length of one high-speed microframe."
+    },
+    {
+      "start": 310.794,
+      "end": 315.497,
+      "subtitle": "The minimum gap comes from section 7.1.18, from last episode.",
+      "spoken": "The minimum gap comes from section 7.1.18, from last episode."
+    },
+    {
+      "start": 315.757,
+      "end": 318.767,
+      "subtitle": "The levels measured by Test_J and Test_K",
+      "spoken": "The levels measured by Test J and Test K"
+    },
+    {
+      "start": 319.027,
+      "end": 322.376,
+      "subtitle": "are on the same pair of wires as the K and J of chirp.",
+      "spoken": "are on the same pair of wires as the K and J of chirp."
+    },
+    {
+      "start": 322.636,
+      "end": 326.378,
+      "subtitle": "In the reset episode, each chirp lasts tens of µs.",
+      "spoken": "In the reset episode, each chirp lasts tens of µs."
+    },
+    {
+      "start": 326.638,
+      "end": 329.933,
+      "subtitle": "Test mode holds one of those states and never lets go.",
+      "spoken": "Test mode holds one of those states and never lets go."
+    },
+    {
+      "start": 330.193,
+      "end": 336.216,
+      "subtitle": "The suspend and resume limits do not apply in test mode. The port no longer watches SOF.",
+      "spoken": "The suspend and resume limits do not apply in test mode. The port no longer watches SOF."
+    },
+    {
+      "start": 336.476,
+      "end": 341.151,
+      "subtitle": "If an analyzer shows the bus stuck at J or K right after a status stage,",
+      "spoken": "If an analyzer shows the bus stuck at J or K right after a status stage,"
+    },
+    {
+      "start": 341.411,
+      "end": 343.427,
+      "subtitle": "that is test mode, not suspend.",
+      "spoken": "that is test mode, not suspend."
+    },
+    {
+      "start": 343.687,
+      "end": 348.971,
+      "subtitle": "Suspend is preceded by 3 ms of idle. Test mode has no such idle.",
+      "spoken": "Suspend is preceded by 3 milliseconds of idle. Test mode has no such idle."
+    },
+    {
+      "start": 349.821,
+      "end": 357.154,
+      "subtitle": "Selectors 01 to 05 sit in the high byte of wIndex. Feature 2, recipient device.",
+      "spoken": "Selectors 01 to 05 sit in the high byte of w Index. Feature 2, recipient device."
+    },
+    {
+      "start": 357.414,
+      "end": 360.547,
+      "subtitle": "Hub downstream ports use port feature 21.",
+      "spoken": "Hub downstream ports use port feature 21."
+    },
+    {
+      "start": 360.807,
+      "end": 364.598,
+      "subtitle": "Enter after the status stage, within 3 ms.",
+      "spoken": "Enter after the status stage, within 3 milliseconds."
+    },
+    {
+      "start": 364.858,
+      "end": 369.756,
+      "subtitle": "Upstream exit takes a power cycle. Downstream exit takes a hub reset.",
+      "spoken": "Upstream exit takes a power cycle. Downstream exit takes a hub reset."
+    },
+    {
+      "start": 370.016,
+      "end": 374.212,
+      "subtitle": "Test_Packet gaps are at most 125 µs.",
+      "spoken": "Test Packet gaps are at most 125 microseconds."
+    },
+    {
+      "start": 374.472,
+      "end": 377.645,
+      "subtitle": "Force_Enable only belongs to hub downstream ports.",
+      "spoken": "Force Enable only belongs to hub downstream ports."
+    },
+    {
+      "start": 378.495,
+      "end": 380.65,
+      "subtitle": "These four Advanced episodes end here.",
+      "spoken": "These four Advanced episodes end here."
+    },
+    {
+      "start": 380.91,
+      "end": 382.891,
+      "subtitle": "The next album moves to SuperSpeed.",
+      "spoken": "The next album moves to Super Speed."
+    },
+    {
+      "start": 383.151,
+      "end": 388.349,
+      "subtitle": "D+ and D− are still there, with two one-way SuperSpeed pairs beside them.",
+      "spoken": "D plus and D minus are still there, with two one-way Super Speed pairs beside them."
+    },
+    {
+      "start": 388.609,
+      "end": 393.627,
+      "subtitle": "Headers are no longer USB 2.0 tokens. That is a different link.",
+      "spoken": "Headers are no longer USB 2.0 tokens. That is a different link."
     }
   ]
 }

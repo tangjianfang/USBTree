@@ -1,0 +1,266 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.771
+Every number follows the spec-check table in the show notes.
+
+00:00:09.031 --> 00:00:12.516
+This is the Human Interface Device album, episode five.
+
+00:00:12.776 --> 00:00:18.000
+The first four episodes laid out the class, descriptors, items, and usage pages.
+
+00:00:18.260 --> 00:00:24.175
+This one walks only the boot keyboard. Full n-key rollover in report protocol comes at the end.
+
+00:00:24.435 --> 00:00:28.524
+The Bluetooth route is in the show notes. The script does not cover it.
+
+00:00:29.374 --> 00:00:33.863
+The BIOS does not read the report descriptor. It only knows the eight-byte layout.
+
+00:00:34.123 --> 00:00:37.947
+Byte 0 is the modifier bitmap. Byte 1 is reserved.
+
+00:00:38.207 --> 00:00:42.165
+Bytes 2 through 7 are six slots for non-modifier keys.
+
+00:00:42.425 --> 00:00:48.099
+With more than six keys, or a ghost key, all six slots are filled with ErrorRollOver.
+
+00:00:48.359 --> 00:00:52.637
+The keyboard does not track its own lights. It must wait for SET_REPORT.
+
+00:00:53.487 --> 00:00:58.224
+At power-on, the operating system's HID class driver is not loaded yet.
+
+00:00:58.484 --> 00:01:03.583
+The BIOS needs the keyboard to pick a boot entry, and it will not parse an arbitrary descriptor.
+
+00:01:03.843 --> 00:01:07.345
+So the boot subclass fixes the byte layout the BIOS expects.
+
+00:01:07.605 --> 00:01:13.931
+HID 1.11, Appendix B: the first eight bytes of a keyboard report must follow this layout.
+
+00:01:14.191 --> 00:01:19.558
+The first three bytes of a mouse report must follow its layout too. That is the next episode.
+
+00:01:19.818 --> 00:01:25.355
+A device may append data after that, but the report for the BIOS cannot exceed eight bytes.
+
+00:01:25.615 --> 00:01:30.380
+The BIOS ignores any extension. It does not read the report descriptor either.
+
+00:01:30.640 --> 00:01:33.730
+So the descriptor is allowed to differ from the boot layout.
+
+00:01:33.990 --> 00:01:39.071
+Once the class driver loads, it sends SET_PROTOCOL to switch to the report protocol.
+
+00:01:39.331 --> 00:01:44.691
+After a reset, the keyboard must return to the non-boot protocol its descriptor describes.
+
+00:01:44.951 --> 00:01:49.358
+That is the same power-up default, report protocol, from episode one.
+
+00:01:49.618 --> 00:01:55.795
+If firmware stays in boot protocol after reset, the host parses by descriptor and data shifts.
+
+00:01:56.645 --> 00:02:01.775
+Byte 0 holds eight modifier keys, one bit each, 1 when pressed.
+
+00:02:02.035 --> 00:02:05.585
+Bit 0 is left Control. Bit 1 is left Shift.
+
+00:02:05.845 --> 00:02:08.986
+Bit 2 is left Alt. Bit 3 is left GUI.
+
+00:02:09.246 --> 00:02:13.440
+Bits 4 to 7 are right Control, Shift, Alt, and GUI.
+
+00:02:13.700 --> 00:02:21.033
+These eight bits match 0xE0 to 0xE7 on the keyboard page, but 0xE0 never goes into the slots.
+
+00:02:21.293 --> 00:02:26.703
+Byte 1 is a constant. Appendix B says it is for the vendor, and the BIOS ignores it.
+
+00:02:26.963 --> 00:02:31.284
+Fill it with 0 when unused. Never put a key code into that byte.
+
+00:02:31.544 --> 00:02:35.366
+Bytes 2 to 7 are six slots, one key code per slot.
+
+00:02:35.626 --> 00:02:41.482
+An empty slot is 0. This is an array, not a stream of press and release edges.
+
+00:02:41.742 --> 00:02:46.354
+The full list of non-modifier keys still held down lives in those six slots.
+
+00:02:46.614 --> 00:02:50.991
+When a key is released, remove it from the list and send a new report.
+
+00:02:51.251 --> 00:02:54.667
+When everything is released, all eight bytes are 0.
+
+00:02:54.927 --> 00:02:59.311
+Skip that all-zero report, and the host thinks a key is still down.
+
+00:03:00.161 --> 00:03:04.988
+Section 8.3 gives an example: Alt, Control, then Delete.
+
+00:03:05.248 --> 00:03:13.994
+Left Alt goes down: the modifier byte is binary 00000100, and the slots are still 0.
+
+00:03:14.254 --> 00:03:21.318
+That is bit 2. Then right Control goes down, giving 00010100.
+
+00:03:21.578 --> 00:03:27.008
+Delete goes down: the modifier byte stays, and the first slot becomes 0x4C.
+
+00:03:27.268 --> 00:03:35.110
+Delete is released: the slot goes back to 0, and the modifier byte is still 00010100.
+
+00:03:35.370 --> 00:03:44.509
+Right Control is released: back to 00000100. Left Alt is released: back to 0.
+
+00:03:44.769 --> 00:03:50.031
+The example only draws one array byte, because only one non-modifier key was down.
+
+00:03:50.291 --> 00:03:55.096
+A boot report still sends all eight bytes, with empty slots set to 0.
+
+00:03:55.356 --> 00:03:59.105
+Key codes are usages on the keyboard page, not ASCII.
+
+00:03:59.365 --> 00:04:04.006
+The letter A is 0x04 on that page, not the character code for A.
+
+00:04:04.266 --> 00:04:11.292
+Keypad Num Lock is 0x53. The keypad period is not 0x53, it is 0x63.
+
+00:04:11.552 --> 00:04:15.210
+Swap those two, and the keypad period turns into Num Lock.
+
+00:04:16.060 --> 00:04:21.305
+When non-modifier keys exceed the report count, you cannot quietly drop the seventh.
+
+00:04:21.565 --> 00:04:27.066
+Appendix F requires every one of the six slots to be filled with Keyboard ErrorRollOver.
+
+00:04:27.326 --> 00:04:34.071
+Its usage ID is 0x01 on the keyboard page. It goes in all slots, not just one.
+
+00:04:34.331 --> 00:04:38.162
+Do the same when the device cannot tell which keys are really down together.
+
+00:04:38.422 --> 00:04:42.087
+The spec's own examples are a ghost key, and a rollover error.
+
+00:04:42.347 --> 00:04:47.634
+When the host sees all six slots at 0x01, it should discard that key event.
+
+00:04:47.894 --> 00:04:51.800
+Do not pass 0x01 to an application as if it were a real key.
+
+00:04:52.060 --> 00:04:55.235
+Full n-key rollover cannot fit in these eight bytes.
+
+00:04:55.495 --> 00:04:58.395
+The boot layout's array count is exactly 6.
+
+00:04:58.655 --> 00:05:03.079
+For more simultaneous keys, you need the report protocol and a bitmap.
+
+00:05:03.339 --> 00:05:09.600
+One approach: a report ID, plus a bitmap of 256 keyboard-page usages.
+
+00:05:09.860 --> 00:05:16.231
+256 bits is 32 bytes. That is not the Appendix B report, and the BIOS will not accept it.
+
+00:05:16.491 --> 00:05:20.567
+The bitmap logic is still 0 and 1, one bit per usage.
+
+00:05:21.417 --> 00:05:25.051
+The output report is a single byte, with no report ID.
+
+00:05:25.311 --> 00:05:28.818
+Bit 0 is Num Lock. Bit 1 is Caps Lock.
+
+00:05:29.078 --> 00:05:32.788
+Bit 2 is Scroll Lock. Bit 3 is Compose.
+
+00:05:33.048 --> 00:05:36.481
+Bit 4 is Kana. Bits 5 to 7 are constant.
+
+00:05:36.741 --> 00:05:42.502
+LED usages are on page 0x08, IDs 0x01 to 0x05.
+
+00:05:42.762 --> 00:05:50.680
+Usage IDs and bit masks are different numbers. Caps is usage 0x02 and mask 0x02 by chance.
+
+00:05:50.940 --> 00:05:55.772
+Num Lock is usage 0x01, and its mask is also 0x01.
+
+00:05:56.032 --> 00:06:00.712
+Scroll Lock is usage 0x03, but its mask is 0x04.
+
+00:06:00.972 --> 00:06:04.723
+Do not shift by the usage ID and use that as the mask.
+
+00:06:04.983 --> 00:06:09.325
+These lights are absolute outputs. 1 is on, 0 is off.
+
+00:06:09.585 --> 00:06:11.157
+1 does not mean "toggle".
+
+00:06:11.417 --> 00:06:17.575
+Appendix F: without a SET_REPORT from the host, the keyboard must not keep its own light state.
+
+00:06:17.835 --> 00:06:22.658
+If the firmware flips Caps Lock locally, the host and the real light will fight.
+
+00:06:22.918 --> 00:06:27.220
+When the host turns on Caps Lock, the data byte is 0x02.
+
+00:06:27.480 --> 00:06:34.036
+The request is SET_REPORT, type output. Episode two already matched its high and low bytes.
+
+00:06:34.296 --> 00:06:37.230
+The keyboard must also support SET_IDLE.
+
+00:06:37.490 --> 00:06:43.476
+Appendix F says: when the interrupt endpoint is polled, send a report even with no new key.
+
+00:06:43.736 --> 00:06:49.004
+SET_IDLE can change that behavior, as section 7.2.4 describes.
+
+00:06:49.264 --> 00:06:54.308
+The recommended default idle rate is 500 milliseconds, as episode two said.
+
+00:06:55.158 --> 00:07:02.138
+Eight bytes: modifiers, reserved, six key slots. Send all zeros when everything is released.
+
+00:07:02.398 --> 00:07:08.380
+Modifiers are a bitmap. Ordinary keys are an array, and key codes are not ASCII.
+
+00:07:08.640 --> 00:07:14.682
+With more than six keys, or a ghost key, all six slots carry usage 0x01.
+
+00:07:14.942 --> 00:07:18.167
+The lights are absolute, and only follow SET_REPORT.
+
+00:07:18.427 --> 00:07:22.684
+Full n-key rollover is a report-protocol bitmap, not this boot report.
+
+00:07:23.534 --> 00:07:27.166
+Next episode covers the first three bytes of a boot mouse.
+
+00:07:27.426 --> 00:07:29.641
+The wheel is not in those three bytes.
+
+00:07:29.901 --> 00:07:33.753
+Then we move consumer-control usages out of the keyboard collection.
+

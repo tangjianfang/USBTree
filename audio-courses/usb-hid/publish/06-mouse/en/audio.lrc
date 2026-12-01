@@ -1,0 +1,89 @@
+[00:00.40]This voice is Azure Ava, a synthesized voice, not a human host.
+[00:05.79]Every number follows the spec-check table in the show notes.
+[00:09.03]This is the Human Interface Device album, episode six, the last one.
+[00:13.41]Last time, the keyboard was an eight-byte array.
+[00:16.55]A mouse is three bytes of relative motion, plus optional extensions.
+[00:21.42]And media keys do not belong in the keyboard's top-level collection.
+[00:25.98]The first three bytes of a boot mouse: buttons, X, Y. The BIOS only knows those three.
+[00:32.39]The wheel is not in the boot descriptor. It is desktop usage 0x38.
+[00:37.01]Horizontal scroll is AC Pan on the consumer page, 0x0238, and needs two bytes.
+[00:43.86]How to turn a polling interval into reports per second, using the USB 2.0 formula, not the box.
+[00:50.80]How report IDs divide the work when one interface has several top-level collections.
+[00:56.56]In the Appendix B.2 input report, the first three bytes are fixed.
+[01:01.12]In byte 0, bits 0, 1, and 2 are Button 1, 2, and 3.
+[01:06.33]In the descriptor, those three bits come from the button page, usages 1 to 3.
+[01:11.21]They usually mean left, right, and middle, but the clause just says Button 1 to 3.
+[01:15.61]The other five bits are constant padding. Do not treat bit 3 as a fourth standard button.
+[01:21.03]Byte 1 is the relative X motion. Byte 2 is Y.
+[01:24.95]The logical range is minus 127 to 127, signed.
+[01:30.57]Example: 01, 0A, FC. The low bits say Button 1 is down.
+[01:37.19]0x0A means X is plus 10. 0xFC is minus 4, not plus 252.
+[01:44.66]The sign follows the same rule as 0x15 0x81 in episode three.
+[01:49.41]Byte 3 and beyond are device-specific and optional, the appendix says.
+[01:54.16]The BIOS ignores those extensions. A wheel in byte 3 usually does nothing in firmware.
+[02:00.20]The boot descriptor has no Wheel usage.
+[02:02.64]So "no scroll wheel in the BIOS" matches the appendix. It is not a driver losing data.
+[02:09.66]The wheel usage is on the Generic Desktop page, ID 0x38.
+[02:14.70]It is relative. One notch usually reports 1 or minus 1.
+[02:19.36]The usage tables define Wheel as a rotary control, not a boot-protocol field.
+[02:24.16]To scroll in the operating system, the descriptor must add that usage in report protocol.
+[02:29.63]A common approach keeps the first three bytes identical to the boot layout.
+[02:34.06]The wheel goes in byte 4. Then after SET_PROTOCOL to boot, the first three bytes still work.
+[02:40.97]For horizontal scroll, do not use desktop 0x38. That is the vertical Wheel.
+[02:46.86]In the usage tables, AC Pan is 0x0238 on page 0x0C.
+[02:53.10]0x0238 does not fit in one byte, so the local usage item needs its two-byte form.
+[02:59.46]The prefix is 0x0A, and the data is little-endian: 0x38, 0x02.
+[03:06.39]Write it as 0x09 0x38, and the host reads usage 0x38 on that page, which is something else.
+[03:13.72]If you send a wheel step but never the report that returns to 0, scrolling stalls.
+[03:18.81]Relative values have no "release". Each report is the change since the last one.
+[03:24.17]You may skip reports whose change is 0, but do not leave the last 1 in the endpoint to repeat.
+[03:30.28]At full-speed and low-speed, bInterval is in milliseconds, USB 2.0 section 5.7.4.
+[03:38.50]With a 10 millisecond interval, the host asks about 100 times a second.
+[03:43.20]With 1 millisecond, about 1000 times a second. That is 1000 divided by the milliseconds.
+[03:49.88]Low-speed's minimum is 10 milliseconds, so a low-speed mouse cannot reach 1000 per second.
+[03:56.13]At high-speed, the unit is a 125 microsecond microframe.
+[04:01.35]The period is 2 to the power of bInterval minus 1, times 125 microseconds.
+[04:08.13]With bInterval 4, the exponent is 3, and 2 to the 3rd is 8.
+[04:12.96]8 times 125 microseconds is 1 millisecond.
+[04:17.34]With bInterval 1, the exponent is 0, and the period is just 125 microseconds.
+[04:24.19]125 microseconds means 8000 per second. That comes from the formula, not a marketing tier.
+[04:31.74]Suppose a device writes bInterval 1, but its firmware only updates motion once a millisecond.
+[04:38.16]An analyzer will show many identical reports, or many NAKs.
+[04:43.02]That is not the host asking too slowly. The device simply has no new data.
+[04:48.91]Play, Mute, Volume Up and Volume Down live on consumer page 0x0C.
+[04:54.03]In Usage Tables 1.3, 0xCD is Play/Pause. 0xE2 is Mute.
+[05:01.11]0xE9 is Volume Increment. 0xEA is Volume Decrement.
+[05:06.02]The application collection usage is 0x01 on that page, named Consumer Control.
+[05:11.56]These keys are usually a bitmap: 1 when pressed, 0 when released.
+[05:16.36]Send the press but not the release, and the system thinks the key is still held.
+[05:20.94]Volume keeps climbing, or the media key gets stuck on play.
+[05:24.26]The device should not auto-repeat while held. Repeat is the host's decision.
+[05:29.23]If the device repeats too, it stacks on the system's repeat, and the volume jumps very fast.
+[05:35.53]Put them in the keyboard's top-level collection, and some systems miss the consumer controls.
+[05:41.18]Give them their own application collection, with their own report ID.
+[05:45.35]One common numbering: 1 for keyboard input, 2 for the lights.
+[05:49.90]3 for the mouse, 4 for consumer controls, 5 for system control.
+[05:54.26]That is an example plan, not numbers the spec assigns.
+[05:57.86]System power, sleep, and wake are on the desktop page, not the keyboard page's Power key.
+[06:04.16]Those exact IDs come from the usage tables. This episode does not read the whole table.
+[06:10.38]One interface with one interrupt IN endpoint can carry several top-level collections.
+[06:16.02]Each top-level collection is one report, told apart by report ID.
+[06:20.74]If the keyboard report must stay boot-compatible, the order of its eight bytes cannot change.
+[06:26.12]Add a report ID in front, and that ID must disappear in boot protocol.
+[06:31.02]So devices that need both boot and several reports often split into two interfaces.
+[06:36.25]One interface is the boot keyboard, with no report ID.
+[06:40.19]The other carries the mouse and consumer controls, with report IDs.
+[06:44.47]Report size times count, plus the report ID, must not exceed the endpoint's max packet.
+[06:50.71]Miss one End Collection, 0xC0, and the parser fails partway through.
+[06:56.05]The device enumerates, yet Device Manager shows no usable keys or pointer.
+[07:01.26]Use usbhid-dump, or save the transfer that reads descriptor type 0x22.
+[07:06.76]Check that logical minimum is treated as signed, then check each section is padded to a byte.
+[07:12.51]Every debugging story in these six episodes comes back to those two checks.
+[07:17.55]A boot mouse is the low three button bits, plus signed X and Y.
+[07:22.09]The wheel is desktop 0x38. Horizontal is consumer 0x0238, with a two-byte item.
+[07:29.97]Rate follows bInterval and speed. High-speed uses a power of two times 125 microseconds.
+[07:37.51]Media keys are a consumer-page bitmap, and a release must send 0 again.
+[07:42.63]Several collections need report IDs. With a boot keyboard too, split into two interfaces.
+[07:49.24]This album ends here.
+[07:51.00]If the next album starts with hubs, port status and split transactions are another thread.
+[07:56.42]Human interface bytes still grow out of the descriptors from these six episodes.

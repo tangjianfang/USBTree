@@ -1,0 +1,260 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.567
+Numbers follow the spec-check table in the show notes.
+
+00:00:08.827 --> 00:00:12.204
+This episode chooses a transfer by the promise it makes.
+
+00:00:13.054 --> 00:00:18.115
+Control, bulk, interrupt, and isochronous promise different things.
+
+00:00:18.375 --> 00:00:21.764
+The same bInterval means different times at different speeds.
+
+00:00:22.024 --> 00:00:27.050
+High-bandwidth bits do not turn 125 microseconds into 1 millisecond.
+
+00:00:27.900 --> 00:00:31.968
+Control carries commands, configuration, and enumeration.
+
+00:00:32.228 --> 00:00:37.895
+It retries. Time is not guaranteed. Endpoint zero keeps a reserved share.
+
+00:00:38.155 --> 00:00:45.019
+Bulk moves large data. It retries. Correctness is kept. Bandwidth is not promised.
+
+00:00:45.279 --> 00:00:48.840
+Interrupt is for small packets that need a maximum gap.
+
+00:00:49.100 --> 00:00:52.576
+It retries. The host promises to ask on the interval.
+
+00:00:52.836 --> 00:00:56.315
+Isochronous is for audio and video that cannot wait.
+
+00:00:56.575 --> 00:00:59.569
+It reserves bandwidth, and it does not retry.
+
+00:00:59.829 --> 00:01:02.512
+A keyboard on bulk stalls when the bus is busy.
+
+00:01:02.772 --> 00:01:06.841
+A disk on interrupt spends a precious slot on bulk cargo.
+
+00:01:07.101 --> 00:01:11.656
+Live audio on bulk sounds fine until the bus is busy, then it breaks.
+
+00:01:12.506 --> 00:01:15.759
+Control is the only transfer whose shape is fixed.
+
+00:01:16.019 --> 00:01:22.181
+Stage one is setup. The host sends SETUP and 8 bytes. The device must ACK.
+
+00:01:22.441 --> 00:01:28.405
+Stage two is data. It may be empty. If present, it starts on DATA1.
+
+00:01:28.665 --> 00:01:32.747
+Stage three is status, in the opposite direction from the data stage.
+
+00:01:33.007 --> 00:01:36.382
+The device reports success with a zero-length data packet.
+
+00:01:36.642 --> 00:01:40.887
+To refuse the request, STALL in the data stage or the status stage.
+
+00:01:41.147 --> 00:01:43.695
+That STALL clears when the next SETUP arrives.
+
+00:01:43.956 --> 00:01:47.299
+A STALL on another endpoint stays until the host clears it.
+
+00:01:47.559 --> 00:01:50.692
+Endpoint zero max packet: low speed 8.
+
+00:01:50.952 --> 00:02:00.558
+Full speed may be 8, 16, 32, or 64. High speed is 64. SuperSpeed is 512.
+
+00:02:00.818 --> 00:02:05.915
+In USB 2.0 those are byte counts. The exponent belongs to SuperSpeed.
+
+00:02:06.175 --> 00:02:10.675
+Enumeration, standard requests, and class requests all use this pipe.
+
+00:02:11.525 --> 00:02:15.918
+Bulk tries to finish quickly without starving isochronous and interrupt.
+
+00:02:16.178 --> 00:02:23.296
+Max packet: full speed 64 bytes, high speed 512. Low speed has no bulk.
+
+00:02:23.556 --> 00:02:29.453
+The lesson quotes a full-speed theoretical ceiling near 1.216 megabytes per second.
+
+00:02:29.713 --> 00:02:34.137
+That comes from the chapter 5 bandwidth table, not from one measured cable.
+
+00:02:34.397 --> 00:02:39.403
+A measurement will be lower. Do not call about 1 megabyte per second the spec cap.
+
+00:02:40.253 --> 00:02:44.949
+Interrupt is the host asking on a reservation, not a device IRQ line.
+
+00:02:45.209 --> 00:02:50.941
+Max packet: low speed 8, full speed 64, high speed 1024.
+
+00:02:51.791 --> 00:02:57.559
+Low-speed interrupt: bInterval is a frame count. One frame is 1 millisecond.
+
+00:02:57.819 --> 00:03:00.824
+The legal range is 10 to 255.
+
+00:03:01.084 --> 00:03:05.723
+So the fastest low-speed interrupt is about 100 hertz, not 1000.
+
+00:03:05.983 --> 00:03:11.065
+Full-speed interrupt is also a frame count, range 1 to 255.
+
+00:03:11.325 --> 00:03:15.188
+bInterval 1 is 1 millisecond, which is 1000 hertz.
+
+00:03:15.448 --> 00:03:19.467
+A 1000 hertz mouse can be a full-speed interrupt endpoint.
+
+00:03:19.727 --> 00:03:24.588
+Full-speed isochronous uses 2 to the bInterval minus 1, in frames.
+
+00:03:24.848 --> 00:03:30.699
+bInterval runs from 1 to 16, from 1 millisecond out to 32.768 seconds.
+
+00:03:30.959 --> 00:03:35.501
+High-speed interrupt and isochronous use 2 to the bInterval minus 1.
+
+00:03:35.761 --> 00:03:39.195
+Multiply that by 125 microseconds.
+
+00:03:39.455 --> 00:03:41.638
+bInterval is still 1 to 16.
+
+00:03:41.898 --> 00:03:48.306
+The minimum is 125 microseconds, which is 8000 hertz when bInterval is 1.
+
+00:03:48.566 --> 00:03:55.851
+The maximum is 2 to the 15th times 125 microseconds, which is 4.096 seconds.
+
+00:03:56.111 --> 00:04:03.528
+It is not 16 microframes, and it is not 256 milliseconds. The lesson struck that old line.
+
+00:04:03.788 --> 00:04:07.368
+For 1 millisecond at high speed, set bInterval to 4.
+
+00:04:07.628 --> 00:04:13.943
+2 to the 3rd is 8. Eight times 125 microseconds is 1 millisecond.
+
+00:04:14.203 --> 00:04:21.628
+SuperSpeed interrupt and isochronous use the same formula. The unit is still 125 microseconds.
+
+00:04:21.888 --> 00:04:30.410
+How to fill the field is section 9.6.6. The periods point at sections 5.6.4 and 5.7.4.
+
+00:04:31.260 --> 00:04:36.978
+Bits 12 and 11 add 0, 1, or 2 extra transactions per microframe.
+
+00:04:37.238 --> 00:04:42.032
+Together that is 1, 2, or 3 transactions per microframe.
+
+00:04:42.292 --> 00:04:45.477
+A high-bandwidth endpoint must set bInterval to 1.
+
+00:04:45.737 --> 00:04:50.472
+Those bits do not mean: I want 1 millisecond, so I write interval 1.
+
+00:04:50.732 --> 00:04:55.049
+Interval 1 at high speed is 125 microseconds.
+
+00:04:55.309 --> 00:05:00.253
+For 1 millisecond, write the exponent 4. Do not change those two bits.
+
+00:05:01.103 --> 00:05:05.621
+Full-speed isochronous is at most 1023 bytes per frame.
+
+00:05:05.881 --> 00:05:12.099
+High speed is at most 1024 bytes per transaction, times 1 to 3 per microframe.
+
+00:05:12.359 --> 00:05:14.891
+That 1 to 3 is the high-bandwidth field.
+
+00:05:15.151 --> 00:05:19.450
+A missed packet is not repeated. The next slot is the next chance.
+
+00:05:20.300 --> 00:05:24.292
+A high-speed microframe is 125 microseconds.
+
+00:05:24.552 --> 00:05:30.371
+The lesson says one microframe can hold about thirteen 512-byte bulk transactions.
+
+00:05:30.631 --> 00:05:34.012
+A full-speed 1 millisecond frame uses the same order.
+
+00:05:34.272 --> 00:05:38.279
+The lesson checks one full-speed 64-byte bulk transaction.
+
+00:05:38.539 --> 00:05:44.610
+Payload 64 bytes, protocol overhead 13 bytes, matching Table 5-9.
+
+00:05:44.870 --> 00:05:50.075
+Those 13 bytes cover sync, PID, checks, and the gap between packets.
+
+00:05:50.335 --> 00:05:53.267
+A full-speed frame has 12000 bit times.
+
+00:05:53.527 --> 00:05:59.051
+That is 12 megabits times 1 millisecond, section 11.2.2.
+
+00:05:59.901 --> 00:06:05.942
+A keyboard uses interrupt. At full speed, interval 1 means 1 millisecond.
+
+00:06:06.202 --> 00:06:10.845
+At high speed, to keep 1 millisecond, write interval 4, not 1.
+
+00:06:11.105 --> 00:06:16.957
+High-speed interrupt with interval 1 is 125 microseconds, 8000 hertz.
+
+00:06:17.217 --> 00:06:21.120
+That is a faster rate, not another spelling of 1 millisecond.
+
+00:06:21.380 --> 00:06:29.649
+A disk uses bulk. Full speed max packet 64, high speed 512. Low speed cannot do bulk.
+
+00:06:30.499 --> 00:06:35.416
+Commands, status, and configuration use control, on endpoint zero.
+
+00:06:35.676 --> 00:06:37.657
+Large correct data uses bulk.
+
+00:06:37.917 --> 00:06:40.914
+Small data with a deadline uses interrupt.
+
+00:06:41.174 --> 00:06:46.050
+Audio and video that must be on time use isochronous, and accept no retry.
+
+00:06:46.900 --> 00:06:54.164
+Low speed has no bulk. Full-speed bulk max packet is 64. High speed is 512.
+
+00:06:54.424 --> 00:06:57.533
+Full-speed interrupt interval 1 is 1 millisecond.
+
+00:06:57.793 --> 00:07:02.180
+High-speed interrupt interval 1 is 125 microseconds.
+
+00:07:02.440 --> 00:07:09.068
+The high-speed interval ceiling is 4.096 seconds, not 256 milliseconds.
+
+00:07:09.328 --> 00:07:14.439
+High bandwidth means more transactions per microframe, and the interval must be 1.
+
+00:07:15.289 --> 00:07:19.480
+Next episode opens the 8-byte Setup packet on endpoint zero.
+

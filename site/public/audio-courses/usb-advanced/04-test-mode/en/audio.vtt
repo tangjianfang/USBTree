@@ -1,0 +1,236 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.771
+Every number follows the spec-check table in the show notes.
+
+00:00:09.031 --> 00:00:13.662
+This album is USB Advanced. This is episode four, the last one.
+
+00:00:13.922 --> 00:00:18.149
+The timing windows of the last three episodes have to be measured with instruments.
+
+00:00:18.409 --> 00:00:23.106
+This episode covers how a high-speed port is commanded to hold a measurable state.
+
+00:00:23.366 --> 00:00:29.400
+Only high-speed devices must support it. Full-speed devices treat these requests as unsupported.
+
+00:00:30.250 --> 00:00:35.849
+Five selectors, 01 to 05, in the high byte of wIndex.
+
+00:00:36.109 --> 00:00:41.817
+An upstream port uses SetFeature, feature 2, and the recipient must be the device.
+
+00:00:42.077 --> 00:00:47.426
+The switch happens only after the status stage, and must finish within 3 ms.
+
+00:00:47.686 --> 00:00:54.033
+An upstream port only leaves test mode by a power cycle. A downstream port leaves by hub reset.
+
+00:00:54.293 --> 00:01:00.696
+Test_Packet gaps are no shorter than the normal packet gap, and no longer than 125 µs.
+
+00:01:01.546 --> 00:01:07.237
+Section 9.4.9: TEST_MODE is only defined for the device recipient.
+
+00:01:07.497 --> 00:01:12.501
+bmRequestType is 0. The low byte of wIndex must be 0.
+
+00:01:12.761 --> 00:01:17.259
+The feature number in wValue is 2, from Table 9-6.
+
+00:01:17.519 --> 00:01:22.003
+The high byte of wIndex is the selector, from Table 9-7.
+
+00:01:22.263 --> 00:01:29.069
+01 is Test_J. 02 is Test_K. 03 is Test_SE0_NAK.
+
+00:01:29.329 --> 00:01:33.995
+04 is Test_Packet. 05 is Test_Force_Enable.
+
+00:01:34.255 --> 00:01:44.161
+00 is reserved. 0x06 to 0x3F are reserved for standard selectors. 0xC0 to 0xFF are for vendors.
+
+00:01:44.421 --> 00:01:49.435
+With an invalid selector, the device returns a request error in the status stage.
+
+00:01:49.695 --> 00:01:53.205
+A hub's downstream ports do not use this device request.
+
+00:01:53.465 --> 00:01:55.712
+They use SetPortFeature with PORT_TEST.
+
+00:01:55.972 --> 00:02:00.065
+Its feature number in Table 11-17 is 21.
+
+00:02:00.325 --> 00:02:09.991
+Section 11.24.2.13. bmRequestType is 00100011.
+
+00:02:10.251 --> 00:02:13.414
+The port number goes in the low byte of wIndex.
+
+00:02:13.674 --> 00:02:16.778
+Only for this feature does the high byte hold a selector.
+
+00:02:17.038 --> 00:02:22.620
+Before this request, every enabled downstream port on that hub must be suspended first.
+
+00:02:22.880 --> 00:02:27.075
+Each downstream port must be disabled, disconnected, or suspended.
+
+00:02:27.335 --> 00:02:30.807
+Only one downstream port may be in test mode at a time.
+
+00:02:31.657 --> 00:02:39.522
+Section 7.1.20. Test_J holds the port in high-speed J, to measure the high level on D+.
+
+00:02:39.782 --> 00:02:44.707
+Test_K holds high-speed K, to measure the high level on D−.
+
+00:02:44.967 --> 00:02:49.818
+Test_SE0_NAK enters high-speed receive and stays until exit.
+
+00:02:50.078 --> 00:02:53.531
+It lets you measure output impedance, low level, and loading.
+
+00:02:53.791 --> 00:02:58.297
+Only an upstream port, and only for an IN token with a good CRC,
+
+00:02:58.557 --> 00:03:01.704
+answers NAK within the normal response time.
+
+00:03:01.964 --> 00:03:04.850
+A downstream port has no such NAK duty.
+
+00:03:05.110 --> 00:03:09.944
+Test_Packet repeats the one packet assembled in section 7.1.20.
+
+00:03:10.204 --> 00:03:13.891
+It is used to measure rise and fall, eye diagrams, and jitter.
+
+00:03:14.151 --> 00:03:21.871
+The gap between packets is at least the section 7.1.18 minimum, and at most 125 µs.
+
+00:03:22.131 --> 00:03:27.355
+The script gives no byte count. The length is just the segments in that table added up.
+
+00:03:27.615 --> 00:03:30.851
+Test_Force_Enable is only for hub downstream ports.
+
+00:03:31.111 --> 00:03:36.798
+With no device attached, the port stays high-speed enabled, and forwards packets from upstream.
+
+00:03:37.058 --> 00:03:41.791
+It lets you read the disconnect bit as the load changes, to measure the disconnect threshold.
+
+00:03:42.051 --> 00:03:45.166
+A device's upstream port does not implement this one.
+
+00:03:46.016 --> 00:03:52.519
+Section 9.4.9: the switch to test mode must not happen before the status stage completes.
+
+00:03:52.779 --> 00:03:59.650
+And it must happen no later than 3 ms after that. Section 7.1.20 says the same.
+
+00:03:59.910 --> 00:04:05.829
+Switch early, and the status-stage ACK never goes out. The host thinks the request failed.
+
+00:04:06.089 --> 00:04:11.596
+Switch after 3 ms, and the fixture has already started sampling plain idle.
+
+00:04:11.856 --> 00:04:15.992
+An upstream port leaves test mode by a power cycle of the device.
+
+00:04:16.252 --> 00:04:18.846
+There is no ClearFeature that clears test mode.
+
+00:04:19.106 --> 00:04:22.488
+A downstream port leaves by resetting the hub under test.
+
+00:04:22.748 --> 00:04:28.212
+Do that through the parent hub's port: reset it, or power-cycle it if it has per-port power.
+
+00:04:28.472 --> 00:04:33.538
+Section 11.24.2.13 also allows unplugging.
+
+00:04:33.798 --> 00:04:37.802
+During the test, the host sends no other hub class request.
+
+00:04:38.062 --> 00:04:44.312
+Only Get Port Status is allowed. To change tests, reset first; don't just swap the selector.
+
+00:04:44.572 --> 00:04:48.144
+Devices that are not high-speed do not support these requests.
+
+00:04:48.404 --> 00:04:53.728
+A high-speed device must accept them in the Default, Address, and Configured states.
+
+00:04:53.988 --> 00:04:56.933
+Section 9.4.9 lists all three.
+
+00:04:57.193 --> 00:05:03.570
+So testing does not need Set Configuration first. A selector can be sent in the Default state.
+
+00:05:04.420 --> 00:05:10.534
+Test_Packet's 125 µs limit is the length of one high-speed microframe.
+
+00:05:10.794 --> 00:05:15.497
+The minimum gap comes from section 7.1.18, from last episode.
+
+00:05:15.757 --> 00:05:18.767
+The levels measured by Test_J and Test_K
+
+00:05:19.027 --> 00:05:22.376
+are on the same pair of wires as the K and J of chirp.
+
+00:05:22.636 --> 00:05:26.378
+In the reset episode, each chirp lasts tens of µs.
+
+00:05:26.638 --> 00:05:29.933
+Test mode holds one of those states and never lets go.
+
+00:05:30.193 --> 00:05:36.216
+The suspend and resume limits do not apply in test mode. The port no longer watches SOF.
+
+00:05:36.476 --> 00:05:41.151
+If an analyzer shows the bus stuck at J or K right after a status stage,
+
+00:05:41.411 --> 00:05:43.427
+that is test mode, not suspend.
+
+00:05:43.687 --> 00:05:48.971
+Suspend is preceded by 3 ms of idle. Test mode has no such idle.
+
+00:05:49.821 --> 00:05:57.154
+Selectors 01 to 05 sit in the high byte of wIndex. Feature 2, recipient device.
+
+00:05:57.414 --> 00:06:00.547
+Hub downstream ports use port feature 21.
+
+00:06:00.807 --> 00:06:04.598
+Enter after the status stage, within 3 ms.
+
+00:06:04.858 --> 00:06:09.756
+Upstream exit takes a power cycle. Downstream exit takes a hub reset.
+
+00:06:10.016 --> 00:06:14.212
+Test_Packet gaps are at most 125 µs.
+
+00:06:14.472 --> 00:06:17.645
+Force_Enable only belongs to hub downstream ports.
+
+00:06:18.495 --> 00:06:20.650
+These four Advanced episodes end here.
+
+00:06:20.910 --> 00:06:22.891
+The next album moves to SuperSpeed.
+
+00:06:23.151 --> 00:06:28.349
+D+ and D− are still there, with two one-way SuperSpeed pairs beside them.
+
+00:06:28.609 --> 00:06:33.627
+Headers are no longer USB 2.0 tokens. That is a different link.
+

@@ -1,0 +1,646 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 529.598,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 12.587,
+      "subtitle": "This is the Human Interface Device album, episode two.",
+      "spoken": "This is the Human Interface Device album, episode two."
+    },
+    {
+      "start": 12.847,
+      "end": 16.136,
+      "subtitle": "Last time we learned that the class code lives on the interface.",
+      "spoken": "Last time we learned that the class code lives on the interface."
+    },
+    {
+      "start": 16.396,
+      "end": 21.549,
+      "subtitle": "This time we line up the class descriptor and the six class requests, field by field.",
+      "spoken": "This time we line up the class descriptor and the six class requests, field by field."
+    },
+    {
+      "start": 21.809,
+      "end": 27.855,
+      "subtitle": "The class-request fields are read straight from HID 1.11, section 7.2.",
+      "spoken": "The class-request fields are read straight from HID 1.11, section 7.2."
+    },
+    {
+      "start": 28.705,
+      "end": 32.918,
+      "subtitle": "The configuration descriptor carries a nine-byte HID class descriptor.",
+      "spoken": "The configuration descriptor carries a nine-byte HID class descriptor."
+    },
+    {
+      "start": 33.178,
+      "end": 37.859,
+      "subtitle": "The report descriptor is not in those nine bytes. It needs a separate read.",
+      "spoken": "The report descriptor is not in those nine bytes. It needs a separate read."
+    },
+    {
+      "start": 38.119,
+      "end": 43.09,
+      "subtitle": "In GET_REPORT, the high byte is the report type and the low byte is the report ID.",
+      "spoken": "In GET REPORT, the high byte is the report type and the low byte is the report ID."
+    },
+    {
+      "start": 43.35,
+      "end": 48.682,
+      "subtitle": "In SET_IDLE, the high byte is the duration, in units of 4 milliseconds.",
+      "spoken": "In SET IDLE, the high byte is the duration, in units of 4 milliseconds."
+    },
+    {
+      "start": 48.942,
+      "end": 54.92,
+      "subtitle": "The phrase \"high-speed\" in HID 1.11 is not USB 2.0 High-Speed.",
+      "spoken": "The phrase \"high-speed\" in HID 1.11 is not USB 2.0 High-Speed."
+    },
+    {
+      "start": 55.77,
+      "end": 59.524,
+      "subtitle": "Right after the interface descriptor comes the HID class descriptor.",
+      "spoken": "Right after the interface descriptor comes the HID class descriptor."
+    },
+    {
+      "start": 59.784,
+      "end": 61.443,
+      "subtitle": "Its type is 0x21.",
+      "spoken": "Its type is hex 2 1."
+    },
+    {
+      "start": 61.703,
+      "end": 65.313,
+      "subtitle": "With a single report descriptor, its length is usually 9.",
+      "spoken": "With a single report descriptor, its length is usually 9."
+    },
+    {
+      "start": 65.573,
+      "end": 71.758,
+      "subtitle": "The fields are: length, type, bcdHID, country code, and number of descriptors.",
+      "spoken": "The fields are: length, type, bcd HID, country code, and number of descriptors."
+    },
+    {
+      "start": 72.018,
+      "end": 74.951,
+      "subtitle": "Then the type and length of each subordinate descriptor.",
+      "spoken": "Then the type and length of each subordinate descriptor."
+    },
+    {
+      "start": 75.211,
+      "end": 82.014,
+      "subtitle": "bcdHID is in BCD. HID 1.11 is written as 0x0111.",
+      "spoken": "bcd HID is in BCD. HID 1.11 is written as hex 0 1 1 1."
+    },
+    {
+      "start": 82.274,
+      "end": 89.481,
+      "subtitle": "Country code 0 means not specified. In the keyboard appendix, 33 means US.",
+      "spoken": "Country code 0 means not specified. In the keyboard appendix, 33 means US."
+    },
+    {
+      "start": 89.741,
+      "end": 94.236,
+      "subtitle": "We will not memorize the country table. 0 is the most common value.",
+      "spoken": "We will not memorize the country table. 0 is the most common value."
+    },
+    {
+      "start": 94.496,
+      "end": 99.078,
+      "subtitle": "The number of descriptors is at least 1, because a report descriptor is mandatory.",
+      "spoken": "The number of descriptors is at least 1, because a report descriptor is mandatory."
+    },
+    {
+      "start": 99.338,
+      "end": 102.674,
+      "subtitle": "Subordinate type 0x22 is the report descriptor.",
+      "spoken": "Subordinate type hex 2 2 is the report descriptor."
+    },
+    {
+      "start": 102.934,
+      "end": 105.749,
+      "subtitle": "The next two bytes are its length, little-endian.",
+      "spoken": "The next two bytes are its length, little-endian."
+    },
+    {
+      "start": 106.009,
+      "end": 110.572,
+      "subtitle": "In the boot keyboard example, it is 0x3F, which is 63 bytes.",
+      "spoken": "In the boot keyboard example, it is hex 3 F, which is 63 bytes."
+    },
+    {
+      "start": 110.832,
+      "end": 116.003,
+      "subtitle": "Type 0x23 is the physical descriptor. It is optional, and we skip it here.",
+      "spoken": "Type hex 2 3 is the physical descriptor. It is optional, and we skip it here."
+    },
+    {
+      "start": 116.853,
+      "end": 122.864,
+      "subtitle": "The configuration read brings up the device, configuration, interfaces, and endpoints in one go.",
+      "spoken": "The configuration read brings up the device, configuration, interfaces, and endpoints in one go."
+    },
+    {
+      "start": 123.124,
+      "end": 125.712,
+      "subtitle": "The report descriptor is not in that read.",
+      "spoken": "The report descriptor is not in that read."
+    },
+    {
+      "start": 125.972,
+      "end": 129.261,
+      "subtitle": "Next, the host sends a standard GET_DESCRIPTOR.",
+      "spoken": "Next, the host sends a standard GET DESCRIPTOR."
+    },
+    {
+      "start": 129.521,
+      "end": 131.85,
+      "subtitle": "bmRequestType is 0x81.",
+      "spoken": "b m Request Type is hex 8 1."
+    },
+    {
+      "start": 132.11,
+      "end": 137.659,
+      "subtitle": "That means: device to host, standard request, recipient is the interface.",
+      "spoken": "That means: device to host, standard request, recipient is the interface."
+    },
+    {
+      "start": 137.919,
+      "end": 143.007,
+      "subtitle": "bRequest is 06, the same request code used to read the device descriptor.",
+      "spoken": "b Request is 06, the same request code used to read the device descriptor."
+    },
+    {
+      "start": 143.268,
+      "end": 147.739,
+      "subtitle": "The difference is in wValue. The high byte is the descriptor type.",
+      "spoken": "The difference is in w Value. The high byte is the descriptor type."
+    },
+    {
+      "start": 147.999,
+      "end": 153.592,
+      "subtitle": "For the report descriptor, the high byte is 0x22 and the low byte is index 0.",
+      "spoken": "For the report descriptor, the high byte is hex 2 2 and the low byte is index 0."
+    },
+    {
+      "start": 153.852,
+      "end": 158.112,
+      "subtitle": "So wValue is written as 0x2200.",
+      "spoken": "So w Value is written as hex 2 2 0 0."
+    },
+    {
+      "start": 158.371,
+      "end": 163.542,
+      "subtitle": "wIndex is the interface number. wLength is the length from the class descriptor.",
+      "spoken": "w Index is the interface number. w Length is the length from the class descriptor."
+    },
+    {
+      "start": 163.802,
+      "end": 168.551,
+      "subtitle": "If an analyzer shows the configuration descriptor but no 0x22 read,",
+      "spoken": "If an analyzer shows the configuration descriptor but no hex 2 2 read,"
+    },
+    {
+      "start": 168.811,
+      "end": 173.396,
+      "subtitle": "the class driver never got its instruction sheet, and keys will not reach the system.",
+      "spoken": "the class driver never got its instruction sheet, and keys will not reach the system."
+    },
+    {
+      "start": 173.656,
+      "end": 178.511,
+      "subtitle": "If the returned length differs from wDescriptorLength, parsing goes out of step.",
+      "spoken": "If the returned length differs from w Descriptor Length, parsing goes out of step."
+    },
+    {
+      "start": 178.771,
+      "end": 181.097,
+      "subtitle": "That is the most common descriptor problem of all.",
+      "spoken": "That is the most common descriptor problem of all."
+    },
+    {
+      "start": 181.947,
+      "end": 184.79,
+      "subtitle": "The recipient of a class request is the interface.",
+      "spoken": "The recipient of a class request is the interface."
+    },
+    {
+      "start": 185.05,
+      "end": 188.312,
+      "subtitle": "For reads, bmRequestType is 0xA1.",
+      "spoken": "For reads, b m Request Type is hex A 1."
+    },
+    {
+      "start": 188.572,
+      "end": 196.684,
+      "subtitle": "In binary that is 10100001: device to host, type class, recipient interface.",
+      "spoken": "In binary that is 1 0 1 0 0 0 0 1: device to host, type class, recipient interface."
+    },
+    {
+      "start": 196.944,
+      "end": 203.386,
+      "subtitle": "For writes it is 0x21, binary 00100001.",
+      "spoken": "For writes it is hex 2 1, binary 0 0 1 0 0 0 0 1."
+    },
+    {
+      "start": 203.646,
+      "end": 211.17,
+      "subtitle": "There are only six request codes. HID 1.11, section 7.2, lists them in one table.",
+      "spoken": "There are only six request codes. HID 1.11, section 7.2, lists them in one table."
+    },
+    {
+      "start": 211.43,
+      "end": 215.393,
+      "subtitle": "01 is GET_REPORT. 02 is GET_IDLE.",
+      "spoken": "01 is GET REPORT. 02 is GET IDLE."
+    },
+    {
+      "start": 215.653,
+      "end": 220.768,
+      "subtitle": "03 is GET_PROTOCOL. 04 through 08 are reserved.",
+      "spoken": "03 is GET PROTOCOL. 04 through 08 are reserved."
+    },
+    {
+      "start": 221.028,
+      "end": 225.079,
+      "subtitle": "09 is SET_REPORT. 0A is SET_IDLE.",
+      "spoken": "0 9 is SET REPORT. 0 A is SET IDLE."
+    },
+    {
+      "start": 225.339,
+      "end": 227.289,
+      "subtitle": "0B is SET_PROTOCOL.",
+      "spoken": "0 B is SET PROTOCOL."
+    },
+    {
+      "start": 227.549,
+      "end": 230.962,
+      "subtitle": "The table notes say every device must support GET_REPORT.",
+      "spoken": "The table notes say every device must support GET REPORT."
+    },
+    {
+      "start": 231.222,
+      "end": 235.239,
+      "subtitle": "GET_PROTOCOL and SET_PROTOCOL are only required of boot devices.",
+      "spoken": "GET PROTOCOL and SET PROTOCOL are only required of boot devices."
+    },
+    {
+      "start": 235.499,
+      "end": 240.911,
+      "subtitle": "Do not treat 05 as GET_PROTOCOL. 05 is in the reserved range.",
+      "spoken": "Do not treat 05 as GET PROTOCOL. 05 is in the reserved range."
+    },
+    {
+      "start": 241.171,
+      "end": 244.912,
+      "subtitle": "A device with subclass 0 should STALL a protocol request.",
+      "spoken": "A device with subclass 0 should STALL a protocol request."
+    },
+    {
+      "start": 245.762,
+      "end": 249.649,
+      "subtitle": "GET_REPORT and SET_REPORT share the same wValue layout.",
+      "spoken": "GET REPORT and SET REPORT share the same w Value layout."
+    },
+    {
+      "start": 249.909,
+      "end": 256.067,
+      "subtitle": "HID 1.11, section 7.2.1, says the high byte is the report type.",
+      "spoken": "HID 1.11, section 7.2.1, says the high byte is the report type."
+    },
+    {
+      "start": 256.327,
+      "end": 261.651,
+      "subtitle": "The low byte is the report ID. Without report IDs, the low byte is 0.",
+      "spoken": "The low byte is the report ID. Without report IDs, the low byte is 0."
+    },
+    {
+      "start": 261.911,
+      "end": 265.226,
+      "subtitle": "Type 1 is input, 2 is output, 3 is feature.",
+      "spoken": "Type 1 is input, 2 is output, 3 is feature."
+    },
+    {
+      "start": 265.486,
+      "end": 270.814,
+      "subtitle": "So reading an input report with no report ID gives 0x0100.",
+      "spoken": "So reading an input report with no report ID gives hex 0 1 0 0."
+    },
+    {
+      "start": 271.074,
+      "end": 276.198,
+      "subtitle": "High byte 01 is input. Low byte 00 is the report ID.",
+      "spoken": "High byte 01 is input. Low byte 00 is the report ID."
+    },
+    {
+      "start": 276.458,
+      "end": 281.362,
+      "subtitle": "On the wire, wValue is little-endian. The low byte goes first.",
+      "spoken": "On the wire, w Value is little-endian. The low byte goes first."
+    },
+    {
+      "start": 281.622,
+      "end": 287.09,
+      "subtitle": "In a capture you see 00 first, then 01. Do not match it in written order.",
+      "spoken": "In a capture you see 00 first, then 01. Do not match it in written order."
+    },
+    {
+      "start": 287.35,
+      "end": 291.779,
+      "subtitle": "Put the type in the low byte, and the device will STALL, or send the wrong report.",
+      "spoken": "Put the type in the low byte, and the device will STALL, or send the wrong report."
+    },
+    {
+      "start": 292.039,
+      "end": 295.921,
+      "subtitle": "SET_IDLE goes the other way: the duration is in the high byte.",
+      "spoken": "SET IDLE goes the other way: the duration is in the high byte."
+    },
+    {
+      "start": 296.181,
+      "end": 301.912,
+      "subtitle": "The low byte is the report ID. Low byte 0 means every input report on this interface.",
+      "spoken": "The low byte is the report ID. Low byte 0 means every input report on this interface."
+    },
+    {
+      "start": 302.172,
+      "end": 308.523,
+      "subtitle": "High byte 0 means an infinite duration. The endpoint only sends data when the report changes.",
+      "spoken": "High byte 0 means an infinite duration. The endpoint only sends data when the report changes."
+    },
+    {
+      "start": 308.783,
+      "end": 311.87,
+      "subtitle": "Polls with no change are held off with NAK.",
+      "spoken": "Polls with no change are held off with NAK."
+    },
+    {
+      "start": 312.13,
+      "end": 315.939,
+      "subtitle": "When the high byte is not 0, the unit is 4 milliseconds.",
+      "spoken": "When the high byte is not 0, the unit is 4 milliseconds."
+    },
+    {
+      "start": 316.199,
+      "end": 321.385,
+      "subtitle": "High byte 1 means 4 milliseconds. High byte 4 means 16 milliseconds.",
+      "spoken": "High byte 1 means 4 milliseconds. High byte 4 means 16 milliseconds."
+    },
+    {
+      "start": 321.645,
+      "end": 326.124,
+      "subtitle": "The range is 4 milliseconds to 1.020 seconds.",
+      "spoken": "The range is 4 milliseconds to 1.020 seconds."
+    },
+    {
+      "start": 326.384,
+      "end": 331.083,
+      "subtitle": "The accuracy is plus or minus ten percent, plus 2 milliseconds.",
+      "spoken": "The accuracy is plus or minus ten percent, plus 2 milliseconds."
+    },
+    {
+      "start": 331.343,
+      "end": 335.715,
+      "subtitle": "The recommended default idle rate for a keyboard is 500 milliseconds.",
+      "spoken": "The recommended default idle rate for a keyboard is 500 milliseconds."
+    },
+    {
+      "start": 335.975,
+      "end": 340.82,
+      "subtitle": "For mice and joysticks it is infinite, which means report only on change.",
+      "spoken": "For mice and joysticks it is infinite, which means report only on change."
+    },
+    {
+      "start": 341.08,
+      "end": 345.836,
+      "subtitle": "If the duration is shorter than the polling interval, reports follow the polling interval.",
+      "spoken": "If the duration is shorter than the polling interval, reports follow the polling interval."
+    },
+    {
+      "start": 346.096,
+      "end": 349.566,
+      "subtitle": "A device cannot report more often than the host comes to ask.",
+      "spoken": "A device cannot report more often than the host comes to ask."
+    },
+    {
+      "start": 350.416,
+      "end": 353.236,
+      "subtitle": "Turning on the Caps Lock light uses SET_REPORT.",
+      "spoken": "Turning on the Caps Lock light uses SET REPORT."
+    },
+    {
+      "start": 353.496,
+      "end": 357.623,
+      "subtitle": "Request code 09, bmRequestType 0x21.",
+      "spoken": "Request code 09, b m Request Type hex 2 1."
+    },
+    {
+      "start": 357.883,
+      "end": 364.693,
+      "subtitle": "For an output report without a report ID, the wValue high byte is 02 and the low byte is 0.",
+      "spoken": "For an output report without a report ID, the w Value high byte is 02 and the low byte is 0."
+    },
+    {
+      "start": 364.953,
+      "end": 370.268,
+      "subtitle": "One data byte. Caps Lock is bit 1 of that byte, so the value is 02.",
+      "spoken": "One data byte. Caps Lock is bit 1 of that byte, so the value is 02."
+    },
+    {
+      "start": 370.528,
+      "end": 376.392,
+      "subtitle": "The light is absolute state. 02 means on. It does not mean \"toggle once\".",
+      "spoken": "The light is absolute state. 02 means on. It does not mean \"toggle once\"."
+    },
+    {
+      "start": 376.652,
+      "end": 380.038,
+      "subtitle": "To turn the light off, the host must send that bit as 0.",
+      "spoken": "To turn the light off, the host must send that bit as 0."
+    },
+    {
+      "start": 380.298,
+      "end": 383.892,
+      "subtitle": "Reading eight bytes of keyboard input uses GET_REPORT.",
+      "spoken": "Reading eight bytes of keyboard input uses GET REPORT."
+    },
+    {
+      "start": 384.152,
+      "end": 388.216,
+      "subtitle": "bmRequestType 0xA1, request code 01.",
+      "spoken": "b m Request Type hex A 1, request code 01."
+    },
+    {
+      "start": 388.476,
+      "end": 393.095,
+      "subtitle": "wValue is 0x0100, wLength is 8.",
+      "spoken": "w Value is hex 0 1 0 0, w Length is 8."
+    },
+    {
+      "start": 393.355,
+      "end": 398.525,
+      "subtitle": "This control read returns the same format as the input report on the interrupt endpoint.",
+      "spoken": "This control read returns the same format as the input report on the interrupt endpoint."
+    },
+    {
+      "start": 398.785,
+      "end": 401.35,
+      "subtitle": "It is good for grabbing the current state during setup.",
+      "spoken": "It is good for grabbing the current state during setup."
+    },
+    {
+      "start": 401.61,
+      "end": 406.519,
+      "subtitle": "The spec says: do not use it in place of the interrupt endpoint for routine polling.",
+      "spoken": "The spec says: do not use it in place of the interrupt endpoint for routine polling."
+    },
+    {
+      "start": 407.369,
+      "end": 413.569,
+      "subtitle": "HID 1.11, section 5.6, puts a limit on the data in one transaction.",
+      "spoken": "HID 1.11, section 5.6, puts a limit on the data in one transaction."
+    },
+    {
+      "start": 413.829,
+      "end": 415.901,
+      "subtitle": "For low-speed, it is 8 bytes.",
+      "spoken": "For low-speed, it is 8 bytes."
+    },
+    {
+      "start": 416.161,
+      "end": 420.678,
+      "subtitle": "It calls the other tier \"high-speed\", with a limit of 64 bytes.",
+      "spoken": "It calls the other tier \"high-speed\", with a limit of 64 bytes."
+    },
+    {
+      "start": 420.938,
+      "end": 426.997,
+      "subtitle": "The same sentence allows one transaction per USB frame, and a frame is 1 millisecond.",
+      "spoken": "The same sentence allows one transaction per USB frame, and a frame is 1 millisecond."
+    },
+    {
+      "start": 427.257,
+      "end": 433.633,
+      "subtitle": "A 1 millisecond frame is full-speed, not the 125 microsecond microframe of High-Speed.",
+      "spoken": "A 1 millisecond frame is full-speed, not the 125 microsecond microframe of High-Speed."
+    },
+    {
+      "start": 433.893,
+      "end": 437.413,
+      "subtitle": "So \"high-speed\" here only means faster than low-speed.",
+      "spoken": "So \"high-speed\" here only means faster than low-speed."
+    },
+    {
+      "start": 437.673,
+      "end": 440.621,
+      "subtitle": "Do not file it under the 480 megabit tier.",
+      "spoken": "Do not file it under the 480 megabit tier."
+    },
+    {
+      "start": 440.881,
+      "end": 447.457,
+      "subtitle": "USB 2.0 High-Speed interrupt endpoints have their own limit, up to 1024 bytes.",
+      "spoken": "USB 2.0 High-Speed interrupt endpoints have their own limit, up to 1024 bytes."
+    },
+    {
+      "start": 447.717,
+      "end": 457.262,
+      "subtitle": "That is USB 2.0 sections 5.7.4 and 9.6.6 from the beginner course, not this HID 1.11 line.",
+      "spoken": "That is USB 2.0 sections 5.7.4 and 9.6.6 from the beginner course, not this HID 1.11 line."
+    },
+    {
+      "start": 457.522,
+      "end": 462.539,
+      "subtitle": "The example boot keyboard endpoint has a max packet of 8 and a bInterval of 10.",
+      "spoken": "The example boot keyboard endpoint has a max packet of 8 and a b Interval of 10."
+    },
+    {
+      "start": 462.799,
+      "end": 465.935,
+      "subtitle": "At full-speed, bInterval is in milliseconds.",
+      "spoken": "At full-speed, b Interval is in milliseconds."
+    },
+    {
+      "start": 466.195,
+      "end": 474.345,
+      "subtitle": "USB 2.0, section 5.7.4: full-speed can ask for 1 to 255 milliseconds.",
+      "spoken": "USB 2.0, section 5.7.4: full-speed can ask for 1 to 255 milliseconds."
+    },
+    {
+      "start": 474.605,
+      "end": 479.66,
+      "subtitle": "Low-speed can only ask for 10 to 255 milliseconds, nothing denser.",
+      "spoken": "Low-speed can only ask for 10 to 255 milliseconds, nothing denser."
+    },
+    {
+      "start": 479.92,
+      "end": 484.25,
+      "subtitle": "The power-of-two meaning for high-speed microframes waits for the mouse episode.",
+      "spoken": "The power-of-two meaning for high-speed microframes waits for the mouse episode."
+    },
+    {
+      "start": 485.1,
+      "end": 492.239,
+      "subtitle": "The class descriptor is type 0x21. It only declares report descriptor type 0x22 and its length.",
+      "spoken": "The class descriptor is type hex 2 1. It only declares report descriptor type hex 2 2 and its length."
+    },
+    {
+      "start": 492.499,
+      "end": 499.132,
+      "subtitle": "The report descriptor is read with a standard GET_DESCRIPTOR, wValue 0x2200.",
+      "spoken": "The report descriptor is read with a standard GET DESCRIPTOR, w Value hex 2 2 0 0."
+    },
+    {
+      "start": 499.392,
+      "end": 504.745,
+      "subtitle": "In GET_REPORT the high byte is the type. In SET_IDLE the high byte is the duration.",
+      "spoken": "In GET REPORT the high byte is the type. In SET IDLE the high byte is the duration."
+    },
+    {
+      "start": 505.005,
+      "end": 510.206,
+      "subtitle": "The duration unit is 4 milliseconds. 0 means report only on change.",
+      "spoken": "The duration unit is 4 milliseconds. 0 means report only on change."
+    },
+    {
+      "start": 510.466,
+      "end": 515.471,
+      "subtitle": "The 64 bytes in that section are not USB 2.0 High-Speed.",
+      "spoken": "The 64 bytes in that section are not USB 2.0 High-Speed."
+    },
+    {
+      "start": 516.321,
+      "end": 519.908,
+      "subtitle": "Next episode takes apart the short items in a report descriptor.",
+      "spoken": "Next episode takes apart the short items in a report descriptor."
+    },
+    {
+      "start": 520.168,
+      "end": 525.172,
+      "subtitle": "Two prefix bits for the type and two for the size decide how many data bytes follow.",
+      "spoken": "Two prefix bits for the type and two for the size decide how many data bytes follow."
+    },
+    {
+      "start": 525.432,
+      "end": 528.798,
+      "subtitle": "It also explains why report IDs are all or nothing.",
+      "spoken": "It also explains why report IDs are all or nothing."
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 388.702,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 13.315,
+      "subtitle": "This album is Type-C and USB PD. This is episode one.",
+      "spoken": "This album is Type-C and USB PD. This is episode one."
+    },
+    {
+      "start": 13.575,
+      "end": 19.166,
+      "subtitle": "Before SuperSpeed training starts, the plug must settle orientation and who supplies power.",
+      "spoken": "Before Super Speed training starts, the plug must settle orientation and who supplies power."
+    },
+    {
+      "start": 19.426,
+      "end": 23.666,
+      "subtitle": "That happens on the CC pins, not on D+ and D−.",
+      "spoken": "That happens on the CC pins, not on D plus and D minus."
+    },
+    {
+      "start": 24.517,
+      "end": 30.171,
+      "subtitle": "A receptacle has two CC pins. The cable connects only one of them to the plug's CC.",
+      "spoken": "A receptacle has two CC pins. The cable connects only one of them to the plug's CC."
+    },
+    {
+      "start": 30.431,
+      "end": 36.805,
+      "subtitle": "The source puts Rp on CC, the sink puts Rd. The connected pin shows which way the plug went in.",
+      "spoken": "The source puts Rp on CC, the sink puts Rd. The connected pin shows which way the plug went in."
+    },
+    {
+      "start": 37.065,
+      "end": 45.077,
+      "subtitle": "Default current is not always 500 milliamps. SuperSpeed single-lane is 900, dual-lane 1.5 amps.",
+      "spoken": "Default current is not always 500 milliamps. Super Speed single-lane is 900, dual-lane 1.5 amps."
+    },
+    {
+      "start": 45.337,
+      "end": 50.692,
+      "subtitle": "The default pull-up to 3.3 volts is 36 kilohms, not 56 kilohms.",
+      "spoken": "The default pull-up to 3.3 volts is 36 kilohms, not 56 kilohms."
+    },
+    {
+      "start": 50.952,
+      "end": 56.761,
+      "subtitle": "Attach takes 100 to 200 milliseconds to confirm. Detach takes only 10 to 20.",
+      "spoken": "Attach takes 100 to 200 milliseconds to confirm. Detach takes only 10 to 20."
+    },
+    {
+      "start": 57.611,
+      "end": 62.221,
+      "subtitle": "CC1 and CC2 on a Type-C receptacle are separate pins.",
+      "spoken": "CC1 and CC2 on a Type-C receptacle are separate pins."
+    },
+    {
+      "start": 62.481,
+      "end": 66.294,
+      "subtitle": "The cable plug connects its A5 CC pin to only one of them.",
+      "spoken": "The cable plug connects its A5 CC pin to only one of them."
+    },
+    {
+      "start": 66.554,
+      "end": 73.678,
+      "subtitle": "Section 4.5.3.2.2: a source plug ties CC to VBUS through Rp.",
+      "spoken": "Section 4.5.3.2.2: a source plug ties CC to V bus through Rp."
+    },
+    {
+      "start": 73.938,
+      "end": 76.745,
+      "subtitle": "A sink plug ties CC to ground through Rd.",
+      "spoken": "A sink plug ties CC to ground through Rd."
+    },
+    {
+      "start": 77.005,
+      "end": 82.889,
+      "subtitle": "A source places Rp on both receptacle CC pins, and watches which one gets pulled down.",
+      "spoken": "A source places Rp on both receptacle CC pins, and watches which one gets pulled down."
+    },
+    {
+      "start": 83.149,
+      "end": 87.631,
+      "subtitle": "The pulled-down pin is the one the cable connected, and that sets the orientation.",
+      "spoken": "The pulled-down pin is the one the cable connected, and that sets the orientation."
+    },
+    {
+      "start": 87.891,
+      "end": 93.078,
+      "subtitle": "If the other pin shows Ra, an electronically marked cable is asking for VCONN.",
+      "spoken": "If the other pin shows Ra, an electronically marked cable is asking for V conn."
+    },
+    {
+      "start": 93.338,
+      "end": 99.123,
+      "subtitle": "Ra to ground is 800 ohms to 1.2 kilohms, Table 4-29.",
+      "spoken": "Ra to ground is 800 ohms to 1.2 kilohms, Table 4 dash 29."
+    },
+    {
+      "start": 99.383,
+      "end": 105.242,
+      "subtitle": "Rd on both sides, or Rp on both sides, is a debug accessory, not a normal device.",
+      "spoken": "Rd on both sides, or Rp on both sides, is a debug accessory, not a normal device."
+    },
+    {
+      "start": 105.502,
+      "end": 110.303,
+      "subtitle": "Audio Adapter Accessory Mode has been deprecated since version 2.3.",
+      "spoken": "Audio Adapter Accessory Mode has been deprecated since version 2.3."
+    },
+    {
+      "start": 110.563,
+      "end": 115.644,
+      "subtitle": "Do not keep using \"Ra on both CC pins\" as a current test for an audio accessory.",
+      "spoken": "Do not keep using \"Ra on both CC pins\" as a current test for an audio accessory."
+    },
+    {
+      "start": 116.494,
+      "end": 122.066,
+      "subtitle": "Table 4-27. A source can use a current source, or a resistor.",
+      "spoken": "Table 4 dash 27. A source can use a current source, or a resistor."
+    },
+    {
+      "start": 122.326,
+      "end": 128.106,
+      "subtitle": "Default power: a current source of 80 microamps, plus or minus 20 percent.",
+      "spoken": "Default power: a current source of 80 microamps, plus or minus 20 percent."
+    },
+    {
+      "start": 128.366,
+      "end": 136.677,
+      "subtitle": "Pulled up to 4.75 to 5.5 volts, the resistor is 56 kilohms, plus or minus 20 percent.",
+      "spoken": "Pulled up to 4.75 to 5.5 volts, the resistor is 56 kilohms, plus or minus 20 percent."
+    },
+    {
+      "start": 136.937,
+      "end": 145.249,
+      "subtitle": "Pulled up to 3.3 volts, plus or minus 5 percent, it is 36 kilohms, plus or minus 20 percent.",
+      "spoken": "Pulled up to 3.3 volts, plus or minus 5 percent, it is 36 kilohms, plus or minus 20 percent."
+    },
+    {
+      "start": 145.509,
+      "end": 150.445,
+      "subtitle": "Saying 56 kilohms goes to 3.3 volts is the reverse of this table.",
+      "spoken": "Saying 56 kilohms goes to 3.3 volts is the reverse of this table."
+    },
+    {
+      "start": 150.705,
+      "end": 158.045,
+      "subtitle": "1.5 amps at 5 volts: a current source of 180 microamps, plus or minus 8 percent.",
+      "spoken": "1.5 amps at 5 volts: a current source of 180 microamps, plus or minus 8 percent."
+    },
+    {
+      "start": 158.305,
+      "end": 164.809,
+      "subtitle": "Near 5 volts the resistor is 22 kilohms. To 3.3 volts it is 12 kilohms.",
+      "spoken": "Near 5 volts the resistor is 22 kilohms. To 3.3 volts it is 12 kilohms."
+    },
+    {
+      "start": 165.069,
+      "end": 168.327,
+      "subtitle": "Those two resistors are plus or minus 5 percent.",
+      "spoken": "Those two resistors are plus or minus 5 percent."
+    },
+    {
+      "start": 168.587,
+      "end": 175.822,
+      "subtitle": "3.0 amps at 5 volts: 330 microamps. Near 5 volts it is 10 kilohms,",
+      "spoken": "3.0 amps at 5 volts: 330 microamps. Near 5 volts it is 10 kilohms,"
+    },
+    {
+      "start": 176.083,
+      "end": 179.769,
+      "subtitle": "and to 3.3 volts it is 4.7 kilohms.",
+      "spoken": "and to 3.3 volts it is 4.7 kilohms."
+    },
+    {
+      "start": 180.029,
+      "end": 186.499,
+      "subtitle": "Section 2.3.4: default current follows the high-power configuration in the USB specs.",
+      "spoken": "Section 2.3.4: default current follows the high-power configuration in the USB specs."
+    },
+    {
+      "start": 186.759,
+      "end": 194.597,
+      "subtitle": "A USB 2.0 port gives 500 milliamps. USB 3.2 single-lane gives 900 milliamps,",
+      "spoken": "A USB 2.0 port gives 500 milliamps. USB 3.2 single-lane gives 900 milliamps,"
+    },
+    {
+      "start": 194.857,
+      "end": 197.445,
+      "subtitle": "and dual-lane gives 1.5 amps.",
+      "spoken": "and dual-lane gives 1.5 amps."
+    },
+    {
+      "start": 197.705,
+      "end": 205.176,
+      "subtitle": "The 1.5 and 3.0 amp levels are mainly for charging. A sink may vary its load up to that value.",
+      "spoken": "The 1.5 and 3.0 amp levels are mainly for charging. A sink may vary its load up to that value."
+    },
+    {
+      "start": 205.436,
+      "end": 210.844,
+      "subtitle": "The default level is still managed by the host, through low power, high power, and suspend.",
+      "spoken": "The default level is still managed by the host, through low power, high power, and suspend."
+    },
+    {
+      "start": 211.104,
+      "end": 218.785,
+      "subtitle": "You cannot pass 3 amps by making Rp smaller. That needs PD and an e-marked cable. Next episode.",
+      "spoken": "You cannot pass 3 amps by making Rp smaller. That needs PD and an e-marked cable. Next episode."
+    },
+    {
+      "start": 219.635,
+      "end": 225.808,
+      "subtitle": "Table 4-28. Rd is nominally 5.1 kilohms in every case.",
+      "spoken": "Table 4 dash 28. Rd is nominally 5.1 kilohms in every case."
+    },
+    {
+      "start": 226.068,
+      "end": 230.287,
+      "subtitle": "A plus or minus 20 percent resistor cannot detect the current level.",
+      "spoken": "A plus or minus 20 percent resistor cannot detect the current level."
+    },
+    {
+      "start": 230.547,
+      "end": 234.566,
+      "subtitle": "A plus or minus 10 percent resistor can detect the current level.",
+      "spoken": "A plus or minus 10 percent resistor can detect the current level."
+    },
+    {
+      "start": 234.826,
+      "end": 240.324,
+      "subtitle": "A 1.1 volt clamp can also act as Rd, but it blocks PD communication.",
+      "spoken": "A 1.1 volt clamp can also act as Rd, but it blocks PD communication."
+    },
+    {
+      "start": 240.584,
+      "end": 244.15,
+      "subtitle": "Once PD is possible, the clamp must switch to a resistor.",
+      "spoken": "Once PD is possible, the clamp must switch to a resistor."
+    },
+    {
+      "start": 244.41,
+      "end": 251.293,
+      "subtitle": "So 5.1 kilohms at 10 percent is the kind that reads current. It is not the only legal Rd.",
+      "spoken": "So 5.1 kilohms at 10 percent is the kind that reads current. It is not the only legal Rd."
+    },
+    {
+      "start": 251.553,
+      "end": 261.557,
+      "subtitle": "For Rd in a plug, the clause says 5.1 kilohms, plus or minus 20 percent. Section 4.5.3.2.1.",
+      "spoken": "For Rd in a plug, the clause says 5.1 kilohms, plus or minus 20 percent. Section 4.5.3.2.1."
+    },
+    {
+      "start": 262.406,
+      "end": 269.779,
+      "subtitle": "Table 4-34. Confirming attach, tCCDebounce is 100 to 200 milliseconds.",
+      "spoken": "Table 4 dash 34. Confirming attach, t C C Debounce is 100 to 200 milliseconds."
+    },
+    {
+      "start": 270.039,
+      "end": 275.571,
+      "subtitle": "A sink confirming detach uses tPDDebounce, only 10 to 20 milliseconds.",
+      "spoken": "A sink confirming detach uses t P D Debounce, only 10 to 20 milliseconds."
+    },
+    {
+      "start": 275.831,
+      "end": 280.937,
+      "subtitle": "When a sink sees CC go open and stay that long, it decides the partner has left.",
+      "spoken": "When a sink sees CC go open and stay that long, it decides the partner has left."
+    },
+    {
+      "start": 281.197,
+      "end": 286.816,
+      "subtitle": "The attach window is much longer, so contact bounce settles before it counts as a connection.",
+      "spoken": "The attach window is much longer, so contact bounce settles before it counts as a connection."
+    },
+    {
+      "start": 287.076,
+      "end": 295.417,
+      "subtitle": "A dual-role port toggles source and sink. One round trip, tDRP, is 50 to 100 milliseconds.",
+      "spoken": "A dual-role port toggles between source and sink. One round trip, t D R P, is 50 to 100 milliseconds."
+    },
+    {
+      "start": 295.677,
+      "end": 302.415,
+      "subtitle": "The share of time spent advertising as a source is 30 to 70 percent. Table 4-33.",
+      "spoken": "The share of time spent advertising as a source is 30 to 70 percent. Table 4 dash 33."
+    },
+    {
+      "start": 302.675,
+      "end": 306.014,
+      "subtitle": "The role swap itself takes no more than 1 millisecond.",
+      "spoken": "The role swap itself takes no more than 1 millisecond."
+    },
+    {
+      "start": 306.274,
+      "end": 311.228,
+      "subtitle": "A self-powered port entering error recovery stays off for 25 milliseconds.",
+      "spoken": "A self-powered port entering error recovery stays off for 25 milliseconds."
+    },
+    {
+      "start": 311.488,
+      "end": 316.985,
+      "subtitle": "If the previous state was supplying VCONN, the source stays off for 240 milliseconds.",
+      "spoken": "If the previous state was supplying V conn, the source stays off for 240 milliseconds."
+    },
+    {
+      "start": 317.245,
+      "end": 323.654,
+      "subtitle": "When a sink sees Rp change, while BMC is on CC or BMC idle cannot be detected,",
+      "spoken": "When a sink sees Rp change, while BMC is on CC or BMC idle cannot be detected,"
+    },
+    {
+      "start": 323.914,
+      "end": 326.065,
+      "subtitle": "it waits 10 to 20 milliseconds.",
+      "spoken": "it waits 10 to 20 milliseconds."
+    },
+    {
+      "start": 326.325,
+      "end": 330.899,
+      "subtitle": "When it can see BMC idle, that wait may be 0 to 5 milliseconds.",
+      "spoken": "When it can see BMC idle, that wait may be 0 to 5 milliseconds."
+    },
+    {
+      "start": 331.159,
+      "end": 333.985,
+      "subtitle": "Both are called tRpValueChange.",
+      "spoken": "Both are called t R p Value Change."
+    },
+    {
+      "start": 334.835,
+      "end": 340.669,
+      "subtitle": "The cable connects only one CC. The source uses Rp to see which one Rd pulls down.",
+      "spoken": "The cable connects only one CC. The source uses Rp to see which one Rd pulls down."
+    },
+    {
+      "start": 340.929,
+      "end": 347.997,
+      "subtitle": "The default pull-up to 3.3 volts is 36 kilohms. 56 kilohms goes to around 5 volts.",
+      "spoken": "The default pull-up to 3.3 volts is 36 kilohms. 56 kilohms goes to around 5 volts."
+    },
+    {
+      "start": 348.257,
+      "end": 354.866,
+      "subtitle": "Default current is 500, 900, or 1.5 amps, depending on SuperSpeed and lane count.",
+      "spoken": "Default current is 500, 900, or 1.5 amps, depending on Super Speed and lane count."
+    },
+    {
+      "start": 355.126,
+      "end": 361.609,
+      "subtitle": "An Rd that reads current levels is plus or minus 10 percent. 20 percent and the clamp cannot.",
+      "spoken": "An Rd that reads current levels is plus or minus 10 percent. 20 percent and the clamp cannot."
+    },
+    {
+      "start": 361.869,
+      "end": 367.701,
+      "subtitle": "Attach is 100 to 200 milliseconds. Detach is 10 to 20 milliseconds.",
+      "spoken": "Attach is 100 to 200 milliseconds. Detach is 10 to 20 milliseconds."
+    },
+    {
+      "start": 367.961,
+      "end": 372.446,
+      "subtitle": "Error recovery while supplying VCONN is 240 milliseconds.",
+      "spoken": "Error recovery while supplying V conn is 240 milliseconds."
+    },
+    {
+      "start": 373.296,
+      "end": 377.217,
+      "subtitle": "Next episode covers electronic markers and alternate modes.",
+      "spoken": "Next episode covers electronic markers and alternate modes."
+    },
+    {
+      "start": 377.477,
+      "end": 382.915,
+      "subtitle": "Full-featured cables, and cables rated above 3 amps, must be electronically marked.",
+      "spoken": "Full-featured cables, and cables rated above 3 amps, must be electronically marked."
+    },
+    {
+      "start": 383.175,
+      "end": 387.902,
+      "subtitle": "Once a contract is in place, only the VCONN source can still talk to the cable.",
+      "spoken": "Once a contract is in place, only the V conn source can still talk to the cable."
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 448.019,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 12.449,
+      "subtitle": "This album is USB Intermediate, four episodes.",
+      "spoken": "This album is USB Intermediate, four episodes."
+    },
+    {
+      "start": 12.709,
+      "end": 16.98,
+      "subtitle": "The beginner course stopped at enumeration. This album picks up with hubs.",
+      "spoken": "The beginner course stopped at enumeration. This album picks up with hubs."
+    },
+    {
+      "start": 17.24,
+      "end": 22.644,
+      "subtitle": "This episode covers only ports and hot-plug. Split transactions come next time.",
+      "spoken": "This episode covers only ports and hot-plug. Split transactions come next time."
+    },
+    {
+      "start": 23.494,
+      "end": 27.795,
+      "subtitle": "A hub is itself a device, with interface class 0x09.",
+      "spoken": "A hub is itself a device, with interface class hex 0 9."
+    },
+    {
+      "start": 28.055,
+      "end": 32.324,
+      "subtitle": "A downstream port sees a device's pull-up through 15 kilohm pull-downs.",
+      "spoken": "A downstream port sees a device's pull-up through 15 kilohm pull-downs."
+    },
+    {
+      "start": 32.584,
+      "end": 37.346,
+      "subtitle": "In the change bitmap, bit 0 is the hub. Ports start at bit 1.",
+      "spoken": "In the change bitmap, bit 0 is the hub. Ports start at bit 1."
+    },
+    {
+      "start": 37.606,
+      "end": 42.367,
+      "subtitle": "Clear a change with ClearPortFeature, not by writing 0 into the status word.",
+      "spoken": "Clear a change with Clear Port Feature, not by writing 0 into the status word."
+    },
+    {
+      "start": 42.627,
+      "end": 47.206,
+      "subtitle": "With ganged power, overcurrent on one port powers off the whole gang.",
+      "spoken": "With ganged power, overcurrent on one port powers off the whole gang."
+    },
+    {
+      "start": 48.056,
+      "end": 51.77,
+      "subtitle": "A hub turns one upstream port into several downstream ports.",
+      "spoken": "A hub turns one upstream port into several downstream ports."
+    },
+    {
+      "start": 52.03,
+      "end": 55.578,
+      "subtitle": "The repeater handles electrical forwarding and connect detection.",
+      "spoken": "The repeater handles electrical forwarding and connect detection."
+    },
+    {
+      "start": 55.838,
+      "end": 59.381,
+      "subtitle": "The controller is the device that the protocol actually talks to.",
+      "spoken": "The controller is the device that the protocol actually talks to."
+    },
+    {
+      "start": 59.641,
+      "end": 64.149,
+      "subtitle": "It is enumerated from address 0, and it has endpoint 0 too.",
+      "spoken": "It is enumerated from address 0, and it has endpoint 0 too."
+    },
+    {
+      "start": 64.409,
+      "end": 72.156,
+      "subtitle": "USB 2.0, section 11.23.1: the interface class code is 09H.",
+      "spoken": "USB 2.0, section 11.23.1: the interface class code is hex 0 9."
+    },
+    {
+      "start": 72.416,
+      "end": 78.328,
+      "subtitle": "A high-speed hub also has a transaction translator. How slow devices cross it is next episode.",
+      "spoken": "A high-speed hub also has a transaction translator. How slow devices cross it is next episode."
+    },
+    {
+      "start": 78.588,
+      "end": 81.324,
+      "subtitle": "Function drivers cannot see the hubs in between.",
+      "spoken": "Function drivers cannot see the hubs in between."
+    },
+    {
+      "start": 81.584,
+      "end": 86.865,
+      "subtitle": "Whoever debugs must see them. The Windows hub driver revolves around port status.",
+      "spoken": "Whoever debugs must see them. The Windows hub driver revolves around port status."
+    },
+    {
+      "start": 87.715,
+      "end": 92.207,
+      "subtitle": "A device uses a pull-up resistor to tell the downstream port: I am here.",
+      "spoken": "A device uses a pull-up resistor to tell the downstream port: I am here."
+    },
+    {
+      "start": 92.467,
+      "end": 96.98,
+      "subtitle": "The downstream port has one pull-down on D+ and one on D−.",
+      "spoken": "The downstream port has one pull-down on D plus and one on D minus."
+    },
+    {
+      "start": 97.24,
+      "end": 103.432,
+      "subtitle": "USB 2.0 specifies 15 kilohms, plus or minus five percent, to ground.",
+      "spoken": "USB 2.0 specifies 15 kilohms, plus or minus five percent, to ground."
+    },
+    {
+      "start": 103.692,
+      "end": 107.5,
+      "subtitle": "When the voltage changes, the connect bit in port status is set.",
+      "spoken": "When the voltage changes, the connect bit in port status is set."
+    },
+    {
+      "start": 107.76,
+      "end": 111.238,
+      "subtitle": "At the same time, the change bit C_PORT_CONNECTION is set.",
+      "spoken": "At the same time, the change bit C PORT CONNECTION is set."
+    },
+    {
+      "start": 111.498,
+      "end": 115.802,
+      "subtitle": "A hub also has an interrupt endpoint just for the status-change bitmap.",
+      "spoken": "A hub also has an interrupt endpoint just for the status-change bitmap."
+    },
+    {
+      "start": 116.062,
+      "end": 121.836,
+      "subtitle": "Section 11.12.4: bit 0 is a change on the hub itself.",
+      "spoken": "Section 11.12.4: bit 0 is a change on the hub itself."
+    },
+    {
+      "start": 122.096,
+      "end": 125.22,
+      "subtitle": "Bit 1 is port 1, bit 2 is port 2, and so on.",
+      "spoken": "Bit 1 is port 1, bit 2 is port 2, and so on."
+    },
+    {
+      "start": 125.48,
+      "end": 129.91,
+      "subtitle": "A six-port hub still reports whole bytes. Unused bits are 0.",
+      "spoken": "A six-port hub still reports whole bytes. Unused bits are 0."
+    },
+    {
+      "start": 130.17,
+      "end": 134.836,
+      "subtitle": "When the host polls and sees a bit set, it sends GET_STATUS to that port.",
+      "spoken": "When the host polls and sees a bit set, it sends GET STATUS to that port."
+    },
+    {
+      "start": 135.096,
+      "end": 138.528,
+      "subtitle": "Hot-plug is not the device interrupting the host on the bus.",
+      "spoken": "Hot-plug is not the device interrupting the host on the bus."
+    },
+    {
+      "start": 138.788,
+      "end": 143.349,
+      "subtitle": "It is this polling chain. If nobody asks, the change just sits in the hub.",
+      "spoken": "It is this polling chain. If nobody asks, the change just sits in the hub."
+    },
+    {
+      "start": 144.199,
+      "end": 147.427,
+      "subtitle": "GET_STATUS on a port returns status and change.",
+      "spoken": "GET STATUS on a port returns status and change."
+    },
+    {
+      "start": 147.687,
+      "end": 153.662,
+      "subtitle": "Bit 0 is connect. Bit 1 is enable. Only host software can enable a port.",
+      "spoken": "Bit 0 is connect. Bit 1 is enable. Only host software can enable a port."
+    },
+    {
+      "start": 153.922,
+      "end": 156.255,
+      "subtitle": "A disconnect or fault clears enable.",
+      "spoken": "A disconnect or fault clears enable."
+    },
+    {
+      "start": 156.515,
+      "end": 162.332,
+      "subtitle": "Bit 2 is suspend. Bit 3 is overcurrent. Bit 4 is reset in progress.",
+      "spoken": "Bit 2 is suspend. Bit 3 is overcurrent. Bit 4 is reset in progress."
+    },
+    {
+      "start": 162.592,
+      "end": 165.731,
+      "subtitle": "Bits 5 to 7 are reserved and read as 0.",
+      "spoken": "Bits 5 to 7 are reserved and read as 0."
+    },
+    {
+      "start": 165.991,
+      "end": 171.123,
+      "subtitle": "Bit 8 is the logical port power state. It does not prove 5 volts are on the pin.",
+      "spoken": "Bit 8 is the logical port power state. It does not prove 5 volts are on the pin."
+    },
+    {
+      "start": 171.383,
+      "end": 174.054,
+      "subtitle": "Bit 9 means a low-speed device is attached.",
+      "spoken": "Bit 9 means a low-speed device is attached."
+    },
+    {
+      "start": 174.314,
+      "end": 180.559,
+      "subtitle": "Bit 10 means a high-speed device is attached. Bits 9 and 10 both 0 means full-speed.",
+      "spoken": "Bit 10 means a high-speed device is attached. Bits 9 and 10 both 0 means full-speed."
+    },
+    {
+      "start": 180.819,
+      "end": 185.95,
+      "subtitle": "Bit 11 is test mode. Bit 12 means the indicator is under software control.",
+      "spoken": "Bit 11 is test mode. Bit 12 means the indicator is under software control."
+    },
+    {
+      "start": 186.21,
+      "end": 192.719,
+      "subtitle": "Change bits are a separate set: connect, enable, suspend, overcurrent, and reset.",
+      "spoken": "Change bits are a separate set: connect, enable, suspend, overcurrent, and reset."
+    },
+    {
+      "start": 192.979,
+      "end": 196.549,
+      "subtitle": "Feature selectors are not numbered the same as the status bits.",
+      "spoken": "Feature selectors are not numbered the same as the status bits."
+    },
+    {
+      "start": 196.809,
+      "end": 201.421,
+      "subtitle": "The connect status feature is 0. The connect change feature is 16.",
+      "spoken": "The connect status feature is 0. The connect change feature is 16."
+    },
+    {
+      "start": 201.681,
+      "end": 206.481,
+      "subtitle": "Enable is 1, suspend 2, overcurrent 3, reset 4.",
+      "spoken": "Enable is 1, suspend 2, overcurrent 3, reset 4."
+    },
+    {
+      "start": 206.741,
+      "end": 209.397,
+      "subtitle": "Power is 8. Low speed is 9.",
+      "spoken": "Power is 8. Low speed is 9."
+    },
+    {
+      "start": 209.657,
+      "end": 216.525,
+      "subtitle": "Enable change is 17, suspend change 18, overcurrent change 19, reset change 20.",
+      "spoken": "Enable change is 17, suspend change 18, overcurrent change 19, reset change 20."
+    },
+    {
+      "start": 216.785,
+      "end": 220.819,
+      "subtitle": "Test mode is 21. Indicator is 22.",
+      "spoken": "Test mode is 21. Indicator is 22."
+    },
+    {
+      "start": 221.079,
+      "end": 227.338,
+      "subtitle": "Those numbers are in Table 11-17. In a capture, they are what wValue holds.",
+      "spoken": "Those numbers are in Table 11 dash 17. In a capture, they are what w Value holds."
+    },
+    {
+      "start": 228.188,
+      "end": 230.48,
+      "subtitle": "After seeing C_PORT_CONNECTION,",
+      "spoken": "After seeing C PORT CONNECTION,"
+    },
+    {
+      "start": 230.74,
+      "end": 232.726,
+      "subtitle": "the host sends ClearPortFeature.",
+      "spoken": "the host sends Clear Port Feature."
+    },
+    {
+      "start": 232.986,
+      "end": 238.737,
+      "subtitle": "wValue is 16. The low byte of wIndex is the port number, starting from 1.",
+      "spoken": "w Value is 16. The low byte of w Index is the port number, starting from 1."
+    },
+    {
+      "start": 238.997,
+      "end": 246.158,
+      "subtitle": "Section 11.24.2.7.2.1: this request is what clears that bit to 0.",
+      "spoken": "Section 11.24.2.7.2.1: this request is what clears that bit to 0."
+    },
+    {
+      "start": 246.418,
+      "end": 250.645,
+      "subtitle": "Writing 0 into the data returned by GET_STATUS clears nothing.",
+      "spoken": "Writing 0 into the data returned by GET STATUS clears nothing."
+    },
+    {
+      "start": 250.905,
+      "end": 254.965,
+      "subtitle": "If it is not cleared, the next interrupt reports the same port again.",
+      "spoken": "If it is not cleared, the next interrupt reports the same port again."
+    },
+    {
+      "start": 255.225,
+      "end": 259.297,
+      "subtitle": "Then the host sends SetPortFeature with feature 4, which is PORT_RESET.",
+      "spoken": "Then the host sends Set Port Feature with feature 4, which is PORT RESET."
+    },
+    {
+      "start": 259.557,
+      "end": 265.137,
+      "subtitle": "The hub drives reset on that port. When reset finishes, C_PORT_RESET is set.",
+      "spoken": "The hub drives reset on that port. When reset finishes, C PORT RESET is set."
+    },
+    {
+      "start": 265.397,
+      "end": 270.705,
+      "subtitle": "The host clears that change too, and only then is the port enabled and ready to enumerate.",
+      "spoken": "The host clears that change too, and only then is the port enabled and ready to enumerate."
+    },
+    {
+      "start": 270.965,
+      "end": 274.913,
+      "subtitle": "If reset fails, the host tries a few more times, then gives up.",
+      "spoken": "If reset fails, the host tries a few more times, then gives up."
+    },
+    {
+      "start": 275.173,
+      "end": 279.605,
+      "subtitle": "A device that seems frozen is sometimes stuck between reset and enable.",
+      "spoken": "A device that seems frozen is sometimes stuck between reset and enable."
+    },
+    {
+      "start": 279.865,
+      "end": 285.959,
+      "subtitle": "A downstream reset lasts at least 10 milliseconds. A root port reset lasts at least 50.",
+      "spoken": "A downstream reset lasts at least 10 milliseconds. A root port reset lasts at least 50."
+    },
+    {
+      "start": 286.219,
+      "end": 292.542,
+      "subtitle": "The timing episode connects this to chirp. For now: reset is a port request, not a replug.",
+      "spoken": "The timing episode connects this to chirp. For now: reset is a port request, not a replug."
+    },
+    {
+      "start": 293.392,
+      "end": 298.226,
+      "subtitle": "Section 11.11: a bus-powered hub must have power switches.",
+      "spoken": "Section 11.11: a bus-powered hub must have power switches."
+    },
+    {
+      "start": 298.486,
+      "end": 301.567,
+      "subtitle": "A self-powered hub may have them, but it is not required.",
+      "spoken": "A self-powered hub may have them, but it is not required."
+    },
+    {
+      "start": 301.827,
+      "end": 306.571,
+      "subtitle": "Ports can be switched all together, one by one, or in several gangs.",
+      "spoken": "Ports can be switched all together, one by one, or in several gangs."
+    },
+    {
+      "start": 306.831,
+      "end": 312.014,
+      "subtitle": "With per-port switching, PORT_POWER in SetPortFeature only powers the named port.",
+      "spoken": "With per-port switching, PORT POWER in Set Port Feature only powers the named port."
+    },
+    {
+      "start": 312.274,
+      "end": 317.308,
+      "subtitle": "With ganged switching, that request on any port in a gang powers the whole gang.",
+      "spoken": "With ganged switching, that request on any port in a gang powers the whole gang."
+    },
+    {
+      "start": 317.568,
+      "end": 322.443,
+      "subtitle": "To power a gang off, every port in it must be powered off or not configured.",
+      "spoken": "To power a gang off, every port in it must be powered off or not configured."
+    },
+    {
+      "start": 322.703,
+      "end": 328.649,
+      "subtitle": "On overcurrent, every port in the gang powers off, and each sets its overcurrent change bit.",
+      "spoken": "On overcurrent, every port in the gang powers off, and each sets its overcurrent change bit."
+    },
+    {
+      "start": 328.909,
+      "end": 334.447,
+      "subtitle": "So one shorted port makes its neighbors vanish too. That is not a flaky driver.",
+      "spoken": "So one shorted port makes its neighbors vanish too. That is not a flaky driver."
+    },
+    {
+      "start": 334.707,
+      "end": 339.421,
+      "subtitle": "A hub with no switches must report bPwrOn2PwrGood as 0.",
+      "spoken": "A hub with no switches must report b Power On 2 Power Good as 0."
+    },
+    {
+      "start": 339.681,
+      "end": 345.426,
+      "subtitle": "It still has to support the powered-off state, and its PortPwrCtrlMask bits must still be set.",
+      "spoken": "It still has to support the powered-off state, and its Port Power Control Mask bits must still be set."
+    },
+    {
+      "start": 345.686,
+      "end": 349.477,
+      "subtitle": "When reading bit 8, remember it is the logical power state.",
+      "spoken": "When reading bit 8, remember it is the logical power state."
+    },
+    {
+      "start": 349.737,
+      "end": 353.962,
+      "subtitle": "Whether a meter shows 5 volts depends on whether the hub really has a switch.",
+      "spoken": "Whether a meter shows 5 volts depends on whether the hub really has a switch."
+    },
+    {
+      "start": 354.812,
+      "end": 360.577,
+      "subtitle": "The physical topology is a tiered star. Section 4.1.1 sets the limits.",
+      "spoken": "The physical topology is a tiered star. Section 4.1.1 sets the limits."
+    },
+    {
+      "start": 360.837,
+      "end": 363.141,
+      "subtitle": "At most seven tiers, counting the root hub.",
+      "spoken": "At most seven tiers, counting the root hub."
+    },
+    {
+      "start": 363.401,
+      "end": 366.772,
+      "subtitle": "Within those seven, at most five non-root hubs in a chain.",
+      "spoken": "Within those seven, at most five non-root hubs in a chain."
+    },
+    {
+      "start": 367.032,
+      "end": 372.193,
+      "subtitle": "A compound device takes two tiers. A hub on tier seven cannot be enabled.",
+      "spoken": "A compound device takes two tiers. A hub on tier seven cannot be enabled."
+    },
+    {
+      "start": 372.453,
+      "end": 374.702,
+      "subtitle": "Tier seven can only hold a function.",
+      "spoken": "Tier seven can only hold a function."
+    },
+    {
+      "start": 374.962,
+      "end": 382.017,
+      "subtitle": "The limit comes from cable and hub delay. Figure 7-41 draws the worst case as six cables.",
+      "spoken": "The limit comes from cable and hub delay. Figure 7 dash 41 draws the worst case as six cables."
+    },
+    {
+      "start": 382.277,
+      "end": 387.853,
+      "subtitle": "Addresses are 7 bits. 0 is kept for devices that have no address yet.",
+      "spoken": "Addresses are 7 bits. 0 is kept for devices that have no address yet."
+    },
+    {
+      "start": 388.113,
+      "end": 393.269,
+      "subtitle": "So there are at most 127 addressable devices, counting the hubs along the way.",
+      "spoken": "So there are at most 127 addressable devices, counting the hubs along the way."
+    },
+    {
+      "start": 393.529,
+      "end": 400.165,
+      "subtitle": "Past a limit, the extra device often just fails to enumerate. The spec defines no error text.",
+      "spoken": "Past a limit, the extra device often just fails to enumerate. The spec defines no error text."
+    },
+    {
+      "start": 400.425,
+      "end": 404.379,
+      "subtitle": "Count tiers first, then addresses, and only then look at descriptors.",
+      "spoken": "Count tiers first, then addresses, and only then look at descriptors."
+    },
+    {
+      "start": 405.229,
+      "end": 410.501,
+      "subtitle": "Class code 09H. Downstream ports use 15 kilohm pull-downs.",
+      "spoken": "Class code hex 0 9. Downstream ports use 15 kilohm pull-downs."
+    },
+    {
+      "start": 410.761,
+      "end": 415.244,
+      "subtitle": "In the change bitmap, bit 0 is the hub, and ports start at bit 1.",
+      "spoken": "In the change bitmap, bit 0 is the hub, and ports start at bit 1."
+    },
+    {
+      "start": 415.504,
+      "end": 419.491,
+      "subtitle": "The connect change feature is 16, cleared with ClearPortFeature.",
+      "spoken": "The connect change feature is 16, cleared with Clear Port Feature."
+    },
+    {
+      "start": 419.751,
+      "end": 424.567,
+      "subtitle": "The reset feature is 4. A ganged overcurrent powers off the whole gang.",
+      "spoken": "The reset feature is 4. A ganged overcurrent powers off the whole gang."
+    },
+    {
+      "start": 424.827,
+      "end": 431.837,
+      "subtitle": "Seven tiers, five non-root hubs, 127 addresses: count all three limits together.",
+      "spoken": "Seven tiers, five non-root hubs, 127 addresses: count all three limits together."
+    },
+    {
+      "start": 432.687,
+      "end": 435.337,
+      "subtitle": "Next episode is the transaction translator.",
+      "spoken": "Next episode is the transaction translator."
+    },
+    {
+      "start": 435.597,
+      "end": 440.344,
+      "subtitle": "A full-speed device under a high-speed hub cannot tie up the whole high-speed bus.",
+      "spoken": "A full-speed device under a high-speed hub cannot tie up the whole high-speed bus."
+    },
+    {
+      "start": 440.604,
+      "end": 447.219,
+      "subtitle": "The host's answer is the split transaction. Single-TT and multi-TT are different protocol codes.",
+      "spoken": "The host's answer is the split transaction. Single-TT and multi-TT are different protocol codes."
+    }
+  ]
+}

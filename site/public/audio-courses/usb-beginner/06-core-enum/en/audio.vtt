@@ -1,0 +1,227 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.567
+Numbers follow the spec-check table in the show notes.
+
+00:00:08.827 --> 00:00:13.189
+This episode is how the host uses endpoint zero to give a device an address.
+
+00:00:13.449 --> 00:00:18.067
+The core is 8 bytes. The standard requests all fit in those 8 bytes.
+
+00:00:18.917 --> 00:00:21.461
+What each field of the Setup packet means.
+
+00:00:21.721 --> 00:00:24.217
+The order from attach to SET_CONFIGURATION.
+
+00:00:24.477 --> 00:00:27.919
+Which recipient codes are defined, and which are reserved.
+
+00:00:28.769 --> 00:00:33.049
+The data packet is fixed at 8 bytes, and it uses DATA0.
+
+00:00:33.309 --> 00:00:38.292
+Bit D7 is direction. 1 means data from device to host, which is IN.
+
+00:00:38.552 --> 00:00:46.766
+D6 and D5 are the type. 00 standard, 01 class, 10 vendor, 11 reserved.
+
+00:00:47.026 --> 00:00:51.186
+The low five bits, D4 through D0, are the recipient.
+
+00:00:51.446 --> 00:01:04.770
+00000 is the device. 00001 is the interface. 00010 is the endpoint. 00011 is other.
+
+00:01:05.030 --> 00:01:11.136
+From 00100 through 11111, the codes are reserved.
+
+00:01:11.396 --> 00:01:14.147
+00011 means other.
+
+00:01:14.407 --> 00:01:17.127
+This episode does not invent a job for that code.
+
+00:01:17.387 --> 00:01:22.890
+Bytes five and six are wIndex. A device request often uses 0.
+
+00:01:23.150 --> 00:01:25.923
+An interface request puts the interface number there.
+
+00:01:26.183 --> 00:01:29.270
+An endpoint request puts the endpoint address there.
+
+00:01:30.120 --> 00:01:33.673
+The lesson gives eight example bytes for reading the device descriptor.
+
+00:01:33.933 --> 00:01:42.354
+They are 80, 06, 00, 01, 00, 00, 40, 00.
+
+00:01:42.614 --> 00:01:46.131
+80 means IN, standard, recipient device.
+
+00:01:46.391 --> 00:01:48.394
+06 is GET_DESCRIPTOR.
+
+00:01:48.654 --> 00:01:53.954
+00 01 puts the descriptor type in the high byte and the index in the low byte.
+
+00:01:54.214 --> 00:01:57.900
+Type 01 is the device descriptor. Index 0.
+
+00:01:58.160 --> 00:02:04.139
+The next two zeros are wIndex. For a device descriptor this is not a language id.
+
+00:02:04.399 --> 00:02:09.158
+40 00 is length 64, little-endian, low byte first.
+
+00:02:09.418 --> 00:02:15.096
+The first read often asks for 64 bytes, or fewer, to probe endpoint zero.
+
+00:02:15.356 --> 00:02:18.455
+An 18-byte descriptor does not exceed that request.
+
+00:02:19.305 --> 00:02:24.668
+The lesson lists eleven standard requests. The numbers are not a neat 0 to 11.
+
+00:02:24.928 --> 00:02:31.278
+GET_STATUS is 0, direction IN. It reads self-powered, remote wake, or halt.
+
+00:02:31.538 --> 00:02:35.404
+SET_ADDRESS sets an address from 1 to 127.
+
+00:02:35.664 --> 00:02:40.747
+SET_CONFIGURATION writes the configuration value. Writing 0 unconfigures.
+
+00:02:41.007 --> 00:02:45.472
+An unknown request should STALL cleanly. Do not wedge endpoint zero.
+
+00:02:46.322 --> 00:02:50.948
+The device pulls D+ or D- high. The host sees the attach.
+
+00:02:51.208 --> 00:02:55.069
+The host waits out debounce, then drives the port into reset.
+
+00:02:55.329 --> 00:03:01.232
+Reset is SE0 for at least 10 milliseconds. A high-speed device then chirps.
+
+00:03:01.492 --> 00:03:05.112
+After reset, the device waits on address 0.
+
+00:03:05.372 --> 00:03:10.046
+The host sends GET_DESCRIPTOR for the device descriptor, often length 64.
+
+00:03:10.306 --> 00:03:13.161
+That step probes how much endpoint zero can take.
+
+00:03:13.422 --> 00:03:19.148
+Many hosts reset once more. The lesson says most hosts, not every host must.
+
+00:03:19.408 --> 00:03:22.392
+Then SET_ADDRESS gives a non-zero address.
+
+00:03:22.652 --> 00:03:26.356
+The device switches address only after the status stage completes.
+
+00:03:26.616 --> 00:03:31.265
+The host uses the new address and reads all 18 bytes of the device descriptor.
+
+00:03:31.525 --> 00:03:37.194
+Then the configuration. First the 9-byte header, for the total length, then the whole bundle.
+
+00:03:37.454 --> 00:03:42.855
+Strings: language table first, then vendor, product, and serial by index.
+
+00:03:43.115 --> 00:03:48.530
+Last is SET_CONFIGURATION. The device is configured, and the class driver binds.
+
+00:03:48.790 --> 00:03:52.483
+After reset, firmware must answer on address 0.
+
+00:03:52.743 --> 00:03:56.858
+The lesson mentions a shorter millisecond figure with no spec section.
+
+00:03:57.118 --> 00:04:02.793
+That figure is left out of the recording. Address 0 must answer when reset ends.
+
+00:04:03.053 --> 00:04:07.837
+Endpoint zero must not NAK forever on SETUP or on the status stage.
+
+00:04:08.096 --> 00:04:11.953
+A long descriptor is split on endpoint zero's max packet.
+
+00:04:12.213 --> 00:04:16.906
+A class descriptor, such as a report descriptor, is routed to its interface.
+
+00:04:17.756 --> 00:04:21.723
+SET_ADDRESS moves from host to device, so D7 is 0.
+
+00:04:21.983 --> 00:04:27.534
+The type is standard. The recipient is the device. The low five bits are all 0.
+
+00:04:27.794 --> 00:04:32.540
+So the first byte is 0. That is the opposite of the 80 used to read a descriptor.
+
+00:04:32.800 --> 00:04:37.735
+The request number is 5. The lesson's table writes it as hex 05.
+
+00:04:37.995 --> 00:04:42.405
+wValue carries the new address, from 1 to 127.
+
+00:04:42.665 --> 00:04:47.993
+wIndex is 0. wLength is 0. There is no data stage.
+
+00:04:48.253 --> 00:04:51.818
+The device finishes the status stage before it leaves address 0.
+
+00:04:52.078 --> 00:04:57.964
+If SET_ADDRESS was ACKed and the device still answers only address 0, it switched late.
+
+00:04:58.224 --> 00:05:02.559
+Reading a configuration uses GET_DESCRIPTOR with type 02.
+
+00:05:02.819 --> 00:05:06.505
+The first wLength can be just enough for the 9-byte header.
+
+00:05:07.355 --> 00:05:12.626
+If the device never leaves address 0, look at the clock and at the declared packet size.
+
+00:05:13.476 --> 00:05:17.566
+After enumeration, the class driver keeps using endpoint zero.
+
+00:05:17.826 --> 00:05:22.836
+It sets the type bits to class, D6 and D5 equal to 01.
+
+00:05:23.096 --> 00:05:26.833
+A human-interface set-report uses request hex 09.
+
+00:05:27.093 --> 00:05:30.987
+A communications-class line coding uses request hex 20.
+
+00:05:31.247 --> 00:05:34.219
+A vendor request sets the type bits to 10.
+
+00:05:34.479 --> 00:05:38.633
+Every class request table starts by reading those five recipient bits.
+
+00:05:38.893 --> 00:05:44.086
+A composite device puts class 0 at device level, or the miscellaneous class code.
+
+00:05:44.936 --> 00:05:49.447
+Eight-byte Setup. The first byte is direction, type, and recipient.
+
+00:05:49.707 --> 00:06:02.131
+Recipients: 00000 device, 00001 interface, 00010 endpoint, 00011 other.
+
+00:06:02.391 --> 00:06:08.503
+00100 through 11111 are reserved. Do not name them.
+
+00:06:09.353 --> 00:06:13.127
+The next album continues with hubs, suspend, and errors.
+
+00:06:13.387 --> 00:06:17.306
+Human interface, Type-C, and SuperSpeed are separate albums.
+

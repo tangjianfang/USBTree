@@ -1,0 +1,173 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.771
+Every number follows the spec-check table in the show notes.
+
+00:00:09.031 --> 00:00:12.950
+This album is USB Advanced. This is episode three.
+
+00:00:13.210 --> 00:00:17.452
+Intermediate episode four already set the bit times for transaction timeouts.
+
+00:00:17.712 --> 00:00:23.995
+This one covers the gaps required between packets, and why connect debounce is 100 ms.
+
+00:00:24.255 --> 00:00:28.254
+Both kinds of timing get called "timeouts", but they measure different things.
+
+00:00:29.104 --> 00:00:35.606
+High-speed packets in the same direction are 88 bit times apart or more. Opposite: at least 8.
+
+00:00:35.866 --> 00:00:40.414
+The host's reply to a device comes at most 192 bit times later.
+
+00:00:40.674 --> 00:00:46.977
+That 192 only limits answers within one transaction, not two unrelated ones.
+
+00:00:47.237 --> 00:00:52.926
+Connect debounce is at least 100 ms, and restarts if the line drops midway.
+
+00:00:53.186 --> 00:00:59.655
+A hub sees a downstream connect within 2 ms when awake, and up to 12 ms when suspended.
+
+00:01:00.505 --> 00:01:04.686
+A transaction timeout answers: did the expected handshake arrive?
+
+00:01:04.946 --> 00:01:12.402
+Full- and low-speed use 16 to 18 bit times. High-speed uses 736 to 816.
+
+00:01:12.662 --> 00:01:18.508
+The Intermediate course covered that from section 7.1.19. Here it is just the first clock.
+
+00:01:18.768 --> 00:01:24.533
+The second clock is the inter-packet gap. The packet did arrive; how long between two packets?
+
+00:01:24.793 --> 00:01:30.061
+The third is connect debounce. No transactions yet, just plug contacts bouncing.
+
+00:01:30.321 --> 00:01:36.317
+Wait 100 ms of debounce for one NAK, and the device would long since have timed out.
+
+00:01:36.577 --> 00:01:41.771
+Use 18 bit times to filter connect bounce, and a plug-in looks like a string of errors.
+
+00:01:42.621 --> 00:01:47.599
+Section 7.1.18.2, Table 7-13.
+
+00:01:47.859 --> 00:01:55.726
+Two packets in the same direction are at least 88 high-speed bit times apart. That is THSIPDSD.
+
+00:01:55.986 --> 00:02:02.373
+Packets in opposite directions are at least 8 apart. That is THSIPDOD.
+
+00:02:02.633 --> 00:02:07.076
+The opposite gap is shorter because the answer turns around right away on the same pair.
+
+00:02:07.336 --> 00:02:13.289
+After the host sends a token, the device's response gap is at most 192 bit times.
+
+00:02:13.549 --> 00:02:22.693
+The host's own reply to a device data packet is also at most 192. That is THSRSPIPD1.
+
+00:02:22.953 --> 00:02:28.805
+The spec says: between two transactions with no causal link, there is no such maximum.
+
+00:02:29.065 --> 00:02:33.215
+So 200 idle bit times on the bus is not necessarily a timeout.
+
+00:02:33.475 --> 00:02:38.569
+First check whether the two sides of the gap are the question and answer of one transaction.
+
+00:02:38.829 --> 00:02:44.157
+If a device fires its handshake back within 8 bit times, the opposite-direction gap fails.
+
+00:02:44.417 --> 00:02:50.043
+If the host leaves only a few dozen bit times between two OUTs, the 88 minimum fails too.
+
+00:02:50.893 --> 00:02:59.628
+Section 7.1.7.3: connect debounce is at least 100 ms. That is TATTDB.
+
+00:02:59.888 --> 00:03:04.214
+That time lets the contacts settle. It is not waiting for the device to answer.
+
+00:03:04.474 --> 00:03:08.318
+If the line disconnects during debounce, the interval starts over.
+
+00:03:08.578 --> 00:03:13.193
+When debounce ends, the device should already have its upstream port idle.
+
+00:03:13.453 --> 00:03:17.275
+How fast a hub detects a downstream connect is a separate column.
+
+00:03:17.535 --> 00:03:25.709
+Table 7-13: for an awake hub, TDCNN is 2.5 µs to 2 ms.
+
+00:03:25.969 --> 00:03:30.473
+For a suspended hub, the same detection may take up to 12 ms.
+
+00:03:30.733 --> 00:03:39.027
+Disconnect detection, TDDIS, is 2 to 2.5 µs. Disconnect is far faster than connect.
+
+00:03:39.287 --> 00:03:45.347
+So "unplug is instant, plug-in takes a moment" comes from two detectors, not software mood.
+
+00:03:45.607 --> 00:03:50.662
+The 100 ms is debounce that software waits after those detections finish.
+
+00:03:50.922 --> 00:03:57.163
+Do not add 12 and 100 to make 112 and call it a rule. The spec does no such sum.
+
+00:03:58.013 --> 00:04:06.231
+Section 7.1.19.1: the host waits 18 full- or low-speed bit times or more before the next one.
+
+00:04:06.491 --> 00:04:11.712
+With no answer, that transaction is void. The data toggle does not advance.
+
+00:04:11.972 --> 00:04:16.006
+That is like a bad CRC: this transaction did not succeed.
+
+00:04:16.266 --> 00:04:23.093
+It differs from a halt under section 5.7.5. A halt means the endpoint clearly answered STALL.
+
+00:04:23.353 --> 00:04:27.686
+A timeout has no handshake. The port usually stays enabled.
+
+00:04:27.946 --> 00:04:34.515
+Only Babble makes the nearest hub turn the port off. That is section 8.7.4, not this timeout.
+
+00:04:34.775 --> 00:04:39.038
+On an analyzer, a timeout is a question followed by a stretch of idle.
+
+00:04:39.298 --> 00:04:44.484
+Babble is the line still moving after the frame has ended, then the port's enable bit dropping.
+
+00:04:44.744 --> 00:04:51.479
+Debounce is the connect change bit, then 100 ms of software silence, no SOF to the new device.
+
+00:04:52.329 --> 00:04:57.565
+Transaction timeout, inter-packet gap, and connect debounce are three clocks.
+
+00:04:57.825 --> 00:05:06.040
+High-speed: at least 88 bit times same direction, at least 8 opposite, at most 192 for a reply.
+
+00:05:06.300 --> 00:05:10.690
+192 does not limit two unrelated transactions.
+
+00:05:10.950 --> 00:05:16.499
+Connect debounce is at least 100 ms, and restarts on a midway disconnect.
+
+00:05:16.759 --> 00:05:25.148
+A suspended hub may take 12 ms to detect a connect. Disconnect detection is only 2 to 2.5 µs.
+
+00:05:25.998 --> 00:05:27.843
+Next episode is test mode.
+
+00:05:28.103 --> 00:05:33.170
+A device must enter test mode within 3 ms after the status stage completes.
+
+00:05:33.430 --> 00:05:38.838
+It may not switch early. Leaving test mode on an upstream port needs a power cycle.
+

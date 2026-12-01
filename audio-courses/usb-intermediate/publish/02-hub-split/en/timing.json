@@ -1,220 +1,460 @@
 {
   "v": 1,
-  "status": "pending",
+  "status": "measured",
   "voice": "en-US-AvaMultilingualNeural",
-  "format": null,
-  "sampleRateHz": null,
-  "duration": null,
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 372.017,
   "cues": [
     {
+      "start": 0.4,
+      "end": 5.529,
       "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host.",
-      "start": null,
-      "end": null
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
     },
     {
-      "subtitle": "Numbers follow the spec-check table in the show notes.",
-      "spoken": "Numbers follow the spec-check table in the show notes.",
-      "start": null,
-      "end": null
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
     },
     {
-      "subtitle": "A high-speed hub contains a translator.",
-      "spoken": "A high-speed hub contains a translator.",
-      "start": null,
-      "end": null
+      "start": 9.031,
+      "end": 13.375,
+      "subtitle": "This album is USB Intermediate. This is episode two.",
+      "spoken": "This album is USB Intermediate. This is episode two."
     },
     {
-      "subtitle": "This episode is why, and how the host uses it.",
-      "spoken": "This episode is why, and how the host uses it.",
-      "start": null,
-      "end": null
+      "start": 13.635,
+      "end": 17.912,
+      "subtitle": "Last time, a port could already see a low-speed or full-speed device.",
+      "spoken": "Last time, a port could already see a low-speed or full-speed device."
     },
     {
-      "subtitle": "A slow device must not hold the 480 megabit bus.",
-      "spoken": "A slow device must not hold the 480 megabit bus.",
-      "start": null,
-      "end": null
+      "start": 18.172,
+      "end": 22.712,
+      "subtitle": "This time: how a high-speed hub finishes slow transactions on their behalf.",
+      "spoken": "This time: how a high-speed hub finishes slow transactions on their behalf."
     },
     {
-      "subtitle": "A split has a start and a complete.",
-      "spoken": "A split has a start and a complete.",
-      "start": null,
-      "end": null
+      "start": 22.972,
+      "end": 28.179,
+      "subtitle": "SuperSpeed has no such splitting. Do not treat the two hub generations as one.",
+      "spoken": "Super Speed has no such splitting. Do not treat the two hub generations as one."
     },
     {
-      "subtitle": "One translator, or one per port, changes who waits.",
-      "spoken": "One translator, or one per port, changes who waits.",
-      "start": null,
-      "end": null
+      "start": 29.029,
+      "end": 34.946,
+      "subtitle": "If a full- or low-speed transaction held the high-speed bus directly, microframes would choke.",
+      "spoken": "If a full- or low-speed transaction held the high-speed bus directly, microframes would choke."
     },
     {
-      "subtitle": "SuperSpeed does not use this path.",
-      "spoken": "SuperSpeed does not use this path.",
-      "start": null,
-      "end": null
+      "start": 35.206,
+      "end": 38.756,
+      "subtitle": "The host sends a start-split first, and a complete-split later.",
+      "spoken": "The host sends a start-split first, and a complete-split later."
     },
     {
-      "subtitle": "The upstream port of a high-speed hub runs at high speed.",
-      "spoken": "The upstream port of a high-speed hub runs at high speed.",
-      "start": null,
-      "end": null
+      "start": 39.016,
+      "end": 43.294,
+      "subtitle": "The slow transaction in between happens at the hub's transaction translator.",
+      "spoken": "The slow transaction in between happens at the hub's transaction translator."
     },
     {
-      "subtitle": "A downstream port may hold a full-speed keyboard, or a low-speed mouse.",
-      "spoken": "A downstream port may hold a full-speed keyboard, or a low-speed mouse.",
-      "start": null,
-      "end": null
+      "start": 43.554,
+      "end": 48.669,
+      "subtitle": "If a complete-split arrives too early, the high-speed side may answer NYET.",
+      "spoken": "If a complete-split arrives too early, the high-speed side may answer NYET."
     },
     {
-      "subtitle": "If that device holds the upstream bus, every high-speed device waits.",
-      "spoken": "If that device holds the upstream bus, every high-speed device waits.",
-      "start": null,
-      "end": null
+      "start": 48.929,
+      "end": 53.826,
+      "subtitle": "Single-TT versus multi-TT is told by bDeviceProtocol: 1 or 2.",
+      "spoken": "Single-TT versus multi-TT is told by b Device Protocol: 1 or 2."
     },
     {
-      "subtitle": "The translator turns the high-speed description into a real slow transaction.",
-      "spoken": "The translator turns the high-speed description into a real slow transaction.",
-      "start": null,
-      "end": null
+      "start": 54.676,
+      "end": 58.667,
+      "subtitle": "A high-speed microframe is 125 microseconds.",
+      "spoken": "A high-speed microframe is 125 microseconds."
     },
     {
-      "subtitle": "The slow work happens on the small bus below the hub.",
-      "spoken": "The slow work happens on the small bus below the hub.",
-      "start": null,
-      "end": null
+      "start": 58.927,
+      "end": 63.863,
+      "subtitle": "One full-speed transaction, counted in full-speed bit times, takes far longer.",
+      "spoken": "One full-speed transaction, counted in full-speed bit times, takes far longer."
     },
     {
-      "subtitle": "The high-speed bus is used only to start, and to collect the result.",
-      "spoken": "The high-speed bus is used only to start, and to collect the result.",
-      "start": null,
-      "end": null
+      "start": 64.123,
+      "end": 69.081,
+      "subtitle": "If the host waited on the high-speed wires for it, every other high-speed device would wait.",
+      "spoken": "If the host waited on the high-speed wires for it, every other high-speed device would wait."
     },
     {
-      "subtitle": "The first beat is the start split. The host hands the description to the translator.",
-      "spoken": "The first beat is the start split. The host hands the description to the translator.",
-      "start": null,
-      "end": null
+      "start": 69.341,
+      "end": 72.148,
+      "subtitle": "The transaction translator takes the job over.",
+      "spoken": "The transaction translator takes the job over."
     },
     {
-      "subtitle": "The translator runs the real transaction on the full-speed or low-speed side.",
-      "spoken": "The translator runs the real transaction on the full-speed or low-speed side.",
-      "start": null,
-      "end": null
+      "start": 72.408,
+      "end": 76.087,
+      "subtitle": "Only high-speed hubs have one. Full-speed hubs do not.",
+      "spoken": "Only high-speed hubs have one. Full-speed hubs do not."
     },
     {
-      "subtitle": "The second beat is the complete split. The host comes back for the result.",
-      "spoken": "The second beat is the complete split. The host comes back for the result.",
-      "start": null,
-      "end": null
+      "start": 76.347,
+      "end": 80.929,
+      "subtitle": "Between host and translator, the packets are still high-speed.",
+      "spoken": "Between host and translator, the packets are still high-speed."
     },
     {
-      "subtitle": "The lesson draws start, then run, then collect.",
-      "spoken": "The lesson draws start, then run, then collect.",
-      "start": null,
-      "end": null
+      "start": 81.189,
+      "end": 85.326,
+      "subtitle": "Only between translator and downstream device is it full- or low-speed.",
+      "spoken": "Only between translator and downstream device is it full- or low-speed."
     },
     {
-      "subtitle": "The host budgets the slow device into microframes.",
-      "spoken": "The host budgets the slow device into microframes.",
-      "start": null,
-      "end": null
+      "start": 85.586,
+      "end": 89.613,
+      "subtitle": "So an analyzer between host and hub sees split tokens.",
+      "spoken": "So an analyzer between host and hub sees split tokens."
     },
     {
-      "subtitle": "The translator also keeps a full-speed frame. The two schedules are not one table.",
-      "spoken": "The translator also keeps a full-speed frame. The two schedules are not one table.",
-      "start": null,
-      "end": null
+      "start": 89.873,
+      "end": 95.019,
+      "subtitle": "Between the hub and a flash drive, it sees an ordinary full-speed transaction.",
+      "spoken": "Between the hub and a flash drive, it sees an ordinary full-speed transaction."
     },
     {
-      "subtitle": "A single translator is shared by every downstream port.",
-      "spoken": "A single translator is shared by every downstream port.",
-      "start": null,
-      "end": null
+      "start": 95.279,
+      "end": 100.052,
+      "subtitle": "When the two views do not match, it is often because you only probed one side.",
+      "spoken": "When the two views do not match, it is often because you only probed one side."
     },
     {
-      "subtitle": "One busy slow device makes the other slow ports queue.",
-      "spoken": "One busy slow device makes the other slow ports queue.",
-      "start": null,
-      "end": null
+      "start": 100.902,
+      "end": 105.924,
+      "subtitle": "The split token is in USB 2.0, section 8.4.2.",
+      "spoken": "The split token is in USB 2.0, section 8.4.2."
     },
     {
-      "subtitle": "A multi translator gives each port its own.",
-      "spoken": "A multi translator gives each port its own.",
-      "start": null,
-      "end": null
+      "start": 106.184,
+      "end": 110.236,
+      "subtitle": "A start-split is called SSPLIT. A complete-split is CSPLIT.",
+      "spoken": "A start-split is called S SPLIT. A complete-split is C SPLIT."
     },
     {
-      "subtitle": "A keyboard on one port then cannot stall a disk on another.",
-      "spoken": "A keyboard on one port then cannot stall a disk on another.",
-      "start": null,
-      "end": null
+      "start": 110.496,
+      "end": 113.205,
+      "subtitle": "Take a bulk or control IN as the example.",
+      "spoken": "Take a bulk or control IN as the example."
     },
     {
-      "subtitle": "The lesson says a multi translator sets bDeviceProtocol to 2.",
-      "spoken": "The lesson says a multi translator sets bDeviceProtocol to 2.",
-      "start": null,
-      "end": null
+      "start": 113.465,
+      "end": 116.651,
+      "subtitle": "The host sends a start-split, then the IN token.",
+      "spoken": "The host sends a start-split, then the IN token."
     },
     {
-      "subtitle": "That is a lesson field. This episode invents no spec table number.",
-      "spoken": "That is a lesson field. This episode invents no spec table number.",
-      "start": null,
-      "end": null
+      "start": 116.911,
+      "end": 121.848,
+      "subtitle": "The translator records the request and asks the device during its own full-speed frame.",
+      "spoken": "The translator records the request and asks the device during its own full-speed frame."
     },
     {
-      "subtitle": "A USB 3.x hub is two halves.",
-      "spoken": "A USB 3.x hub is two halves.",
-      "start": null,
-      "end": null
+      "start": 122.108,
+      "end": 125.969,
+      "subtitle": "The data packet the device returns waits inside the translator.",
+      "spoken": "The data packet the device returns waits inside the translator."
     },
     {
-      "subtitle": "The SuperSpeed half routes a packet. It does not broadcast to every port.",
-      "spoken": "The SuperSpeed half routes a packet. It does not broadcast to every port.",
-      "start": null,
-      "end": null
+      "start": 126.229,
+      "end": 130.223,
+      "subtitle": "Later, the host sends a complete-split, then the same IN token.",
+      "spoken": "Later, the host sends a complete-split, then the same IN token."
     },
     {
-      "subtitle": "Full speed and low speed stay on the USB 2.0 half, and the translator stays there.",
-      "spoken": "Full speed and low speed stay on the USB 2.0 half, and the translator stays there.",
-      "start": null,
-      "end": null
+      "start": 130.483,
+      "end": 135.238,
+      "subtitle": "Only then does the translator hand the data and handshake back to the high-speed bus.",
+      "spoken": "Only then does the translator hand the data and handshake back to the high-speed bus."
     },
     {
-      "subtitle": "Splits did not vanish. They no longer cover the SuperSpeed domain.",
-      "spoken": "Splits did not vanish. They no longer cover the SuperSpeed domain.",
-      "start": null,
-      "end": null
+      "start": 135.498,
+      "end": 138.87,
+      "subtitle": "For OUT, the data packet rides along with the start-split.",
+      "spoken": "For OUT, the data packet rides along with the start-split."
     },
     {
-      "subtitle": "A split keeps a slow device off the high-speed bus.",
-      "spoken": "A split keeps a slow device off the high-speed bus.",
-      "start": null,
-      "end": null
+      "start": 139.13,
+      "end": 141.958,
+      "subtitle": "The complete-split brings back the downstream handshake.",
+      "spoken": "The complete-split brings back the downstream handshake."
     },
     {
-      "subtitle": "The host starts it, then comes back.",
-      "spoken": "The host starts it, then comes back.",
-      "start": null,
-      "end": null
+      "start": 142.218,
+      "end": 146.913,
+      "subtitle": "The host never sits idle on the high-speed wires through the slow device's bit times.",
+      "spoken": "The host never sits idle on the high-speed wires through the slow device's bit times."
     },
     {
-      "subtitle": "Multi means per port. Single means shared.",
-      "spoken": "Multi means per port. Single means shared.",
-      "start": null,
-      "end": null
+      "start": 147.173,
+      "end": 151.87,
+      "subtitle": "The scheduler must place the complete-split after the translator has had time to finish.",
+      "spoken": "The scheduler must place the complete-split after the translator has had time to finish."
     },
     {
-      "subtitle": "SuperSpeed routes. It does not split.",
-      "spoken": "SuperSpeed routes. It does not split.",
-      "start": null,
-      "end": null
+      "start": 152.72,
+      "end": 156.644,
+      "subtitle": "If a complete-split comes too early, the translator has no result yet.",
+      "spoken": "If a complete-split comes too early, the translator has no result yet."
     },
     {
-      "subtitle": "Next is power: how long idle means suspend, and what remote wake must be granted.",
-      "spoken": "Next is power: how long idle means suspend, and what remote wake must be granted.",
-      "start": null,
-      "end": null
+      "start": 156.904,
+      "end": 163.947,
+      "subtitle": "The high-speed side may answer NYET. The spec's split state diagram labels this \"CS Earlier\".",
+      "spoken": "The high-speed side may answer NYET. The spec's split state diagram labels this C S earlier."
+    },
+    {
+      "start": 164.207,
+      "end": 168.344,
+      "subtitle": "The host should send the complete-split again later, not treat it as failure.",
+      "spoken": "The host should send the complete-split again later, not treat it as failure."
+    },
+    {
+      "start": 168.604,
+      "end": 173.161,
+      "subtitle": "High-speed bulk OUT also has a NYET, but there it answers an OUT data packet.",
+      "spoken": "High-speed bulk OUT also has a NYET, but there it answers an OUT data packet."
+    },
+    {
+      "start": 173.421,
+      "end": 179.871,
+      "subtitle": "It means: this packet is taken, but there is no room for the next. The host then asks with PING.",
+      "spoken": "It means: this packet is taken, but there is no room for the next. The host then asks with PING."
+    },
+    {
+      "start": 180.131,
+      "end": 184.677,
+      "subtitle": "PING's own answer is still ACK or NAK, never NYET.",
+      "spoken": "PING's own answer is still ACK or NAK, never NYET."
+    },
+    {
+      "start": 184.937,
+      "end": 188.097,
+      "subtitle": "Do not file those two NYETs as the same action.",
+      "spoken": "Do not file those two NYETs as the same action."
+    },
+    {
+      "start": 188.357,
+      "end": 193.537,
+      "subtitle": "If the downstream transaction fails, the high-speed handler can return an ERR handshake.",
+      "spoken": "If the downstream transaction fails, the high-speed handler can return an ERR handshake."
+    },
+    {
+      "start": 193.797,
+      "end": 200.039,
+      "subtitle": "A chapter 11 figure note: on a full-speed transaction error, the high-speed side returns ERR.",
+      "spoken": "A chapter 11 figure note: on a full-speed transaction error, the high-speed side returns ERR."
+    },
+    {
+      "start": 200.299,
+      "end": 205.595,
+      "subtitle": "ERR is a token identifier, listed in the table in section 8.3.1.",
+      "spoken": "ERR is a token identifier, listed in the table in section 8.3.1."
+    },
+    {
+      "start": 205.855,
+      "end": 210.505,
+      "subtitle": "It is not STALL. STALL is the endpoint itself refusing the request.",
+      "spoken": "It is not STALL. STALL is the endpoint itself refusing the request."
+    },
+    {
+      "start": 210.765,
+      "end": 216.01,
+      "subtitle": "When you see ERR, first check the downstream segment for CRC errors or timeouts.",
+      "spoken": "When you see ERR, first check the downstream segment for CRC errors or timeouts."
+    },
+    {
+      "start": 216.27,
+      "end": 218.775,
+      "subtitle": "Do not start by clearing an endpoint halt.",
+      "spoken": "Do not start by clearing an endpoint halt."
+    },
+    {
+      "start": 219.625,
+      "end": 222.737,
+      "subtitle": "Every high-speed hub must support a single translator.",
+      "spoken": "Every high-speed hub must support a single translator."
+    },
+    {
+      "start": 222.997,
+      "end": 229.867,
+      "subtitle": "Section 11.23.1: with a single translator, bDeviceProtocol is 1.",
+      "spoken": "Section 11.23.1: with a single translator, b Device Protocol is 1."
+    },
+    {
+      "start": 230.127,
+      "end": 232.052,
+      "subtitle": "The interface protocol is 0.",
+      "spoken": "The interface protocol is 0."
+    },
+    {
+      "start": 232.312,
+      "end": 235.952,
+      "subtitle": "With multiple translators, the device protocol is 2.",
+      "spoken": "With multiple translators, the device protocol is 2."
+    },
+    {
+      "start": 236.212,
+      "end": 242.788,
+      "subtitle": "It has two interface settings. The first has interface protocol 1, and still works as single-TT.",
+      "spoken": "It has two interface settings. The first has interface protocol 1, and still works as single-TT."
+    },
+    {
+      "start": 243.048,
+      "end": 248.025,
+      "subtitle": "The second has interface protocol 2, and only that one works as multi-TT.",
+      "spoken": "The second has interface protocol 2, and only that one works as multi-TT."
+    },
+    {
+      "start": 248.285,
+      "end": 253.744,
+      "subtitle": "The organization must not be changed while full- or low-speed transactions are in progress.",
+      "spoken": "The organization must not be changed while full- or low-speed transactions are in progress."
+    },
+    {
+      "start": 254.004,
+      "end": 259.538,
+      "subtitle": "On a single-TT hub, full-speed devices on several ports share one full-speed frame.",
+      "spoken": "On a single-TT hub, full-speed devices on several ports share one full-speed frame."
+    },
+    {
+      "start": 259.798,
+      "end": 265.483,
+      "subtitle": "If a camera on one port fills the translator, a flash drive on another port slows down too.",
+      "spoken": "If a camera on one port fills the translator, a flash drive on another port slows down too."
+    },
+    {
+      "start": 265.743,
+      "end": 271.625,
+      "subtitle": "Multi-TT gives each port its own time domain. It does not raise the line speed to high-speed.",
+      "spoken": "Multi-TT gives each port its own time domain. It does not raise the line speed to high-speed."
+    },
+    {
+      "start": 271.885,
+      "end": 277.307,
+      "subtitle": "The device is still full-speed. It just no longer fights its neighbors for one translator.",
+      "spoken": "The device is still full-speed. It just no longer fights its neighbors for one translator."
+    },
+    {
+      "start": 277.567,
+      "end": 282.054,
+      "subtitle": "In a capture, check the protocol code in the device descriptor before blaming this.",
+      "spoken": "In a capture, check the protocol code in the device descriptor before blaming this."
+    },
+    {
+      "start": 282.904,
+      "end": 288.843,
+      "subtitle": "When a slow device sits on a high-speed hub, port status bit 9 or bit 10 tells its speed.",
+      "spoken": "When a slow device sits on a high-speed hub, port status bit 9 or bit 10 tells its speed."
+    },
+    {
+      "start": 289.103,
+      "end": 292.65,
+      "subtitle": "Reset and chirp decide which speed it finally settles on.",
+      "spoken": "Reset and chirp decide which speed it finally settles on."
+    },
+    {
+      "start": 292.91,
+      "end": 298.806,
+      "subtitle": "If chirp does not succeed, the device stays at full-speed, and every later transaction is split.",
+      "spoken": "If chirp does not succeed, the device stays at full-speed, and every later transaction is split."
+    },
+    {
+      "start": 299.066,
+      "end": 303.912,
+      "subtitle": "The host controller's schedule then mixes high-speed transactions with split transactions.",
+      "spoken": "The host controller's schedule then mixes high-speed transactions with split transactions."
+    },
+    {
+      "start": 304.172,
+      "end": 310.279,
+      "subtitle": "Periodic transfers, interrupt and isochronous, reserve time when a configuration is chosen.",
+      "spoken": "Periodic transfers, interrupt and isochronous, reserve time when a configuration is chosen."
+    },
+    {
+      "start": 310.539,
+      "end": 315.433,
+      "subtitle": "If the translator's frame cannot fit them, the host rejects the configuration outright.",
+      "spoken": "If the translator's frame cannot fit them, the host rejects the configuration outright."
+    },
+    {
+      "start": 315.693,
+      "end": 321.869,
+      "subtitle": "Bulk has no reservation. It queues behind periodic traffic, at full-speed rates at best.",
+      "spoken": "Bulk has no reservation. It queues behind periodic traffic, at full-speed rates at best."
+    },
+    {
+      "start": 322.129,
+      "end": 325.459,
+      "subtitle": "Plug the device straight into a root port and try again.",
+      "spoken": "Plug the device straight into a root port and try again."
+    },
+    {
+      "start": 325.719,
+      "end": 329.577,
+      "subtitle": "If it is slow only through this hub, the translator is worth checking.",
+      "spoken": "If it is slow only through this hub, the translator is worth checking."
+    },
+    {
+      "start": 330.427,
+      "end": 334.663,
+      "subtitle": "Split transactions keep slow devices from tying up the high-speed bus.",
+      "spoken": "Split transactions keep slow devices from tying up the high-speed bus."
+    },
+    {
+      "start": 334.923,
+      "end": 339.5,
+      "subtitle": "The start-split hands the work to the translator. The complete-split fetches the result.",
+      "spoken": "The start-split hands the work to the translator. The complete-split fetches the result."
+    },
+    {
+      "start": 339.76,
+      "end": 345.409,
+      "subtitle": "A complete-split that is too early can get NYET. A downstream error can get ERR.",
+      "spoken": "A complete-split that is too early can get NYET. A downstream error can get ERR."
+    },
+    {
+      "start": 345.669,
+      "end": 349.951,
+      "subtitle": "Protocol 1 is single-TT. Protocol 2 is multi-TT.",
+      "spoken": "Protocol 1 is single-TT. Protocol 2 is multi-TT."
+    },
+    {
+      "start": 350.211,
+      "end": 355.867,
+      "subtitle": "On a single-TT hub, one full-speed device can slow down the other slow devices on that hub.",
+      "spoken": "On a single-TT hub, one full-speed device can slow down the other slow devices on that hub."
+    },
+    {
+      "start": 356.717,
+      "end": 360.395,
+      "subtitle": "Next episode leaves forwarding behind and covers suspend.",
+      "spoken": "Next episode leaves forwarding behind and covers suspend."
+    },
+    {
+      "start": 360.655,
+      "end": 366.672,
+      "subtitle": "After more than 3.0 milliseconds of bus idle, a device must begin entering suspend.",
+      "spoken": "After more than 3.0 milliseconds of bus idle, a device must begin entering suspend."
+    },
+    {
+      "start": 366.932,
+      "end": 371.217,
+      "subtitle": "Remote wakeup cannot be sent in the first 5 milliseconds after suspend.",
+      "spoken": "Remote wakeup cannot be sent in the first 5 milliseconds after suspend."
     }
   ]
 }

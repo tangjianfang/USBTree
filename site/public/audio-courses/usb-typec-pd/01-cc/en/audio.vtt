@@ -1,0 +1,200 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.771
+Every number follows the spec-check table in the show notes.
+
+00:00:09.031 --> 00:00:13.315
+This album is Type-C and USB PD. This is episode one.
+
+00:00:13.575 --> 00:00:19.166
+Before SuperSpeed training starts, the plug must settle orientation and who supplies power.
+
+00:00:19.426 --> 00:00:23.666
+That happens on the CC pins, not on D+ and D−.
+
+00:00:24.517 --> 00:00:30.171
+A receptacle has two CC pins. The cable connects only one of them to the plug's CC.
+
+00:00:30.431 --> 00:00:36.805
+The source puts Rp on CC, the sink puts Rd. The connected pin shows which way the plug went in.
+
+00:00:37.065 --> 00:00:45.077
+Default current is not always 500 milliamps. SuperSpeed single-lane is 900, dual-lane 1.5 amps.
+
+00:00:45.337 --> 00:00:50.692
+The default pull-up to 3.3 volts is 36 kilohms, not 56 kilohms.
+
+00:00:50.952 --> 00:00:56.761
+Attach takes 100 to 200 milliseconds to confirm. Detach takes only 10 to 20.
+
+00:00:57.611 --> 00:01:02.221
+CC1 and CC2 on a Type-C receptacle are separate pins.
+
+00:01:02.481 --> 00:01:06.294
+The cable plug connects its A5 CC pin to only one of them.
+
+00:01:06.554 --> 00:01:13.678
+Section 4.5.3.2.2: a source plug ties CC to VBUS through Rp.
+
+00:01:13.938 --> 00:01:16.745
+A sink plug ties CC to ground through Rd.
+
+00:01:17.005 --> 00:01:22.889
+A source places Rp on both receptacle CC pins, and watches which one gets pulled down.
+
+00:01:23.149 --> 00:01:27.631
+The pulled-down pin is the one the cable connected, and that sets the orientation.
+
+00:01:27.891 --> 00:01:33.078
+If the other pin shows Ra, an electronically marked cable is asking for VCONN.
+
+00:01:33.338 --> 00:01:39.123
+Ra to ground is 800 ohms to 1.2 kilohms, Table 4-29.
+
+00:01:39.383 --> 00:01:45.242
+Rd on both sides, or Rp on both sides, is a debug accessory, not a normal device.
+
+00:01:45.502 --> 00:01:50.303
+Audio Adapter Accessory Mode has been deprecated since version 2.3.
+
+00:01:50.563 --> 00:01:55.644
+Do not keep using "Ra on both CC pins" as a current test for an audio accessory.
+
+00:01:56.494 --> 00:02:02.066
+Table 4-27. A source can use a current source, or a resistor.
+
+00:02:02.326 --> 00:02:08.106
+Default power: a current source of 80 microamps, plus or minus 20 percent.
+
+00:02:08.366 --> 00:02:16.677
+Pulled up to 4.75 to 5.5 volts, the resistor is 56 kilohms, plus or minus 20 percent.
+
+00:02:16.937 --> 00:02:25.249
+Pulled up to 3.3 volts, plus or minus 5 percent, it is 36 kilohms, plus or minus 20 percent.
+
+00:02:25.509 --> 00:02:30.445
+Saying 56 kilohms goes to 3.3 volts is the reverse of this table.
+
+00:02:30.705 --> 00:02:38.045
+1.5 amps at 5 volts: a current source of 180 microamps, plus or minus 8 percent.
+
+00:02:38.305 --> 00:02:44.809
+Near 5 volts the resistor is 22 kilohms. To 3.3 volts it is 12 kilohms.
+
+00:02:45.069 --> 00:02:48.327
+Those two resistors are plus or minus 5 percent.
+
+00:02:48.587 --> 00:02:55.822
+3.0 amps at 5 volts: 330 microamps. Near 5 volts it is 10 kilohms,
+
+00:02:56.083 --> 00:02:59.769
+and to 3.3 volts it is 4.7 kilohms.
+
+00:03:00.029 --> 00:03:06.499
+Section 2.3.4: default current follows the high-power configuration in the USB specs.
+
+00:03:06.759 --> 00:03:14.597
+A USB 2.0 port gives 500 milliamps. USB 3.2 single-lane gives 900 milliamps,
+
+00:03:14.857 --> 00:03:17.445
+and dual-lane gives 1.5 amps.
+
+00:03:17.705 --> 00:03:25.176
+The 1.5 and 3.0 amp levels are mainly for charging. A sink may vary its load up to that value.
+
+00:03:25.436 --> 00:03:30.844
+The default level is still managed by the host, through low power, high power, and suspend.
+
+00:03:31.104 --> 00:03:38.785
+You cannot pass 3 amps by making Rp smaller. That needs PD and an e-marked cable. Next episode.
+
+00:03:39.635 --> 00:03:45.808
+Table 4-28. Rd is nominally 5.1 kilohms in every case.
+
+00:03:46.068 --> 00:03:50.287
+A plus or minus 20 percent resistor cannot detect the current level.
+
+00:03:50.547 --> 00:03:54.566
+A plus or minus 10 percent resistor can detect the current level.
+
+00:03:54.826 --> 00:04:00.324
+A 1.1 volt clamp can also act as Rd, but it blocks PD communication.
+
+00:04:00.584 --> 00:04:04.150
+Once PD is possible, the clamp must switch to a resistor.
+
+00:04:04.410 --> 00:04:11.293
+So 5.1 kilohms at 10 percent is the kind that reads current. It is not the only legal Rd.
+
+00:04:11.553 --> 00:04:21.557
+For Rd in a plug, the clause says 5.1 kilohms, plus or minus 20 percent. Section 4.5.3.2.1.
+
+00:04:22.406 --> 00:04:29.779
+Table 4-34. Confirming attach, tCCDebounce is 100 to 200 milliseconds.
+
+00:04:30.039 --> 00:04:35.571
+A sink confirming detach uses tPDDebounce, only 10 to 20 milliseconds.
+
+00:04:35.831 --> 00:04:40.937
+When a sink sees CC go open and stay that long, it decides the partner has left.
+
+00:04:41.197 --> 00:04:46.816
+The attach window is much longer, so contact bounce settles before it counts as a connection.
+
+00:04:47.076 --> 00:04:55.417
+A dual-role port toggles source and sink. One round trip, tDRP, is 50 to 100 milliseconds.
+
+00:04:55.677 --> 00:05:02.415
+The share of time spent advertising as a source is 30 to 70 percent. Table 4-33.
+
+00:05:02.675 --> 00:05:06.014
+The role swap itself takes no more than 1 millisecond.
+
+00:05:06.274 --> 00:05:11.228
+A self-powered port entering error recovery stays off for 25 milliseconds.
+
+00:05:11.488 --> 00:05:16.985
+If the previous state was supplying VCONN, the source stays off for 240 milliseconds.
+
+00:05:17.245 --> 00:05:23.654
+When a sink sees Rp change, while BMC is on CC or BMC idle cannot be detected,
+
+00:05:23.914 --> 00:05:26.065
+it waits 10 to 20 milliseconds.
+
+00:05:26.325 --> 00:05:30.899
+When it can see BMC idle, that wait may be 0 to 5 milliseconds.
+
+00:05:31.159 --> 00:05:33.985
+Both are called tRpValueChange.
+
+00:05:34.835 --> 00:05:40.669
+The cable connects only one CC. The source uses Rp to see which one Rd pulls down.
+
+00:05:40.929 --> 00:05:47.997
+The default pull-up to 3.3 volts is 36 kilohms. 56 kilohms goes to around 5 volts.
+
+00:05:48.257 --> 00:05:54.866
+Default current is 500, 900, or 1.5 amps, depending on SuperSpeed and lane count.
+
+00:05:55.126 --> 00:06:01.609
+An Rd that reads current levels is plus or minus 10 percent. 20 percent and the clamp cannot.
+
+00:06:01.869 --> 00:06:07.701
+Attach is 100 to 200 milliseconds. Detach is 10 to 20 milliseconds.
+
+00:06:07.961 --> 00:06:12.446
+Error recovery while supplying VCONN is 240 milliseconds.
+
+00:06:13.296 --> 00:06:17.217
+Next episode covers electronic markers and alternate modes.
+
+00:06:17.477 --> 00:06:22.915
+Full-featured cables, and cables rated above 3 amps, must be electronically marked.
+
+00:06:23.175 --> 00:06:27.902
+Once a contract is in place, only the VCONN source can still talk to the cable.
+

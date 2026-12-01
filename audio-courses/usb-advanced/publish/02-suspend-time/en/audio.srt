@@ -1,0 +1,244 @@
+1
+00:00:00,400 --> 00:00:05,529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+2
+00:00:05,789 --> 00:00:08,771
+Every number follows the spec-check table in the show notes.
+
+3
+00:00:09,031 --> 00:00:12,911
+This album is USB Advanced. This is episode two.
+
+4
+00:00:13,171 --> 00:00:17,891
+The Intermediate course already separated suspend current from the remote-wake conditions.
+
+5
+00:00:18,151 --> 00:00:23,341
+This one adds how a high-speed device tells suspend from reset, and how resume ends.
+
+6
+00:00:24,191 --> 00:00:33,101
+After 3.0 ms of high-speed idle, a device reverts to full-speed termination by 3.125 ms.
+
+7
+00:00:33,361 --> 00:00:38,515
+Then it samples: J means suspend, SE0 means reset.
+
+8
+00:00:38,775 --> 00:00:44,674
+Full- and low-speed resume ends with a low-speed EOP. High-speed resume goes straight to idle.
+
+9
+00:00:44,934 --> 00:00:50,465
+After resume, software must leave the freshly woken device alone for 10 milliseconds.
+
+10
+00:00:50,725 --> 00:00:56,575
+A device doing remote wakeup lets go into high impedance. It does not drive J itself.
+
+11
+00:00:57,425 --> 00:01:02,352
+At first, the idle a high-speed device sees cannot be told apart from reset.
+
+12
+00:01:02,612 --> 00:01:11,802
+Section 7.1.7.6: after 3.0 ms or more of high-speed idle, it must start reverting to full-speed.
+
+13
+00:01:12,062 --> 00:01:20,914
+It must finish by 3.125 milliseconds. That is TWTREV, the same window as in the reset episode.
+
+14
+00:01:21,174 --> 00:01:26,116
+To revert, it disconnects high-speed termination and connects the D+ pull-up.
+
+15
+00:01:26,376 --> 00:01:34,229
+Then it samples within 100 to 875 microseconds. That is TWTRSTHS.
+
+16
+00:01:34,489 --> 00:01:37,536
+If it sees full-speed J, it stays in suspend.
+
+17
+00:01:37,796 --> 00:01:44,312
+If it sees SE0, the port is driving reset, and it goes on to the high-speed detection handshake.
+
+18
+00:01:44,572 --> 00:01:50,223
+So chirp is not a step in suspend. It only happens when the sample shows SE0.
+
+19
+00:01:50,483 --> 00:01:56,358
+The device must remember it was high-speed before suspend. On resume, there is no new handshake.
+
+20
+00:01:57,208 --> 00:02:04,288
+In global suspend, a high-speed downstream port goes to full-speed idle after 3.0 ms idle.
+
+21
+00:02:04,548 --> 00:02:09,686
+Full-speed disconnect detection waits another 1.0 millisecond before it is enabled.
+
+22
+00:02:09,946 --> 00:02:18,516
+Section 7.1.7.6.1: first be sure the device is in full-speed idle, to avoid a false disconnect.
+
+23
+00:02:18,776 --> 00:02:20,376
+Selective suspend is different.
+
+24
+00:02:20,636 --> 00:02:24,216
+As soon as the port receives SetPortFeature PORT_SUSPEND,
+
+25
+00:02:24,476 --> 00:02:28,568
+it goes to full-speed idle at once, and blocks downstream activity.
+
+26
+00:02:28,828 --> 00:02:35,362
+Full-speed disconnect detection waits until that port has sat in full-speed idle for 4.0 ms.
+
+27
+00:02:35,622 --> 00:02:39,568
+That is section 7.1.7.6.2.
+
+28
+00:02:39,828 --> 00:02:46,663
+Global is "after 3 milliseconds, wait 1 more". Selective is "switch at once, then wait 4".
+
+29
+00:02:46,923 --> 00:02:52,859
+If an analyzer shows a disconnect as suspend begins, check if detection was enabled too early.
+
+30
+00:02:53,709 --> 00:03:02,143
+Section 7.1.7.7: the resume signal is still K, driven by the host for at least 20 milliseconds.
+
+31
+00:03:02,403 --> 00:03:03,853
+It can end in two ways.
+
+32
+00:03:04,113 --> 00:03:09,652
+If the link was low- or full-speed before suspend, it ends with a low-speed end of packet.
+
+33
+00:03:09,912 --> 00:03:13,973
+That is two low-speed bit times of SE0, then J.
+
+34
+00:03:14,233 --> 00:03:18,211
+If it was high-speed before suspend, it goes straight to high-speed idle.
+
+35
+00:03:18,471 --> 00:03:24,067
+The SE0-to-J edge at the end of a full-speed resume is left out on a high-speed link.
+
+36
+00:03:24,327 --> 00:03:30,179
+Within two low-speed bit times after K turns to SE0, the device is back in high-speed.
+
+37
+00:03:30,439 --> 00:03:32,402
+There is no new negotiation.
+
+38
+00:03:32,662 --> 00:03:36,397
+The inactivity timer starts only after those two bit times.
+
+39
+00:03:36,657 --> 00:03:43,152
+The host must then send SOF within 3 ms of idle, or the whole high-speed tree suspends again.
+
+40
+00:03:43,412 --> 00:03:49,888
+One more layer for software: for 10 ms after resume, do not access the bus segment just woken.
+
+41
+00:03:50,148 --> 00:03:57,676
+That 10 milliseconds is TRSMRCY. It is software recovery time, not the length of K.
+
+42
+00:03:57,936 --> 00:04:04,657
+If firmware starts a control transfer at 3 ms, it breaks this rule, not the 20 ms one.
+
+43
+00:04:05,507 --> 00:04:11,025
+Before a device starts a wakeup, the bus must have been continuously idle for 5 milliseconds.
+
+44
+00:04:11,285 --> 00:04:15,987
+Then the device drives K for at least 1 and at most 15 milliseconds.
+
+45
+00:04:16,247 --> 00:04:22,070
+To finish, the device puts its driver into high impedance. It does not drive the bus to J.
+
+46
+00:04:22,330 --> 00:04:29,582
+Section 7.1.7.7 says "stop driving". It does not say send an end of packet.
+
+47
+00:04:29,842 --> 00:04:35,757
+The upstream hub starts repeating it within 1 millisecond. That is TURSM.
+
+48
+00:04:36,017 --> 00:04:42,008
+An intermediate hub drives upstream for at least 1 ms, while its downstream port keeps driving.
+
+49
+00:04:42,268 --> 00:04:48,656
+Within 15 ms of first driving upstream, it must stop, and reverse to drive downstream instead.
+
+50
+00:04:48,916 --> 00:04:55,113
+The controlling hub really owns the timing. It makes sure K lasts at least 20 ms in total,
+
+51
+00:04:55,373 --> 00:04:57,361
+then ends it by the rules above.
+
+52
+00:04:57,621 --> 00:05:03,015
+So the device's 15 milliseconds means "I let go", not "the whole resume is over".
+
+53
+00:05:03,275 --> 00:05:09,119
+Connect or disconnect can make a hub send a resume, if it is enabled as a remote-wake source.
+
+54
+00:05:09,969 --> 00:05:18,852
+After 3 ms of high-speed idle, revert to full-speed. Sampling J means suspend, SE0 means reset.
+
+55
+00:05:19,112 --> 00:05:25,100
+Global suspend enables disconnect detection 1 millisecond later. Selective suspend waits 4.
+
+56
+00:05:25,360 --> 00:05:32,614
+Low- and full-speed end with a low-speed EOP. High-speed skips the J, back in two LS bit times.
+
+57
+00:05:32,874 --> 00:05:36,358
+Software then leaves the device alone for 10 more milliseconds.
+
+58
+00:05:36,618 --> 00:05:42,722
+A remote-waking device ends in high impedance. The controlling hub fills out the 20 ms.
+
+59
+00:05:43,572 --> 00:05:46,457
+Next episode covers transaction timeouts.
+
+60
+00:05:46,717 --> 00:05:52,792
+The Intermediate course already separated 16 and 18 from 736 and 816.
+
+61
+00:05:53,052 --> 00:05:59,557
+This one adds packet gaps in the same and opposite directions, and the 100 ms connect debounce.
+

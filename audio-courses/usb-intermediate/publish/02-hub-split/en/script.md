@@ -1,101 +1,183 @@
-# Episode 2. Split transactions
+# Episode 2. Hubs and split transactions
 
 ## Opening
 
 This voice is Azure Ava, a synthesized voice, not a human host.
 
-Numbers follow the spec-check table in the show notes.
+Every number follows the spec-check table in the show notes.
 
-A high-speed hub contains a translator.
+This album is USB Intermediate. This is episode two.
 
-This episode is why, and how the host uses it.
+Last time, a port could already see a low-speed or full-speed device.
+
+This time: how a high-speed hub finishes slow transactions on their behalf.
+
+SuperSpeed has no such splitting. Do not treat the two hub generations as one.
 
 ## You will learn
 
-A slow device must not hold the 480 megabit bus.
+If a full- or low-speed transaction held the high-speed bus directly, microframes would choke.
 
-A split has a start and a complete.
+The host sends a start-split first, and a complete-split later.
 
-One translator, or one per port, changes who waits.
+The slow transaction in between happens at the hub's transaction translator.
 
-SuperSpeed does not use this path.
+If a complete-split arrives too early, the high-speed side may answer NYET.
 
-## Chapter: The problem
+Single-TT versus multi-TT is told by bDeviceProtocol: 1 or 2.
 
-The upstream port of a high-speed hub runs at high speed.
+## Chapter: Why split it in two
 
-A downstream port may hold a full-speed keyboard, or a low-speed mouse.
+A high-speed microframe is 125 microseconds.
 
-If that device holds the upstream bus, every high-speed device waits.
+One full-speed transaction, counted in full-speed bit times, takes far longer.
 
-The translator turns the high-speed description into a real slow transaction.
+If the host waited on the high-speed wires for it, every other high-speed device would wait.
 
-The slow work happens on the small bus below the hub.
+The transaction translator takes the job over.
 
-The high-speed bus is used only to start, and to collect the result.
+Only high-speed hubs have one. Full-speed hubs do not.
 
-## Chapter: Two beats
+Between host and translator, the packets are still high-speed.
 
-The first beat is the start split. The host hands the description to the translator.
+Only between translator and downstream device is it full- or low-speed.
 
-A split has a start and a complete, so a slow device does not hold the high-speed bus.
+So an analyzer between host and hub sees split tokens.
+
+Between the hub and a flash drive, it sees an ordinary full-speed transaction.
+
+When the two views do not match, it is often because you only probed one side.
+
+## Chapter: Start-split and complete-split
+
+The split token is in USB 2.0, section 8.4.2.
+
+The host splits a slow transaction into a start-split and a complete-split.
 
 ```mermaid
 flowchart TB
-H["Host"]:::host
-Ss["Start split"]:::state
-Tt["Translator"]:::hw
-Cs["Complete split"]:::host
-H --> Ss --> Tt --> Cs
+Ss["SSPLIT plus token"]:::host
+Tt["TT runs FS or LS"]:::hw
+Cs["CSPLIT"]:::host
+Rs["Result or NYET"]:::state
+Ss --> Tt --> Cs --> Rs
 classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
 classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
+classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
 
-The translator runs the real transaction on the full-speed or low-speed side.
+A start-split is called SSPLIT. A complete-split is CSPLIT.
 
-The second beat is the complete split. The host comes back for the result.
+Take a bulk or control IN as the example.
 
-The lesson draws start, then run, then collect.
+The host sends a start-split, then the IN token.
 
-The host budgets the slow device into microframes.
+The translator records the request and asks the device during its own full-speed frame.
 
-The translator also keeps a full-speed frame. The two schedules are not one table.
+The data packet the device returns waits inside the translator.
+
+Later, the host sends a complete-split, then the same IN token.
+
+Only then does the translator hand the data and handshake back to the high-speed bus.
+
+For OUT, the data packet rides along with the start-split.
+
+The complete-split brings back the downstream handshake.
+
+The host never sits idle on the high-speed wires through the slow device's bit times.
+
+The scheduler must place the complete-split after the translator has had time to finish.
+
+## Chapter: NYET and ERR
+
+If a complete-split comes too early, the translator has no result yet.
+
+The high-speed side may answer NYET. The spec's split state diagram labels this "CS Earlier".
+
+The host should send the complete-split again later, not treat it as failure.
+
+High-speed bulk OUT also has a NYET, but there it answers an OUT data packet.
+
+It means: this packet is taken, but there is no room for the next. The host then asks with PING.
+
+PING's own answer is still ACK or NAK, never NYET.
+
+Do not file those two NYETs as the same action.
+
+If the downstream transaction fails, the high-speed handler can return an ERR handshake.
+
+A chapter 11 figure note: on a full-speed transaction error, the high-speed side returns ERR.
+
+ERR is a token identifier, listed in the table in section 8.3.1.
+
+It is not STALL. STALL is the endpoint itself refusing the request.
+
+When you see ERR, first check the downstream segment for CRC errors or timeouts.
+
+Do not start by clearing an endpoint halt.
 
 ## Chapter: One translator, or one per port
 
-A single translator is shared by every downstream port.
+Every high-speed hub must support a single translator.
 
-One busy slow device makes the other slow ports queue.
+Section 11.23.1: with a single translator, bDeviceProtocol is 1.
 
-A multi translator gives each port its own.
+The interface protocol is 0.
 
-A keyboard on one port then cannot stall a disk on another.
+With multiple translators, the device protocol is 2.
 
-The lesson says a multi translator sets bDeviceProtocol to 2.
+It has two interface settings. The first has interface protocol 1, and still works as single-TT.
 
-That is a lesson field. This episode invents no spec table number.
+The second has interface protocol 2, and only that one works as multi-TT.
 
-## Chapter: Why 3.x does not use it
+The organization must not be changed while full- or low-speed transactions are in progress.
 
-A USB 3.x hub is two halves.
+On a single-TT hub, full-speed devices on several ports share one full-speed frame.
 
-The SuperSpeed half routes a packet. It does not broadcast to every port.
+If a camera on one port fills the translator, a flash drive on another port slows down too.
 
-Full speed and low speed stay on the USB 2.0 half, and the translator stays there.
+Multi-TT gives each port its own time domain. It does not raise the line speed to high-speed.
 
-Splits did not vanish. They no longer cover the SuperSpeed domain.
+The device is still full-speed. It just no longer fights its neighbors for one translator.
+
+In a capture, check the protocol code in the device descriptor before blaming this.
+
+## Chapter: How this ties to enumeration
+
+When a slow device sits on a high-speed hub, port status bit 9 or bit 10 tells its speed.
+
+Reset and chirp decide which speed it finally settles on.
+
+If chirp does not succeed, the device stays at full-speed, and every later transaction is split.
+
+The host controller's schedule then mixes high-speed transactions with split transactions.
+
+Periodic transfers, interrupt and isochronous, reserve time when a configuration is chosen.
+
+If the translator's frame cannot fit them, the host rejects the configuration outright.
+
+Bulk has no reservation. It queues behind periodic traffic, at full-speed rates at best.
+
+Plug the device straight into a root port and try again.
+
+If it is slow only through this hub, the translator is worth checking.
 
 ## Recap
 
-A split keeps a slow device off the high-speed bus.
+Split transactions keep slow devices from tying up the high-speed bus.
 
-The host starts it, then comes back.
+The start-split hands the work to the translator. The complete-split fetches the result.
 
-Multi means per port. Single means shared.
+A complete-split that is too early can get NYET. A downstream error can get ERR.
 
-SuperSpeed routes. It does not split.
+Protocol 1 is single-TT. Protocol 2 is multi-TT.
+
+On a single-TT hub, one full-speed device can slow down the other slow devices on that hub.
 
 ## Next
 
-Next is power: how long idle means suspend, and what remote wake must be granted.
+Next episode leaves forwarding behind and covers suspend.
+
+After more than 3.0 milliseconds of bus idle, a device must begin entering suspend.
+
+Remote wakeup cannot be sent in the first 5 milliseconds after suspend.

@@ -1,0 +1,75 @@
+[00:00.40]This voice is Azure Ava, a synthesized voice, not a human host.
+[00:05.79]Every number follows the spec-check table in the show notes.
+[00:09.03]This album is Type-C and USB PD. This is episode four.
+[00:13.82]Last episode's charger ports only offered current at 5 volts.
+[00:18.00]PD negotiates voltage and current on CC. Until then, the sink stays at Type-C's 5 volt default.
+[00:26.30]The bit rate is nominally 300 kbps, allowed from 270 to 330.
+[00:33.19]The preamble is 64 alternating zeros and ones, without 4b5b coding.
+[00:39.28]A 16-bit header: extended, object count, message ID, power role, spec revision, data role, type.
+[00:48.43]GoodCRC copies the ID of the message just received. Without a GoodCRC, the sender retries.
+[00:55.44]The first power object must be the 5 volt fixed supply, with current in 10 milliamp units.
+[01:01.57]An explicit contract exists only after PS_RDY. Standard Power Range goes up to 100 watts,
+[01:08.32]and Extended Power Range to 240 watts.
+[01:12.42]PD uses BMC on CC, half-duplex.
+[01:16.25]The table's bit rate, fBitRate, is 270 minimum, 300 nominal, 330 maximum,
+[01:24.10]in kilobits per second.
+[01:25.74]The preamble is 64 alternating bits, starting with 0. Chapter 5 says it is not 4b5b coded.
+[01:33.55]After the preamble come 4b5b symbols, which form the SOP.
+[01:38.35]The message header is 16 bits. Table 6.2.
+[01:42.64]Bit 15 is Extended. 0 means a control or data message, 1 means an extended message.
+[01:49.34]Bits 14 to 12 are the number of 32-bit data objects.
+[01:53.93]Bits 11 to 9 are the message ID, the sender's own rolling counter.
+[01:58.48]Bit 8 is the power role: 0 sink, 1 source. A receiver must not soft reset over a wrong bit here.
+[02:06.44]Bits 7 and 6 are the spec revision. Binary 10 means 3.x. 00 is deprecated,
+[02:14.12]and is read as 2.0 when received.
+[02:17.46]Bit 5 is the data role: 0 upstream, 1 downstream.
+[02:21.92]If a received data role equals your own current role, and the message is not GoodCRC,
+[02:27.57]perform Type-C error recovery.
+[02:29.91]Bits 4 to 0 are the message type. Extended and the object count decide which table to read.
+[02:36.97]With an object count of 0, read Table 6.4.
+[02:40.83]GoodCRC is 1. Accept is 3. Reject is 4.
+[02:45.36]PS_RDY is 6.
+[02:47.12]GoodCRC means the last message arrived intact. Its ID copies the received one. Section 6.3.1.
+[02:56.08]The sender starts waiting for GoodCRC at the end of its own packet.
+[03:00.28]The receiver must start sending the preamble within tTransmit.
+[03:04.10]Cable plugs do not retry. Large unchunked extended messages do not retry either.
+[03:10.16]Other messages may be retried. The retry counter limit is 2.
+[03:14.78]That is nRetryCount in Table 7.12.
+[03:18.23]With an object count above 0 and not extended, read Table 6.5.
+[03:23.56]Source_Capabilities is 1. Request is 2.
+[03:27.03]Vendor_Defined is 15.
+[03:29.08]Section 6.4.1: the first power object must be a vSafe5V fixed supply.
+[03:36.00]Fixed-supply maximum current is in 10 milliamp units. See the field table in section 6.4.1.
+[03:43.39]Per the glossary, Standard Power Range tops out at 100 watts, Extended Power Range at 240.
+[03:50.34]If a port can exceed 100 watts but the cable is not EPR rated, it must offer at most 100 watts.
+[03:58.11]Before the first explicit contract, the source sends capabilities on its SourceCapabilityTimer.
+[04:04.12]The interval is tTypeCSendSourceCap: 100 minimum, 150 nominal,
+[04:09.76]200 milliseconds maximum.
+[04:12.09]When GoodCRC for those capabilities arrives, the timer stops and the source waits for Request.
+[04:17.94]After 50 attempts in a row with no GoodCRC,
+[04:21.76]the source may switch to tTypeCSendSourceCapIdle.
+[04:25.80]That idle interval is 100 milliseconds minimum, 5 seconds maximum. nCapsCount is the 50.
+[04:33.05]Messages that need an answer use the SenderResponseTimer.
+[04:36.64]tSenderResponse is 27 milliseconds minimum, 50 milliseconds maximum.
+[04:42.48]The spec's example is Get_Source_Cap.
+[04:45.05]That window is not the PPS keep-alive. The keep-alive is in seconds, next episode.
+[04:51.12]After the source accepts a new request, PS_RDY must arrive within tPSTransition.
+[04:57.32]Standard Power: 450 minimum, 500 nominal, 550 milliseconds maximum.
+[05:04.52]Timing starts at the end of the GoodCRC packet that acknowledges Accept.
+[05:09.57]It stops at the end of the GoodCRC packet that acknowledges PS_RDY. Section 7.31.5.1.
+[05:17.94]On timeout, a hard reset follows, back to USB default operation.
+[05:23.19]Hard reset is retried at most nHardResetCount times, which is 2.
+[05:28.23]The no-response timer is 4.5 to 5.5 seconds, 5 seconds nominal.
+[05:34.09]An explicit contract is only established after PS_RDY is acknowledged. Before that,
+[05:40.30]the sink uses the 5 volt current advertised by Type-C.
+[05:44.01]If an analyzer shows only Source Capabilities and GoodCRC,
+[05:48.37]with no Request, the contract has not started.
+[05:51.59]With Accept but no PS_RDY, the voltage should not have jumped to 9 or 15 volts yet.
+[05:58.20]Bit rate 270 to 330 kbps. A 64-bit preamble, not 4b5b coded.
+[06:06.45]GoodCRC copies the ID. Fixed current is in 10 milliamp units. The first PDO must be 5 volts.
+[06:14.44]Capabilities repeat every 100 to 200 milliseconds. After 50 unanswered, as slow as 5 seconds.
+[06:22.75]The answer window is 27 to 50 milliseconds. The power transition window is 450 to 550.
+[06:31.07]No PS_RDY, no explicit contract. Standard Power is 100 watts, Extended is 240.
+[06:39.89]Next episode is PPS.
+[06:41.98]A sink requests voltage in 20 millivolt steps. A source advertises in 100 millivolt steps.
+[06:48.97]Keep-alive: request again within 10 seconds. After 12 to 15 silent seconds, the source resets.

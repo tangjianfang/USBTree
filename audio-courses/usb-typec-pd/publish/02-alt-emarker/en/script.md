@@ -4,71 +4,144 @@
 
 This voice is Azure Ava, a synthesized voice, not a human host.
 
-Numbers follow the spec-check table in the show notes.
+Every number follows the spec-check table in the show notes.
 
-CC answered orientation and current.
+This album is Type-C and USB PD. This is episode two.
 
-Display, or higher power, is a separate talk.
+Last time, Rp could advertise at most 3 amps.
+
+If a cable must carry more, or is full-featured, its plug needs a chip that answers questions.
 
 ## You will learn
 
-Alternate mode carries another protocol.
+Full-featured cables, and cables rated above 3 amps, are electronically marked.
 
-It starts after PD. It is not there at plug-in.
+The marker chip answers on SOP prime. Ports use SOP. The far cable end uses SOP double prime.
 
-The lesson requires a marker for the higher current.
+Before an explicit contract, the source may query the cable. After it, only the VCONN source.
 
-## Chapter: A mode is not a second USB device
+Alternate modes use vendor-defined messages: discover identity and modes first, then enter.
 
-Alternate mode lets the same plug carry another protocol.
+Standard Power 5 amp cables are deprecated, replaced by Extended Power capable cables.
 
-Alternate mode starts after a PD contract. A marked cable is required for the higher current.
+## Chapter: Who must carry a marker
+
+Section 4.9: every full-featured Type-C cable must be electronically marked.
+
+SOP prime addresses the cable. After the contract, only the VCONN source may ask.
 
 ```mermaid
 flowchart TB
-Pd["PD contract"]:::state
-Alt["Alternate mode"]:::host
-Mark["E-marker"]:::hw
-Fall["No marker, lower current"]:::note
-Pd --> Alt
-Pd --> Mark
-Mark -.-> Fall
-classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
+Src["Source"]:::host
+Sop["SOP to port"]:::state
+Prime["SOP prime to eMarker"]:::hw
+Src --> Sop
+Src --> Prime
 classDef host fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+classDef state fill:#dcfce7,stroke:#16a34a,color:#14532d
 classDef hw fill:#cffafe,stroke:#0891b2,color:#164e63
-classDef note fill:#f3f4f6,stroke:#6b7280,color:#374151
 ```
 
-Display is the usual example.
+A USB 2.0 Type-C cable may have a marker, but does not have to.
 
-It is not a second USB device appearing on the bus.
+The introduction adds: full-featured, or rated above 3 amps, means electronically marked.
 
-The lesson's order is: PD first, then the mode.
+So "up to 3 amps needs no chip" is only true for cables that are not full-featured.
 
-Without that step, do not hunt for it in the enumeration log.
+A SuperSpeed cable is full-featured, so it needs a marker even below 3 amps.
 
-## Chapter: Electronic marker
+The marker chip answers a Discover Identity sent to SOP prime.
 
-The lesson says a cable above 60 watts, or one that wants 5 amps, needs a marker.
+It reports current capability, performance, and vendor.
 
-With no marker, the source falls back to 3 amps.
+Existing Standard Power 5 amp cables are deprecated, replaced by Extended Power cables.
 
-The lesson gives no spec table number for that sentence.
+A note says the intent is that every 5 amp cable is an Extended Power capable version.
 
-Treat it as a knowledge-tree rule. Do not invent a section.
+If an analyzer shows SOP but no SOP prime, nobody asked the cable, or it has no chip.
 
-The marker chip is powered from VCONN.
+## Chapter: Before and after the contract, who may talk to the cable
 
-VCONN is not the same rail as VBUS.
+Before an explicit contract, the power source may use SOP prime to discover the cable.
+
+After the contract, only the VCONN source may talk to SOP prime and SOP double prime.
+
+That is section 4.9, which points to section 6.1.1.
+
+Becoming the downstream-facing data role does not grant the right to query the cable.
+
+To query the cable, become the VCONN source first. VCONN swap is a separate message.
+
+Once a cable can use VCONN, it must run only from VCONN, not keep relying on VBUS.
+
+If VCONN arrives later than VBUS, the cable must switch over within tVCONNSwitch.
+
+We will not give a millisecond value for tVCONNSwitch. Its table is not in that section.
+
+Without VCONN, a cable must not disturb sink detection, current advertising, or PD on CC.
+
+## Chapter: An alternate mode lends out the SuperSpeed pins
+
+An alternate mode lets the SuperSpeed pin pairs carry a different protocol.
+
+USB 2.0 D+ and D− stay in place, so without an alternate mode,
+
+the device can still be used as ordinary USB.
+
+Entry uses vendor-defined messages, type value 15. The power episodes recheck the message table.
+
+The usual commands are Discover Identity, Discover SVIDs, Discover Modes, and Enter Mode.
+
+Query the cable with SOP prime. Query the port with SOP.
+
+Only after the port accepts Enter Mode do both sides flip their switches to the new protocol.
+
+Flip before the ACK, and the partner still waits for SuperSpeed training. The link errors out.
+
+In a capture, the DisplayPort alternate mode ID is 0xFF01.
+
+The Type-C spec body only uses DisplayPort as an example in an appendix,
+
+and does not define that hex value in its main text.
+
+## Chapter: How this relates to current
+
+Rp's 3 amps is the top of Type-C current advertising. Above that come PD power objects.
+
+If a power object offers more than 3 amps, the source must first know the cable allows it.
+
+Sending 5 amps without knowing the cable's capability overloads an unmarked cable.
+
+After its first contract, an Extended Power source must also discover the cable plug in time.
+
+That limit is in the PD timers: 2 seconds.
+
+Its name is tEPRSourceCableDiscovery.
+
+It is counted from the GoodCRC that acknowledges PS_RDY.
+
+That is PD spec section 7.31.18.4.
+
+So the e-marker is not asked once and forgotten. An Extended Power contract asks again.
 
 ## Recap
 
-Alternate mode comes after PD.
+Full-featured cables, or cables rated above 3 amps, must be electronically marked.
 
-The lesson says a high-power cable needs a marker, or the source falls back to 3 amps.
+SOP is for ports, SOP prime for the cable. After a contract, only the VCONN source asks it.
 
-There is no spec table number. Do not invent one.
+Alternate modes discover identity, SVIDs, and modes, and rewire the pins only after acceptance.
+
+DisplayPort's FF01 is a value from the knowledge base.
+
+Standard Power 5 amp cables are deprecated. Extended Power cable discovery has a 2 second limit.
 
 ## Next
 
-Next leaves Type-C for the older BC 1.2 charger detect.
+Next episode leaves Type-C's CC and goes back to charging on older Type-A ports.
+
+BC 1.2 primary detection is not just "check whether D+ and D− are shorted".
+
+The device puts 0.5 to 0.7 volts on D+,
+
+then compares D− against 0.25 to 0.4 volts.

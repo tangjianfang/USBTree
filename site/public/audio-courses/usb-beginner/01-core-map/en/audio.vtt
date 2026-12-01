@@ -1,0 +1,281 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.529
+This voice is Azure Ava, a synthesized voice, not a human host.
+
+00:00:05.789 --> 00:00:08.567
+Numbers follow the spec-check table in the show notes.
+
+00:00:08.827 --> 00:00:12.901
+This album is a first pass through USB, in six episodes.
+
+00:00:13.161 --> 00:00:17.322
+This episode draws the map. It does not ask you to memorize tables.
+
+00:00:18.172 --> 00:00:20.459
+On this bus, the host speaks first.
+
+00:00:20.720 --> 00:00:23.134
+Read the speed, not only the version number.
+
+00:00:23.394 --> 00:00:27.104
+There are three roles, and a limit on how many devices fit.
+
+00:00:27.364 --> 00:00:30.714
+Host and device each have three layers, lined up.
+
+00:00:31.564 --> 00:00:35.445
+USB is a polled bus. A device does not grab the wire.
+
+00:00:35.705 --> 00:00:39.013
+Every transaction starts with a token from the host.
+
+00:00:39.273 --> 00:00:41.677
+A keyboard looks like it interrupts the computer.
+
+00:00:41.937 --> 00:00:44.108
+The computer is asking it, on a schedule.
+
+00:00:44.368 --> 00:00:47.788
+The device is more active only for remote wake after suspend.
+
+00:00:48.048 --> 00:00:52.261
+NAK, interrupt transfers, and PING still follow this rule.
+
+00:00:52.521 --> 00:00:55.782
+When something fails, ask first whether the host asked.
+
+00:00:56.632 --> 00:00:59.504
+The back of an old PC had a row of ports.
+
+00:00:59.764 --> 00:01:03.663
+Serial, parallel, PS/2, and a game port.
+
+00:01:03.923 --> 00:01:07.765
+USB wanted one plug, hot-plug, and power on the cable.
+
+00:01:08.025 --> 00:01:10.711
+Several devices can share the bus through a hub.
+
+00:01:10.971 --> 00:01:13.928
+Type-C and USB PD later raise the power.
+
+00:01:14.189 --> 00:01:16.562
+Alternate modes can carry other protocols.
+
+00:01:16.822 --> 00:01:21.161
+Display and PCIe can use the cable. That is a later course.
+
+00:01:21.421 --> 00:01:24.207
+Data and power are not the same version number.
+
+00:01:25.057 --> 00:01:30.626
+Low speed is about 1.5 megabits per second. Full speed is about 12.
+
+00:01:30.886 --> 00:01:34.455
+Both were already common in USB 1.1.
+
+00:01:34.715 --> 00:01:40.292
+USB 2.0 adds high speed, nominally 480 megabits per second.
+
+00:01:40.552 --> 00:01:44.925
+High speed still uses NRZI and bit stuffing, not 8b/10b.
+
+00:01:45.185 --> 00:01:47.729
+8b/10b starts with SuperSpeed.
+
+00:01:47.989 --> 00:01:51.763
+USB 3.0 line rate is 5 gigabits per second.
+
+00:01:52.023 --> 00:01:56.766
+After encoding, the lesson puts the payload near 4 gigabits per second.
+
+00:01:57.026 --> 00:02:00.963
+Later rates include 10, 20, 40, and 80.
+
+00:02:01.223 --> 00:02:05.969
+A box that says USB 3.2 may be 5, 10, or 20.
+
+00:02:06.229 --> 00:02:11.706
+Marketing names became USB 5Gbps and USB 10Gbps.
+
+00:02:11.966 --> 00:02:15.692
+Old Gen 1 and Gen 2 names have to be mapped back to a rate.
+
+00:02:16.542 --> 00:02:19.268
+The plug shape has changed across generations.
+
+00:02:19.528 --> 00:02:24.032
+USB 2.0 data is still the D+ and D- pair.
+
+00:02:24.882 --> 00:02:26.508
+One bus has one host.
+
+00:02:26.768 --> 00:02:30.935
+The host assigns addresses, starts transactions, and budgets power.
+
+00:02:31.195 --> 00:02:34.239
+A device answers requests and delivers its function.
+
+00:02:34.499 --> 00:02:39.126
+A hub is an expander: one upstream port, many downstream ports.
+
+00:02:39.386 --> 00:02:42.256
+In the protocol, a hub is also a device.
+
+00:02:42.516 --> 00:02:44.920
+Its class code is hex 0 9.
+
+00:02:45.180 --> 00:02:48.269
+Physically this is a tree, rooted at the host.
+
+00:02:48.529 --> 00:02:51.899
+Logically the host treats each device as point to point.
+
+00:02:52.159 --> 00:02:55.082
+Function software does not see the hubs in between.
+
+00:02:55.342 --> 00:03:00.218
+The address is 7 bits. Zero is for a device that has no address yet.
+
+00:03:00.478 --> 00:03:04.794
+That allows 127 addressable devices, and hubs count.
+
+00:03:05.054 --> 00:03:08.430
+Including the root hub, the tree is at most 7 tiers.
+
+00:03:08.690 --> 00:03:13.036
+Between host and device, at most 5 external hubs in a chain.
+
+00:03:13.296 --> 00:03:16.717
+That limit is about propagation delay, not a product slogan.
+
+00:03:16.977 --> 00:03:22.004
+USB 3 later uses a route string. High-speed packets are not broadcast.
+
+00:03:22.264 --> 00:03:26.923
+For USB 2.0, remember the tree and 127.
+
+00:03:27.773 --> 00:03:31.124
+Host and device each have three layers, lined up.
+
+00:03:31.384 --> 00:03:34.088
+Only the bottom layer is actually on the wire.
+
+00:03:34.348 --> 00:03:38.045
+The upper two are peers in logic, not extra cables.
+
+00:03:38.305 --> 00:03:40.062
+The top is the function layer.
+
+00:03:40.322 --> 00:03:43.845
+On the host, that is the class driver and the application.
+
+00:03:44.105 --> 00:03:47.228
+On the device, that is an interface and its endpoints.
+
+00:03:47.488 --> 00:03:49.104
+The middle is the device layer.
+
+00:03:49.364 --> 00:03:54.708
+The host enumerates, sends standard requests, and sets address and configuration.
+
+00:03:54.968 --> 00:03:59.224
+The device side is endpoint zero, descriptors, and the default pipe.
+
+00:03:59.484 --> 00:04:01.313
+The bottom is the bus interface.
+
+00:04:01.573 --> 00:04:04.761
+On the host, that is the host controller and the root hub.
+
+00:04:05.021 --> 00:04:09.201
+On the device, that is the serial interface engine and the transceiver.
+
+00:04:09.461 --> 00:04:17.118
+The engine handles NRZI, bit stuffing, sync, end of packet, CRC, address, and PID.
+
+00:04:17.378 --> 00:04:20.681
+Firmware usually sees data only after the checks pass.
+
+00:04:20.941 --> 00:04:24.670
+Clock and bit-stuffing faults often leave an empty firmware log.
+
+00:04:25.520 --> 00:04:30.427
+An endpoint number is 4 bits, 0 to 15, plus a direction.
+
+00:04:30.687 --> 00:04:35.624
+Every device has endpoint zero. It is bidirectional and uses control.
+
+00:04:35.884 --> 00:04:39.544
+Endpoint zero is a message pipe. The format is fixed.
+
+00:04:39.804 --> 00:04:44.689
+After reset the device uses default address 0. That is the default state.
+
+00:04:44.949 --> 00:04:49.194
+In USB 2.0 a unit load is 100 milliamps.
+
+00:04:49.454 --> 00:04:53.812
+After configuration, the high-power cap is 500 milliamps.
+
+00:04:54.072 --> 00:04:58.568
+About 3 milliseconds of idle, and the device should be ready to suspend.
+
+00:04:58.828 --> 00:05:01.232
+Do not glue those power numbers to a speed name.
+
+00:05:01.492 --> 00:05:07.697
+USB 3 changes the unit load to 150 milliamps, and 900 after configuration.
+
+00:05:07.957 --> 00:05:12.207
+The lesson calls that 4.5 watts, still in the 5 volt world.
+
+00:05:12.467 --> 00:05:19.473
+BC 1.2 lets a device draw more. The lesson states a charge up to 1.5 amps.
+
+00:05:19.733 --> 00:05:26.870
+Type-C advertises current with resistors. One common step is 5 volts at 3 amps, 15 watts.
+
+00:05:27.130 --> 00:05:34.382
+USB PD negotiates on CC. In the 2.0 and 3.0 era that reached 100 watts.
+
+00:05:34.642 --> 00:05:41.929
+PD 3.1 extended power range is written as 240 watts, 48 volts times 5 amps.
+
+00:05:42.189 --> 00:05:45.286
+480 megabits per second is a data rate.
+
+00:05:45.546 --> 00:05:49.924
+100 watts or 240 watts is a different negotiation.
+
+00:05:50.184 --> 00:05:54.565
+A cable marked 240 watts is not automatically USB4.
+
+00:05:55.415 --> 00:05:59.546
+The host resets the port. The device returns to address 0.
+
+00:05:59.806 --> 00:06:05.327
+Address 0 is not reserved for your keyboard. It is the temporary door for every new device.
+
+00:06:05.587 --> 00:06:08.929
+The host reads the device descriptor on endpoint zero.
+
+00:06:09.189 --> 00:06:12.672
+Then it assigns an address from 1 to 127.
+
+00:06:13.522 --> 00:06:14.807
+The host speaks first.
+
+00:06:15.067 --> 00:06:18.842
+USB 2.0 on the wire is not 8b/10b.
+
+00:06:19.102 --> 00:06:24.665
+One host, at most 127 addresses, and a limit on tiers.
+
+00:06:24.925 --> 00:06:27.290
+Endpoint zero is the default control pipe.
+
+00:06:28.140 --> 00:06:33.173
+Next episode is the four wires, the pull-up that announces speed, and NRZI.
+

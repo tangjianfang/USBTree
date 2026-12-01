@@ -1,0 +1,424 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 360.766,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 13.093,
+      "subtitle": "This album is USB Intermediate. This is episode four.",
+      "spoken": "This album is USB Intermediate. This is episode four."
+    },
+    {
+      "start": 13.353,
+      "end": 16.301,
+      "subtitle": "Last time we separated the suspend milliseconds.",
+      "spoken": "Last time we separated the suspend milliseconds."
+    },
+    {
+      "start": 16.561,
+      "end": 21.053,
+      "subtitle": "This time we separate timeouts, Babble, STALL, and NAK.",
+      "spoken": "This time we separate timeouts, Babble, STALL, and NAK."
+    },
+    {
+      "start": 21.903,
+      "end": 27.649,
+      "subtitle": "Full- and low-speed: a response must start after 16 bit times and before 18.",
+      "spoken": "Full- and low-speed: a response must start after 16 bit times and before 18."
+    },
+    {
+      "start": 27.909,
+      "end": 35.184,
+      "subtitle": "High-speed: no timeout before 736 bit times, and a timeout is required by 816.",
+      "spoken": "High-speed: no timeout before 736 bit times, and a timeout is required by 816."
+    },
+    {
+      "start": 35.444,
+      "end": 38.588,
+      "subtitle": "On Babble, the nearest hub shuts the port off.",
+      "spoken": "On Babble, the nearest hub shuts the port off."
+    },
+    {
+      "start": 38.848,
+      "end": 44.2,
+      "subtitle": "NAK means come back later. STALL needs software to clear it, or the next SETUP.",
+      "spoken": "NAK means come back later. STALL needs software to clear it, or the next SETUP."
+    },
+    {
+      "start": 44.46,
+      "end": 50.673,
+      "subtitle": "Isochronous errors are not retransmitted. Only control, bulk, and interrupt retry.",
+      "spoken": "Isochronous errors are not retransmitted. Only control, bulk, and interrupt retry."
+    },
+    {
+      "start": 51.523,
+      "end": 56.43,
+      "subtitle": "Section 7.1.19.1 covers low-speed and full-speed.",
+      "spoken": "Section 7.1.19.1 covers low-speed and full-speed."
+    },
+    {
+      "start": 56.69,
+      "end": 61.881,
+      "subtitle": "The side waiting for an answer counts from the end-of-packet SE0 going back to J.",
+      "spoken": "The side waiting for an answer counts from the end-of-packet S E zero going back to J."
+    },
+    {
+      "start": 62.141,
+      "end": 65.899,
+      "subtitle": "Before 16 bit times, it must not declare a timeout.",
+      "spoken": "Before 16 bit times, it must not declare a timeout."
+    },
+    {
+      "start": 66.159,
+      "end": 70.805,
+      "subtitle": "If no next packet has started by 18 bit times, it must declare a timeout.",
+      "spoken": "If no next packet has started by 18 bit times, it must declare a timeout."
+    },
+    {
+      "start": 71.065,
+      "end": 75.247,
+      "subtitle": "The host waits at least 18 bit times before starting the next transaction.",
+      "spoken": "The host waits at least 18 bit times before starting the next transaction."
+    },
+    {
+      "start": 75.507,
+      "end": 81.101,
+      "subtitle": "These are bit times, not milliseconds. A full-speed bit is shorter than a low-speed bit.",
+      "spoken": "These are bit times, not milliseconds. A full-speed bit is shorter than a low-speed bit."
+    },
+    {
+      "start": 81.361,
+      "end": 84.755,
+      "subtitle": "High-speed is section 7.1.19.2.",
+      "spoken": "High-speed is section 7.1.19.2."
+    },
+    {
+      "start": 85.015,
+      "end": 90.955,
+      "subtitle": "If the inter-packet delay is under 736 high-speed bit times, it must not time out.",
+      "spoken": "If the inter-packet delay is under 736 high-speed bit times, it must not time out."
+    },
+    {
+      "start": 91.215,
+      "end": 96.209,
+      "subtitle": "If there is still no signal by 816 high-speed bit times, it must time out.",
+      "spoken": "If there is still no signal by 816 high-speed bit times, it must time out."
+    },
+    {
+      "start": 96.469,
+      "end": 100.274,
+      "subtitle": "The span in between is a window where implementations may choose.",
+      "spoken": "The span in between is a window where implementations may choose."
+    },
+    {
+      "start": 100.534,
+      "end": 107.962,
+      "subtitle": "On an analyzer, check the speed first, then pick 16 to 18, or 736 to 816.",
+      "spoken": "On an analyzer, check the speed first, then pick 16 to 18, or 736 to 816."
+    },
+    {
+      "start": 108.812,
+      "end": 114.823,
+      "subtitle": "At high-speed, between packets the host sends back to back, it leaves at least 88 bit times.",
+      "spoken": "At high-speed, between packets the host sends back to back, it leaves at least 88 bit times."
+    },
+    {
+      "start": 115.083,
+      "end": 120.734,
+      "subtitle": "That is THSIPDSD, section 7.1.18.2.",
+      "spoken": "That is T H S I P D S D, section 7.1.18.2."
+    },
+    {
+      "start": 120.994,
+      "end": 129.644,
+      "subtitle": "When a device answers the host, the gap is at most 192 bit times. That is THSRSPIPD1.",
+      "spoken": "When a device answers the host, the gap is at most 192 bit times. That is T H S R S P I P D 1."
+    },
+    {
+      "start": 129.904,
+      "end": 134.257,
+      "subtitle": "Between two unrelated transactions there is no such maximum gap.",
+      "spoken": "Between two unrelated transactions there is no such maximum gap."
+    },
+    {
+      "start": 134.517,
+      "end": 139.568,
+      "subtitle": "So 192 does not mean \"the bus may idle that long and no longer\".",
+      "spoken": "So 192 does not mean \"the bus may idle that long and no longer\"."
+    },
+    {
+      "start": 139.828,
+      "end": 142.767,
+      "subtitle": "It is the limit for a reply within one transaction.",
+      "spoken": "It is the limit for a reply within one transaction."
+    },
+    {
+      "start": 143.027,
+      "end": 148.981,
+      "subtitle": "Next to the timeout window: one says when an answer is due, the other how wide gaps may be.",
+      "spoken": "Next to the timeout window: one says when an answer is due, the other how wide gaps may be."
+    },
+    {
+      "start": 149.831,
+      "end": 157.857,
+      "subtitle": "Section 8.7.4: if activity runs past a frame's end, or no end of packet comes, none may wait.",
+      "spoken": "Section 8.7.4: if activity runs past a frame's end, or no end of packet comes, none may wait."
+    },
+    {
+      "start": 158.117,
+      "end": 162.35,
+      "subtitle": "Full- and low-speed Babble is a packet still running when the frame has ended.",
+      "spoken": "Full- and low-speed Babble is a packet still running when the frame has ended."
+    },
+    {
+      "start": 162.61,
+      "end": 167.546,
+      "subtitle": "At high-speed, it is the data lines still not squelched at the end of a microframe.",
+      "spoken": "At high-speed, it is the data lines still not squelched at the end of a microframe."
+    },
+    {
+      "start": 167.806,
+      "end": 169.967,
+      "subtitle": "The hub is the one that disconnects.",
+      "spoken": "The hub is the one that disconnects."
+    },
+    {
+      "start": 170.227,
+      "end": 173.61,
+      "subtitle": "The nearest hub disables the port where the offending device sits.",
+      "spoken": "The nearest hub disables the port where the offending device sits."
+    },
+    {
+      "start": 173.87,
+      "end": 176.958,
+      "subtitle": "Details are in section 11.2.5.",
+      "spoken": "Details are in section 11.2.5."
+    },
+    {
+      "start": 177.218,
+      "end": 181.71,
+      "subtitle": "Once disabled, the port's enable bit drops, and its change bit is set.",
+      "spoken": "Once disabled, the port's enable bit drops, and its change bit is set."
+    },
+    {
+      "start": 181.97,
+      "end": 187.364,
+      "subtitle": "If the host just retries the same address, the port is already off, and retries will fail.",
+      "spoken": "If the host just retries the same address, the port is already off, and retries will fail."
+    },
+    {
+      "start": 187.624,
+      "end": 191.726,
+      "subtitle": "Handle the hub's port change first, then decide whether to reset that port.",
+      "spoken": "Handle the hub's port change first, then decide whether to reset that port."
+    },
+    {
+      "start": 191.986,
+      "end": 197.99,
+      "subtitle": "A CRC error is different. Usually just that transaction is lost, and the port stays open.",
+      "spoken": "A CRC error is different. Usually just that transaction is lost, and the port stays open."
+    },
+    {
+      "start": 198.84,
+      "end": 203.425,
+      "subtitle": "NAK means the endpoint has no data right now, or cannot accept data yet.",
+      "spoken": "NAK means the endpoint has no data right now, or cannot accept data yet."
+    },
+    {
+      "start": 203.685,
+      "end": 208.943,
+      "subtitle": "The host may ask again. It is not an error, and it does not advance the data toggle.",
+      "spoken": "The host may ask again. It is not an error, and it does not advance the data toggle."
+    },
+    {
+      "start": 209.203,
+      "end": 213.603,
+      "subtitle": "STALL means the endpoint has halted, or a control request was not valid.",
+      "spoken": "STALL means the endpoint has halted, or a control request was not valid."
+    },
+    {
+      "start": 213.863,
+      "end": 220.076,
+      "subtitle": "Section 5.7.5: once an interrupt pipe halts, all pending requests are ended.",
+      "spoken": "Section 5.7.5: once an interrupt pipe halts, all pending requests are ended."
+    },
+    {
+      "start": 220.336,
+      "end": 225.468,
+      "subtitle": "Clearing it goes through the control pipe, and that resets the toggle on both ends to DATA0.",
+      "spoken": "Clearing it goes through the control pipe, and that resets the toggle on both ends to DATA0."
+    },
+    {
+      "start": 225.728,
+      "end": 229.504,
+      "subtitle": "Recovering a bulk pipe also resets the toggle to DATA0.",
+      "spoken": "Recovering a bulk pipe also resets the toggle to DATA0."
+    },
+    {
+      "start": 229.764,
+      "end": 233.771,
+      "subtitle": "A protocol STALL on a control transfer is cleared by the next SETUP.",
+      "spoken": "A protocol STALL on a control transfer is cleared by the next SETUP."
+    },
+    {
+      "start": 234.031,
+      "end": 239.251,
+      "subtitle": "A functional STALL is not. You still need ClearFeature with the endpoint halt feature.",
+      "spoken": "A functional STALL is not. You still need Clear Feature with the endpoint halt feature."
+    },
+    {
+      "start": 239.511,
+      "end": 245.935,
+      "subtitle": "When toggles disagree, the receiver treats it as a replay: it drops the payload but still ACKs.",
+      "spoken": "When toggles disagree, the receiver treats it as a replay: it drops the payload but still ACKs."
+    },
+    {
+      "start": 246.195,
+      "end": 249.774,
+      "subtitle": "So the host thinks it worked, but the device has no new data.",
+      "spoken": "So the host thinks it worked, but the device has no new data."
+    },
+    {
+      "start": 250.034,
+      "end": 255.297,
+      "subtitle": "If the first transfer after a driver reload fails, check the toggle was reset with the halt.",
+      "spoken": "If the first transfer after a driver reload fails, check the toggle was reset with the halt."
+    },
+    {
+      "start": 255.557,
+      "end": 260.217,
+      "subtitle": "The spec only requires bus errors to be retried. It does not set a count.",
+      "spoken": "The spec only requires bus errors to be retried. It does not set a count."
+    },
+    {
+      "start": 260.477,
+      "end": 265.928,
+      "subtitle": "Common host controllers report after three errors in a row. That is the controller's choice.",
+      "spoken": "Common host controllers report after three errors in a row. That is the controller's choice."
+    },
+    {
+      "start": 266.188,
+      "end": 269.513,
+      "subtitle": "The count is a policy of the host controller and driver.",
+      "spoken": "The count is a policy of the host controller and driver."
+    },
+    {
+      "start": 270.363,
+      "end": 275.7,
+      "subtitle": "Section 5.6: if a transfer is lost to an error, it is not retransmitted.",
+      "spoken": "Section 5.6: if a transfer is lost to an error, it is not retransmitted."
+    },
+    {
+      "start": 275.96,
+      "end": 280.353,
+      "subtitle": "An isochronous endpoint also never halts for lack of a handshake.",
+      "spoken": "An isochronous endpoint also never halts for lack of a handshake."
+    },
+    {
+      "start": 280.613,
+      "end": 285.085,
+      "subtitle": "Section 5.6 says there is no handshake that could report a halt.",
+      "spoken": "Section 5.6 says there is no handshake that could report a halt."
+    },
+    {
+      "start": 285.345,
+      "end": 289.764,
+      "subtitle": "A dropped audio frame sounds like a click. It does not STALL the endpoint.",
+      "spoken": "A dropped audio frame sounds like a click. It does not STALL the endpoint."
+    },
+    {
+      "start": 290.024,
+      "end": 293.662,
+      "subtitle": "Clearing an endpoint halt means nothing for an isochronous pipe.",
+      "spoken": "Clearing an endpoint halt means nothing for an isochronous pipe."
+    },
+    {
+      "start": 293.922,
+      "end": 299.867,
+      "subtitle": "High-speed bulk OUT also has PING. The device uses NYET to say it has no buffer left.",
+      "spoken": "High-speed bulk OUT also has PING. The device uses NYET to say it has no buffer left."
+    },
+    {
+      "start": 300.127,
+      "end": 304.845,
+      "subtitle": "The host switches to PING, and waits for ACK before sending the real data packet.",
+      "spoken": "The host switches to PING, and waits for ACK before sending the real data packet."
+    },
+    {
+      "start": 305.105,
+      "end": 310.21,
+      "subtitle": "PING is still answered ACK or NAK. Do not wait for a NYET there.",
+      "spoken": "PING is still answered ACK or NAK. Do not wait for a NYET there."
+    },
+    {
+      "start": 310.47,
+      "end": 316.943,
+      "subtitle": "That NYET follows a data packet, or it is the split-transaction NYET from episode two.",
+      "spoken": "That NYET follows a data packet, or it is the split-transaction NYET from episode two."
+    },
+    {
+      "start": 317.793,
+      "end": 325.42,
+      "subtitle": "Full- and low-speed timeout is 16 to 18 bit times. High-speed is 736 to 816.",
+      "spoken": "Full- and low-speed timeout is 16 to 18 bit times. High-speed is 736 to 816."
+    },
+    {
+      "start": 325.68,
+      "end": 328.602,
+      "subtitle": "On Babble, the nearest hub disables the port.",
+      "spoken": "On Babble, the nearest hub disables the port."
+    },
+    {
+      "start": 328.862,
+      "end": 334.553,
+      "subtitle": "NAK can be retried. STALL must be cleared, and the toggle goes back to DATA0.",
+      "spoken": "NAK can be retried. STALL must be cleared, and the toggle goes back to DATA0."
+    },
+    {
+      "start": 334.813,
+      "end": 340.026,
+      "subtitle": "Isochronous errors are not retransmitted, and the endpoint does not halt by handshake.",
+      "spoken": "Isochronous errors are not retransmitted, and the endpoint does not halt by handshake."
+    },
+    {
+      "start": 340.286,
+      "end": 343.291,
+      "subtitle": "Three retries is a driver policy, not a clause.",
+      "spoken": "Three retries is a driver policy, not a clause."
+    },
+    {
+      "start": 344.141,
+      "end": 346.555,
+      "subtitle": "These four Intermediate episodes end here.",
+      "spoken": "These four Intermediate episodes end here."
+    },
+    {
+      "start": 346.815,
+      "end": 352.472,
+      "subtitle": "The Advanced album walks reset, chirp, and test modes along the same timing table.",
+      "spoken": "The Advanced album walks reset, chirp, and test modes along the same timing table."
+    },
+    {
+      "start": 352.732,
+      "end": 359.966,
+      "subtitle": "The 16, 18, 736, and 816 from this episode are not derived again there.",
+      "spoken": "The 16, 18, 736, and 816 from this episode are not derived again there."
+    }
+  ]
+}

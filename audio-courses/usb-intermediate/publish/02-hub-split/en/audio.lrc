@@ -1,0 +1,75 @@
+[00:00.40]This voice is Azure Ava, a synthesized voice, not a human host.
+[00:05.79]Every number follows the spec-check table in the show notes.
+[00:09.03]This album is USB Intermediate. This is episode two.
+[00:13.63]Last time, a port could already see a low-speed or full-speed device.
+[00:18.17]This time: how a high-speed hub finishes slow transactions on their behalf.
+[00:22.97]SuperSpeed has no such splitting. Do not treat the two hub generations as one.
+[00:29.03]If a full- or low-speed transaction held the high-speed bus directly, microframes would choke.
+[00:35.21]The host sends a start-split first, and a complete-split later.
+[00:39.02]The slow transaction in between happens at the hub's transaction translator.
+[00:43.55]If a complete-split arrives too early, the high-speed side may answer NYET.
+[00:48.93]Single-TT versus multi-TT is told by bDeviceProtocol: 1 or 2.
+[00:54.68]A high-speed microframe is 125 microseconds.
+[00:58.93]One full-speed transaction, counted in full-speed bit times, takes far longer.
+[01:04.12]If the host waited on the high-speed wires for it, every other high-speed device would wait.
+[01:09.34]The transaction translator takes the job over.
+[01:12.41]Only high-speed hubs have one. Full-speed hubs do not.
+[01:16.35]Between host and translator, the packets are still high-speed.
+[01:21.19]Only between translator and downstream device is it full- or low-speed.
+[01:25.59]So an analyzer between host and hub sees split tokens.
+[01:29.87]Between the hub and a flash drive, it sees an ordinary full-speed transaction.
+[01:35.28]When the two views do not match, it is often because you only probed one side.
+[01:40.90]The split token is in USB 2.0, section 8.4.2.
+[01:46.18]A start-split is called SSPLIT. A complete-split is CSPLIT.
+[01:50.50]Take a bulk or control IN as the example.
+[01:53.47]The host sends a start-split, then the IN token.
+[01:56.91]The translator records the request and asks the device during its own full-speed frame.
+[02:02.11]The data packet the device returns waits inside the translator.
+[02:06.23]Later, the host sends a complete-split, then the same IN token.
+[02:10.48]Only then does the translator hand the data and handshake back to the high-speed bus.
+[02:15.50]For OUT, the data packet rides along with the start-split.
+[02:19.13]The complete-split brings back the downstream handshake.
+[02:22.22]The host never sits idle on the high-speed wires through the slow device's bit times.
+[02:27.17]The scheduler must place the complete-split after the translator has had time to finish.
+[02:32.72]If a complete-split comes too early, the translator has no result yet.
+[02:36.90]The high-speed side may answer NYET. The spec's split state diagram labels this "CS Earlier".
+[02:44.21]The host should send the complete-split again later, not treat it as failure.
+[02:48.60]High-speed bulk OUT also has a NYET, but there it answers an OUT data packet.
+[02:53.42]It means: this packet is taken, but there is no room for the next. The host then asks with PING.
+[03:00.13]PING's own answer is still ACK or NAK, never NYET.
+[03:04.94]Do not file those two NYETs as the same action.
+[03:08.36]If the downstream transaction fails, the high-speed handler can return an ERR handshake.
+[03:13.80]A chapter 11 figure note: on a full-speed transaction error, the high-speed side returns ERR.
+[03:20.30]ERR is a token identifier, listed in the table in section 8.3.1.
+[03:25.85]It is not STALL. STALL is the endpoint itself refusing the request.
+[03:30.76]When you see ERR, first check the downstream segment for CRC errors or timeouts.
+[03:36.27]Do not start by clearing an endpoint halt.
+[03:39.62]Every high-speed hub must support a single translator.
+[03:43.00]Section 11.23.1: with a single translator, bDeviceProtocol is 1.
+[03:50.13]The interface protocol is 0.
+[03:52.31]With multiple translators, the device protocol is 2.
+[03:56.21]It has two interface settings. The first has interface protocol 1, and still works as single-TT.
+[04:03.05]The second has interface protocol 2, and only that one works as multi-TT.
+[04:08.28]The organization must not be changed while full- or low-speed transactions are in progress.
+[04:14.00]On a single-TT hub, full-speed devices on several ports share one full-speed frame.
+[04:19.80]If a camera on one port fills the translator, a flash drive on another port slows down too.
+[04:25.74]Multi-TT gives each port its own time domain. It does not raise the line speed to high-speed.
+[04:31.88]The device is still full-speed. It just no longer fights its neighbors for one translator.
+[04:37.57]In a capture, check the protocol code in the device descriptor before blaming this.
+[04:42.90]When a slow device sits on a high-speed hub, port status bit 9 or bit 10 tells its speed.
+[04:49.10]Reset and chirp decide which speed it finally settles on.
+[04:52.91]If chirp does not succeed, the device stays at full-speed, and every later transaction is split.
+[04:59.07]The host controller's schedule then mixes high-speed transactions with split transactions.
+[05:04.17]Periodic transfers, interrupt and isochronous, reserve time when a configuration is chosen.
+[05:10.54]If the translator's frame cannot fit them, the host rejects the configuration outright.
+[05:15.69]Bulk has no reservation. It queues behind periodic traffic, at full-speed rates at best.
+[05:22.13]Plug the device straight into a root port and try again.
+[05:25.72]If it is slow only through this hub, the translator is worth checking.
+[05:30.43]Split transactions keep slow devices from tying up the high-speed bus.
+[05:34.92]The start-split hands the work to the translator. The complete-split fetches the result.
+[05:39.76]A complete-split that is too early can get NYET. A downstream error can get ERR.
+[05:45.67]Protocol 1 is single-TT. Protocol 2 is multi-TT.
+[05:50.21]On a single-TT hub, one full-speed device can slow down the other slow devices on that hub.
+[05:56.72]Next episode leaves forwarding behind and covers suspend.
+[06:00.65]After more than 3.0 milliseconds of bus idle, a device must begin entering suspend.
+[06:06.93]Remote wakeup cannot be sent in the first 5 milliseconds after suspend.

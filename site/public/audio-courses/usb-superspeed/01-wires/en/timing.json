@@ -1,0 +1,376 @@
+{
+  "v": 1,
+  "status": "measured",
+  "voice": "en-US-AvaMultilingualNeural",
+  "format": "riff-48khz-16bit-mono-pcm",
+  "sampleRateHz": 48000,
+  "duration": 339.442,
+  "cues": [
+    {
+      "start": 0.4,
+      "end": 5.529,
+      "subtitle": "This voice is Azure Ava, a synthesized voice, not a human host.",
+      "spoken": "This voice is Azure Ava, a synthesized voice, not a human host."
+    },
+    {
+      "start": 5.789,
+      "end": 8.771,
+      "subtitle": "Every number follows the spec-check table in the show notes.",
+      "spoken": "Every number follows the spec-check table in the show notes."
+    },
+    {
+      "start": 9.031,
+      "end": 14.544,
+      "subtitle": "This album is USB 3.x and the LTSSM. This is episode one.",
+      "spoken": "This album is USB 3.x and the LTSSM. This is episode one."
+    },
+    {
+      "start": 14.804,
+      "end": 18.987,
+      "subtitle": "The advanced course stopped at the test modes on D+ and D−.",
+      "spoken": "The advanced course stopped at the test modes on D plus and D minus."
+    },
+    {
+      "start": 19.247,
+      "end": 25.413,
+      "subtitle": "SuperSpeed did not replace those two wires. It added a transmit pair and a receive pair.",
+      "spoken": "Super Speed did not replace those two wires. It added a transmit pair and a receive pair."
+    },
+    {
+      "start": 26.263,
+      "end": 33.315,
+      "subtitle": "A USB 3.2 host carries a SuperSpeed bus and a USB 2.0 bus at the same time.",
+      "spoken": "A USB 3.2 host carries a Super Speed bus and a USB 2.0 bus at the same time."
+    },
+    {
+      "start": 33.575,
+      "end": 38.362,
+      "subtitle": "At the physical layer, transmit and receive are separate and can run at once.",
+      "spoken": "At the physical layer, transmit and receive are separate and can run at once."
+    },
+    {
+      "start": 38.622,
+      "end": 46.774,
+      "subtitle": "Gen 1 signals at 5 Gbps. After 8b/10b, the raw throughput is 500 MB/s.",
+      "spoken": "Gen 1 signals at 5 gigabits per second. After 8 b 10 b, the raw throughput is 500 megabytes per second."
+    },
+    {
+      "start": 47.034,
+      "end": 57.288,
+      "subtitle": "Gen 2 signals at 10 Gbps. After 128b/132b, the raw throughput is about 1.2 GB/s.",
+      "spoken": "Gen 2 signals at 10 gigabits per second. After 128 b 132 b, the raw throughput is about 1.2 gigabytes per second."
+    },
+    {
+      "start": 57.548,
+      "end": 62.825,
+      "subtitle": "Dual-lane doubles that bandwidth. The x1 and x2 in the names are the lane count.",
+      "spoken": "Dual-lane doubles that bandwidth. The by 1 and by 2 in the names are the lane count."
+    },
+    {
+      "start": 63.675,
+      "end": 72.815,
+      "subtitle": "Section 3.1: a USB 3.2 host has both an Enhanced SuperSpeed interface and a USB 2.0 interface.",
+      "spoken": "Section 3.1: a USB 3.2 host has both an Enhanced Super Speed interface and a USB 2.0 interface."
+    },
+    {
+      "start": 73.075,
+      "end": 76.726,
+      "subtitle": "They are parallel buses, and both can be active at the same time.",
+      "spoken": "They are parallel buses, and both can be active at the same time."
+    },
+    {
+      "start": 76.986,
+      "end": 80.805,
+      "subtitle": "A peripheral that wants backward compatibility has to implement both.",
+      "spoken": "A peripheral that wants backward compatibility has to implement both."
+    },
+    {
+      "start": 81.065,
+      "end": 88.949,
+      "subtitle": "So a SuperSpeed device in a USB 2.0-only port can still show up as high-, full-, or low-speed.",
+      "spoken": "So a Super Speed device in a USB 2.0-only port can still show up as high-, full-, or low-speed."
+    },
+    {
+      "start": 89.209,
+      "end": 95.083,
+      "subtitle": "Reset, chirp, and suspend on D+ and D− are not repealed by this chapter.",
+      "spoken": "Reset, chirp, and suspend on D plus and D minus are not repealed by this chapter."
+    },
+    {
+      "start": 95.343,
+      "end": 101.959,
+      "subtitle": "If the SuperSpeed link fails, the port can fall back to USB 2.0. That is the Disabled state,",
+      "spoken": "If the Super Speed link fails, the port can fall back to USB 2.0. That is the Disabled state,"
+    },
+    {
+      "start": 102.219,
+      "end": 104.211,
+      "subtitle": "which we cover two episodes from now.",
+      "spoken": "which we cover two episodes from now."
+    },
+    {
+      "start": 104.471,
+      "end": 110.802,
+      "subtitle": "An analyzer clipped only on D+ and D− sees enumeration, but no SuperSpeed packets.",
+      "spoken": "An analyzer clipped only on D plus and D minus sees enumeration, but no Super Speed packets."
+    },
+    {
+      "start": 111.062,
+      "end": 115.372,
+      "subtitle": "To see SuperSpeed, the probe must sit on the transmit and receive pairs.",
+      "spoken": "To see Super Speed, the probe must sit on the transmit and receive pairs."
+    },
+    {
+      "start": 116.222,
+      "end": 122.04,
+      "subtitle": "Chapter 3 describes the link layer: the physical layer has separate transmit and receive links.",
+      "spoken": "Chapter 3 describes the link layer: the physical layer has separate transmit and receive links."
+    },
+    {
+      "start": 122.3,
+      "end": 125.832,
+      "subtitle": "So one port can transmit and receive at the same time.",
+      "spoken": "So one port can transmit and receive at the same time."
+    },
+    {
+      "start": 126.092,
+      "end": 130.359,
+      "subtitle": "Section 4.3.1.1 calls this dual-simplex.",
+      "spoken": "Section 4.3.1.1 calls this dual-simplex."
+    },
+    {
+      "start": 130.619,
+      "end": 135.284,
+      "subtitle": "USB 2.0 shares one pair, and question and answer take turns on it.",
+      "spoken": "USB 2.0 shares one pair, and question and answer take turns on it."
+    },
+    {
+      "start": 135.544,
+      "end": 139.788,
+      "subtitle": "SuperSpeed does not wait for one packet's handshake before sending the next.",
+      "spoken": "Super Speed does not wait for one packet's handshake before sending the next."
+    },
+    {
+      "start": 140.048,
+      "end": 145.353,
+      "subtitle": "On one SuperSpeed bus, at most one IN transaction is in progress at a time.",
+      "spoken": "On one Super Speed bus, at most one IN transaction is in progress at a time."
+    },
+    {
+      "start": 145.613,
+      "end": 150.858,
+      "subtitle": "That is the limit in section 4.4. The OUT direction can have several outstanding.",
+      "spoken": "That is the limit in section 4.4. The OUT direction can have several outstanding."
+    },
+    {
+      "start": 151.118,
+      "end": 157.329,
+      "subtitle": "An endpoint answers in the order packets arrived. Across endpoints, the device picks the order.",
+      "spoken": "An endpoint answers in the order packets arrived. Across endpoints, the device picks the order."
+    },
+    {
+      "start": 157.589,
+      "end": 164.448,
+      "subtitle": "So ACKs interleaved with data in a capture are two directions overlapping, not a confused host.",
+      "spoken": "So ACKs interleaved with data in a capture are two directions overlapping, not a confused host."
+    },
+    {
+      "start": 165.298,
+      "end": 172.743,
+      "subtitle": "Table 3-1: Gen 1 is 5.0 Gbps, Gen 2 is 10 Gbps.",
+      "spoken": "Table 3 dash 1: Gen 1 is 5.0 gigabits per second, Gen 2 is 10 gigabits per second."
+    },
+    {
+      "start": 173.003,
+      "end": 177.124,
+      "subtitle": "Section 4.4.11 writes out the throughput after coding.",
+      "spoken": "Section 4.4.11 writes out the throughput after coding."
+    },
+    {
+      "start": 177.384,
+      "end": 185.267,
+      "subtitle": "Gen 1 single-lane uses 8b/10b. Of every 10 bits at 5 Gbps, only 8 are data.",
+      "spoken": "Gen 1 single-lane uses 8 b 10 b. Of every 10 bits at 5 gigabits per second, only 8 are data."
+    },
+    {
+      "start": 185.527,
+      "end": 188.589,
+      "subtitle": "The raw throughput is 500 MB/s.",
+      "spoken": "The raw throughput is 500 megabytes per second."
+    },
+    {
+      "start": 188.849,
+      "end": 196.464,
+      "subtitle": "After flow control, framing, and protocol, the useful bandwidth to the app is 450 MB/s or less.",
+      "spoken": "After flow control, framing, and protocol, the useful bandwidth to the app is 450 megabytes per second or less."
+    },
+    {
+      "start": 196.724,
+      "end": 199.407,
+      "subtitle": "Gen 1 dual-lane doubles that useful bandwidth.",
+      "spoken": "Gen 1 dual-lane doubles that useful bandwidth."
+    },
+    {
+      "start": 199.667,
+      "end": 207.897,
+      "subtitle": "Gen 2 single-lane uses 128b/132b. The raw throughput is about 1.2 GB/s.",
+      "spoken": "Gen 2 single-lane uses 128 b 132 b. The raw throughput is about 1.2 gigabytes per second."
+    },
+    {
+      "start": 208.157,
+      "end": 213.906,
+      "subtitle": "At best, about 1.1 GB/s or less reaches the application.",
+      "spoken": "At best, about 1.1 gigabytes per second or less reaches the application."
+    },
+    {
+      "start": 214.166,
+      "end": 216.363,
+      "subtitle": "Gen 2 dual-lane doubles that again.",
+      "spoken": "Gen 2 dual-lane doubles that again."
+    },
+    {
+      "start": 216.623,
+      "end": 222.584,
+      "subtitle": "The spec says \"approximately\". This script does not turn 1.2 into a more precise bit rate.",
+      "spoken": "The spec says \"approximately\". This script does not turn 1.2 into a more precise bit rate."
+    },
+    {
+      "start": 222.844,
+      "end": 229.612,
+      "subtitle": "Names: Gen 1x1 is Gen 1 single-lane. Gen 2x2 is Gen 2 dual-lane.",
+      "spoken": "Names: Gen 1 by 1 is Gen 1 single-lane. Gen 2 by 2 is Gen 2 dual-lane."
+    },
+    {
+      "start": 229.872,
+      "end": 233.617,
+      "subtitle": "Figure 3-2 calls the Gen 1 architecture SuperSpeed,",
+      "spoken": "Figure 3 dash 2 calls the Gen 1 architecture Super Speed,"
+    },
+    {
+      "start": 233.877,
+      "end": 236.705,
+      "subtitle": "and the Gen 2 architecture SuperSpeedPlus.",
+      "spoken": "and the Gen 2 architecture Super Speed Plus."
+    },
+    {
+      "start": 236.965,
+      "end": 239.517,
+      "subtitle": "Together they are called Enhanced SuperSpeed.",
+      "spoken": "Together they are called Enhanced Super Speed."
+    },
+    {
+      "start": 239.777,
+      "end": 243.859,
+      "subtitle": "Casual \"USB 3\" talk cannot tell those three layers apart.",
+      "spoken": "Casual \"USB 3\" talk cannot tell those three layers apart."
+    },
+    {
+      "start": 244.709,
+      "end": 252.022,
+      "subtitle": "Section 3.1.2: the power budget on a SuperSpeed bus is higher than on USB 2.0.",
+      "spoken": "Section 3.1.2: the power budget on a Super Speed bus is higher than on USB 2.0."
+    },
+    {
+      "start": 252.282,
+      "end": 255.511,
+      "subtitle": "Single-lane and dual-lane have to be considered separately too.",
+      "spoken": "Single-lane and dual-lane have to be considered separately too."
+    },
+    {
+      "start": 255.771,
+      "end": 261.4,
+      "subtitle": "We skip the milliamp figures here. The power album covers them by descriptor and port type.",
+      "spoken": "We skip the milliamp figures here. The power album covers them by descriptor and port type."
+    },
+    {
+      "start": 261.66,
+      "end": 266.133,
+      "subtitle": "The extra power levels on Type-C are not in the USB 3.2 spec,",
+      "spoken": "The extra power levels on Type-C are not in the USB 3.2 spec,"
+    },
+    {
+      "start": 266.393,
+      "end": 268.587,
+      "subtitle": "but in the Type-C and PD specs.",
+      "spoken": "but in the Type-C and PD specs."
+    },
+    {
+      "start": 268.847,
+      "end": 273.19,
+      "subtitle": "Link power saving is another matter: U1, U2, and U3.",
+      "spoken": "Link power saving is another matter: U1, U2, and U3."
+    },
+    {
+      "start": 273.45,
+      "end": 279.603,
+      "subtitle": "They pause the SuperSpeed link. They do not rerun the suspend timers on D+ and D−.",
+      "spoken": "They pause the Super Speed link. They do not rerun the suspend timers on D plus and D minus."
+    },
+    {
+      "start": 279.863,
+      "end": 283.835,
+      "subtitle": "Episode three places those three states inside the state machine.",
+      "spoken": "Episode three places those three states inside the state machine."
+    },
+    {
+      "start": 284.685,
+      "end": 291.013,
+      "subtitle": "SuperSpeed and USB 2.0 are two parallel buses, and D+ and D− are still there.",
+      "spoken": "Super Speed and USB 2.0 are two parallel buses, and D plus and D minus are still there."
+    },
+    {
+      "start": 291.273,
+      "end": 295.361,
+      "subtitle": "Transmit and receive are separate, and can run at the same time.",
+      "spoken": "Transmit and receive are separate, and can run at the same time."
+    },
+    {
+      "start": 295.621,
+      "end": 301.228,
+      "subtitle": "5 Gbps after 8b/10b is 500 MB/s.",
+      "spoken": "5 gigabits per second after 8 b 10 b is 500 megabytes per second."
+    },
+    {
+      "start": 301.488,
+      "end": 308.501,
+      "subtitle": "10 Gbps after 128b/132b is about 1.2 GB/s.",
+      "spoken": "10 gigabits per second after 128 b 132 b is about 1.2 gigabytes per second."
+    },
+    {
+      "start": 308.761,
+      "end": 317.722,
+      "subtitle": "Dual-lane doubles both. Useful numbers are lower: 450 MB/s and about 1.1 GB/s in the spec.",
+      "spoken": "Dual-lane doubles both. Useful numbers are lower: 450 megabytes per second and about 1.1 gigabytes per second in the spec."
+    },
+    {
+      "start": 317.982,
+      "end": 322.81,
+      "subtitle": "For power milliamps and U states, this episode only points to their chapters.",
+      "spoken": "For power milliamps and U states, this episode only points to their chapters."
+    },
+    {
+      "start": 323.66,
+      "end": 325.604,
+      "subtitle": "Next episode is about packets.",
+      "spoken": "Next episode is about packets."
+    },
+    {
+      "start": 325.864,
+      "end": 332.706,
+      "subtitle": "A packet starts with a 16-byte header: 12 bytes of information, a 2-byte CRC-16,",
+      "spoken": "A packet starts with a 16-byte header: 12 bytes of information, a 2-byte CRC-16,"
+    },
+    {
+      "start": 332.966,
+      "end": 335.124,
+      "subtitle": "and a 2-byte link control word.",
+      "spoken": "and a 2-byte link control word."
+    },
+    {
+      "start": 335.384,
+      "end": 338.642,
+      "subtitle": "Framing symbols are not counted in those 16 bytes.",
+      "spoken": "Framing symbols are not counted in those 16 bytes."
+    }
+  ]
+}
