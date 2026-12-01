@@ -1,0 +1,59 @@
+{
+ "id": "09-xhci-rings",
+ "title": "xHCI：TRB 环、门铃与事件",
+ "order": 9,
+ "group": "host",
+ "hook": "放 TRB、按门铃、等事件",
+ "source": {
+  "path": "site/public/videos/09-xhci-rings.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 170.0,
+  "audio": "aac",
+  "channels": 1
+ },
+ "layout": {
+  "pic": [
+   48,
+   447,
+   900,
+   450
+  ],
+  "sub_y": 933,
+  "crop_h": 960
+ },
+ "covers": {
+  "cover-9x16.jpg": {
+   "width": 1080,
+   "height": 1920,
+   "bytes": 87374
+  },
+  "cover-3x4.jpg": {
+   "width": 1080,
+   "height": 1440,
+   "bytes": 85256
+  }
+ },
+ "copy": {
+  "douyin": "xHCI：TRB 环、门铃与事件\n\n命令环、传输环、事件环三种环和门铃寄存器；16 字节 TRB 的循环位与链接 TRB 翻转；从端口状态变化事件、启用槽位、地址设备命令，到用建立 / 数据 / 状态三个 TRB 读 8 字节设备描述符。\n\n这是学习顺序第 9 集，共 9 集。\n\n规范出处：xHCI 1.2 §4.3；xHCI 1.2 §4.3.4 / §4.6.5；xHCI 1.2 §4.9.2 图 4-6；xHCI 1.2 §5.6 表 5-43；xHCI 1.2 §6.4.1.2.1 / 表 6-91\n\n配套文章：\n主机控制器栈全景\nhttps://usbtree.gumuhub.com/60-枝干-主机侧与实现/01-主机控制器栈全景/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#09-xhci-rings\n\n#USB #xHCI #主机控制器 #驱动开发 #Linux #USBTree",
+  "channels_short": "xHCI的TRB环与门铃",
+  "channels": "xHCI：TRB 环、门铃与事件\n\n命令环、传输环、事件环三种环和门铃寄存器；16 字节 TRB 的循环位与链接 TRB 翻转；从端口状态变化事件、启用槽位、地址设备命令，到用建立 / 数据 / 状态三个 TRB 读 8 字节设备描述符。\n\n这是学习顺序第 9 集，共 9 集。\n\n规范出处：xHCI 1.2 §4.3；xHCI 1.2 §4.3.4 / §4.6.5；xHCI 1.2 §4.9.2 图 4-6；xHCI 1.2 §5.6 表 5-43；xHCI 1.2 §6.4.1.2.1 / 表 6-91\n\n配套文章：\n主机控制器栈全景\nhttps://usbtree.gumuhub.com/60-枝干-主机侧与实现/01-主机控制器栈全景/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#09-xhci-rings\n\n#USB #xHCI #主机控制器 #驱动开发 #Linux #USBTree",
+  "xhs_title": "xHCI：TRB 环、门铃与事件",
+  "xhs": "xHCI：TRB 环、门铃与事件\n\n命令环、传输环、事件环三种环和门铃寄存器；16 字节 TRB 的循环位与链接 TRB 翻转；从端口状态变化事件、启用槽位、地址设备命令，到用建立 / 数据 / 状态三个 TRB 读 8 字节设备描述符。\n\n这是学习顺序第 9 集，共 9 集。\n\n规范出处：xHCI 1.2 §4.3；xHCI 1.2 §4.3.4 / §4.6.5；xHCI 1.2 §4.9.2 图 4-6；xHCI 1.2 §5.6 表 5-43；xHCI 1.2 §6.4.1.2.1 / 表 6-91\n\n配套文章：\n主机控制器栈全景\nhttps://usbtree.gumuhub.com/60-枝干-主机侧与实现/01-主机控制器栈全景/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#09-xhci-rings\n\n#USB #xHCI #主机控制器 #驱动开发 #Linux #USBTree",
+  "bili_title": "xHCI：TRB 环、门铃与事件｜USBTree 代码视频",
+  "bili": "xHCI：TRB 环、门铃与事件\n\n命令环、传输环、事件环三种环和门铃寄存器；16 字节 TRB 的循环位与链接 TRB 翻转；从端口状态变化事件、启用槽位、地址设备命令，到用建立 / 数据 / 状态三个 TRB 读 8 字节设备描述符。\n\n这是学习顺序第 9 集，共 9 集。\n\n规范出处：xHCI 1.2 §4.3；xHCI 1.2 §4.3.4 / §4.6.5；xHCI 1.2 §4.9.2 图 4-6；xHCI 1.2 §5.6 表 5-43；xHCI 1.2 §6.4.1.2.1 / 表 6-91\n\n配套文章：\n主机控制器栈全景\nhttps://usbtree.gumuhub.com/60-枝干-主机侧与实现/01-主机控制器栈全景/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#09-xhci-rings\n\n标签：USB，xHCI，主机控制器，驱动开发，Linux，USBTree",
+  "bili_tags": "USB，xHCI，主机控制器，驱动开发，Linux，USBTree",
+  "yt_title": "xHCI：TRB 环、门铃与事件｜USBTree",
+  "yt": "xHCI：TRB 环、门铃与事件\n\n命令环、传输环、事件环三种环和门铃寄存器；16 字节 TRB 的循环位与链接 TRB 翻转；从端口状态变化事件、启用槽位、地址设备命令，到用建立 / 数据 / 状态三个 TRB 读 8 字节设备描述符。\n\n这是学习顺序第 9 集，共 9 集。\n\n规范出处：xHCI 1.2 §4.3；xHCI 1.2 §4.3.4 / §4.6.5；xHCI 1.2 §4.9.2 图 4-6；xHCI 1.2 §5.6 表 5-43；xHCI 1.2 §6.4.1.2.1 / 表 6-91\n\n配套文章：\n主机控制器栈全景\nhttps://usbtree.gumuhub.com/60-枝干-主机侧与实现/01-主机控制器栈全景/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#09-xhci-rings\n\n#USB #xHCI #主机控制器 #驱动开发 #Linux #USBTree #Shorts"
+ },
+ "vertical": {
+  "path": "videos/publish/09-xhci-rings/vertical.mp4",
+  "width": 1080,
+  "height": 1920,
+  "duration": 169.9,
+  "audio": "aac",
+  "channels": 1,
+  "sample_rate": "48000",
+  "bytes": 4580293
+ }
+}

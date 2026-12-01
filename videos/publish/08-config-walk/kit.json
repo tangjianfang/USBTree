@@ -1,0 +1,59 @@
+{
+ "id": "08-config-walk",
+ "title": "动手写：遍历配置描述符",
+ "order": 8,
+ "group": "host",
+ "hook": "偏移加返回的 bLength，别信预期长度",
+ "source": {
+  "path": "site/public/videos/08-config-walk.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 143.0,
+  "audio": "aac",
+  "channels": 1
+ },
+ "layout": {
+  "pic": [
+   48,
+   447,
+   900,
+   450
+  ],
+  "sub_y": 933,
+  "crop_h": 960
+ },
+ "covers": {
+  "cover-9x16.jpg": {
+   "width": 1080,
+   "height": 1920,
+   "bytes": 144560
+  },
+  "cover-3x4.jpg": {
+   "width": 1080,
+   "height": 1440,
+   "bytes": 141018
+  }
+ },
+ "copy": {
+  "douyin": "动手写：遍历配置描述符\n\n用 20 多行 C 代码按 bLength 遍历 HID 1.11 附录 E 的 59 字节示例配置，解读配置、接口、HID、端点各字段；再喂只读一半、长度为 0、越界三种坏数据，并用 ASan/UBSan 验证不越界。源码与测试在 videos/code/。\n\n这是学习顺序第 8 集，共 11 集。\n\n规范出处：USB 2.0 §9.5；USB 2.0 §9.6.3 表 9-10；USB 2.0 §9.6.6 表 9-13；USB 3.2 §9.6.3 表 9-23；HID 1.11 附录 E.2–E.9\n\n配套文章：\n描述符详解\nhttps://usbtree.gumuhub.com/10-树干-USB核心/07-描述符详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#08-config-walk\n\n#USB #描述符 #C语言 #嵌入式 #驱动开发 #USBTree",
+  "channels_short": "C代码遍历描述符",
+  "channels": "动手写：遍历配置描述符\n\n用 20 多行 C 代码按 bLength 遍历 HID 1.11 附录 E 的 59 字节示例配置，解读配置、接口、HID、端点各字段；再喂只读一半、长度为 0、越界三种坏数据，并用 ASan/UBSan 验证不越界。源码与测试在 videos/code/。\n\n这是学习顺序第 8 集，共 11 集。\n\n规范出处：USB 2.0 §9.5；USB 2.0 §9.6.3 表 9-10；USB 2.0 §9.6.6 表 9-13；USB 3.2 §9.6.3 表 9-23；HID 1.11 附录 E.2–E.9\n\n配套文章：\n描述符详解\nhttps://usbtree.gumuhub.com/10-树干-USB核心/07-描述符详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#08-config-walk\n\n#USB #描述符 #C语言 #嵌入式 #驱动开发 #USBTree",
+  "xhs_title": "动手写：遍历配置描述符",
+  "xhs": "动手写：遍历配置描述符\n\n用 20 多行 C 代码按 bLength 遍历 HID 1.11 附录 E 的 59 字节示例配置，解读配置、接口、HID、端点各字段；再喂只读一半、长度为 0、越界三种坏数据，并用 ASan/UBSan 验证不越界。源码与测试在 videos/code/。\n\n这是学习顺序第 8 集，共 11 集。\n\n规范出处：USB 2.0 §9.5；USB 2.0 §9.6.3 表 9-10；USB 2.0 §9.6.6 表 9-13；USB 3.2 §9.6.3 表 9-23；HID 1.11 附录 E.2–E.9\n\n配套文章：\n描述符详解\nhttps://usbtree.gumuhub.com/10-树干-USB核心/07-描述符详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#08-config-walk\n\n#USB #描述符 #C语言 #嵌入式 #驱动开发 #USBTree",
+  "bili_title": "动手写：遍历配置描述符｜USBTree 代码视频",
+  "bili": "动手写：遍历配置描述符\n\n用 20 多行 C 代码按 bLength 遍历 HID 1.11 附录 E 的 59 字节示例配置，解读配置、接口、HID、端点各字段；再喂只读一半、长度为 0、越界三种坏数据，并用 ASan/UBSan 验证不越界。源码与测试在 videos/code/。\n\n这是学习顺序第 8 集，共 11 集。\n\n规范出处：USB 2.0 §9.5；USB 2.0 §9.6.3 表 9-10；USB 2.0 §9.6.6 表 9-13；USB 3.2 §9.6.3 表 9-23；HID 1.11 附录 E.2–E.9\n\n配套文章：\n描述符详解\nhttps://usbtree.gumuhub.com/10-树干-USB核心/07-描述符详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#08-config-walk\n\n标签：USB，描述符，C语言，嵌入式，驱动开发，USBTree",
+  "bili_tags": "USB，描述符，C语言，嵌入式，驱动开发，USBTree",
+  "yt_title": "动手写：遍历配置描述符｜USBTree",
+  "yt": "动手写：遍历配置描述符\n\n用 20 多行 C 代码按 bLength 遍历 HID 1.11 附录 E 的 59 字节示例配置，解读配置、接口、HID、端点各字段；再喂只读一半、长度为 0、越界三种坏数据，并用 ASan/UBSan 验证不越界。源码与测试在 videos/code/。\n\n这是学习顺序第 8 集，共 11 集。\n\n规范出处：USB 2.0 §9.5；USB 2.0 §9.6.3 表 9-10；USB 2.0 §9.6.6 表 9-13；USB 3.2 §9.6.3 表 9-23；HID 1.11 附录 E.2–E.9\n\n配套文章：\n描述符详解\nhttps://usbtree.gumuhub.com/10-树干-USB核心/07-描述符详解/\n\n系列与 16:9 原片：\nhttps://usbtree.gumuhub.com/videos/#08-config-walk\n\n#USB #描述符 #C语言 #嵌入式 #驱动开发 #USBTree #Shorts"
+ },
+ "vertical": {
+  "path": "videos/publish/08-config-walk/vertical.mp4",
+  "width": 1080,
+  "height": 1920,
+  "duration": 142.9,
+  "audio": "aac",
+  "channels": 1,
+  "sample_rate": "48000",
+  "bytes": 4517884
+ }
+}
